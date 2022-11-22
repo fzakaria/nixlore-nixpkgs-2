@@ -1,39 +1,41 @@
-From: "Amneesh Singh" <natto@weirdnatto.in>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yuzu-mainline: 1162 -> 1245
-Date: Tue, 22 Nov 2022 12:23:19 +0000
-Message-ID: <202342.patch.98cd1161b0ac@nixpkgs.nixlore.dev>
-In-Reply-To: <202342@nixpkgs.nixlore.dev>
-References: <202342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.cherrypy: fix url
+Date: Tue, 22 Nov 2022 12:34:23 +0000
+Message-ID: <202343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202342/commits/98cd1161b0ac02cb490904315470d4036c51f914
-X-GitHub-Login: natto1784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202343
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Amneesh Singh <natto@weirdnatto.in>
----
- pkgs/applications/emulators/yuzu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/yuzu/default.nix b/pkgs/applications/emulators/yuzu/default.nix
-index 7650ebad343d..8dae647b89d6 100644
---- a/pkgs/applications/emulators/yuzu/default.nix
-+++ b/pkgs/applications/emulators/yuzu/default.nix
-@@ -15,13 +15,13 @@ let
- in {
-   mainline = libsForQt5.callPackage ./generic.nix rec {
-     pname = "yuzu-mainline";
--    version = "1162";
-+    version = "1245";
- 
-     src = fetchFromGitHub {
-       owner = "yuzu-emu";
-       repo = "yuzu-mainline";
-       rev = "mainline-0-${version}";
--      sha256 = "sha256-1UNgB/3l6RN0OLRrmXqzwcEUgXlWGSE7PvHbZ8YSDro=";
-+      sha256 = "sha256-lWXlY1KQC067MvCRUFhmr0c7KDrHDuwJOhIWMKw1f+A=";
-       fetchSubmodules = true;
-     };
- 
+###### Description of changes
+The URL listed in https://search.nixos.org is not pointing to the project homepage.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202343
+base-commit: 29b2098551a1ce45495d7be949ffd77e0e7ed667
