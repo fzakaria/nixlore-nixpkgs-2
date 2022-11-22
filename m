@@ -1,41 +1,47 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages: update plum-py and exif
-Date: Tue, 22 Nov 2022 15:36:21 +0000
-Message-ID: <202366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.plum-py: 0.4.0 -> 0.8.5
+Date: Tue, 22 Nov 2022 15:36:22 +0000
+Message-ID: <202366.patch.dd5ba982a6c9@nixpkgs.nixlore.dev>
+In-Reply-To: <202366@nixpkgs.nixlore.dev>
+References: <202366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202366/commits/dd5ba982a6c93eeb5a761b5c5e7f874d15bd963f
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-cc maintainer @dnr
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202366
-base-commit: 353a64f7bac4230a46dfa47a6212902c622b98a2
+ pkgs/development/python-modules/plum-py/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plum-py/default.nix b/pkgs/development/python-modules/plum-py/default.nix
+index 50a33266c8fa..5b963cbfef4e 100644
+--- a/pkgs/development/python-modules/plum-py/default.nix
++++ b/pkgs/development/python-modules/plum-py/default.nix
+@@ -2,20 +2,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "plum-py";
+-  version = "0.4.0";
++  version = "0.8.5";
+   disabled = !isPy3k;
+ 
+   src = fetchFromGitLab {
+     owner = "dangass";
+     repo = "plum";
+-    rev = "6a9ff863c0e9fa21f7b2230d25402155a5522e4b";
+-    sha256 = "1iv62yb704c61b0dvsmyp3j6xpbmay532g9ny4pw4zbg3l69vd5j";
++    rev = version;
++    sha256 = "sha256-jCZUNT1HpSr0khHsjnxEzN2LCzcDV6W27PjVkwFJHUg=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace src/plum/int/flag/_flag.py \
+-      --replace 'if sys.version_info < (3, 7):' 'if True:'
+-  '';
++  pythonImportsCheck = [ "plum" ];
+ 
+   checkInputs = [ pytest baseline ];
+   checkPhase = "pytest tests";
