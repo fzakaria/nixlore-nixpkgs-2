@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immudb: 1.4.0 -> 1.4.1
-Date: Tue, 22 Nov 2022 05:58:44 +0000
-Message-ID: <202309.patch.b5ecaa33cdd8@nixpkgs.nixlore.dev>
-In-Reply-To: <202309@nixpkgs.nixlore.dev>
-References: <202309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: add darwin support
+Date: Tue, 22 Nov 2022 05:59:21 +0000
+Message-ID: <202228.rc1028896026@nixpkgs.nixlore.dev>
+In-Reply-To: <202228.patch.2d40e4bc7f61@nixpkgs.nixlore.dev>
+References: <202228@nixpkgs.nixlore.dev> <202228.patch.2d40e4bc7f61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202309/commits/b5ecaa33cdd8227f3ef29789a48fa67a88afead9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202228#discussion_r1028896026
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/immudb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/flameshot/default.nix b/pkgs/tools/misc/flameshot/default.nix
+> @@ -33,6 +33,6 @@ mkDerivation rec {
+>      homepage = "https://github.com/flameshot-org/flameshot";
+>      maintainers = with maintainers; [ scode oxalica ];
+>      license = licenses.gpl3Plus;
+> -    platforms = platforms.linux;
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-diff --git a/pkgs/servers/nosql/immudb/default.nix b/pkgs/servers/nosql/immudb/default.nix
-index 753697518f50..e227f5f5a5dc 100644
---- a/pkgs/servers/nosql/immudb/default.nix
-+++ b/pkgs/servers/nosql/immudb/default.nix
-@@ -14,13 +14,13 @@ let
- in
- buildGoModule rec {
-   pname = "immudb";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "codenotary";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-L8RvbMmq9DPJ2FvxlCE1KC8TRhmZA5CrzUPmr9JNy0Q=";
-+    sha256 = "sha256-G6Oy+veZGQYtRyeOSpFmQ3Ehro3Ra69iCQVl9YnerAk=";
-   };
- 
-   preBuild = ''
+This can be shortened to `platforms.unix`
