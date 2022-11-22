@@ -1,167 +1,158 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/evcc: init
-Date: Tue, 22 Nov 2022 00:19:09 +0000
-Message-ID: <202273.patch.6fede9e79b89@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/evcc: init
+Date: Tue, 22 Nov 2022 00:19:10 +0000
+Message-ID: <202273.patch.1963f4c6b65b@nixpkgs.nixlore.dev>
 In-Reply-To: <202273@nixpkgs.nixlore.dev>
 References: <202273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202273/commits/6fede9e79b890b2ab0e704170ab5b4bd09f25274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202273/commits/1963f4c6b65b774d9dbeb94b55556166bdce6c1d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36f58b687c48494e6f849f0bb816b5d4fcdc30f4)
+(cherry picked from commit 005233baa29a7da3aa2e76ce0bd36bf286aaac4f)
 ---
- .../from_md/release-notes/rl-2211.section.xml | 10 ++
- .../manual/release-notes/rl-2211.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- .../modules/services/home-automation/evcc.nix | 92 +++++++++++++++++++
- 4 files changed, 105 insertions(+)
- create mode 100644 nixos/modules/services/home-automation/evcc.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/evcc.nix                          | 96 +++++++++++++++++++
+ pkgs/servers/home-automation/evcc/default.nix |  4 +
+ 3 files changed, 101 insertions(+)
+ create mode 100644 nixos/tests/evcc.nix
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index e681e33d71c0..28e61404776a 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -278,6 +278,16 @@
-           <link linkend="opt-services.prometheus.sachet.enable">services.prometheus.sachet</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://evcc.io">EVCC</link> is an EV charge
-+          controller with PV integration. It supports a multitude of
-+          chargers, meters, vehicle APIs and more and ties that together
-+          with a well-tested backend and a lightweight web frontend.
-+          Available as
-+          <link linkend="opt-services.evcc.enable">services.evcc</link>.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <link xlink:href="https://github.com/leetronics/infnoise">infnoise</link>,
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index f08d17a7dfc0..e0336276e8fe 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -98,6 +98,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - [Sachet](https://github.com/messagebird/sachet/), an SMS alerting tool for the Prometheus Alertmanager. Available as [services.prometheus.sachet](#opt-services.prometheus.sachet.enable).
- 
-+- [EVCC](https://evcc.io) is an EV charge controller with PV integration. It supports a multitude of chargers, meters, vehicle APIs and more and ties that together with a well-tested backend and a lightweight web frontend. Available as [services.evcc](#opt-services.evcc.enable).
-+
- - [infnoise](https://github.com/leetronics/infnoise), a hardware True Random Number Generator dongle.
-   Available as [services.infnoise](options.html#opt-services.infnoise.enable).
- 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2a23a32eaba6..bc5f6f1d76cd 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -491,6 +491,7 @@
-   ./services/hardware/vdr.nix
-   ./services/home-automation/home-assistant.nix
-   ./services/home-automation/zigbee2mqtt.nix
-+  ./services/home-automation/evcc.nix
-   ./services/logging/SystemdJournal2Gelf.nix
-   ./services/logging/awstats.nix
-   ./services/logging/filebeat.nix
-diff --git a/nixos/modules/services/home-automation/evcc.nix b/nixos/modules/services/home-automation/evcc.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d3dc8b9ca08a..7b1006ba6015 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -198,6 +198,7 @@ in {
+   etebase-server = handleTest ./etebase-server.nix {};
+   etesync-dav = handleTest ./etesync-dav.nix {};
+   extra-python-packages = handleTest ./extra-python-packages.nix {};
++  evcc = handleTest ./evcc.nix {};
+   fancontrol = handleTest ./fancontrol.nix {};
+   fcitx = handleTest ./fcitx {};
+   fenics = handleTest ./fenics.nix {};
+diff --git a/nixos/tests/evcc.nix b/nixos/tests/evcc.nix
 new file mode 100644
-index 000000000000..c12ba9d0c1e2
+index 000000000000..0fc261142f78
 --- /dev/null
-+++ b/nixos/modules/services/home-automation/evcc.nix
-@@ -0,0 +1,92 @@
-+{ lib
-+, pkgs
-+, config
-+, ...
-+}:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.evcc;
-+
-+  format = pkgs.formats.yaml {};
-+  configFile = format.generate "evcc.yml" cfg.settings;
-+
-+  package = pkgs.evcc;
-+in
++++ b/nixos/tests/evcc.nix
+@@ -0,0 +1,96 @@
++import ./make-test-python.nix ({ pkgs, lib, ...} :
 +
 +{
++  name = "evcc";
 +  meta.maintainers = with lib.maintainers; [ hexa ];
 +
-+  options.services.evcc = with types; {
-+    enable = mkEnableOption (lib.mdDoc "EVCC, the extensible EV Charge Controller with PV integration");
++  nodes = {
++    machine = { config, ... }: {
++      services.evcc = {
++        enable = true;
++        settings = {
++          network = {
++            schema = "http";
++            host = "localhost";
++            port = 7070;
++          };
 +
-+    extraArgs = mkOption {
-+      type = listOf str;
-+      default = [];
-+      description = lib.mdDoc ''
-+        Extra arguments to pass to the evcc executable.
-+      '';
-+    };
++          log = "info";
 +
-+    settings = mkOption {
-+      type = format.type;
-+      description = lib.mdDoc ''
-+        evcc configuration as a Nix attribute set.
++          site = {
++            title = "NixOS Test";
++            meters = {
++              grid = "grid";
++              pv = "pv";
++            };
++          };
 +
-+        Check for possible options in the sample [evcc.dist.yaml](https://github.com/andig/evcc/blob/${package.version}/evcc.dist.yaml].
-+      '';
-+    };
-+  };
++          meters = [ {
++            type = "custom";
++            name = "grid";
++            power = {
++              source = "script";
++              cmd = "/bin/sh -c 'echo -4500'";
++            };
++          } {
++            type = "custom";
++            name = "pv";
++            power = {
++              source = "script";
++              cmd = "/bin/sh -c 'echo 7500'";
++            };
++          } ];
 +
-+  config = mkIf cfg.enable {
-+    systemd.services.evcc = {
-+      after = [
-+        "network-online.target"
-+        "mosquitto.target"
-+      ];
-+      wantedBy = [
-+        "multi-user.target"
-+      ];
++          chargers = [ {
++            name = "dummy-charger";
++            type = "custom";
++            status = {
++              source = "script";
++              cmd = "/bin/sh -c 'echo charger status F'";
++            };
++            enabled = {
++              source = "script";
++              cmd = "/bin/sh -c 'echo charger enabled state false'";
++            };
++            enable = {
++              source = "script";
++              cmd = "/bin/sh -c 'echo set charger enabled state true'";
++            };
++            maxcurrent = {
++              source = "script";
++              cmd = "/bin/sh -c 'echo set charger max current 7200'";
++            };
++          } ];
 +
-+      serviceConfig = {
-+        ExecStart = "${package}/bin/evcc --config ${configFile} ${escapeShellArgs cfg.extraArgs}";
-+        CapabilityBoundingSet = [ "" ];
-+        DeviceAllow = [
-+          "char-ttyUSB"
-+        ];
-+        DevicePolicy = "closed";
-+        DynamicUser = true;
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups= true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+        ];
-+        UMask = "0077";
-+        User = "evcc";
++          loadpoints = [ {
++            title = "Dummy";
++            charger = "dummy-charger";
++          } ];
++        };
 +      };
 +    };
 +  };
 +
-+  meta.buildDocsInSandbox = false;
-+}
++  testScript = ''
++    start_all()
++
++    machine.wait_for_unit("evcc.service")
++    machine.wait_for_open_port(7070)
++
++    with subtest("Check package version propagates into frontend"):
++        machine.fail(
++            "curl --fail http://localhost:7070 | grep '0.0.1-alpha'"
++        )
++        machine.succeed(
++            "curl --fail http://localhost:7070 | grep '${pkgs.evcc.version}'"
++        )
++
++    with subtest("Check journal for errors"):
++        _, output = machine.execute("journalctl -o cat -u evcc.service")
++        assert "ERROR" not in output
++
++    with subtest("Check systemd hardening"):
++        _, output = machine.execute("systemd-analyze security evcc.service | grep -v '✓'")
++        machine.log(output)
++  '';
++})
+diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
+index feb0180cc4cb..a242f9d1cc3a 100644
+--- a/pkgs/servers/home-automation/evcc/default.nix
++++ b/pkgs/servers/home-automation/evcc/default.nix
+@@ -10,6 +10,7 @@
+ , nodejs
+ , npmHooks
+ , nix-update-script
++, nixosTests
+ , stdenv
+ }:
+ 
+@@ -77,6 +78,9 @@ buildGoModule rec {
+   '';
+ 
+   passthru = {
++    tests = {
++      inherit (nixosTests) evcc;
++    };
+     updateScript = nix-update-script {
+       attrPath = pname;
+     };
