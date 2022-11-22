@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonraker: 0.8.0-unstable-2023-12-27 -> 0.9.3-unstable-2024-11-17
-Date: Tue, 22 Nov 2022 01:30:20 +0000
-Message-ID: <202276.patch.e8172d142f13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonraker: 0.8.0-unstable-2023-12-27 -> 0.9.3-unstable-2024-11-17
+Date: Tue, 22 Nov 2022 01:33:38 +0000
+Message-ID: <202276.r1189142950@nixpkgs.nixlore.dev>
 In-Reply-To: <202276@nixpkgs.nixlore.dev>
 References: <202276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202276/commits/e8172d142f1367d64126be733b997c6d6e1b85c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202276#pullrequestreview-1189142950
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moonraker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/mo/moonraker/package.nix b/pkgs/by-name/mo/moonraker/package.nix
-index a6b3f3eb21e7..b2a48c69ad11 100644
---- a/pkgs/by-name/mo/moonraker/package.nix
-+++ b/pkgs/by-name/mo/moonraker/package.nix
-@@ -24,13 +24,13 @@ let
-   );
- in stdenvNoCC.mkDerivation rec {
-   pname = "moonraker";
--  version = "0.8.0-unstable-2023-12-27";
-+  version = "0.9.3-unstable-2024-11-17";
- 
-   src = fetchFromGitHub {
-     owner = "Arksine";
-     repo = "moonraker";
--    rev = "c226e9c1e44d65ff6ea400b81e3cedba7f637976";
--    sha256 = "sha256-wdf4uab8pJEWaX6PFN9Y9pykmylmxJ4Oo5pwSQcyjCc=";
-+    rev = "ccfe32f2368a5ff6c2497478319909daeeeb8edf";
-+    sha256 = "sha256-aCYE3EmflMRIHnGnkZ/0+zScVA5liHSbavScQ7XRf/4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Superseded by #201963. I will keep this PR open so the bot doesn't create new ones.
