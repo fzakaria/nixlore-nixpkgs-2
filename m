@@ -1,56 +1,41 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msmtp: need ping from inetutils on darwin
-Date: Tue, 22 Nov 2022 01:49:15 +0000
-Message-ID: <202277.patch.20ea0daa41be@nixpkgs.nixlore.dev>
-In-Reply-To: <202277@nixpkgs.nixlore.dev>
-References: <202277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.{js_of_ocaml-camlp4, ocsigen_deriving}: remove
+Date: Tue, 22 Nov 2022 02:14:23 +0000
+Message-ID: <202278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202277/commits/20ea0daa41beca141478566642f719730d27fe9b
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202278
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/msmtp/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
-index 8006d81c9298..0f08bfdd063a 100644
---- a/pkgs/applications/networking/msmtp/default.nix
-+++ b/pkgs/applications/networking/msmtp/default.nix
-@@ -10,6 +10,7 @@
- , gnugrep
- , gnutls
- , gsasl
-+, inetutils
- , libidn2
- , netcat-gnu
- , texinfo
-@@ -102,15 +103,22 @@ let
-           gnugrep
-           netcat-gnu
-           which
--        ] ++ optionals withSystemd [ systemd ];
-+        ]
-+        ++ optionals stdenv.isDarwin [ inetutils ]
-+        ++ optionals withSystemd [ systemd ];
-         execer = [
-           "cannot:${getBin binaries}/bin/msmtp"
-           "cannot:${getBin netcat-gnu}/bin/nc"
--        ] ++ optionals withSystemd [
-+        ]
-+        ++ optionals stdenv.isDarwin [
-+          "cannot:${getBin inetutils}/bin/ping"
-+        ]
-+        ++ optionals withSystemd [
-           "cannot:${getBin systemd}/bin/systemd-cat"
-         ];
-         fix."$MSMTP" = [ "msmtp" ];
--        fake.external = [ "ping" ]
-+        fake.external = [ ]
-+          ++ optionals stdenv.isLinux [ "ping" ]
-           ++ optionals (!withSystemd) [ "systemd-cat" ];
-       };
- 
+These are legacy libraries.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202278
+base-commit: de6f2b0a0701954a35bd7de525f7baadeda1812e
