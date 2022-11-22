@@ -1,15 +1,15 @@
-From: "jankaifer" <jankaifer@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fnm doesn't work without steam-run
-Date: Tue, 22 Nov 2022 19:38:45 +0000
-Message-ID: <202401.c1324154042@nixpkgs.nixlore.dev>
-In-Reply-To: <202401@nixpkgs.nixlore.dev>
-References: <202401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubelogin: 0.0.23 -> 0.0.24
+Date: Tue, 22 Nov 2022 19:39:18 +0000
+Message-ID: <202319.c1324154580@nixpkgs.nixlore.dev>
+In-Reply-To: <202319@nixpkgs.nixlore.dev>
+References: <202319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202401#issuecomment-1324154042
-X-GitHub-Login: jankaifer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202319#issuecomment-1324154580
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My config: https://github.com/JanKaifer/nixos/blob/438d501cb890441c8747511cca80e279dfa04225/machines/vercelframe/configuration.nix
+lgtm, tested on `x86_64-linux`
