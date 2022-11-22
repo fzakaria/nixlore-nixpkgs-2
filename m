@@ -1,13 +1,13 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fix: updating all-cabal-hashes do not invalidate callHackage
-Date: Sun, 20 Nov 2022 06:05:12 +0000
-Message-ID: <194753.rc1027231175@nixpkgs.nixlore.dev>
+Date: Tue, 22 Nov 2022 08:17:52 +0000
+Message-ID: <194753.rc1028998054@nixpkgs.nixlore.dev>
 In-Reply-To: <194753.rc1015694842@nixpkgs.nixlore.dev>
 References: <194753@nixpkgs.nixlore.dev> <194753.rc1015694842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194753#discussion_r1027231175
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194753#discussion_r1028998054
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      (builtins.map (x: x.passthru.cabal2nixDeriver or null)
 > +        (lib.closePropagation drvs)));
 
-@guibou Are you still interested in working on this?  I think responding here is the only thing preventing this PR from being merged in.
+I'm still interested.
+
+Actually, we can remove this function. It is unclear and chances are that user interested by this feature already know how to write that by themself in a way suitable for their project.
+
+Are you ok with the removal?
