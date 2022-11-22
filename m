@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-compass: 1.33.1 -> 1.34.0
-Date: Tue, 22 Nov 2022 18:09:14 +0000
-Message-ID: <202378.patch.88f12d29db69@nixpkgs.nixlore.dev>
-In-Reply-To: <202378@nixpkgs.nixlore.dev>
-References: <202378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.django-maintenance-mode: 0.16.3 -> 0.17.1
+Date: Tue, 22 Nov 2022 18:10:06 +0000
+Message-ID: <202358.merged.1669140606@nixpkgs.nixlore.dev>
+In-Reply-To: <202358@nixpkgs.nixlore.dev>
+References: <202358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202378/commits/88f12d29db69970fc5815f7fc3d9bc17856549c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202358
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mongodb-compass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/mongodb-compass/default.nix b/pkgs/tools/misc/mongodb-compass/default.nix
-index d946a1918008..9ea3f73bf06d 100644
---- a/pkgs/tools/misc/mongodb-compass/default.nix
-+++ b/pkgs/tools/misc/mongodb-compass/default.nix
-@@ -33,7 +33,7 @@ xorg,
- }:
- 
- let
--  version = "1.33.1";
-+  version = "1.34.0";
- 
-   rpath = lib.makeLibraryPath [
-     alsa-lib
-@@ -82,7 +82,7 @@ let
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://downloads.mongodb.com/compass/mongodb-compass_${version}_amd64.deb";
--        sha256 = "sha256-Db3Xv6kNAPWqeM+vZeG7GieweaThJO0CCuwm6/v4l2s=";
-+        sha256 = "sha256-a0KlzuZc8RielgPAvb7+SWwD7HkSIkDaLQWk696TKe8=";
-       }
-     else
-       throw "MongoDB compass is not supported on ${stdenv.hostPlatform.system}";
+Merged into master as cb0c7d95ca05ff0c4c84916c08e56754fe89c29f.
