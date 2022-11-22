@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.dvc-render: 0.0.9 -> 0.0.17
-Date: Tue, 15 Nov 2022 20:27:40 +0000
-Message-ID: <190422.c1315826632@nixpkgs.nixlore.dev>
+Date: Tue, 22 Nov 2022 16:04:49 +0000
+Message-ID: <190422.c1323906799@nixpkgs.nixlore.dev>
 In-Reply-To: <190422@nixpkgs.nixlore.dev>
 References: <190422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190422#issuecomment-1315826632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190422#issuecomment-1323906799
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,8 +32,8 @@ meta.changelog for python310Packages.dvc-render is: ""
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.0.13 with grep in /nix/store/9n66laywpnqca9x8z9g9j6qdbaxmj4gc-python3.10-dvc-render-0.0.13
-- found 0.0.13 in filename of file in /nix/store/9n66laywpnqca9x8z9g9j6qdbaxmj4gc-python3.10-dvc-render-0.0.13
+- found 0.0.14 with grep in /nix/store/8c760zmm6k3f86p8v0shj9glvhgj5gys-python3.10-dvc-render-0.0.14
+- found 0.0.14 in filename of file in /nix/store/8c760zmm6k3f86p8v0shj9glvhgj5gys-python3.10-dvc-render-0.0.14
 
 ---
 
@@ -56,7 +56,7 @@ python39Packages.dvclive
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/9n66laywpnqca9x8z9g9j6qdbaxmj4gc-python3.10-dvc-render-0.0.13 \
+nix-store -r /nix/store/8c760zmm6k3f86p8v0shj9glvhgj5gys-python3.10-dvc-render-0.0.14 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -68,12 +68,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python310Packages.dvc-render https://github.com/r-ryantm/nixpkgs/archive/a5c0565b2156441784c9622174931baac42b099f.tar.gz
+nix-build -A python310Packages.dvc-render https://github.com/r-ryantm/nixpkgs/archive/5693973402b5f1e90381aae1a8452f8f970001ae.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/9n66laywpnqca9x8z9g9j6qdbaxmj4gc-python3.10-dvc-render-0.0.13
-ls -la /nix/store/9n66laywpnqca9x8z9g9j6qdbaxmj4gc-python3.10-dvc-render-0.0.13/bin
+ls -la /nix/store/8c760zmm6k3f86p8v0shj9glvhgj5gys-python3.10-dvc-render-0.0.14
+ls -la /nix/store/8c760zmm6k3f86p8v0shj9glvhgj5gys-python3.10-dvc-render-0.0.14/bin
 ```
 ---
 
