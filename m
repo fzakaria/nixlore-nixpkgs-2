@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] staging-next-22.05 - iteration 15 - 2022-11-20
-Date: Tue, 22 Nov 2022 19:24:26 +0000
-Message-ID: <202023.c1324141091@nixpkgs.nixlore.dev>
-In-Reply-To: <202023@nixpkgs.nixlore.dev>
-References: <202023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 251.8 -> 252.1
+Date: Tue, 22 Nov 2022 19:30:59 +0000
+Message-ID: <201558.merged.1669145459@nixpkgs.nixlore.dev>
+In-Reply-To: <201558@nixpkgs.nixlore.dev>
+References: <201558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202023#issuecomment-1324141091
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201558
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/hydra-nixpkgs-22-05-darwin-not-running/23409/2
+Merged into staging as fd83da2b640e05c6dd14fad4b741714b069ae0d7.
