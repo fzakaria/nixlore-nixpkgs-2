@@ -1,31 +1,33 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bundler: add meta.changelog
-Date: Tue, 22 Nov 2022 08:16:31 +0000
-Message-ID: <202317.patch.9ac48cf24e91@nixpkgs.nixlore.dev>
-In-Reply-To: <202317@nixpkgs.nixlore.dev>
-References: <202317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dar: cleanup
+Date: Tue, 22 Nov 2022 08:19:28 +0000
+Message-ID: <202310.rc1028999747@nixpkgs.nixlore.dev>
+In-Reply-To: <202310.rc1028945204@nixpkgs.nixlore.dev>
+References: <202310@nixpkgs.nixlore.dev> <202310.rc1028945204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202317/commits/9ac48cf24e915fa56575f51ee00e73275df17670
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202310#discussion_r1028999747
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 86b196f1553cd3307e28e1ce8e98a6f417b6d5e2)
----
- pkgs/development/ruby-modules/bundler/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/backup/dar/default.nix b/pkgs/tools/backup/dar/default.nix
+> @@ -1,41 +1,62 @@
+> -{ lib, gccStdenv, fetchurl
+> -, which
+> -, attr, e2fsprogs
+> -, curl, libargon2, librsync, libthreadar
+> -, gpgme, libgcrypt, openssl
+> -, bzip2, lz4, lzo, xz, zlib
+> -, CoreFoundation
 
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index f75d0a65074d..35b93abda490 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -25,6 +25,7 @@ buildRubyGem rec {
-   meta = with lib; {
-     description = "Manage your Ruby application's gem dependencies";
-     homepage = "https://bundler.io";
-+    changelog = "https://github.com/rubygems/rubygems/blob/bundler-v${version}/bundler/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [anthonyroussel];
-   };
+No, I wanted to leave something like this variant:
+```
+args @ { lib, gccStdenv, fetchzip, which
+  , attr, e2fsprogs # packages used only in linux
+  , curl, libargon2, librsync, libthreadar # libraries
+  , gpgme, libgcrypt, openssl # encryption libraries
+  , bzip2, lz4, lzo, xz, zlib # compression libraries
+```
+Can be left without comments.
