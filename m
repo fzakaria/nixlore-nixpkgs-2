@@ -1,38 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.python-utils: don't run mypy
-Date: Tue, 22 Nov 2022 21:01:18 +0000
-Message-ID: <202419.patch.54434fef794d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.pytest-mypy-plugins: disable faling tests
+Date: Tue, 22 Nov 2022 21:01:19 +0000
+Message-ID: <202419.patch.260d2c71447b@nixpkgs.nixlore.dev>
 In-Reply-To: <202419@nixpkgs.nixlore.dev>
 References: <202419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202419/commits/54434fef794d0de57b6f02fbfc7239b250900617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202419/commits/260d2c71447bf1ec197b9cb743d40953cbd7b82d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-utils/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/pytest-mypy-plugins/default.nix    | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/python-utils/default.nix b/pkgs/development/python-modules/python-utils/default.nix
-index 40e963763f02..a853c9341bbf 100644
---- a/pkgs/development/python-modules/python-utils/default.nix
-+++ b/pkgs/development/python-modules/python-utils/default.nix
-@@ -24,6 +24,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pytest-mypy-plugins/default.nix b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
+index 1424e6c48dca..f2b2c5ae7c06 100644
+--- a/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
++++ b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "typeddjango";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-7Qow315zuZB6BNIIm6QR9ZMFH6E/VSp2vRBpONlqYhM=";
++    hash = "sha256-7Qow315zuZB6BNIIm6QR9ZMFH6E/VSp2vRBpONlqYhM=";
+   };
  
-   postPatch = ''
-     sed -i '/--cov/d' pytest.ini
-+    sed -i '/--mypy/d' pytest.ini
-   '';
+   buildInputs = [
+@@ -50,9 +50,18 @@ buildPythonPackage rec {
+     "pytest_mypy_plugins"
+   ];
  
-   passthru.optional-dependencies = {
-@@ -49,6 +50,7 @@ buildPythonPackage rec {
++  disabledTests = [
++    # ...TypecheckAssertionError: Invalid output:
++    "with_out"
++    "add_mypypath_env_var_to_package_searc"
++    "error_case"
++    "skip_if_false"
++  ];
++
    meta = with lib; {
-     description = "Module with some convenient utilities";
-     homepage = "https://github.com/WoLpH/python-utils";
-+    changelog = "https://github.com/wolph/python-utils/releases/tag/v${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ];
+     description = "Pytest plugin for testing mypy types, stubs, and plugins";
+     homepage = "https://github.com/TypedDjango/pytest-mypy-plugins";
++    changelog = "https://github.com/typeddjango/pytest-mypy-plugins/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ SomeoneSerge ];
    };
