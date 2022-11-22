@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uucp, autojump: fix cross compilation
-Date: Tue, 22 Nov 2022 15:30:53 +0000
-Message-ID: <201744.c1323858056@nixpkgs.nixlore.dev>
-In-Reply-To: <201744@nixpkgs.nixlore.dev>
-References: <201744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: cleanup common-config after drop of 4.9
+Date: Tue, 22 Nov 2022 15:36:30 +0000
+Message-ID: <201845.c1323866451@nixpkgs.nixlore.dev>
+In-Reply-To: <201845@nixpkgs.nixlore.dev>
+References: <201845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201744#issuecomment-1323858056
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201845#issuecomment-1323866451
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/202363
+Cherry-picked #164906
