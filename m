@@ -1,57 +1,41 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Apply suggestions from code review
-Date: Tue, 22 Nov 2022 23:32:51 +0000
-Message-ID: <202449.patch.f35d4556c20d@nixpkgs.nixlore.dev>
-In-Reply-To: <202449@nixpkgs.nixlore.dev>
-References: <202449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] etcd_3_5: 3.5.5 -> 3.5.6
+Date: Tue, 22 Nov 2022 23:32:53 +0000
+Message-ID: <202450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202449/commits/f35d4556c20d66d00dd8773f31df518847a204cf
-X-GitHub-Login: jrgiacone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202450
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/polychromatic/default.nix            | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+https://github.com/etcd-io/etcd/releases/tag/v3.5.6
 
-diff --git a/pkgs/applications/misc/polychromatic/default.nix b/pkgs/applications/misc/polychromatic/default.nix
-index d1cdc0df60c4..42143cbc9772 100644
---- a/pkgs/applications/misc/polychromatic/default.nix
-+++ b/pkgs/applications/misc/polychromatic/default.nix
-@@ -42,6 +42,15 @@ python3Packages.buildPythonApplication rec {
-   preConfigure = ''
-     scripts/build-styles.sh
-   '';
-+  nativeBuildInputs = with python3Packages; [
-+    gettext
-+    gobject-introspection
-+    meson
-+    ninja
-+    sassc
-+    wrapGAppsHook
-+    qt5.wrapQtAppsHook
-+  ];
- 
-   propagatedBuildInputs = with python3Packages; [
-     colorama
-@@ -58,18 +67,6 @@ python3Packages.buildPythonApplication rec {
-     usbutils
-   ];
- 
--  nativeBuildInputs = with python3Packages; [
--    gettext
--    gobject-introspection
--    meson
--    ninja
--    sassc
--    wrapGAppsHook
--    qt5.wrapQtAppsHook
--  ];
--
--
--
-   dontWrapGapps = true;
-   dontWrapQtApps = true;
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202450
+base-commit: edecccd73c2108206225df1bede853f67faed378
