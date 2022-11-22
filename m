@@ -1,106 +1,87 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] docker: add overrides options back
-Date: Tue, 22 Nov 2022 22:14:11 +0000
-Message-ID: <202437.patch.ffcfa322b902@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] docker: remove with lib
+Date: Tue, 22 Nov 2022 22:14:12 +0000
+Message-ID: <202437.patch.ac4588025627@nixpkgs.nixlore.dev>
 In-Reply-To: <202437@nixpkgs.nixlore.dev>
 References: <202437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202437/commits/ffcfa322b902f7a333f03e1b6bd81ee36e3ce3c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202437/commits/ac45880256276d93ce9ee22a70c6aa11d99f4edf
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/docker/default.nix         | 43 +++++++++++++------
- 1 file changed, 30 insertions(+), 13 deletions(-)
+ .../virtualization/docker/default.nix            | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 83824b6cb943..cc8a242db27c 100644
+index cc8a242db27c..a528d8b58b26 100644
 --- a/pkgs/applications/virtualization/docker/default.nix
 +++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -13,11 +13,14 @@ rec {
-       , stdenv, fetchFromGitHub, fetchpatch, buildGoPackage
-       , makeWrapper, installShellFiles, pkg-config, glibc
-       , go-md2man, go, containerd, runc, docker-proxy, tini, libtool
--      , sqlite, iproute2, lvm2, systemd, docker-buildx, docker-compose
--      , btrfs-progs, iptables, e2fsprogs, xz, util-linux, xfsprogs, git
--      , procps, libseccomp, rootlesskit, slirp4netns, fuse-overlayfs
--      , nixosTests
-+      , sqlite, iproute2, docker-buildx, docker-compose
-+      , iptables, e2fsprogs, xz, util-linux, xfsprogs, git
-+      , procps, rootlesskit, slirp4netns, fuse-overlayfs, nixosTests
-       , clientOnly ? !stdenv.isLinux, symlinkJoin
-+      , withSystemd ? true, systemd
-+      , withBtrfs ? true, btrfs-progs
-+      , withLvm ? true, lvm2
-+      , withSeccomp ? true, libseccomp
-     }:
-   let
-     docker-runc = runc.overrideAttrs (oldAttrs: {
-@@ -46,7 +49,8 @@ rec {
-         sha256 = containerdSha256;
-       };
+@@ -1,7 +1,5 @@
+ { lib, callPackage, fetchFromGitHub }:
  
--      buildInputs = oldAttrs.buildInputs ++ [ libseccomp ];
-+      buildInputs = oldAttrs.buildInputs
-+        ++ lib.optional withSeccomp [ libseccomp ];
+-with lib;
+-
+ rec {
+   dockerGen = {
+       version, rev, sha256
+@@ -72,7 +70,7 @@ rec {
+       NIX_CFLAGS_COMPILE = "-DMINIMAL=ON";
      });
  
-     docker-tini = tini.overrideAttrs (oldAttrs: {
-@@ -77,7 +81,11 @@ rec {
-       goPackagePath = "github.com/docker/docker";
+-    moby = buildGoPackage (optionalAttrs stdenv.isLinux rec {
++    moby = buildGoPackage (lib.optionalAttrs stdenv.isLinux rec {
+       pname = "moby";
+       inherit version;
  
-       nativeBuildInputs = [ makeWrapper pkg-config go-md2man go libtool installShellFiles ];
--      buildInputs = [ sqlite lvm2 btrfs-progs systemd libseccomp ];
-+      buildInputs = [ sqlite ]
-+        ++ lib.optional withLvm lvm2
-+        ++ lib.optional withBtrfs btrfs-progs
-+        ++ lib.optional withSystemd systemd
-+        ++ lib.optional withSeccomp libseccomp;
+@@ -87,9 +85,9 @@ rec {
+         ++ lib.optional withSystemd systemd
+         ++ lib.optional withSeccomp libseccomp;
  
-       extraPath = optionals stdenv.isLinux (makeBinPath [ iproute2 iptables e2fsprogs xz xfsprogs procps util-linux git ]);
+-      extraPath = optionals stdenv.isLinux (makeBinPath [ iproute2 iptables e2fsprogs xz xfsprogs procps util-linux git ]);
++      extraPath = lib.optionals stdenv.isLinux (lib.makeBinPath [ iproute2 iptables e2fsprogs xz xfsprogs procps util-linux git ]);
  
-@@ -132,15 +140,21 @@ rec {
-           --prefix PATH : "$out/libexec/docker:$extraPath:$extraUserPath"
-       '';
+-      extraUserPath = optionals (stdenv.isLinux && !clientOnly) (makeBinPath [ rootlesskit slirp4netns fuse-overlayfs ]);
++      extraUserPath = lib.optionals (stdenv.isLinux && !clientOnly) (lib.makeBinPath [ rootlesskit slirp4netns fuse-overlayfs ]);
  
--      DOCKER_BUILDTAGS = [ "journald" "seccomp" ];
-+      DOCKER_BUILDTAGS = lib.optional withSystemd "journald"
-+        ++ lib.optional withBtrfs "exclude_graphdriver_btrfs"
-+        ++ lib.optional withLvm "exclude_graphdriver_devicemapper"
-+        ++ lib.optional withSeccomp "seccomp";
-     });
- 
--    plugins = optionals buildxSupport [ docker-buildx ]
--      ++ optionals composeSupport [ docker-compose ];
-+    plugins = lib.optional buildxSupport docker-buildx
-+      ++ lib.optional composeSupport docker-compose;
+       patches = [
+         # This patch incorporates code from a PR fixing using buildkit with the ZFS graph driver.
+@@ -150,7 +148,7 @@ rec {
+       ++ lib.optional composeSupport docker-compose;
      pluginsRef = symlinkJoin { name = "docker-plugins"; paths = plugins; };
    in
-     buildGoPackage (optionalAttrs (!clientOnly) {
--   } // rec {
-+    # allow overrides of docker components
-+    # TODO: move packages out of the let...in into top-level to allow proper overrides
-+    inherit docker-runc docker-containerd docker-proxy docker-tini moby;
-+  } // rec {
-     pname = "docker";
-     inherit version;
- 
-@@ -156,9 +170,12 @@ rec {
-     nativeBuildInputs = [
-       makeWrapper pkg-config go-md2man go libtool installShellFiles
-     ];
--    buildInputs = optionals (!clientOnly) [
--      sqlite lvm2 btrfs-progs systemd libseccomp
--    ] ++ plugins;
-+    buildInputs = lib.optional (!clientOnly) sqlite
-+      ++ lib.optional withLvm lvm2
-+      ++ lib.optional withBtrfs btrfs-progs
-+      ++ lib.optional withSystemd systemd
-+      ++ lib.optional withSeccomp libseccomp
-+      ++ plugins;
- 
+-    buildGoPackage (optionalAttrs (!clientOnly) {
++  buildGoPackage (lib.optionalAttrs (!clientOnly) {
+     # allow overrides of docker components
+     # TODO: move packages out of the let...in into top-level to allow proper overrides
+     inherit docker-runc docker-containerd docker-proxy docker-tini moby;
+@@ -180,7 +178,7 @@ rec {
      postPatch = ''
        patchShebangs man scripts/build/
+       substituteInPlace ./scripts/build/.variables --replace "set -eu" ""
+-    '' + optionalString (plugins != []) ''
++    '' + lib.optionalString (plugins != []) ''
+       substituteInPlace ./cli-plugins/manager/manager_unix.go --replace /usr/libexec/docker/cli-plugins \
+           "${pluginsRef}/libexec/docker/cli-plugins"
+     '';
+@@ -211,7 +209,7 @@ rec {
+ 
+       makeWrapper $out/libexec/docker/docker $out/bin/docker \
+         --prefix PATH : "$out/libexec/docker:$extraPath"
+-    '' + optionalString (!clientOnly) ''
++    '' + lib.optionalString (!clientOnly) ''
+       # symlink docker daemon to docker cli derivation
+       ln -s ${moby}/bin/dockerd $out/bin/dockerd
+       ln -s ${moby}/bin/dockerd-rootless $out/bin/dockerd-rootless
+@@ -241,7 +239,7 @@ rec {
+ 
+     passthru.tests = lib.optionals (!clientOnly) { inherit (nixosTests) docker; };
+ 
+-    meta = {
++    meta = with lib; {
+       homepage = "https://www.docker.com/";
+       description = "An open source project to pack, ship and run any application as a lightweight container";
+       license = licenses.asl20;
