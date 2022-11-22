@@ -1,30 +1,21 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.pycmarkgfm: add changelog to meta
-Date: Tue, 22 Nov 2022 21:31:56 +0000
-Message-ID: <202426.patch.7a62174dc21b@nixpkgs.nixlore.dev>
-In-Reply-To: <202426@nixpkgs.nixlore.dev>
-References: <202426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow: 2.4.1 -> 2.4.3
+Date: Tue, 22 Nov 2022 21:32:14 +0000
+Message-ID: <202208.c1324261140@nixpkgs.nixlore.dev>
+In-Reply-To: <202208@nixpkgs.nixlore.dev>
+References: <202208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202426/commits/7a62174dc21ba7538856a00a095eccd575f9694d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202208#issuecomment-1324261140
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycmarkgfm/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+This builds successfully for me on aarch64-linux but on nixos x86_64 I get
 
-diff --git a/pkgs/development/python-modules/pycmarkgfm/default.nix b/pkgs/development/python-modules/pycmarkgfm/default.nix
-index 9dc1542133e5..17ed66d87063 100644
---- a/pkgs/development/python-modules/pycmarkgfm/default.nix
-+++ b/pkgs/development/python-modules/pycmarkgfm/default.nix
-@@ -28,6 +28,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     homepage = "https://github.com/zopieux/pycmarkgfm";
-     description = "Bindings to GitHub's Flavored Markdown (cmark-gfm), with enhanced support for task lists";
-+    changelog = "https://github.com/zopieux/pycmarkgfm/raw/v${version}/CHANGELOG.md";
-     platforms = platforms.linux ++ platforms.darwin;
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ zopieux ];
+```
+error: hash mismatch in fixed-output derivation '/nix/store/ip8xmb506splaj4m39jhf9wy7hg1r3wc-source.drv':
+         specified: sha256-Bglo2W5m0uat3FAvy6ydfiqTGmiK/V/GCU9e8tmgBNI=
+            got:    sha256-CnAvV8BbuApTxMlbcaZYATmgXBxW6jNQFzFIqfsx7QU=
+```
