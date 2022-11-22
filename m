@@ -1,41 +1,58 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/25]_gnome-builder:_43.2_=E2=86=92_43.3?=
-Date: Tue, 22 Nov 2022 18:32:14 +0000
-Message-ID: <202384.patch.8398ce6976a5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/25]_gssdp=5F1=5F6:_1.6.1_=E2=86=92_1.6.2?=
+Date: Tue, 22 Nov 2022 18:32:15 +0000
+Message-ID: <202384.patch.671b52b22ca5@nixpkgs.nixlore.dev>
 In-Reply-To: <202384@nixpkgs.nixlore.dev>
 References: <202384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202384/commits/8398ce6976a546e61940bb0f9789fb7d24d5c004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202384/commits/671b52b22ca54df9ff92080a76fcf458b26ba492
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-builder/-/compare/43.2...43.3
+https://gitlab.gnome.org/GNOME/gssdp/-/compare/gssdp-1.6.1...gssdp-1.6.2
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/applications/editors/gnome-builder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gssdp/1.6.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
-index 5b6f5d009820..8954e9d5841d 100644
---- a/pkgs/applications/editors/gnome-builder/default.nix
-+++ b/pkgs/applications/editors/gnome-builder/default.nix
-@@ -41,13 +41,13 @@
+diff --git a/pkgs/development/libraries/gssdp/1.6.nix b/pkgs/development/libraries/gssdp/1.6.nix
+index 19c46d4776c4..80b518ab27b8 100644
+--- a/pkgs/development/libraries/gssdp/1.6.nix
++++ b/pkgs/development/libraries/gssdp/1.6.nix
+@@ -6,6 +6,7 @@
+ , pkg-config
+ , gobject-introspection
+ , vala
++, pandoc
+ , gi-docgen
+ , python3
+ , libsoup_3
+@@ -16,14 +17,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-builder";
--  version = "43.2";
-+  version = "43.3";
+   pname = "gssdp";
+-  version = "1.6.1";
++  version = "1.6.2";
  
-   outputs = [ "out" "devdoc" ];
+   outputs = [ "out" "dev" ]
+     ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "dzIhF6ERsnR7zOitYFeKZ5wgIeSGkRz29OY0FjKKuzM=";
-+    sha256 = "rc2d6l0CgRqn70UEVgS24CHJolkwYb5xaDnE71RtPLA=";
+     url = "mirror://gnome/sources/gssdp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0r4KbiWREJpuQlhRFhpKU7xUtPBqAhTHlwVmMpvVYzA=";
++    sha256 = "QQs3be7O2YNrV/SI+ABS/koU+J4HWxzszyjlH0kPn7k=";
    };
  
-   patches = [
+   nativeBuildInputs = [
+@@ -32,6 +33,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     gobject-introspection
+     vala
++    pandoc
+     gi-docgen
+     python3
+   ];
