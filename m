@@ -1,76 +1,27 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "znewman01" <znewman01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Tue, 22 Nov 2022 14:07:54 +0000
-Message-ID: <202015.c1323733290@nixpkgs.nixlore.dev>
-In-Reply-To: <202015@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
+Date: Tue, 22 Nov 2022 14:14:56 +0000
+Message-ID: <201562.rc1029384299@nixpkgs.nixlore.dev>
+In-Reply-To: <201562.r1190134801@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev> <201562.r1190134801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#issuecomment-1323733290
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1029384299
+X-GitHub-Login: znewman01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202015` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/monitoring/osquery/flags.nix b/nixos/modules/services/monitoring/osquery/flags.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  # flagfile is the file containing osquery command line flags to be provided to the application using the special --flagfile option.
+> +  flagfile = pkgs.writeText "osquery.flags"
+> +    (concatStringsSep "\n"
+> +      (mapAttrsToList (name: value: "--${name}=${value}")
+> +        # Use the conf derivation if not otherwise specified.
+> +        ({ config_path = conf; } // cfg.flags)));
+> +
+> +  # runtimeValue etermines the runtime value for an osquery flag from the configuration hierarchy including the filesystem configuration file.
 
-  13 packages marked as broken and skipped:
-
-- beamerpresenter
-- beamerpresenter-mupdf
-- beamerpresenter-poppler
-- cutemaze
-- python310Packages.pyqt6-webengine
-- python39Packages.pyqt6-webengine
-- qMasterPassword
-- qt6.qtwayland
-- qt6.qtwebview
-- qt6Packages.qtwayland
-- qt6Packages.qtwebview
-- qutebrowser-qt6
-- stellarium
-
-  3 packages failed to build:
-
-- python310Packages.pyqt6
-- python39Packages.pyqt6
-- qt6.qtquick3dphysics (qt6Packages.qtquick3dphysics)
-
-  36 packages built:
-
-- ladybird
-- qt6.qt3d (qt6Packages.qt3d)
-- qt6.qt5compat (qt6Packages.qt5compat)
-- qt6.qtbase (qt6Packages.qtbase)
-- qt6.qtcharts (qt6Packages.qtcharts)
-- qt6.qtconnectivity (qt6Packages.qtconnectivity)
-- qt6.qtdatavis3d (qt6Packages.qtdatavis3d)
-- qt6.qtdeclarative (qt6Packages.qtdeclarative)
-- qt6.qtdoc (qt6Packages.qtdoc)
-- qt6.qthttpserver (qt6Packages.qthttpserver)
-- qt6.qtimageformats (qt6Packages.qtimageformats)
-- qt6.qtlanguageserver (qt6Packages.qtlanguageserver)
-- qt6.qtlottie (qt6Packages.qtlottie)
-- qt6.qtmultimedia (qt6Packages.qtmultimedia)
-- qt6.qtnetworkauth (qt6Packages.qtnetworkauth)
-- qt6.qtpositioning (qt6Packages.qtpositioning)
-- qt6.qtquick3d (qt6Packages.qtquick3d)
-- qt6.qtquicktimeline (qt6Packages.qtquicktimeline)
-- qt6.qtremoteobjects (qt6Packages.qtremoteobjects)
-- qt6.qtscxml (qt6Packages.qtscxml)
-- qt6.qtsensors (qt6Packages.qtsensors)
-- qt6.qtserialbus (qt6Packages.qtserialbus)
-- qt6.qtserialport (qt6Packages.qtserialport)
-- qt6.qtshadertools (qt6Packages.qtshadertools)
-- qt6.qtspeech (qt6Packages.qtspeech)
-- qt6.qtsvg (qt6Packages.qtsvg)
-- qt6.qttools (qt6Packages.qttools)
-- qt6.qttranslations (qt6Packages.qttranslations)
-- qt6.qtvirtualkeyboard (qt6Packages.qtvirtualkeyboard)
-- qt6.qtwebchannel (qt6Packages.qtwebchannel)
-- qt6.qtwebsockets (qt6Packages.qtwebsockets)
-- qt6Packages.poppler
-- qt6Packages.quazip
-- unixODBCDrivers.mariadb
-- unixODBCDrivers.psql
-- unixODBCDrivers.sqlite
+nit: "etermines"
