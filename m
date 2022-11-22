@@ -1,30 +1,31 @@
 From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] maintainers: add mindavi to mobile team
-Date: Tue, 22 Nov 2022 09:35:42 +0000
-Message-ID: <202325.patch.9c6d867794a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] squeekboard: add mobile team as maintainer
+Date: Tue, 22 Nov 2022 09:35:43 +0000
+Message-ID: <202325.patch.f691ff2c130f@nixpkgs.nixlore.dev>
 In-Reply-To: <202325@nixpkgs.nixlore.dev>
 References: <202325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202325/commits/9c6d867794a81afd09f79d09cd7c59034d73e2db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202325/commits/f691ff2c130f92a9719d811a806e60d53a5d08a0
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/accessibility/squeekboard/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 3550639e11a0..5f16ac8f9af2 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -467,6 +467,7 @@ with lib.maintainers; {
- 
-   mobile = {
-     members = [
-+      mindavi
-       samueldr
-       tomfitzhenry
-     ];
+diff --git a/pkgs/applications/accessibility/squeekboard/default.nix b/pkgs/applications/accessibility/squeekboard/default.nix
+index 9cb084a6182b..9e22a2354652 100644
+--- a/pkgs/applications/accessibility/squeekboard/default.nix
++++ b/pkgs/applications/accessibility/squeekboard/default.nix
+@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
+     description = "A virtual keyboard supporting Wayland";
+     homepage = "https://source.puri.sm/Librem5/squeekboard";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ artturin tomfitzhenry ];
++    maintainers = with maintainers; [ artturin ] ++ teams.mobile.members;
+     platforms = platforms.linux;
+   };
+ }
