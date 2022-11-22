@@ -1,41 +1,101 @@
-From: "thyol" <thyol@users.noreply.github.com>
+From: "thyol" <thyol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] muscle: 3.8.31 -> 5.1.0
-Date: Tue, 22 Nov 2022 19:16:42 +0000
-Message-ID: <202395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] muscle: 3.8.31 -> 5.1.0
+Date: Tue, 22 Nov 2022 19:16:43 +0000
+Message-ID: <202395.patch.d7c8595f6229@nixpkgs.nixlore.dev>
+In-Reply-To: <202395@nixpkgs.nixlore.dev>
+References: <202395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202395/commits/d7c8595f622939bdbd70e1aaf3989cdb21f3d764
 X-GitHub-Login: thyol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update muscle to the latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202395
-base-commit: 268494f68fa65efa7af8b0faaca741206409d27f
+ .../science/biology/muscle/default.nix        | 35 +++++++------------
+ .../muscle/muscle-3.8.31-no-static.patch      | 21 -----------
+ 2 files changed, 13 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/applications/science/biology/muscle/muscle-3.8.31-no-static.patch
+
+diff --git a/pkgs/applications/science/biology/muscle/default.nix b/pkgs/applications/science/biology/muscle/default.nix
+index 54ff58cce717..5d83358b0013 100644
+--- a/pkgs/applications/science/biology/muscle/default.nix
++++ b/pkgs/applications/science/biology/muscle/default.nix
+@@ -1,36 +1,27 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+-  _name   = "muscle";
+-  name    = "${_name}-${version}";
+-  version = "3.8.31";
++  name   = "muscle";
++  version = "5.1.0";
+ 
+-  src = fetchurl {
+-    url = "https://www.drive5.com/muscle/downloads${version}/${_name}${version}_src.tar.gz";
+-    sha256 = "1b89z0x7h098g99g00nqadgjnb2r5wpi9s11b7ddffqkh9m9dia3";
+-  };
+ 
+-  patches = [
+-    ./muscle-3.8.31-no-static.patch
+-  ];
++  src = fetchFromGitHub {
++    owner = "rcedgar";
++    repo = "${name}";
++    rev = "${version}";
++    hash = "sha256-NpnJziZXga/T5OavUt3nQ5np8kJ9CFcSmwyg4m6IJsk=";
++  };
+ 
+-  preBuild = ''
+-    cd ./src/
+-    patchShebangs mk
+-  '';
++  sourceRoot = "source/src";
+ 
+   installPhase = ''
+-    install -vD muscle $out/bin/muscle
++    install -m755 -D Linux/muscle $out/bin/muscle
+   '';
+ 
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64);
+-    description = "A multiple sequence alignment method with reduced time and space complexity";
+-    license     = licenses.publicDomain;
++    description = "Multiple sequence alignment with top benchmark scores scalable to thousands of sequences";
++    license     = licenses.gpl3Plus;
+     homepage    = "https://www.drive5.com/muscle/";
+     maintainers = [ maintainers.unode ];
+-    # NOTE: Supposed to be compatible with darwin/intel & PPC but currently fails.
+-    # Anyone with access to these platforms is welcome to give it a try
+-    platforms   = lib.platforms.linux;
+   };
+ }
+diff --git a/pkgs/applications/science/biology/muscle/muscle-3.8.31-no-static.patch b/pkgs/applications/science/biology/muscle/muscle-3.8.31-no-static.patch
+deleted file mode 100644
+index 7f4b2129518d..000000000000
+--- a/pkgs/applications/science/biology/muscle/muscle-3.8.31-no-static.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+---- a/src/mk	2010-05-02 01:15:42.000000000 +0200
+-+++ b/src/mk	2018-01-27 17:07:23.539092748 +0100
+-@@ -5,14 +5,14 @@
+- rm -f *.o muscle.make.stdout.txt muscle.make.stderr.txt
+- for CPPName in $CPPNames
+- do
+--  echo $CPPName >> /dev/tty
+-+  echo $CPPName
+-   g++ $ENV_GCC_OPTS -c -O3 -msse2 -mfpmath=sse -D_FILE_OFFSET_BITS=64 -DNDEBUG=1 $CPPName.cpp -o $CPPName.o  >> muscle.make.stdout.txt 2>> muscle.make.stderr.txt
+- done
+- 
+- LINK_OPTS=
+--if [ `uname -s` == Linux ] ; then
+--    LINK_OPTS=-static
+--fi
+-+#if [ `uname -s` == Linux ] ; then
+-+#    LINK_OPTS=-static
+-+#fi
+- g++ $LINK_OPTS $ENV_LINK_OPTS -g -o muscle $ObjNames  >> muscle.make.stdout.txt 2>> muscle.make.stderr.txt
+- tail muscle.make.stderr.txt
+- 
