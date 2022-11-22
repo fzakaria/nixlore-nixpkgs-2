@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.phylogenetics: run full test suite
-Date: Tue, 22 Nov 2022 09:02:45 +0000
-Message-ID: <202248.merged.1669107765@nixpkgs.nixlore.dev>
-In-Reply-To: <202248@nixpkgs.nixlore.dev>
-References: <202248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-22.11] bundler: 2.3.25 -> 2.3.26
+Date: Tue, 22 Nov 2022 09:02:48 +0000
+Message-ID: <202317.r1189635740@nixpkgs.nixlore.dev>
+In-Reply-To: <202317@nixpkgs.nixlore.dev>
+References: <202317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202248
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202317#pullrequestreview-1189635740
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 287131c409bcb8fb53c401ed028815c3e20b6b39.
+Approved.
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
