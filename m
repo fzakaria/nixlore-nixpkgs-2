@@ -1,43 +1,19 @@
-From: "jkozak" <jkozak@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bun fails at startup
-Date: Tue, 22 Nov 2022 10:25:08 +0000
-Message-ID: <202331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: don't force SSE 4.2 on x86
+Date: Tue, 22 Nov 2022 10:25:38 +0000
+Message-ID: <202252.c1323434242@nixpkgs.nixlore.dev>
+In-Reply-To: <202252@nixpkgs.nixlore.dev>
+References: <202252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202331
-X-GitHub-Login: jkozak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202252#issuecomment-1323434242
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-bun fails at startup
+> How about making this configurable instead assuming there is a real performance benefit from forcing SSE 4.2 on supported systems.
 
-### Steps To Reproduce
-```console
-$ nix-shell -p bun
+Right, thinking about this more, it seems the best way is to force SSE 4.2 on platforms where `stdenv.hostPlatform.sse4_2Support` is set with the possibility to override this setting.
 
-[nix-shell:~]$ bun
-Illegal instruction (core dumped)
-```
-### Expected behavior
-bun starts
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.79, NixOS, 22.05 (Quokka), 22.05.4274.cf63ade6f74`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(jk): `""`
- - channels(root): `"nixos-22.05, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/202331
+Done in de6c1202d079b110412b5194997d15395ddf52f9
