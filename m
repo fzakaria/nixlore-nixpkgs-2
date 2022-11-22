@@ -1,17 +1,29 @@
 From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_martin:_0.5.0_=E2=86=92_0.6.1?=
-Date: Tue, 22 Nov 2022 11:35:37 +0000
-Message-ID: <202221.r1189884833@nixpkgs.nixlore.dev>
-In-Reply-To: <202221@nixpkgs.nixlore.dev>
-References: <202221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nap: init at 0.1.1
+Date: Tue, 22 Nov 2022 11:40:52 +0000
+Message-ID: <202261.rc1029224549@nixpkgs.nixlore.dev>
+In-Reply-To: <202261.rc1029118727@nixpkgs.nixlore.dev>
+References: <202261@nixpkgs.nixlore.dev> <202261.rc1029118727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202221#pullrequestreview-1189884833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202261#discussion_r1029224549
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/nap/default.nix b/pkgs/development/tools/nap/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  excludedPackages = ".nap";
+> +
+> +  meta = {
+> +    description = "Code snippets in your terminal 🛌";
+> +    homepage = "https://github.com/maaslalani/nap";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ "phdcybersec" "maaslalani" ];
 
-Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
+> Alright will do. Sorry, this my first experience packaging software for Nix.
+
+No worries!
