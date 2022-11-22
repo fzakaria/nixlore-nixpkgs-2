@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pkg-config: set pkg-config-rs-compatible env vars
-Date: Tue, 22 Nov 2022 09:30:26 +0000
-Message-ID: <196333.rc1029080989@nixpkgs.nixlore.dev>
+Date: Tue, 22 Nov 2022 13:05:59 +0000
+Message-ID: <196333.rc1029303760@nixpkgs.nixlore.dev>
 In-Reply-To: <196333.rc996622891@nixpkgs.nixlore.dev>
 References: <196333@nixpkgs.nixlore.dev> <196333.rc996622891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196333#discussion_r1029080989
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196333#discussion_r1029303760
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +# [1]: https://github.com/rust-lang/pkg-config-rs/issues/53
 > +export PKG_CONFIG_@rustTarget@=@targetPrefix@@baseBinName@
 
-And having a separate setup hook just for this (`cargoPkgConfigSetupHook`?) would mean broken cross packages forever, because since it would only be required for cross, nobody would ever remember to apply it.
+If we did this, would we want to put this same logic sort of in bintools-wrapper and cc-wrapper too?
