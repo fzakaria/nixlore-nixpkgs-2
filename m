@@ -1,66 +1,132 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] enumer: init at 1.5.7
-Date: Tue, 22 Nov 2022 00:19:07 +0000
-Message-ID: <202273.patch.4afabbeb8ad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] evcc: init at 0.107.1
+Date: Tue, 22 Nov 2022 00:19:08 +0000
+Message-ID: <202273.patch.19baff37e0c2@nixpkgs.nixlore.dev>
 In-Reply-To: <202273@nixpkgs.nixlore.dev>
 References: <202273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202273/commits/4afabbeb8ad24e672a1e41c1fde083fbbc43bfba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202273/commits/19baff37e0c2e699ffd000bfe49bdd039a1011e1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45c65058c03ff13f9e242be565a8222f16c70969)
+(cherry picked from commit cc8681b2c718472614196b0424cdc47761c5d5a0)
 ---
- pkgs/tools/misc/enumer/default.nix | 26 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/tools/misc/enumer/default.nix
+ pkgs/servers/home-automation/evcc/default.nix | 92 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/servers/home-automation/evcc/default.nix
 
-diff --git a/pkgs/tools/misc/enumer/default.nix b/pkgs/tools/misc/enumer/default.nix
+diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
 new file mode 100644
-index 000000000000..c7e7818d09ef
+index 000000000000..feb0180cc4cb
 --- /dev/null
-+++ b/pkgs/tools/misc/enumer/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/servers/home-automation/evcc/default.nix
+@@ -0,0 +1,92 @@
 +{ lib
-+, stdenv
-+, fetchFromGitHub
 +, buildGoModule
++, fetchFromGitHub
++, fetchNpmDeps
++, cacert
++, go
++, git
++, enumer
++, mockgen
++, nodejs
++, npmHooks
++, nix-update-script
++, stdenv
 +}:
 +
 +buildGoModule rec {
-+  pname = "enumer";
-+  version = "1.5.7";
++  pname = "evcc";
++  version = "0.107.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "dmarkham";
-+    repo = "enumer";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-2fVWrrWOiCtg7I3Lul2PgQ2u/qDEDioPSB61Tp0rfEo=";
++    owner = "evcc-io";
++    repo = pname;
++    rev = version;
++    hash = "sha256-Yu7ebZ6WkLpdvmg7H9A1Sveyu9SRuQ+78gFrCZrYhCU=";
 +  };
 +
-+  vendorSha256 = "sha256-BmFv0ytRnjaB7z7Gb+38Fw2ObagnaFMnMhlejhaGxsk=";
++  vendorHash = "sha256-10W1BNHcdP77m7lJ/mc+jQeUigoUid3K0wI4bUm5y+s=";
++
++  npmDeps = fetchNpmDeps {
++    inherit src;
++    hash = "sha256-+l5LuxJAjrTvOL5XEQ4OIktdupSpn6IqrNX5x4MRmNw=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    npmHooks.npmConfigHook
++  ];
++
++  overrideModAttrs = _: {
++    nativeBuildInputs = [
++      enumer
++      go
++      git
++      cacert
++      mockgen
++    ];
++
++    preBuild = ''
++      make assets
++    '';
++  };
++
++  tags = [
++    "release"
++  ];
++
++  ldflags = [
++    "-X github.com/evcc-io/evcc/server.Version=${version}"
++    "-X github.com/evcc-io/evcc/server.Commit=${src.rev}"
++    "-s"
++    "-w"
++  ];
++
++  npmInstallFlags = [
++    "--legacy-peer-deps"
++  ];
++
++  preBuild = ''
++    make ui
++  '';
++
++  doCheck = !stdenv.isDarwin; # tries to bind to local network, doesn't work in darwin sandbox
++
++  preCheck = ''
++    # requires network access
++    rm meter/template_test.go
++  '';
++
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = pname;
++    };
++  };
 +
 +  meta = with lib; {
-+    description = "Go tool to auto generate methods for enums";
-+    homepage = "https://github.com/dmarkham/enumer";
-+    license = licenses.bsd2;
++    description = "EV Charge Controller";
++    homepage = "https://evcc.io";
++    changelog = "https://github.com/andig/evcc/releases/tag/${version}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9520f6c98ad9..56d641b3904b 100644
+index 56d641b3904b..f8aeb372c76f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -480,6 +480,8 @@ with pkgs;
+@@ -6450,6 +6450,8 @@ with pkgs;
  
-   efficient-compression-tool = callPackage ../tools/compression/efficient-compression-tool { };
+   ettercap = callPackage ../applications/networking/sniffers/ettercap { };
  
-+  enumer = callPackage ../tools/misc/enumer { };
++  evcc = callPackage ../servers/home-automation/evcc { };
 +
-   evans = callPackage ../development/tools/evans { };
+   eventstat = callPackage ../os-specific/linux/eventstat { };
  
-   expressvpn = callPackage ../applications/networking/expressvpn { };
+   evillimiter = python3Packages.callPackage ../tools/networking/evillimiter { };
