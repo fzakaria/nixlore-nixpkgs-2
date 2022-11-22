@@ -1,30 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.xknx: add changelog to meta
-Date: Tue, 22 Nov 2022 20:58:03 +0000
-Message-ID: <202418.patch.76d23c8a5f6e@nixpkgs.nixlore.dev>
-In-Reply-To: <202418@nixpkgs.nixlore.dev>
-References: <202418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnvme: fix cross compiling
+Date: Tue, 22 Nov 2022 20:59:41 +0000
+Message-ID: <202069.r1190765385@nixpkgs.nixlore.dev>
+In-Reply-To: <202069@nixpkgs.nixlore.dev>
+References: <202069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202418/commits/76d23c8a5f6edfe673532a72d4b69dc495a4540e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202069#pullrequestreview-1190765385
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xknx/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index 7a950df3af24..7b22508e2a20 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -52,6 +52,7 @@ buildPythonPackage rec {
-       packets. It provides support for KNX/IP routing and tunneling devices.
-     '';
-     homepage = "https://github.com/XKNX/xknx";
-+    changelog = "https://github.com/XKNX/xknx/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-     platforms = platforms.linux;
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
