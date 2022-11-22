@@ -1,24 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teamviewer: 15.29.7 -> 15.35.7
-Date: Tue, 22 Nov 2022 13:20:37 +0000
-Message-ID: <202323.rc1029318793@nixpkgs.nixlore.dev>
-In-Reply-To: <202323.patch.b3000f661be5@nixpkgs.nixlore.dev>
-References: <202323@nixpkgs.nixlore.dev> <202323.patch.b3000f661be5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_p11: fix by pinning libp11 to openssl_1_1 as well
+Date: Tue, 22 Nov 2022 13:21:28 +0000
+Message-ID: <202345.rc1029319733@nixpkgs.nixlore.dev>
+In-Reply-To: <202345.patch.6cb5f7bb7e34@nixpkgs.nixlore.dev>
+References: <202345@nixpkgs.nixlore.dev> <202345.patch.6cb5f7bb7e34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202323#discussion_r1029318793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202345#discussion_r1029319733
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-> @@ -21,19 +39,36 @@ mkDerivation rec {
->    '';
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25621,6 +25623,7 @@ with pkgs;
+>    pam_mysql = callPackage ../os-specific/linux/pam_mysql { };
 >  
->    nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapQtAppsHook ];
-> -  buildInputs = [ dbus getconf qtbase qtwebkit qtwebengine qtx11extras libX11 ];
-> -  propagatedBuildInputs = [ qtquickcontrols ];
-> +  buildInputs = [ dbus getconf qtbase qtwebengine qtx11extras libX11 icu63 ];
+>    pam_p11 = callPackage ../os-specific/linux/pam_p11 {
+> +    # needs to match libp11
 
-Are those being picked up by autopatchelfHook? If they are only used for LD_LIBRARY_PATH then this is a noop.
+Not sure if it is worth it to put openssl into passthru of libp11 and use it from there.
