@@ -1,47 +1,22 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "lib/trivial: fix 'error: cannot decode virtual path '/nix/store/virtual0000000000000000000000005-source''"
-Date: Tue, 22 Nov 2022 17:55:35 +0000
-Message-ID: <202375.patch.e7dac8092908@nixpkgs.nixlore.dev>
-In-Reply-To: <202375@nixpkgs.nixlore.dev>
-References: <202375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: 2022.10.14.1 -> 2022.11.14
+Date: Tue, 22 Nov 2022 17:56:23 +0000
+Message-ID: <202265.c1324048876@nixpkgs.nixlore.dev>
+In-Reply-To: <202265@nixpkgs.nixlore.dev>
+References: <202265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202375/commits/e7dac8092908e1129711fa8ac4511919172ef341
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202265#issuecomment-1324048876
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit b67ee6e861903abb04e9024d605dfc7b00922633.
-
-https://github.com/NixOS/nixpkgs/issues/202244
-
-error: a string that refers to a store path cannot be appended to a path, at /etc/nixos/nix/nixos-unstable/lib/sources.nix:193:30
-
-appears to happen when there's a nixpkgs git submodule
-
-> So one of the things that is different for a git submodule is that the .git folder isn't a folder, it's a textfile that contains (in my case) this:
-
-> $ cat nix/nixos-unstable/.git
-> gitdir: ../../.git/modules/nixpkgs
-
-(cherry picked from commit f0e298c00272d745fba42be2c6e782cd2aa64444)
----
- lib/trivial.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index 142ed32c9e5a..0e02660d6b35 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -213,8 +213,8 @@ rec {
-     # Default value to return if revision can not be determined
-     default:
-     let
--      revisionFile = ./.. + "/.git-revision";
--      gitRepo      = ./.. + "/.git";
-+      revisionFile = "${toString ./..}/.git-revision";
-+      gitRepo      = "${toString ./..}/.git";
-     in if lib.pathIsGitRepo gitRepo
-        then lib.commitIdFromGitRepo gitRepo
-        else if lib.pathExists revisionFile then lib.fileContents revisionFile
+Alright, I can say that now the package can be given a look at. I need help with these things:
+- The `vulkan-cli` package works as a library, but it doesn't work at all as an application. The main post says the problems I had making it work.
+  - If it can't be made to work, then a dirty solution would be to not put it in `all-packages.nix`
+- ~The FHS packages are copied from Heroic, and there is probably stuff that can be removed.~
+  - Also, I'm making a separate FHS derivation for both `bottles` and `bottles-cli`. There is probably a better way to do it.
+- The Steam Runtime option needs testing.
+  - Maybe the checkbox could be forcefully disabled.
+- Bottles shows a toggle for vkBasalt even if it's not installed in the environment (and due to being a Vulkan validation layer, just being in the path isn't enough). I have no idea how to solve it (maybe edit the text that describes the option, as a last resort?).
