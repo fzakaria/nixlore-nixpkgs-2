@@ -1,15 +1,22 @@
-From: "CardboardTurkey" <CardboardTurkey@users.noreply.github.com>
+From: "quark-zju" <quark-zju@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordzy-cursor-theme: 0.1.0 -> 0.6.0
-Date: Tue, 22 Nov 2022 17:30:09 +0000
-Message-ID: <201791.closed.1669138209@nixpkgs.nixlore.dev>
-In-Reply-To: <201791@nixpkgs.nixlore.dev>
-References: <201791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sapling: init at 0.1.20221118-210929-cfbb68aa
+Date: Tue, 22 Nov 2022 17:49:53 +0000
+Message-ID: <201798.c1324041398@nixpkgs.nixlore.dev>
+In-Reply-To: <201798@nixpkgs.nixlore.dev>
+References: <201798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201791
-X-GitHub-Login: CardboardTurkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201798#issuecomment-1324041398
+X-GitHub-Login: quark-zju
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi, author of the Python dependencies in Sapling's setup.py here. I can provide some context about the current implementation:
+- Internal build environment does not have pip, or Internal network access to pypi.org. The logic needs to work both internally and externally.
+- On Windows, we want to zip all (pure) dependencies to `pythonXY.zip`. We found that importing from many small files is slower than importing from a single zip on Windows. This might require some "low-level" access to the dependencies. 
+- There are generated dependencies. For example, generate edenfs Thrift types in Python. This is not used in the current release of Sapling though.
+
+I'm not an expert in the Python dependency management world and haven't fully explored choices like poetry and others. If there is a format to declare the dependencies (requirements.txt?) more formally, I think we can support that.
+
+Note we also have native dependencies. I wonder if something like a check-in `default.nix` in Sapling with `buildInputs` specifying nix dependencies would be helpful. If this sounds good then PRs are welcome. While I don't feel confident writing the initial `.nix`, I think we can probably maintain it and use a GitHub workflow keeping it build (if the build is not fragile).
