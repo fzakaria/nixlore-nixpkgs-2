@@ -1,40 +1,121 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmer: 2.3.0 -> 3.0.1
-Date: Tue, 22 Nov 2022 12:09:47 +0000
-Message-ID: <202340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmer: 2.3.0 -> 3.0.1
+Date: Tue, 22 Nov 2022 12:09:48 +0000
+Message-ID: <202340.patch.b79697e89b8a@nixpkgs.nixlore.dev>
+In-Reply-To: <202340@nixpkgs.nixlore.dev>
+References: <202340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202340/commits/b79697e89b8aeda548ecf5865c42b5488ceb650b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-wasmer allows selecting backend at runtime, we can enable all available ones for respective platforms.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202340
-base-commit: d08a22c7ce80d38547da3b832d19ffe4aee3ba04
+ .../interpreters/wasmer/default.nix           | 57 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  5 +-
+ 2 files changed, 41 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
+index b0ab011d38d2..d285a148b3d7 100644
+--- a/pkgs/development/interpreters/wasmer/default.nix
++++ b/pkgs/development/interpreters/wasmer/default.nix
+@@ -2,44 +2,61 @@
+ , lib
+ , rustPlatform
+ , fetchFromGitHub
+-, cmake
+ , llvmPackages
+-, pkg-config
++, libffi
++, libxml2
++, CoreFoundation
++, SystemConfiguration
++, Security
++, withLLVM ? !stdenv.isDarwin
++, withSinglepass ? !(stdenv.isDarwin && stdenv.isx86_64)
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmer";
+-  version = "2.3.0";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wasmerio";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-25wWgMNybbsEf/1xmm+8BPcjx8CSW9ZBzxGKT/DbBXw=";
+-    fetchSubmodules = true;
++    rev = "v${version}";
++    sha256 = "sha256-os1TvqDTn+WJjX0fREFlNsd8bASdnOOvnCyAkplTVrA=";
+   };
+ 
+-  cargoSha256 = "sha256-tswsbijNN5UcSZovVmy66yehcEOpQDGMdRgR/1mkuE8=";
++  cargoSha256 = "sha256-zfGtRoCpTKomsq3xjfMC1VWUGbpb/qjdWNZ8pgwZfMQ=";
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [ rustPlatform.bindgenHook ];
+ 
+-  # cranelift+jit works everywhere, see:
+-  # https://github.com/wasmerio/wasmer/blob/master/Makefile#L22
+-  buildFeatures = [ "cranelift" "jit" ];
+-  cargoBuildFlags = [
+-    # must target manifest and desired output bin, otherwise output is empty
+-    "--manifest-path" "lib/cli/Cargo.toml"
+-    "--bin" "wasmer"
++  buildInputs = lib.optionals withLLVM [
++    llvmPackages.llvm
++    libffi
++    libxml2
++  ] ++ lib.optionals stdenv.isDarwin [
++    CoreFoundation
++    SystemConfiguration
++    Security
+   ];
+ 
+-  # Can't use test-jit:
+-  # error: Package `wasmer-workspace v2.3.0 (/build/source)` does not have the feature `test-jit`
+-  checkFeatures = [ "test-cranelift" ];
++  LLVM_SYS_120_PREFIX = lib.optionalString withLLVM llvmPackages.llvm.dev;
+ 
+-  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
++  # check references to `compiler_features` in Makefile on update
++  buildFeatures = checkFeatures ++ [
++    "webc_runner"
++  ];
++
++  checkFeatures = [
++    "cranelift"
++    "wasmer-artifact-create"
++    "static-artifact-create"
++    "wasmer-artifact-load"
++    "static-artifact-load"
++  ]
++  ++ lib.optional withLLVM "llvm"
++  ++ lib.optional withSinglepass "singlepass";
++
++  cargoBuildFlags = [ "--manifest-path" "lib/cli/Cargo.toml" "--bin" "wasmer" ];
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "The Universal WebAssembly Runtime";
+     longDescription = ''
+       Wasmer is a standalone WebAssembly runtime for running WebAssembly outside
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aa4255b0fa7a..922fe7fe701c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37506,7 +37506,10 @@ with pkgs;
+ 
+   wacomtablet = libsForQt5.callPackage ../tools/misc/wacomtablet { };
+ 
+-  wasmer = callPackage ../development/interpreters/wasmer { };
++  wasmer = callPackage ../development/interpreters/wasmer {
++    llvmPackages = llvmPackages_12;
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation SystemConfiguration Security;
++  };
+ 
+   yabasic = callPackage ../development/interpreters/yabasic { };
+ 
