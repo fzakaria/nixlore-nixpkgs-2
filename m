@@ -1,23 +1,33 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: build pgtk variant with full image support
-Date: Tue, 22 Nov 2022 07:10:24 +0000
-Message-ID: <201182.rc1028945077@nixpkgs.nixlore.dev>
-In-Reply-To: <201182.rc1028856597@nixpkgs.nixlore.dev>
-References: <201182@nixpkgs.nixlore.dev> <201182.rc1028856597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usql: 0.12.13 -> 0.13.1
+Date: Tue, 22 Nov 2022 08:01:20 +0000
+Message-ID: <201240.rc1028983795@nixpkgs.nixlore.dev>
+In-Reply-To: <201240.rc1028559375@nixpkgs.nixlore.dev>
+References: <201240@nixpkgs.nixlore.dev> <201240.rc1028559375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201182#discussion_r1028945077
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201240#discussion_r1028983795
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-> @@ -178,6 +179,8 @@ let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation
->        then [ "--disable-ns-self-contained" ]
->      else if withX
->        then [ "--with-x-toolkit=${toolkit}" "--with-xft" "--with-cairo" ]
-> +    else if withPgtk
-> +      then [ "--with-pgtk" "--with-cairo" ]
+> diff --git a/pkgs/applications/misc/usql/default.nix b/pkgs/applications/misc/usql/default.nix
+> @@ -1,32 +1,44 @@
+> [...]
+>  
+> -buildGoModule rec {
+> +let
+> +  vendorHash =
+> +    if stdenv.isDarwin then
+> +      "sha256-aq2RtuYSNh7wc7rtEKxUv8FvWyTlxKF8/tvgxPVjbe4="
+> +    else
+> +      "sha256-9fAdfPqsIFFdfH6dBD/xSb8wmAszwxKxS7ovsHAR0cY=";
 
-Just to be clear the rest of the change is to avoid the final `else` that's meant for pure terminal Emacs and will add `--with-png=no --with-jpeg=no` and so on.
+Hello @SuperSandro2000
+
+Indeed, looks like enabling useProxyVendor is a resolution.
+
+I also rebased against master and squashed my commits.
+
+Thanks for the review!
