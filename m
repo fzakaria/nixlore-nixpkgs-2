@@ -1,75 +1,184 @@
-From: "=" <ido.samuelson@gmail.com>
+From: "SnIcK" <ido.samuelson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Added snick as maintainer for indilib
-Date: Wed, 23 Nov 2022 19:22:52 +0000
-Message-ID: <202581.patch.48520ea49279@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] added support for aarch64
+Date: Wed, 23 Nov 2022 19:22:53 +0000
+Message-ID: <202581.patch.5c97adb328d4@nixpkgs.nixlore.dev>
 In-Reply-To: <202581@nixpkgs.nixlore.dev>
 References: <202581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202581/commits/48520ea49279825513ce5d3d34781ba6b7a332b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202581/commits/5c97adb328d4b31102096df1b7a44b7a1f0b524f
 X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix                             | 6 ++++++
- .../libraries/science/astronomy/indilib/default.nix         | 2 +-
- .../libraries/science/astronomy/indilib/indi-3rdparty.nix   | 2 +-
- .../libraries/science/astronomy/indilib/indi-firmware.nix   | 2 +-
- 4 files changed, 9 insertions(+), 3 deletions(-)
+ .../science/astronomy/indilib/default.nix     |  6 +++-
+ .../astronomy/indilib/indi-3rdparty.nix       | 26 +++++++++++++++--
+ .../astronomy/indilib/indi-firmware.nix       | 29 +++++++++++++++++--
+ .../science/astronomy/indilib/indi-full.nix   |  3 +-
+ 4 files changed, 55 insertions(+), 9 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 99907a6877f8..d06f93d0557d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15802,4 +15802,10 @@
-     github = "wuyoli";
-     githubId = 104238274;
-   };
-+  snick = {
-+    name = "Ido Samuelson";
-+    email = "ido.samuelson@gmail.com";
-+    github = "realsnick";
-+    githubId = 1440852;
-+  };
- }
 diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
-index 194a9a0c15cf..af1406cb1720 100644
+index af1406cb1720..40a215ac4074 100644
 --- a/pkgs/development/libraries/science/astronomy/indilib/default.nix
 +++ b/pkgs/development/libraries/science/astronomy/indilib/default.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
-     description = "Implementation of the INDI protocol for POSIX operating systems";
+@@ -4,6 +4,8 @@
+ , cmake
+ , cfitsio
+ , libusb1
++, systemd
++, pkg-config
+ , zlib
+ , boost
+ , libev
+@@ -34,6 +36,8 @@ stdenv.mkDerivation rec {
+     cfitsio
+     libev
+     libusb1
++    systemd
++    pkg-config
+     zlib
+     boost
+     libnova
+@@ -53,6 +57,6 @@ stdenv.mkDerivation rec {
      changelog = "https://github.com/indilib/indi/releases/tag/v${version}";
      license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ hjones2199 ];
-+    maintainers = with maintainers; [ hjones2199 snick ];
-     platforms = platforms.linux;
+     maintainers = with maintainers; [ hjones2199 snick ];
+-    platforms = platforms.linux;
++    platforms = platforms.all;
    };
  }
 diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-index c4faadd2a5eb..99605475891d 100644
+index 99605475891d..6484cc16a186 100644
 --- a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
 +++ b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation rec {
-     description = "Third party drivers for the INDI astronomical software suite";
+@@ -3,8 +3,11 @@
+ , cmake
+ , cfitsio
+ , libusb1
++, systemd
+ , zlib
+ , boost
++, pkg-config
++, limesuite
+ , libnova
+ , curl
+ , libjpeg
+@@ -31,8 +34,25 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+-    indilib libnova curl cfitsio libusb1 zlib boost gsl gpsd
+-    libjpeg libgphoto2 libraw libftdi1 libdc1394 ffmpeg fftw
++    indilib
++    libnova
++    curl
++    cfitsio
++    libusb1
++    systemd
++    zlib
++    boost
++    pkg-config
++    limesuite
++    gsl
++    gpsd
++    libjpeg
++    libgphoto2
++    libraw
++    libftdi1
++    libdc1394
++    ffmpeg
++    fftw
+   ] ++ lib.optionals withFirmware [
+     firmware
+   ];
+@@ -74,6 +94,6 @@ stdenv.mkDerivation rec {
      changelog = "https://github.com/indilib/indi-3rdparty/releases/tag/v${version}";
      license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ hjones2199 ];
-+    maintainers = with maintainers; [ hjones2199 snick ];
-     platforms = platforms.linux;
+     maintainers = with maintainers; [ hjones2199 snick ];
+-    platforms = platforms.linux;
++    platforms = platforms.all;
    };
  }
 diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-firmware.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-firmware.nix
-index 660433c2dd59..9b3c30362bf0 100644
+index 9b3c30362bf0..73150c9335e0 100644
 --- a/pkgs/development/libraries/science/astronomy/indilib/indi-firmware.nix
 +++ b/pkgs/development/libraries/science/astronomy/indilib/indi-firmware.nix
-@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
-     description = "Third party firmware for the INDI astronomical software suite";
+@@ -3,6 +3,8 @@
+ , cmake
+ , cfitsio
+ , libusb1
++, pkg-config
++, systemd
+ , zlib
+ , boost
+ , libnova
+@@ -29,8 +31,24 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+-    indilib libnova curl cfitsio libusb1 zlib boost gsl gpsd
+-    libjpeg libgphoto2 libraw libftdi1 libdc1394 ffmpeg fftw
++    indilib
++    libnova
++    curl
++    cfitsio
++    libusb1
++    pkg-config
++    systemd
++    zlib
++    boost
++    gsl
++    gpsd
++    libjpeg
++    libgphoto2
++    libraw
++    libftdi1
++    libdc1394
++    ffmpeg
++    fftw
+   ];
+ 
+   cmakeFlags = [
+@@ -51,6 +69,11 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
++  preFixup = ''
++    # fix missing libudev
++    ln -s ${lib.getLib systemd}/lib/libudev.so.1 $out/lib/libudev.so.1
++  '';
++
+   postFixup = ''
+     rm $out/lib/udev/rules.d/99-fli.rules
+   '';
+@@ -61,6 +84,6 @@ stdenv.mkDerivation rec {
      changelog = "https://github.com/indilib/indi-3rdparty/releases/tag/v${version}";
      license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ hjones2199 ];
-+    maintainers = with maintainers; [ hjones2199 snick ];
-     platforms = platforms.linux;
+     maintainers = with maintainers; [ hjones2199 snick ];
+-    platforms = platforms.linux;
++    platforms = platforms.all;
    };
+ }
+diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
+index fae8b95cb28c..8f6b8470e87d 100644
+--- a/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
++++ b/pkgs/development/libraries/science/astronomy/indilib/indi-full.nix
+@@ -15,7 +15,7 @@ let
+   indi-3rdparty = callPackage ./indi-3rdparty.nix {
+     version = indi-version;
+     src = indi-3rdparty-src;
+-    withFirmware = stdenv.isx86_64;
++    withFirmware = stdenv.isx86_64 || stdenv.isAarch64;
+     firmware = indi-firmware;
+   };
+ in
+@@ -24,7 +24,6 @@ callPackage ./indi-with-drivers.nix {
+   version = indi-version;
+   extraDrivers = [
+     indi-3rdparty
+-  ] ++ lib.optionals stdenv.isx86_64 [
+     indi-firmware
+   ];
  }
