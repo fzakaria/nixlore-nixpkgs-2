@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobject-introspection: use overrideAttrs in the wrapper
-Date: Wed, 23 Nov 2022 18:53:38 +0000
-Message-ID: <202225.merged.1669229618@nixpkgs.nixlore.dev>
-In-Reply-To: <202225@nixpkgs.nixlore.dev>
-References: <202225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfitsio: 4.1.0 -> 4.2.0
+Date: Wed, 23 Nov 2022 19:02:47 +0000
+Message-ID: <202171.r1192153811@nixpkgs.nixlore.dev>
+In-Reply-To: <202171@nixpkgs.nixlore.dev>
+References: <202171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202225
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202171#pullrequestreview-1192153811
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cd0d6cb80b27e2c808efd8fa69809cccb2192459.
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 10.15, nixos x86_64 & aarch64-linux
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
