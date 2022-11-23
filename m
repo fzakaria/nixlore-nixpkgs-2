@@ -1,31 +1,58 @@
-From: "Winter" <winter@winter.cafe>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] doc/languages-frameworks/javascript: update deps hash in example
-Date: Wed, 23 Nov 2022 21:41:13 +0000
-Message-ID: <202599.patch.125bd1f0b55d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] prefetch-npm-deps: fix hash stability
+Date: Wed, 23 Nov 2022 21:41:14 +0000
+Message-ID: <202599.patch.b023946d2bbf@nixpkgs.nixlore.dev>
 In-Reply-To: <202599@nixpkgs.nixlore.dev>
 References: <202599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202599/commits/125bd1f0b55d6fbf43dcaef44d523aec0710d06e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202599/commits/b023946d2bbfe19e3b7ba6249ef48cd59f386949
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+GNU tar will apparently silently include mtime of files if --mtime is
+passed with an unrecognized date format. This led to hash instability
+from those mtimes and this fixes it to force all mtimes to epoch
+timestamp 0.
 ---
- doc/languages-frameworks/javascript.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/node/fetch-npm-deps/default.nix | 4 ++--
+ pkgs/build-support/node/fetch-npm-deps/src/main.rs | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index fa10747dacc4..2c27ef80cdcb 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -177,7 +177,7 @@ buildNpmPackage rec {
+diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
+index 7d5ea7cbfbe8..11d5cf328442 100644
+--- a/pkgs/build-support/node/fetch-npm-deps/default.nix
++++ b/pkgs/build-support/node/fetch-npm-deps/default.nix
+@@ -84,7 +84,7 @@
+             hash = "sha256-X9mCwPqV5yP0S2GonNvpYnLSLJMd/SUIked+hMRxDpA=";
+           };
  
-   patches = [ ./remove-prepack-script.patch ];
+-          hash = "sha256-5Mg7KDJLMM5e/7BCHGinGAnBRft2ySQzvKW06p3u/0o=";
++          hash = "sha256-tEdElWJ+KBTxBobzXBpPopQSwK2usGW/it1+yfbVzBw=";
+         };
  
--  npmDepsHash = "sha256-s8SpZY/1tKZVd3vt7sA9vsqHvEaNORQBMrSyhWpj048=";
-+  npmDepsHash = "sha256-tuEfyePwlOy2/mOPdXbqJskO6IowvAP4DWg8xSZwbJw=";
+         linkDependencies = makeTest {
+@@ -107,7 +107,7 @@
+             hash = "sha256-1fGNxYJi1I4cXK/jinNG+Y6tPEOhP3QAqWOBEQttS9E=";
+           };
  
-   NODE_OPTIONS = "--openssl-legacy-provider";
+-          hash = "sha256-8xF8F74nHwL9KPN2QLsxnfvsk0rNCKOZniYJQCD5u/I=";
++          hash = "sha256-+KA8/orSBJ4EhuSyQO8IKSxsN/FAsYU3lOzq+awuxNQ=";
+         };
+       };
  
+diff --git a/pkgs/build-support/node/fetch-npm-deps/src/main.rs b/pkgs/build-support/node/fetch-npm-deps/src/main.rs
+index cf9651d42d64..3d2204071a66 100644
+--- a/pkgs/build-support/node/fetch-npm-deps/src/main.rs
++++ b/pkgs/build-support/node/fetch-npm-deps/src/main.rs
+@@ -421,7 +421,7 @@ fn main() -> anyhow::Result<()> {
+                 data = Command::new("tar")
+                     .args([
+                         "--sort=name",
+-                        "--mtime=0",
++                        "--mtime=@0",
+                         "--owner=0",
+                         "--group=0",
+                         "--numeric-owner",
