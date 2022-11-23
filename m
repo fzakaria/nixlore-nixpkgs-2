@@ -1,74 +1,48 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] sourcehut.mansrht: 0.15.26 -> 0.16.0
-Date: Wed, 23 Nov 2022 23:02:06 +0000
-Message-ID: <202608.patch.57817fd0b584@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] sourcehut.metasrht: 0.61.3 -> 0.63.1
+Date: Wed, 23 Nov 2022 23:02:07 +0000
+Message-ID: <202608.patch.bce019e8b33b@nixpkgs.nixlore.dev>
 In-Reply-To: <202608@nixpkgs.nixlore.dev>
 References: <202608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202608/commits/57817fd0b58450175019e29f8cbfc8c30736c6f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202608/commits/bce019e8b33bdf19d4fbc31846ff450acb128a1a
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/sourcehut/man.nix      | 24 +++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/sourcehut/meta.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/man.nix b/pkgs/applications/version-management/sourcehut/man.nix
-index dadc508edd86..68201df011a0 100644
---- a/pkgs/applications/version-management/sourcehut/man.nix
-+++ b/pkgs/applications/version-management/sourcehut/man.nix
-@@ -4,29 +4,49 @@
- , srht
- , pygit2
- , python
-+, buildGoModule
-+, unzip
+diff --git a/pkgs/applications/version-management/sourcehut/meta.nix b/pkgs/applications/version-management/sourcehut/meta.nix
+index 205409bb4d94..b7bf10167cc4 100644
+--- a/pkgs/applications/version-management/sourcehut/meta.nix
++++ b/pkgs/applications/version-management/sourcehut/meta.nix
+@@ -19,13 +19,13 @@
+ , unzip
  }:
- 
- buildPythonPackage rec {
-   pname = "mansrht";
--  version = "0.15.26";
-+  version = "0.16.0";
+ let
+-  version = "0.61.3";
++  version = "0.63.1";
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "man.sr.ht";
+     repo = "meta.sr.ht";
      rev = version;
--    sha256 = "sha256-5xZH6DrTXMdWd26OGICp7lZ/QDjACIa7zNUJHB7jzGo=";
-+    sha256 = "sha256-QxM9WwqvWyqHfck+P+CMoQ2p+8ZdbO8KOJ9qa40nsWI=";
+-    hash = "sha256-wMcpdRSRvxYEV163mdTGOemk62gljua89SOtwe6qGXU=";
++    hash = "sha256-pcgUsxPvM+MFNEeCGmmmkvsyCNqsLH7jaVtPzMSiSNg=";
    };
  
-+  mansrht-api = buildGoModule ({
-+    inherit src version;
-+    pname = "mansrht-api";
-+    modRoot = "api";
-+    vendorSha256 = "sha256-K5EmZ4U+xItTR85+SCwhwg5KUGLkKHo9Nr2pkvmJpfo=";
-+  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
-+
-   propagatedBuildInputs = [
-     srht
-     pygit2
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace "all: api" ""
-+  '';
-+
-   preBuild = ''
-     export PKGVER=${version}
-     export SRHT_PATH=${srht}/${python.sitePackages}/srht
+   metasrht-api = buildGoModule ({
+@@ -67,7 +67,8 @@ buildPythonPackage rec {
    '';
  
-+  postInstall = ''
+   postInstall = ''
+-    mkdir -p $out/bin
 +    mkdir -p $out/bin $out/share/sql
-+    cp schema.sql $out/share/sql/man-schema.sql
-+    ln -s ${mansrht-api}/bin/api $out/bin/mansrht-api
-+  '';
-+
-   pythonImportsCheck = [ "mansrht" ];
++    cp schema.sql $out/share/sql/meta-schema.sql
+     ln -s ${metasrht-api}/bin/api $out/bin/metasrht-api
+   '';
  
-   meta = with lib; {
