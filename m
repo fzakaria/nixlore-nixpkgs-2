@@ -1,112 +1,47 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] nixos/sourcehut: fix hg service
+Subject: [PATCH 0/1] mongoc: 1.8.0 -> 1.23.1
 Date: Wed, 23 Nov 2022 23:02:17 +0000
-Message-ID: <202608.patch.d9de110079a5@nixpkgs.nixlore.dev>
-In-Reply-To: <202608@nixpkgs.nixlore.dev>
-References: <202608@nixpkgs.nixlore.dev>
+Message-ID: <202609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202608/commits/d9de110079a5a3ecefaa7969f1d688f30cf89425
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202609
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos/sourcehut: fix hg username
+###### Description of changes
 
-the hg service uses the dispatcher of the git service. Since the
-username displayed on the webpage is determined by the settings of the
-dispatcher, it needs access to the relevant config section.
+This change updates `mongo-c-driver` version to 1.23.1 from 1.8.0.
+
+Some tests (read `mongodl.py`) are disabled for the following reasons:
+- Need to disable sandbox during build
+- `mongodl.py` does not provide "support" for `NixOS`, the build fails in any case
+
+However, the script named above is not necessary to build `mongoc`, read [here](https://www.mongodb.com/community/forums/t/problem-downloading-crypt-shared-when-installing-the-mongodb-c-driver/189370)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../services/misc/sourcehut/default.nix       | 43 +++++++++++++------
- 1 file changed, 31 insertions(+), 12 deletions(-)
-
-diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index 4ec3b0052771..c0d5aa09a71b 100644
---- a/nixos/modules/services/misc/sourcehut/default.nix
-+++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -21,6 +21,11 @@ let
-     (filterAttrs (k: v: v != null)
-     (mapAttrs (section: v:
-       let srvMatch = builtins.match "^([a-z]*)\\.sr\\.ht(::.*)?$" section; in
-+      # the hg service uses the dispatcher of the git services,
-+      # so it needs access to the corresponding config section
-+      if srvMatch == [ "git" "::dispatch" ] && srv == "hg"
-+      then v
-+      else
-       if srvMatch == null # Include sections shared by all services
-       || head srvMatch == srv # Include sections for the service being configured
-       then v
-@@ -889,7 +894,7 @@ in
-               ''}:/usr/bin/hgsrht-keys"
-               "${pkgs.writeShellScript "hgsrht-shell-wrapper" ''
-                 set -e
--                cd /run/sourcehut/hgsrht/subdir
-+                cd /run/sourcehut/hgsrht
-                 set -x
-                 exec -a "$0" ${pkgs.sourcehut.hgsrht}/bin/hgsrht-shell "$@"
-               ''}:/usr/bin/hgsrht-shell"
-@@ -898,7 +903,7 @@ in
-               "${pkgs.writeShellScript "hgsrht-hook-changegroup" ''
-                 set -e
-                 test -e "''$PWD"/config.ini ||
--                ln -s /run/sourcehut/hgsrht/config.ini "''$PWD"/config.ini
-+                ${pkgs.coreutils}/bin/ln -s /run/sourcehut/hgsrht/config.ini "''$PWD"/config.ini
-                 set -x
-                 exec -a "$0" ${cfg.python}/bin/hgsrht-hook-changegroup "$@"
-               ''}:/usr/bin/hgsrht-hook-changegroup"
-@@ -1119,7 +1124,14 @@ in
-     (import ./service.nix "hg" (let
-       baseService = {
-         path = [ cfg.hg.package ];
--        serviceConfig.BindPaths = [ "${cfg.settings."hg.sr.ht".repos}:/var/lib/sourcehut/hgsrht/repos" ];
-+        serviceConfig.BindPaths = [
-+          "${cfg.settings."hg.sr.ht".repos}:/var/lib/sourcehut/hgsrht/repos"
-+          "${pkgs.writeText "hgsrht-hgrc"
-+            ''
-+            [extensions]
-+            hgext = ${pkgs.sourcehut.hgsrht}/lib/python3.10/site-packages/hgsrht/hgext
-+            ''}:/etc/mercurial/hgrc"
-+          ];
-       };
-       in {
-       inherit configIniOfService;
-@@ -1131,15 +1143,18 @@ in
-       apiConfig = {
-         path = [ cfg.hg.package ];
-       };
--      extraTimers.hgsrht-periodic = {
--        service = baseService;
--        timerConfig.OnCalendar = ["*:0/20"];
--      };
--      extraTimers.hgsrht-clonebundles = mkIf cfg.hg.cloneBundles {
--        service = baseService;
--        timerConfig.OnCalendar = ["daily"];
--        timerConfig.AccuracySec = "1h";
--      };
-+      extraTimers = {
-+        hgsrht-periodic = {
-+          service = baseService;
-+          timerConfig.OnCalendar = ["*:0/20"];
-+        };
-+      } // (if cfg.hg.cloneBundles then {
-+          hgsrht-clonebundles = {
-+            service = baseService;
-+            timerConfig.OnCalendar = ["daily"];
-+            timerConfig.AccuracySec = "1h";
-+          };
-+        } else {});
-       extraConfig = mkMerge [
-         {
-           users.users.${cfg.hg.user}.shell = pkgs.bash;
-@@ -1150,6 +1165,10 @@ in
-               mkDefault "${cfg.hg.user}:${cfg.hg.group}";
-           };
-           systemd.services.sshd = baseService;
-+          systemd.tmpfiles.rules =
-+            [ "D ${cfg.settings."hg.sr.ht".repos} 700 ${cfg.hg.user} ${cfg.hg.group} - - "
-+              "L+ /var/log/hgsrht-shell - - - - /dev/null"
-+            ];
-         }
-         (mkIf cfg.nginx.enable {
-           # Allow nginx access to repositories
+GitHub: https://github.com/NixOS/nixpkgs/pull/202609
+base-commit: 88238ce44abc74c45bf9c94975aad688353e1022
