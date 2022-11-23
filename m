@@ -1,77 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] nixos/release-small: build unoptimized nixpkgs
-Date: Wed, 23 Nov 2022 14:03:13 +0000
-Message-ID: <202526.patch.c11ecb6a0fd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] fixup! nixos/release-notes: mention default architecture bump
+Date: Wed, 23 Nov 2022 14:03:14 +0000
+Message-ID: <202526.patch.c7ae9f889502@nixpkgs.nixlore.dev>
 In-Reply-To: <202526@nixpkgs.nixlore.dev>
 References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526/commits/c11ecb6a0fd30d89b8a2deda9462d72d48a9d83e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526/commits/c7ae9f8895025305a00434fa5b3d53842291d5a6
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/release-small.nix | 41 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+ nixos/doc/manual/release-notes/rl-2305.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index deb428d1bec0..bb5b623a792b 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -25,6 +25,22 @@ let
-     nixpkgs = nixpkgsSrc;
-   }) [ "unstable" ];
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 9109a8b36422..6a29f2e5e520 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -8,7 +8,7 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-+  nixpkgs-unoptimised' = builtins.removeAttrs (import ../pkgs/top-level/release.nix {
-+    inherit supportedSystems;
-+    nixpkgs = nixpkgsSrc;
-+    # default value plus empty gcc.arch/gcc.tune
-+    nixpkgsArgs = {
-+      config = {
-+        allowUnfree = false;
-+        gcc = {
-+          arch = null;
-+          tune = null;
-+        };
-+        inHydra = true;
-+      };
-+    };
-+  }) [ "unstable" ];
-+
- in rec {
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-   nixos = {
-@@ -85,6 +101,31 @@ in rec {
-       vim;
-   };
+-- On x86 platforms nixpkgs is now build by default with the `x86_64-v2` microarchitecture level.
++- On x86 platforms nixpkgs is now built by default with the `x86_64-v2` microarchitecture level.
+   This means any x86 processor that does not support SSE4.2 and AES instructions is no longer supported by the precompiled binary cache.
  
-+  nixpkgs-unoptimised = {
-+    inherit (nixpkgs-unoptimised')
-+      apacheHttpd
-+      cmake
-+      cryptsetup
-+      emacs
-+      gettext
-+      git
-+      imagemagick
-+      jdk
-+      linux
-+      mariadb
-+      nginx
-+      nodejs
-+      openssh
-+      php
-+      postgresql
-+      python
-+      rsyslog
-+      stdenv
-+      subversion
-+      tarball
-+      vim;
-+  };
-+
-   tested = let
-     onSupported = x: map (system: "${x}.${system}") supportedSystems;
-     onSystems = systems: x: map (system: "${x}.${system}")
+ - Cinnamon has been updated to 5.6, see [the pull request](https://github.com/NixOS/nixpkgs/pull/201328#issue-1449910204) for what is changed.
