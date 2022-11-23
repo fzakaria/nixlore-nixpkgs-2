@@ -1,46 +1,15 @@
-From: "Paul-Henri Froidmont" <git.contact-57n2p@froidmont.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/patroni: only run tests on x86_64-linux
-Date: Wed, 23 Nov 2022 18:00:13 +0000
-Message-ID: <202567.patch.b8ffc572d27e@nixpkgs.nixlore.dev>
-In-Reply-To: <202567@nixpkgs.nixlore.dev>
-References: <202567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.griffe: 0.24.0 -> 0.24.1
+Date: Wed, 23 Nov 2022 18:02:27 +0000
+Message-ID: <202557.merged.1669226547@nixpkgs.nixlore.dev>
+In-Reply-To: <202557@nixpkgs.nixlore.dev>
+References: <202557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202567/commits/b8ffc572d27ec671366ef4937ed0f90b73638a42
-X-GitHub-Login: phfroidmont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202557
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-etcd doesn't support other architectures and refuses to start
----
- nixos/tests/all-tests.nix | 2 +-
- nixos/tests/patroni.nix   | 2 ++
- 2 files changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7b1006ba6015..1fa5b0b1c13d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -480,7 +480,7 @@ in {
-   pam-u2f = handleTest ./pam/pam-u2f.nix {};
-   pam-ussh = handleTest ./pam/pam-ussh.nix {};
-   pass-secret-service = handleTest ./pass-secret-service.nix {};
--  patroni = handleTest ./patroni.nix {};
-+  patroni = handleTestOn ["x86_64-linux"] ./patroni.nix {};
-   pantalaimon = handleTest ./matrix/pantalaimon.nix {};
-   pantheon = handleTest ./pantheon.nix {};
-   paperless = handleTest ./paperless.nix {};
-diff --git a/nixos/tests/patroni.nix b/nixos/tests/patroni.nix
-index f512fddcdbdd..1f15cd59677a 100644
---- a/nixos/tests/patroni.nix
-+++ b/nixos/tests/patroni.nix
-@@ -166,6 +166,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
- 
-       start_all()
- 
-+      etcd.wait_for_unit("etcd.service")
-+
-       with subtest("should bootstrap a new patroni cluster"):
-           wait_for_all_nodes_ready()
- 
+Merged into master as d46f639daf21905145529c3d070d017c8c227a30.
