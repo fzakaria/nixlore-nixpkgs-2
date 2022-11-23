@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] bootspec: add extension field, EFI enable option
+Subject: [PATCH 15/17] bootspec: add extension field, EFI enable option
 Date: Wed, 23 Nov 2022 10:58:29 +0000
-Message-ID: <202497.patch.9ef93fdb8555@nixpkgs.nixlore.dev>
-In-Reply-To: <202497@nixpkgs.nixlore.dev>
-References: <202497@nixpkgs.nixlore.dev>
+Message-ID: <202498.patch.9ef93fdb8555@nixpkgs.nixlore.dev>
+In-Reply-To: <202498@nixpkgs.nixlore.dev>
+References: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/9ef93fdb85556f011d6a744d15d45ded493e2594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498/commits/9ef93fdb85556f011d6a744d15d45ded493e2594
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
