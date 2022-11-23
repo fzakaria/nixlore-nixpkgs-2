@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests/prosody: fix test
-Date: Wed, 23 Nov 2022 11:11:47 +0000
-Message-ID: <202491.c1324891162@nixpkgs.nixlore.dev>
-In-Reply-To: <202491@nixpkgs.nixlore.dev>
-References: <202491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antimony: 2020-03-28 -> 2022-11-23
+Date: Wed, 23 Nov 2022 11:17:03 +0000
+Message-ID: <202495.merged.1669202223@nixpkgs.nixlore.dev>
+In-Reply-To: <202495@nixpkgs.nixlore.dev>
+References: <202495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202491#issuecomment-1324891162
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202495
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: slixmpp did not do any certificate validation up until a recent security update that may well have broken the test.
-
-#201252
+Merged into master as 1da6596c0f355c02861783ca7dbac80c91e2e6b9.
