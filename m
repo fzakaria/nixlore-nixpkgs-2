@@ -1,25 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/grub: can only be installed into an EFI partition mounted /boot
-Date: Wed, 23 Nov 2022 10:22:48 +0000
-Message-ID: <202036.c1324834157@nixpkgs.nixlore.dev>
-In-Reply-To: <202036@nixpkgs.nixlore.dev>
-References: <202036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyuv: fix libyuv.so not linking against libjpeg
+Date: Wed, 23 Nov 2022 10:55:28 +0000
+Message-ID: <201857.c1324871574@nixpkgs.nixlore.dev>
+In-Reply-To: <201857@nixpkgs.nixlore.dev>
+References: <201857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202036#issuecomment-1324834157
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201857#issuecomment-1324871574
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure I understand the issue but with this config
-```
-  boot.loader.grub.mirroredBoots = with config.boot.loader;
-    lib.mkForce
-      [ { path = "/nix/state/booloader";
-          devices = if grub.device != "" then [ grub.device ] else grub.devices;
-          inherit (config.boot.loader.efi) efiSysMountPoint;
-        }
-      ];
-```
-I have the ESP mounted over at `/efi` and the bootloader files in `/nix/state/bootloader`, no `/boot` anywhere.
+> I got confused by Google's code hosting/bug tracking whatsoever system. Sorry I don't want getting too involved into that :(
+
+You're not alone with that. Gerrit feels like the Jira for contributing code changes.
