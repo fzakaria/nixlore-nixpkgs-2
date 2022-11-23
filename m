@@ -1,36 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twitterBootstrap: 5.2.2 -> 5.2.3
-Date: Wed, 23 Nov 2022 10:32:57 +0000
-Message-ID: <202493.patch.4f32c8b32daa@nixpkgs.nixlore.dev>
-In-Reply-To: <202493@nixpkgs.nixlore.dev>
-References: <202493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: 2022.10.14.1 -> 2022.11.14
+Date: Wed, 23 Nov 2022 10:33:49 +0000
+Message-ID: <202265.c1324847243@nixpkgs.nixlore.dev>
+In-Reply-To: <202265@nixpkgs.nixlore.dev>
+References: <202265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202493/commits/4f32c8b32daa2f6d5c7d8bc0d4648fd10f84d2ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202265#issuecomment-1324847243
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/twitter-bootstrap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Lutris has more requirements than Bottles, since the former can launch all the sorts of applications, while the latter just Wine. Anyway, I trimmed it down a bit. With Steam Runtime on, there is an error I can't manage to solve, though it seems to be just cosmetic: `00dc:err:kerberos:kerberos_LsaApInitializePackage no Kerberos support, expect problems`
 
-diff --git a/pkgs/development/web/twitter-bootstrap/default.nix b/pkgs/development/web/twitter-bootstrap/default.nix
-index 0d263cf5101c..373806af02f3 100644
---- a/pkgs/development/web/twitter-bootstrap/default.nix
-+++ b/pkgs/development/web/twitter-bootstrap/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bootstrap";
--  version = "5.2.2";
-+  version = "5.2.3";
- 
-   src = fetchurl {
-     url = "https://github.com/twbs/bootstrap/releases/download/v${version}/${pname}-${version}-dist.zip";
--    sha256 = "sha256-3zAnCKd+btQFd9aSwfESNz7HNapm2bgQOkf5m1zyMf8=";
-+    sha256 = "sha256-j6IBaj3uHiBL0WI+BQ3PR36dKME7uYofWPV+D9QM3Tg=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+The list is not lutris specific it only lists wine dependencies in general, anyway the list by [GloriousEggroll](https://www.gloriouseggroll.tv/how-to-get-out-of-wine-dependency-hell/) is probably more updated, so we should use that instead, so dosbox should be added too and some unnecessary libraries should be removed.
+Also giflib
