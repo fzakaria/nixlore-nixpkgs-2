@@ -1,73 +1,43 @@
-From: "traxys" <quentin+dev@familleboyer.net>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oscclip: init at 0.4.1
-Date: Wed, 23 Nov 2022 20:33:50 +0000
-Message-ID: <202587.patch.bfa15b30c8cd@nixpkgs.nixlore.dev>
-In-Reply-To: <202587@nixpkgs.nixlore.dev>
-References: <202587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-nextest: 0.9.43 -> 0.9.44
+Date: Wed, 23 Nov 2022 20:51:13 +0000
+Message-ID: <202588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202587/commits/bfa15b30c8cdc568355ad3c8e1208413debbd5aa
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202588
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/oscclip/default.nix | 34 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/misc/oscclip/default.nix
+Changelog: https://nexte.st/CHANGELOG.html
 
-diff --git a/pkgs/tools/misc/oscclip/default.nix b/pkgs/tools/misc/oscclip/default.nix
-new file mode 100644
-index 000000000000..a22490633d8f
---- /dev/null
-+++ b/pkgs/tools/misc/oscclip/default.nix
-@@ -0,0 +1,34 @@
-+{ fetchFromGitHub
-+, python3Packages
-+, stdenv
-+, writeText
-+, lib
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "oscclip";
-+  version = "0.4.1";
-+
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "rumpelsepp";
-+    repo = "oscclip";
-+    rev = "v${version}";
-+    sha256 = "sha256-WQvZn+SWamEqEXPutIZVDZTIczybtHUG9QsN8XxUeg8=";
-+  };
-+
-+  nativeBuildInputs = with python3Packages; [ poetry-core ];
-+
-+  meta = with lib; {
-+    description = "A program that allows to copy/paste from a terminal using osc-52 control sequences.";
-+    longDescription = ''
-+      oscclip provides two commands: osc-copy and osc-paste. These commands allow to interact with the clipboard through the terminal directly.
-+      This means that they work through ssh sessions for example (given that the terminal supports osc-52 sequences).
-+    '';
-+    homepage = "https://github.com/rumpelsepp/oscclip";
-+
-+    license = licenses.gpl3Only;
-+    maintainers = [ maintainers.traxys ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d26ccb74c05..e2f256607169 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10303,6 +10303,8 @@ with pkgs;
- 
-   operator-sdk = callPackage ../development/tools/operator-sdk { };
- 
-+  oscclip = callPackage ../tools/misc/oscclip { };
-+
-   owncast = callPackage ../servers/owncast { };
- 
-   update-dotdee = with python3Packages; toPythonApplication update-dotdee;
+###### Description of changes
+
+https://github.com/nextest-rs/nextest/compare/cargo-nextest-0.9.43...cargo-nextest-0.9.44
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202588
+base-commit: df6fdef6d0338bae9ebf3e7dab55cd3426566100
