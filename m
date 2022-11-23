@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swappy: 1.4.0 -> 1.5.1
-Date: Wed, 23 Nov 2022 12:28:20 +0000
-Message-ID: <202008.r1191558623@nixpkgs.nixlore.dev>
-In-Reply-To: <202008@nixpkgs.nixlore.dev>
-References: <202008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyuv: fix libyuv.so not linking against libjpeg
+Date: Wed, 23 Nov 2022 12:52:24 +0000
+Message-ID: <201857.c1325010848@nixpkgs.nixlore.dev>
+In-Reply-To: <201857@nixpkgs.nixlore.dev>
+References: <201857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202008#pullrequestreview-1191558623
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201857#issuecomment-1325010848
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> You're not alone with that. Gerrit feels like the Jira for contributing code changes.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+That sounds... complicated. Glad we don't have to deal with them contributing to nixpkgs.
