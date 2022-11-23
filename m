@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.sensor-state-data: 2.12.0 -> 2.12.1
-Date: Wed, 23 Nov 2022 18:03:00 +0000
-Message-ID: <202551.merged.1669226580@nixpkgs.nixlore.dev>
-In-Reply-To: <202551@nixpkgs.nixlore.dev>
-References: <202551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.tabula-py: build a self-contained package and fix missing pkg_resources
+Date: Wed, 23 Nov 2022 18:12:36 +0000
+Message-ID: <202554.c1325473583@nixpkgs.nixlore.dev>
+In-Reply-To: <202554@nixpkgs.nixlore.dev>
+References: <202554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202551
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202554#issuecomment-1325473583
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcccb8b89c8c8e7e7a633295468f35803b0f42a2.
+> The commit messages should be like `python310Packages.tabula-py: build...`.
+
+Should I pick the newest family an instance of this package is in? (It's also in `python39Packages`.)
