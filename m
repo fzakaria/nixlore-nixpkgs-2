@@ -1,15 +1,17 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inetutils: add additional url for CVE-2022-39028 patch
-Date: Tue, 22 Nov 2022 11:00:17 +0000
-Message-ID: <193558.closed.1669114817@nixpkgs.nixlore.dev>
-In-Reply-To: <193558@nixpkgs.nixlore.dev>
-References: <193558@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Release_schedule?=
+Date: Wed, 23 Nov 2022 02:29:55 +0000
+Message-ID: <193585.c1324470325@nixpkgs.nixlore.dev>
+In-Reply-To: <193585@nixpkgs.nixlore.dev>
+References: <193585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193558
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193585#issuecomment-1324470325
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2022-11-26-nix-nixpkgs-nixos-hackathon-in-zurich-rapperswil-jona/23402/3
