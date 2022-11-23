@@ -1,23 +1,39 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet 3.1 is EOL
-Date: Wed, 23 Nov 2022 19:32:35 +0000
-Message-ID: <202572.c1325566082@nixpkgs.nixlore.dev>
-In-Reply-To: <202572@nixpkgs.nixlore.dev>
-References: <202572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumDev: 109.0.5410.0 -> 109.0.5414.10
+Date: Wed, 23 Nov 2022 19:32:44 +0000
+Message-ID: <202585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202572#issuecomment-1325566082
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202585
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the alternative to `python-language-server` then? I use it personally, for example.
-> 
-> And as for `baget`: is there any work done on the upstream to migrate it? Or should we remove the package as the upstream is not maintained?
-> 
-> I remember @IvarWithoutBones attempted to add a warning for .NET 5 in #175354 but it could not be merged, since throwing warnings caused ofborg to fail.
+###### Description of changes
 
-About `python-language-server` I don't see any alternatives, but I see it as a risk to keep any packages that still depend on .NET 3.1 as there might be security vulnerabilities in them.
+###### Things done
 
-As for `baget`, there's a PR (loic-sharma/BaGet#717) open for over 10 months with no signs of being merged. It seems the maintainer hasn't been very active as of recently so I don't think we should bet on it being merged soon.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202585
+base-commit: 42337aad353c5efff4382d7bf99deda491459845
