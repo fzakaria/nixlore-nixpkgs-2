@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python{27,310}Packages.deprecation: remove unittest2, break on Python 2
-Date: Wed, 23 Nov 2022 16:10:24 +0000
-Message-ID: <202236.c1325318307@nixpkgs.nixlore.dev>
-In-Reply-To: <202236@nixpkgs.nixlore.dev>
-References: <202236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartgithg: 21.2.2 -> 22.1.0
+Date: Wed, 23 Nov 2022 16:14:40 +0000
+Message-ID: <202327.c1325324983@nixpkgs.nixlore.dev>
+In-Reply-To: <202327@nixpkgs.nixlore.dev>
+References: <202327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202236#issuecomment-1325318307
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202327#issuecomment-1325324983
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was my bad, I assumed there would be more rebuilds than there were. I've retargeted the PR to master.
+please correct the commit message and PR title according to https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
