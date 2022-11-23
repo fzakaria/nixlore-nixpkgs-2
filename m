@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: losing network after "big" nixos-rebuild switch
-Date: Wed, 23 Nov 2022 09:10:29 +0000
-Message-ID: <198267.c1324745166@nixpkgs.nixlore.dev>
-In-Reply-To: <198267@nixpkgs.nixlore.dev>
-References: <198267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.autopep8: 1.7.1 -> 2.0.0
+Date: Wed, 23 Nov 2022 09:18:37 +0000
+Message-ID: <198486.rc1030193744@nixpkgs.nixlore.dev>
+In-Reply-To: <198486.rc1019536383@nixpkgs.nixlore.dev>
+References: <198486@nixpkgs.nixlore.dev> <198486.rc1019536383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198267#issuecomment-1324745166
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198486#discussion_r1030193744
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next time this happens, try https://github.com/NixOS/nixpkgs/issues/195777#issuecomment-1324378856, as it should narrow down the issue compared to the `sudo systemctl restart network-setup` workaround mentioned in the original post.
+> diff --git a/pkgs/development/python-modules/autopep8/default.nix b/pkgs/development/python-modules/autopep8/default.nix
+> @@ -9,11 +9,11 @@
+> [...]
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "sha256-8AWCIOTMDvYSGZb8jsHDLwc15Ea+I8Th9pLeC/IxdN0=";
+> +    sha256 = "sha256-ixZZx/AD5pMZn1LK/9wGWFuwcWkAu8anRC/ZMdZYwHc=";
+>    };
+>  
+>    propagatedBuildInputs = [ pycodestyle toml ];
+
+Fixed by #202425
