@@ -1,45 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] taskwarrior-tui: 0.23.6 -> 0.23.7
-Date: Wed, 23 Nov 2022 09:06:18 +0000
-Message-ID: <202481.patch.ee7bc6209d85@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] taskwarrior-tui: install completions and manpage
+Date: Wed, 23 Nov 2022 09:06:19 +0000
+Message-ID: <202481.patch.c94a435e9430@nixpkgs.nixlore.dev>
 In-Reply-To: <202481@nixpkgs.nixlore.dev>
 References: <202481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202481/commits/ee7bc6209d85445ae790c3ce7948338fc8b94e6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202481/commits/c94a435e943054ac740fef0c42cb863fb1c9d4d6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/taskwarrior-tui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/taskwarrior-tui/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/applications/misc/taskwarrior-tui/default.nix b/pkgs/applications/misc/taskwarrior-tui/default.nix
-index a9a09d3340c4..42044c6fb957 100644
+index 42044c6fb957..b3d99cf69977 100644
 --- a/pkgs/applications/misc/taskwarrior-tui/default.nix
 +++ b/pkgs/applications/misc/taskwarrior-tui/default.nix
-@@ -5,19 +5,19 @@
+@@ -1,6 +1,7 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, installShellFiles
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "taskwarrior-tui";
--  version = "0.23.6";
-+  version = "0.23.7";
- 
-   src = fetchFromGitHub {
-     owner = "kdheepak";
-     repo = "taskwarrior-tui";
-     rev = "v${version}";
--    sha256 = "sha256-QHaFx6NCKZKG9/pM/h9kqoCJwl74zT2rnDGh50x8OwE=";
-+    sha256 = "sha256-D7+C02VlE42wWQSOkeTJVDS4rWnGB06RTZ7tzdpYmZw=";
+@@ -14,11 +15,18 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-D7+C02VlE42wWQSOkeTJVDS4rWnGB06RTZ7tzdpYmZw=";
    };
  
++  nativeBuildInputs = [ installShellFiles ];
++
    # Because there's a test that requires terminal access
    doCheck = false;
  
--  cargoSha256 = "sha256-ccR5w563NBLDl7O61lkGpmrLgzfO/F3CnOJiLL6tog8=";
-+  cargoSha256 = "sha256-b+bncWx7Z4GG2vwImRYeywc77THGMYVXlm4v/9YKCMI=";
+   cargoSha256 = "sha256-b+bncWx7Z4GG2vwImRYeywc77THGMYVXlm4v/9YKCMI=";
  
++  postInstall = ''
++    installManPage docs/taskwarrior-tui.1
++    installShellCompletion completions/taskwarrior-tui.{bash,fish} --zsh completions/_taskwarrior-tui
++  '';
++
    meta = with lib; {
      description = "A terminal user interface for taskwarrior ";
+     homepage = "https://github.com/kdheepak/taskwarrior-tui";
