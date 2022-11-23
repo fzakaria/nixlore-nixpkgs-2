@@ -1,37 +1,30 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] fix more
-Date: Wed, 23 Nov 2022 10:58:32 +0000
-Message-ID: <202497.patch.cd71dbc3d9f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] bootspec: add systemd
+Date: Wed, 23 Nov 2022 10:58:33 +0000
+Message-ID: <202497.patch.916c57ff97da@nixpkgs.nixlore.dev>
 In-Reply-To: <202497@nixpkgs.nixlore.dev>
 References: <202497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/cd71dbc3d9f0ee66463a5b9662dea0e4734906bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/916c57ff97daced46cabe466dd80c44a7234ee0b
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/loader/external/external.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/system/activation/bootspec.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/system/boot/loader/external/external.nix b/nixos/modules/system/boot/loader/external/external.nix
-index a2b02a7d53e7..fd764e764302 100644
---- a/nixos/modules/system/boot/loader/external/external.nix
-+++ b/nixos/modules/system/boot/loader/external/external.nix
-@@ -8,12 +8,12 @@ let
-     ${if cfg.passBootspec then
-     ''
-       echo "Passing bootspec to bootloader installer"
--      ${cfg.installHook} $out/bootspec/boot.v1.json
-+      ${cfg.installHook} "$1/bootspec/boot.v1.json"
-     ''
-     else
-     ''
-       echo "Passing top-level to bootloader install"
--      ${cfg.installHook} $out
-+      ${cfg.installHook} "$1"
-     ''
-     }
-   '';
+diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
+index 27aa3ddd6ec3..966d532f4208 100644
+--- a/nixos/modules/system/activation/bootspec.nix
++++ b/nixos/modules/system/activation/bootspec.nix
+@@ -22,6 +22,7 @@ let
+ 
+               extension = if config.boot.loader.efi.enable then {
+                 esp = config.boot.loader.efi.efiSysMountPoint;
++                systemd = config.systemd.package;
+                 bootctl = "${config.systemd.package}/bin/bootctl";
+                 osRelease = config.environment.etc."os-release".path;
+               } else {};
