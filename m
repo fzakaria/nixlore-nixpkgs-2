@@ -1,36 +1,20 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectx: show version fix
-Date: Wed, 23 Nov 2022 16:26:31 +0000
-Message-ID: <202553.patch.a29584f0d4a8@nixpkgs.nixlore.dev>
-In-Reply-To: <202553@nixpkgs.nixlore.dev>
-References: <202553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pytenable: 1.4.9 -> 1.4.10
+Date: Wed, 23 Nov 2022 16:26:58 +0000
+Message-ID: <202552.c1325341497@nixpkgs.nixlore.dev>
+In-Reply-To: <202552@nixpkgs.nixlore.dev>
+References: <202552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202553/commits/a29584f0d4a8ed247a5fb230e3b51cb9f431ff03
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202552#issuecomment-1325341497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #202532
----
- pkgs/development/tools/kubectx/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 202552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/kubectx/default.nix b/pkgs/development/tools/kubectx/default.nix
-index dfdfebcf3eab..7298cfb312eb 100644
---- a/pkgs/development/tools/kubectx/default.nix
-+++ b/pkgs/development/tools/kubectx/default.nix
-@@ -19,6 +19,12 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${version}"
-+  ];
-+
-   postInstall = ''
-     installShellCompletion completion/*
-   '';
+  2 packages built:
+
+- python310Packages.pytenable
+- python39Packages.pytenable
