@@ -1,37 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.autopep8: 1.7.1 -> 2.0.0
-Date: Wed, 23 Nov 2022 11:34:10 +0000
-Message-ID: <202502.patch.c6aaa2b546a7@nixpkgs.nixlore.dev>
-In-Reply-To: <202502@nixpkgs.nixlore.dev>
-References: <202502@nixpkgs.nixlore.dev>
+Subject: Console app (and others) freeze when maximized ongnome 43.1 nixos 22.11
+Date: Wed, 23 Nov 2022 11:34:26 +0000
+Message-ID: <202503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202502/commits/c6aaa2b546a75fb7a5860f135333e2a50b023da1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202503
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit de1d155444abea8635b7f74999e7ca24488e176a)
----
- pkgs/development/python-modules/autopep8/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/autopep8/default.nix b/pkgs/development/python-modules/autopep8/default.nix
-index cef1d9f3a9a8..7d44be146366 100644
---- a/pkgs/development/python-modules/autopep8/default.nix
-+++ b/pkgs/development/python-modules/autopep8/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "autopep8";
--  version = "1.7.1";
-+  version = "2.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-8AWCIOTMDvYSGZb8jsHDLwc15Ea+I8Th9pLeC/IxdN0=";
-+    sha256 = "sha256-ixZZx/AD5pMZn1LK/9wGWFuwcWkAu8anRC/ZMdZYwHc=";
-   };
- 
-   propagatedBuildInputs = [ pycodestyle tomli ];
+@NixOS/gnome
+
+I already updated my system to `release-22.11` and it generally works well, but i have one bug so far:
+
+When i maximize apps, some of them freeze when maximized. They don't seem to crash but the window's content visibly freezes.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. start gnome `console`
+2. maximize by double-clicking the title bar or pressing alt+up
+3. type stuff in the shell, observe that the window content is frozen and doesn't show the inputs
+4. un-maximize it and see that the app indeed accepted the inputs.
+
+This does not occur with all apps, only some. It also seems to work with `system monitor` most of the time, but `console` is my most reliable reproducer so far.
+
+### Expected behavior
+
+Maximizing an app does not make its window content freeze
+
+### Screenshots
+
+A screenshot of a frozen app would not show anything helpful
+
+### Additional context
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.79, NixOS, 22.11 (Raccoon)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"home-manager-21.11.tar.gz, nixos-21.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos````
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202503
