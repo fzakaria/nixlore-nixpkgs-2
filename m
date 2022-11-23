@@ -1,50 +1,70 @@
-From: "scotttrinh" <scotttrinh@users.noreply.github.com>
+From: "Scott Trinh" <scottyparade@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulumiPackages.pulumi-language-nodejs: init at 3.47.0
-Date: Wed, 23 Nov 2022 02:45:50 +0000
-Message-ID: <202462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulumiPackages.pulumi-language-nodejs: init at 3.47.0
+Date: Wed, 23 Nov 2022 02:45:51 +0000
+Message-ID: <202462.patch.a0465b3531e7@nixpkgs.nixlore.dev>
+In-Reply-To: <202462@nixpkgs.nixlore.dev>
+References: <202462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202462/commits/a0465b3531e7b9278f5937175aa14e9617c81a74
 X-GitHub-Login: scotttrinh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I'm currently using this in a local flake and wanted to contribute it upstream to allow JavaScript and TypeScript users to use the nix packaged Pulumi tool.
-
-First time contributor, so would love any help getting this PR in better shape or running any tests.
-
-Notifying maintainers of pulumi-bin: @ghuntley @peterromfeldhk @jlesquembre @cpcloud
-
-Notifying maintainers of pulumi:
-@Trundle @veehaitch
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Closes #186174
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202462
-base-commit: 601c8cc0dc4aec8bea84a1a7f518a59143d989e0
+ pkgs/tools/admin/pulumi-packages/default.nix  |  1 +
+ .../pulumi-language-nodejs.nix                | 33 +++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
+
+diff --git a/pkgs/tools/admin/pulumi-packages/default.nix b/pkgs/tools/admin/pulumi-packages/default.nix
+index f343f9c893ba..caf9ce9c581a 100644
+--- a/pkgs/tools/admin/pulumi-packages/default.nix
++++ b/pkgs/tools/admin/pulumi-packages/default.nix
+@@ -7,5 +7,6 @@ in
+   pulumi-aws-native = callPackage' ./pulumi-aws-native.nix { };
+   pulumi-azure-native = callPackage' ./pulumi-azure-native.nix { };
+   pulumi-language-python = callPackage ./pulumi-language-python.nix { };
++  pulumi-language-nodejs = callPackage ./pulumi-language-nodejs.nix { };
+   pulumi-random = callPackage' ./pulumi-random.nix { };
+ }
+diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix b/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
+new file mode 100644
+index 000000000000..828483c22859
+--- /dev/null
++++ b/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildGoModule
++, pulumi
++, nodejs
++}:
++buildGoModule rec {
++  inherit (pulumi) version src;
++
++  pname = "pulumi-language-nodejs";
++
++  sourceRoot = "${src.name}/sdk";
++
++  vendorHash = "sha256-IZIdLmNGMFjRdkLPoE9UyON3pX/GBIgz/rv108v8iLY=";
++
++  subPackages = [
++    "nodejs/cmd/pulumi-language-nodejs"
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/pulumi/pulumi/sdk/v3/go/common/version.Version=${version}"
++  ];
++
++  checkInputs = [
++    nodejs
++  ];
++
++  postInstall = ''
++    cp nodejs/dist/pulumi-resource-pulumi-nodejs $out/bin
++    cp nodejs/dist/pulumi-analyzer-policy $out/bin
++  '';
++}
