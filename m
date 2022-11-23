@@ -1,39 +1,53 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [22.05] nixosTests/prosody: add timeout
-Date: Wed, 23 Nov 2022 15:24:28 +0000
-Message-ID: <202543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests/prosody: add timeout
+Date: Wed, 23 Nov 2022 15:24:29 +0000
+Message-ID: <202543.patch.323326a4e39d@nixpkgs.nixlore.dev>
+In-Reply-To: <202543@nixpkgs.nixlore.dev>
+References: <202543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202543/commits/323326a4e39d8cd2bdbb7124221b89f8c36d45d4
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/202491 backport to 22.05 as agreed in https://github.com/NixOS/nixpkgs/pull/202496#issuecomment-1325126435
+The xmpp-sendmessage the slixmpp-powered python script tend to timeout
+and block the nixos channels.
 
-###### Things done
+Adding a signal-based timeout making sure that whatever happens, the
+script won't run for more than 2 minutes. That should be pleinty
+enough time to finish regardless of the runner specs. As a data point,
+it runs in about 10 secs on my desktop machine.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 501d684de8fb70cac2e72eaaff0dcc94aa2af459)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202543
-base-commit: f10cdcf31dd2a436edbf7f0ad82c44b911804bc8
+ nixos/tests/xmpp/xmpp-sendmessage.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/tests/xmpp/xmpp-sendmessage.nix b/nixos/tests/xmpp/xmpp-sendmessage.nix
+index 80dfcff2d0eb..366759b935b1 100644
+--- a/nixos/tests/xmpp/xmpp-sendmessage.nix
++++ b/nixos/tests/xmpp/xmpp-sendmessage.nix
+@@ -12,6 +12,7 @@ in writeScriptBin "send-message" ''
+ #!${(python3.withPackages (ps: [ ps.slixmpp ])).interpreter}
+ import logging
+ import sys
++import signal
+ from types import MethodType
+ 
+ from slixmpp import ClientXMPP
+@@ -64,8 +65,13 @@ class CthonTest(ClientXMPP):
+         log.info('MUC join success!')
+         log.info('XMPP SCRIPT TEST SUCCESS')
+ 
++def timeout_handler(signalnum, stackframe):
++    print('ERROR: xmpp-sendmessage timed out')
++    sys.exit(1)
+ 
+ if __name__ == '__main__':
++    signal.signal(signal.SIGALRM, timeout_handler)
++    signal.alarm(120)
+     logging.basicConfig(level=logging.DEBUG,
+                         format='%(levelname)-8s %(message)s')
+ 
