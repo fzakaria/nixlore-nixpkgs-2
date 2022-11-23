@@ -1,12 +1,12 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] bootspec: embed the document into a bootspec subdir
+Subject: [PATCH 04/17] bootspec: embed the document into a bootspec subdir
 Date: Wed, 23 Nov 2022 10:58:18 +0000
-Message-ID: <202497.patch.2d9c0e73ba56@nixpkgs.nixlore.dev>
-In-Reply-To: <202497@nixpkgs.nixlore.dev>
-References: <202497@nixpkgs.nixlore.dev>
+Message-ID: <202498.patch.2d9c0e73ba56@nixpkgs.nixlore.dev>
+In-Reply-To: <202498@nixpkgs.nixlore.dev>
+References: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/2d9c0e73ba564ccc0940c95cd22208eb57a278dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498/commits/2d9c0e73ba564ccc0940c95cd22208eb57a278dc
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
