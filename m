@@ -1,15 +1,23 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zlint: init at 3.4.0
-Date: Wed, 23 Nov 2022 18:46:47 +0000
-Message-ID: <201537.merged.1669229207@nixpkgs.nixlore.dev>
-In-Reply-To: <201537@nixpkgs.nixlore.dev>
-References: <201537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_14: Fix build on aarch64-linux
+Date: Wed, 23 Nov 2022 18:50:39 +0000
+Message-ID: <201485.rc1030783635@nixpkgs.nixlore.dev>
+In-Reply-To: <201485.rc1027112528@nixpkgs.nixlore.dev>
+References: <201485@nixpkgs.nixlore.dev> <201485.rc1027112528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201537
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201485#discussion_r1030783635
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9cdaba46e67f71663fe03c4174cab9f7b03520b.
+> diff --git a/pkgs/development/compilers/llvm/14/clang/default.nix b/pkgs/development/compilers/llvm/14/clang/default.nix
+> @@ -26,6 +26,9 @@ let
+>  
+>      buildInputs = [ libxml2 libllvm ];
+>  
+> +    # workaround https://github.com/NixOS/nixpkgs/issues/201254
+> +    NIX_LDFLAGS = if stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU then "-lgcc" else null;
+
+Since this is just an ugly workaround, I would prefer to keep this as ugly as possible. :grimacing:
