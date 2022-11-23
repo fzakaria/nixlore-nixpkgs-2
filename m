@@ -1,15 +1,17 @@
-From: "necauqua" <necauqua@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starsector: fix jvm compatibility, startup crashes and sound, add passthru.updateScript
-Date: Tue, 22 Nov 2022 14:16:06 +0000
-Message-ID: <181422.c1323747258@nixpkgs.nixlore.dev>
-In-Reply-To: <181422@nixpkgs.nixlore.dev>
-References: <181422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-functions-core-tools: 3.0.3785 -> 4.0.4736
+Date: Wed, 23 Nov 2022 19:41:51 +0000
+Message-ID: <181126.c1325573753@nixpkgs.nixlore.dev>
+In-Reply-To: <181126@nixpkgs.nixlore.dev>
+References: <181126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181422#issuecomment-1323747258
-X-GitHub-Login: necauqua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181126#issuecomment-1325573753
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah literally something like changing `cp -r * $out` to `cp -r * $out/share/starsector` and adjusting the paths should work great - maybe I'll do it, just havent got around making it in this PR
+As part of #202572, I was checking this and I saw that 4.0.4629 uses .NET 6.0, however this PR keeps it on .NET Core 3.1.
+
+Is this correct @kfollesdal?
