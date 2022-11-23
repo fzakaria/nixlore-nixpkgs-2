@@ -1,136 +1,99 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lib.getDerivationsChildStrict: init
-Date: Wed, 23 Nov 2022 13:15:14 +0000
-Message-ID: <202517.patch.cf88ba47bd17@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lib.joinDerivationLeafStrictSep: init
+Date: Wed, 23 Nov 2022 13:15:15 +0000
+Message-ID: <202517.patch.8ef829ffb379@nixpkgs.nixlore.dev>
 In-Reply-To: <202517@nixpkgs.nixlore.dev>
 References: <202517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202517/commits/cf88ba47bd17dc04be3fc1b8ddd6113204964740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202517/commits/8ef829ffb3793debbdfacbc424353d74dc8881c6
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why implement a bad function? Basically because the _idea_ exists
-and we can't kill an idea. The best we can do is catch anyone who
-tries to use it, and inform them.
 ---
- lib/default.nix     |  5 ++++-
- lib/derivations.nix | 42 +++++++++++++++++++++++++++++++++++++++-
- lib/tests/misc.nix  | 47 +++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 92 insertions(+), 2 deletions(-)
+ lib/default.nix     |  1 +
+ lib/derivations.nix | 35 +++++++++++++++++++++++
+ lib/tests/misc.nix  | 70 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 106 insertions(+)
 
 diff --git a/lib/default.nix b/lib/default.nix
-index 26c507d61498..f90e0161d986 100644
+index f90e0161d986..30554a6642bd 100644
 --- a/lib/default.nix
 +++ b/lib/default.nix
-@@ -113,7 +113,10 @@ let
-     inherit (self.customisation) overrideDerivation makeOverridable
-       callPackageWith callPackagesWith extendDerivation hydraJob
-       makeScope makeScopeWithSplicing;
--    inherit (self.derivations) lazyDerivation;
-+    inherit (self.derivations)
-+      getDerivationsChildStrict
-+      lazyDerivation
-+      ;
+@@ -116,6 +116,7 @@ let
+     inherit (self.derivations)
+       getDerivationsChildStrict
+       lazyDerivation
++      joinDerivationsLeafStrictSep
+       ;
      inherit (self.meta) addMetaAttrs dontDistribute setName updateName
        appendToName mapDerivationAttrset setPrio lowPrio lowPrioSet hiPrio
-       hiPrioSet getLicenseFromSpdxId getExe;
 diff --git a/lib/derivations.nix b/lib/derivations.nix
-index dce98b46ddb9..66aa50dac31b 100644
+index 66aa50dac31b..dc6486910226 100644
 --- a/lib/derivations.nix
 +++ b/lib/derivations.nix
-@@ -1,7 +1,13 @@
- { lib }:
+@@ -2,7 +2,9 @@
  
  let
--  inherit (lib) throwIfNot;
-+  inherit (lib)
-+    filterAttrs
-+    isAttrs
-+    isDerivation
-+    mapAttrs
-+    throwIfNot
-+    ;
- in
- {
-   /*
-@@ -98,4 +104,38 @@ in
-       # `lazyDerivation` caller knew a shortcut, be taken from there.
-       meta = args.meta or checked.meta;
-     } // passthru;
-+
+   inherit (lib)
++    concatStringsSep
+     filterAttrs
++    getDerivationsChildStrict
+     isAttrs
+     isDerivation
+     mapAttrs
+@@ -138,4 +140,37 @@ in
+         )
+         v0;
+ 
 +  /*
-+    getDerivationsChildStrict :: attrs -> (let tree = either package (attrsOf tree); in tree)
++    `joinDerivationsLeafStrictSep <sep> <v>` turns the tree of derivations `<v>`
++    into an attribute set of derivations.
 +
 +    NOTE: This function evaluates too much and should usually be avoided.
++          Specifically it always evaluates all the packages (leaves), even if
++          only a single package was needed. See `getDerivationsChildStrict`.
 +
-+    Traverses a potentially nested attribute set of derivations and
-+    non-derivations in approximately the way `nix-build` would.
-+    Notably, this does not take into account restrictions on the attribute name.
++          A better alternative is to use `//` and perhaps `lib.mapAttrs'` to
++          rename or prefix the attributes.
 +
-+    "Child strict" refers to an unfortunate but required property of this function.
-+    In order to determine whether any attribute should be returned at all, it must
-+    evaluate the value of the attribute.
-+    This lack of laziness is a performance risk, so it is best to specify your
-+    packages and package sets in a way that does not require this function.
++    If the root of the tree is a derivation, the attribute name `default` will
++    be used.
 +
-+    The `recurseForDerivations` attribute gets removed from the returned tree,
-+    as it does not contain a derivation, or any information that can't be
-+    recovered from `(attrs.type or null) == "derivation"`.
++    If the derivation is one attribute deep, the attribute path is trivially
++    an attribute name. If the derivation is at least one level deep, the
++    function `concatStringsSep <sep>` is used to create the path name.
++
++    If an attribute in `<v>` collides with a generated attribute name, the
++    attribute in the original `<v>` wins.
 +  */
-+  getDerivationsChildStrict = v0:
-+    if isDerivation v0
-+    then v0
-+    else
-+      lib.concatMapAttrs
-+        (k: v:
-+          if isDerivation v
-+          then { ${k} = v; }
-+          else if v.recurseForDerivations or false
-+          then { ${k} = mapAttrs (k: lib.getDerivationsChildStrict) (filterAttrs (k: isAttrs) v); }
-+          else { }
-+        )
-+        v0;
-+
++  joinDerivationsLeafStrictSep = sep: v:
++    let
++      isLeaf = _path: isDerivation;
++      joinPath = path:
++        if path == []
++        then "default"
++        else concatStringsSep sep path;
++    in
++      lib.joinAttrsRecursive
++        joinPath
++        isLeaf
++        (getDerivationsChildStrict v);
  }
 diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index fe0e3e37ce83..ec1577d81061 100644
+index ec1577d81061..b0f2388b75c4 100644
 --- a/lib/tests/misc.nix
 +++ b/lib/tests/misc.nix
-@@ -1592,6 +1592,53 @@ runTests {
-     expected = derivation;
+@@ -1638,6 +1638,76 @@ runTests {
+     };
    };
  
-+  # getDerivationsChildStrict
++  # joinDerivationsLeafStrictSep
 +
-+  test_getDerivationsChildStrict = {
-+    expr = getDerivationsChildStrict {
-+      a = pkg "a";
-+      b = {
-+        c = pkg "bc";
-+      };
-+      d = recurseIntoAttrs {
-+        e = pkg "de";
-+      };
-+    };
-+    expected = {
-+      a = pkg "a";
-+      d = {
-+        e = pkg "de";
-+      };
-+    };
-+  };
-+
-+  test_getDerivationsChildStrict_singleton = {
-+    expr = getDerivationsChildStrict (pkg "a");
-+    expected = pkg "a";
-+  };
-+
-+
-+  test_getDerivationsChildStrict_fun = let f = x: x; in {
-+    expr = getDerivationsChildStrict {
++  test_joinDerivationsLeafStrictSep = let f = x: x; in {
++    expr = joinDerivationsLeafStrictSep "/" {
 +      a = pkg "a";
 +      b = {
 +        c = pkg "bc";
@@ -138,18 +101,65 @@ index fe0e3e37ce83..ec1577d81061 100644
 +      d = recurseIntoAttrs {
 +        e = pkg "de";
 +        inherit f;
++        g = recurseIntoAttrs {
++          h = pkg "dgh";
++          inherit f;
++        };
 +      };
 +      inherit f;
 +    };
 +    expected = {
 +      a = pkg "a";
-+      d = {
-+        e = pkg "de";
-+      };
++      "d/e" = pkg "de";
++      "d/g/h" = pkg "dgh";
 +    };
 +  };
 +
++  test_joinDerivationsLeafStrictSep_singleton = let f = x: x; in {
++    expr = joinDerivationsLeafStrictSep (throw "sep: should be unused") (pkg "a");
++    expected = {
++      default = pkg "a";
++    };
++  };
 +
++  test_joinDerivationsLeafStrictSep_shadow = let f = x: x; in {
++    expr = joinDerivationsLeafStrictSep "/" {
++
++      "b/c" = pkg "prior";
++      b = {
++        c = pkg "generated";
++      };
++
++      "B/C" = pkg "PRIOR";
++      B = {
++        C = pkg "GENERATED";
++      };
++
++      "a/b/c" = pkg "prior-a-b-c";
++      a = recurseIntoAttrs {
++        b = recurseIntoAttrs {
++          c = pkg "generated";
++        };
++      };
++
++      "a2/b" = recurseIntoAttrs {
++        "c" = pkg "prior-a2-b-c";
++      };
++      a2 = recurseIntoAttrs {
++        b = recurseIntoAttrs {
++          c = pkg "generated";
++        };
++      };
++
++    };
++    expected = {
++      "b/c" = pkg "prior";
++      "B/C" = pkg "PRIOR";
++      "a/b/c" = pkg "prior-a-b-c";
++      "a2/b/c" = pkg "prior-a2-b-c";
++    };
++  };
++
+ 
    testTypeDescriptionInt = {
      expr = (with types; int).description;
-     expected = "signed integer";
