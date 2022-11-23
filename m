@@ -1,55 +1,15 @@
-From: "timothy" <git@timothyklim.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql_15: build with support for zstd compression
-Date: Wed, 23 Nov 2022 05:47:44 +0000
-Message-ID: <202471.patch.621bb272a165@nixpkgs.nixlore.dev>
-In-Reply-To: <202471@nixpkgs.nixlore.dev>
-References: <202471@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-22.11]_ocamlPackages.{sexplib?= =?utf-8?q?,ppx=5Fexpect,core}:_0.15.0_=E2=86=92_0.15.1?=
+Date: Wed, 23 Nov 2022 05:59:44 +0000
+Message-ID: <202468.merged.1669183184@nixpkgs.nixlore.dev>
+In-Reply-To: <202468@nixpkgs.nixlore.dev>
+References: <202468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202471/commits/621bb272a16599e1bf12d35dffed1840187e3b77
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202468
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 1da94ceebd7d..a8415b558e47 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -3,7 +3,7 @@ let
-   generic =
-       # dependencies
-       { stdenv, lib, fetchurl, makeWrapper
--      , glibc, zlib, readline, openssl, icu, lz4, systemd, libossp_uuid
-+      , glibc, zlib, readline, openssl, icu, lz4, zstd, systemd, libossp_uuid
-       , pkg-config, libxml2, tzdata, libkrb5
- 
-       # This is important to obtain a version of `libpq` that does not depend on systemd.
-@@ -22,6 +22,7 @@ let
-   let
-     atLeast = lib.versionAtLeast version;
-     lz4Enabled = atLeast "14";
-+    zstdEnabled = atLeast "15";
- 
-   in stdenv.mkDerivation rec {
-     pname = "postgresql";
-@@ -45,6 +46,7 @@ let
-       icu
-     ]
-       ++ lib.optionals lz4Enabled [ lz4 ]
-+      ++ lib.optionals zstdEnabled [ zstd ]
-       ++ lib.optionals enableSystemd [ systemd ]
-       ++ lib.optionals gssSupport [ libkrb5 ]
-       ++ lib.optionals (!stdenv.isDarwin) [ libossp_uuid ];
-@@ -76,6 +78,7 @@ let
-       (lib.optionalString enableSystemd "--with-systemd")
-       (if stdenv.isDarwin then "--with-uuid=e2fs" else "--with-ossp-uuid")
-     ] ++ lib.optionals lz4Enabled [ "--with-lz4" ]
-+      ++ lib.optionals zstdEnabled [ "--with-zstd" ]
-       ++ lib.optionals gssSupport [ "--with-gssapi" ]
-       ++ lib.optionals stdenv.hostPlatform.isRiscV [ "--disable-spinlocks" ];
- 
+Merged into release-22.11 as ff4a870412bd9b852a1c1c2eeedd0f1eef05b6aa.
