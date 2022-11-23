@@ -1,43 +1,117 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Cole Helbling" <cole.helbling@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] boot: Development (& experimental) setup for SecureBoot
-Date: Wed, 23 Nov 2022 10:58:14 +0000
-Message-ID: <202498@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] bootspec: init against RFC-0125
+Date: Wed, 23 Nov 2022 10:58:15 +0000
+Message-ID: <202497.patch.e30912cbdfac@nixpkgs.nixlore.dev>
+In-Reply-To: <202497@nixpkgs.nixlore.dev>
+References: <202497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/e30912cbdfac122868ac1eebce826a8910ead150
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a PR being worked on, which should introduce a new stub (*) after systemd-boot, to boot a NixOS system with SecureBoot while keeping the nice properties about having a small ESP and many generations.
-
-(*): So the idea has came while discussing it with @nikstur @blitz
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202498
-base-commit: bd883b38425baf848c6ec41673dfb0cbaffe9461
+ .github/CODEOWNERS                            |  1 +
+ nixos/modules/system/activation/bootspec.nix  | 50 +++++++++++++++++++
+ nixos/modules/system/activation/top-level.nix | 10 ++++
+ 3 files changed, 61 insertions(+)
+ create mode 100644 nixos/modules/system/activation/bootspec.nix
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index b9f69a6ce7b8..ed5d5931d0ec 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -72,6 +72,7 @@
+ /nixos/doc/manual/man-nixos-option.xml                @nbp
+ /nixos/modules/installer/tools/nixos-option.sh        @nbp
+ /nixos/modules/system                                 @dasJ
++/nixos/modules/system/activation/bootspec.nix         @grahamc @cole-h
+ 
+ # NixOS integration test driver
+ /nixos/lib/test-driver  @tfc
+diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
+new file mode 100644
+index 000000000000..c38f675cea27
+--- /dev/null
++++ b/nixos/modules/system/activation/bootspec.nix
+@@ -0,0 +1,50 @@
++# Note that these schemas are defined by RFC-0125.
++# This document is considered a stable API, and is depended upon by external tooling.
++# Changes to the structure of the document, or the semantics of the values should go through an RFC.
++#
++# See: https://github.com/NixOS/rfcs/pull/125
++{ config, pkgs, lib, children }:
++let
++  schemas = {
++    v1 = rec {
++      filename = "boot.v1.json";
++      json =
++        pkgs.writeText filename
++          (builtins.toJSON
++            {
++              schemaVersion = 1;
++
++              kernel = "${config.boot.kernelPackages.kernel}/${config.system.boot.loader.kernelFile}";
++              kernelParams = config.boot.kernelParams;
++              initrd = "${config.system.build.initialRamdisk}/${config.system.boot.loader.initrdFile}";
++              initrdSecrets = "${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets";
++              label = "NixOS ${config.system.nixos.codeName} ${config.system.nixos.label} (Linux ${config.boot.kernelPackages.kernel.modDirVersion})";
++
++              specialisation = lib.mapAttrs
++                (childName: childToplevel: {
++                  bootspec = "${childToplevel}/${filename}";
++                })
++                children;
++            });
++
++      generator = ''
++        ${pkgs.jq}/bin/jq '
++          .toplevel = $toplevel |
++          .init = $init
++          ' \
++          --sort-keys \
++          --arg toplevel "$out" \
++          --arg init "$out/init" \
++          < ${json} \
++          > $out/${filename}
++      '';
++    };
++  };
++in
++{
++  # This will be run as a part of the `systemBuilder` in ./top-level.nix. This
++  # means `$out` points to the output of `config.system.build.toplevel` and can
++  # be used for a variety of things (though, for now, it's only used to report
++  # the path of the `toplevel` itself and the `init` executable).
++  writer = schemas.v1.generator;
++}
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index 84f560691fc4..0f03fbf71374 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -22,6 +22,14 @@ let
+         "${config.system.boot.loader.kernelFile}";
+       initrdPath = "${config.system.build.initialRamdisk}/" +
+         "${config.system.boot.loader.initrdFile}";
++
++      bootSpec = import ./bootspec.nix {
++        inherit
++          config
++          pkgs
++          lib
++          children;
++      };
+     in ''
+       mkdir $out
+ 
+@@ -95,6 +103,8 @@ let
+ 
+       echo -n "${toString config.system.extraDependencies}" > $out/extra-dependencies
+ 
++      ${bootSpec.writer}
++
+       ${config.system.extraSystemBuilderCmds}
+     '';
+ 
