@@ -1,25 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests/prosody: fix test
-Date: Wed, 23 Nov 2022 15:25:47 +0000
-Message-ID: <202491.c1325251150@nixpkgs.nixlore.dev>
-In-Reply-To: <202491@nixpkgs.nixlore.dev>
-References: <202491@nixpkgs.nixlore.dev>
+Subject: prismlauncher: Split into wrapped and unwrapped derivations
+Date: Wed, 23 Nov 2022 15:26:23 +0000
+Message-ID: <202545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202491#issuecomment-1325251150
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202545
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+It's common to use custom builds of GLFW with Minecraft, for things like improved Wayland support.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-202491-to-release-22.11 origin/release-22.11
-cd .worktree/backport-202491-to-release-22.11
-git checkout -b backport-202491-to-release-22.11
-ancref=$(git merge-base 2d8cbb5a215d2b854280be74e2d18f669751668c 8040c468ed9188c33fb851921327d9d9d6850f2c)
-git cherry-pick -x $ancref..8040c468ed9188c33fb851921327d9d9d6850f2c
-```
+At the moment, Prism Launcher is built and wrapped in a [single derivation](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/games/prismlauncher/default.nix). This means that overriding libraries such as GLFW, that aren't actually used in the build process but rather used by prebuilt copies of Minecraft at runtime, result in a binary cache miss - triggering local a rebuild of the entire launcher.
+
+I propose that the wrapping pattern is implemented here, building the launch wrapper in a new derivation. This way, runtime dependencies can be changed without changing the hash of the launcher binary derivation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202545
