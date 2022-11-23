@@ -1,40 +1,31 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix callHackageDirect hash on nix 2.3
-Date: Wed, 23 Nov 2022 19:25:00 +0000
-Message-ID: <202583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix callHackageDirect hash
+Date: Wed, 23 Nov 2022 19:25:01 +0000
+Message-ID: <202583.patch.de8e2b44d777@nixpkgs.nixlore.dev>
+In-Reply-To: <202583@nixpkgs.nixlore.dev>
+References: <202583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202583/commits/de8e2b44d777c4b037f8906296492a2f3ac34d80
 X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Provide a fakeHash by default so we don't make the user put in a fakeHash themselves for no reason. Nix doesn't automatically do this on 2.3 at the very least, so these will ease the pain for 2.3 users.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202583
-base-commit: 42337aad353c5efff4382d7bf99deda491459845
+ pkgs/development/haskell-modules/make-package-set.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 9d7cbe6f8f1b..f9df484a7687 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -202,7 +202,7 @@ in package-set { inherit pkgs lib callPackage; } self // {
+     # for any version that has been released on hackage as opposed to only
+     # versions released before whatever version of all-cabal-hashes you happen
+     # to be currently using.
+-    callHackageDirect = {pkg, ver, sha256}:
++    callHackageDirect = {pkg, ver, sha256 ? pkgs.lib.fakeHash }:
+       let pkgver = "${pkg}-${ver}";
+       in self.callCabal2nix pkg (pkgs.fetchzip {
+            url = "mirror://hackage/${pkgver}/${pkgver}.tar.gz";
