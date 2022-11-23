@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] palapeli: init at 22.08.2
-Date: Wed, 23 Nov 2022 16:16:09 +0000
-Message-ID: <198396.c1325327028@nixpkgs.nixlore.dev>
-In-Reply-To: <198396@nixpkgs.nixlore.dev>
-References: <198396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] wxGTK30-gtk2: migrate most packages to wxGTK{32,30-gtk3}
+Date: Wed, 23 Nov 2022 22:08:52 +0000
+Message-ID: <198552.c1325714054@nixpkgs.nixlore.dev>
+In-Reply-To: <198552@nixpkgs.nixlore.dev>
+References: <198552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198396#issuecomment-1325327028
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198552#issuecomment-1325714054
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1460
