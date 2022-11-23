@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.autopep8: 1.7.1 -> 2.0.0
-Date: Wed, 23 Nov 2022 11:34:33 +0000
-Message-ID: <198486.c1324918604@nixpkgs.nixlore.dev>
-In-Reply-To: <198486@nixpkgs.nixlore.dev>
-References: <198486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] palapeli: init at 22.08.2
+Date: Wed, 23 Nov 2022 16:16:03 +0000
+Message-ID: <198396.merged.1669220163@nixpkgs.nixlore.dev>
+In-Reply-To: <198396@nixpkgs.nixlore.dev>
+References: <198396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198486#issuecomment-1324918604
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198396
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Merged into master as 5931cbe8ae54ca2d4775d6e672144da776f8a4d3.
