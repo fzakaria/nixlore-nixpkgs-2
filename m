@@ -1,18 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
-Date: Wed, 23 Nov 2022 02:51:33 +0000
-Message-ID: <202022.c1324481684@nixpkgs.nixlore.dev>
-In-Reply-To: <202022@nixpkgs.nixlore.dev>
-References: <202022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyuv: fix libyuv.so not linking against libjpeg
+Date: Wed, 23 Nov 2022 06:02:00 +0000
+Message-ID: <201857.c1324589386@nixpkgs.nixlore.dev>
+In-Reply-To: <201857@nixpkgs.nixlore.dev>
+References: <201857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1324481684
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201857#issuecomment-1324589386
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-utf8-light is a real issue:
+> Can you also send the fix upstream if possible?
 
-* https://github.com/haskell-infra/hackage-trustees/issues/347
-* https://mail.haskell.org/pipermail/haskell-cafe/2022-October/135613.html
+I got confused by Google's code hosting/bug tracking whatsoever system. Sorry I don't want getting too involved into that :(
