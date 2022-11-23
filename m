@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] bootspec: pass children
+Subject: [PATCH 14/17] bootspec: pass children
 Date: Wed, 23 Nov 2022 10:58:28 +0000
-Message-ID: <202497.patch.f0a9622e2fda@nixpkgs.nixlore.dev>
-In-Reply-To: <202497@nixpkgs.nixlore.dev>
-References: <202497@nixpkgs.nixlore.dev>
+Message-ID: <202498.patch.f0a9622e2fda@nixpkgs.nixlore.dev>
+In-Reply-To: <202498@nixpkgs.nixlore.dev>
+References: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/f0a9622e2fda304343a9b4177a2abde65199e8a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498/commits/f0a9622e2fda304343a9b4177a2abde65199e8a1
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
