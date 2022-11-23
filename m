@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.tabula-py: build a self-contained package and fix missing pkg_resources
-Date: Wed, 23 Nov 2022 18:01:24 +0000
-Message-ID: <202554.c1325461013@nixpkgs.nixlore.dev>
-In-Reply-To: <202554@nixpkgs.nixlore.dev>
-References: <202554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crackmapexec: 5.3.0 -> 5.4.0
+Date: Wed, 23 Nov 2022 18:02:17 +0000
+Message-ID: <202444.merged.1669226537@nixpkgs.nixlore.dev>
+In-Reply-To: <202444@nixpkgs.nixlore.dev>
+References: <202444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202554#issuecomment-1325461013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202444
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit messages should be like `python310Packages.tabula-py: build...`.
+Merged into master as ae2ec3cd704561ea262b54a23549d7cfeb3d58bb.
