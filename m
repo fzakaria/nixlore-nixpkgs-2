@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvim-treesitter: declarative install of parsers causes errors
-Date: Mon, 21 Nov 2022 22:53:36 +0000
-Message-ID: <189838.c1322762846@nixpkgs.nixlore.dev>
-In-Reply-To: <189838@nixpkgs.nixlore.dev>
-References: <189838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: enable LLVM and singlepass compilers on supported environments
+Date: Wed, 23 Nov 2022 20:17:49 +0000
+Message-ID: <189600.c1325611688@nixpkgs.nixlore.dev>
+In-Reply-To: <189600@nixpkgs.nixlore.dev>
+References: <189600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189838#issuecomment-1322762846
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189600#issuecomment-1325611688
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem! I will go ahead and merge that anyways in case it caused the problem
+Closed in favor of #202340
