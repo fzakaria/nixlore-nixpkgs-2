@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfitsio: 4.1.0 -> 4.2.0
-Date: Wed, 23 Nov 2022 21:08:36 +0000
-Message-ID: <202593.patch.af2b7e0d9918@nixpkgs.nixlore.dev>
-In-Reply-To: <202593@nixpkgs.nixlore.dev>
-References: <202593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nixos/patroni: only run tests on x86_64-linux
+Date: Wed, 23 Nov 2022 21:10:13 +0000
+Message-ID: <202594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202593/commits/af2b7e0d9918480c48e1c7c66f57ae7ebc9c75ad
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202594
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8eea402836c5f7f538b2b380c977503873b306a)
----
- .../libraries/science/astronomy/cfitsio/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #202567.
 
-diff --git a/pkgs/development/libraries/science/astronomy/cfitsio/default.nix b/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
-index e7e8dd04b071..8a6b72f52130 100644
---- a/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
-+++ b/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cfitsio";
--  version = "4.1.0";
-+  version = "4.2.0";
- 
-   src = fetchurl {
-     url = "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio-${version}.tar.gz";
--    sha256 = "sha256-s2fGldKDGVjnFmkhw7NW1d+lGx7O5QW5dBa6OdG2wXo=";
-+    sha256 = "sha256-66U9Gz9uNFYyuwmnt1LsfO09Y+xRU6hIOA84gMXWGIk=";
-   };
- 
-   buildInputs = [ bzip2 zlib ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202594
+base-commit: ead7c99103eb4fe08fa162149b701a2492ac73aa
