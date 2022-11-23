@@ -1,27 +1,20 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] d2: init at 0.0.13
-Date: Wed, 23 Nov 2022 04:26:10 +0000
-Message-ID: <202355.rc1030010603@nixpkgs.nixlore.dev>
-In-Reply-To: <202355.rc1029983616@nixpkgs.nixlore.dev>
-References: <202355@nixpkgs.nixlore.dev> <202355.rc1029983616@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_[Backport_release-22.11]_ocamlPackages.{sexplib,ppx?= =?utf-8?q?=5Fexpect,core}:_0.15.0_=E2=86=92_0.15.1?=
+Date: Wed, 23 Nov 2022 04:33:41 +0000
+Message-ID: <202468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202355#discussion_r1030010603
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202468
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/d2/default.nix b/pkgs/tools/text/d2/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X oss.terrastruct.com/d2/lib/version.Version=${version}"
-> +  ];
-> +
-> +  subPackages = [ "cmd/d2" ];
-> +
+Bot-based backport to `release-22.11`, triggered by a label in #201446.
 
-Thanks. Pushed an update.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202468
+base-commit: 7d833443f7b7e30877ebbf6f78d3f537ab0d4379
