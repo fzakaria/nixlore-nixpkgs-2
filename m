@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] nixos/qemu-vm: refactor bootDisk using make-disk-image
+Subject: [PATCH 06/17] nixos/qemu-vm: refactor bootDisk using make-disk-image
 Date: Wed, 23 Nov 2022 10:58:20 +0000
-Message-ID: <202497.patch.28c78e00b98b@nixpkgs.nixlore.dev>
-In-Reply-To: <202497@nixpkgs.nixlore.dev>
-References: <202497@nixpkgs.nixlore.dev>
+Message-ID: <202498.patch.28c78e00b98b@nixpkgs.nixlore.dev>
+In-Reply-To: <202498@nixpkgs.nixlore.dev>
+References: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/28c78e00b98baf9f4518a7d39569cb23c3ff7982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498/commits/28c78e00b98baf9f4518a7d39569cb23c3ff7982
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
