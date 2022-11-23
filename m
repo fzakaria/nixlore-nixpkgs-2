@@ -1,17 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests/prosody: fix test
-Date: Wed, 23 Nov 2022 11:31:15 +0000
-Message-ID: <202491.c1324913085@nixpkgs.nixlore.dev>
-In-Reply-To: <202491@nixpkgs.nixlore.dev>
-References: <202491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 22.11.5 -> 22.11.7
+Date: Wed, 23 Nov 2022 11:31:26 +0000
+Message-ID: <202220.r1191482711@nixpkgs.nixlore.dev>
+In-Reply-To: <202220@nixpkgs.nixlore.dev>
+References: <202220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202491#issuecomment-1324913085
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202220#pullrequestreview-1191482711
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah! Thanks for the information.
+Approved.
 
-Make sense. Mystery solved.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
