@@ -1,15 +1,23 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Console app (and others) freeze when maximized ongnome 43.1 nixos 22.11
-Date: Wed, 23 Nov 2022 17:01:00 +0000
-Message-ID: <202503.c1325390816@nixpkgs.nixlore.dev>
-In-Reply-To: <202503@nixpkgs.nixlore.dev>
-References: <202503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winbox: fix startup of the application
+Date: Wed, 23 Nov 2022 17:05:50 +0000
+Message-ID: <202518.rc1030698087@nixpkgs.nixlore.dev>
+In-Reply-To: <202518.rc1030670430@nixpkgs.nixlore.dev>
+References: <202518@nixpkgs.nixlore.dev> <202518.rc1030670430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202503#issuecomment-1325390816
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202518#discussion_r1030698087
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i am on x11
+> diff --git a/pkgs/tools/admin/winbox/default.nix b/pkgs/tools/admin/winbox/default.nix
+> @@ -36,7 +39,7 @@ let
+>        ${wine}/bin/wineboot -u
+>      fi
+>  
+> -    ${wine}/bin/wine ${executable} "$@"
+> +    ${wine}/bin/${wineExecutable} ${executable} "$@"
+
+I don't know how that thing is working, but I'm glad to have learned something new :)
