@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lighthouse: add dataDirs to unit ReadWritePaths
-Date: Wed, 23 Nov 2022 01:48:45 +0000
-Message-ID: <202442.c1324448421@nixpkgs.nixlore.dev>
-In-Reply-To: <202442@nixpkgs.nixlore.dev>
-References: <202442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.2.6 -> 1.2.7
+Date: Wed, 23 Nov 2022 02:16:12 +0000
+Message-ID: <202428.r1190972525@nixpkgs.nixlore.dev>
+In-Reply-To: <202428@nixpkgs.nixlore.dev>
+References: <202428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202442#issuecomment-1324448421
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202428#pullrequestreview-1190972525
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you !
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
