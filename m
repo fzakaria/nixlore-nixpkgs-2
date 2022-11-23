@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mitschemeX11:_use_xorg.*_packages_directly_inst?= =?utf-8?q?ead_of_xlibsWrapper_in=E2=80=A6?=
-Date: Wed, 23 Nov 2022 23:05:14 +0000
-Message-ID: <202441.merged.1669244714@nixpkgs.nixlore.dev>
-In-Reply-To: <202441@nixpkgs.nixlore.dev>
-References: <202441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow: 2.4.1 -> 2.4.3
+Date: Wed, 23 Nov 2022 23:12:12 +0000
+Message-ID: <202208.c1325758490@nixpkgs.nixlore.dev>
+In-Reply-To: <202208@nixpkgs.nixlore.dev>
+References: <202208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202441
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202208#issuecomment-1325758490
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c46a7d0735cf0cf32ecd22165f3707277342eac5.
+Is it possible upstream switched the revision pointed to by the 2.4.3 tag and the machines we have it "working" on just have cached versions of the source?
