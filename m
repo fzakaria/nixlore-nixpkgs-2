@@ -1,15 +1,15 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] echidna: 2.0.3 -> 2.0.4
-Date: Wed, 23 Nov 2022 23:26:49 +0000
-Message-ID: <202542.c1325767340@nixpkgs.nixlore.dev>
+Date: Wed, 23 Nov 2022 23:32:25 +0000
+Message-ID: <202542.c1325770183@nixpkgs.nixlore.dev>
 In-Reply-To: <202542@nixpkgs.nixlore.dev>
 References: <202542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202542#issuecomment-1325767340
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202542#issuecomment-1325770183
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout I'm aware this will happen, I still think we can merge as is as I'll be doing another update soon once hevm releases
+Sounds good
