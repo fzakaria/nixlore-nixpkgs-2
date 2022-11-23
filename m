@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: re-allow overriding of docker components
-Date: Tue, 22 Nov 2022 22:01:13 +0000
-Message-ID: <192887.closed.1669154473@nixpkgs.nixlore.dev>
-In-Reply-To: <192887@nixpkgs.nixlore.dev>
-References: <192887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftools: add enableDebugger, set to false on Power64 (WIP)
+Date: Wed, 23 Nov 2022 04:50:36 +0000
+Message-ID: <192670.c1324546299@nixpkgs.nixlore.dev>
+In-Reply-To: <192670@nixpkgs.nixlore.dev>
+References: <192670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192887
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192670#issuecomment-1324546299
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Is this still needed with #198587?
+
+It is not!  Thank you for letting me know!
