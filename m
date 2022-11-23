@@ -1,19 +1,23 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] winbox: fix startup of the application
-Date: Wed, 23 Nov 2022 17:14:49 +0000
-Message-ID: <202518.r1192034132@nixpkgs.nixlore.dev>
-In-Reply-To: <202518@nixpkgs.nixlore.dev>
-References: <202518@nixpkgs.nixlore.dev>
+Date: Wed, 23 Nov 2022 17:17:54 +0000
+Message-ID: <202518.rc1030708763@nixpkgs.nixlore.dev>
+In-Reply-To: <202518.rc1030670430@nixpkgs.nixlore.dev>
+References: <202518@nixpkgs.nixlore.dev> <202518.rc1030670430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202518#pullrequestreview-1192034132
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202518#discussion_r1030708763
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/admin/winbox/default.nix b/pkgs/tools/admin/winbox/default.nix
+> @@ -36,7 +39,7 @@ let
+>        ${wine}/bin/wineboot -u
+>      fi
+>  
+> -    ${wine}/bin/wine ${executable} "$@"
+> +    ${wine}/bin/${wineExecutable} ${executable} "$@"
 
-Awesome, thanks! 😀
-
-Reviewed-by: yrd <yrd@users.noreply.github.com>
+Oh great, thanks !
