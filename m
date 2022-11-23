@@ -1,133 +1,92 @@
-From: "apfelkuchen06" <apfelkuchen@hrnz.li>
+From: "archer-65" <mario.liguori.056@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] nixos/sourcehut: fix builds service
+Subject: [PATCH 1/1] mongoc: 1.8.0 -> 1.23.1
 Date: Wed, 23 Nov 2022 23:02:18 +0000
-Message-ID: <202608.patch.7a1b704e7b54@nixpkgs.nixlore.dev>
-In-Reply-To: <202608@nixpkgs.nixlore.dev>
-References: <202608@nixpkgs.nixlore.dev>
+Message-ID: <202609.patch.78708cb7b220@nixpkgs.nixlore.dev>
+In-Reply-To: <202609@nixpkgs.nixlore.dev>
+References: <202609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202608/commits/7a1b704e7b54aa53b15ad23ed38756febba05fdc
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202609/commits/78708cb7b220ae191083305e0528afb60c3fa506
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the default redis server has been replaced by the "default" tcp instance
-as buildsrht-api uses gocelery which does not support unix sockets.
-
-The build worker does not work inside the strict sandboxes used for the
-other services, hence all the hardening options have been removed.
-It is plausible that they could be slightly strengthened
 ---
- .../services/misc/sourcehut/default.nix       | 61 ++++++++++++++++---
- 1 file changed, 51 insertions(+), 10 deletions(-)
+ maintainers/maintainer-list.nix               |  6 ++++
+ pkgs/development/libraries/mongoc/default.nix | 32 +++++++++++++++----
+ 2 files changed, 31 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index c0d5aa09a71b..4371af7bcf60 100644
---- a/nixos/modules/services/misc/sourcehut/default.nix
-+++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -343,7 +343,7 @@ in
-           redis = mkOption {
-             description = lib.mdDoc "The Redis connection used for the Celery worker.";
-             type = types.str;
--            default = "redis+socket:///run/redis-sourcehut-buildsrht/redis.sock?virtual_host=2";
-+            default = "redis://localhost:6379/0";
-           };
-           shell = mkOption {
-             description = lib.mdDoc ''
-@@ -376,7 +376,8 @@ in
-               of the build runner (with HTTP port if not 80).
-             '';
-             type = types.str;
--            default = "localhost:5020";
-+            default = "logs.${domain}";
-+            defaultText = "logs.example.com";
-           };
-           timeout = mkOption {
-             description = lib.mdDoc ''
-@@ -842,13 +843,20 @@ in
-             # Using this has the side effect of creating empty files in /usr/bin/
-             optionals cfg.builds.enable [
-               "${pkgs.writeShellScript "buildsrht-keys-wrapper" ''
--                set -e
--                cd /run/sourcehut/buildsrht/subdir
--                set -x
-+                set -ex
-+                cd /run/sourcehut/buildsrht/
-                 exec -a "$0" ${pkgs.sourcehut.buildsrht}/bin/buildsrht-keys "$@"
-               ''}:/usr/bin/buildsrht-keys"
--              "${pkgs.sourcehut.buildsrht}/bin/master-shell:/usr/bin/master-shell"
--              "${pkgs.sourcehut.buildsrht}/bin/runner-shell:/usr/bin/runner-shell"
-+              "${pkgs.writeShellScript "master-shell-wrapper" ''
-+                set -ex
-+                cd /run/sourcehut/buildsrht/
-+                exec -a "$0" ${pkgs.sourcehut.buildsrht}/bin/master-shell "$@"
-+              ''}:/usr/bin/master-shell"
-+              "${pkgs.writeShellScript "runner-shell-wrapper" ''
-+                set -ex
-+                cd /run/sourcehut/buildsrht/
-+                exec -a "$0" ${pkgs.sourcehut.buildsrht}/bin/runner-shell "$@"
-+              ''}:/usr/bin/runner-shell"
-             ] ++
-             optionals cfg.git.enable [
-               # /path/to/gitsrht-keys calls /path/to/gitsrht-shell,
-@@ -950,6 +958,38 @@ in
-           TimeoutStartSec = "1800s";
-           # buildsrht-worker looks up ../config.ini
-           WorkingDirectory = "-"+"/run/sourcehut/${serviceName}/subdir";
-+          # can possibly be strengthened.
-+          InaccessiblePaths = lib.mkForce [];
-+          RootDirectory = lib.mkForce null;
-+          RootDirectoryStartOnly = lib.mkForce false;
-+          PrivateTmp = lib.mkForce false;
-+          MountAPIVFS = lib.mkForce false;
-+          AmbientCapabilities = lib.mkForce null;
-+          CapabilityBoundingSet = lib.mkForce null;
-+          LockPersonality = lib.mkForce false;
-+          MemoryDenyWriteExecute = lib.mkForce false;
-+          NoNewPrivileges = lib.mkForce false;
-+          PrivateDevices = lib.mkForce false;
-+          PrivateMounts = lib.mkForce false;
-+          PrivateNetwork = lib.mkForce false;
-+          PrivateUsers = lib.mkForce false;
-+          ProcSubset = lib.mkForce "all";
-+          ProtectClock = lib.mkForce false;
-+          ProtectControlGroups = lib.mkForce false;
-+          ProtectHome = lib.mkForce false;
-+          ProtectHostname = lib.mkForce false;
-+          ProtectKernelLogs = lib.mkForce false;
-+          ProtectKernelModules = lib.mkForce false;
-+          ProtectKernelTunables = lib.mkForce false;
-+          ProtectProc = lib.mkForce false;
-+          ProtectSystem = lib.mkForce false;
-+          RemoveIPC = lib.mkForce false;
-+          RestrictAddressFamilies = lib.mkForce [ "~none" ];
-+          RestrictNamespaces = lib.mkForce false;
-+          RestrictRealtime = lib.mkForce false;
-+          RestrictSUIDSGID = lib.mkForce false;
-+          SystemCallFilter =  lib.mkForce [];
-+          SystemCallArchitectures = lib.mkForce null;
-         };
-       };
-       extraConfig = let
-@@ -967,9 +1007,8 @@ in
-         );
-         image_dir_pre = pkgs.symlinkJoin {
-           name = "buildsrht-worker-images-pre";
--          paths = image_dirs;
--            # FIXME: not working, apparently because ubuntu/latest is a broken link
--            # ++ [ "${pkgs.sourcehut.buildsrht}/lib/images" ];
-+          paths = image_dirs
-+            ++ [ "${pkgs.sourcehut.buildsrht}/lib/images" ];
-         };
-         image_dir = pkgs.runCommand "buildsrht-worker-images" { } ''
-           mkdir -p $out/images
-@@ -981,6 +1020,8 @@ in
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 30c1a1332e13..65c4f3f5cffe 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1071,6 +1071,12 @@
+     githubId = 56009;
+     name = "Arcadio Rubio García";
+   };
++  archer-65 = {
++    email = "mario.liguori.056@gmail.com";
++    github = "archer-65";
++    githubId = 76066109;
++    name = "Mario Liguori";
++  };
+   archseer = {
+     email = "blaz@mxxn.io";
+     github = "archseer";
+diff --git a/pkgs/development/libraries/mongoc/default.nix b/pkgs/development/libraries/mongoc/default.nix
+index 8b5753b3aca9..ecb247de0ba4 100644
+--- a/pkgs/development/libraries/mongoc/default.nix
++++ b/pkgs/development/libraries/mongoc/default.nix
+@@ -1,19 +1,36 @@
+-{ lib, stdenv, fetchzip, perl, pkg-config, libbson
+-, openssl, which, zlib, snappy
++{
++  lib,
++  stdenv,
++  fetchzip,
++  cmake,
++  pkg-config,
++  perl,
++  openssl,
++  zlib,
++  cyrus_sasl,
++  libbson,
++  snappy,
+ }:
+-
+ stdenv.mkDerivation rec {
+   pname = "mongoc";
+-  version = "1.8.0";
++  version = "1.23.1";
  
-           virtualisation.docker.enable = true;
+   src = fetchzip {
+     url = "https://github.com/mongodb/mongo-c-driver/releases/download/${version}/mongo-c-driver-${version}.tar.gz";
+     sha256 = "1vnnk3pwbcmwva1010bl111kdcdx3yb2w7j7a78hhvrm1k9r1wp8";
+   };
  
-+          services.redis.servers."".enable = true;
+-  nativeBuildInputs = [ pkg-config which perl ];
+-  buildInputs = [ openssl zlib ];
+-  propagatedBuildInputs = [ libbson snappy ];
++  # https://github.com/NixOS/nixpkgs/issues/25585
++  preFixup = ''rm -rf "$(pwd)" '';
 +
-           services.sourcehut.settings = mkMerge [
-             { # Note that git.sr.ht::dispatch is not a typo,
-               # gitsrht-dispatch always use this section
++  nativeBuildInputs = [cmake pkg-config perl];
++  buildInputs = [openssl zlib cyrus_sasl];
++  propagatedBuildInputs = [libbson snappy];
++
++  # -DMONGOC_TEST_USE_CRYPT_SHARED=OFF
++  # The `mongodl.py` script is causing issues, and you also need to disabled sandboxing for it. However, it is used only to run some tests.
++  # https://www.mongodb.com/community/forums/t/problem-downloading-crypt-shared-when-installing-the-mongodb-c-driver/189370
++  cmakeFlags = ["-DCMAKE_BUILD_TYPE=Release" "-DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF" "-DMONGOC_TEST_USE_CRYPT_SHARED=OFF"];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -22,6 +39,7 @@ stdenv.mkDerivation rec {
+     homepage = "http://mongoc.org";
+     license = licenses.asl20;
+     mainProgram = "mongoc-stat";
++    maintainers = with maintainers; [archer-65];
+     platforms = platforms.all;
+   };
+ }
