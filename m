@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 22.11.5 -> 22.11.7
-Date: Wed, 23 Nov 2022 11:38:46 +0000
-Message-ID: <202220.c1324922974@nixpkgs.nixlore.dev>
-In-Reply-To: <202220@nixpkgs.nixlore.dev>
-References: <202220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages.nix: reorder git-and-tools expressions
+Date: Wed, 23 Nov 2022 11:39:06 +0000
+Message-ID: <202465.c1324923268@nixpkgs.nixlore.dev>
+In-Reply-To: <202465@nixpkgs.nixlore.dev>
+References: <202465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202220#issuecomment-1324922974
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202465#issuecomment-1324923268
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #202504 for `release-22.11`.
+> For the log: next I will group all those expressions inside a typical `recurseIntoAttrs` thing.
+
+So you're basically reverting https://github.com/NixOS/nixpkgs/pull/109396?
