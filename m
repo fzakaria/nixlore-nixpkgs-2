@@ -1,45 +1,71 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Norbert Melzer" <timmelzer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustic-rs: 0.3.2 -> 0.4.0
-Date: Wed, 23 Nov 2022 15:09:39 +0000
-Message-ID: <202539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustic-rs: 0.3.2 -> 0.4.0
+Date: Wed, 23 Nov 2022 15:09:40 +0000
+Message-ID: <202539.patch.12cadc9f1147@nixpkgs.nixlore.dev>
+In-Reply-To: <202539@nixpkgs.nixlore.dev>
+References: <202539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202539/commits/12cadc9f1147200a13914468ddeb7c11705d049c
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* Upstream released a new version:
-
-  https://github.com/rustic-rs/rustic/releases/tag/v0.4.0
-* applies the changes suggested by @Atemu on the initial PR that slipped through because of a misunderstanding.
-* adds a "mainProgram" such that `nix run`/`lib.getExe` can succesfully build the correct path.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202539
-base-commit: 66c2941977faca286492049ddf6b38034c6018eb
+ pkgs/tools/backup/rustic-rs/default.nix | 11 ++++++-----
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/backup/rustic-rs/default.nix b/pkgs/tools/backup/rustic-rs/default.nix
+index 4d98fce5c60a..0a6fe2e0a70b 100644
+--- a/pkgs/tools/backup/rustic-rs/default.nix
++++ b/pkgs/tools/backup/rustic-rs/default.nix
+@@ -1,21 +1,21 @@
+-{ lib, fetchFromGitHub, rustPlatform, stdenv, darwin, installShellFiles }:
++{ lib, fetchFromGitHub, rustPlatform, stdenv, Security, installShellFiles }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rustic-rs";
+-  version = "0.3.2";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rustic-rs";
+     repo = "rustic";
+     rev = "v${version}";
+-    hash = "sha256-MGFtJUfPK6IH3w8xe/RZaXS+QDIVS3jFSnf4VYiSLM4=";
++    hash = "sha256-IyGSyyWhwxrevxWbnlfLVK0+Y1ZoKx2Dg1SRydG3nuo=";
+   };
+ 
+-  cargoHash = "sha256-siJrqL7HjUQvcyXpUN5rQWNeQNBc+693N1xTSvlOixI=";
++  cargoHash = "sha256-AE6z8/RO18FppLwsuz38JF/asI9dOLYmAErj1jzM3JA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ darwin.Security ];
++  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
+   postInstall = ''
+     for shell in {ba,fi,z}sh; do
+@@ -29,6 +29,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/rustic-rs/rustic";
+     changelog = "https://github.com/rustic-rs/rustic/blob/${src.rev}/changelog/${version}.txt";
+     description = "fast, encrypted, deduplicated backups powered by pure Rust";
++    mainProgram = "rustic";
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     license = [ lib.licenses.mit lib.licenses.asl20 ];
+     maintainers = [ lib.maintainers.nobbz ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c756cd748f18..d99492559ce5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24470,7 +24470,7 @@ with pkgs;
+ 
+   roon-server = callPackage ../servers/roon-server { };
+ 
+-  rustic-rs = callPackage ../tools/backup/rustic-rs { };
++  rustic-rs = callPackage ../tools/backup/rustic-rs { inherit (darwin) Security; };
+ 
+   supervise = callPackage ../tools/system/supervise { };
+ 
