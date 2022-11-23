@@ -1,24 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Tue, 22 Nov 2022 23:49:56 +0000
-Message-ID: <201859.rc1029918754@nixpkgs.nixlore.dev>
-In-Reply-To: <201859.rc1029849366@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev> <201859.rc1029849366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] fcitx5: 5.0.19 -> 5.0.20 and its plugins.
+Date: Wed, 23 Nov 2022 00:04:18 +0000
+Message-ID: <202037.c1324384528@nixpkgs.nixlore.dev>
+In-Reply-To: <202037@nixpkgs.nixlore.dev>
+References: <202037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#discussion_r1029918754
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202037#issuecomment-1324384528
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-> @@ -116,9 +113,6 @@ in stdenv.mkDerivation rec {
->      shared-mime-info
->      libwebp
->      libheif
-> -    python
-> -    # Duplicated here because python.withPackages does not expose the dev output with pkg-config files
-> -    python2.pkgs.pygtk
+I never used this feature. How do I test this module?
 
-Changed to a conditional
+
+From: Bobby Rong
+Sent: Tuesday, November 22, 2022 23:28
+To: NixOS/nixpkgs
+Cc: Vonfry; Author
+Subject: Re: [NixOS/nixpkgs] fcitx5: 5.0.19 -> 5.0.20 and its plugins. (PR#202037)
+
+Do you mind try to drop cldr-annotations per ***@***.*** and see if the emoji module still works? Thanks.
+—
+Reply to this email directly, view it on GitHub, or unsubscribe.
+You are receiving this because you authored the thread.Message ID: ***@***.***>
