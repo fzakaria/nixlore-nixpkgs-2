@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: 1.24.2 -> 1.24.3
-Date: Wed, 23 Nov 2022 01:04:25 +0000
-Message-ID: <199628.merged.1669165465@nixpkgs.nixlore.dev>
-In-Reply-To: <199628@nixpkgs.nixlore.dev>
-References: <199628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] OpenJDK: init 19.0.1
+Date: Wed, 23 Nov 2022 01:34:32 +0000
+Message-ID: <199802.c1324440149@nixpkgs.nixlore.dev>
+In-Reply-To: <199802@nixpkgs.nixlore.dev>
+References: <199802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199628
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199802#issuecomment-1324440149
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9b8f8f209a394238f218cd9b071a531ad12fdab.
+This is feeling pretty stable to me after a week at work.
