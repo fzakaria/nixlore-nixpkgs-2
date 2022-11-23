@@ -1,81 +1,53 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] sourcehut.todosrht: 0.72.2 -> 0.74.0
-Date: Wed, 23 Nov 2022 23:02:09 +0000
-Message-ID: <202608.patch.908447e57f76@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] sourcehut.pagessrht: 0.7.4 -> 0.9.0
+Date: Wed, 23 Nov 2022 23:02:10 +0000
+Message-ID: <202608.patch.f632f95546f1@nixpkgs.nixlore.dev>
 In-Reply-To: <202608@nixpkgs.nixlore.dev>
 References: <202608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202608/commits/908447e57f76998e2086f146ced7ac3091aa0cd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202608/commits/f632f95546f1bfde538d06699c7ba4c11a15be31
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../patches/todosrht/0001-schema-fix-typo.patch     | 13 +++++++++++++
- .../version-management/sourcehut/todo.nix           | 10 +++++++---
- 2 files changed, 20 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/version-management/sourcehut/patches/todosrht/0001-schema-fix-typo.patch
+ pkgs/applications/version-management/sourcehut/pages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/patches/todosrht/0001-schema-fix-typo.patch b/pkgs/applications/version-management/sourcehut/patches/todosrht/0001-schema-fix-typo.patch
-new file mode 100644
-index 000000000000..ad3e7ec5256c
---- /dev/null
-+++ b/pkgs/applications/version-management/sourcehut/patches/todosrht/0001-schema-fix-typo.patch
-@@ -0,0 +1,13 @@
-+diff --git a/schema.sql b/schema.sql
-+index 33623d2..89617a4 100644
-+--- a/schema.sql
-++++ b/schema.sql
-+@@ -355,7 +355,7 @@ CREATE TABLE user_webhook_subscription (
-+ 	created timestamp without time zone NOT NULL,
-+ 	url character varying(2048) NOT NULL,
-+ 	events character varying NOT NULL,
-+-	user_id integer REFERENCES "user"(id), ON DELETE CASCADE
-++	user_id integer REFERENCES "user"(id) ON DELETE CASCADE,
-+ 	token_id integer REFERENCES oauthtoken(id) ON DELETE CASCADE
-+ );
-+ 
-diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
-index b6e4f8c33110..be7ee9e1cc7e 100644
---- a/pkgs/applications/version-management/sourcehut/todo.nix
-+++ b/pkgs/applications/version-management/sourcehut/todo.nix
-@@ -14,15 +14,17 @@
+diff --git a/pkgs/applications/version-management/sourcehut/pages.nix b/pkgs/applications/version-management/sourcehut/pages.nix
+index edb9379c6ded..1bd9f4ad5c34 100644
+--- a/pkgs/applications/version-management/sourcehut/pages.nix
++++ b/pkgs/applications/version-management/sourcehut/pages.nix
+@@ -6,13 +6,13 @@
  
- buildPythonPackage rec {
-   pname = "todosrht";
--  version = "0.72.2";
-+  version = "0.74.0";
+ buildGoModule (rec {
+   pname = "pagessrht";
+-  version = "0.7.4";
++  version = "0.9.0";
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "todo.sr.ht";
+     repo = "pages.sr.ht";
      rev = version;
--    sha256 = "sha256-FLjVO8Y/9s2gFfMXwcY7Rj3WNzPEBYs1AEjiVZFWsT8=";
-+    sha256 = "sha256-/5ztB7FWWN9r0JkaNnSseJ8v/keLdRYIts8HpvX8i58=";
+-    sha256 = "sha256-WM9T2LS8yIqaR0PQQRgMk/tiMYcw8DZVPMqMWkj/5RY=";
++    sha256 = "sha256-yzNaUmdhMBgZi6F7EkFs58ZCsI+0K9SJgVxfHzUFay8=";
    };
  
-+  patches = [ ./patches/todosrht/0001-schema-fix-typo.patch ];
-+
    postPatch = ''
-     substituteInPlace Makefile \
-       --replace "all: api" ""
-@@ -32,7 +34,7 @@ buildPythonPackage rec {
-     inherit src version;
-     pname = "todosrht-api";
-     modRoot = "api";
--    vendorSha256 = "sha256-LB1H4jwnvoEyaaYJ09NI/M6IkgZwRet/fkso6b9EPV0=";
-+    vendorSha256 = "sha256-rvfG5F6ez8UM0dYVhKfzwtb7ZEJlaKMBAfKDbo3Aofc=";
-   } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
- 
-   propagatedBuildInputs = [
-@@ -48,6 +50,8 @@ buildPythonPackage rec {
+@@ -20,7 +20,7 @@ buildGoModule (rec {
+       --replace "all: server" ""
    '';
+ 
+-  vendorSha256 = "sha256-VOqY/nStqGyfWOXnJSZX8UYyp2kzcibQM2NRNysHYEc=";
++  vendorSha256 = "sha256-hQmnaYZD6QIlSS6MtocvnXdXHi+z69Tm7mwOq21yUmQ=";
  
    postInstall = ''
-+    mkdir -p $out/bin $out/share/sql
-+    cp schema.sql $out/share/sql/todo-schema.sql
-     ln -s ${todosrht-api}/bin/api $out/bin/todosrht-api
-   '';
- 
+     mkdir -p $out/share/sql/
+@@ -35,4 +35,4 @@ buildGoModule (rec {
+   };
+   # There is no ./loaders but this does not cause troubles
+   # to go generate
+-} // import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion= "0.17.9"; })
++} // import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion= "0.17.20"; })
