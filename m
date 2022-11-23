@@ -1,31 +1,48 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-stage-control: fix npmDepsHash
-Date: Wed, 23 Nov 2022 14:02:51 +0000
-Message-ID: <202525.patch.0678928c0560@nixpkgs.nixlore.dev>
-In-Reply-To: <202525@nixpkgs.nixlore.dev>
-References: <202525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
+Date: Wed, 23 Nov 2022 14:03:05 +0000
+Message-ID: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202525/commits/0678928c05601de59e3f57fb48c610672528b101
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/open-stage-control/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Compile everything by default with SSE4.2 to gain free performance.
+This also removes support for any CPU older than ~~westmere~~ Nehalem.
+Nehalem was chosen because the bootstrap gcc is to old to know westmere.
 
-diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
-index 015265774507..78c76f3c843a 100644
---- a/pkgs/applications/audio/open-stage-control/default.nix
-+++ b/pkgs/applications/audio/open-stage-control/default.nix
-@@ -16,7 +16,7 @@ buildNpmPackage rec {
-     ./package-lock.json.patch
-   ];
- 
--  npmDepsHash = "sha256-SGLcFjPnmhFoeXtP4gfGr4Qa1dTaXwSnzkweEvYW/1k=";
-+  npmDepsHash = "sha256-4TmESCUgpCfu7MeO6UmdveKxraYAYTeG4eM8HPvHsP4=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+TODO:
+- [x] Do we want to enable this?
+- [x] Do all the hydra builders support this?
+- [x] Write a changelog entry
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202526
+base-commit: 17dc4d77f379f291b000ed17d829a00fce3640f3
