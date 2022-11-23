@@ -1,48 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
-Date: Wed, 23 Nov 2022 14:03:05 +0000
-Message-ID: <202526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] lib/systems/architectures: add microarchitecture levels
+Date: Wed, 23 Nov 2022 14:03:06 +0000
+Message-ID: <202526.patch.0569ae5f3c04@nixpkgs.nixlore.dev>
+In-Reply-To: <202526@nixpkgs.nixlore.dev>
+References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526/commits/0569ae5f3c04ebba1eeb7910ef43e1b6e932753c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compile everything by default with SSE4.2 to gain free performance.
-This also removes support for any CPU older than ~~westmere~~ Nehalem.
-Nehalem was chosen because the bootstrap gcc is to old to know westmere.
-
-TODO:
-- [x] Do we want to enable this?
-- [x] Do all the hydra builders support this?
-- [x] Write a changelog entry
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202526
-base-commit: 17dc4d77f379f291b000ed17d829a00fce3640f3
+ lib/systems/architectures.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+index ddc320d24e0a..1103d32b3ea6 100644
+--- a/lib/systems/architectures.nix
++++ b/lib/systems/architectures.nix
+@@ -28,6 +28,12 @@ rec {
+     znver1         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+     znver2         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+     znver3         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
++    # Microarchitecture levels
++    # https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels
++    x86-64         = [ ];
++    x86-64-v2      = [ "sse3" "ssse3" "sse4_1" "sse4_2"                                                  ];
++    x86-64-v3      = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx" "avx2"          "fma"        ];
++    x86-64-v4      = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx" "avx2" "avx512" "fma"        ];
+     # other
+     armv5te        = [ ];
+     armv6          = [ ];
