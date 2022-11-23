@@ -1,22 +1,45 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet 3.1 is EOL
-Date: Wed, 23 Nov 2022 19:23:29 +0000
-Message-ID: <202572.c1325558760@nixpkgs.nixlore.dev>
-In-Reply-To: <202572@nixpkgs.nixlore.dev>
-References: <202572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wasabiwallet: 2.0.1.3 -> 2.0.2
+Date: Wed, 23 Nov 2022 19:24:42 +0000
+Message-ID: <202582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202572#issuecomment-1325558760
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202582
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have checked the listed packages that depend on .NET Core 3.1:
+###### Description of changes
 
-- `wasabibackend`: if we update it, we'll be able to move it to .NET 6.0
-- `alttpr-opentracker`: if we update it, we'll be able to move it to .NET 6.0
-- `baget`: **still on .NET Core 3.1 on source** (will block full removal, we'll probably need to mark .NET Core 3.1 with a warning as deprecated or get rid of this package)
-- `azure-functions-core-tools`: if we update it, we'll be able to move it to .NET 6.0 (partially in progress at #181126, however still using .NET Core 3.1 to run)
-- `inklecate`: if we update it, we'll be able to move it to .NET 6.0
-- `python-language-server`: **repo has been archived**, should be removed
+https://github.com/zkSNACKs/WalletWasabi/releases/tag/v2.0.2
+
+This release uses .NET 6 instead of .NET 5, which helps with https://github.com/NixOS/nixpkgs/issues/173115
+
+I also had to change up the derivation a bit, since the previous package wasn't starting up for me, due to missing dependencies. I now generate a wrapper script which sets LD_LIBRARY_PATH, instead of trying to find and patch all binaries with `patchelf`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202582
+base-commit: 59acc59808dffdf2d7dbc3097b4d41036be26ad5
