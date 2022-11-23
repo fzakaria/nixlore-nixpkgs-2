@@ -1,65 +1,20 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.calendar:_2.5_=E2=86=92_3.0?=
-Date: Wed, 23 Nov 2022 09:22:32 +0000
-Message-ID: <202486.patch.7d49f04d1c4f@nixpkgs.nixlore.dev>
-In-Reply-To: <202486@nixpkgs.nixlore.dev>
-References: <202486@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_ocamlPackages.reactivedata?= =?utf-8?q?:_0.2.2_=E2=86=92_0.3?=
+Date: Wed, 23 Nov 2022 09:31:26 +0000
+Message-ID: <202487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202486/commits/7d49f04d1c4fd83b25dfa8f8455c363588fd5c36
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202487
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/calendar/default.nix        | 32 +++++++++----------
- 1 file changed, 15 insertions(+), 17 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #201604.
 
-diff --git a/pkgs/development/ocaml-modules/calendar/default.nix b/pkgs/development/ocaml-modules/calendar/default.nix
-index 4c089b76f3ed..cf349eeb8bb1 100644
---- a/pkgs/development/ocaml-modules/calendar/default.nix
-+++ b/pkgs/development/ocaml-modules/calendar/default.nix
-@@ -1,27 +1,25 @@
--{ stdenv, lib, fetchurl, ocaml, findlib }:
-+{ lib, buildDunePackage, fetchFromGitHub, re }:
- 
--stdenv.mkDerivation rec {
--  pname = "ocaml-calendar";
--  version = "2.5";
-+buildDunePackage rec {
-+  pname = "calendar";
-+  version = "3.0.0";
-+  minimalOCamlVersion = "4.03";
- 
--  src = fetchurl {
--    url = "https://forge.ocamlcore.org/frs/download.php/915/calendar-${version}.tar.bz2";
--    sha256 = "04pvhwb664g3s644c7v7419a3kvf5s3pynkhmk5j59dvlfm1yf0f";
-+  src = fetchFromGitHub {
-+    owner = "ocaml-community";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-+VQzi6pEMqzV1ZR84Yjdu4jsJEWtx+7bd6PQGX7TiEs=";
-   };
- 
--  nativeBuildInputs = [ ocaml findlib ];
-+  propagatedBuildInputs = [ re ];
- 
-   strictDeps = true;
- 
--  createFindlibDestdir = true;
--
-   meta = {
--    homepage = "https://forge.ocamlcore.org/projects/calendar/";
--    description = "An Objective Caml library managing dates and times";
--    license = "LGPL";
--    platforms = ocaml.meta.platforms or [ ];
--    maintainers = [
--      lib.maintainers.gal_bolle
--    ];
-+    inherit (src.meta) homepage;
-+    description = "A library for handling dates and times";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = [ lib.maintainers.gal_bolle ];
-   };
- }
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202487
+base-commit: ff4a870412bd9b852a1c1c2eeedd0f1eef05b6aa
