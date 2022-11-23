@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dotd: add option to emulate behavior of .d folders
-Date: Wed, 23 Nov 2022 00:52:08 +0000
-Message-ID: <198317.closed.1669164728@nixpkgs.nixlore.dev>
-In-Reply-To: <198317@nixpkgs.nixlore.dev>
-References: <198317@nixpkgs.nixlore.dev>
+Subject: Re: nixos: losing network after "big" nixos-rebuild switch
+Date: Wed, 23 Nov 2022 09:10:29 +0000
+Message-ID: <198267.c1324745166@nixpkgs.nixlore.dev>
+In-Reply-To: <198267@nixpkgs.nixlore.dev>
+References: <198267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198317
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198267#issuecomment-1324745166
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Next time this happens, try https://github.com/NixOS/nixpkgs/issues/195777#issuecomment-1324378856, as it should narrow down the issue compared to the `sudo systemctl restart network-setup` workaround mentioned in the original post.
