@@ -1,38 +1,28 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Path library design
-Date: Wed, 23 Nov 2022 14:58:43 +0000
-Message-ID: <200718.c1325210081@nixpkgs.nixlore.dev>
-In-Reply-To: <200718@nixpkgs.nixlore.dev>
-References: <200718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] services.postgresql: Allow configuration of user roles in ensureUser
+Date: Wed, 23 Nov 2022 15:52:15 +0000
+Message-ID: <200724.rc1030610302@nixpkgs.nixlore.dev>
+In-Reply-To: <200724.patch.146620355f78@nixpkgs.nixlore.dev>
+References: <200724@nixpkgs.nixlore.dev> <200724.patch.146620355f78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200718#issuecomment-1325210081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200724#discussion_r1030610302
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
+> @@ -130,8 +130,113 @@ let
+> [...]
+> +          assert clauses['rolinherit'], 'expected user with clauses to have inherit clause'
+> +          assert clauses['rolcreaterole'], 'expected user with clauses to have create role clause'
+> +          assert clauses['rolcreatedb'], 'expected user with clauses to have create db clause'
+> +          assert clauses['rolcanlogin'], 'expected user with clauses to have login clause'
+> +          assert clauses['rolreplication'], 'expected user with clauses to have replication clause'
+> +          assert clauses['rolbypassrls'], 'expected user with clauses to have bypassrls clause'
+> +
+> +      with subtest("All user permissions default to false when ensureClauses is not provided"):
 
-> The current path problems related to `commitIdFromGitRepo` in #199772 (and its follow-ups, #201779, #202370 and some related issues) are a really good example of why a string-based path library (not doing any store imports) would be very useful.
-
-No, they're examples of why Nix needs to be backwards compatible.
-
-> Looking at `commitIdFromGitRepo`, these functions from the current proposal could be used:
-> 
-> * `join`
-> * `normalise`
-> * `isAbsolute`
-> * `relativeTo`
-
-I do see a couple of uses for `join`. Could you elaborate on the need for the other functions?
-
-> * `isAbsolute`
-
-The idea of "absoluteness" is only relevant to file system paths, not lazy trees. `isRoot` could apply to both traditional and lazy tree paths, but changes between instantiated and uninstantiated lazy trees. Perhaps store paths should also be considered "root"?
-
-> lazy trees
-
-This introduces a lot of uncertainty.
-If you ask me, it must prioritize compatibility over immediate performance improvements, but even if this was the case we have to take it into consideration; not for correctness but for performance.
-Without more information about lazy tree usage, performance and compatibility, this design effort is a fool's errand.
-I'll talk with Eelco about this.
+This is the default for NixOS admins who are unaware of this new feature, so it'd be a breaking change to remove all clauses. I think the `bool` types need to be `nullOr bool`, to represent "leave as is" with `null`.
+Then change the defaults to `null`, or perhaps add a new option so the defaults can be `if config.services.postgresql.declarativeRoleClauses then false else null`?
