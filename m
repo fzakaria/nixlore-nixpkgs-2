@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.neoconf-nvim: init at 2022-11-22
-Date: Wed, 23 Nov 2022 15:49:04 +0000
-Message-ID: <202456.merged.1669218544@nixpkgs.nixlore.dev>
-In-Reply-To: <202456@nixpkgs.nixlore.dev>
-References: <202456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-22.05] gitlab: 15.4.4 -> 15.6.0
+Date: Wed, 23 Nov 2022 15:50:09 +0000
+Message-ID: <202549.c1325289269@nixpkgs.nixlore.dev>
+In-Reply-To: <202549@nixpkgs.nixlore.dev>
+References: <202549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202456
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202549#issuecomment-1325289269
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2d098a944cc085b39df3b0b64fb7550f6401cae.
+`gitlab-workhorse.service` failed in the test. I'll take a look.
