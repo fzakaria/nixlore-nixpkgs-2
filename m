@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] staging-next-22.05 - iteration 15 - 2022-11-20
-Date: Wed, 23 Nov 2022 07:28:51 +0000
-Message-ID: <202023.merged.1669188531@nixpkgs.nixlore.dev>
-In-Reply-To: <202023@nixpkgs.nixlore.dev>
-References: <202023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: make global redirect vhost option accept exceptions
+Date: Wed, 23 Nov 2022 08:00:12 +0000
+Message-ID: <201867.c1324675204@nixpkgs.nixlore.dev>
+In-Reply-To: <201867@nixpkgs.nixlore.dev>
+References: <201867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202023
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201867#issuecomment-1324675204
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 0a3da52c89173ae43b07aaf2d66466ee8b3c0fbb.
+Changelog entry added.
