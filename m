@@ -1,20 +1,53 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.05] nixosTests/prosody: fix test
-Date: Wed, 23 Nov 2022 15:25:39 +0000
-Message-ID: <202544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests/prosody: add timeout
+Date: Wed, 23 Nov 2022 15:25:40 +0000
+Message-ID: <202544.patch.c60ec520ae3a@nixpkgs.nixlore.dev>
+In-Reply-To: <202544@nixpkgs.nixlore.dev>
+References: <202544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202544/commits/c60ec520ae3a9c4e2e5905c5196cd0db1b3e8d90
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #202491.
+The xmpp-sendmessage the slixmpp-powered python script tend to timeout
+and block the nixos channels.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+Adding a signal-based timeout making sure that whatever happens, the
+script won't run for more than 2 minutes. That should be pleinty
+enough time to finish regardless of the runner specs. As a data point,
+it runs in about 10 secs on my desktop machine.
 
+(cherry picked from commit 501d684de8fb70cac2e72eaaff0dcc94aa2af459)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202544
-base-commit: f10cdcf31dd2a436edbf7f0ad82c44b911804bc8
+ nixos/tests/xmpp/xmpp-sendmessage.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/tests/xmpp/xmpp-sendmessage.nix b/nixos/tests/xmpp/xmpp-sendmessage.nix
+index 80dfcff2d0eb..366759b935b1 100644
+--- a/nixos/tests/xmpp/xmpp-sendmessage.nix
++++ b/nixos/tests/xmpp/xmpp-sendmessage.nix
+@@ -12,6 +12,7 @@ in writeScriptBin "send-message" ''
+ #!${(python3.withPackages (ps: [ ps.slixmpp ])).interpreter}
+ import logging
+ import sys
++import signal
+ from types import MethodType
+ 
+ from slixmpp import ClientXMPP
+@@ -64,8 +65,13 @@ class CthonTest(ClientXMPP):
+         log.info('MUC join success!')
+         log.info('XMPP SCRIPT TEST SUCCESS')
+ 
++def timeout_handler(signalnum, stackframe):
++    print('ERROR: xmpp-sendmessage timed out')
++    sys.exit(1)
+ 
+ if __name__ == '__main__':
++    signal.signal(signal.SIGALRM, timeout_handler)
++    signal.alarm(120)
+     logging.basicConfig(level=logging.DEBUG,
+                         format='%(levelname)-8s %(message)s')
+ 
