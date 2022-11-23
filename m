@@ -1,17 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbeaver: 22.2.2 -> 22.2.4
-Date: Tue, 22 Nov 2022 19:42:19 +0000
-Message-ID: <198222.r1190679686@nixpkgs.nixlore.dev>
-In-Reply-To: <198222@nixpkgs.nixlore.dev>
-References: <198222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dotd: add option to emulate behavior of .d folders
+Date: Wed, 23 Nov 2022 00:52:07 +0000
+Message-ID: <198317.c1324415504@nixpkgs.nixlore.dev>
+In-Reply-To: <198317@nixpkgs.nixlore.dev>
+References: <198317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198222#pullrequestreview-1190679686
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198317#issuecomment-1324415504
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Moved to nixpkgs-brasil
 
-a quick looks suggests some dependencies are not pinned in gradle ([eg](https://github.com/dbeaver/dbeaver/blob/devel/product/localRepository/pom.xml#L52)) so the hash will always change. Seems pointless to merge a hash that we will need to update several times a week.
+https://github.com/nixosbrasil/nixpkgs-brasil/blob/master/nixos/dotd/default.nix
