@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-22.11]_ocamlPackages.{sexplib?= =?utf-8?q?,ppx=5Fexpect,core}:_0.15.0_=E2=86=92_0.15.1?=
-Date: Wed, 23 Nov 2022 05:59:44 +0000
-Message-ID: <202468.merged.1669183184@nixpkgs.nixlore.dev>
-In-Reply-To: <202468@nixpkgs.nixlore.dev>
-References: <202468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add libglvnd and fix electron flags
+Date: Wed, 23 Nov 2022 06:06:48 +0000
+Message-ID: <202352.r1191094095@nixpkgs.nixlore.dev>
+In-Reply-To: <202352@nixpkgs.nixlore.dev>
+References: <202352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202468
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202352#pullrequestreview-1191094095
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as ff4a870412bd9b852a1c1c2eeedd0f1eef05b6aa.
+Approved.
+
+Unfortunately I do not currently have a Wayland setup, so I cannot (and have not) personally tested this to see if this actually fixes that issue. However, the code changes look good to me, and it runs properly under X11. I also didn't see any `cannot open shared object file` errors.
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
