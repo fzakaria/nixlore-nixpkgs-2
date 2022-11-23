@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] tests: fixing fixing fixing
+Subject: [PATCH 12/17] tests: fixing fixing fixing
 Date: Wed, 23 Nov 2022 10:58:26 +0000
-Message-ID: <202497.patch.a5ad901ccc62@nixpkgs.nixlore.dev>
-In-Reply-To: <202497@nixpkgs.nixlore.dev>
-References: <202497@nixpkgs.nixlore.dev>
+Message-ID: <202498.patch.a5ad901ccc62@nixpkgs.nixlore.dev>
+In-Reply-To: <202498@nixpkgs.nixlore.dev>
+References: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/a5ad901ccc6240787a52b972a7f3ecbba42fac99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498/commits/a5ad901ccc6240787a52b972a7f3ecbba42fac99
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
