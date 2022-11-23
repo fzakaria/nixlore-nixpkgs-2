@@ -1,154 +1,110 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] nixos/sourcehut: refactor common api services
-Date: Wed, 23 Nov 2022 23:02:13 +0000
-Message-ID: <202608.patch.740e782c3d29@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] nixos/sourcehut: reverse proxy /query to apis
+Date: Wed, 23 Nov 2022 23:02:14 +0000
+Message-ID: <202608.patch.a2e8325ac95c@nixpkgs.nixlore.dev>
 In-Reply-To: <202608@nixpkgs.nixlore.dev>
 References: <202608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202608/commits/740e782c3d29d126b47fa87e7ab77d7c5c594065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202608/commits/a2e8325ac95cccd555bb7733c08a03675534f5f8
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #201424.
 ---
- .../services/misc/sourcehut/default.nix       | 33 +++----------------
- .../services/misc/sourcehut/service.nix       | 24 ++++++++++++++
- 2 files changed, 28 insertions(+), 29 deletions(-)
+ .../services/misc/sourcehut/default.nix       | 35 ++++---------------
+ .../services/misc/sourcehut/service.nix       | 19 ++++++++++
+ 2 files changed, 25 insertions(+), 29 deletions(-)
 
 diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
-index a79149c8f58a..5d2ec4892073 100644
+index 5d2ec4892073..9e1660e2f9bb 100644
 --- a/nixos/modules/services/misc/sourcehut/default.nix
 +++ b/nixos/modules/services/misc/sourcehut/default.nix
-@@ -917,11 +917,6 @@ in
-       inherit configIniOfService;
-       srvsrht = "buildsrht";
-       port = 5002;
--      extraServices.buildsrht-api = {
--        serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "5s";
--        serviceConfig.ExecStart = "${pkgs.sourcehut.buildsrht}/bin/buildsrht-api -b ${cfg.listenAddress}:${toString (cfg.builds.port + 100)}";
--      };
-       # TODO: a celery worker on the master and worker are apparently needed
-       extraServices.buildsrht-worker = let
-         qemuPackage = pkgs.qemu_kvm;
-@@ -1098,11 +1093,6 @@ in
-           };
-         })
+@@ -52,6 +52,12 @@ let
+       default = "https://${srv}.${domain}";
+       defaultText = "https://${srv}.example.com";
+     };
++    api-origin = mkOption {
++      description = lib.mdDoc "Origin URL for API, 100 more than web.";
++      type = types.str;
++      default = "http://${cfg.listenAddress}:${toString (cfg."${srv}".port + 100)}";
++      defaultText = ''http://<xref linkend="opt-services.sourcehut.listenAddress"/>:''${toString (<xref linkend="opt-services.sourcehut.${srv}.port"/> + 100)}'';
++    };
+     debug-host = mkOption {
+       description = lib.mdDoc "Address to bind the debug server to.";
+       type = with types; nullOr str;
+@@ -528,12 +534,6 @@ in
+         options."meta.sr.ht" =
+           removeAttrs (commonServiceSettings "meta")
+             ["oauth-client-id" "oauth-client-secret"] // {
+-          api-origin = mkOption {
+-            description = lib.mdDoc "Origin URL for API, 100 more than web.";
+-            type = types.str;
+-            default = "http://${cfg.listenAddress}:${toString (cfg.meta.port + 100)}";
+-            defaultText = ''http://<xref linkend="opt-services.sourcehut.listenAddress"/>:''${toString (<xref linkend="opt-services.sourcehut.meta.port"/> + 100)}'';
+-          };
+           webhooks = mkOption {
+             description = lib.mdDoc "The Redis connection used for the webhooks worker.";
+             type = types.str;
+@@ -1289,29 +1289,6 @@ in
+               fi
+             '');
+         }
+-        (mkIf cfg.nginx.enable {
+-          services.nginx.virtualHosts."meta.${domain}" = {
+-            locations."/query" = {
+-              proxyPass = cfg.settings."meta.sr.ht".api-origin;
+-              extraConfig = ''
+-                if ($request_method = 'OPTIONS') {
+-                  add_header 'Access-Control-Allow-Origin' '*';
+-                  add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
+-                  add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
+-                  add_header 'Access-Control-Max-Age' 1728000;
+-                  add_header 'Content-Type' 'text/plain; charset=utf-8';
+-                  add_header 'Content-Length' 0;
+-                  return 204;
+-                }
+-
+-                add_header 'Access-Control-Allow-Origin' '*';
+-                add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
+-                add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
+-                add_header 'Access-Control-Expose-Headers' 'Content-Length,Content-Range';
+-              '';
+-            };
+-          };
+-        })
        ];
--      extraServices.gitsrht-api = {
--        serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "5s";
--        serviceConfig.ExecStart = "${pkgs.sourcehut.gitsrht}/bin/gitsrht-api -b ${cfg.listenAddress}:${toString (cfg.git.port + 100)}";
--      };
-       extraServices.gitsrht-fcgiwrap = mkIf cfg.nginx.enable {
-         serviceConfig = {
-           # Socket is passed by gitsrht-fcgiwrap.socket
-@@ -1137,6 +1127,9 @@ in
-       } ];
-       port = 5010;
-       webhooks = true;
-+      apiConfig = {
-+        path = [ cfg.hg.package ];
-+      };
-       extraTimers.hgsrht-periodic = {
-         service = baseService;
-         timerConfig.OnCalendar = ["*:0/20"];
-@@ -1146,11 +1139,6 @@ in
-         timerConfig.OnCalendar = ["daily"];
-         timerConfig.AccuracySec = "1h";
-       };
--      extraServices.hgsrht-api = {
--        serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "5s";
--        serviceConfig.ExecStart = "${pkgs.sourcehut.hgsrht}/bin/hgsrht-api -b ${cfg.listenAddress}:${toString (cfg.hg.port + 100)}";
--      };
-       extraConfig = mkMerge [
-         {
-           users.users.${cfg.hg.user}.shell = pkgs.bash;
-@@ -1211,11 +1199,6 @@ in
-       inherit configIniOfService;
-       port = 5006;
-       webhooks = true;
--      extraServices.listssrht-api = {
--        serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "5s";
--        serviceConfig.ExecStart = "${pkgs.sourcehut.listssrht}/bin/listssrht-api -b ${cfg.listenAddress}:${toString (cfg.lists.port + 100)}";
--      };
-       # Receive the mail from Postfix and enqueue them into Redis and PostgreSQL
-       extraServices.listssrht-lmtp = {
-         wants = [ "postfix.service" ];
-@@ -1268,9 +1251,7 @@ in
-         OnCalendar = ["daily"];
-         AccuracySec = "1h";
-       };
--      extraServices.metasrht-api = {
--        serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "5s";
-+      apiConfig = {
-         preStart = "set -x\n" + concatStringsSep "\n\n" (attrValues (mapAttrs (k: s:
-           let srvMatch = builtins.match "^([a-z]*)\\.sr\\.ht$" k;
-               srv = head srvMatch;
-@@ -1282,7 +1263,6 @@ in
-               -c "UPDATE oauthclient SET preauthorized = true WHERE client_id = '${s.oauth-client-id}'"
-           ''
-           ) cfg.settings));
--        serviceConfig.ExecStart = "${pkgs.sourcehut.metasrht}/bin/metasrht-api -b ${cfg.listenAddress}:${toString (cfg.meta.port + 100)}";
-       };
-       extraConfig = mkMerge [
-         {
-@@ -1380,11 +1360,6 @@ in
-       inherit configIniOfService;
-       port = 5003;
-       webhooks = true;
--      extraServices.todosrht-api = {
--        serviceConfig.Restart = "always";
--        serviceConfig.RestartSec = "5s";
--        serviceConfig.ExecStart = "${pkgs.sourcehut.todosrht}/bin/todosrht-api -b ${cfg.listenAddress}:${toString (cfg.todo.port + 100)}";
--      };
-       extraServices.todosrht-lmtp = {
-         wants = [ "postfix.service" ];
-         unitConfig.JoinsNamespaceOf = optional cfg.postfix.enable "postfix.service";
+     })
+ 
 diff --git a/nixos/modules/services/misc/sourcehut/service.nix b/nixos/modules/services/misc/sourcehut/service.nix
-index 1776ec8c7bed..ec14946efd02 100644
+index ec14946efd02..ce014a097b4c 100644
 --- a/nixos/modules/services/misc/sourcehut/service.nix
 +++ b/nixos/modules/services/misc/sourcehut/service.nix
-@@ -3,6 +3,7 @@ srv:
- , srvsrht ? "${srv}srht" # Because "buildsrht" does not follow that pattern (missing an "s").
- , iniKey ? "${srv}.sr.ht"
- , webhooks ? false
-+, apiConfig ? {}
- , extraTimers ? {}
- , mainService ? {}
- , extraServices ? {}
-@@ -316,6 +317,29 @@ in
-         } mainService ]);
-       }
- 
-+      {
-+        "${srvsrht}-api" = baseService "${srvsrht}-api" { } (lib.mkMerge [
-+          {
-+            description = "sourcehut ${srv}.sr.ht api service";
-+            after = [ "${srvsrht}.service" ];
-+            wantedBy = [ "${srvsrht}.service" ];
-+            partOf = [ "${srvsrht}.service" ];
-+            serviceConfig = {
-+              Type = "simple";
-+              Restart = "always";
-+              RestartSec = "5s";
-+              ExecStart = "${
-+                  pkgs.sourcehut."${srvsrht}"
-+                }/bin/${srvsrht}-api -b ${cfg.listenAddress}:${
-+                  toString (srvCfg.port + 100)
-+                }";
-+              StateDirectory = "sourcehut/${srvsrht}";
-+            };
-+          }
-+          apiConfig
-+        ]);
-+      }
+@@ -216,6 +216,25 @@ in
+     services.nginx = mkIf cfg.nginx.enable {
+       virtualHosts."${srv}.${cfg.settings."sr.ht".global-domain}" = mkMerge [ {
+         forceSSL = mkDefault true;
++        locations."/query" = {
++          proxyPass = cfg.settings."${srv}.sr.ht".api-origin;
++          extraConfig = ''
++            if ($request_method = 'OPTIONS') {
++              add_header 'Access-Control-Allow-Origin' '*';
++              add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
++              add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
++              add_header 'Access-Control-Max-Age' 1728000;
++              add_header 'Content-Type' 'text/plain; charset=utf-8';
++              add_header 'Content-Length' 0;
++              return 204;
++            }
 +
-       (mkIf webhooks {
-         "${srvsrht}-webhooks" = baseService "${srvsrht}-webhooks" {}
-           {
++            add_header 'Access-Control-Allow-Origin' '*';
++            add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
++            add_header 'Access-Control-Allow-Headers' 'User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range';
++            add_header 'Access-Control-Expose-Headers' 'Content-Length,Content-Range';
++          '';
++        };
+         locations."/".proxyPass = "http://${cfg.listenAddress}:${toString srvCfg.port}";
+         locations."/static" = {
+           root = "${pkgs.sourcehut.${srvsrht}}/${pkgs.sourcehut.python.sitePackages}/${srvsrht}";
