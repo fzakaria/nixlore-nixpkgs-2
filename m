@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.lxmf: 0.2.4 -> 0.2.5
-Date: Wed, 23 Nov 2022 16:14:54 +0000
-Message-ID: <202474.r1191936268@nixpkgs.nixlore.dev>
-In-Reply-To: <202474@nixpkgs.nixlore.dev>
-References: <202474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] boot: Development (& experimental) setup for SecureBoot
+Date: Wed, 23 Nov 2022 16:23:06 +0000
+Message-ID: <202498.c1325336605@nixpkgs.nixlore.dev>
+In-Reply-To: <202498@nixpkgs.nixlore.dev>
+References: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202474#pullrequestreview-1191936268
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498#issuecomment-1325336605
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Likely some GitHub / user connection issue happened while submitting; given that this is a duplicate of https://github.com/NixOS/nixpkgs/pull/202497 (exact same branch, too), I'm going to close this (since it came sequentially after that one... :P).
