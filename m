@@ -1,37 +1,60 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] antimony: 2020-03-28 -> 2022-11-23
-Date: Wed, 23 Nov 2022 10:46:52 +0000
-Message-ID: <202495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] antimony: 2020-03-28 -> 2022-11-23
+Date: Wed, 23 Nov 2022 10:46:53 +0000
+Message-ID: <202495.patch.6c534a48f46b@nixpkgs.nixlore.dev>
+In-Reply-To: <202495@nixpkgs.nixlore.dev>
+References: <202495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202495/commits/6c534a48f46b6a6768cbc8547cf0d4989bdc3dbc
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This allows building Antimony with Qt 5.15. See #201765.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested basic functionality
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows building Antimony with Qt 5.15
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202495
-base-commit: bd883b38425baf848c6ec41673dfb0cbaffe9461
+ pkgs/applications/graphics/antimony/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                 | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/graphics/antimony/default.nix b/pkgs/applications/graphics/antimony/default.nix
+index 0b70d67b2719..50156802779c 100644
+--- a/pkgs/applications/graphics/antimony/default.nix
++++ b/pkgs/applications/graphics/antimony/default.nix
+@@ -5,19 +5,19 @@
+ }:
+ 
+ let
+-  gitRev    = "8fb4b0929ce84cf375bfb83a9d522ccd80681eaf";
++  gitRev    = "8b805c674adad536f9dd552b4be75fadcb3c7db6";
+   gitBranch = "develop";
+   gitTag    = "0.9.3";
+ in
+   stdenv.mkDerivation {
+     pname = "antimony";
+-    version = "2020-03-28";
++    version = "2022-11-23";
+ 
+     src = fetchFromGitHub {
+       owner  = "mkeeter";
+       repo   = "antimony";
+       rev    = gitRev;
+-      sha256 = "1s0zmq5jmhmb1wcsyaxfmii448g6x8b41mzvb1awlljj85qj0k2s";
++      sha256 = "NmOuBewfHqtAim2cNP62LXgRjVWuVUGweV46sY1qjGk=";
+     };
+ 
+     patches = [ ./paths-fix.patch ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 343176a0d47e..a9ea4ea90e4a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27329,7 +27329,7 @@ with pkgs;
+ 
+   antfs-cli = callPackage ../applications/misc/antfs-cli {};
+ 
+-  antimony = libsForQt514.callPackage ../applications/graphics/antimony {};
++  antimony = libsForQt5.callPackage ../applications/graphics/antimony {};
+ 
+   antiword = callPackage ../applications/office/antiword {};
+ 
