@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snappymail: 2.21.3 -> 2.21.4
-Date: Wed, 23 Nov 2022 05:29:56 +0000
-Message-ID: <202470.patch.6a7cc8d58779@nixpkgs.nixlore.dev>
-In-Reply-To: <202470@nixpkgs.nixlore.dev>
-References: <202470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] maintainers: mobile: add members and packages
+Date: Wed, 23 Nov 2022 05:43:47 +0000
+Message-ID: <202325.rc1030038611@nixpkgs.nixlore.dev>
+In-Reply-To: <202325.patch.32b8ac4dba5e@nixpkgs.nixlore.dev>
+References: <202325@nixpkgs.nixlore.dev> <202325.patch.32b8ac4dba5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202470/commits/6a7cc8d58779ebcfac2f1c4a4418b07725c06d05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202325#discussion_r1030038611
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/snappymail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -467,7 +467,9 @@ with lib.maintainers; {
+>  
+>    mobile = {
+>      members = [
+> +      mindavi
+>        samueldr
+> +      tomfitzhenry
 
-diff --git a/pkgs/servers/snappymail/default.nix b/pkgs/servers/snappymail/default.nix
-index e8db05548070..a76184281762 100644
---- a/pkgs/servers/snappymail/default.nix
-+++ b/pkgs/servers/snappymail/default.nix
-@@ -2,11 +2,11 @@
- , dataPath ? "/var/lib/snappymail" }:
- stdenv.mkDerivation rec {
-   pname = "snappymail";
--  version = "2.21.3";
-+  version = "2.21.4";
- 
-   src = fetchurl {
-     url = "https://github.com/the-djmaze/snappymail/releases/download/v${version}/snappymail-${version}.tar.gz";
--    sha256 = "sha256-lDtbbovgPuXOgNKkHN2EiDltgzSQCVNvN/Qw4FOUVwo=";
-+    sha256 = "sha256-NxE3weZRI06scDZHSL5QjL+boc0GVffHCTzBxncBIuU=";
-   };
- 
-   sourceRoot = "snappymail";
+What name could it have, such that there is a distinction between the *Mobile NixOS* maintainers, and the *Mobile ecosystems in Nixpkgs* maintainers?
+
+TBF `mobile` hasn't been used yet, but if/when generic things are upstreamed back into Nixpkgs, they would be maintained by *Mobile NixOS* maintainers.
+
+Any suggestions?
