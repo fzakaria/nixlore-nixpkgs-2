@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] bootspec: implement nixos-install-bootloader
+Subject: [PATCH 16/17] bootspec: implement nixos-install-bootloader
 Date: Wed, 23 Nov 2022 10:58:30 +0000
-Message-ID: <202497.patch.3da64563a6af@nixpkgs.nixlore.dev>
-In-Reply-To: <202497@nixpkgs.nixlore.dev>
-References: <202497@nixpkgs.nixlore.dev>
+Message-ID: <202498.patch.3da64563a6af@nixpkgs.nixlore.dev>
+In-Reply-To: <202498@nixpkgs.nixlore.dev>
+References: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/3da64563a6af4610ea385e553f2df631eb85e8fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498/commits/3da64563a6af4610ea385e553f2df631eb85e8fd
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
