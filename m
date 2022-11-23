@@ -1,15 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monero: 1.0.1 -> 1.1.1
-Date: Wed, 23 Nov 2022 09:13:29 +0000
-Message-ID: <202463.merged.1669194809@nixpkgs.nixlore.dev>
-In-Reply-To: <202463@nixpkgs.nixlore.dev>
-References: <202463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] i2pd: 2.43.0 -> 2.44.0
+Date: Wed, 23 Nov 2022 09:16:25 +0000
+Message-ID: <202483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202463
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202483
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7db6a8abd0abaee59f00b86f7b23a415d663971.
+Bot-based backport to `release-22.11`, triggered by a label in #202307.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202483
+base-commit: ff4a870412bd9b852a1c1c2eeedd0f1eef05b6aa
