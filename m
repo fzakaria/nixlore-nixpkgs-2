@@ -1,39 +1,15 @@
-From: "gp2112" <me@guip.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.monero: 1.0.1 -> 1.1.1
-Date: Wed, 23 Nov 2022 09:19:30 +0000
-Message-ID: <202485.patch.250568041644@nixpkgs.nixlore.dev>
-In-Reply-To: <202485@nixpkgs.nixlore.dev>
-References: <202485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.monero: 1.0.1 -> 1.1.1
+Date: Wed, 23 Nov 2022 09:19:31 +0000
+Message-ID: <202463.c1324756128@nixpkgs.nixlore.dev>
+In-Reply-To: <202463@nixpkgs.nixlore.dev>
+References: <202463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202485/commits/25056804164471f5c61920ccb4ab9da153d9a77d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202463#issuecomment-1324756128
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 443f5eb97f63017b37cf19916240c5f42ba5971b)
----
- pkgs/development/python-modules/monero/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/monero/default.nix b/pkgs/development/python-modules/monero/default.nix
-index 907e54417d6d..82e04542b664 100644
---- a/pkgs/development/python-modules/monero/default.nix
-+++ b/pkgs/development/python-modules/monero/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "monero";
--  version = "1.0.1";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "monero-ecosystem";
-     repo = "monero-python";
-     rev = "v${version}";
--    sha256 = "sha256-ZjAShIeGVVIKlwgSNPVSN7eaqhKu3wEpDP9wgBMOyZU=";
-+    sha256 = "sha256-WIF3pFBOLgozYTrQHLzIRgSlT3dTZTe+7sF/dVjVdTo=";
-   };
- 
-   postPatch = ''
+Successfully created backport PR #202485 for `release-22.11`.
