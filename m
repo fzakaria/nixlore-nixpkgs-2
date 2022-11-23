@@ -1,33 +1,91 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.core:_0.15.0_=E2=86=92_0.15.1?=
-Date: Wed, 23 Nov 2022 04:33:44 +0000
-Message-ID: <202468.patch.d28202fdcd3a@nixpkgs.nixlore.dev>
-In-Reply-To: <202468@nixpkgs.nixlore.dev>
-References: <202468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfitsio: 4.1.0 -> 4.2.0
+Date: Wed, 23 Nov 2022 04:34:07 +0000
+Message-ID: <202171.c1324538524@nixpkgs.nixlore.dev>
+In-Reply-To: <202171@nixpkgs.nixlore.dev>
+References: <202171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202468/commits/d28202fdcd3a0cc27f4c3c106765d8e634eaa98c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202171#issuecomment-1324538524
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e2c35a552cc89eda94910f1bf84a8e4f923f7051)
----
- pkgs/development/ocaml-modules/janestreet/0.15.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 202171` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-index 3c5d939ad388..5ced2323ea70 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-@@ -248,7 +248,8 @@ with self;
- 
-   core = janePackage {
-     pname = "core";
--    hash = "1m2ybvlz9zlb2d0jc0j7wdgd18mx9sh3ds2ylkv0cfjx1pzi0l25";
-+    version = "0.15.1";
-+    hash = "sha256-SHjnNFl+JAjdgVoRgmnz0wqrrc3zoh0ZyG2UhUsUbJ8=";
-     meta.description = "Industrial strength alternative to OCaml's standard library";
-     buildInputs = [ jst-config ];
-     propagatedBuildInputs = [ base base_bigstring base_quickcheck ppx_jane time_now ];
+  10 packages marked as broken and skipped:
+
+- gplates
+- merkaartor
+- openorienteering-mapper
+- python310Packages.bsuite
+- python310Packages.pygmt
+- python310Packages.rlax
+- python39Packages.bsuite
+- python39Packages.pygmt
+- python39Packages.rlax
+- stellarium
+
+  8 packages failed to build:
+
+- joplin
+- perl534Packages.Tirex
+- perl536Packages.Tirex
+- python310Packages.cartopy
+- python310Packages.python-mapnik
+- python39Packages.cartopy
+- python39Packages.python-mapnik
+- t-rex
+
+  49 packages built:
+
+- cfitsio
+- faircamp
+- gdal (python310Packages.gdal)
+- gildas
+- gmt
+- gnuastro
+- grass
+- gwyddion
+- haskellPackages.gi-vips
+- imgproxy
+- libLAS
+- mapcache
+- mapnik
+- mapproxy
+- mapserver
+- nip2
+- pdal
+- photoflow
+- postgresql11Packages.postgis
+- postgresql12Packages.postgis
+- postgresql13Packages.postgis
+- postgresqlPackages.postgis (postgresql14Packages.postgis)
+- postgresql15Packages.postgis
+- python310Packages.asf-search
+- python310Packages.fiona
+- python310Packages.geopandas
+- python310Packages.osmnx
+- python310Packages.plotnine
+- python310Packages.pyvips
+- python310Packages.rasterio
+- python310Packages.wktutils
+- worldengine-cli (python310Packages.worldengine)
+- python39Packages.asf-search
+- python39Packages.fiona
+- python39Packages.gdal
+- python39Packages.geopandas
+- python39Packages.osmnx
+- python39Packages.plotnine
+- python39Packages.pyvips
+- python39Packages.rasterio
+- python39Packages.wktutils
+- python39Packages.worldengine
+- rubyPackages.ruby-vips (rubyPackages_2_7.ruby-vips)
+- rubyPackages_3_0.ruby-vips
+- rubyPackages_3_1.ruby-vips
+- saga
+- stellarsolver
+- udig
+- vips
