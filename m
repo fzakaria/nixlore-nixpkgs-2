@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] bootspec: don't generate for containers
+Subject: [PATCH 05/17] bootspec: don't generate for containers
 Date: Wed, 23 Nov 2022 10:58:19 +0000
-Message-ID: <202497.patch.e1e8c44614df@nixpkgs.nixlore.dev>
-In-Reply-To: <202497@nixpkgs.nixlore.dev>
-References: <202497@nixpkgs.nixlore.dev>
+Message-ID: <202498.patch.e1e8c44614df@nixpkgs.nixlore.dev>
+In-Reply-To: <202498@nixpkgs.nixlore.dev>
+References: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/e1e8c44614df3a7c66c1206ab52f7753f1bffea5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498/commits/e1e8c44614df3a7c66c1206ab52f7753f1bffea5
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
