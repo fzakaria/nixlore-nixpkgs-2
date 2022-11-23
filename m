@@ -1,44 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 109.0.5410.0 -> 109.0.5414.10
-Date: Wed, 23 Nov 2022 19:32:45 +0000
-Message-ID: <202585.patch.6492d6462839@nixpkgs.nixlore.dev>
-In-Reply-To: <202585@nixpkgs.nixlore.dev>
-References: <202585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] cfitsio: 4.1.0 -> 4.2.0
+Date: Wed, 23 Nov 2022 19:52:50 +0000
+Message-ID: <202577.r1192201545@nixpkgs.nixlore.dev>
+In-Reply-To: <202577@nixpkgs.nixlore.dev>
+References: <202577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202585/commits/6492d64628390ea421829b15e6f19626657df01d
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202577#pullrequestreview-1192201545
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index e2911963fa7c..4fc987fac694 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,15 +32,15 @@
-     }
-   },
-   "dev": {
--    "version": "109.0.5410.0",
--    "sha256": "00g8q0qzl8kyc9j60nsvvjkr2x9js2xvbkmwp77p8b6gg0pyymjn",
--    "sha256bin64": "0ljhc5lqdy01apzyj96xzl931d904i37x62257s1h35w0j78mps0",
-+    "version": "109.0.5414.10",
-+    "sha256": "05yhfb5gznllh9rm6jhzaakj5kvdlxa8c4zqml10h297dbyr44bf",
-+    "sha256bin64": "01fzjxrgzhccj75gvqj5w2xhqrphwzycdfqbsd6nc5p08jizpvy0",
-     "deps": {
-       "gn": {
--        "version": "2022-10-28",
-+        "version": "2022-11-10",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "a4d67be044b42963de801001e7146f9657c7fad4",
--        "sha256": "0wikkkx503ip5xr72bz6d6sh2k50h5wlz9y8vmasvnrz9kjmlv5b"
-+        "rev": "1c4151ff5c1d6fbf7fa800b8d4bb34d3abc03a41",
-+        "sha256": "02621c9nqpr4pwcapy31x36l5kbyd0vdgd0wdaxj5p8hrxk67d6b"
-       }
-     }
-   },
+Reviewed-by: xbreak <xbreak@users.noreply.github.com>
