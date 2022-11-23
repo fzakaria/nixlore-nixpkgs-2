@@ -1,27 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/security/wrappers: fix for #98863
-Date: Wed, 23 Nov 2022 19:35:06 +0000
-Message-ID: <201536.rc1030814333@nixpkgs.nixlore.dev>
-In-Reply-To: <201536.rc1027145147@nixpkgs.nixlore.dev>
-References: <201536@nixpkgs.nixlore.dev> <201536.rc1027145147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zlint: init at 3.4.0
+Date: Wed, 23 Nov 2022 20:14:50 +0000
+Message-ID: <201537.rc1030840191@nixpkgs.nixlore.dev>
+In-Reply-To: <201537.patch.12df3ab954b5@nixpkgs.nixlore.dev>
+References: <201537@nixpkgs.nixlore.dev> <201537.patch.12df3ab954b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201536#discussion_r1030814333
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201537#discussion_r1030840191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
-> @@ -125,113 +126,120 @@ static int make_caps_ambient(const char *self_path) {
+> diff --git a/pkgs/tools/security/zlint/default.nix b/pkgs/tools/security/zlint/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +    }
-> 
->      // Read the capabilities set on the wrapper and raise them in to
->      // the ambient set so the program we're wrapping receives the
->      // capabilities too!
-> -    if (make_caps_ambient(self_path) != 0) {
-> -        free(self_path);
-> +    if (make_caps_ambient(exe_fd) != 0) {
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.version=${version}"
+> +  ];
+> +
+> +  # Checks rely on .git directory, leaveDotGit makes the source derivation flaky.
+> +  doCheck = false;
 
-Hmmm. Wording looks generic in the «race-condition-like-assumption-breaking-style»…
+Can we patch that it requires a git directory?
