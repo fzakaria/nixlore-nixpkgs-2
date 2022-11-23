@@ -1,15 +1,15 @@
-From: "noonien" <noonien@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: Package nvidia-bug-report.sh
-Date: Tue, 22 Nov 2022 18:20:32 +0000
-Message-ID: <172739.c1324076369@nixpkgs.nixlore.dev>
-In-Reply-To: <172739@nixpkgs.nixlore.dev>
-References: <172739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
+Date: Wed, 23 Nov 2022 12:29:47 +0000
+Message-ID: <172736.c1324988668@nixpkgs.nixlore.dev>
+In-Reply-To: <172736@nixpkgs.nixlore.dev>
+References: <172736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172739#issuecomment-1324076369
-X-GitHub-Login: noonien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#issuecomment-1324988668
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything I can do to help with this PR?
+This PR has stayed dormant and requested for long enough. It's working, let's merge it. I'll do so myself the next time I come across this PR unless there's major problems being brought up until then.
