@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nomad_1_2: 1.2.14 -> 1.2.15, nomad_1_3: 1.3.7 -> 1.3.8, nomad_1_4: 1.4.2 -> 1.4.3, nomad: 1.3 -> 1.4
-Date: Wed, 23 Nov 2022 00:04:45 +0000
-Message-ID: <202427.merged.1669161885@nixpkgs.nixlore.dev>
-In-Reply-To: <202427@nixpkgs.nixlore.dev>
-References: <202427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: Allow configuring sidekiq processes
+Date: Wed, 23 Nov 2022 00:08:03 +0000
+Message-ID: <202408.r1190915335@nixpkgs.nixlore.dev>
+In-Reply-To: <202408@nixpkgs.nixlore.dev>
+References: <202408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202427
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202408#pullrequestreview-1190915335
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b72a75e7d7e68cfaf6a802d633797052920ab3cf.
+Approved.
+
+Looks good, test is green here.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
