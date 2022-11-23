@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] safety-cli: 2.3.1 -> 2.3.2
-Date: Wed, 23 Nov 2022 03:32:25 +0000
-Message-ID: <202466.patch.247840af626f@nixpkgs.nixlore.dev>
-In-Reply-To: <202466@nixpkgs.nixlore.dev>
-References: <202466@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] terraform-providers: update 2022-11-23
+Date: Wed, 23 Nov 2022 03:33:08 +0000
+Message-ID: <202467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202466/commits/247840af626f8b16216b1fa6408b53585dc30ce2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202467
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/safety/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
-index fdd0c975272f..b93493e250b3 100644
---- a/pkgs/development/python-modules/safety/default.nix
-+++ b/pkgs/development/python-modules/safety/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "safety";
--  version = "2.3.1";
-+  version = "2.3.2";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-bm/LfU6DIQmM8on1m2UFHK/TRn8InG5XyfiUrjLCO3E=";
-+    hash = "sha256-ftjXH1unWQ0cmr+iLHKmTeOJri4HxnMrHJCVWhaMVb8=";
-   };
- 
-   postPatch = ''
+https://github.com/NixOS/nixpkgs/actions/runs/3528919769
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202467
+base-commit: 601c8cc0dc4aec8bea84a1a7f518a59143d989e0
