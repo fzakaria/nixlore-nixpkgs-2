@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolframscript: init at 12.1.0
-Date: Tue, 08 Nov 2022 00:45:48 +0000
-Message-ID: <93579.closed.1667868348@nixpkgs.nixlore.dev>
-In-Reply-To: <93579@nixpkgs.nixlore.dev>
-References: <93579@nixpkgs.nixlore.dev>
+Subject: Re: Allow fetchzip to use fetchurl's urls attribute
+Date: Wed, 23 Nov 2022 00:56:01 +0000
+Message-ID: <93690.c1324417172@nixpkgs.nixlore.dev>
+In-Reply-To: <93690@nixpkgs.nixlore.dev>
+References: <93690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93579
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93690#issuecomment-1324417172
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fetchzip supports `urls` since 9f78dd4a1cb4b20c820ed98c7a69e9c6534fff71.
