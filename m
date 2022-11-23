@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: reorder git-and-tools expressions
-Date: Wed, 23 Nov 2022 11:39:06 +0000
-Message-ID: <202465.c1324923268@nixpkgs.nixlore.dev>
-In-Reply-To: <202465@nixpkgs.nixlore.dev>
-References: <202465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 22.11.5 -> 22.11.7
+Date: Wed, 23 Nov 2022 11:42:38 +0000
+Message-ID: <202220.c1324926818@nixpkgs.nixlore.dev>
+In-Reply-To: <202220@nixpkgs.nixlore.dev>
+References: <202220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202465#issuecomment-1324923268
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202220#issuecomment-1324926818
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the log: next I will group all those expressions inside a typical `recurseIntoAttrs` thing.
-
-So you're basically reverting https://github.com/NixOS/nixpkgs/pull/109396?
+Git push to origin failed for release-22.11 with exitcode 1
