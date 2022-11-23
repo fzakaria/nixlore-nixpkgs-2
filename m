@@ -1,35 +1,45 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] lib/systems/architecture: bump default architecture to x86-64-v2
-Date: Wed, 23 Nov 2022 14:03:07 +0000
-Message-ID: <202526.patch.b810ffcb8542@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] lib/systems/architectures: add microarchitecture levels to inferiors
+Date: Wed, 23 Nov 2022 14:03:08 +0000
+Message-ID: <202526.patch.b47648471aea@nixpkgs.nixlore.dev>
 In-Reply-To: <202526@nixpkgs.nixlore.dev>
 References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526/commits/b810ffcb8542f04ea371d2f2fa0d23fac9a9dbe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526/commits/b47648471aea03af6cfa013051cb7be9c9da5947
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compile everything by default with SSE4.2 to gain free performance.
-This also removes support for any CPU older than westmere.
 ---
- lib/systems/architectures.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/systems/architectures.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
-index 1103d32b3ea6..d1c510729620 100644
+index d1c510729620..ba3a571ed442 100644
 --- a/lib/systems/architectures.nix
 +++ b/lib/systems/architectures.nix
-@@ -2,8 +2,8 @@
- 
- rec {
-   # gcc.arch to its features (as in /proc/cpuinfo)
--  features = {
--    default        = [ ];
-+  features = rec {
-+    default        = x86-64-v2;
+@@ -46,14 +46,18 @@ rec {
+   # a superior CPU has all the features of an inferior and is able to build and test code for it
+   inferiors = {
      # x86_64 Intel
-     westmere       = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes"                                    ];
-     sandybridge    = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx"                              ];
+-    default        = [ ];
+-    westmere       = [ ];
++    default        = [ "x86-64-v2"   ];
++    x86-64         = [ ];
++    x86-64-v2      = [ "x86-64"      ] ++ inferiors.x86-64;
++    westmere       = [ "x86-64-v2"   ] ++ inferiors.x86-64-v2;
+     sandybridge    = [ "westmere"    ] ++ inferiors.westmere;
+     ivybridge      = [ "sandybridge" ] ++ inferiors.sandybridge;
+-    haswell        = [ "ivybridge"   ] ++ inferiors.ivybridge;
++    x86-64-v3      = [ "ivybridge"   ] ++ inferiors.ivybridge;
++    haswell        = [ "x86-64-v3"   ] ++ inferiors.x86-64-v3;
+     broadwell      = [ "haswell"     ] ++ inferiors.haswell;
+     skylake        = [ "broadwell"   ] ++ inferiors.broadwell;
+-    skylake-avx512 = [ "skylake"     ] ++ inferiors.skylake;
++    x86-64-v4      = [ "skylake"     ] ++ inferiors.skylake;
++    skylake-avx512 = [ "x86-64-v4"   ] ++ inferiors.x86-64-v4;
+ 
+     # x86_64 AMD
+     # TODO: fill this (need testing)
