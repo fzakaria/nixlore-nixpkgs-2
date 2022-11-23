@@ -1,91 +1,36 @@
 From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wasabiwallet: fixup bad dependencies causing app not to run Also add a wrapper script that sets the proper environment variables, instead of trying to find all executable binaries.
-Date: Wed, 23 Nov 2022 19:24:43 +0000
-Message-ID: <202582.patch.1872a3931d20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wasabiwallet: 2.0.1.3 -> 2.0.2
+Date: Wed, 23 Nov 2022 19:24:44 +0000
+Message-ID: <202582.patch.a21593d84d75@nixpkgs.nixlore.dev>
 In-Reply-To: <202582@nixpkgs.nixlore.dev>
 References: <202582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202582/commits/1872a3931d20ce0a10654b1c02a46637dacd7255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202582/commits/a21593d84d75369ff9684a3a34a921efabca224a
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/wasabiwallet/default.nix      | 30 ++++++++++++-------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+ pkgs/applications/blockchains/wasabiwallet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/blockchains/wasabiwallet/default.nix b/pkgs/applications/blockchains/wasabiwallet/default.nix
-index 70c67db31c99..ad5cbcdd10bd 100644
+index ad5cbcdd10bd..30edd74d031d 100644
 --- a/pkgs/applications/blockchains/wasabiwallet/default.nix
 +++ b/pkgs/applications/blockchains/wasabiwallet/default.nix
-@@ -1,8 +1,11 @@
- { lib, stdenv
-+, autoPatchelfHook
-+, makeWrapper
- , fetchurl
- , makeDesktopItem
- , curl
- , dotnetCorePackages
-+, lttng-ust_2_12
- , fontconfig
- , krb5
- , openssl
-@@ -11,15 +14,18 @@
- }:
- 
- let
--  dotnet-runtime = dotnetCorePackages.runtime_5_0;
--  libPath = lib.makeLibraryPath [
-+  dotnet-runtime = dotnetCorePackages.runtime_6_0;
-+  # These libraries are dynamically loaded by the application,
-+  # and need to be present in LD_LIBRARY_PATH
-+  runtimeLibs = [
-     curl
--    dotnet-runtime
-     fontconfig.lib
-     krb5
-     openssl
-     stdenv.cc.cc.lib
-     xorg.libX11
-+    xorg.libICE
-+    xorg.libSM
-     zlib
-   ];
+@@ -31,11 +31,11 @@ let
  in
-@@ -33,7 +39,6 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "wasabiwallet";
+-  version = "2.0.1.3";
++  version = "2.0.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/zkSNACKs/WalletWasabi/releases/download/v${version}/Wasabi-${version}.tar.gz";
+-    sha256 = "sha256-cATqg/n4/BDQtuCVjHAx3EfMLmlX5EjeQ01gavy/L8o=";
++    sha256 = "sha256-0DFl+UFxQckRM2qXFqDpKaRQ5sIMUbNj7l3zKPKAOnQ=";
    };
  
    dontBuild = true;
--  dontPatchELF = true;
- 
-   desktopItem = makeDesktopItem {
-     name = "wasabi";
-@@ -44,16 +49,19 @@ stdenv.mkDerivation rec {
-     categories = [ "Network" "Utility" ];
-   };
- 
-+  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
-+  buildInputs = runtimeLibs ++ [
-+    lttng-ust_2_12
-+  ];
-+
-   installPhase = ''
-     mkdir -p $out/opt/${pname} $out/bin $out/share/applications
-     cp -Rv . $out/opt/${pname}
--    cd $out/opt/${pname}
--    for i in $(find . -type f -name '*.so') wassabee
--      do
--        patchelf --set-rpath ${libPath} $i
--      done
--    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" wassabee
--    ln -s $out/opt/${pname}/wassabee $out/bin/${pname}
-+
-+    makeWrapper "${dotnet-runtime}/bin/dotnet" "$out/bin/${pname}" \
-+      --add-flags "$out/opt/${pname}/WalletWasabi.Fluent.Desktop.dll" \
-+      --suffix "LD_LIBRARY_PATH" : "${lib.makeLibraryPath runtimeLibs}"
-+
-     cp -v $desktopItem/share/applications/* $out/share/applications
-   '';
- 
