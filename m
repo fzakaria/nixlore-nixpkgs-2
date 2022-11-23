@@ -1,12 +1,12 @@
 From: "Arthur Gautier" <superbaloo+registrations.github@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] nixos/tests(EFI): offer System Management Mode enforcement
+Subject: [PATCH 08/17] nixos/tests(EFI): offer System Management Mode enforcement
 Date: Wed, 23 Nov 2022 10:58:22 +0000
-Message-ID: <202497.patch.14c68fd79b89@nixpkgs.nixlore.dev>
-In-Reply-To: <202497@nixpkgs.nixlore.dev>
-References: <202497@nixpkgs.nixlore.dev>
+Message-ID: <202498.patch.14c68fd79b89@nixpkgs.nixlore.dev>
+In-Reply-To: <202498@nixpkgs.nixlore.dev>
+References: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/14c68fd79b8965ea9e2d9dcc7dd864a9a428ef22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498/commits/14c68fd79b8965ea9e2d9dcc7dd864a9a428ef22
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
