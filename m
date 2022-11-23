@@ -1,39 +1,39 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] libime: 1.0.14 -> 1.0.15
-Date: Wed, 23 Nov 2022 14:43:40 +0000
-Message-ID: <202533.patch.e9cca5e99b0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] xcb-imdkit: 1.0.3 -> 1.0.4
+Date: Wed, 23 Nov 2022 14:43:41 +0000
+Message-ID: <202533.patch.b6a1a6e21924@nixpkgs.nixlore.dev>
 In-Reply-To: <202533@nixpkgs.nixlore.dev>
 References: <202533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202533/commits/e9cca5e99b0fff17397d905300049d930d6efe1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202533/commits/b6a1a6e21924a3e6be9e17e3db54dba3411e2986
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 949caf335a7f65c862c6becf49580aba0b2bad95)
+(cherry picked from commit ce20988c647fcd6d1dd49eb06b075849e932474b)
 ---
- pkgs/development/libraries/libime/default.nix | 4 ++--
+ pkgs/development/libraries/xcb-imdkit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libime/default.nix b/pkgs/development/libraries/libime/default.nix
-index d1f14664344d..1e076389a069 100644
---- a/pkgs/development/libraries/libime/default.nix
-+++ b/pkgs/development/libraries/libime/default.nix
-@@ -26,13 +26,13 @@ let
- in
+diff --git a/pkgs/development/libraries/xcb-imdkit/default.nix b/pkgs/development/libraries/xcb-imdkit/default.nix
+index b2e56c8193b5..a976368243af 100644
+--- a/pkgs/development/libraries/xcb-imdkit/default.nix
++++ b/pkgs/development/libraries/xcb-imdkit/default.nix
+@@ -10,13 +10,13 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "libime";
--  version = "1.0.14";
-+  version = "1.0.15";
+   pname = "xcb-imdkit";
+-  version = "1.0.3";
++  version = "1.0.4";
  
    src = fetchFromGitHub {
      owner = "fcitx";
-     repo = "libime";
+     repo = "xcb-imdkit";
      rev = version;
--    sha256 = "sha256-O89Op2dxuhGgCxuy2GLI0waCgDreJKNQ5tTvsx/0/fk=";
-+    sha256 = "sha256-QZxXhrrSkxe7bDY7V7Ns5YZaaYJiEnGmHgGLstGMBzc=";
-     fetchSubmodules = true;
+-    sha256 = "sha256-IPuTRSgmrnCJRgGWcE4JRaxd0sGCcHrKRnn2B1OdDMU=";
++    sha256 = "sha256-WSJBEB6VHRYUkzXr7frdLLpKihuS00ZUINW7e4oYOlY=";
    };
  
+   nativeBuildInputs = [
