@@ -1,49 +1,47 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rofimoji: install man page
-Date: Wed, 23 Nov 2022 13:02:49 +0000
-Message-ID: <202516.patch.3efbc1f9e58b@nixpkgs.nixlore.dev>
-In-Reply-To: <202516@nixpkgs.nixlore.dev>
-References: <202516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] `lib`: Working with nested attrsets of packages
+Date: Wed, 23 Nov 2022 13:15:12 +0000
+Message-ID: <202517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202516/commits/3efbc1f9e58b7ca4d8f1f258eb91f9fe84cdf429
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202517
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rofimoji/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/rofimoji/default.nix b/pkgs/applications/misc/rofimoji/default.nix
-index c28d1b7591b3..eca870ed2ad0 100644
---- a/pkgs/applications/misc/rofimoji/default.nix
-+++ b/pkgs/applications/misc/rofimoji/default.nix
-@@ -2,6 +2,7 @@
- , fetchFromGitHub
- , lib
- , python3
-+, installShellFiles
- 
- , waylandSupport ? true
- , x11Support ? true
-@@ -28,6 +29,7 @@ buildPythonApplication rec {
- 
-   nativeBuildInputs = [
-     python3.pkgs.poetry-core
-+    installShellFiles
-   ];
- 
-   # `rofi` and the `waylandSupport` and `x11Support` dependencies
-@@ -42,6 +44,10 @@ buildPythonApplication rec {
-     rm -rf extractors
-   '';
- 
-+  postInstall = ''
-+    installManPage src/picker/docs/rofimoji.1
-+  '';
-+
-   meta = with lib; {
-     description = "A simple emoji and character picker for rofi";
-     homepage = "https://github.com/fdw/rofimoji";
+Functions for
+ - extracting derivations the way nix-build does (or should)
+ - flattening attribute sets
+ - flattening attribute set trees of derivations (increasingly common since flakes)
+
+TODO
+ - [ ] validate in practice
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202517
+base-commit: 9232113fa0f986a1fe70a7a0cd205594ad639313
