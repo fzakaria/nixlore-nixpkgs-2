@@ -1,43 +1,55 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/phosh: add subtest to check the on-screen keyboard
-Date: Wed, 23 Nov 2022 08:47:54 +0000
-Message-ID: <202480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/phosh: add subtest to check the on-screen keyboard
+Date: Wed, 23 Nov 2022 08:47:55 +0000
+Message-ID: <202480.patch.cd076965c35b@nixpkgs.nixlore.dev>
+In-Reply-To: <202480@nixpkgs.nixlore.dev>
+References: <202480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202480/commits/cd076965c35b66f83798315fb4c3656a975f067f
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds a subtest to the Phosh test to test that the on-screen keyboard (squeekboard) displays. Due to the coupling between Phosh and Squeekboard, this is useful for both Phosh and Squeekboard package updates, hence `pkgs.squeekboard.tests` being updated.
-
-For Phosh test results, see the `Checks` tab.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202480
-base-commit: 2afac7a20c199d8cbd2645597c02beb5edfa7614
+ nixos/tests/phosh.nix                                   | 5 +++++
+ pkgs/applications/accessibility/squeekboard/default.nix | 3 +++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/nixos/tests/phosh.nix b/nixos/tests/phosh.nix
+index 6c6357f58096..25bf4848542e 100644
+--- a/nixos/tests/phosh.nix
++++ b/nixos/tests/phosh.nix
+@@ -61,5 +61,10 @@ in {
+ 
+         phone.wait_for_text("All Apps")
+         phone.screenshot("03launcher")
++
++    with subtest("Check the on-screen keyboard shows"):
++        phone.send_chars("setting", delay=0.2)
++        phone.wait_for_text("123") # A button on the OSK
++        phone.screenshot("04osk")
+   '';
+ })
+diff --git a/pkgs/applications/accessibility/squeekboard/default.nix b/pkgs/applications/accessibility/squeekboard/default.nix
+index 9cb084a6182b..eca4567984ed 100644
+--- a/pkgs/applications/accessibility/squeekboard/default.nix
++++ b/pkgs/applications/accessibility/squeekboard/default.nix
+@@ -16,6 +16,7 @@
+ , feedbackd
+ , wrapGAppsHook
+ , fetchpatch
++, nixosTests
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -68,6 +69,8 @@ stdenv.mkDerivation rec {
+     feedbackd
+   ];
+ 
++  passthru.tests.phosh = nixosTests.phosh;
++
+   meta = with lib; {
+     description = "A virtual keyboard supporting Wayland";
+     homepage = "https://source.puri.sm/Librem5/squeekboard";
