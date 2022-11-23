@@ -1,30 +1,57 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] maintainers: mobile: add members and packages
-Date: Wed, 23 Nov 2022 11:56:44 +0000
-Message-ID: <202325.rc1030354127@nixpkgs.nixlore.dev>
-In-Reply-To: <202325.rc1030038611@nixpkgs.nixlore.dev>
-References: <202325@nixpkgs.nixlore.dev> <202325.rc1030038611@nixpkgs.nixlore.dev>
+Subject: jekyll: cannot update dependencies
+Date: Wed, 23 Nov 2022 12:06:07 +0000
+Message-ID: <202506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202325#discussion_r1030354127
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202506
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -467,7 +467,9 @@ with lib.maintainers; {
->  
->    mobile = {
->      members = [
-> +      mindavi
->        samueldr
-> +      tomfitzhenry
+### Describe the bug
 
-I think there's enough cross-over between the goals/roles that the *Mobile NixOS maintainers* and *Mobile ecosystems in Nixpkgs maintainers* could be in the same team, `mobile`.
+jekyll uses bundix to generate a `gemset.nix` for its build, but this currently cannot be updated to fetch newer versions (or additional dependencies). It provides a `pkgs/applications/misc/jekyll/update.sh` script to update those gemset.nix files.
 
-This would broaden the contributor/review pool, help those contributors be aware of other mobile changes, and help ensure efforts are aligned.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. check out nixpkgs
+2. `cd pkgs/applications/misc/jekyll`
+3. `./update.sh`
+4. `mkdir /tmp/x`
+5. `cd /tmp/x`
+6. `nix-shell -p jekyll -I nixpkgs=/path/to/nixpkgs`
 
-If the need arises to split these roles into two teams, we could do so then.
+This gives:
 
-If, alternatively, we choose to have two separate teams, how about `mobile-hardware` (or `mobile-boot` or `mobile-platform` or `mobile-nixos`), and `mobile-pkgs` (or `mobile-userspace`)?
+```
+trying https://rubygems.org/gems/nokogiri-1.13.9.gem
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 4526k  100 4526k    0     0  8263k      0 --:--:-- --:--:-- --:--:-- 8274k
+error: hash mismatch in fixed-output derivation '/nix/store/mplpgb70mks1ckz5db9i37g3rcjxn4bc-nokogiri-1.13.9.gem.drv':
+         specified: sha256-jpO4rewilYATeZyGkNgcLN+KkLb26BUKsi4RiVhE14E=
+            got:    sha256-lvN8G68CNNOuVMLImu9yINSoobA9JnX/dyNWWwoJVTE=
+```
+
+This seems similar to the problem described at #185841
+
+### Expected behavior
+A working jekyll
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.9, NixOS, 22.11 (Raccoon), 22.11.git.52b2ac8ae18M`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos-20.03pre194293.2436c27541b"`
+ - nixpkgs: `/home/aengelen/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202506
