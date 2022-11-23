@@ -1,23 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic-rs: 0.3.2 -> 0.4.0
-Date: Wed, 23 Nov 2022 16:36:19 +0000
-Message-ID: <202539.r1191980008@nixpkgs.nixlore.dev>
-In-Reply-To: <202539@nixpkgs.nixlore.dev>
-References: <202539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.lxmf: 0.2.4 -> 0.2.5
+Date: Wed, 23 Nov 2022 16:37:55 +0000
+Message-ID: <202474.merged.1669221475@nixpkgs.nixlore.dev>
+In-Reply-To: <202474@nixpkgs.nixlore.dev>
+References: <202474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202539#pullrequestreview-1191980008
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202474
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 202539` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- rustic-rs
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into master as 9b6a2e2fc4ff341fbfa4fb1bd8829f32d86fee40.
