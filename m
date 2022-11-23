@@ -1,12 +1,12 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] bootspec: embed the entire contents of specialisation's bootspecs into the parent
+Subject: [PATCH 03/17] bootspec: embed the entire contents of specialisation's bootspecs into the parent
 Date: Wed, 23 Nov 2022 10:58:17 +0000
-Message-ID: <202497.patch.7d8fa61ecb39@nixpkgs.nixlore.dev>
-In-Reply-To: <202497@nixpkgs.nixlore.dev>
-References: <202497@nixpkgs.nixlore.dev>
+Message-ID: <202498.patch.7d8fa61ecb39@nixpkgs.nixlore.dev>
+In-Reply-To: <202498@nixpkgs.nixlore.dev>
+References: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/7d8fa61ecb398703affb0df8c0fb0a2ab099dcfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498/commits/7d8fa61ecb398703affb0df8c0fb0a2ab099dcfd
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
