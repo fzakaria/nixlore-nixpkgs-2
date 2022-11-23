@@ -1,38 +1,56 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] sourcehut.dispatchsrht: 0.15.34 -> 0.15.35
-Date: Wed, 23 Nov 2022 23:02:01 +0000
-Message-ID: <202608.patch.77a37f94a85e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] sourcehut.gitsrht: 0.78.20 -> 0.81.2
+Date: Wed, 23 Nov 2022 23:02:02 +0000
+Message-ID: <202608.patch.178aeab60a51@nixpkgs.nixlore.dev>
 In-Reply-To: <202608@nixpkgs.nixlore.dev>
 References: <202608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202608/commits/77a37f94a85edc082bac363b7a7e87018042ed0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202608/commits/178aeab60a51175d8adb618aaf756cc1619db769
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/dispatch.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/sourcehut/git.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/dispatch.nix b/pkgs/applications/version-management/sourcehut/dispatch.nix
-index 05ed0450e000..263fd11b6269 100644
---- a/pkgs/applications/version-management/sourcehut/dispatch.nix
-+++ b/pkgs/applications/version-management/sourcehut/dispatch.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "dispatchsrht";
--  version = "0.15.34";
-+  version = "0.15.35";
+diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
+index 5d7478b9440b..0201ececd6de 100644
+--- a/pkgs/applications/version-management/sourcehut/git.nix
++++ b/pkgs/applications/version-management/sourcehut/git.nix
+@@ -9,20 +9,20 @@
+ , unzip
+ }:
+ let
+-  version = "0.78.20";
++  version = "0.81.2";
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "dispatch.sr.ht";
+     repo = "git.sr.ht";
      rev = version;
--    sha256 = "sha256-bZ4ZKohMozZIyP0TUgxETOECib4XGUv29+Mg8ZsoMf8=";
-+    sha256 = "sha256-X+woTUvPUBi4bldZKhxJyPT/Pj7Ho2tHxgWMcyHpuC8=";
+-    sha256 = "sha256-rZsTtHobsgRVmMOjPa1fiKrPsNyFu/gOsmO0cTl5MqQ=";
++    sha256 = "sha256-jHr3tEDG9YQKkitTTNmzuOktFjucWCbBYjoNa56voIw=";
    };
  
-   propagatedBuildInputs = [
+   gitApi = buildGoModule ({
+     inherit src version;
+     pname = "gitsrht-api";
+     modRoot = "api";
+-    vendorSha256 = "sha256-cCs9FUBusaAou9w4TDOg8GKxhRcsPbSNcQpxvFH/+so=";
++    vendorSha256 = "sha256-b/t+lY3I40ZEPGJ04auZj1zmYBhO/MlO14rskRpop9c=";
+   } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
+ 
+   gitDispatch = buildGoModule {
+@@ -75,7 +75,8 @@ buildPythonPackage rec {
+   '';
+ 
+   postInstall = ''
+-    mkdir -p $out/bin
++    mkdir -p $out/bin $out/share/sql
++    cp schema.sql $out/share/sql/git-schema.sql
+     ln -s ${gitApi}/bin/api $out/bin/gitsrht-api
+     ln -s ${gitDispatch}/bin/gitsrht-dispatch $out/bin/gitsrht-dispatch
+     ln -s ${gitKeys}/bin/gitsrht-keys $out/bin/gitsrht-keys
