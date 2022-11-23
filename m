@@ -1,37 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pip: make package reproducible
-Date: Wed, 23 Nov 2022 14:49:02 +0000
-Message-ID: <202536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pip: make package reproducible
+Date: Wed, 23 Nov 2022 14:49:03 +0000
+Message-ID: <202536.patch.b87d7fa3f981@nixpkgs.nixlore.dev>
+In-Reply-To: <202536@nixpkgs.nixlore.dev>
+References: <202536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202536/commits/b87d7fa3f98151a77f063c213378b1a85915d9b2
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This fixes #201146 by removing the vendored Windows PE binaries.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested the package is reproducible and builds
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202536
-base-commit: db4a84c993704f445bd5629d1f168b92ea83b423
+ pkgs/development/python-modules/pip/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
+index 1287ec7017e3..5c24679a9cb3 100644
+--- a/pkgs/development/python-modules/pip/default.nix
++++ b/pkgs/development/python-modules/pip/default.nix
+@@ -27,6 +27,12 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [ bootstrapped-pip ];
+ 
++  postPatch = ''
++    # Remove vendored Windows PE binaries
++    # Note: These are unused but make the package unreproducible.
++    find -type f -name '*.exe' -delete
++  '';
++
+   # pip detects that we already have bootstrapped_pip "installed", so we need
+   # to force it a little.
+   pipInstallFlags = [ "--ignore-installed" ];
