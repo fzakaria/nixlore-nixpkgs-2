@@ -1,41 +1,77 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-remote-ipld: init at unstable-2022-06-21
-Date: Wed, 23 Nov 2022 12:20:20 +0000
-Message-ID: <202510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-remote-ipld: init at unstable-2022-06-21
+Date: Wed, 23 Nov 2022 12:20:21 +0000
+Message-ID: <202510.patch.70e4a93f5626@nixpkgs.nixlore.dev>
+In-Reply-To: <202510@nixpkgs.nixlore.dev>
+References: <202510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202510/commits/70e4a93f56266dd5cb8ac05590a2e06eb6a17b76
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Git-remote-ipld](https://github.com/ipfs-shipyard/git-remote-ipld) is a git-remote helper to push and pull from IPLD trees
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202510
-base-commit: 1406f51025fb054e6a9f95a411652f6cb8b07d64
+ .../git-and-tools/git-remote-ipld/default.nix | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-remote-ipld/default.nix
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-ipld/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-ipld/default.nix
+new file mode 100644
+index 000000000000..e469b7a22d5e
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/git-remote-ipld/default.nix
+@@ -0,0 +1,37 @@
++{ buildGoModule
++, fetchFromGitHub
++, fetchpatch
++, lib
++}:
++
++buildGoModule rec {
++  pname = "git-remote-ipld";
++  version = "unstable-2022-06-21";
++
++  src = fetchFromGitHub {
++    owner = "ipfs-shipyard";
++    repo = pname;
++    rev = "304abe54d48e49b87b40f962749d5a96a2c6edd7";
++    hash = "sha256-9DgbRdH+2bFLgTSBdyMGTyns8AjASQAvj1WLlX6nVTU=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "fix-nil-shell.patch";
++      url = "https://github.com/ipfs-shipyard/git-remote-ipld/commit/2b44cb286bcc601b46d5d1f9e9150e227ab96e47.patch";
++      hash = "sha256-eBz9x7z4hEUJRYAIvLvNQvOXuodLeh8gCJ4QdG+TFuY=";
++    })
++  ];
++
++  # needs IPFS daemon
++  doCheck = false;
++
++  vendorHash = "sha256-LpQYi8pqMIiNjDyXiNSEF8kwciK6eQq/yyPsgsArHko=";
++
++  meta = with lib; {
++    description = "Git remote helper for the IPFS network using IPLD";
++    homepage = "https://github.com/ipfs-shipyard/git-remote-ipld";
++    license = licenses.mit;
++    maintainers = with maintainers; [ gador ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79c2c964e137..6bb1dd7a983f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7150,6 +7150,8 @@ with pkgs;
+ 
+   git-remote-gcrypt = callPackage ../applications/version-management/git-and-tools/git-remote-gcrypt { };
+ 
++  git-remote-ipld = callPackage ../applications/version-management/git-and-tools/git-remote-ipld { };
++
+   git-remote-hg = callPackage ../applications/version-management/git-and-tools/git-remote-hg { };
+ 
+   git-reparent = callPackage ../applications/version-management/git-and-tools/git-reparent { };
