@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] nixos/tests/systemd-boot: fix the new systemd-boot version format
+Subject: [PATCH 09/17] nixos/tests/systemd-boot: fix the new systemd-boot version format
 Date: Wed, 23 Nov 2022 10:58:23 +0000
-Message-ID: <202497.patch.96e95b45c051@nixpkgs.nixlore.dev>
-In-Reply-To: <202497@nixpkgs.nixlore.dev>
-References: <202497@nixpkgs.nixlore.dev>
+Message-ID: <202498.patch.96e95b45c051@nixpkgs.nixlore.dev>
+In-Reply-To: <202498@nixpkgs.nixlore.dev>
+References: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497/commits/96e95b45c051e1dcf9e07b9df5852c00a98f9e04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498/commits/96e95b45c051e1dcf9e07b9df5852c00a98f9e04
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
