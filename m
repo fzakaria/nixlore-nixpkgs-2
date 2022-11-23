@@ -1,10 +1,10 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] boot: Development (& experimental) setup for SecureBoot
+Subject: [PATCH 00/17] boot: Development (& experimental) setup for SecureBoot
 Date: Wed, 23 Nov 2022 10:58:14 +0000
-Message-ID: <202497@nixpkgs.nixlore.dev>
+Message-ID: <202498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202498
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,6 @@ Content-Transfer-Encoding: 8bit
 This is a PR being worked on, which should introduce a new stub (*) after systemd-boot, to boot a NixOS system with SecureBoot while keeping the nice properties about having a small ESP and many generations.
 
 (*): So the idea has came while discussing it with @nikstur @blitz
-
-TODO before going out of draft:
-
-- [x] doing experience report to bootspec PR & stakeholders
-- [x] cleanup initrd secrets thing
-- [ ] figure out how to accommodate the interaction for existing bootloaders: sd-boot is priority
-- [x] commit back some changes to #203641
-- [ ] merge #203641
-- [ ] get back Lanzaboote NixOS module here
-- [ ] separate `nixos-install-bootloader` idea?
-- [x] get https://github.com/NixOS/nixpkgs/pull/172237 merged
-- [x] minimize the amount of extensions being used?
-- [x] have proper verification of generated schemas
 
 ###### Things done
 
@@ -52,5 +39,5 @@ TODO before going out of draft:
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202497
-base-commit: 574f96288e0bb73b806b4e6ce78918cb9389900f
+GitHub: https://github.com/NixOS/nixpkgs/pull/202498
+base-commit: bd883b38425baf848c6ec41673dfb0cbaffe9461
