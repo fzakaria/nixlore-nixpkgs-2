@@ -1,19 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 2.0.2 -> 3.0.0
-Date: Wed, 23 Nov 2022 12:39:32 +0000
-Message-ID: <202508.c1324998122@nixpkgs.nixlore.dev>
-In-Reply-To: <202508@nixpkgs.nixlore.dev>
-References: <202508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taskwarrior-tui: 0.23.6 -> 0.23.7
+Date: Wed, 23 Nov 2022 12:41:11 +0000
+Message-ID: <202481.r1191575624@nixpkgs.nixlore.dev>
+In-Reply-To: <202481@nixpkgs.nixlore.dev>
+References: <202481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202508#issuecomment-1324998122
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202481#pullrequestreview-1191575624
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- wasmtime
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
