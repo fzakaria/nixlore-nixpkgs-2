@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csdr: fix build on aarch64
-Date: Wed, 23 Nov 2022 22:19:41 +0000
-Message-ID: <202448.merged.1669241981@nixpkgs.nixlore.dev>
-In-Reply-To: <202448@nixpkgs.nixlore.dev>
-References: <202448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker: backport fixes for SQLite 3.40
+Date: Wed, 23 Nov 2022 22:27:49 +0000
+Message-ID: <202499.r1192323480@nixpkgs.nixlore.dev>
+In-Reply-To: <202499@nixpkgs.nixlore.dev>
+References: <202499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202448
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202499#pullrequestreview-1192323480
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e3e6bc92027a0b950ac3a322dcb48e76f78806b.
+Approved.
+
+LGTM
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
