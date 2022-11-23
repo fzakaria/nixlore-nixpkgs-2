@@ -1,19 +1,21 @@
-From: "juboba" <juboba@users.noreply.github.com>
+From: "panda2134" <panda2134@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phrase-cli: 2.5.4 -> 2.6.0
-Date: Wed, 23 Nov 2022 19:23:00 +0000
-Message-ID: <201952.r1192173606@nixpkgs.nixlore.dev>
-In-Reply-To: <201952@nixpkgs.nixlore.dev>
-References: <201952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] netlify-cli: 6.13.2 -> 12.2.4, esbuild_netlify: 0.13.6 -> 0.14.39
+Date: Wed, 23 Nov 2022 19:23:37 +0000
+Message-ID: <201937.c1325558893@nixpkgs.nixlore.dev>
+In-Reply-To: <201937@nixpkgs.nixlore.dev>
+References: <201937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201952#pullrequestreview-1192173606
-X-GitHub-Login: juboba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201937#issuecomment-1325558893
+X-GitHub-Login: panda2134
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Which port did you allow?
 
-manual testing ok
+I didn't try to allow a specific port, as the popup was quite vague, asking me to allow "incoming connections" for netlify-cli.
 
-Reviewed-by: juboba <juboba@users.noreply.github.com>
+> Is this necessary for listening on localhost, or only when listening on network-accessible addresses?
+
+I guess both, considering the message given in the popup window.
