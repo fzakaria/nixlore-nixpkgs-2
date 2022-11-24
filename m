@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.boschshcpy: 0.2.36 -> 0.2.37
-Date: Thu, 24 Nov 2022 06:44:47 +0000
-Message-ID: <202644.patch.16ce635de479@nixpkgs.nixlore.dev>
-In-Reply-To: <202644@nixpkgs.nixlore.dev>
-References: <202644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pex: 2.1.113 -> 2.1.114
+Date: Thu, 24 Nov 2022 06:46:42 +0000
+Message-ID: <202635.merged.1669272402@nixpkgs.nixlore.dev>
+In-Reply-To: <202635@nixpkgs.nixlore.dev>
+References: <202635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202644/commits/16ce635de479a0a1f9c73b550adf8624a017debe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202635
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boschshcpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/boschshcpy/default.nix b/pkgs/development/python-modules/boschshcpy/default.nix
-index daee50ffa832..c205e7e36eff 100644
---- a/pkgs/development/python-modules/boschshcpy/default.nix
-+++ b/pkgs/development/python-modules/boschshcpy/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "boschshcpy";
--  version = "0.2.36";
-+  version = "0.2.37";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "tschamm";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-X/nlu/hwdgmUOw7+hALRhyCG/vphnWAK22fSWuUAjs0=";
-+    sha256 = "sha256-ax1tdqxY4VPuNdH9lJKh5Izmu03XALJ93x5zmSCbeJk=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 055651dce810e722342d932cf3542a91ca39eff1.
