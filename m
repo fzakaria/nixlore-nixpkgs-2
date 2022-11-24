@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mitmproxy-wireguard: 0.1.18 -> 0.1.19
-Date: Thu, 24 Nov 2022 07:54:33 +0000
-Message-ID: <202643.c1326076507@nixpkgs.nixlore.dev>
-In-Reply-To: <202643@nixpkgs.nixlore.dev>
-References: <202643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plaid-python: 11.1.0 -> 11.2.0
+Date: Thu, 24 Nov 2022 07:55:56 +0000
+Message-ID: <202638.r1192661663@nixpkgs.nixlore.dev>
+In-Reply-To: <202638@nixpkgs.nixlore.dev>
+References: <202638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202643#issuecomment-1326076507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202638#pullrequestreview-1192661663
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- python310Packages.mitmproxy-wireguard
-- python39Packages.mitmproxy-wireguard
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
