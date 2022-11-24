@@ -1,15 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-bug: 0.7.2 -> 0.8.0
-Date: Thu, 24 Nov 2022 23:37:42 +0000
-Message-ID: <202715.closed.1669333062@nixpkgs.nixlore.dev>
-In-Reply-To: <202715@nixpkgs.nixlore.dev>
-References: <202715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsStatic.xstow: fix undefined reference error
+Date: Thu, 24 Nov 2022 23:41:48 +0000
+Message-ID: <202748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202715
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202748
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202748
+base-commit: 98b9eaf400a0e973a72c0e3cca6a8a72bdd8b211
