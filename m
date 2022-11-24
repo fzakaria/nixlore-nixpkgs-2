@@ -1,17 +1,21 @@
-From: "evilmav" <evilmav@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthingtray: error loading plasmoid's QML
-Date: Wed, 23 Nov 2022 23:42:57 +0000
-Message-ID: <199596.c1325774824@nixpkgs.nixlore.dev>
-In-Reply-To: <199596@nixpkgs.nixlore.dev>
-References: <199596@nixpkgs.nixlore.dev>
+Subject: Re: nixos: wire up new memtest efi binary into bootloaders
+Date: Thu, 24 Nov 2022 00:11:18 +0000
+Message-ID: <199663.c1325789789@nixpkgs.nixlore.dev>
+In-Reply-To: <199663@nixpkgs.nixlore.dev>
+References: <199663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199596#issuecomment-1325774824
-X-GitHub-Login: evilmav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199663#issuecomment-1325789789
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm really sorry it took me forever to actually test it - had issues with the system I use it on.
+I just ran into this, after dropping some pcmemtest patches, not realizing there was this package selection going on in the modules.
 
-Anyway, the desktop file wasn't my issue either - I didn't realize the thing in tray is not the autostarted desktop file / syncthingtray process, but the **plasmoid** which is apparently a completely different beast running within the plasmashell process rather then a separate one. It appears automatically in tray unless I use syncthingtray with `.override { plasmoidSupport = false; }` and can not be removed from there through plasma controls. Launching the `syncthingtray` process actually creates a second icon, which behaves properly.
+Seems like this requires a bit of consideration
+- do both accept similar types of  parameters?
+- is it possible to just hang a `package` option off the end?
+
+I probably can't work on this but would test any improvements here.
