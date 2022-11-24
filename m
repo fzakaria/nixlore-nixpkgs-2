@@ -1,39 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cryptography: remove unused patch
-Date: Thu, 24 Nov 2022 06:22:50 +0000
-Message-ID: <202639.patch.330e195ef3f5@nixpkgs.nixlore.dev>
-In-Reply-To: <202639@nixpkgs.nixlore.dev>
-References: <202639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifi-poller: 2.1.9 -> 2.2.0
+Date: Thu, 24 Nov 2022 06:28:43 +0000
+Message-ID: <202640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202639/commits/330e195ef3f5a44f3f76aaf5c2ce2b9413b702f2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202640
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cryptography/cryptography-py27-warning.patch   | 14 --------------
- 1 file changed, 14 deletions(-)
- delete mode 100644 pkgs/development/python-modules/cryptography/cryptography-py27-warning.patch
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/cryptography/cryptography-py27-warning.patch b/pkgs/development/python-modules/cryptography/cryptography-py27-warning.patch
-deleted file mode 100644
-index 8233af78a9de..000000000000
---- a/pkgs/development/python-modules/cryptography/cryptography-py27-warning.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--Delete the warning that breaks tests of dependent projects.
--
----- a/src/cryptography/__init__.py
--+++ b/src/cryptography/__init__.py
--@@ -33,9 +32,0 @@ __all__ = [
---
---if sys.version_info[0] == 2:
---    warnings.warn(
---        "Python 2 is no longer supported by the Python core team. Support for "
---        "it is now deprecated in cryptography, and will be removed in the "
---        "next release.",
---        CryptographyDeprecationWarning,
---        stacklevel=2,
---    )
+https://github.com/unpoller/unpoller/releases/tag/v2.2.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202640
+base-commit: 93568862a610dc1469dc40b15c1096a9357698ac
