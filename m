@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] netlify-cli: 6.13.2 -> 12.2.4, esbuild_netlify: 0.13.6 -> 0.14.39
-Date: Thu, 24 Nov 2022 11:50:12 +0000
-Message-ID: <201937.c1326343812@nixpkgs.nixlore.dev>
-In-Reply-To: <201937@nixpkgs.nixlore.dev>
-References: <201937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_vulkan_beta: 515.49.24 -> 515.49.25
+Date: Thu, 24 Nov 2022 12:20:08 +0000
+Message-ID: <201790.r1193067524@nixpkgs.nixlore.dev>
+In-Reply-To: <201790@nixpkgs.nixlore.dev>
+References: <201790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201937#issuecomment-1326343812
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201790#pullrequestreview-1193067524
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of the test problem on darwin may be that `host localhost` fails in the sandbox, causing netlify to bind on all interfaces, but I haven't been able to confirm that yet.
+Approved.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
