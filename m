@@ -1,23 +1,43 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix callHackageDirect hash on nix 2.3
-Date: Thu, 24 Nov 2022 03:57:36 +0000
-Message-ID: <202583.c1325924801@nixpkgs.nixlore.dev>
-In-Reply-To: <202583@nixpkgs.nixlore.dev>
-References: <202583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsForQt5.qtwebengine: build using python3
+Date: Thu, 24 Nov 2022 04:10:31 +0000
+Message-ID: <202632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202583#issuecomment-1325924801
-X-GitHub-Login: cidkidnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202632
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't quite understand what the relevance of Nix 2.3 is to this PR.
+Motivated by https://github.com/NixOS/nixpkgs/pull/201859.
 
-Yeah sorry should've clarified that, on Nix 2.4 and up all you need to do is add a `sha256 = ""` and nix will assume an empty hash for you, which is significantly less painful. Though for those stuck on 2.3 don't directly have that, which is why I was mentioning 2.3 at all. Obviously if we never give a sha256 at the moment we get an eval error back regardless of nix version, sorry for the confusion!
+###### Description of changes
 
-> Do other fetchers in nixpkgs have a similar shim for Nix 2.3?
+###### Things done
 
-Not that I'm aware of at the moment, so the 100% sparks the question if we should even attempt to go against the norm in nixpkgs.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Either way I think we should 100% return a warning regardless about not giving a sha256!
+cc @NixOS/qt-kde
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202632
+base-commit: ceb1f221a0745a1e1de42fde1229d25d295ed261
