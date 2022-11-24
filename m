@@ -1,19 +1,17 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeplane: 1.9.14 -> 1.10.5; refactor
-Date: Thu, 24 Nov 2022 14:49:16 +0000
-Message-ID: <202372.c1326549696@nixpkgs.nixlore.dev>
-In-Reply-To: <202372@nixpkgs.nixlore.dev>
-References: <202372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
+Date: Thu, 24 Nov 2022 14:53:36 +0000
+Message-ID: <202526.c1326554445@nixpkgs.nixlore.dev>
+In-Reply-To: <202526@nixpkgs.nixlore.dev>
+References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202372#issuecomment-1326549696
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#issuecomment-1326554445
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most immediate problem wrt not trying to build is that `platforms.linux` is not a specific platform, it's a _list_ of platforms, so right now we're making the metadata a list of lists.
+`x86-64-v2` (this PR) should be safe-ish to enable and brings a good performance boost.
 
-Also, `mimetype` needs to be `mimeTypes`, and if using `hash = ` rather than `sha256 =`, one should use `lib.fakeHash` rather than `lib.fakeSha256`.
-
-There are some other build problems I haven't run down yet.
+I think Arch uses `x86-64-v3` (`haswell`), but maybe this is too much.
