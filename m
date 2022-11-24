@@ -1,17 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: use enableFeature instead of "inlining" it
-Date: Thu, 24 Nov 2022 19:36:16 +0000
-Message-ID: <202629.c1326795352@nixpkgs.nixlore.dev>
-In-Reply-To: <202629@nixpkgs.nixlore.dev>
-References: <202629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nyan: init at 0.2.0
+Date: Thu, 24 Nov 2022 19:39:44 +0000
+Message-ID: <202714.c1326796741@nixpkgs.nixlore.dev>
+In-Reply-To: <202714@nixpkgs.nixlore.dev>
+References: <202714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202629#issuecomment-1326795352
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202714#issuecomment-1326796741
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The attribute for this file is `buildMozillaMach`.
+Great catch! Yes, it is possible to modify this pull request.
 
-Please use `buildMozillaMach:` instead of `firefox/common.nix:`.
+In your local checkout, fix the indentation style.
+
+Then run `git commit -a --amend`. This will change your commit; but this pull request is not yet updated.
+
+Finally run `git push --force-with-lease`. This will push the changed commit to GitHub and this pull request will update accordingly. The "force" is required because usually it is mistake to "rewrite history". However in this typofix situation it is perfectly acceptable and in fact best practice.
+
+Do let me know in case there are any problems with this procedure :-)
