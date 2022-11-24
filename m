@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-azure-native: 1.81.0 -> 1.85.0
-Date: Thu, 24 Nov 2022 06:37:41 +0000
-Message-ID: <201256.merged.1669271861@nixpkgs.nixlore.dev>
-In-Reply-To: <201256@nixpkgs.nixlore.dev>
-References: <201256@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Sapling
+Date: Thu, 24 Nov 2022 07:00:01 +0000
+Message-ID: <201473.c1326031933@nixpkgs.nixlore.dev>
+In-Reply-To: <201473@nixpkgs.nixlore.dev>
+References: <201473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201256
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201473#issuecomment-1326031933
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54162462857b733482e977bb073a704464d7b283.
+Done, as of 47dfc53feab971ef125444fd9981c6340c1a8f0b, which is now a source-based build thanks to @pbar1's work.
+
+macOS support is MIA. I think it's worth closing this bug and making a new one, honestly.
