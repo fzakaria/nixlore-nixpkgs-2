@@ -1,32 +1,20 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.bigmemory: fix evaluation on darwin
-Date: Thu, 24 Nov 2022 06:48:00 +0000
-Message-ID: <202645.patch.e76e9ed99c2f@nixpkgs.nixlore.dev>
-In-Reply-To: <202645@nixpkgs.nixlore.dev>
-References: <202645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.adafruit-platformdetect: 3.34.0 -> 3.35.0
+Date: Thu, 24 Nov 2022 06:50:48 +0000
+Message-ID: <202636.c1326026284@nixpkgs.nixlore.dev>
+In-Reply-To: <202636@nixpkgs.nixlore.dev>
+References: <202636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202645/commits/e76e9ed99c2fb8688443736deb345dec5fe9b1b7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202636#issuecomment-1326026284
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Darwin pkgs.libuuid is null, hence evaluating `.dev` fails.
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 202636` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 7571c81ac32c..a361dacc9f0c 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -511,7 +511,7 @@ let
-     nat = [ pkgs.which ];
-     nat_templatebrains = [ pkgs.which ];
-     pbdZMQ = lib.optionals stdenv.isDarwin [ pkgs.darwin.binutils ];
--    bigmemory = [ pkgs.libuuid.dev ];
-+    bigmemory = lib.optionals stdenv.isLinux [ pkgs.libuuid.dev ];
-     clustermq = [  pkgs.pkg-config ];
-     RMark = [ pkgs.which ];
-     RPushbullet = [ pkgs.which ];
+  2 packages built:
+
+- python310Packages.adafruit-platformdetect
+- python39Packages.adafruit-platformdetect
