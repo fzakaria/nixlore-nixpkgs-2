@@ -1,8 +1,8 @@
 From: "andreoss" <andreoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] terminus_font: make possible to use variants
-Date: Thu, 24 Nov 2022 15:06:38 +0000
-Message-ID: <190593.closed.1669302398@nixpkgs.nixlore.dev>
+Date: Thu, 24 Nov 2022 15:11:58 +0000
+Message-ID: <190593.reopened.1669302718@nixpkgs.nixlore.dev>
 In-Reply-To: <190593@nixpkgs.nixlore.dev>
 References: <190593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
