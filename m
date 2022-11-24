@@ -1,43 +1,63 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/5]_libadwaita:_1.2.3_=E2=86=92_1.3.beta?=
-Date: Thu, 24 Nov 2022 15:24:17 +0000
-Message-ID: <202692.patch.d47115e169e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] loupe: unstable-2023-03-01 -> unstable-2023-03-14
+Date: Thu, 24 Nov 2022 15:24:18 +0000
+Message-ID: <202692.patch.47cbfbb6d761@nixpkgs.nixlore.dev>
 In-Reply-To: <202692@nixpkgs.nixlore.dev>
 References: <202692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202692/commits/d47115e169e0721728e2a7fe874d9bac107972e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202692/commits/47cbfbb6d76106074798fd647029ac89f727999b
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.2.3...1.3.beta
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/libadwaita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/loupe/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
-index 75e70ff1dddc..55f4a3ad3db6 100644
---- a/pkgs/development/libraries/libadwaita/default.nix
-+++ b/pkgs/development/libraries/libadwaita/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/applications/graphics/loupe/default.nix b/pkgs/applications/graphics/loupe/default.nix
+index 320c753d4010..a9157a90f23f 100644
+--- a/pkgs/applications/graphics/loupe/default.nix
++++ b/pkgs/applications/graphics/loupe/default.nix
+@@ -16,25 +16,25 @@
+ , libgweather
+ , librsvg
+ , shared-mime-info
++, libheif
++, libxml2
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "libadwaita";
--  version = "1.2.3";
-+  version = "1.3.beta";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "loupe";
+-  # latest maeson.build requires gtk4 >=4.9.4
+-  # and gtk4-sys with feature v4_10 requires gtk4 >= 4.9
+-  version = "unstable-2023-03-01";
++  version = "unstable-2023-03-14";
  
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "devdoc"; # demo app
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "libadwaita";
-     rev = version;
--    hash = "sha256-m69TpXCs6QpVrN+6auig71ik+HvVprHi0OnlyDwTL7U=";
-+    hash = "sha256-SqJrWaGIfqxmd6OxiIWa3QfFUZgnoWKGsu6/+0QPlyI=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "Incubator";
+     repo = "loupe";
+-    rev = "01bebfef384610169d020ea31b083af7cc4eb1db";
+-    hash = "sha256-FFsE5sXkmPti8hYwKjMo1xwgjep8CzxXZFm32JDYKZc=";
++    rev = "889c818c14179e3f4755fb56f38d1af603e009cf";
++    hash = "sha256-9FNUAypm2GAd8/deEbNhCV+eIEGxOBCzFyytKaK9dnw=";
    };
  
-   depsBuildBuild = [
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit (finalAttrs) src;
+-    hash = "sha256-a9w6WmTEuuKY956RAhmiCo+ty/9dWjfI6JnXKCSa8JM=";
++    hash = "sha256-tUi+y6raAhfG1bvUuSR/MRIax3OhExOBxn8gElLBRfI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -57,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libgweather
+     librsvg
+     shared-mime-info
++    libheif
++    libxml2
+   ];
+ 
+   # based on eog
