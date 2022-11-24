@@ -1,17 +1,19 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miopen: init at 2.18.0-5.3.3
-Date: Thu, 24 Nov 2022 11:18:00 +0000
-Message-ID: <202476.c1326310743@nixpkgs.nixlore.dev>
-In-Reply-To: <202476@nixpkgs.nixlore.dev>
-References: <202476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.2.20 -> 4.3.1
+Date: Thu, 24 Nov 2022 11:25:09 +0000
+Message-ID: <202494.c1326318341@nixpkgs.nixlore.dev>
+In-Reply-To: <202494@nixpkgs.nixlore.dev>
+References: <202494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202476#issuecomment-1326310743
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202494#issuecomment-1326318341
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Builds fine for me. Maybe we should add `miopen-hip` and `miopen-opencl` to nixpkgs?
+Result of `nixpkgs-review pr 202494` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Honestly it seems a little redundant to me, but then I think we're going to have to do something similar for pytorch anyway, so alright.
+  1 package built:
+
+- unciv
