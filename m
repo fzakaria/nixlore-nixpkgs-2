@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] loupe: init at unstable-2023-03-14
-Date: Thu, 24 Nov 2022 16:50:30 +0000
-Message-ID: <202692.rc1031704669@nixpkgs.nixlore.dev>
-In-Reply-To: <202692.rc1031683762@nixpkgs.nixlore.dev>
-References: <202692@nixpkgs.nixlore.dev> <202692.rc1031683762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.opytimark: init at 1.0.8
+Date: Thu, 24 Nov 2022 16:59:47 +0000
+Message-ID: <202699.rc1031711933@nixpkgs.nixlore.dev>
+In-Reply-To: <202699.patch.18e8f906f317@nixpkgs.nixlore.dev>
+References: <202699@nixpkgs.nixlore.dev> <202699.patch.18e8f906f317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202692#discussion_r1031704669
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202699#discussion_r1031711933
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/loupe/default.nix b/pkgs/applications/graphics/loupe/default.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/development/python-modules/opytimark/default.nix b/pkgs/development/python-modules/opytimark/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +    wrapGAppsHook4
-> +  ] ++ (with rustPlatform; [
-> +    cargoSetupHook
-> +    rust.cargo
-> +    rust.rustc
-> +  ]);
+> +  src = fetchFromGitHub {
+> +    owner = "gugarosa";
+> +    repo = "opytimark";
+> +    rev = "v${version}";
+> +    hash = "sha256-T3OFm10gvGrUXAAHOnO0Zv1nWrXPBXSmEWnbJxrWYU0=";
+> +  };
 > +
-> +  buildInputs = [
+> +  nativeBuildInputs = [ coverage pre-commit pylint ];
 
-That sounds like the issue is just about animation. Most webp images should be just static: https://developers.google.com/speed/webp/gallery1
+Those modules are relevant for developing and are not requirements. Please remove them by patching upstream's `setup.py`.
