@@ -1,91 +1,41 @@
-From: "MatrixManAtYrService" <MatrixManAtYrService@users.noreply.github.com>
+From: "AdrianKoshka" <AdrianKoshka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python311Packages.poetry has doctest failures
+Subject: [PATCH 0/4] powershell: 7.2.4 -> 7.3.0
 Date: Thu, 24 Nov 2022 20:27:11 +0000
-Message-ID: <202732@nixpkgs.nixlore.dev>
+Message-ID: <202733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202732
-X-GitHub-Login: MatrixManAtYrService
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202733
+X-GitHub-Login: AdrianKoshka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-I would like to use nix-shell to encapsulate a Python 3.11 environment with poetry installed (poetry will handle the other dependencies).  So I wrote this `shell.nix`
-```nix
-{ pkgs ? import <nixpkgs> {} }:
-  pkgs.mkShell {
-    nativeBuildInputs = [ 
-        pkgs.python311Packages.poetry
-    ];
-}
-```
-but `nix-shell` fails with this error:
-```
-Traceback (most recent call last):
-  File "/nix/store/682li14hp6cpn5gcaj00n3mhzafk37lc-python3-3.11.0/lib/python3.11/doctest.py", line 2221, in runTest
-    raise self.failureException(self.format_failure(new.getvalue()))
-AssertionError: Failed doctest test for doctestcase.txt
-  File "/build/zope.testing-4.10/src/zope/testing/doctestcase.txt", line 0
+This PR is similar to #183738, with the exception that I actually updated the hashes for **all** platforms.
 
-----------------------------------------------------------------------
-File "/build/zope.testing-4.10/src/zope/testing/doctestcase.txt", line 89, in doctestcase.txt
-Failed example:
-    result = suite.run(unittest.TextTestResult(sys.stdout, True, 3))
-Expected:
-    test1 (tests.MyTest) ... ok
-    test2 (tests.MyTest) ... ok
-    test3 (tests.MyTest) ... ok
-    test4 (tests.MyTest) ... ok
-Got:
-    test1 (tests.MyTest.test1) ... ok
-    test2 (tests.MyTest.test2) ... ok
-    test3 (tests.MyTest.test3) ... ok
-    test4 (tests.MyTest.test4) ... ok
-----------------------------------------------------------------------
-File "/build/zope.testing-4.10/src/zope/testing/doctestcase.txt", line 96, in doctestcase.txt
-Failed example:
-    result = suite.run(unittest.TextTestResult(sys.stdout, True, 3))
-Expected:
-    test_loggingsupport (tests.MoreTests) ... ok
-    test_renormalizing (tests.MoreTests) ... ok
-Got:
-    test_loggingsupport (tests.MoreTests.test_loggingsupport) ... ok
-    test_renormalizing (tests.MoreTests.test_renormalizing) ... ok
-----------------------------------------------------------------------
-File "/build/zope.testing-4.10/src/zope/testing/doctestcase.txt", line 322, in doctestcase.txt
-Failed example:
-    result = suite.run(unittest.TextTestResult(sys.stdout, True, 2))
-Expected:
-    test2 (tests.MyTest) ... ok
-    test3 (tests.MyTest) ... ok
-    test4 (tests.MyTest) ... ok
-Got:
-    test2 (tests.MyTest.test2) ... ok
-    test3 (tests.MyTest.test3) ... ok
-    test4 (tests.MyTest.test4) ... ok
-```
-It would seem that the same error appears [here](https://bugzilla.redhat.com/show_bug.cgi?id=2082052)
+###### Things done
 
-### Expected behavior
-I get a shell where I can run poetry commands
-
-### Notify maintainers
-I'm sorry, I'm a nix noob.  I'm not sure where to look.
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.75, NixOS, 22.11 (Raccoon), 22.11pre421411.2001e2b31c5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(matt): `"nixos"`
- - channels(root): `"nixos-22.11pre421411.2001e2b31c5, home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/202732
+GitHub: https://github.com/NixOS/nixpkgs/pull/202733
+base-commit: 27ccd29078f974ddbdd7edc8e38c8c8ae003c877
