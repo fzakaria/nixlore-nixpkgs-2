@@ -1,94 +1,41 @@
-From: =?utf-8?q?Manuel_B=C3=A4renz?= <m.baerenz@sonnen.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages: Sort and extend my maintainership
-Date: Thu, 24 Nov 2022 10:16:05 +0000
-Message-ID: <202655.patch.686cd3ec03b0@nixpkgs.nixlore.dev>
-In-Reply-To: <202655@nixpkgs.nixlore.dev>
-References: <202655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opcr-policy: 0.1.42 -> 0.1.43
+Date: Thu, 24 Nov 2022 10:26:17 +0000
+Message-ID: <202656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202655/commits/686cd3ec03b0c2ada195e7bb13aa6c459c75ae40
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202656
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-hackage2nix/main.yaml             | 13 +++++++++----
- .../haskell-modules/hackage-packages.nix            |  5 +++++
- 2 files changed, 14 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index f669649a92cf..48efce490360 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -426,17 +426,22 @@ package-maintainers:
-   terlar:
-     - nix-diff
-   turion:
--    - rhine
--    - rhine-gloss
-+    - Agda
-+    - dunai
-     - essence-of-live-coding
-     - essence-of-live-coding-gloss
-     - essence-of-live-coding-pulse
-     - essence-of-live-coding-quickcheck
--    - Agda
--    - dunai
-+    - essence-of-live-coding-warp
-     - finite-typelits
-+    - has-transformers
-+    - monad-bayes
-+    - monad-schedule
-     - pulse-simple
-+    - rhine
-+    - rhine-gloss
-     - simple-affine-space
-+    - time-domain
-   utdemir:
-     - nix-tree
- 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 1d5225413f33..6cfa7b85c737 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -91744,6 +91744,7 @@ self: {
-        ];
-        description = "General purpose live coding framework";
-        license = lib.licenses.bsd3;
-+       maintainers = [ lib.maintainers.turion ];
-      }) {};
- 
-   "estimator" = callPackage
-@@ -125815,6 +125816,7 @@ self: {
-        testToolDepends = [ hspec-discover ];
-        description = "This library 'Has' transformers";
-        license = lib.licenses.mit;
-+       maintainers = [ lib.maintainers.turion ];
-      }) {};
- 
-   "hasbolt" = callPackage
-@@ -190436,6 +190438,7 @@ self: {
-        description = "A library for probabilistic programming";
-        license = lib.licenses.mit;
-        mainProgram = "example";
-+       maintainers = [ lib.maintainers.turion ];
-      }) {};
- 
-   "monad-bool" = callPackage
-@@ -191393,6 +191396,7 @@ self: {
-        ];
-        description = "A new, simple, composable concurrency abstraction";
-        license = lib.licenses.mit;
-+       maintainers = [ lib.maintainers.turion ];
-      }) {};
- 
-   "monad-skeleton" = callPackage
-@@ -282894,6 +282898,7 @@ self: {
-        libraryHaskellDepends = [ base time ];
-        description = "A library for time domains and durations";
-        license = lib.licenses.mit;
-+       maintainers = [ lib.maintainers.turion ];
-      }) {};
- 
-   "time-extras" = callPackage
+Bump opcr-policy to 0.1.43
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202656
+base-commit: edf9128c17b473cd56728108a9ba241abe44c4c4
