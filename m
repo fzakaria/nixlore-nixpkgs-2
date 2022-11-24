@@ -1,45 +1,94 @@
 From: =?utf-8?q?Manuel_B=C3=A4renz?= <m.baerenz@sonnen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellPackages.monad-bayes: Mark unbroken
-Date: Thu, 24 Nov 2022 10:16:04 +0000
-Message-ID: <202655.patch.469f2b8d9d5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskellPackages: Sort and extend my maintainership
+Date: Thu, 24 Nov 2022 10:16:05 +0000
+Message-ID: <202655.patch.686cd3ec03b0@nixpkgs.nixlore.dev>
 In-Reply-To: <202655@nixpkgs.nixlore.dev>
 References: <202655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202655/commits/469f2b8d9d5bc108beec95ebb35fea246c5c426e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202655/commits/686cd3ec03b0c2ada195e7bb13aa6c459c75ae40
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+ .../configuration-hackage2nix/main.yaml             | 13 +++++++++----
+ .../haskell-modules/hackage-packages.nix            |  5 +++++
+ 2 files changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 3ce85f32abbb..59ea7444cc6c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3299,7 +3299,6 @@ broken-packages:
-   - monadacme
-   - monad-atom
-   - monad-atom-simple
--  - monad-bayes
-   - monad-branch
-   - MonadCatchIO-transformers
-   - monad-choice
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index f669649a92cf..48efce490360 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -426,17 +426,22 @@ package-maintainers:
+   terlar:
+     - nix-diff
+   turion:
+-    - rhine
+-    - rhine-gloss
++    - Agda
++    - dunai
+     - essence-of-live-coding
+     - essence-of-live-coding-gloss
+     - essence-of-live-coding-pulse
+     - essence-of-live-coding-quickcheck
+-    - Agda
+-    - dunai
++    - essence-of-live-coding-warp
+     - finite-typelits
++    - has-transformers
++    - monad-bayes
++    - monad-schedule
+     - pulse-simple
++    - rhine
++    - rhine-gloss
+     - simple-affine-space
++    - time-domain
+   utdemir:
+     - nix-tree
+ 
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f457157b40a9..1d5225413f33 100644
+index 1d5225413f33..6cfa7b85c737 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -190435,9 +190435,7 @@ self: {
+@@ -91744,6 +91744,7 @@ self: {
         ];
+        description = "General purpose live coding framework";
+        license = lib.licenses.bsd3;
++       maintainers = [ lib.maintainers.turion ];
+      }) {};
+ 
+   "estimator" = callPackage
+@@ -125815,6 +125816,7 @@ self: {
+        testToolDepends = [ hspec-discover ];
+        description = "This library 'Has' transformers";
+        license = lib.licenses.mit;
++       maintainers = [ lib.maintainers.turion ];
+      }) {};
+ 
+   "hasbolt" = callPackage
+@@ -190436,6 +190438,7 @@ self: {
         description = "A library for probabilistic programming";
         license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
         mainProgram = "example";
--       broken = true;
++       maintainers = [ lib.maintainers.turion ];
       }) {};
  
    "monad-bool" = callPackage
+@@ -191393,6 +191396,7 @@ self: {
+        ];
+        description = "A new, simple, composable concurrency abstraction";
+        license = lib.licenses.mit;
++       maintainers = [ lib.maintainers.turion ];
+      }) {};
+ 
+   "monad-skeleton" = callPackage
+@@ -282894,6 +282898,7 @@ self: {
+        libraryHaskellDepends = [ base time ];
+        description = "A library for time domains and durations";
+        license = lib.licenses.mit;
++       maintainers = [ lib.maintainers.turion ];
+      }) {};
+ 
+   "time-extras" = callPackage
