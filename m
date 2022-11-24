@@ -1,17 +1,22 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.106.0 -> 0.107.0
-Date: Thu, 24 Nov 2022 17:41:44 +0000
-Message-ID: <202695.r1193487121@nixpkgs.nixlore.dev>
-In-Reply-To: <202695@nixpkgs.nixlore.dev>
-References: <202695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtwebengine: build using python3
+Date: Thu, 24 Nov 2022 17:42:35 +0000
+Message-ID: <202632.rc1031741519@nixpkgs.nixlore.dev>
+In-Reply-To: <202632.rc1031363019@nixpkgs.nixlore.dev>
+References: <202632@nixpkgs.nixlore.dev> <202632.rc1031363019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202695#pullrequestreview-1193487121
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202632#discussion_r1031741519
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+> @@ -56,6 +57,9 @@ qtModule {
+>        # TODO: be more precise
+>        patchShebangs .
+>      )
+> +  '' + lib.optionalString (!isNull catapult) ''
 
-Reviewed-by: Frostman <Frostman@users.noreply.github.com>
+@SuperSandro2000 Would you prefer that?
