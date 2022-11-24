@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] wxGTK30-gtk2: migrate most packages to wxGTK{32,30-gtk3}
-Date: Wed, 23 Nov 2022 22:08:52 +0000
-Message-ID: <198552.c1325714054@nixpkgs.nixlore.dev>
-In-Reply-To: <198552@nixpkgs.nixlore.dev>
-References: <198552@nixpkgs.nixlore.dev>
+Subject: Re: jekyll-webmention_io
+Date: Thu, 24 Nov 2022 01:09:10 +0000
+Message-ID: <198544.c1325823118@nixpkgs.nixlore.dev>
+In-Reply-To: <198544@nixpkgs.nixlore.dev>
+References: <198544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198552#issuecomment-1325714054
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198544#issuecomment-1325823118
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1460
+Done in  #198602.
