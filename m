@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmdstan: 2.30.1 -> 2.31.0
-Date: Thu, 24 Nov 2022 03:56:04 +0000
-Message-ID: <202631.patch.db27456a9253@nixpkgs.nixlore.dev>
-In-Reply-To: <202631@nixpkgs.nixlore.dev>
-References: <202631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix callHackageDirect hash on nix 2.3
+Date: Thu, 24 Nov 2022 03:57:36 +0000
+Message-ID: <202583.c1325924801@nixpkgs.nixlore.dev>
+In-Reply-To: <202583@nixpkgs.nixlore.dev>
+References: <202583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202631/commits/db27456a925305c222f3e68432de8b70ac912577
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202583#issuecomment-1325924801
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/cmdstan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I don't quite understand what the relevance of Nix 2.3 is to this PR.
 
-diff --git a/pkgs/development/compilers/cmdstan/default.nix b/pkgs/development/compilers/cmdstan/default.nix
-index 7070d3d5394b..6aa30a584a8e 100644
---- a/pkgs/development/compilers/cmdstan/default.nix
-+++ b/pkgs/development/compilers/cmdstan/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cmdstan";
--  version = "2.30.1";
-+  version = "2.31.0";
- 
-   # includes stanc binaries needed to build cmdstand
-   src = fetchurl {
-     url = "https://github.com/stan-dev/cmdstan/releases/download/v${version}/cmdstan-${version}.tar.gz";
--    sha256 = "sha256-urdtzvp/TJVVlcC/BJZ3BQf8arDfWJboz4wtsKF+7bk=";
-+    sha256 = "sha256-BMqRRWIC/Z7It2qkESJd9L3ycyxvA6NHiWbAvzVMzIQ=";
-   };
- 
-   buildFlags = [ "build" ];
+Yeah sorry should've clarified that, on Nix 2.4 and up all you need to do is add a `sha256 = ""` and nix will assume an empty hash for you, which is significantly less painful. Though for those stuck on 2.3 don't directly have that, which is why I was mentioning 2.3 at all. Obviously if we never give a sha256 at the moment we get an eval error back regardless of nix version, sorry for the confusion!
+
+> Do other fetchers in nixpkgs have a similar shim for Nix 2.3?
+
+Not that I'm aware of at the moment, so the 100% sparks the question if we should even attempt to go against the norm in nixpkgs.
+
+Either way I think we should 100% return a warning regardless about not giving a sha256!
