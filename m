@@ -1,82 +1,72 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] digibyte: remove
-Date: Thu, 24 Nov 2022 19:30:38 +0000
-Message-ID: <202724.patch.ed3bcf230cee@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] vertcoin: 0.15.0.1 -> 0.18.0
+Date: Thu, 24 Nov 2022 19:30:39 +0000
+Message-ID: <202724.patch.e916b29d812a@nixpkgs.nixlore.dev>
 In-Reply-To: <202724@nixpkgs.nixlore.dev>
 References: <202724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202724/commits/ed3bcf230cee70438c041c2be9f66a5d1204e873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202724/commits/e916b29d812a6e68d6c09f81e29a94e3361a2d04
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivations:
-
-  1. digibyte has been unmmaintained since 2019
-  2. The GUI wallet doesn't support Qt > 5.14, which is deprecated
-
-(cherry picked from commit 333f2ef7636cd70b56e839587fdf4d56d6ccc132)
+(cherry picked from commit 8a5a21905d95a6aa2e03a4c5f19175bc0ad58291)
 ---
- pkgs/applications/blockchains/digibyte/default.nix | 6 +++---
- pkgs/top-level/aliases.nix                         | 2 ++
- pkgs/top-level/all-packages.nix                    | 9 ---------
- 3 files changed, 5 insertions(+), 12 deletions(-)
+ pkgs/applications/blockchains/vertcoin/default.nix | 8 +++++---
+ pkgs/top-level/all-packages.nix                    | 2 +-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/digibyte/default.nix b/pkgs/applications/blockchains/digibyte/default.nix
-index acf0b355e640..90e84db3638e 100644
---- a/pkgs/applications/blockchains/digibyte/default.nix
-+++ b/pkgs/applications/blockchains/digibyte/default.nix
-@@ -19,15 +19,15 @@ with lib;
+diff --git a/pkgs/applications/blockchains/vertcoin/default.nix b/pkgs/applications/blockchains/vertcoin/default.nix
+index acb02298e116..87d9a8b64b21 100644
+--- a/pkgs/applications/blockchains/vertcoin/default.nix
++++ b/pkgs/applications/blockchains/vertcoin/default.nix
+@@ -9,6 +9,7 @@
+ , protobuf
+ , hexdump
+ , zeromq
++, gmp
+ , withGui
+ , qtbase ? null
+ , qttools ? null
+@@ -19,15 +20,15 @@ with lib;
  
  stdenv.mkDerivation rec {
-   pname = "digibyte";
--  version = "7.17.2";
-+  version = "7.17.3";
+   pname = "vertcoin";
+-  version = "0.15.0.1";
++  version = "0.18.0";
  
    name = pname + toString (optional (!withGui) "d") + "-" + version;
  
    src = fetchFromGitHub {
--    owner = pname;
-+    owner = "digibyte-core";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "04czj7mx3wpbx4832npk686p9pg5zb6qwlcvnmvqf31hm5qylbxj";
-+    sha256 = "zPwnC2qd28fA1saG4nysPlKU1nnXhfuSG3DpCY6T+kM=";
+     owner = pname + "-project";
+     repo = pname + "-core";
+-    rev = version;
+-    sha256 = "09q7qicw52gv225hq6wlpsf4zr4hjc8miyim5cygi5nxxrlw7kd3";
++    rev = "2bd6dba7a822400581d5a6014afd671fb7e61f36";
++    sha256 = "ua9xXA+UQHGVpCZL0srX58DDUgpfNa+AAIKsxZbhvMk=";
    };
  
    nativeBuildInputs = [
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7957d71b728e..50d22cc606ed 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -136,6 +136,8 @@ mapAliases ({
-   bitcoind-classic = throw "bitcoind-classic has been removed: the Bitcoin Classic project has closed down, https://bitcoinclassic.com/news/closing.html"; # Added 2022-11-24
-   bitcoin-gold = throw "bitcoin-gold has been removed since it's unnmaintained and will stop building with Qt > 5.14"; # Added 2022-11-24
-   bitcoind-gold = throw "bitcoin-gold has been removed since it's unnmaintained: https://github.com/BTCGPU/BTCGPU/graphs/code-frequency"; # Added 2022-11-24
-+  digibyte = throw "digibyte has been removed since it's unnmaintained and will stop building with Qt > 5.14"; # Added 2022-11-24
-+  digibyted = throw "digibyted has been removed since it's unnmaintained: https://github.com/digibyte/digibyte/graphs/code-frequency"; # Added 2022-11-24
-   bitsnbots = throw "bitsnbots has been removed because it was broken and upstream missing"; # Added 2021-08-22
-   blastem = throw "blastem has been removed from nixpkgs as it would still require python2"; # Added 2022-01-01
-   bluezFull = bluez; # Added 2019-12-03
+@@ -44,6 +45,7 @@ stdenv.mkDerivation rec {
+     libevent
+     db4
+     zeromq
++    gmp
+   ] ++ optionals withGui [
+     qtbase
+     qttools
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b87954e49f4..4404a32742c2 100644
+index 4404a32742c2..2f99d9d95bd5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -33536,15 +33536,6 @@ with pkgs;
-   dcrd = callPackage ../applications/blockchains/dcrd { };
-   dcrwallet = callPackage ../applications/blockchains/dcrwallet { };
+@@ -33680,7 +33680,7 @@ with pkgs;
  
--  digibyte = libsForQt514.callPackage ../applications/blockchains/digibyte {
--    withGui = true;
--    boost = boost170;
--  };
--  digibyted = callPackage ../applications/blockchains/digibyte {
--    withGui = false;
--    boost = boost170;
--  };
--
-   dogecoin  = libsForQt5.callPackage ../applications/blockchains/dogecoin {
+   tessera = callPackage ../applications/blockchains/tessera { };
+ 
+-  vertcoin  = libsForQt514.callPackage ../applications/blockchains/vertcoin {
++  vertcoin  = libsForQt5.callPackage ../applications/blockchains/vertcoin {
      boost = boost165;
      withGui = true;
+   };
