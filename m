@@ -1,30 +1,32 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frama-c: add missing runtime dependency
-Date: Thu, 24 Nov 2022 21:02:21 +0000
-Message-ID: <202737.patch.d515d21d019a@nixpkgs.nixlore.dev>
-In-Reply-To: <202737@nixpkgs.nixlore.dev>
-References: <202737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] powershell: 7.2.4 -> 7.3.0
+Date: Thu, 24 Nov 2022 21:08:34 +0000
+Message-ID: <202733.c1326835768@nixpkgs.nixlore.dev>
+In-Reply-To: <202733@nixpkgs.nixlore.dev>
+References: <202733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202737/commits/d515d21d019a6dd6912aa731ae5d2a4e31913f79
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202733#issuecomment-1326835768
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/frama-c/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 202733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
-index 869222e560b8..9dba3692ad3a 100644
---- a/pkgs/development/tools/analysis/frama-c/default.nix
-+++ b/pkgs/development/tools/analysis/frama-c/default.nix
-@@ -8,6 +8,7 @@ let
-   mkocamlpath = p: "${p}/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib";
-   runtimeDeps = with ocamlPackages; [
-     apron.dev
-+    bigarray-compat
-     biniou
-     camlzip
-     easy-format
+  1 package failed to build:
+
+- powershell
+```
+error: hash mismatch in fixed-output derivation '/nix/store/w08j1m0kfb1kl688hnhjz2q0hpcxrkzj-source.drv':
+         specified: sha256-Gu8sYzFv/IYZCQk0zlzD+URyWmaz4qjpbPbtvOycsuA=
+            got:    sha256-Nt8dDGFMryt578FyWgGlqk8vv1rJfBH7c5Bx2Rk3Xp4=
+error: 1 dependencies of derivation '/nix/store/5mwiic4fjxbw2kccvy0kmh1crxw3s4fr-powershell-7.3.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/d1al58w3l1z05hb636p5p3r2f9viqnxb-review-shell.drv' failed to build
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/202733
+
+1 package failed to build:
+powershell
+```
