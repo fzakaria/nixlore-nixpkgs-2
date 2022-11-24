@@ -1,45 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: update RL entry for GNAT update
-Date: Thu, 24 Nov 2022 16:05:38 +0000
-Message-ID: <202700.patch.fcd1d41b833a@nixpkgs.nixlore.dev>
-In-Reply-To: <202700@nixpkgs.nixlore.dev>
-References: <202700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.43 -> 0.9.44
+Date: Thu, 24 Nov 2022 16:05:58 +0000
+Message-ID: <202588.merged.1669305958@nixpkgs.nixlore.dev>
+In-Reply-To: <202588@nixpkgs.nixlore.dev>
+References: <202588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202700/commits/fcd1d41b833a5dca6d20694cc6c1885689d782ad
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202588
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/from_md/release-notes/rl-2111.section.xml | 2 +-
- nixos/doc/manual/release-notes/rl-2111.section.md          | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index b7790c99a91e..688f0f47676c 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -1435,7 +1435,7 @@ Superuser created successfully.
-         <para>
-           The default GNAT version has been changed: The
-           <literal>gnat</literal> attribute now points to
--          <literal>gnat11</literal> instead of <literal>gnat9</literal>.
-+          <literal>gnat12</literal> instead of <literal>gnat9</literal>.
-         </para>
-       </listitem>
-       <listitem>
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 5cb3731071f3..1ff2e826c601 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -427,7 +427,7 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - The `services.ddclient.password` option was removed, and replaced with `services.ddclient.passwordFile`.
- 
--- The default GNAT version has been changed: The `gnat` attribute now points to `gnat11`
-+- The default GNAT version has been changed: The `gnat` attribute now points to `gnat12`
-   instead of `gnat9`.
- 
- - `retroArchCores` has been removed. This means that using `nixpkgs.config.retroarch` to customize RetroArch cores is not supported anymore. Instead, use package overrides, for example: `retroarch.override { cores = with libretro; [ citra snes9x ]; };`. Also, `retroarchFull` derivation is available for those who want to have all RetroArch cores available.
+Merged into master as afe3831ccdda467598786cfa38ec3a784a0c5708.
