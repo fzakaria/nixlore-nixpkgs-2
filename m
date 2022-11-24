@@ -1,77 +1,41 @@
-From: "colin-arnott-xero" <colin-arnott-xero@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: golangci-lint does not play nice in a check derviation
-Date: Thu, 24 Nov 2022 00:31:48 +0000
-Message-ID: <202614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: configuration cleanup
+Date: Thu, 24 Nov 2022 00:37:25 +0000
+Message-ID: <202615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202614
-X-GitHub-Login: colin-arnott-xero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202615
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-while trying to write a flake check for `golangci-lint`, it became apparent that, while the binary is built correctly, the core structure of `golangci-lint` and `go` break fundamental assumptions about sandboxing during the derivation build process.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. make a flake inside a repo with go code, and workaround #202592 explicitly:
-```nix
-{
-  outputs = { nixpkgs, ... }: let
-    system = "x86_64-darwin";
-    pkgs = nixpkgs.legacyPackages.${system};
-  in {
-    checks.${system}.go = pkgs.runCommandLocal "go" {
-      builtInputs = [pkgs.go];
-    } "${pkgs.golangci-lint}/bin/golangci-lint run ${./.}";
-  };
-}
-```
-2. `nix flake check`
-```
-2022/11/23 21:13:36 failed to initialize build cache at /homeless-shelter/Library/Caches/golangci-lint: mkdir /homeless-shelter: read-only file system
-```
-3. set `GOLANGCI_LINT_CACHE=/tmp/`
-4. `nix flake check`
-```
-ERRO Running error: context loading failed: failed to load packages: failed to load with go/packages: err: exit status 1: stderr: failed to initialize build cache at /homeless-shelter/Library/Caches/go-build: mkdir /homeless-shelter: read-only file system 
-```
-5. set `GOCACHE=/tmp/`
-6. `nix flake check`
-```
-ERRO Running error: context loading failed: failed to load packages: failed to load with go/packages: err: exit status 1: stderr: package unsafe is not in GOROOT (/nix/store/1bj9310khph9p26wiad36m8x03qjxdpq-go-1.19.2/share/go/src/>
-```
+I went down the rabbit hole and did another cleanup.
 
-### Expected behavior
-it just works:
-```
-```
+###### Things done
 
-### Additional context
-it was required that I work around #202592 during this investigation.
-
-I was able to resolve the two cache failures by explicitly setting `GOCACHE` and `GOLANGCI_LINT_CACHE` to a writable temporary directory, /tmp/ may not work well on linux.
-
-I am unclear if setting these via wrapper is the right call, even in `stdenv`, since there are valid reasons why you would like these to point to a reused cache during normal operation. we could export some helper functions like `buildGoModule`, say `checkGolangCiLint`, since we will likely be heavy handed with the solution?
-
-I think there may also be is an actual bug with the `GOROOT` stuff, but I could not find the root cause, so feel free to fork that off into a separate issue.
-
-### Notify maintainers
-golangci-lint: @anpryl @manveru @mic92
-go: @c00w @kalbasit @mic92 @zowoq
-
-### Metadata
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.6.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.11.0`
- - channels(user): `"darwin, home-manager"`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/lxfwcg0km6p3rrr307i9k6pgnc4brmzb-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/202614
+GitHub: https://github.com/NixOS/nixpkgs/pull/202615
+base-commit: 76e5ac3432c84454917808bc34fc204180c7e5f6
