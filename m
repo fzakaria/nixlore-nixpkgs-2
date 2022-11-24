@@ -1,17 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miopen: init at 2.18.0-5.3.3
-Date: Thu, 24 Nov 2022 11:32:31 +0000
-Message-ID: <202476.r1193006522@nixpkgs.nixlore.dev>
-In-Reply-To: <202476@nixpkgs.nixlore.dev>
-References: <202476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.11] glib: fix cross compile
+Date: Thu, 24 Nov 2022 11:36:36 +0000
+Message-ID: <202257.merged.1669289796@nixpkgs.nixlore.dev>
+In-Reply-To: <202257@nixpkgs.nixlore.dev>
+References: <202257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202476#pullrequestreview-1193006522
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202257
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Merged into staging-22.11 as 95655a6efda48f6cc96908b46710cd911d8b2016.
