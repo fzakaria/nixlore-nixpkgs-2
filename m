@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uxplay: 1.57 -> 1.58, fix build on darwin
-Date: Thu, 24 Nov 2022 12:35:08 +0000
-Message-ID: <200514.rc1031462495@nixpkgs.nixlore.dev>
-In-Reply-To: <200514.rc1031458331@nixpkgs.nixlore.dev>
-References: <200514@nixpkgs.nixlore.dev> <200514.rc1031458331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.63.1 -> 0.64.1
+Date: Thu, 24 Nov 2022 13:35:02 +0000
+Message-ID: <200240.c1326464114@nixpkgs.nixlore.dev>
+In-Reply-To: <200240@nixpkgs.nixlore.dev>
+References: <200240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200514#discussion_r1031462495
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200240#issuecomment-1326464114
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/uxplay/default.nix b/pkgs/servers/uxplay/default.nix
-> @@ -1,27 +1,32 @@
-> [...]
->      repo = "UxPlay";
->      rev = "v${version}";
-> -    sha256 = "sha256-KdKpZi5OiC5GNON4rKy5vs1dt+CCWic7SKwZYN6jY9E=";
-> +    sha256 = "sha256-KkYIj5W6yMQi8En24Bo77GMK/AOS2qJhadQJYSd7gXs=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace lib/CMakeLists.txt --replace ".a" ".dylib"
-
-Now using `stdenv.hostPlatform.extensions.sharedLibrary`. Thanks!
+BTW, there is [0.64.1](https://github.com/mesonbuild/meson/releases/tag/0.64.1) now.
