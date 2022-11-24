@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kouyk" <kouyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Thu, 24 Nov 2022 04:11:40 +0000
-Message-ID: <201859.c1325933172@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jetbrains: update IDEs to latest release
+Date: Thu, 24 Nov 2022 04:41:54 +0000
+Message-ID: <201931.c1325949896@nixpkgs.nixlore.dev>
+In-Reply-To: <201931@nixpkgs.nixlore.dev>
+References: <201931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1325933172
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201931#issuecomment-1325949896
+X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a PR building qtwebengine using python3: https://github.com/NixOS/nixpkgs/pull/202632
+Hmm @dritter should we merge our PRs into one?
