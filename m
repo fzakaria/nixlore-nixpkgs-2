@@ -1,20 +1,24 @@
 From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direnv: 2.32.1 -> 2.32.2
-Date: Thu, 24 Nov 2022 21:11:18 +0000
-Message-ID: <202723.c1326837106@nixpkgs.nixlore.dev>
-In-Reply-To: <202723@nixpkgs.nixlore.dev>
-References: <202723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unifi-poller: rename to unpoller
+Date: Thu, 24 Nov 2022 21:12:59 +0000
+Message-ID: <202710.c1326838337@nixpkgs.nixlore.dev>
+In-Reply-To: <202710@nixpkgs.nixlore.dev>
+References: <202710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202723#issuecomment-1326837106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202710#issuecomment-1326838337
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202723` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 202710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  2 packages blacklisted:
 
-- direnv
-- vimPlugins.direnv-vim
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- unpoller
