@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgvector: 0.3.0 -> 0.3.2
-Date: Thu, 24 Nov 2022 18:22:39 +0000
-Message-ID: <202684.c1326757177@nixpkgs.nixlore.dev>
-In-Reply-To: <202684@nixpkgs.nixlore.dev>
-References: <202684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] python310Packages.imap-tools: 0.57.0 -> 1.0.0
+Date: Thu, 24 Nov 2022 18:24:06 +0000
+Message-ID: <202718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202684#issuecomment-1326757177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202718
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #202717 for `release-22.11`.
+Bot-based backport to `release-22.11`, triggered by a label in #202206.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202718
+base-commit: 75ecea9aa74c18dd66be55c718f0df7d70e763c0
