@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] nixos/prometheus-unifi-poller-exporter: fix executable name in systemd
-Date: Thu, 24 Nov 2022 15:25:07 +0000
-Message-ID: <202686.merged.1669303507@nixpkgs.nixlore.dev>
-In-Reply-To: <202686@nixpkgs.nixlore.dev>
-References: <202686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] loupe: init at unstable-2023-03-14
+Date: Thu, 24 Nov 2022 15:27:06 +0000
+Message-ID: <202692.c1326593069@nixpkgs.nixlore.dev>
+In-Reply-To: <202692@nixpkgs.nixlore.dev>
+References: <202692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202686
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202692#issuecomment-1326593069
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 9ea82cbf6212de3ac2b5c0569afc6e7b5d87bb9c.
+Result of `nixpkgs-review pr 202692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- loupe
