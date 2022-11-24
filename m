@@ -1,102 +1,69 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] loupe: init at unstable-2023-03-01
-Date: Thu, 24 Nov 2022 15:24:14 +0000
-Message-ID: <202692.patch.89d246a5084b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] WIP add webp support
+Date: Thu, 24 Nov 2022 15:24:15 +0000
+Message-ID: <202692.patch.89f4b1c3a603@nixpkgs.nixlore.dev>
 In-Reply-To: <202692@nixpkgs.nixlore.dev>
 References: <202692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202692/commits/89d246a5084bcde3faf4791f12bd8f181559a779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202692/commits/89f4b1c3a6030bf721f4a14e45d7f386e0d732c2
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/loupe/default.nix | 63 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/applications/graphics/loupe/default.nix
+ pkgs/applications/graphics/loupe/default.nix | 29 ++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/pkgs/applications/graphics/loupe/default.nix b/pkgs/applications/graphics/loupe/default.nix
-new file mode 100644
-index 000000000000..8cea8eef7ad4
---- /dev/null
+index 8cea8eef7ad4..320c753d4010 100644
+--- a/pkgs/applications/graphics/loupe/default.nix
 +++ b/pkgs/applications/graphics/loupe/default.nix
-@@ -0,0 +1,63 @@
-+{ stdenv
-+, lib
-+, fetchFromGitLab
-+, rustPlatform
-+, meson
-+, pkg-config
-+, gtk4
-+, itstool
-+, desktop-file-utils
-+, ninja
-+, wrapGAppsHook4
-+, libadwaita
-+, libgweather
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "loupe";
-+  # latest maeson.build requires gtk4 >=4.9.4
-+  # and gtk4-sys with feature v4_10 requires gtk4 >= 4.9
-+  version = "unstable-2023-03-01";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "Incubator";
-+    repo = "loupe";
-+    rev = "01bebfef384610169d020ea31b083af7cc4eb1db";
-+    hash = "sha256-FFsE5sXkmPti8hYwKjMo1xwgjep8CzxXZFm32JDYKZc=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit (finalAttrs) src;
-+    hash = "sha256-a9w6WmTEuuKY956RAhmiCo+ty/9dWjfI6JnXKCSa8JM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    pkg-config
-+    gtk4
-+    itstool
-+    desktop-file-utils # update-desktop-database
-+    ninja
-+    wrapGAppsHook4
-+  ] ++ (with rustPlatform; [
-+    cargoSetupHook
-+    rust.cargo
-+    rust.rustc
-+  ]);
-+
-+  buildInputs = [
-+    libadwaita
-+    libgweather
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.gnome.org/Incubator/loupe/";
-+    description = "A simple image viewer application written with GTK4 and Rust";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ jk ];
-+    platforms = platforms.unix;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee5053358d9b..75251ba7b80b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5181,6 +5181,8 @@ with pkgs;
+@@ -10,7 +10,12 @@
+ , ninja
+ , wrapGAppsHook4
+ , libadwaita
++, gnome
++, webp-pixbuf-loader
++, gdk-pixbuf
+ , libgweather
++, librsvg
++, shared-mime-info
+ }:
  
-   lowdown = callPackage ../tools/typesetting/lowdown { };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -48,9 +53,33 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  loupe = callPackage ../applications/graphics/loupe { };
+   buildInputs = [
+     libadwaita
++    gdk-pixbuf
+     libgweather
++    librsvg
++    shared-mime-info
+   ];
+ 
++  # based on eog
++  postInstall = ''
++    # Pull in WebP support
++    # In postInstall to run before gappsWrapperArgsHook.
++    export GDK_PIXBUF_MODULE_FILE="${gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
++      extraLoaders = [
++        librsvg
++        webp-pixbuf-loader
++      ];
++    }}"
++  '';
 +
-   numatop = callPackage ../os-specific/linux/numatop { };
++  preFixup = ''
++    gappsWrapperArgs+=(
++      # Thumbnailers
++      --prefix XDG_DATA_DIRS : "${gdk-pixbuf}/share"
++      --prefix XDG_DATA_DIRS : "${librsvg}/share"
++      --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
++    )
++  '';
++
+   doCheck = true;
  
-   numworks-udev-rules = callPackage ../os-specific/linux/numworks-udev-rules { };
+   meta = with lib; {
