@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] giac: 1.9.0-5 -> 1.9.0-29
-Date: Thu, 24 Nov 2022 14:45:00 +0000
-Message-ID: <202681.merged.1669301100@nixpkgs.nixlore.dev>
-In-Reply-To: <202681@nixpkgs.nixlore.dev>
-References: <202681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scdl: 2.7.2 -> 2.7.3
+Date: Thu, 24 Nov 2022 14:45:21 +0000
+Message-ID: <202680.merged.1669301121@nixpkgs.nixlore.dev>
+In-Reply-To: <202680@nixpkgs.nixlore.dev>
+References: <202680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202681
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202680
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 13ac819f188106565b570bf338c18647b3f37591.
+Merged into master as 69efbec3ae4835dfc9929a33af59d55e13d9f063.
