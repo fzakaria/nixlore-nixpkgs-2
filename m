@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Release_schedule?=
-Date: Wed, 23 Nov 2022 02:29:55 +0000
-Message-ID: <193585.c1324470325@nixpkgs.nixlore.dev>
-In-Reply-To: <193585@nixpkgs.nixlore.dev>
-References: <193585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapcast: Add macos support
+Date: Thu, 24 Nov 2022 21:45:56 +0000
+Message-ID: <193595.c1326853841@nixpkgs.nixlore.dev>
+In-Reply-To: <193595@nixpkgs.nixlore.dev>
+References: <193595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193585#issuecomment-1324470325
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193595#issuecomment-1326853841
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2022-11-26-nix-nixpkgs-nixos-hackathon-in-zurich-rapperswil-jona/23402/3
+I checked but as far as I can tell this never built correctly on hydra for x86: https://hydra.nixos.org/job/nixpkgs/trunk/snapcast.x86_64-darwin. But seems to be fine for aarch64: https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/snapcast.aarch64-darwin. So consider restricting to aarch64-darwin, maybe?
