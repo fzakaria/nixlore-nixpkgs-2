@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: Add `useRoutingFeatures` option
-Date: Thu, 24 Nov 2022 04:44:38 +0000
-Message-ID: <201119.c1325951166@nixpkgs.nixlore.dev>
-In-Reply-To: <201119@nixpkgs.nixlore.dev>
-References: <201119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-azure-native: 1.81.0 -> 1.85.0
+Date: Thu, 24 Nov 2022 06:37:41 +0000
+Message-ID: <201256.merged.1669271861@nixpkgs.nixlore.dev>
+In-Reply-To: <201256@nixpkgs.nixlore.dev>
+References: <201256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201119#issuecomment-1325951166
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201256
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a good solution, I'll try to test it out and review/approve soon.
+Merged into master as 54162462857b733482e977bb073a704464d7b283.
