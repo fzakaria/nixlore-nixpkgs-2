@@ -1,19 +1,32 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] chain-bench: 0.1.6 -> 0.1.7
-Date: Thu, 24 Nov 2022 15:33:18 +0000
-Message-ID: <202691.c1326599398@nixpkgs.nixlore.dev>
-In-Reply-To: <202691@nixpkgs.nixlore.dev>
-References: <202691@nixpkgs.nixlore.dev>
+Subject: nixos/matrix-synapse: use `registration_shared_secret_path`
+Date: Thu, 24 Nov 2022 15:34:16 +0000
+Message-ID: <202694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202691#issuecomment-1326599398
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202694
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202691` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+As `services.matrix-synapse.settings.registration_shared_secret` says...
+>https://github.com/NixOS/nixpkgs/blob/f10cdcf31dd2a436edbf7f0ad82c44b911804bc8/nixos/modules/services/matrix/matrix-synapse.nix#L237
 
-  1 package built:
+In order to avoid putting secrets in the public nix store https://github.com/NixOS/nix/issues/8
 
-- chain-bench
+https://github.com/matrix-org/synapse/pull/13614 adds support for `registration_shared_secret_path`, which allows us to point to a path with the shared secret. This would be a cleaner solution.
+
+### Notify maintainers
+
+From `teams.matrix.members`:
+@ma27
+@fadenb
+@mguentner
+@ekleog
+@ralith
+@dandellion
+@sumnerevans
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202694
