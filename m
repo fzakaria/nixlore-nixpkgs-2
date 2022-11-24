@@ -1,32 +1,39 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/matrix-synapse: use `registration_shared_secret_path`
-Date: Thu, 24 Nov 2022 15:34:16 +0000
-Message-ID: <202694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.106.0 -> 0.107.0
+Date: Thu, 24 Nov 2022 15:35:56 +0000
+Message-ID: <202695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202694
-X-GitHub-Login: RyanGibb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202695
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As `services.matrix-synapse.settings.registration_shared_secret` says...
->https://github.com/NixOS/nixpkgs/blob/f10cdcf31dd2a436edbf7f0ad82c44b911804bc8/nixos/modules/services/matrix/matrix-synapse.nix#L237
+###### Description of changes
+https://github.com/gohugoio/hugo/releases/tag/v0.107.0
 
-In order to avoid putting secrets in the public nix store https://github.com/NixOS/nix/issues/8
-
-https://github.com/matrix-org/synapse/pull/13614 adds support for `registration_shared_secret_path`, which allows us to point to a path with the shared secret. This would be a cleaner solution.
-
-### Notify maintainers
-
-From `teams.matrix.members`:
-@ma27
-@fadenb
-@mguentner
-@ekleog
-@ralith
-@dandellion
-@sumnerevans
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/202694
+GitHub: https://github.com/NixOS/nixpkgs/pull/202695
+base-commit: 47533b85afa47af36ce4eb2ad8a44d1d8d35ad72
