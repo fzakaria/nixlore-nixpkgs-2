@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] nixos/dbus: support dbus-broker
-Date: Thu, 24 Nov 2022 12:06:19 +0000
-Message-ID: <202365.merged.1669291579@nixpkgs.nixlore.dev>
-In-Reply-To: <202365@nixpkgs.nixlore.dev>
-References: <202365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] retroarch: 1.12.0 -> 1.13.0; libretro: unstable-2022-10-18 -> unstable-2022-11-21
+Date: Thu, 24 Nov 2022 12:07:17 +0000
+Message-ID: <202226.r1193051100@nixpkgs.nixlore.dev>
+In-Reply-To: <202226@nixpkgs.nixlore.dev>
+References: <202226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202365
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202226#pullrequestreview-1193051100
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as d356c6a165cfd496926217885efb5573d5043002.
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
