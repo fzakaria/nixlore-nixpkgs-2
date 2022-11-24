@@ -1,19 +1,23 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prefetch-npm-deps: fix hash stability
-Date: Thu, 24 Nov 2022 02:12:47 +0000
-Message-ID: <202599.c1325859748@nixpkgs.nixlore.dev>
-In-Reply-To: <202599@nixpkgs.nixlore.dev>
-References: <202599@nixpkgs.nixlore.dev>
+Subject: qt6Packages.qtools - binaries are in .dev output
+Date: Thu, 24 Nov 2022 02:24:54 +0000
+Message-ID: <202622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202599#issuecomment-1325859748
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202622
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I made sure that `prefetch-npm-deps` before this change and after this change produced the same hash (unless I did something wrong), which is why I ordered it like that. Does that sound sane, or should I move it?
+### Describe the bug
+qt6Packages.qttools contains a number of tools, that are also useful outside of package building. I am specifically thinking about qdbus and qdbusviewer.
 
-Oh yeah it probably did if it didn't have hosted deps
+In qt5, they are part of qttools.bin but with qt6, they are in qttools.dev which means bringing them into your environment causes a long list of other .dev dependencies to be brought in.
 
-I'm good with this now
+Cc: @nickcao
+
+Reference: #202293
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202622
