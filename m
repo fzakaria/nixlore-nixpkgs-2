@@ -1,20 +1,45 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seahub: fix build
-Date: Thu, 24 Nov 2022 04:46:29 +0000
-Message-ID: <202356.c1325952346@nixpkgs.nixlore.dev>
-In-Reply-To: <202356@nixpkgs.nixlore.dev>
-References: <202356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rocm-related: 5.3.1 -> 5.3.3 & misc changes
+Date: Thu, 24 Nov 2022 05:38:20 +0000
+Message-ID: <202373.c1325980138@nixpkgs.nixlore.dev>
+In-Reply-To: <202373@nixpkgs.nixlore.dev>
+References: <202373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202356#issuecomment-1325952346
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202373#issuecomment-1325980138
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you mean the different values for `sha256`and `hash`:
-This is simply a different encoding. The `sha256` was in base32, the `hash` is in base64:
-```
-nix hash to-base32 sha256-ejyIIBqlRIH5OZRlYVy+e5rs6AgUlqbQKHt8uOIy9Ec=
-0izl6bibhz3v538ad5hl13lfr6kvprf62rcl77wq2i5538h8hg3s
-```
+Result of `nixpkgs-review pr 202373` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  27 packages built:
+
+- blender-hip
+- clang-ocl
+- composable_kernel
+- hip
+- hipcub
+- hipsparse
+- llvmPackages_rocm.clang
+- llvmPackages_rocm.clangNoCompilerRt
+- llvmPackages_rocm.llvm
+- miopengemm
+- rccl
+- rocblas
+- rocclr
+- rocm-cmake
+- rocm-comgr
+- rocm-device-libs
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- rocm-runtime
+- rocm-smi
+- rocm-thunk
+- rocminfo
+- rocmlir
+- rocprim
+- rocsparse
+- rocthrust
+- tensile
