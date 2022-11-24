@@ -1,22 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
-Date: Thu, 24 Nov 2022 03:48:50 +0000
-Message-ID: <202022.rc1031032112@nixpkgs.nixlore.dev>
-In-Reply-To: <202022.patch.21c4d08cd65a@nixpkgs.nixlore.dev>
-References: <202022@nixpkgs.nixlore.dev> <202022.patch.21c4d08cd65a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
+Date: Thu, 24 Nov 2022 04:05:34 +0000
+Message-ID: <201859.c1325929497@nixpkgs.nixlore.dev>
+In-Reply-To: <201859@nixpkgs.nixlore.dev>
+References: <201859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#discussion_r1031032112
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1325929497
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-> @@ -1,40 +1,40 @@
->  # pkgs/development/haskell-modules/configuration-hackage2nix.yaml
->  
-> -compiler: ghc-9.0.2
-> +compiler: ghc-9.2.4
+> If python2 has unpatched CVEs, it should be marked insecure on 22.11 as well.
 
-Ah, good catch here.  I should have known something like this would be necessary.
+It would cause some breakage.
+
+Though, it might be mergeable after the qtwebengine changes to python3
