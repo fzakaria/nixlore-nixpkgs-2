@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ptime:_0.8.6_=E2=86=92_1.0.0?=
-Date: Thu, 24 Nov 2022 17:23:30 +0000
-Message-ID: <202027.c1326708441@nixpkgs.nixlore.dev>
-In-Reply-To: <202027@nixpkgs.nixlore.dev>
-References: <202027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/borgbackup: don't exit with code 1 on warnings
+Date: Thu, 24 Nov 2022 18:10:47 +0000
+Message-ID: <201969.c1326750363@nixpkgs.nixlore.dev>
+In-Reply-To: <201969@nixpkgs.nixlore.dev>
+References: <201969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202027#issuecomment-1326708441
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201969#issuecomment-1326750363
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #202709 for `release-22.11`.
+> @mweinelt's original patch seems like the better way to go, whether it's applied to all borgs or just the one used by the module.
+
+Feel free to open a PR implementing it for the module only.
