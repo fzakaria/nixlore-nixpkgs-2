@@ -1,15 +1,19 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minitube: unbreak the build
-Date: Thu, 24 Nov 2022 19:10:45 +0000
-Message-ID: <202598.c1326783079@nixpkgs.nixlore.dev>
-In-Reply-To: <202598@nixpkgs.nixlore.dev>
-References: <202598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 23.0 -> 24.0
+Date: Thu, 24 Nov 2022 19:11:15 +0000
+Message-ID: <202711.r1193546444@nixpkgs.nixlore.dev>
+In-Reply-To: <202711@nixpkgs.nixlore.dev>
+References: <202711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202598#issuecomment-1326783079
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202711#pullrequestreview-1193546444
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it is weird. I don't know what's up with these hashes. If the hash works, then there is an issue with the patch not being applicable because of mismatched filenames. I gave up and am now simply including the patch itself in the repository.
+Approved.
+
+tested on x86_64
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
