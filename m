@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: configuration cleanup
-Date: Thu, 24 Nov 2022 00:57:24 +0000
-Message-ID: <202615.merged.1669251444@nixpkgs.nixlore.dev>
-In-Reply-To: <202615@nixpkgs.nixlore.dev>
-References: <202615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] cfitsio: 4.1.0 -> 4.2.0
+Date: Thu, 24 Nov 2022 01:06:36 +0000
+Message-ID: <202577.c1325820888@nixpkgs.nixlore.dev>
+In-Reply-To: <202577@nixpkgs.nixlore.dev>
+References: <202577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202615
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202577#issuecomment-1325820888
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 44dcd2b6ad7ea3eca9446eb61b3115a0dee83d47.
+`nixpkgs-review` happy, aarch64-linux
