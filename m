@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bottles: vulkan/dxvk doesnt work on runners
-Date: Mon, 21 Nov 2022 20:11:51 +0000
-Message-ID: <182539.closed.1669061511@nixpkgs.nixlore.dev>
-In-Reply-To: <182539@nixpkgs.nixlore.dev>
-References: <182539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] furtherhance: init at 1.6.0
+Date: Thu, 24 Nov 2022 18:38:43 +0000
+Message-ID: <182405.c1326765705@nixpkgs.nixlore.dev>
+In-Reply-To: <182405@nixpkgs.nixlore.dev>
+References: <182405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182539
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#issuecomment-1326765705
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 182405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- furtherance
