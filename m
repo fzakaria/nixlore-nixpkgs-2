@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ariadne: init at 0.16.1
-Date: Thu, 24 Nov 2022 19:07:20 +0000
-Message-ID: <202438.merged.1669316840@nixpkgs.nixlore.dev>
-In-Reply-To: <202438@nixpkgs.nixlore.dev>
-References: <202438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clerk: mark as broken
+Date: Thu, 24 Nov 2022 19:29:09 +0000
+Message-ID: <202388.r1193556839@nixpkgs.nixlore.dev>
+In-Reply-To: <202388@nixpkgs.nixlore.dev>
+References: <202388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202438
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202388#pullrequestreview-1193556839
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8fc4ba2942adc51f26c0df1dbc38316f6eb7e21.
+Approved.
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
