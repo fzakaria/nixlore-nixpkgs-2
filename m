@@ -1,15 +1,17 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fontconfig: remove binding "same" from default fonts alias
-Date: Thu, 17 Nov 2022 09:49:01 +0000
-Message-ID: <177411.closed.1668678541@nixpkgs.nixlore.dev>
-In-Reply-To: <177411@nixpkgs.nixlore.dev>
-References: <177411@nixpkgs.nixlore.dev>
+Subject: Re: freeplane: 1.9.14 > 1.10.2
+Date: Thu, 24 Nov 2022 13:46:41 +0000
+Message-ID: <177199.c1326476779@nixpkgs.nixlore.dev>
+In-Reply-To: <177199@nixpkgs.nixlore.dev>
+References: <177199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177411
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177199#issuecomment-1326476779
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+i've https://github.com/NixOS/nixpkgs/pull/202372
+
+if you can get https://github.com/yuuyins/nixpkgs/tree/freeplane and try building it, getting the needed hashs and see if the builds succeeds... for some reason ofborg won't try building it when i changed the PR to open and gave it a command to build
