@@ -1,17 +1,23 @@
-From: "shadaj" <shadaj@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.69.2 -> 1.73.1
-Date: Thu, 24 Nov 2022 21:45:41 +0000
-Message-ID: <201715.c1326853773@nixpkgs.nixlore.dev>
-In-Reply-To: <201715@nixpkgs.nixlore.dev>
-References: <201715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] kodi: addon updates
+Date: Thu, 24 Nov 2022 21:51:59 +0000
+Message-ID: <201836.rc1031870832@nixpkgs.nixlore.dev>
+In-Reply-To: <201836@nixpkgs.nixlore.dev>
+References: <201836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201715#issuecomment-1326853773
-X-GitHub-Login: shadaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201836#discussion_r1031870832
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dguenther hmm, this is strange; I'd expect the `remove-node-download.patch` to have made sure that there is no Node download.
+> diff --git a/pkgs/applications/video/kodi/addons/svtplay/default.nix b/pkgs/applications/video/kodi/addons/svtplay/default.nix
+> @@ -2,13 +2,13 @@
+>  buildKodiAddon rec {
+>    pname = "svtplay";
+>    namespace = "plugin.video.svtplay";
+> -  version = "5.1.12";
+> +  version = "5.1.16";
 
-Also, the patch you made shouldn't have affected `x86_64-darwin`, right? Since the `nodedir` is only configured on Linux. So I think something a bit stranger might be going on, especially since things do seem to be building in CI.
+seems like version 5.1.16 is meant for kodi 20. It does not work with kodi 19 as in this PR. Version 5.1.15 does work with kodi 19 for me.
