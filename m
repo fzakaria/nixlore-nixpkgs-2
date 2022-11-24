@@ -1,19 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 23.0 -> 24.0
-Date: Thu, 24 Nov 2022 19:11:15 +0000
-Message-ID: <202711.r1193546444@nixpkgs.nixlore.dev>
-In-Reply-To: <202711@nixpkgs.nixlore.dev>
-References: <202711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sapling: simplify dependency generation script
+Date: Thu, 24 Nov 2022 19:19:03 +0000
+Message-ID: <202677.c1326787704@nixpkgs.nixlore.dev>
+In-Reply-To: <202677@nixpkgs.nixlore.dev>
+References: <202677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202711#pullrequestreview-1193546444
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202677#issuecomment-1326787704
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tested on x86_64
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+I have addressed the nit.
