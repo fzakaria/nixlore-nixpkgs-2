@@ -1,19 +1,28 @@
-From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] loupe: init at unstable-2023-03-14
-Date: Thu, 24 Nov 2022 15:59:25 +0000
-Message-ID: <202692.c1326627505@nixpkgs.nixlore.dev>
-In-Reply-To: <202692@nixpkgs.nixlore.dev>
-References: <202692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocwmma: init at 0.8-5.3.3
+Date: Thu, 24 Nov 2022 15:59:37 +0000
+Message-ID: <202685.rc1031663732@nixpkgs.nixlore.dev>
+In-Reply-To: <202685.patch.5aa90251afd5@nixpkgs.nixlore.dev>
+References: <202685@nixpkgs.nixlore.dev> <202685.patch.5aa90251afd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202692#issuecomment-1326627505
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202685#discussion_r1031663732
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/rocwmma/default.nix b/pkgs/development/libraries/rocwmma/default.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +    rocm-cmake
+> +    hip
+> +  ];
+> +
+> +  buildInputs = [
+> +    rocm-runtime
+> +    rocm-device-libs
+> +    rocm-comgr
 
-  1 package built:
-
-- loupe
+The build seems to more or less only copy the header files and that works fine without these dependencies.
+I guess they are needed for tests only?
