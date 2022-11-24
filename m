@@ -1,69 +1,43 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] WIP add webp support
-Date: Thu, 24 Nov 2022 15:24:15 +0000
-Message-ID: <202692.patch.89f4b1c3a603@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/5]_gtk4:_4.8.3_=E2=86=92_4.9.4?=
+Date: Thu, 24 Nov 2022 15:24:16 +0000
+Message-ID: <202692.patch.985a50cf9fa0@nixpkgs.nixlore.dev>
 In-Reply-To: <202692@nixpkgs.nixlore.dev>
 References: <202692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202692/commits/89f4b1c3a6030bf721f4a14e45d7f386e0d732c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202692/commits/985a50cf9fa0ee0581094994f76f58d65ba55f32
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/loupe/default.nix | 29 ++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+https://gitlab.gnome.org/GNOME/gtk/-/compare/4.8.3...4.9.4
 
-diff --git a/pkgs/applications/graphics/loupe/default.nix b/pkgs/applications/graphics/loupe/default.nix
-index 8cea8eef7ad4..320c753d4010 100644
---- a/pkgs/applications/graphics/loupe/default.nix
-+++ b/pkgs/applications/graphics/loupe/default.nix
-@@ -10,7 +10,12 @@
- , ninja
- , wrapGAppsHook4
- , libadwaita
-+, gnome
-+, webp-pixbuf-loader
-+, gdk-pixbuf
- , libgweather
-+, librsvg
-+, shared-mime-info
- }:
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+---
+ pkgs/development/libraries/gtk/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index 764dc36d7db9..c01f2065e485 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -63,7 +63,7 @@ in
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -48,9 +53,33 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation rec {
+   pname = "gtk4";
+-  version = "4.8.3";
++  version = "4.9.4";
  
-   buildInputs = [
-     libadwaita
-+    gdk-pixbuf
-     libgweather
-+    librsvg
-+    shared-mime-info
-   ];
+   outputs = [ "out" "dev" ] ++ lib.optionals x11Support [ "devdoc" ];
+   outputBin = "dev";
+@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
  
-+  # based on eog
-+  postInstall = ''
-+    # Pull in WebP support
-+    # In postInstall to run before gappsWrapperArgsHook.
-+    export GDK_PIXBUF_MODULE_FILE="${gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
-+      extraLoaders = [
-+        librsvg
-+        webp-pixbuf-loader
-+      ];
-+    }}"
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      # Thumbnailers
-+      --prefix XDG_DATA_DIRS : "${gdk-pixbuf}/share"
-+      --prefix XDG_DATA_DIRS : "${librsvg}/share"
-+      --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
-+    )
-+  '';
-+
-   doCheck = true;
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
+-    sha256 = "s2L5aNCFtNPZNA1NOMcGN33tnVN05pSitrfmKS48unQ=";
++    sha256 = "kaOv1YQB1OXYHjCwjuPxE6R2j/EBQDNqcqMmx3JyvjA=";
+   };
  
-   meta = with lib; {
+   depsBuildBuild = [
