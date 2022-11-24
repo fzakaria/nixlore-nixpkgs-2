@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11: 515.86.01, 470.161.03, 390.157
-Date: Thu, 24 Nov 2022 12:45:14 +0000
-Message-ID: <202417.c1326403316@nixpkgs.nixlore.dev>
-In-Reply-To: <202417@nixpkgs.nixlore.dev>
-References: <202417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.11.0 -> 0.12.0
+Date: Thu, 24 Nov 2022 12:53:02 +0000
+Message-ID: <202550.merged.1669294382@nixpkgs.nixlore.dev>
+In-Reply-To: <202550@nixpkgs.nixlore.dev>
+References: <202550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202417#issuecomment-1326403316
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202550
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #202673 for `release-22.11`.
+Merged into release-22.11 as 0cab72dcff52ca4892947952df4148073c84d307.
