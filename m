@@ -1,52 +1,39 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] stratisd: 3.3.0 -> 3.4.0
-Date: Thu, 24 Nov 2022 02:03:15 +0000
-Message-ID: <202619.patch.4aff99b78c0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] stratis-cli: 3.3.0 -> 3.4.0
+Date: Thu, 24 Nov 2022 02:03:16 +0000
+Message-ID: <202619.patch.ed71b75ee887@nixpkgs.nixlore.dev>
 In-Reply-To: <202619@nixpkgs.nixlore.dev>
 References: <202619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202619/commits/4aff99b78c0e391e2152ab673bf27e66574d817e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202619/commits/ed71b75ee887da93e8f9cc7314986b5bc058f20d
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/stratisd/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/tools/filesystems/stratis-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/stratisd/default.nix b/pkgs/tools/filesystems/stratisd/default.nix
-index 68023a1265e7..3b6b3d8bafd3 100644
---- a/pkgs/tools/filesystems/stratisd/default.nix
-+++ b/pkgs/tools/filesystems/stratisd/default.nix
-@@ -24,18 +24,18 @@
+diff --git a/pkgs/tools/filesystems/stratis-cli/default.nix b/pkgs/tools/filesystems/stratis-cli/default.nix
+index 066bc0b0d1d7..23b1601a8502 100644
+--- a/pkgs/tools/filesystems/stratis-cli/default.nix
++++ b/pkgs/tools/filesystems/stratis-cli/default.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "stratisd";
+ python3Packages.buildPythonApplication rec {
+   pname = "stratis-cli";
 -  version = "3.3.0";
 +  version = "3.4.0";
  
    src = fetchFromGitHub {
      owner = "stratis-storage";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-6CCSs359gPwUMQ2SFpxaWHXCjqqgIbvCaPL2zLuYRKg=";
-+    hash = "sha256-SHrD9zzGLGSlsf4UOqp4Xday6IDnryVDHIVRiPbE5CM=";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-tS9kjXE7wn5j13PO8c3C98MpFbgmR4le/PNKoXKPKQg=";
++    rev = "v${version}";
++    hash = "sha256-kB8saMgNIoDCXhxCPG1Mwj7dxrev82leoewajA5g9IM=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
--    hash = "sha256-9nE/SFGv1tYyGDdemCahxHlRnLms3eK0r4XQMhQBjSQ=";
-+    hash = "sha256-lkuFWVmO+qw2ZXbCwdhU5OpRZy589QKnudgNVTgsJhI=";
-   };
- 
-   postPatch = ''
-@@ -70,7 +70,6 @@ stdenv.mkDerivation rec {
-   EXECUTABLES_PATHS = lib.makeBinPath ([
-     xfsprogs
-     thin-provisioning-tools
--    udev
-   ] ++ lib.optionals clevisSupport [
-     clevis
-     jose
+   propagatedBuildInputs = with python3Packages; [
