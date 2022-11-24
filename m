@@ -1,42 +1,38 @@
-From: "Huy-Ngo" <Huy-Ngo@users.noreply.github.com>
+From: =?utf-8?q?Ng=C3=B4_Ng=E1=BB=8Dc_=C4=90=E1=BB=A9c_Huy?= <huyngo@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] honk: init at 0.9.8
-Date: Thu, 24 Nov 2022 15:54:58 +0000
-Message-ID: <202698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add huyngo
+Date: Thu, 24 Nov 2022 15:54:59 +0000
+Message-ID: <202698.patch.cdb450dcbaed@nixpkgs.nixlore.dev>
+In-Reply-To: <202698@nixpkgs.nixlore.dev>
+References: <202698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202698/commits/cdb450dcbaed137886897fc5497bade0c895b296
 X-GitHub-Login: Huy-Ngo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Honk is a minimal ActivityPub server.
-https://humungus.tedunangst.com/r/honk
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202698
-base-commit: 74019c746a3adc028fd023060ec7a2b9a8f3daac
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ee2014d6525b..c3e930236842 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5734,6 +5734,15 @@
+     githubId = 15371828;
+     name = "Hugo Lageneste";
+   };
++  huyngo = {
++    email = "huyngo@disroot.org";
++    github = "Huy-Ngo";
++    name = "Ngô Ngọc Đức Huy";
++    githubId = 19296926;
++    keys = [{
++      fingerprint = "DF12 23B1 A9FD C5BE 3DA5  B6F7 904A F1C7 CDF6 95C3";
++    }];
++  };
+   hypersw = {
+     email = "baltic@hypersw.net";
+     github = "hypersw";
