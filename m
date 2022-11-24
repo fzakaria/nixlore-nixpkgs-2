@@ -1,39 +1,36 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] warzone2100: 4.3.1 -> 4.3.2, add nixos test
-Date: Thu, 24 Nov 2022 19:50:08 +0000
-Message-ID: <202728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] warzone2100: 4.3.1 -> 4.3.2
+Date: Thu, 24 Nov 2022 19:50:09 +0000
+Message-ID: <202728.patch.533eaa27814a@nixpkgs.nixlore.dev>
+In-Reply-To: <202728@nixpkgs.nixlore.dev>
+References: <202728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202728/commits/533eaa27814ac31d7c049018ccb002b3d6c06653
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202728
-base-commit: e31777a12c0d9ae08fbe4d15a3ed2c2df451e18e
+ pkgs/games/warzone2100/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
+index 4adb079ebaa0..f819c9b2bc16 100644
+--- a/pkgs/games/warzone2100/default.nix
++++ b/pkgs/games/warzone2100/default.nix
+@@ -43,11 +43,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   inherit pname;
+-  version  = "4.3.1";
++  version  = "4.3.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/releases/${version}/${pname}_src.tar.xz";
+-    sha256 = "sha256-GdHe8DskEd0G1E388z8GGOtjTqHTMBpFSxf1MNATGN0=";
++    sha256 = "sha256-RcpHk+p9Adu9zkd2J54hspeolZr/xsBsY8eUHLGY0xw=";
+   };
+ 
+   buildInputs = [
