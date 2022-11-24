@@ -1,58 +1,41 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ptime:_0.8.6_=E2=86=92_1.0.0?=
-Date: Thu, 24 Nov 2022 17:23:29 +0000
-Message-ID: <202709.patch.f924a3d3e464@nixpkgs.nixlore.dev>
-In-Reply-To: <202709@nixpkgs.nixlore.dev>
-References: <202709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] unifi-poller: rename to unpoller
+Date: Thu, 24 Nov 2022 17:28:04 +0000
+Message-ID: <202710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202709/commits/f924a3d3e464ce80fc7214b3d19f40ddd8c7d869
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202710
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb23c99e2da35ffa8c5220961fca73ccbc435003)
----
- .../ocaml-modules/ptime/default.nix            | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/ptime/default.nix b/pkgs/development/ocaml-modules/ptime/default.nix
-index 169cf4ce16f5..ee12abd3e3b1 100644
---- a/pkgs/development/ocaml-modules/ptime/default.nix
-+++ b/pkgs/development/ocaml-modules/ptime/default.nix
-@@ -1,26 +1,24 @@
--{ stdenv, lib, fetchurl, ocaml, findlib, ocamlbuild, topkg, js_of_ocaml
--, jsooSupport ? true
-+{ stdenv, lib, fetchurl, ocaml, findlib, ocamlbuild, topkg
- }:
- 
-+lib.throwIfNot (lib.versionAtLeast ocaml.version "4.08")
-+  "ptime is not available for OCaml ${ocaml.version}"
-+
- stdenv.mkDerivation rec {
--  version = "0.8.6";
-+  version = "1.0.0";
-   pname = "ocaml${ocaml.version}-ptime";
- 
--  minimalOCamlVersion = "4.03";
--
-   src = fetchurl {
-     url = "https://erratique.ch/software/ptime/releases/ptime-${version}.tbz";
--    sha256 = "sha256-gy/fUsfUHUZx1A/2sQMQIFMHl1V+QO3zHAsEnZT/lkI=";
-+    sha256 = "sha256-RByDjAFiyDdR8G663/MxabuSHTTuwVn7urtw7Z3iEQs=";
-   };
- 
-   nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
--  buildInputs = [ topkg ] ++ lib.optional jsooSupport js_of_ocaml;
-+  buildInputs = [ topkg ];
- 
-   strictDeps = true;
- 
--  buildPhase = "${topkg.run} build --with-js_of_ocaml ${lib.boolToString jsooSupport}";
--
--  inherit (topkg) installPhase;
-+  inherit (topkg) buildPhase installPhase;
- 
-   meta = {
-     homepage = "https://erratique.ch/software/ptime";
+It was renamed to unpoller after legal threats from Ubiquiti mid last year (https://github.com/unpoller/unpoller/commit/81ab41571e264f7ed898c9ea4f960e03bb454675, https://community.ui.com/questions/UnPoller-Store-UniFi-Controller-Metrics-in-Prometheus-or-InfluxDB/58a0ea34-d2b3-41cd-93bb-d95d3896d1a1#answer/434c6ee6-f769-4120-8d91-98955e8e3c13). We should mirror the rename to make things more searchable.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202710
+base-commit: f03da02fa98334c719340a32ae05db79835ceac6
