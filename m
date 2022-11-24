@@ -1,26 +1,29 @@
-From: "davidbarsky" <davidbarsky@users.noreply.github.com>
+From: "wanderer" <wanderer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging Request: Sapling (on Darwin)
-Date: Thu, 24 Nov 2022 16:35:58 +0000
-Message-ID: <202703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] go-ethereum service: Added option to enable IPC
+Date: Thu, 24 Nov 2022 16:41:26 +0000
+Message-ID: <202679.rc1031698359@nixpkgs.nixlore.dev>
+In-Reply-To: <202679.rc1031585363@nixpkgs.nixlore.dev>
+References: <202679@nixpkgs.nixlore.dev> <202679.rc1031585363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202703
-X-GitHub-Login: davidbarsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202679#discussion_r1031698359
+X-GitHub-Login: wanderer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Sapling is a replacement for Git from Meta/Facebook. It was packaged for Linux in https://github.com/NixOS/nixpkgs/pull/201798, but maintainers have encountered some Darwin-specific packaging difficulties and have said that opening an issue specifically for Darwin is warranted (https://github.com/NixOS/nixpkgs/pull/201798#issuecomment-1325839165, https://github.com/NixOS/nixpkgs/pull/201798#issuecomment-1325800475), so I'm opening this issue.
+> diff --git a/nixos/modules/services/blockchain/ethereum/geth.nix b/nixos/modules/services/blockchain/ethereum/geth.nix
+> @@ -17,6 +17,15 @@ let
+>          description = lib.mdDoc "Port number Go Ethereum will be listening on, both TCP and UDP.";
+>        };
+>  
+> +      ipc = {
+> +        enable = lib.mkEnableOption (lib.mdDoc "Enables the IPC-RCP server");
+> +        path = mkOption {
+> +          type = types.str;
 
-**Metadata**
-
-- homepage URL: https://github.com/facebook/sapling/
-- source URL: https://github.com/facebook/sapling/
-- license: GPLv2
-- platforms: Linux, Darwin, NT
-
-(disclaimer: the people who work on Sapling and I share an employer, but I haven't spoken to them about this. My interest in seeing Sapling be packaged for Darwin is entirely selfish.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/202703
+Thank for the review. I tried using types.path and setting the default to `null`.  But I got the following error when testing. 
+```
+│error: A definition for option `services.geth.test.ipc.path' is not of type `path'. Definition values: geth.nix: null
+```
+Also it looks like [`types.path`](https://github.com/NixOS/nixpkgs/blob/master/lib/types.nix#L482) doesn't allow relative paths. When Geth is given a relative path for ipcPath, it uses dataDir as root, which can be convenient.
