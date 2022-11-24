@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pycmarkgfm: 1.1.0 -> 1.2.0
-Date: Thu, 24 Nov 2022 07:43:26 +0000
-Message-ID: <202426.merged.1669275806@nixpkgs.nixlore.dev>
-In-Reply-To: <202426@nixpkgs.nixlore.dev>
-References: <202426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow: 2.4.1 -> 2.4.3
+Date: Thu, 24 Nov 2022 08:25:01 +0000
+Message-ID: <202208.c1326107176@nixpkgs.nixlore.dev>
+In-Reply-To: <202208@nixpkgs.nixlore.dev>
+References: <202208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202426
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202208#issuecomment-1326107176
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b550269c61ccb531ffa8907bd4646ee4d9d12477.
+I discovered the `forceFetchGit` arg, which is actually what we want and shouldn't suffer from the same determinism issues. @risicle please give it another try.
