@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mitmproxy2swagger: 0.7.0 -> 0.7.1
-Date: Thu, 24 Nov 2022 06:51:30 +0000
-Message-ID: <202637.c1326026725@nixpkgs.nixlore.dev>
-In-Reply-To: <202637@nixpkgs.nixlore.dev>
-References: <202637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitui: 0.22.0 -> 0.22.1
+Date: Thu, 24 Nov 2022 06:52:56 +0000
+Message-ID: <202624.merged.1669272776@nixpkgs.nixlore.dev>
+In-Reply-To: <202624@nixpkgs.nixlore.dev>
+References: <202624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202637#issuecomment-1326026725
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202624
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202637` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mitmproxy2swagger
+Merged into master as 0a28b4bc7fc417a326cccb49cbe77537d3279721.
