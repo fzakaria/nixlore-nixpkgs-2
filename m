@@ -1,41 +1,45 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] treewide: remove -march=native
-Date: Thu, 24 Nov 2022 14:59:43 +0000
-Message-ID: <202687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] opentrack: remove -march=native
+Date: Thu, 24 Nov 2022 14:59:44 +0000
+Message-ID: <202687.patch.ea91c637fb58@nixpkgs.nixlore.dev>
+In-Reply-To: <202687@nixpkgs.nixlore.dev>
+References: <202687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202687/commits/ea91c637fb586d49b772525fcdd9b59b966dab11
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`-march=native` breaks purity, so let's remove it.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202687
-base-commit: 20193b6d86ff3859aac9ab5855bb3e7c0688f5f9
+ pkgs/applications/misc/opentrack/aruco.nix   | 2 +-
+ pkgs/applications/misc/opentrack/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/opentrack/aruco.nix b/pkgs/applications/misc/opentrack/aruco.nix
+index 9a315a132073..2c28d0e8d397 100644
+--- a/pkgs/applications/misc/opentrack/aruco.nix
++++ b/pkgs/applications/misc/opentrack/aruco.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ opencv4 ];
+ 
+-  NIX_CFLAGS_COMPILE = "-Wall -Wextra -Wpedantic -ffast-math -march=native -O3";
++  NIX_CFLAGS_COMPILE = "-Wall -Wextra -Wpedantic -ffast-math -O3";
+ 
+   preInstall = ''
+     mkdir -p $out/include/aruco
+diff --git a/pkgs/applications/misc/opentrack/default.nix b/pkgs/applications/misc/opentrack/default.nix
+index 34c6b3f712b5..7be07093cd1d 100644
+--- a/pkgs/applications/misc/opentrack/default.nix
++++ b/pkgs/applications/misc/opentrack/default.nix
+@@ -42,7 +42,7 @@ in
+     nativeBuildInputs = [cmake pkg-config ninja copyDesktopItems];
+     buildInputs = [qtbase qttools opencv4 procps eigen libXdmcp libevdev aruco];
+ 
+-    NIX_CFLAGS_COMPILE = "-Wall -Wextra -Wpedantic -ffast-math -march=native -O3";
++    NIX_CFLAGS_COMPILE = "-Wall -Wextra -Wpedantic -ffast-math -O3";
+     dontWrapQtApps = true;
+ 
+     cmakeFlags = [
