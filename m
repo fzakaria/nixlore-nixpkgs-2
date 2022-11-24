@@ -1,17 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seahub: fix build
-Date: Thu, 24 Nov 2022 04:05:33 +0000
-Message-ID: <202356.c1325929483@nixpkgs.nixlore.dev>
-In-Reply-To: <202356@nixpkgs.nixlore.dev>
-References: <202356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.33.1 -> 1.34.0
+Date: Thu, 24 Nov 2022 04:15:36 +0000
+Message-ID: <202378.c1325935702@nixpkgs.nixlore.dev>
+In-Reply-To: <202378@nixpkgs.nixlore.dev>
+References: <202378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202356#issuecomment-1325929483
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202378#issuecomment-1325935702
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do upstream have a habit of re-uploading their packages?
-
-Why?
+Closing this as 1.34.1 already launched.
