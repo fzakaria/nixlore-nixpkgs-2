@@ -1,41 +1,42 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-credential-keepassxc: 0.10.1 -> 0.11.0
-Date: Thu, 24 Nov 2022 20:06:45 +0000
-Message-ID: <202729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-credential-keepassxc: 0.10.1 -> 0.11.0
+Date: Thu, 24 Nov 2022 20:06:46 +0000
+Message-ID: <202729.patch.782c75a8f30e@nixpkgs.nixlore.dev>
+In-Reply-To: <202729@nixpkgs.nixlore.dev>
+References: <202729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202729/commits/782c75a8f30eb5fe082f78b3f0e0f648fcddc461
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/Frederick888/git-credential-keepassxc/blob/master/CHANGELOG.md#v0110-2022-10-31
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202729
-base-commit: e31777a12c0d9ae08fbe4d15a3ed2c2df451e18e
+ .../git-and-tools/git-credential-keepassxc/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-credential-keepassxc/default.nix b/pkgs/applications/version-management/git-and-tools/git-credential-keepassxc/default.nix
+index 0e5ba28eebaa..27998f1c9c15 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-credential-keepassxc/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-credential-keepassxc/default.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "git-credential-keepassxc";
+-  version = "0.10.1";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Frederick888";
+     repo = "git-credential-keepassxc";
+     rev = "v${version}";
+-    hash = "sha256-zVE3RQlh0SEV4iavz40YhR+MP31oLCvG54H8gqXwL/k=";
++    hash = "sha256-ZpysJ+xs3IenqAdoswG0OkzxzuNPSKkqlutGxn4VRw8=";
+   };
+ 
+-  cargoHash = "sha256-H75SGbT//02I+umttnPM5BwtFkDVNxEYLf84oULEuEk=";
++  cargoHash = "sha256-IPsMlVfgwoFEQlXmW4gnt16WNF5W6akobUVct/iF42E=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ DiskArbitration Foundation ];
+ 
