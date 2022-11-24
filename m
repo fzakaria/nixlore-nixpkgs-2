@@ -1,15 +1,19 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: 2.8.3 -> 2.8.4
-Date: Thu, 24 Nov 2022 12:55:02 +0000
-Message-ID: <202436.c1326414828@nixpkgs.nixlore.dev>
-In-Reply-To: <202436@nixpkgs.nixlore.dev>
-References: <202436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signalbackup-tools: 20221025 -> 20221122
+Date: Thu, 24 Nov 2022 13:00:17 +0000
+Message-ID: <202431.c1326420491@nixpkgs.nixlore.dev>
+In-Reply-To: <202431@nixpkgs.nixlore.dev>
+References: <202431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202436#issuecomment-1326414828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202431#issuecomment-1326420491
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Result of `nixpkgs-review pr 202431` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signalbackup-tools
