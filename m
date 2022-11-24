@@ -1,128 +1,687 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] unifi-poller: rename to unpoller.
-Date: Thu, 24 Nov 2022 17:28:05 +0000
-Message-ID: <202710.patch.40ddf3e2c6c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/unifi-poller: rename to unpoller.
+Date: Thu, 24 Nov 2022 17:28:06 +0000
+Message-ID: <202710.patch.ffcd97b521a4@nixpkgs.nixlore.dev>
 In-Reply-To: <202710@nixpkgs.nixlore.dev>
 References: <202710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202710/commits/40ddf3e2c6c18122ba4d783252870adb7c5dff92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202710/commits/ffcd97b521a413eb53b532952be847406a9495ed
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/unifi-poller/default.nix       | 34 -------------------
- pkgs/servers/monitoring/unpoller/default.nix  | 34 +++++++++++++++++++
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 +-
- 4 files changed, 36 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/servers/monitoring/unifi-poller/default.nix
- create mode 100644 pkgs/servers/monitoring/unpoller/default.nix
+ nixos/modules/module-list.nix                 |   2 +-
+ .../services/monitoring/unifi-poller.nix      | 318 -----------------
+ .../modules/services/monitoring/unpoller.nix  | 322 ++++++++++++++++++
+ 3 files changed, 323 insertions(+), 319 deletions(-)
+ delete mode 100644 nixos/modules/services/monitoring/unifi-poller.nix
+ create mode 100644 nixos/modules/services/monitoring/unpoller.nix
 
-diff --git a/pkgs/servers/monitoring/unifi-poller/default.nix b/pkgs/servers/monitoring/unifi-poller/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 59d6cf165f18..3d6f1e84ecec 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -724,7 +724,7 @@
+   ./services/monitoring/thanos.nix
+   ./services/monitoring/tremor-rs.nix
+   ./services/monitoring/tuptime.nix
+-  ./services/monitoring/unifi-poller.nix
++  ./services/monitoring/unpoller.nix
+   ./services/monitoring/ups.nix
+   ./services/monitoring/uptime.nix
+   ./services/monitoring/vmagent.nix
+diff --git a/nixos/modules/services/monitoring/unifi-poller.nix b/nixos/modules/services/monitoring/unifi-poller.nix
 deleted file mode 100644
-index 857d90c54902..000000000000
---- a/pkgs/servers/monitoring/unifi-poller/default.nix
+index b30e28a3ecc9..000000000000
+--- a/nixos/modules/services/monitoring/unifi-poller.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib
--, buildGoModule
--, fetchFromGitHub
--}:
+@@ -1,318 +0,0 @@
+-{ config, lib, pkgs, ... }:
 -
--buildGoModule rec {
--  pname = "unifi-poller";
--  version = "2.2.0";
+-with lib;
 -
--  src = fetchFromGitHub {
--    owner = "unifi-poller";
--    repo = "unifi-poller";
--    rev = "v${version}";
--    hash = "sha256-jPatTo+5nQ73AETXI88x/bma0wlY333DNvuyaYQTgz0=";
+-let
+-  cfg = config.services.unifi-poller;
+-
+-  configFile = pkgs.writeText "unifi-poller.json" (generators.toJSON {} {
+-    inherit (cfg) poller influxdb loki prometheus unifi;
+-  });
+-
+-in {
+-  options.services.unifi-poller = {
+-    enable = mkEnableOption (lib.mdDoc "unifi-poller");
+-
+-    poller = {
+-      debug = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = lib.mdDoc ''
+-          Turns on line numbers, microsecond logging, and a per-device log.
+-          This may be noisy if you have a lot of devices. It adds one line per device.
+-        '';
+-      };
+-      quiet = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = lib.mdDoc ''
+-          Turns off per-interval logs. Only startup and error logs will be emitted.
+-        '';
+-      };
+-      plugins = mkOption {
+-        type = with types; listOf str;
+-        default = [];
+-        description = lib.mdDoc ''
+-          Load additional plugins.
+-        '';
+-      };
+-    };
+-
+-    prometheus = {
+-      disable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = lib.mdDoc ''
+-          Whether to disable the prometheus ouput plugin.
+-        '';
+-      };
+-      http_listen = mkOption {
+-        type = types.str;
+-        default = "[::]:9130";
+-        description = lib.mdDoc ''
+-          Bind the prometheus exporter to this IP or hostname.
+-        '';
+-      };
+-      report_errors = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = lib.mdDoc ''
+-          Whether to report errors.
+-        '';
+-      };
+-    };
+-
+-    influxdb = {
+-      disable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = lib.mdDoc ''
+-          Whether to disable the influxdb ouput plugin.
+-        '';
+-      };
+-      url = mkOption {
+-        type = types.str;
+-        default = "http://127.0.0.1:8086";
+-        description = lib.mdDoc ''
+-          URL of the influxdb host.
+-        '';
+-      };
+-      user = mkOption {
+-        type = types.str;
+-        default = "unifipoller";
+-        description = lib.mdDoc ''
+-          Username for the influxdb.
+-        '';
+-      };
+-      pass = mkOption {
+-        type = types.path;
+-        default = pkgs.writeText "unifi-poller-influxdb-default.password" "unifipoller";
+-        defaultText = literalExpression "unifi-poller-influxdb-default.password";
+-        description = lib.mdDoc ''
+-          Path of a file containing the password for influxdb.
+-          This file needs to be readable by the unifi-poller user.
+-        '';
+-        apply = v: "file://${v}";
+-      };
+-      db = mkOption {
+-        type = types.str;
+-        default = "unifi";
+-        description = lib.mdDoc ''
+-          Database name. Database should exist.
+-        '';
+-      };
+-      verify_ssl = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = lib.mdDoc ''
+-          Verify the influxdb's certificate.
+-        '';
+-      };
+-      interval = mkOption {
+-        type = types.str;
+-        default = "30s";
+-        description = lib.mdDoc ''
+-          Setting this lower than the Unifi controller's refresh
+-          interval may lead to zeroes in your database.
+-        '';
+-      };
+-    };
+-
+-    loki = {
+-      url = mkOption {
+-        type = types.str;
+-        default = "";
+-        description = lib.mdDoc ''
+-          URL of the Loki host.
+-        '';
+-      };
+-      user = mkOption {
+-        type = types.str;
+-        default = "";
+-        description = lib.mdDoc ''
+-          Username for Loki.
+-        '';
+-      };
+-      pass = mkOption {
+-        type = types.path;
+-        default = pkgs.writeText "unifi-poller-loki-default.password" "";
+-        defaultText = "unifi-poller-influxdb-default.password";
+-        description = lib.mdDoc ''
+-          Path of a file containing the password for Loki.
+-          This file needs to be readable by the unifi-poller user.
+-        '';
+-        apply = v: "file://${v}";
+-      };
+-      verify_ssl = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = lib.mdDoc ''
+-          Verify Loki's certificate.
+-        '';
+-      };
+-      tenant_id = mkOption {
+-        type = types.str;
+-        default = "";
+-        description = lib.mdDoc ''
+-          Tenant ID to use in Loki.
+-        '';
+-      };
+-      interval = mkOption {
+-        type = types.str;
+-        default = "2m";
+-        description = lib.mdDoc ''
+-          How often the events are polled and pushed to Loki.
+-        '';
+-      };
+-      timeout = mkOption {
+-        type = types.str;
+-        default = "10s";
+-        description = lib.mdDoc ''
+-          Should be increased in case of timeout errors.
+-        '';
+-      };
+-    };
+-
+-    unifi = let
+-      controllerOptions = {
+-        user = mkOption {
+-          type = types.str;
+-          default = "unifi";
+-          description = lib.mdDoc ''
+-            Unifi service user name.
+-          '';
+-        };
+-        pass = mkOption {
+-          type = types.path;
+-          default = pkgs.writeText "unifi-poller-unifi-default.password" "unifi";
+-          defaultText = literalExpression "unifi-poller-unifi-default.password";
+-          description = lib.mdDoc ''
+-            Path of a file containing the password for the unifi service user.
+-            This file needs to be readable by the unifi-poller user.
+-          '';
+-          apply = v: "file://${v}";
+-        };
+-        url = mkOption {
+-          type = types.str;
+-          default = "https://unifi:8443";
+-          description = lib.mdDoc ''
+-            URL of the Unifi controller.
+-          '';
+-        };
+-        sites = mkOption {
+-          type = with types; either (enum [ "default" "all" ]) (listOf str);
+-          default = "all";
+-          description = lib.mdDoc ''
+-            List of site names for which statistics should be exported.
+-            Or the string "default" for the default site or the string "all" for all sites.
+-          '';
+-          apply = toList;
+-        };
+-        save_ids = mkOption {
+-          type = types.bool;
+-          default = false;
+-          description = lib.mdDoc ''
+-            Collect and save data from the intrusion detection system to influxdb and Loki.
+-          '';
+-        };
+-        save_events = mkOption {
+-          type = types.bool;
+-          default = false;
+-          description = lib.mdDoc ''
+-            Collect and save data from UniFi events to influxdb and Loki.
+-          '';
+-        };
+-        save_alarms = mkOption {
+-          type = types.bool;
+-          default = false;
+-          description = lib.mdDoc ''
+-            Collect and save data from UniFi alarms to influxdb and Loki.
+-          '';
+-        };
+-        save_anomalies = mkOption {
+-          type = types.bool;
+-          default = false;
+-          description = lib.mdDoc ''
+-            Collect and save data from UniFi anomalies to influxdb and Loki.
+-          '';
+-        };
+-        save_dpi = mkOption {
+-          type = types.bool;
+-          default = false;
+-          description = lib.mdDoc ''
+-            Collect and save data from deep packet inspection.
+-            Adds around 150 data points and impacts performance.
+-          '';
+-        };
+-        save_sites = mkOption {
+-          type = types.bool;
+-          default = true;
+-          description = lib.mdDoc ''
+-            Collect and save site data.
+-          '';
+-        };
+-        hash_pii = mkOption {
+-          type = types.bool;
+-          default = false;
+-          description = lib.mdDoc ''
+-            Hash, with md5, client names and MAC addresses. This attempts
+-            to protect personally identifiable information.
+-          '';
+-        };
+-        verify_ssl = mkOption {
+-          type = types.bool;
+-          default = true;
+-          description = lib.mdDoc ''
+-            Verify the Unifi controller's certificate.
+-          '';
+-        };
+-      };
+-
+-    in {
+-      dynamic = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = lib.mdDoc ''
+-          Let prometheus select which controller to poll when scraping.
+-          Use with default credentials. See unifi-poller wiki for more.
+-        '';
+-      };
+-
+-      defaults = controllerOptions;
+-
+-      controllers = mkOption {
+-        type = with types; listOf (submodule { options = controllerOptions; });
+-        default = [];
+-        description = lib.mdDoc ''
+-          List of Unifi controllers to poll. Use defaults if empty.
+-        '';
+-        apply = map (flip removeAttrs [ "_module" ]);
+-      };
+-    };
 -  };
 -
--  vendorHash = "sha256-Y4FcBLdVB3AjJOpP2CuoNVAIxaqlZxHI0yKzp7Wqpwc=";
+-  config = mkIf cfg.enable {
+-    users.groups.unifi-poller = { };
+-    users.users.unifi-poller = {
+-      description = "unifi-poller Service User";
+-      group = "unifi-poller";
+-      isSystemUser = true;
+-    };
 -
--  ldflags = [
--    "-w" "-s"
--    "-X github.com/prometheus/common/version.Branch=master"
--    "-X github.com/prometheus/common/version.BuildDate=unknown"
--    "-X github.com/prometheus/common/version.Revision=${src.rev}"
--    "-X github.com/prometheus/common/version.Version=${version}-0"
--  ];
--
--  meta = with lib; {
--    description = "Collect ALL UniFi Controller, Site, Device & Client Data - Export to InfluxDB or Prometheus";
--    homepage = "https://github.com/unifi-poller/unifi-poller";
--    changelog = "https://github.com/unpoller/unpoller/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ ];
+-    systemd.services.unifi-poller = {
+-      wantedBy = [ "multi-user.target" ];
+-      after = [ "network.target" ];
+-      serviceConfig = {
+-        ExecStart = "${pkgs.unifi-poller}/bin/unifi-poller --config ${configFile}";
+-        Restart = "always";
+-        PrivateTmp = true;
+-        ProtectHome = true;
+-        ProtectSystem = "full";
+-        DevicePolicy = "closed";
+-        NoNewPrivileges = true;
+-        User = "unifi-poller";
+-        WorkingDirectory = "/tmp";
+-      };
+-    };
 -  };
 -}
-diff --git a/pkgs/servers/monitoring/unpoller/default.nix b/pkgs/servers/monitoring/unpoller/default.nix
+diff --git a/nixos/modules/services/monitoring/unpoller.nix b/nixos/modules/services/monitoring/unpoller.nix
 new file mode 100644
-index 000000000000..77a68d18ef82
+index 000000000000..f0ced5513d64
 --- /dev/null
-+++ b/pkgs/servers/monitoring/unpoller/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
++++ b/nixos/modules/services/monitoring/unpoller.nix
+@@ -0,0 +1,322 @@
++{ config, lib, pkgs, ... }:
 +
-+buildGoModule rec {
-+  pname = "unpoller";
-+  version = "2.2.0";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "unpoller";
-+    repo = "unpoller";
-+    rev = "v${version}";
-+    hash = "sha256-jPatTo+5nQ73AETXI88x/bma0wlY333DNvuyaYQTgz0=";
-+  };
++let
++  cfg = config.services.unpoller;
 +
-+  vendorHash = "sha256-Y4FcBLdVB3AjJOpP2CuoNVAIxaqlZxHI0yKzp7Wqpwc=";
++  configFile = pkgs.writeText "unpoller.json" (generators.toJSON {} {
++    inherit (cfg) poller influxdb loki prometheus unifi;
++  });
 +
-+  ldflags = [
-+    "-w" "-s"
-+    "-X github.com/prometheus/common/version.Branch=master"
-+    "-X github.com/prometheus/common/version.BuildDate=unknown"
-+    "-X github.com/prometheus/common/version.Revision=${src.rev}"
-+    "-X github.com/prometheus/common/version.Version=${version}-0"
++in {
++  imports = [
++    (lib.mkRenamedOptionModule [ "services" "unifi-poller" ] [ "services" "unpoller" ])
 +  ];
 +
-+  meta = with lib; {
-+    description = "Collect ALL UniFi Controller, Site, Device & Client Data - Export to InfluxDB or Prometheus";
-+    homepage = "https://github.com/unpoller/unpoller";
-+    changelog = "https://github.com/unpoller/unpoller/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
++  options.services.unpoller = {
++    enable = mkEnableOption (lib.mdDoc "unpoller");
++
++    poller = {
++      debug = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Turns on line numbers, microsecond logging, and a per-device log.
++          This may be noisy if you have a lot of devices. It adds one line per device.
++        '';
++      };
++      quiet = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Turns off per-interval logs. Only startup and error logs will be emitted.
++        '';
++      };
++      plugins = mkOption {
++        type = with types; listOf str;
++        default = [];
++        description = lib.mdDoc ''
++          Load additional plugins.
++        '';
++      };
++    };
++
++    prometheus = {
++      disable = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Whether to disable the prometheus ouput plugin.
++        '';
++      };
++      http_listen = mkOption {
++        type = types.str;
++        default = "[::]:9130";
++        description = lib.mdDoc ''
++          Bind the prometheus exporter to this IP or hostname.
++        '';
++      };
++      report_errors = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Whether to report errors.
++        '';
++      };
++    };
++
++    influxdb = {
++      disable = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Whether to disable the influxdb ouput plugin.
++        '';
++      };
++      url = mkOption {
++        type = types.str;
++        default = "http://127.0.0.1:8086";
++        description = lib.mdDoc ''
++          URL of the influxdb host.
++        '';
++      };
++      user = mkOption {
++        type = types.str;
++        default = "unifipoller";
++        description = lib.mdDoc ''
++          Username for the influxdb.
++        '';
++      };
++      pass = mkOption {
++        type = types.path;
++        default = pkgs.writeText "unpoller-influxdb-default.password" "unifipoller";
++        defaultText = literalExpression "unpoller-influxdb-default.password";
++        description = lib.mdDoc ''
++          Path of a file containing the password for influxdb.
++          This file needs to be readable by the unifi-poller user.
++        '';
++        apply = v: "file://${v}";
++      };
++      db = mkOption {
++        type = types.str;
++        default = "unifi";
++        description = lib.mdDoc ''
++          Database name. Database should exist.
++        '';
++      };
++      verify_ssl = mkOption {
++        type = types.bool;
++        default = true;
++        description = lib.mdDoc ''
++          Verify the influxdb's certificate.
++        '';
++      };
++      interval = mkOption {
++        type = types.str;
++        default = "30s";
++        description = lib.mdDoc ''
++          Setting this lower than the Unifi controller's refresh
++          interval may lead to zeroes in your database.
++        '';
++      };
++    };
++
++    loki = {
++      url = mkOption {
++        type = types.str;
++        default = "";
++        description = lib.mdDoc ''
++          URL of the Loki host.
++        '';
++      };
++      user = mkOption {
++        type = types.str;
++        default = "";
++        description = lib.mdDoc ''
++          Username for Loki.
++        '';
++      };
++      pass = mkOption {
++        type = types.path;
++        default = pkgs.writeText "unpoller-loki-default.password" "";
++        defaultText = "unpoller-influxdb-default.password";
++        description = lib.mdDoc ''
++          Path of a file containing the password for Loki.
++          This file needs to be readable by the unifi-poller user.
++        '';
++        apply = v: "file://${v}";
++      };
++      verify_ssl = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Verify Loki's certificate.
++        '';
++      };
++      tenant_id = mkOption {
++        type = types.str;
++        default = "";
++        description = lib.mdDoc ''
++          Tenant ID to use in Loki.
++        '';
++      };
++      interval = mkOption {
++        type = types.str;
++        default = "2m";
++        description = lib.mdDoc ''
++          How often the events are polled and pushed to Loki.
++        '';
++      };
++      timeout = mkOption {
++        type = types.str;
++        default = "10s";
++        description = lib.mdDoc ''
++          Should be increased in case of timeout errors.
++        '';
++      };
++    };
++
++    unifi = let
++      controllerOptions = {
++        user = mkOption {
++          type = types.str;
++          default = "unifi";
++          description = lib.mdDoc ''
++            Unifi service user name.
++          '';
++        };
++        pass = mkOption {
++          type = types.path;
++          default = pkgs.writeText "unpoller-unifi-default.password" "unifi";
++          defaultText = literalExpression "unpoller-unifi-default.password";
++          description = lib.mdDoc ''
++            Path of a file containing the password for the unifi service user.
++            This file needs to be readable by the unifi-poller user.
++          '';
++          apply = v: "file://${v}";
++        };
++        url = mkOption {
++          type = types.str;
++          default = "https://unifi:8443";
++          description = lib.mdDoc ''
++            URL of the Unifi controller.
++          '';
++        };
++        sites = mkOption {
++          type = with types; either (enum [ "default" "all" ]) (listOf str);
++          default = "all";
++          description = lib.mdDoc ''
++            List of site names for which statistics should be exported.
++            Or the string "default" for the default site or the string "all" for all sites.
++          '';
++          apply = toList;
++        };
++        save_ids = mkOption {
++          type = types.bool;
++          default = false;
++          description = lib.mdDoc ''
++            Collect and save data from the intrusion detection system to influxdb and Loki.
++          '';
++        };
++        save_events = mkOption {
++          type = types.bool;
++          default = false;
++          description = lib.mdDoc ''
++            Collect and save data from UniFi events to influxdb and Loki.
++          '';
++        };
++        save_alarms = mkOption {
++          type = types.bool;
++          default = false;
++          description = lib.mdDoc ''
++            Collect and save data from UniFi alarms to influxdb and Loki.
++          '';
++        };
++        save_anomalies = mkOption {
++          type = types.bool;
++          default = false;
++          description = lib.mdDoc ''
++            Collect and save data from UniFi anomalies to influxdb and Loki.
++          '';
++        };
++        save_dpi = mkOption {
++          type = types.bool;
++          default = false;
++          description = lib.mdDoc ''
++            Collect and save data from deep packet inspection.
++            Adds around 150 data points and impacts performance.
++          '';
++        };
++        save_sites = mkOption {
++          type = types.bool;
++          default = true;
++          description = lib.mdDoc ''
++            Collect and save site data.
++          '';
++        };
++        hash_pii = mkOption {
++          type = types.bool;
++          default = false;
++          description = lib.mdDoc ''
++            Hash, with md5, client names and MAC addresses. This attempts
++            to protect personally identifiable information.
++          '';
++        };
++        verify_ssl = mkOption {
++          type = types.bool;
++          default = true;
++          description = lib.mdDoc ''
++            Verify the Unifi controller's certificate.
++          '';
++        };
++      };
++
++    in {
++      dynamic = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Let prometheus select which controller to poll when scraping.
++          Use with default credentials. See unifi-poller wiki for more.
++        '';
++      };
++
++      defaults = controllerOptions;
++
++      controllers = mkOption {
++        type = with types; listOf (submodule { options = controllerOptions; });
++        default = [];
++        description = lib.mdDoc ''
++          List of Unifi controllers to poll. Use defaults if empty.
++        '';
++        apply = map (flip removeAttrs [ "_module" ]);
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    users.groups.unifi-poller = { };
++    users.users.unifi-poller = {
++      description = "unifi-poller Service User";
++      group = "unifi-poller";
++      isSystemUser = true;
++    };
++
++    systemd.services.unifi-poller = {
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      serviceConfig = {
++        ExecStart = "${pkgs.unpoller}/bin/unpoller --config ${configFile}";
++        Restart = "always";
++        PrivateTmp = true;
++        ProtectHome = true;
++        ProtectSystem = "full";
++        DevicePolicy = "closed";
++        NoNewPrivileges = true;
++        User = "unifi-poller";
++        WorkingDirectory = "/tmp";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b4756035241e..7edde704d8fd 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1531,6 +1531,7 @@ mapAliases ({
-   ufraw = throw "ufraw is unmaintained and has been removed from nixpkgs. Its successor, nufraw, doesn't seem to be stable enough. Consider using Darktable for now"; # Added 2020-01-11
-   ultrastardx-beta = throw "'ultrastardx-beta' has been renamed to/replaced by 'ultrastardx'"; # Converted to throw 2022-02-22
-   unicorn-emu = unicorn; # Added 2020-10-29
-+  unifi-poller = unpoller; # Added 2022-11-24
-   unifiStable = unifi6; # Added 2020-12-28
-   unity3d = throw "'unity3d' is unmaintained, has seen no updates in years and depends on deprecated GTK2"; # Added 2022-06-16
-   untrunc = untrunc-anthwlock; # Added 2021-02-01
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c9d2aac1ee0..c91b142a7e87 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38095,7 +38095,7 @@ with pkgs;
-     texlive = texlive.combined.scheme-medium;
-   };
- 
--  unifi-poller = callPackage ../servers/monitoring/unifi-poller {};
-+  unpoller = callPackage ../servers/monitoring/unpoller {};
- 
-   fac-build = callPackage ../development/tools/build-managers/fac {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
