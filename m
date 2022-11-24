@@ -1,40 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_terraform-providers.docker:_2.23.0_=E2=86=92_2.23.1?=
-Date: Thu, 24 Nov 2022 03:19:37 +0000
-Message-ID: <202626.patch.1f294f6dbd77@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/4]_terraform-providers.opsgenie:_0.6.17_=E2=86=92_0.6.?= =?utf-8?q?18?=
+Date: Thu, 24 Nov 2022 03:19:38 +0000
+Message-ID: <202626.patch.ddc97be39cf3@nixpkgs.nixlore.dev>
 In-Reply-To: <202626@nixpkgs.nixlore.dev>
 References: <202626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202626/commits/1f294f6dbd775009da0fa44b642d26acfee06dd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202626/commits/ddc97be39cf353f48ba7eb43e5aaa2f05fd73e32
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 533a89e75829..8841a608fa11 100644
+index 8841a608fa11..be88f24d1612 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -340,13 +340,13 @@
-     "version": "0.15.0"
+@@ -887,13 +887,13 @@
+     "version": "1.31.8"
    },
-   "docker": {
--    "hash": "sha256-/vz4rjENlVl9gqtxfqCV+k2SgsHZBcmA9Mz10Y2ay/E=",
-+    "hash": "sha256-SWfA3WaShBa+5FTyqLv+idVdvavet7V6qRKRGwYePUM=",
-     "owner": "kreuzwerker",
-     "provider-source-address": "registry.terraform.io/kreuzwerker/docker",
-     "repo": "terraform-provider-docker",
--    "rev": "v2.23.0",
--    "vendorHash": "sha256-0JRJAwc4LbPXi6GJdrIGwuIaCzaP5MtIMuijYoOEjYA=",
--    "version": "2.23.0"
-+    "rev": "v2.23.1",
-+    "vendorHash": "sha256-EaWVf8GmNsabpfeOEzRjKPubCyEReGjdzRy7Ohb4mno=",
-+    "version": "2.23.1"
+   "opsgenie": {
+-    "hash": "sha256-OTwQ/sF4/xSyJjYy1TvLOr1guGcho+Es9/WkonfVvcg=",
++    "hash": "sha256-6lbJyBppfRqqmYpPgyzUTvnvHPSWjE3SJULqliZ2iUI=",
+     "owner": "opsgenie",
+     "provider-source-address": "registry.terraform.io/opsgenie/opsgenie",
+     "repo": "terraform-provider-opsgenie",
+-    "rev": "v0.6.17",
++    "rev": "v0.6.18",
+     "vendorHash": null,
+-    "version": "0.6.17"
++    "version": "0.6.18"
    },
-   "elasticsearch": {
-     "hash": "sha256-+cktPArBOysc4V+uR3KWsVlxtxSIbuVMCmPSU21xF/U=",
+   "ovh": {
+     "hash": "sha256-6lBhEmeAvTv8xRMi5ZabcJg/59xJ9o4/MaAJP+H7pqk=",
