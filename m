@@ -1,31 +1,41 @@
-From: =?utf-8?q?Adrian_Lucr=C3=A8ce_C=C3=A9leste?= <adrian.lucrece.celeste@ibm.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Correct the has for x86_64 linux
-Date: Thu, 24 Nov 2022 20:27:15 +0000
-Message-ID: <202733.patch.e6ba43d989c4@nixpkgs.nixlore.dev>
-In-Reply-To: <202733@nixpkgs.nixlore.dev>
-References: <202733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/flashrom: Add package option
+Date: Thu, 24 Nov 2022 20:39:32 +0000
+Message-ID: <202734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202733/commits/e6ba43d989c40074ff6e4ca9ae5d80088eccb266
-X-GitHub-Login: AdrianKoshka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202734
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/powershell/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-index af84ac9ab6d2..21cecbca473b 100644
---- a/pkgs/shells/powershell/default.nix
-+++ b/pkgs/shells/powershell/default.nix
-@@ -7,7 +7,7 @@ let archString = if stdenv.isAarch64 then "arm64"
-     platformString = if stdenv.isDarwin then "osx"
-                      else if stdenv.isLinux then "linux"
-                      else throw "unsupported platform";
--    platformSha = if (stdenv.isDarwin && stdenv.isx86_64) then "sha256-GCU1z5zM6hmq8fPqLszzQJ1x0vsA8kJUaLTSGb6YJTw="
-+    platformSha = if (stdenv.isDarwin && stdenv.isx86_64) then "sha256-Nt8dDGFMryt578FyWgGlqk8vv1rJfBH7c5Bx2Rk3Xp4="
-                      else if (stdenv.isDarwin && stdenv.isAarch64) then "sha256-Fvqf6ePX1uE7cHWRekBo/1IFUFSXI/mUWptUZnzKEoM="
-                      else if (stdenv.isLinux && stdenv.isx86_64) then "sha256-Gu8sYzFv/IYZCQk0zlzD+URyWmaz4qjpbPbtvOycsuA="
-                      else if (stdenv.isLinux && stdenv.isAarch64) then "sha256-yuUO7ZiurZJ/xksF/hThRL/SnbRubI5KEVPZDH5BRBU="
+Allow for custom flashrom package to be used.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202734
+base-commit: 27ccd29078f974ddbdd7edc8e38c8c8ae003c877
