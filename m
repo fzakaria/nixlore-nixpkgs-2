@@ -1,41 +1,46 @@
-From: "AdrianKoshka" <AdrianKoshka@users.noreply.github.com>
+From: =?utf-8?q?Adrian_Lucr=C3=A8ce_C=C3=A9leste?= <adrian.lucrece.celeste@ibm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] powershell: 7.2.4 -> 7.3.0
-Date: Thu, 24 Nov 2022 20:27:11 +0000
-Message-ID: <202733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Bump powershell to 7.3.0 for all platforms
+Date: Thu, 24 Nov 2022 20:27:12 +0000
+Message-ID: <202733.patch.65d618f08153@nixpkgs.nixlore.dev>
+In-Reply-To: <202733@nixpkgs.nixlore.dev>
+References: <202733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202733/commits/65d618f08153daa1ae40a9d8b937490e32cb0f9d
 X-GitHub-Login: AdrianKoshka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR is similar to #183738, with the exception that I actually updated the hashes for **all** platforms.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202733
-base-commit: 27ccd29078f974ddbdd7edc8e38c8c8ae003c877
+ pkgs/shells/powershell/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
+index 435f54cdf4af..bb1c79b102c0 100644
+--- a/pkgs/shells/powershell/default.nix
++++ b/pkgs/shells/powershell/default.nix
+@@ -7,10 +7,10 @@ let archString = if stdenv.isAarch64 then "arm64"
+     platformString = if stdenv.isDarwin then "osx"
+                      else if stdenv.isLinux then "linux"
+                      else throw "unsupported platform";
+-    platformSha = if (stdenv.isDarwin && stdenv.isx86_64) then "sha256-bcLyf/sIaFoS1xS4RLPPC9lVFa94IfQlWeXhyXUTsd0="
+-                     else if (stdenv.isDarwin && stdenv.isAarch64) then "sha256-2UACjUtyQ611iXmwyiWrGwRVA0FT1cLLMKnY0y4SgoQ="
+-                     else if (stdenv.isLinux && stdenv.isx86_64) then "sha256-5AZGwxpEqn3X20rCxPcvuqcQib689ui+e0jvri92EdA="
+-                     else if (stdenv.isLinux && stdenv.isAarch64) then "sha256-90Sz32hm+EcK3nFJOGGCSqIEtW7w48G8mizXvcLb8WU="
++    platformSha = if (stdenv.isDarwin && stdenv.isx86_64) then "sha256-U1c44JWhYZbnmQStp6DUDoiOiJ9t9Yd5wgH70p/3Grw="
++                     else if (stdenv.isDarwin && stdenv.isAarch64) then "sha256-N9dCP+D3/3lhD23zwXi97JBfSZ9GR8mtXgCR31otS8U="
++                     else if (stdenv.isLinux && stdenv.isx86_64) then "sha256-VEPnU/8TW7LysXIRDYO36F6kSPJ8haBZ0EO9SssNwkU="
++                     else if (stdenv.isLinux && stdenv.isAarch64) then "sha256-enjY7yuzuRuZZ5qDBq1uSIf1QJ2xdVoQ8vrbWuPiDs0="
+                      else throw "unsupported platform";
+     platformLdLibraryPath = if stdenv.isDarwin then "DYLD_FALLBACK_LIBRARY_PATH"
+                      else if stdenv.isLinux then "LD_LIBRARY_PATH"
+@@ -20,7 +20,7 @@ let archString = if stdenv.isAarch64 then "arm64"
+ in
+ stdenv.mkDerivation rec {
+   pname = "powershell";
+-  version = "7.2.4";
++  version = "7.3.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-${platformString}-${archString}.tar.gz";
