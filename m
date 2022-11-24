@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
-Date: Thu, 24 Nov 2022 15:13:53 +0000
-Message-ID: <194208.c1326578894@nixpkgs.nixlore.dev>
-In-Reply-To: <194208@nixpkgs.nixlore.dev>
-References: <194208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noto-fonts-emoji: 2.034 -> 2.038 [Unicode 15.0]
+Date: Thu, 24 Nov 2022 22:03:30 +0000
+Message-ID: <194105.c1326860941@nixpkgs.nixlore.dev>
+In-Reply-To: <194105@nixpkgs.nixlore.dev>
+References: <194105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1326578894
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194105#issuecomment-1326860941
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The referenced issue is about i686-linux, not about openssl.
+@Mathnerd314 Is it just me or are the new Unicode 15 emojis like shaking face, pink heart etc. missing despite being present in the source? Wonder what's going wrong there (for me).
