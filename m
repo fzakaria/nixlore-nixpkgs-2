@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 4.2.20 -> 4.3.1
-Date: Thu, 24 Nov 2022 11:25:12 +0000
-Message-ID: <202494.merged.1669289112@nixpkgs.nixlore.dev>
-In-Reply-To: <202494@nixpkgs.nixlore.dev>
-References: <202494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] python310Packages.bellows: 0.34.3 -> 0.34.4
+Date: Thu, 24 Nov 2022 11:27:28 +0000
+Message-ID: <202339.merged.1669289248@nixpkgs.nixlore.dev>
+In-Reply-To: <202339@nixpkgs.nixlore.dev>
+References: <202339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202494
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202339
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b7f9ecdee44ff896af8ebd3d0ae9ea9db0d5315.
+Merged into release-22.11 as 73463c394af9fed20f3ce8cd491bf7c8271d20d8.
