@@ -1,25 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "JonathanLorimer" <JonathanLorimer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Path library design
-Date: Wed, 23 Nov 2022 19:31:09 +0000
-Message-ID: <200718.c1325564988@nixpkgs.nixlore.dev>
-In-Reply-To: <200718@nixpkgs.nixlore.dev>
-References: <200718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] services.postgresql: Allow configuration of user roles in ensureUser
+Date: Thu, 24 Nov 2022 02:31:04 +0000
+Message-ID: <200724.rc1031003653@nixpkgs.nixlore.dev>
+In-Reply-To: <200724.rc1030610302@nixpkgs.nixlore.dev>
+References: <200724@nixpkgs.nixlore.dev> <200724.rc1030610302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200718#issuecomment-1325564988
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200724#discussion_r1031003653
+X-GitHub-Login: JonathanLorimer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just for clarity, aside from "strings are slower", what is the advantage of the `path` construct?
-> 
-> I intentionally avoid them, preferring strings, because of the footguns but seeing all of the effort y'all are dedicating to using paths I'm wondering if there's something I'm out of the loop on.
+> diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
+> @@ -130,8 +130,113 @@ let
+> [...]
+> +          assert clauses['rolinherit'], 'expected user with clauses to have inherit clause'
+> +          assert clauses['rolcreaterole'], 'expected user with clauses to have create role clause'
+> +          assert clauses['rolcreatedb'], 'expected user with clauses to have create db clause'
+> +          assert clauses['rolcanlogin'], 'expected user with clauses to have login clause'
+> +          assert clauses['rolreplication'], 'expected user with clauses to have replication clause'
+> +          assert clauses['rolbypassrls'], 'expected user with clauses to have bypassrls clause'
+> +
+> +      with subtest("All user permissions default to false when ensureClauses is not provided"):
 
-They're self-contained, they automatically normalize, and lazy trees are also paths, you can use them directly in builtins such as `pathExists`. In my experience, the footguns can be avoided:
- - don't use them in string interpolation, unless you want to copy the path
- - don't do `path + "/" + something`, but `path + "/${something}"` or `path + ("/" + something)`
-
-Relative path strings on the other hand are not self-contained, because they are only valid in relation to some other thing, making you require two parameters instead of one, or adding some sort of implicit context to the code. They can get messy with extra `/`s.
-
-Probably forgetting something that I've said before in this thread.
+Oh yeah, great point. I will try to get to this next week when I have some time. Thanks for all the direction on this.
