@@ -1,31 +1,45 @@
 From: =?utf-8?q?Manuel_B=C3=A4renz?= <m.baerenz@sonnen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] haskell: Fix typo
-Date: Thu, 24 Nov 2022 10:16:03 +0000
-Message-ID: <202655.patch.7fd2271afc82@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haskellPackages.monad-bayes: Mark unbroken
+Date: Thu, 24 Nov 2022 10:16:04 +0000
+Message-ID: <202655.patch.469f2b8d9d5b@nixpkgs.nixlore.dev>
 In-Reply-To: <202655@nixpkgs.nixlore.dev>
 References: <202655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202655/commits/7fd2271afc82f50f84232c6998d3605488787404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202655/commits/469f2b8d9d5bc108beec95ebb35fea246c5c426e
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/HACKING.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
-index 752f1ba4943c..12afee84b156 100644
---- a/pkgs/development/haskell-modules/HACKING.md
-+++ b/pkgs/development/haskell-modules/HACKING.md
-@@ -71,7 +71,7 @@ $ ./maintainers/scripts/haskell/hydra-report.hs get-report
- $ ./maintainers/scripts/haskell/hydra-report.hs ping-maintainers
- ```
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 3ce85f32abbb..59ea7444cc6c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3299,7 +3299,6 @@ broken-packages:
+   - monadacme
+   - monad-atom
+   - monad-atom-simple
+-  - monad-bayes
+   - monad-branch
+   - MonadCatchIO-transformers
+   - monad-choice
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index f457157b40a9..1d5225413f33 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -190435,9 +190435,7 @@ self: {
+        ];
+        description = "A library for probabilistic programming";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "example";
+-       broken = true;
+      }) {};
  
--The `hyda-report.hs ping-maintainers` command generates a Markdown document
-+The `hydra-report.hs ping-maintainers` command generates a Markdown document
- that you can paste in a GitHub comment on the PR opened above.  This
- comment describes which Haskell packages are now failing to build.  It also
- pings the maintainers so that they know to fix up their packages.
+   "monad-bool" = callPackage
