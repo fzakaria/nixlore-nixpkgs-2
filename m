@@ -1,52 +1,58 @@
 From: "panda2134" <ljypanda@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] netlify-cli: update release note for updating netlify-cli
-Date: Thu, 24 Nov 2022 13:58:47 +0000
-Message-ID: <202678.patch.39b9bdd7d082@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] netlify-cli: refactor
+Date: Thu, 24 Nov 2022 13:58:48 +0000
+Message-ID: <202678.patch.913bbdc96a7d@nixpkgs.nixlore.dev>
 In-Reply-To: <202678@nixpkgs.nixlore.dev>
 References: <202678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202678/commits/39b9bdd7d082a8b8e0f21886a2335ba6b8ba0de2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202678/commits/913bbdc96a7d43ee8aa6640efd63294dd6c9da12
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 669067ed047e1a1f5c1ee7f17f4055e7b1d3c99d)
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
+(cherry picked from commit 2ff4e9ea8463bff0f7646b17a6028d7b20a2ec1f)
 ---
- .../doc/manual/from_md/release-notes/rl-2211.section.xml  | 8 ++++++++
- nixos/doc/manual/release-notes/rl-2211.section.md         | 2 ++
- 2 files changed, 10 insertions(+)
+ pkgs/development/web/netlify-cli/default.nix | 7 ++-----
+ pkgs/development/web/netlify-cli/generate.sh | 2 +-
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 28e61404776a..ea908d1d0e80 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -1402,6 +1402,14 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
-           for more details.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The <literal>netlify-cli</literal> package has been updated
-+          from 6.13.2 to 12.2.4, see the
-+          <link xlink:href="https://github.com/netlify/cli/releases">changelog</link>
-+          for more details.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <literal>dockerTools.buildImage</literal> deprecates the
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index e0336276e8fe..d2a7a665f524 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -452,6 +452,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
- 
- - The `guake` package has been updated from 3.6.3 to 3.9.0, see the [changelog](https://github.com/Guake/guake/releases) for more details.
- 
-+- The `netlify-cli` package has been updated from 6.13.2 to 12.2.4, see the [changelog](https://github.com/netlify/cli/releases) for more details.
-+
- - `dockerTools.buildImage` deprecates the misunderstood `contents` parameter, in favor of `copyToRoot`.
-   Use `copyToRoot = buildEnv { ... };` or similar if you intend to add packages to `/bin`.
- 
+diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
+index 33837af622b6..5f702b4b080a 100644
+--- a/pkgs/development/web/netlify-cli/default.nix
++++ b/pkgs/development/web/netlify-cli/default.nix
+@@ -1,17 +1,14 @@
+ { callPackage, fetchFromGitHub, lib, pkgs }:
+ let
+   nodePackages = import ./composition.nix { inherit pkgs; };
+-  meta = (lib.importJSON ./netlify-cli.json);
++  sourceInfo = (lib.importJSON ./netlify-cli.json);
+ in
+   nodePackages.package.override {
+     preRebuild = ''
+       export ESBUILD_BINARY_PATH="${pkgs.esbuild_netlify}/bin/esbuild"
+     '';
+     src = fetchFromGitHub {
+-      owner = meta.owner;
+-      repo = meta.repo;
+-      rev = meta.rev;
+-      sha256 = meta.sha256;
++      inherit (sourceInfo) owner repo rev sha256;
+     };
+     bypassCache = true;
+     reconstructLock = true;
+diff --git a/pkgs/development/web/netlify-cli/generate.sh b/pkgs/development/web/netlify-cli/generate.sh
+index aa038a8202f8..20264f1b3e24 100755
+--- a/pkgs/development/web/netlify-cli/generate.sh
++++ b/pkgs/development/web/netlify-cli/generate.sh
+@@ -2,7 +2,7 @@
+ set -eu -o pipefail
+ cd "$( dirname "${BASH_SOURCE[0]}" )"
+ rm -f ./node-env.nix
+-src="$(nix-build --expr 'let pkgs = import ../../../.. {}; lib = import ../../../../lib; meta = (lib.importJSON ./netlify-cli.json); in pkgs.fetchFromGitHub {owner = meta.owner; repo = meta.repo; rev = meta.rev; sha256 = meta.sha256;}')"
++src="$(nix-build --expr 'let pkgs = import ../../../.. {}; meta = (pkgs.lib.importJSON ./netlify-cli.json); in pkgs.fetchFromGitHub { inherit (meta) owner repo rev sha256; }')"
+ echo $src
+ node2nix \
+   --input $src/package.json \
