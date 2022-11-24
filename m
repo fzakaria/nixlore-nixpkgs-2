@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] retroarch: 1.12.0 -> 1.13.0; libretro: unstable-2022-10-18 -> unstable-2022-11-21
-Date: Thu, 24 Nov 2022 12:07:17 +0000
-Message-ID: <202226.r1193051100@nixpkgs.nixlore.dev>
-In-Reply-To: <202226@nixpkgs.nixlore.dev>
-References: <202226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11: 515.86.01, 470.161.03, 390.157
+Date: Thu, 24 Nov 2022 12:19:59 +0000
+Message-ID: <202417.r1193067284@nixpkgs.nixlore.dev>
+In-Reply-To: <202417@nixpkgs.nixlore.dev>
+References: <202417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202226#pullrequestreview-1193051100
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202417#pullrequestreview-1193067284
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
