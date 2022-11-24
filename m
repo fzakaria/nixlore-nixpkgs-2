@@ -1,46 +1,28 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-zsh-completions: remove broken _nix completion function
-Date: Thu, 24 Nov 2022 23:52:10 +0000
-Message-ID: <202750.patch.c35e1f6c26b6@nixpkgs.nixlore.dev>
-In-Reply-To: <202750@nixpkgs.nixlore.dev>
-References: <202750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtwebengine: build using python3
+Date: Thu, 24 Nov 2022 23:57:41 +0000
+Message-ID: <202632.rc1031916150@nixpkgs.nixlore.dev>
+In-Reply-To: <202632.rc1031363019@nixpkgs.nixlore.dev>
+References: <202632@nixpkgs.nixlore.dev> <202632.rc1031363019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202750/commits/c35e1f6c26b643598a0726fc0b9fcdb00962de36
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202632#discussion_r1031916150
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That completion function works only with nix 2.3 (and older). The
-newer versions use ANSI escape sequences in the --help output, and
-this seems to confuse the function.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+> @@ -56,6 +57,9 @@ qtModule {
+>        # TODO: be more precise
+>        patchShebangs .
+>      )
+> +  '' + lib.optionalString (!isNull catapult) ''
 
-Nix 2.4+ has zsh completion built in so removing it from
-nix-zsh-completions should not harm most users.
----
- pkgs/shells/zsh/nix-zsh-completions/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Right, forgot about this, coupled with the way we have nested set this is a problem.
 
-diff --git a/pkgs/shells/zsh/nix-zsh-completions/default.nix b/pkgs/shells/zsh/nix-zsh-completions/default.nix
-index dab73419ab55..59e9fa8d8d48 100644
---- a/pkgs/shells/zsh/nix-zsh-completions/default.nix
-+++ b/pkgs/shells/zsh/nix-zsh-completions/default.nix
-@@ -11,6 +11,17 @@ stdenv.mkDerivation rec {
-     sha256 = "1n9whlys95k4wc57cnz3n07p7zpkv796qkmn68a50ygkx6h3afqf";
-   };
- 
-+  # https://github.com/spwhitt/nix-zsh-completions/issues/42
-+  #
-+  # _nix completion is broken. Remove it; _nix provided by the nix
-+  # package will be used instead. It is not sufficient to set low
-+  # meta.priority below if nix is installed in the system profile and
-+  # nix-zsh-completions in an user profile. In that case, the broken
-+  # version takes precedence over the good one.
-+  postPatch = ''
-+    rm _nix
-+  '';
-+
-   strictDeps = true;
-   installPhase = ''
-     mkdir -p $out/share/zsh/{site-functions,plugins/nix}
+Maybe somehow signal the intent in the name of the parameter? In what situations is this being set to null? I don't see that being docuemnted.
+
+If this is for "bootstrapping" the build, a parameter for `buildWithCatapult ? true` with `false` being set when bootstrapping would explain why. Otherwise some name explaining the use-case.
+
+If this is a python2/python3 difference, could this be handled by looking at the python interpreter to discern the reason? (And with a comment explaining why.)
