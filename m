@@ -1,32 +1,17 @@
-From: "ARC" <63401009+Grubben@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Fixed version number
-Date: Thu, 24 Nov 2022 17:56:54 +0000
-Message-ID: <202714.patch.00d09000d76b@nixpkgs.nixlore.dev>
-In-Reply-To: <202714@nixpkgs.nixlore.dev>
-References: <202714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] cfitsio: 4.1.0 -> 4.2.0
+Date: Thu, 24 Nov 2022 17:59:03 +0000
+Message-ID: <202577.r1193503234@nixpkgs.nixlore.dev>
+In-Reply-To: <202577@nixpkgs.nixlore.dev>
+References: <202577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202714/commits/00d09000d76b95a335cbdeddd3f8a2d1d9e57a9b
-X-GitHub-Login: Grubben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202577#pullrequestreview-1193503234
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
----
- pkgs/development/libraries/nyan/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/nyan/default.nix b/pkgs/development/libraries/nyan/default.nix
-index 80b1eefbdf20..3b7399082201 100644
---- a/pkgs/development/libraries/nyan/default.nix
-+++ b/pkgs/development/libraries/nyan/default.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation {
-   pname = "nyan";
--  version = "0.2.0";
-+  version = "0.2";
- 
-   src = fetchFromGitHub {
-     owner = "SFTtech";
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
