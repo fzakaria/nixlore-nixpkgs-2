@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] coqPackages.mathcomp-algebra-tactics: init at 1.0.0
-Date: Thu, 24 Nov 2022 20:45:42 +0000
-Message-ID: <202727.merged.1669322742@nixpkgs.nixlore.dev>
-In-Reply-To: <202727@nixpkgs.nixlore.dev>
-References: <202727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: fix build with musl
+Date: Thu, 24 Nov 2022 20:45:52 +0000
+Message-ID: <202618.rc1031815302@nixpkgs.nixlore.dev>
+In-Reply-To: <202618.rc1031679660@nixpkgs.nixlore.dev>
+References: <202618@nixpkgs.nixlore.dev> <202618.rc1031679660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202727
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202618#discussion_r1031815302
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 0950add86c77b810dcb60d08882db2b2ffdc2daa.
+> diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+> @@ -68,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ] ++ lib.optionals stdenv.hostPlatform.isMusl [
+>      ./quark_init_on_demand.patch
+>      ./gobject_init_on_demand.patch
+> +    ./glib-tests-cxx-sentinel.patch
+
+Done
