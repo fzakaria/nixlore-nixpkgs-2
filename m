@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyotgw: 2.1.2 -> 2.1.3
-Date: Thu, 24 Nov 2022 10:01:39 +0000
-Message-ID: <202602.c1326219965@nixpkgs.nixlore.dev>
-In-Reply-To: <202602@nixpkgs.nixlore.dev>
-References: <202602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 1.14.0 -> 1.14.1
+Date: Thu, 24 Nov 2022 10:03:19 +0000
+Message-ID: <202633.c1326222329@nixpkgs.nixlore.dev>
+In-Reply-To: <202633@nixpkgs.nixlore.dev>
+References: <202633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202602#issuecomment-1326219965
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202633#issuecomment-1326222329
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202602` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  3 packages built:
-
-- home-assistant-component-tests.opentherm_gw
-- python310Packages.pyotgw
-- python39Packages.pyotgw
+https://discourse.nixos.org/t/nixpkgs-pull-request-ask-for-instructions-to-test/23449/1
