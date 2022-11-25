@@ -1,51 +1,157 @@
-From: "Riey" <Riey@users.noreply.github.com>
+From: "Riey" <creeper844@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kime: 2.5.6 -> 3.0.1
-Date: Fri, 25 Nov 2022 15:45:11 +0000
-Message-ID: <202871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kime: 2.5.6 -> 3.0.1
+Date: Fri, 25 Nov 2022 15:45:12 +0000
+Message-ID: <202871.patch.a7c00c38a0aa@nixpkgs.nixlore.dev>
+In-Reply-To: <202871@nixpkgs.nixlore.dev>
+References: <202871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202871/commits/a7c00c38a0aa005b676a3e46ee7e25d0921245eb
 X-GitHub-Login: Riey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is draft because I have several questions.
-
-1. This PR has breaking change in kime module should I wait this until release schedule is over or targeting some other branch?
-2. How can I notice users to `kime.config` option is now unused?
-
-###### Description of changes
-
-Bump kime version
-
-Change kime module options
-
-* Remove `config` option
-* Add `extraConfig`, `iconColor`, `daemonModules` options
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202871
-base-commit: 8189da6ab30a4a9a10ad05604d2591280a691631
+ nixos/modules/i18n/input-method/kime.nix | 48 ++++++++++++------------
+ pkgs/tools/inputmethods/kime/default.nix | 22 ++++++-----
+ 2 files changed, 38 insertions(+), 32 deletions(-)
+
+diff --git a/nixos/modules/i18n/input-method/kime.nix b/nixos/modules/i18n/input-method/kime.nix
+index 29224a6bf75f..518a6ee75ff9 100644
+--- a/nixos/modules/i18n/input-method/kime.nix
++++ b/nixos/modules/i18n/input-method/kime.nix
+@@ -2,33 +2,30 @@
+ with lib;
+ let
+   cfg = config.i18n.inputMethod.kime;
+-  yamlFormat = pkgs.formats.yaml { };
+ in
+ {
+   options = {
+     i18n.inputMethod.kime = {
+-      config = mkOption {
+-        type = yamlFormat.type;
+-        default = { };
+-        example = literalExpression ''
+-          {
+-            daemon = {
+-              modules = ["Xim" "Indicator"];
+-            };
+-
+-            indicator = {
+-              icon_color = "White";
+-            };
+-
+-            engine = {
+-              hangul = {
+-                layout = "dubeolsik";
+-              };
+-            };
+-          }
+-          '';
++      daemonModules = mkOption {
++        type = types.listOf types.enum [ "Xim" "Wayland" "Indicator" ];
++        default = [ "Xim" "Wayland" "Indicator" ];
++        example = literalExpression ''[ "Xim" "Indicator" ]'';
++        description = lib.mdDoc ''
++          List of daemon modules
++        '';
++      };
++      iconColor = mkOption {
++        type = types.enum [ "Black" "White" ];
++        default = "Black";
++        example = "White";
++        description = lib.mdDoc ''
++          Set icon color for indicator
++        '';
++      };
++      extraConfig = mkOption {
++        type = types.string;
+         description = lib.mdDoc ''
+-          kime configuration. Refer to <https://github.com/Riey/kime/blob/v${pkgs.kime.version}/docs/CONFIGURATION.md> for details on supported values.
++          extra kime configuration. Refer to <https://github.com/Riey/kime/blob/v${pkgs.kime.version}/docs/CONFIGURATION.md> for details on supported values.
+         '';
+       };
+     };
+@@ -43,7 +40,12 @@ in
+       XMODIFIERS    = "@im=kime";
+     };
+ 
+-    environment.etc."xdg/kime/config.yaml".text = replaceStrings [ "\\\\" ] [ "\\" ] (builtins.toJSON cfg.config);
++    environment.etc."xdg/kime/config.yaml".text = ''
++      daemon:
++        modules: [${lib.concatStringSeq "," cfg.daemonModules}]
++      indicator:
++        icon_color: ${cfg.iconColor}
++    '' ++ cfg.extraConfig;
+   };
+ 
+   # uses attributes of the linked package
+diff --git a/pkgs/tools/inputmethods/kime/default.nix b/pkgs/tools/inputmethods/kime/default.nix
+index 68a91d2bfca7..431a015555e2 100644
+--- a/pkgs/tools/inputmethods/kime/default.nix
++++ b/pkgs/tools/inputmethods/kime/default.nix
+@@ -2,32 +2,34 @@
+ , withWayland ? true
+ , withIndicator ? true, dbus, libdbusmenu
+ , withXim ? true, xorg, cairo
+-, withGtk2 ? true, gtk2
+ , withGtk3 ? true, gtk3
++, withGtk4 ? true, gtk4
+ , withQt5 ? true, qt5
++, withQt6 ? false, qt6
+ }:
+ 
+ let
+-  cmake_args = lib.optionals withGtk2 ["-DENABLE_GTK2=ON"]
+-  ++ lib.optionals withGtk3 ["-DENABLE_GTK3=ON"]
+-  ++ lib.optionals withQt5 ["-DENABLE_QT5=ON"];
++  cmake_args = lib.optionals withGtk3 ["-DENABLE_GTK3=ON"]
++  ++ lib.optionals withGtk4 ["-DENABLE_GTK4=ON"]
++  ++ lib.optionals withQt5 ["-DENABLE_QT5=ON"]
++  ++ lib.optionals withQt6 ["-DENABLE_QT6=ON"];
+ 
+   optFlag = w: (if w then "1" else "0");
+ in
+ stdenv.mkDerivation rec {
+   pname = "kime";
+-  version = "2.5.6";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Riey";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-r5luI6B4IjNTbh2tzpqabokgwkmbyXrA61+F2HDEWuo=";
++    sha256 = "sha256-/7goB7dN7GRTdlLtjgx1FjqdyQN7DeZGGTnGLOnh2xs=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+-    sha256 = "sha256-GvBnNPY51RPt+I73oet5tB/EE2UsEPKbelJZkSY3xNw=";
++    sha256 = "sha256-Xm94AO3rnYJoHAp/PDA2/Hx7VLYaZBxRaeowVox/AUY=";
+   };
+ 
+   # Replace autostart path
+@@ -68,6 +70,7 @@ stdenv.mkDerivation rec {
+     export KIME_ICON_DIR=share/icons
+     export KIME_LIB_DIR=lib
+     export KIME_QT5_DIR=lib/qt-${qt5.qtbase.version}
++    export KIME_QT6_DIR=lib/qt-${qt6.qtbase.version}
+     bash scripts/install.sh "$out"
+     runHook postInstall
+   '';
+@@ -84,9 +87,10 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = lib.optionals withIndicator [ dbus libdbusmenu ]
+   ++ lib.optionals withXim [ xorg.libxcb cairo ]
+-  ++ lib.optionals withGtk2 [ gtk2 ]
+   ++ lib.optionals withGtk3 [ gtk3 ]
+-  ++ lib.optionals withQt5 [ qt5.qtbase ];
++  ++ lib.optionals withGtk4 [ gtk4 ]
++  ++ lib.optionals withQt5 [ qt5.qtbase ]
++  ++ lib.optionals withQt6 [ qt6.qtbase ];
+ 
+   nativeBuildInputs = [
+     pkg-config
