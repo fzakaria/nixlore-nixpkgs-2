@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duf: install man page
-Date: Fri, 25 Nov 2022 18:50:27 +0000
-Message-ID: <202833.merged.1669402227@nixpkgs.nixlore.dev>
-In-Reply-To: <202833@nixpkgs.nixlore.dev>
-References: <202833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fsmon: 1.8.4 -> 1.8.5
+Date: Fri, 25 Nov 2022 18:55:08 +0000
+Message-ID: <202843.r1194716148@nixpkgs.nixlore.dev>
+In-Reply-To: <202843@nixpkgs.nixlore.dev>
+References: <202843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202833
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202843#pullrequestreview-1194716148
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9606b885552317f801a8688e40100af1750e1ed1.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
