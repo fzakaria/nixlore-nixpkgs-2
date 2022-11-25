@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blender having GLX / OpenGL issue, won't launch.
-Date: Fri, 25 Nov 2022 20:49:00 +0000
-Message-ID: <202907.c1327879047@nixpkgs.nixlore.dev>
-In-Reply-To: <202907@nixpkgs.nixlore.dev>
-References: <202907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.11] prefetch-npm-deps: fix hash stability
+Date: Fri, 25 Nov 2022 20:49:33 +0000
+Message-ID: <202911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202907#issuecomment-1327879047
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202911
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenGL stuff in nixpkgs running on non-NixOS are... complicated.  I'm not really knowledgeable about that combination, but I've heard some people liking https://github.com/guibou/nixGL
+Bot-based backport to `release-22.11`, triggered by a label in #202599.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202911
+base-commit: 4ea040f553394f28a82ca9a3a4e6fa0f252df07a
