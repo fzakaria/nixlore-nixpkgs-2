@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bkcrack: init at 1.5.0
-Date: Fri, 25 Nov 2022 20:28:47 +0000
-Message-ID: <200762.c1327868640@nixpkgs.nixlore.dev>
-In-Reply-To: <200762@nixpkgs.nixlore.dev>
-References: <200762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Fixes xcb error from qt, had to reenable WrapQtApps
+Date: Fri, 25 Nov 2022 20:36:43 +0000
+Message-ID: <200782.rc1032679364@nixpkgs.nixlore.dev>
+In-Reply-To: <200782.rc1028444925@nixpkgs.nixlore.dev>
+References: <200782@nixpkgs.nixlore.dev> <200782.rc1028444925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200762#issuecomment-1327868640
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200782#discussion_r1032679364
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/misc/polychromatic/default.nix b/pkgs/applications/misc/polychromatic/default.nix
+> @@ -63,7 +64,7 @@ python3Packages.buildPythonApplication rec {
+>    ];
+>  
+>    dontWrapGapps = true;
+> -  dontWrapQtApps = true;
+> +  dontWrapQtApps = false;
+>  
+>    makeWrapperArgs = [
+>      "\${gappsWrapperArgs[@]}"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1470
+Carried that over to #202908 because that looks broken to me.
