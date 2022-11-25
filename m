@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Fri, 25 Nov 2022 09:24:45 +0000
-Message-ID: <202015.rc1032164142@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1027830038@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1027830038@nixpkgs.nixlore.dev>
+Subject: Re: Drop Qt 5.12 and 5.14
+Date: Fri, 25 Nov 2022 09:25:42 +0000
+Message-ID: <201765.c1327204198@nixpkgs.nixlore.dev>
+In-Reply-To: <201765@nixpkgs.nixlore.dev>
+References: <201765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032164142
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201765#issuecomment-1327204198
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-> @@ -30,6 +31,18 @@ in gcc11Stdenv.mkDerivation {
-> [...]
-> +    chmod -R +w serenity
-> +  ''
-> +  # https://github.com/SerenityOS/serenity/issues/10055
-> +  + lib.optionalString stdenv.isDarwin ''
-> +    sed -i '/MACOSX_BUNDLE/d' CMakeLists.txt
-> +    substituteInPlace serenity/Meta/Lagom/CMakeLists.txt \
-> +      --replace "@rpath" "${placeholder "out"}/lib"
-> +  '';
-
-Done.
+Tried updating mythtv, v32 should be buildable with Qt 5.15, but it fails to link its own vendored ffmpeg and I don't want to dig into 15k lines of bash that are their build system. WIP patch if anyone wants to continue: https://termbin.com/e1o6
