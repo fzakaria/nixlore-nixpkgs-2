@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] glib: fix build with musl
-Date: Fri, 25 Nov 2022 10:40:32 +0000
-Message-ID: <202825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: fix build with musl
+Date: Fri, 25 Nov 2022 10:40:33 +0000
+Message-ID: <202618.c1327311131@nixpkgs.nixlore.dev>
+In-Reply-To: <202618@nixpkgs.nixlore.dev>
+References: <202618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202618#issuecomment-1327311131
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #202618.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/202825
-base-commit: 56b66f51fdbc5a3b82ea860e6ac7fa7049cadc33
+Successfully created backport PR #202825 for `release-22.11`.
