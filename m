@@ -1,23 +1,15 @@
-From: "nanachi-gh" <nanachi-gh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gruvbox-dark-icons: fix icon theme name
-Date: Fri, 25 Nov 2022 19:39:41 +0000
-Message-ID: <202706.rc1032663431@nixpkgs.nixlore.dev>
-In-Reply-To: <202706.rc1031933034@nixpkgs.nixlore.dev>
-References: <202706@nixpkgs.nixlore.dev> <202706.rc1031933034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toluapp: build using cmake
+Date: Fri, 25 Nov 2022 19:40:12 +0000
+Message-ID: <202795.merged.1669405212@nixpkgs.nixlore.dev>
+In-Reply-To: <202795@nixpkgs.nixlore.dev>
+References: <202795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202706#discussion_r1032663431
-X-GitHub-Login: nanachi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202795
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix b/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix
-> @@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
->      homepage = "https://github.com/jmattheis/gruvbox-dark-gtk";
->      license = licenses.gpl3Only;
->      platforms = platforms.unix;
-> -    maintainers = [ maintainers.nomisiv ];
-> +    maintainers = with maintainers; [ nomisiv bigshaq9999 ];
-
-Removed myself from maintainers.
+Merged into master as d034ff4b2986b5dc203cdc80fb39ad5560da452c.
