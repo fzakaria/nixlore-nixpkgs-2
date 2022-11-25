@@ -1,80 +1,22 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "Miepee" <Miepee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging Request] PWAsForFirefox
-Date: Tue, 22 Nov 2022 05:44:03 +0000
-Message-ID: <186961.c1323112426@nixpkgs.nixlore.dev>
-In-Reply-To: <186961@nixpkgs.nixlore.dev>
-References: <186961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] am2r: init at 29
+Date: Fri, 25 Nov 2022 07:45:50 +0000
+Message-ID: <186726.c1327119122@nixpkgs.nixlore.dev>
+In-Reply-To: <186726@nixpkgs.nixlore.dev>
+References: <186726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186961#issuecomment-1323112426
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186726#issuecomment-1327119122
+X-GitHub-Login: Miepee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-# <https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=firefox-pwa>
-{
-  stdenv,
-  rustPlatform,
-  fetchFromGitHub,
-  openssl,
-  pkg-config,
-  maintainers,
-}: let
-  version = "2.1.2";
-  source = fetchFromGitHub {
-    owner = "filips123";
-    repo = "PWAsForFirefox";
-    rev = "v${version}";
-    sha256 = "sha256-zJSrZOLHyvvu+HoHrPkDDISuY9GqpKtwGn/7jKzg5pI=";
-  };
-in
-  rustPlatform.buildRustPackage {
-    pname = "firefox-pwa";
-    inherit version;
+@SuperSamus coming from your original PR, a few notes:
+- If you (or anyone else) still want to package the AM2RLauncher for nix, feel free to do so, as I've added the option for it to not create AppImages via a compile flag.
+- The resuling binaries not running may have to do something with the fact that YoYoGames wrote them a little weird (and the different Multitroid version being compiled differently). They require some environment variables for Mesa in order to run correctly (something that this PR has done)
+- If you want to package software for something, it can't hurt to give a small heads up to to project maintainers. We might've been help and prevented you loosing the motivation for it, as well as clear some things up like which License to use.
 
-    src = "${source}/native";
-    cargoSha256 = "sha256-zLl7WvGzN/ltc7hT5cAsp3ByrlThQmRXrGM5rKbntdY=";
-
-    doCheck = false;
-
-    nativeBuildInputs = [pkg-config];
-    buildInputs = [openssl.dev openssl];
-
-    preConfigure = ''
-      # replace the version number in the manifest
-      sed -i 's;version = "0.0.0";version = "${version}";' Cargo.toml
-      # replace the version in the lockfile, otherwise Nix complains
-      sed -zi 's;name = "firefoxpwa"\nversion = "0.0.0";name = "firefoxpwa"\nversion = "2.1.2";' Cargo.lock
-      # replace the version number in the profile template files
-      sed -i $'s;DISTRIBUTION_VERSION = \'0.0.0\';DISTRIBUTION_VERSION = \'${version}\';' userchrome/profile/chrome/pwa/chrome.jsm
-    '';
-
-    installPhase = let
-      target = "target/${stdenv.targetPlatform.config}/release";
-    in ''
-      # Executables
-      install -Dm755 ${target}/firefoxpwa $out/bin/firefoxpwa
-      install -Dm755 ${target}/firefoxpwa-connector $out/lib/firefoxpwa/firefoxpwa-connector
-
-      # Manifest
-      install -Dm644 manifests/linux.json $out/lib/mozilla/native-messaging-hosts/firefoxpwa.json
-
-      # Completions
-      install -Dm755 ${target}/completions/firefoxpwa.bash $out/share/bash-completion/completions/firefoxpwa
-      install -Dm755 ${target}/completions/firefoxpwa.fish $out/share/fish/vendor_completions.d/firefoxpwa.fish
-      install -Dm755 ${target}/completions/_firefoxpwa $out/share/zsh/vendor-completions/_firefoxpwa
-
-      # Documentation
-      install -Dm644 ${source}/README.md $out/share/doc/firefoxpwa/README.md
-      install -Dm644 README.md $out/share/doc/firefoxpwa/README-NATIVE.md
-      install -Dm644 ${source}/extension/README.md $out/share/doc/firefoxpwa/README-EXTENSION.md
-      install -Dm644 packages/deb/copyright $out/share/doc/firefoxpwa/copyright
-
-      # UserChrome
-      mkdir -p $out/share/firefoxpwa/userchrome/
-      cp -r userchrome/* $out/share/firefoxpwa/userchrome/
-    '';
-  }
-```
+---
+Also, as a more general question, would it make sense to publish both the AM2RLauncher, and the main game as one package, seperately? I feel like it's kinda duplicated effort and can get messy (especially if multiple mods get packaged in there as well), but can also see why someone would not want to download the .NET runtime just to play a small game.
+Am also not a nix user so no idea what the community prefers.
