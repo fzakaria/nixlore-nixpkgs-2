@@ -1,97 +1,64 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pgpy: 0.5.4 -> 0.6.0
-Date: Fri, 25 Nov 2022 02:10:00 +0000
-Message-ID: <202761.patch.4d7d007749bf@nixpkgs.nixlore.dev>
-In-Reply-To: <202761@nixpkgs.nixlore.dev>
-References: <202761@nixpkgs.nixlore.dev>
+Subject: buildCargoPackage fails when a dependency uses `[workspace.dependencies]`
+Date: Fri, 25 Nov 2022 02:18:02 +0000
+Message-ID: <202762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202761/commits/4d7d007749bf74b92cb5cbb580221c8df0950415
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202762
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/SecurityInnovation/PGPy/blob/v0.6.0/docs/source/changelog.rst
-(cherry picked from commit ee58a9b468de929958fde5b08b4accc7f0ca8df1)
----
- .../python-modules/pgpy/default.nix           | 37 ++++++-------------
- 1 file changed, 12 insertions(+), 25 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pgpy/default.nix b/pkgs/development/python-modules/pgpy/default.nix
-index 336d077f2aad..2b548e7f474e 100644
---- a/pkgs/development/python-modules/pgpy/default.nix
-+++ b/pkgs/development/python-modules/pgpy/default.nix
-@@ -1,10 +1,8 @@
- { lib
- , pythonOlder
- , fetchFromGitHub
--, fetchpatch
- , buildPythonPackage
--, six
--, enum34
-+, setuptools
- , pyasn1
- , cryptography
- , pytestCheckHook
-@@ -12,49 +10,38 @@
- 
- buildPythonPackage rec {
-   pname = "pgpy";
--  version = "0.5.4";
-+  version = "0.6.0";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "SecurityInnovation";
-     repo = "PGPy";
-     rev = "v${version}";
--    hash = "sha256-iuga6vZ7eOl/wNVuLnhDVeUPJPibGm8iiyTC4dOA7A4=";
-+    hash = "sha256-47YiHNxmjyCOYHHUV3Zyhs3Att9HZtCXYfbN34ooTxU=";
-   };
- 
--  patches = [
--    # Fixes the issue in https://github.com/SecurityInnovation/PGPy/issues/402.
--    # by pulling in https://github.com/SecurityInnovation/PGPy/pull/403.
--    (fetchpatch {
--      name = "crytography-38-support.patch";
--      url = "https://github.com/SecurityInnovation/PGPy/commit/d84597eb8417a482433ff51dc6b13060d4b2e686.patch";
--      hash = "sha256-dviXCSGtPguROHVZ1bt/eEfpATjehm8jZ5BeVjxdb8U=";
--    })
-+  nativeBuildInputs = [
-+    setuptools
-   ];
- 
-   propagatedBuildInputs = [
--    six
-     pyasn1
-     cryptography
--  ] ++ lib.optionals (pythonOlder "3.4") [
--    enum34
-   ];
- 
-   checkInputs = [
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # assertions contains extra: IDEA has been deprecated
--    "test_encrypt_bad_cipher"
--  ];
--
-   meta = with lib; {
-     homepage = "https://github.com/SecurityInnovation/PGPy";
--    description = "Pretty Good Privacy for Python 2 and 3";
-+    description = "Pretty Good Privacy for Python";
-     longDescription = ''
--      PGPy is a Python (2 and 3) library for implementing Pretty Good Privacy
--      into Python programs, conforming to the OpenPGP specification per RFC
--      4880.
-+      PGPy is a Python library for implementing Pretty Good Privacy into Python
-+      programs, conforming to the OpenPGP specification per RFC 4880.
-     '';
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ eadwu dotlambda ];
+When a rust crate [uses workspace.dependencies](https://github.com/YoloDev/hass-rs/blob/0014313a19be1160da2a7d180a567edae7e72cfb/Cargo.toml#L10) and a nix package attempts to depend on it, building fails:
+
+```
+++ env CC_x86_64-unknown-linux-gnu=/nix/store/dq0xwmsk1g0i2ayg6pb7y87na2knzylh-gcc-wrapper-11.3.0/bin/cc CXX_x86_64-unknown-linux-gnu=/nix/store/dq0xwmsk1g0i2ayg6pb7y87na2knzylh-gcc-wrapper-11.3.0/bin/c++ CC_x86_64-unknown-linux-gnu=/nix/store/dq0xwmsk1g0i2ayg6pb7y87na2knzylh-gcc-wrapper-11.3.0/bin/cc CXX_x86_64-unknown-linux-gnu=/nix/store/dq0xwmsk1g0i2ayg6pb7y87na2knzylh-gcc-wrapper-11.3.0/bin/c++ cargo build -j 32 --target x86_64-unknown-linux-gnu --frozen --release
+failed to get `hass-mqtt-discovery` as a dependency of package `test v0.0.0 (/build/source)`
+
+Caused by:
+  failed to load source for dependency `hass-mqtt-discovery`
+
+Caused by:
+  Unable to update https://github.com/YoloDev/hass-rs?branch=poc/builder#0014313a
+
+Caused by:
+  failed to update replaced source https://github.com/YoloDev/hass-rs?branch=poc/builder#0014313a
+
+Caused by:
+  failed to parse manifest at `/build/cargo-vendor-dir/hass-mqtt-discovery-macros-0.0.0/Cargo.toml`
+
+Caused by:
+  failed to find a workspace root
+
+```
+
+### Steps To Reproduce
+
+Try building a [test package that depends on such a crate](https://github.com/arcnmx/hass-rs/blob/nixpkgs-repro/flake.nix):
+
+```bash
+nix build -L github:arcnmx/hass-rs/nixpkgs-repro#
+```
+
+### Expected behavior
+It should build!
+
+### Additional context
+
+[Removing the workspace.dependencies](https://github.com/arcnmx/hass-rs/commit/c0dff6de4f0b509a05ae6e585d123c7c2e495c8c) (and updating the package to use it) allows the build to work normally.
+
+This issue presumably interacts with cargo vendor and `importCargoLock` in some way, but I'm not really sure what's at fault here?
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+:; nix run nixpkgs#nix-info
+system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.11.0, nixpkgs: /home/arc/.config/nix/path/nixpkgs)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202762
