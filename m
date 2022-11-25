@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MikiVanousek" <MikiVanousek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-cola: 4.0.3 -> 4.0.4
-Date: Fri, 25 Nov 2022 14:32:49 +0000
-Message-ID: <202861.patch.133e354d1581@nixpkgs.nixlore.dev>
-In-Reply-To: <202861@nixpkgs.nixlore.dev>
-References: <202861@nixpkgs.nixlore.dev>
+Subject: 'gnome-online-accounts': Signing in with Google account doesn't work
+Date: Fri, 25 Nov 2022 14:33:38 +0000
+Message-ID: <202862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202861/commits/133e354d1581dd53e1c49c4617dad35d08d23f51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202862
+X-GitHub-Login: MikiVanousek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-cola/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+If I open Gnome Settings and try to sign in with Google, nothing appears in the dialog:
+![image](https://user-images.githubusercontent.com/33402194/204004970-ff38365f-b128-4ed6-a9e7-922a2d9bb75e.png)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-cola/default.nix b/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
-index fdfd722e8fb0..07d36cba891b 100644
---- a/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
-@@ -5,13 +5,13 @@ let
- 
- in buildPythonApplication rec {
-   pname = "git-cola";
--  version = "4.0.3";
-+  version = "4.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "git-cola";
-     repo = "git-cola";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-w3SbuquHuWTYg1N3kcix4S5vrsmclVSrHf6uv8CYU6w=";
-+    hash = "sha256-++cpzspN7REp9dOcsostcaJPnFHUW624hlgngQWjQCs=";
-   };
- 
-   buildInputs = [ git gettext ];
+If I run settings from terminal, try adding an account and then dismiss the empty dialog:
+```
+GLib-GIO: Using cross-namespace EXTERNAL authentication (this will deadlock if server is GDBus < 2.73.3)GLib-GIO: _g_io_module_get_default: Found default implementation dconf (DConfSettingsBackend) for ‘gsettings-backend’GLib: unsetenv() is not thread-safe and should not be used after threads are createdGLib-GIO: _g_io_module_get_default: Found default implementation gvfs (GDaemonVfs) for ‘gio-vfs’GLib: unsetenv() is not thread-safe and should not be used after threads are createdGoaBackend: Loading all providers: GoaBackend:  - googleGoaBackend:  - owncloudGoaBackend:  - windows_liveGoaBackend:  - exchangeGoaBackend:  - lastfmGoaBackend:  - imap_smtpGoaBackend:  - kerberosGoaBackend: activated kerberos providerGoaBackend:  - media-serverbwrap: Can't mkdir parents for /run/current-system/sw/share/fonts: No such file or directory
+Failed to create account: Dialog was dismissed
+(gnome-control-center:36149): online-accounts-cc-panel-WARNING **: 15:27:06.225: Error showing account: Child process exited with code 1
+```
+### Expected behavior
+I should be able to sign in
+
+### Notify maintainers
+
+@maxeaubrey @hedning
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202862
