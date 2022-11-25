@@ -1,21 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libint: expose tunable configuration options for integral generation
-Date: Fri, 25 Nov 2022 14:59:40 +0000
-Message-ID: <202658.rc1032530879@nixpkgs.nixlore.dev>
-In-Reply-To: <202658.rc1032468321@nixpkgs.nixlore.dev>
-References: <202658@nixpkgs.nixlore.dev> <202658.rc1032468321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang: migrate to wxGTK32
+Date: Fri, 25 Nov 2022 15:02:22 +0000
+Message-ID: <202773.c1327606546@nixpkgs.nixlore.dev>
+In-Reply-To: <202773@nixpkgs.nixlore.dev>
+References: <202773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202658#discussion_r1032530879
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202773#issuecomment-1327606546
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
-> @@ -1,9 +1,42 @@
->  { lib, stdenv, fetchFromGitHub, autoconf, automake, libtool
->  , python3, perl, gmpxx, mpfr, boost, eigen, gfortran, cmake
-> +, cxxOptFlags ? "-O2"
+erlangR24 and erlangR25 didn't build on x86_64-darwin before, so I made this a draft before fixing that.
 
-I am not entirely sure about this one. In fact, the libint build system complains if no optimisation flag is given explicitly and will warn about inefficient code.
+@ofborg build erlangR23 erlangR24 erlangR25
