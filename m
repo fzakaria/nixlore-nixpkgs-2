@@ -1,41 +1,66 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bazel: only use python3
-Date: Fri, 25 Nov 2022 08:20:28 +0000
-Message-ID: <202800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bazel_3: only use python3
+Date: Fri, 25 Nov 2022 08:20:29 +0000
+Message-ID: <202800.patch.58dbe4d6de24@nixpkgs.nixlore.dev>
+In-Reply-To: <202800@nixpkgs.nixlore.dev>
+References: <202800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202800/commits/58dbe4d6de24ff3eae34c794b7acbe0e145a9f9a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivated by https://github.com/NixOS/nixpkgs/pull/201859.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202800
-base-commit: b2b6a152d44e336a9eba2951540ac22b24f89a4a
+ .../build-managers/bazel/bazel_3/default.nix     | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_3/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_3/default.nix
+index 9703590bd4a7..593da6428e7d 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_3/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_3/default.nix
+@@ -5,7 +5,7 @@
+ , lr, xe, zip, unzip, bash, writeCBin, coreutils
+ , which, gawk, gnused, gnutar, gnugrep, gzip, findutils
+ # updater
+-, python27, python3, writeScript
++, python3, writeScript
+ # Apple dependencies
+ , cctools, libcxx, CoreFoundation, CoreServices, Foundation
+ # Allow to independently override the jdks used to build and run respectively
+@@ -406,11 +406,9 @@ stdenv.mkDerivation rec {
+ 
+     genericPatches = ''
+       # Substitute j2objc and objc wrapper's python shebang to plain python path.
+-      # These scripts explicitly depend on Python 2.7, hence we use python27.
+-      # See also `postFixup` where python27 is added to $out/nix-support
+-      substituteInPlace tools/j2objc/j2objc_header_map.py --replace "$!/usr/bin/python2.7" "#!${python27}/bin/python"
+-      substituteInPlace tools/j2objc/j2objc_wrapper.py --replace "$!/usr/bin/python2.7" "#!${python27}/bin/python"
+-      substituteInPlace tools/objc/j2objc_dead_code_pruner.py --replace "$!/usr/bin/python2.7" "#!${python27}/bin/python"
++      substituteInPlace tools/j2objc/j2objc_header_map.py --replace "$!/usr/bin/python2.7" "#!${python3.interpreter}"
++      substituteInPlace tools/j2objc/j2objc_wrapper.py --replace "$!/usr/bin/python2.7" "#!${python3.interpreter}"
++      substituteInPlace tools/objc/j2objc_dead_code_pruner.py --replace "$!/usr/bin/python2.7" "#!${python3.interpreter}"
+ 
+       # md5sum is part of coreutils
+       sed -i 's|/sbin/md5|md5sum|g' \
+@@ -424,8 +422,6 @@ stdenv.mkDerivation rec {
+       grep -rlZ /bin src/main/java/com/google/devtools | while IFS="" read -r -d "" path; do
+         # If you add more replacements here, you must change the grep above!
+         # Only files containing /bin are taken into account.
+-        # We default to python3 where possible. See also `postFixup` where
+-        # python3 is added to $out/nix-support
+         substituteInPlace "$path" \
+           --replace /bin/bash ${customBash}/bin/bash \
+           --replace "/usr/bin/env bash" ${customBash}/bin/bash \
+@@ -616,10 +612,6 @@ stdenv.mkDerivation rec {
+     echo "${customBash} ${defaultShellPath}" >> $out/nix-support/depends
+     # The templates get tar’d up into a .jar,
+     # so nix can’t detect python is needed in the runtime closure
+-    # Some of the scripts explicitly depend on Python 2.7. Otherwise, we
+-    # default to using python3. Therefore, both python27 and python3 are
+-    # runtime dependencies.
+-    echo "${python27}" >> $out/nix-support/depends
+     echo "${python3}" >> $out/nix-support/depends
+     # The string literal specifying the path to the bazel-rc file is sometimes
+     # stored non-contiguously in the binary due to gcc optimisations, which leads
