@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] apache-airflow: 2.4.1 -> 2.4.3
-Date: Fri, 25 Nov 2022 08:25:02 +0000
-Message-ID: <202747.merged.1669364702@nixpkgs.nixlore.dev>
-In-Reply-To: <202747@nixpkgs.nixlore.dev>
-References: <202747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gringo: remove at 4.5.4
+Date: Fri, 25 Nov 2022 08:27:19 +0000
+Message-ID: <202792.c1327151557@nixpkgs.nixlore.dev>
+In-Reply-To: <202792@nixpkgs.nixlore.dev>
+References: <202792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202747
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202792#issuecomment-1327151557
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as d0be4fcade547082965f81da8da333e55c65fd29.
+> What’s the point of providing an alias? Users can readily use the `clingo` attribute (which has been around for a while).
+
+Some people might not know where to find the gringo binary. Anyway, if we don't have an alias then the appropriate `throw` should be added to `top-level/aliases.nix`.
