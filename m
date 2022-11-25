@@ -1,13 +1,13 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/security/wrappers: fix for #98863
-Date: Fri, 25 Nov 2022 16:21:16 +0000
-Message-ID: <201536.rc1032585968@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 16:23:30 +0000
+Message-ID: <201536.rc1032587153@nixpkgs.nixlore.dev>
 In-Reply-To: <201536.rc1027145147@nixpkgs.nixlore.dev>
 References: <201536@nixpkgs.nixlore.dev> <201536.rc1027145147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201536#discussion_r1032585968
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201536#discussion_r1032587153
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        free(self_path);
 > +    if (make_caps_ambient(exe_fd) != 0) {
 
-> If we consider things like SGID + setcap and having one but not the other applied confuses the wrapped executable, we should also fail on setuid/setgid failure, no?
-
-No. There is no way to partially setgid (or to setuid-but-not-setgid or v.v.). In contrast that's very much not obvious with capabilities.
-
-E:
-
-> It just looks like the same invariants are enforced on execve and on changing the capability sets, but I did not look carefully so I definitely missed something (the question is whether it makes any difference).
-
-I assume you mean execve of a binary with filecaps. If so, then even the interface is different (according to docs): there is supposedly no effective capset on files, but only a single effective bit that applies to all caps.
+There is no way to «partially setgid», but setcap-without-setgid might still be a partial application of intended security context.
