@@ -1,59 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python310Packages.faraday-plugins: set version
-Date: Fri, 25 Nov 2022 10:31:08 +0000
-Message-ID: <202823.patch.c11824f64494@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] faraday-agent-dispatcher: 2.3.0 -> 2.4.0
+Date: Fri, 25 Nov 2022 10:31:09 +0000
+Message-ID: <202823.patch.41189f1178e4@nixpkgs.nixlore.dev>
 In-Reply-To: <202823@nixpkgs.nixlore.dev>
 References: <202823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202823/commits/c11824f64494caa38e6b2d07a92375b996ae4e15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202823/commits/41189f1178e4c21acc244c723b8d31df7e448eb3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/infobyte/faraday_agent_dispatcher/releases/tag/2.4.0
 ---
- .../python-modules/faraday-plugins/default.nix           | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/tools/security/faraday-agent-dispatcher/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/faraday-plugins/default.nix b/pkgs/development/python-modules/faraday-plugins/default.nix
-index bbcd6d600d6c..86d53b20c517 100644
---- a/pkgs/development/python-modules/faraday-plugins/default.nix
-+++ b/pkgs/development/python-modules/faraday-plugins/default.nix
-@@ -8,6 +8,7 @@
- , lxml
- , pytestCheckHook
- , python-dateutil
-+, pythonOlder
- , pytz
- , requests
- , simplejson
-@@ -19,6 +20,8 @@ buildPythonPackage rec {
-   version = "1.8.0";
+diff --git a/pkgs/tools/security/faraday-agent-dispatcher/default.nix b/pkgs/tools/security/faraday-agent-dispatcher/default.nix
+index 85c4a0e48aaf..7b571380b319 100644
+--- a/pkgs/tools/security/faraday-agent-dispatcher/default.nix
++++ b/pkgs/tools/security/faraday-agent-dispatcher/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "faraday-agent-dispatcher";
+-  version = "2.3.0";
++  version = "2.4.0";
    format = "setuptools";
  
-+  disabled = pythonOlder "3.7";
-+
    src = fetchFromGitHub {
      owner = "infobyte";
-     repo = "faraday_plugins";
-@@ -26,6 +29,11 @@ buildPythonPackage rec {
-     hash = "sha256-KAfy2AQWZYFT/+rX8dNe8aWTFI0kkGg5IaSHhwYGk3A=";
+     repo = "faraday_agent_dispatcher";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-lsSpD3XJ6Yw9viRCRB7zhl/KTC6Nwle2vnZ9xWr4Ujo=";
++    hash = "sha256-gZXA+2zW25Dl8JmBgg7APZt6ZdpFOEFZXAkiZ+tn/4g=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "version=version," "version='${version}',"
-+  '';
-+
-   propagatedBuildInputs = [
-     beautifulsoup4
-     click
-@@ -64,6 +72,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Security tools report parsers for Faraday";
-     homepage = "https://github.com/infobyte/faraday_plugins";
-+    changelog = "https://github.com/infobyte/faraday_plugins/releases/tag/${version}";
-     license = with licenses; [ gpl3Only ];
-     maintainers = with maintainers; [ fab ];
-   };
+   nativeBuildInputs = with python3.pkgs; [
+@@ -25,6 +25,7 @@ python3.pkgs.buildPythonApplication rec {
+     faraday-agent-parameters-types
+     faraday-plugins
+     itsdangerous
++    psutil
+     python-gvm
+     python-owasp-zap-v2-4
+     pyyaml
