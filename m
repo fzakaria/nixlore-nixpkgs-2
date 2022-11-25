@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dguenther" <dguenther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Fri, 25 Nov 2022 14:39:44 +0000
-Message-ID: <202015.rc1032515133@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1032356232@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1032356232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvscode-server: 1.69.2 -> 1.73.1
+Date: Fri, 25 Nov 2022 15:26:26 +0000
+Message-ID: <201715.c1327627148@nixpkgs.nixlore.dev>
+In-Reply-To: <201715@nixpkgs.nixlore.dev>
+References: <201715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032515133
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201715#issuecomment-1327627148
+X-GitHub-Login: dguenther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-> @@ -178,8 +194,13 @@ stdenv.mkDerivation rec {
-> [...]
->    # https://bugreports.qt.io/browse/QTBUG-97568
-> +  # https://gitlab.kitware.com/cmake/cmake/-/issues/23251
->    postPatch = ''
->      substituteInPlace src/corelib/CMakeLists.txt --replace /bin/ls ${coreutils}/bin/ls
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace "qt_internal_check_if_path_has_symlinks(" "#"
-> +    substituteInPlace cmake/QtAutoDetect.cmake \
-> +      --replace "/usr/bin/xcrun --sdk" "echo ${stdenv.targetPlatform.darwinSdkVersion} #"
+The `remove-node-download.patch` file skips the download of the Node executable that's packaged with the transpiled output -- this issue stems from `node-gyp` downloading Node headers for the purpose of compiling native code.
 
-Done. Untested on x86_64-darwin though.
+The patch in my comment directs node-gyp to the location of the headers on Mac as well as Linux. I suspect this issue is related, since it did work at some point: https://github.com/NixOS/nixpkgs/issues/195404
+
+I'm also not certain whether OfBorg builds with `--pure`, without which the CI should build. Regardless, I'll leave an approve on this since I don't think it should be related to the version bump.
