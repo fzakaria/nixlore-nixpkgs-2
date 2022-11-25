@@ -1,43 +1,45 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "Matt Layher" <mdlayher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-keylight-exporter: 0.1.1 -> 0.2.0
-Date: Fri, 25 Nov 2022 13:12:21 +0000
-Message-ID: <202850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-keylight-exporter: 0.1.1 -> 0.2.0
+Date: Fri, 25 Nov 2022 13:12:22 +0000
+Message-ID: <202850.patch.9a1edefd4528@nixpkgs.nixlore.dev>
+In-Reply-To: <202850@nixpkgs.nixlore.dev>
+References: <202850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202850/commits/9a1edefd4528b32fa1a3785f6be4167ec7bb769a
 X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matt Layher <mdlayher@gmail.com>
-
-###### Description of changes
-
-Mostly dependency updates, fix darwin build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202850
-base-commit: cdcd41104a3eee16aad805dda72f374d85048e86
+ pkgs/servers/monitoring/prometheus/keylight-exporter.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/keylight-exporter.nix b/pkgs/servers/monitoring/prometheus/keylight-exporter.nix
+index a551e55b2168..5abc241109b2 100644
+--- a/pkgs/servers/monitoring/prometheus/keylight-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/keylight-exporter.nix
+@@ -2,18 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "keylight-exporter";
+-  version = "0.1.1";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mdlayher";
+     repo = "keylight_exporter";
+     rev = "v${version}";
+-    sha256 = "141npawcnxj3sz2xqsnyf06r4x1azk3g55941i8gjr7pwcla34r7";
++    sha256 = "sha256-yI1mmEb5SP2lbP37CpPxYITJL/nvd/mIwxB0RIQRe4I=";
+   };
+ 
+-  vendorSha256 = "0w065ls8dp687jmps4xdffcarss1wyls14dngr43g58xjw6519gb";
+-
+-  doCheck = false;
++  vendorSha256 = "sha256-0QSsGgokErRNIHQIjZQn5t1dvc306uZck8uLSgjcrck=";
+ 
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) keylight; };
+ 
