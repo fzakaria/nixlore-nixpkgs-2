@@ -1,27 +1,29 @@
 From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] kodi: addon updates
-Date: Fri, 25 Nov 2022 21:09:38 +0000
-Message-ID: <201836.rc1032686903@nixpkgs.nixlore.dev>
-In-Reply-To: <201836.patch.e074b1c7d740@nixpkgs.nixlore.dev>
-References: <201836@nixpkgs.nixlore.dev> <201836.patch.e074b1c7d740@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 21:13:24 +0000
+Message-ID: <201836.rc1032687742@nixpkgs.nixlore.dev>
+In-Reply-To: <201836.patch.557c527b43b2@nixpkgs.nixlore.dev>
+References: <201836@nixpkgs.nixlore.dev> <201836.patch.557c527b43b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201836#discussion_r1032686903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201836#discussion_r1032687742
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/addons/jellyfin/default.nix b/pkgs/applications/video/kodi/addons/jellyfin/default.nix
-> @@ -5,13 +5,13 @@ in
-> [...]
-> +  version = "0.7.9";
->  
->    src = fetchFromGitHub {
->      owner = "jellyfin";
->      repo = "jellyfin-kodi";
->      rev = "v${version}";
-> -    sha256 = "06glhnpayldficvvhlkbxg7zizl2wqms66fnc3p63nm3y7mqa9dd";
-> +    sha256 = "sha256-tXwVk9nRm5ZgLpNEWr28dV5Pf52UEPV4ZAG5LPz/IXA=";
+> diff --git a/pkgs/applications/video/kodi/addons/joystick/default.nix b/pkgs/applications/video/kodi/addons/joystick/default.nix
+> @@ -2,13 +2,13 @@
+>  buildKodiBinaryAddon rec {
+>    pname = namespace;
+>    namespace = "peripheral.joystick";
 
-installs fine, not tested anything past login
+not sure how to install this one, tried this but complains about package not found:
+```
+(pkgs.kodi.passthru.withPackages (kodiPkgs: with kodiPkgs; [
+      peripheral.joystick
+    ]))
+```
+
+Edit: figured it out, I was supposed to omit "peripheral." prefix.
+It installs fine afterwards.
