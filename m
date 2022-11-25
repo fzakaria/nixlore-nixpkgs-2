@@ -1,46 +1,113 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "sandydoo" <hey@sandydoo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/rosetta: init module
-Date: Fri, 25 Nov 2022 12:47:44 +0000
-Message-ID: <202847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/rosetta: init module
+Date: Fri, 25 Nov 2022 12:47:45 +0000
+Message-ID: <202847.patch.624ebdc10d47@nixpkgs.nixlore.dev>
+In-Reply-To: <202847@nixpkgs.nixlore.dev>
+References: <202847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202847/commits/624ebdc10d479d0aecc63c9963b7652742abd69d
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds a `virtualisation.rosetta` module to run `x86_64` binaries through Rosetta inside NixOS guests on
-Apple silicon. This feature works with UTM out of the box.
-
-Created at Ocean Sprint 2022/2.
-
-Many thanks to @roberth, @arianvp, and @flokli.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Run x86_64 binaries through Rosetta inside NixOS guests running on
+Apple silicon.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202847
-base-commit: 8001336320fba24158a0474e574e5ede1543a6ba
+ nixos/modules/module-list.nix            |  1 +
+ nixos/modules/virtualisation/rosetta.nix | 73 ++++++++++++++++++++++++
+ 2 files changed, 74 insertions(+)
+ create mode 100644 nixos/modules/virtualisation/rosetta.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bc5f6f1d76cd..215e001c2ec1 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1329,6 +1329,7 @@
+   ./virtualisation/parallels-guest.nix
+   ./virtualisation/podman/default.nix
+   ./virtualisation/qemu-guest-agent.nix
++  ./virtualisation/rosetta.nix
+   ./virtualisation/spice-usb-redirection.nix
+   ./virtualisation/virtualbox-guest.nix
+   ./virtualisation/virtualbox-host.nix
+diff --git a/nixos/modules/virtualisation/rosetta.nix b/nixos/modules/virtualisation/rosetta.nix
+new file mode 100644
+index 000000000000..109b114d649c
+--- /dev/null
++++ b/nixos/modules/virtualisation/rosetta.nix
+@@ -0,0 +1,73 @@
++{ config, lib, pkgs, ... }:
++
++let
++  cfg = config.virtualisation.rosetta;
++  inherit (lib) types;
++in
++{
++  options = {
++    virtualisation.rosetta.enable = lib.mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Whether to enable [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) support.
++
++        This feature requires the system to be a virtualised guest on an Apple silicon host.
++
++        The default settings are suitable for the [UTM](https://docs.getutm.app/) virtualisation [package](https://search.nixos.org/packages?channel=unstable&show=utm&from=0&size=1&sort=relevance&type=packages&query=utm).
++        Make sure to select 'Apple Virtualization' as the virtualisation engine and then tick the 'Enable Rosetta' option.
++      '';
++    };
++
++    virtualisation.rosetta.mountPoint = lib.mkOption {
++      type = types.str;
++      default = "/run/rosetta";
++      internal = true;
++      description = lib.mdDoc ''
++        The mount point for the Rosetta runtime inside the guest system.
++
++        The proprietary runtime is exposed through a VirtioFS directory share and then mounted at this directory.
++      '';
++    };
++
++    virtualisation.rosetta.mountTag = lib.mkOption {
++      type = types.str;
++      default = "rosetta";
++      description = lib.mdDoc ''
++        The VirtioFS mount tag for the Rosetta runtime, exposed by the host's virtualisation software.
++
++        If supported, your virtualisation software should provide instructions on how register the Rosetta runtime inside Linux guests.
++        These instructions should mention the name of the mount tag used for the VirtioFS directory share that contains the Rosetta runtime.
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = pkgs.stdenv.hostPlatform.isAarch64;
++        message = "Rosetta is only supported on aarch64 systems";
++      }
++    ];
++
++    fileSystems."${cfg.mountPoint}" =  {
++      device = cfg.mountTag;
++      fsType = "virtiofs";
++    };
++
++    boot.binfmt.registrations.rosetta = {
++      interpreter = "${cfg.mountPoint}/rosetta";
++
++      # The required flags for binfmt are documented by Apple:
++      # https://developer.apple.com/documentation/virtualization/running_intel_binaries_in_linux_vms_with_rosetta
++      magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x3e\x00'';
++      mask = ''\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
++      fixBinary = true;
++      matchCredentials = true;
++      preserveArgvZero = false;
++
++      # Remove the shell wrapper and call the runtime directly
++      wrapInterpreterInShell = false;
++    };
++  };
++}
