@@ -1,26 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Fri, 25 Nov 2022 14:29:20 +0000
-Message-ID: <202015.rc1032506733@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1032145418@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1032145418@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 14:29:39 +0000
+Message-ID: <202015.rc1032506998@nixpkgs.nixlore.dev>
+In-Reply-To: <202015.rc1027743948@nixpkgs.nixlore.dev>
+References: <202015@nixpkgs.nixlore.dev> <202015.rc1027743948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032506733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032506998
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-> @@ -178,8 +194,13 @@ stdenv.mkDerivation rec {
->    inherit patches;
->  
->    # https://bugreports.qt.io/browse/QTBUG-97568
-> +  # https://gitlab.kitware.com/cmake/cmake/-/issues/23251
->    postPatch = ''
->      substituteInPlace src/corelib/CMakeLists.txt --replace /bin/ls ${coreutils}/bin/ls
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace "qt_internal_check_if_path_has_symlinks(" "#"
+> @@ -197,14 +216,22 @@ stdenv.mkDerivation rec {
+> [...]
+> -    "-DQT_FEATURE_vulkan=ON"
+>      "-DQT_FEATURE_openssl_linked=ON"
+> +  ] ++ lib.optionals (!stdenv.isDarwin) [
+> +    "-DQT_FEATURE_sctp=ON"
+> +    "-DQT_FEATURE_journald=ON"
+> +    "-DQT_FEATURE_vulkan=ON"
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    "-DFEATURE_framework=OFF"
 
-Fetchpatching from Homebrew now.
+Done.
