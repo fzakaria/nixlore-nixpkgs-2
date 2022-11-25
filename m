@@ -1,34 +1,86 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] php81: 8.1.12 -> 8.1.13
-Date: Fri, 25 Nov 2022 08:18:51 +0000
-Message-ID: <202799.patch.a8b76c097a55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] php82: 8.2.0rc6 -> 8.2.0rc7
+Date: Fri, 25 Nov 2022 08:18:52 +0000
+Message-ID: <202799.patch.aa634993cd03@nixpkgs.nixlore.dev>
 In-Reply-To: <202799@nixpkgs.nixlore.dev>
 References: <202799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202799/commits/a8b76c097a55333e598fb61ccfbf8278136024ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202799/commits/aa634993cd03aff6c07f2d48d91f6b3ce97a1965
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.php.net/ChangeLog-8.php#8.1.13
+News: https://github.com/php/php-src/blob/php-8.2.0RC7/NEWS
 ---
- pkgs/development/interpreters/php/8.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../from_md/release-notes/rl-2211.section.xml      |  2 +-
+ nixos/doc/manual/release-notes/rl-2211.section.md  | 14 +++++++-------
+ pkgs/development/interpreters/php/8.2.nix          |  4 ++--
+ 3 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index 4b98f318062a..dc1b8c8581ef 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
-@@ -2,8 +2,8 @@
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index e4ed65984e67..2a58ac41161d 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -141,7 +141,7 @@
+       </listitem>
+       <listitem>
+         <para>
+-          PHP 8.2.0 RC 6 is available.
++          PHP 8.2.0 RC 7 is available.
+         </para>
+       </listitem>
+       <listitem>
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 14a1de27e951..b46c46aaa5bb 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -57,7 +57,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+   `mod_php` usage we still enable `ZTS` (Zend Thread Safe). This has been a
+   common practice for a long time in other distributions.
+ 
+-- PHP 8.2.0 RC 6 is available.
++- PHP 8.2.0 RC 7 is available.
+ 
+ - `protonup` has been aliased to and replaced by `protonup-ng` due to upstream not maintaining it.
+ 
+@@ -482,12 +482,12 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+ 
+ - Add udev rules for the Teensy family of microcontrollers.
+ 
+-- The Qt QML disk cache is now disabled by default. This fixes a 
+-  long-standing issue where updating Qt/KDE apps would sometimes cause 
+-  them to crash or behave strangely without explanation. Those concerned 
+-  about the small (~10%) performance hit to application startup can 
+-  re-enable the cache (and expose themselves to gremlins) by setting the 
+-  envrionment variable `QML_FORCE_DISK_CACHE` to `1` using e.g. the 
++- The Qt QML disk cache is now disabled by default. This fixes a
++  long-standing issue where updating Qt/KDE apps would sometimes cause
++  them to crash or behave strangely without explanation. Those concerned
++  about the small (~10%) performance hit to application startup can
++  re-enable the cache (and expose themselves to gremlins) by setting the
++  envrionment variable `QML_FORCE_DISK_CACHE` to `1` using e.g. the
+   `environment.sessionVariables` NixOS option.
+ 
+ - systemd-oomd is enabled by default. Depending on which systemd units have
+diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
+index 72816da1d4b1..6ea49852a40e 100644
+--- a/pkgs/development/interpreters/php/8.2.nix
++++ b/pkgs/development/interpreters/php/8.2.nix
+@@ -1,13 +1,13 @@
+ { callPackage, lib, stdenv, fetchurl, ... }@_args:
  
  let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.1.12";
--    hash = "sha256-+H1z6Rf6z3jee83lP8L6pNTb4Eh6lAbhq2jIro8z6wM=";
-+    version = "8.1.13";
-+    hash = "sha256-k/z9+qo9CUoP2xjOCNIPINUm7j8HoUaoqOyCzgCyN8o=";
-   });
+-  hash = "sha256-sbT8sIwle3OugXxqLZO3jKXlrOQsX1iH7WRH8G+nv8Y=";
++  hash = "sha256-MSBENMUl+F5k9manZvYjRDY3YWsYToZSQU9hmhJ8Xvc=";
  
- in
+   base = callPackage ./generic.nix (_args // {
+     version = "8.2.0";
+     phpAttrsOverrides = attrs: attrs // {
+       src = fetchurl {
+-        url = "https://downloads.php.net/~sergey/php-8.2.0RC6.tar.xz";
++        url = "https://downloads.php.net/~pierrick/php-8.2.0RC7.tar.xz";
+         inherit hash;
+       };
+     };
