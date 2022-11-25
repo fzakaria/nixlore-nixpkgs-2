@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.11] gobject-introspection: use overrideAttrs in the wrapper
-Date: Fri, 25 Nov 2022 19:41:54 +0000
-Message-ID: <202880.merged.1669405314@nixpkgs.nixlore.dev>
-In-Reply-To: <202880@nixpkgs.nixlore.dev>
-References: <202880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.0.433 -> 0.0.435
+Date: Fri, 25 Nov 2022 19:42:29 +0000
+Message-ID: <202853.r1194735067@nixpkgs.nixlore.dev>
+In-Reply-To: <202853@nixpkgs.nixlore.dev>
+References: <202853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202880
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202853#pullrequestreview-1194735067
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.11 as 6141aa884d4937c7431bdb4cf608cbc7dd8d84de.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
