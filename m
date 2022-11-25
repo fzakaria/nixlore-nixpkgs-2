@@ -1,56 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] comma: use nix from environment
-Date: Fri, 25 Nov 2022 16:49:00 +0000
-Message-ID: <202878.patch.c783530ecf0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] comma: add marsam to maintainers
+Date: Fri, 25 Nov 2022 16:49:01 +0000
+Message-ID: <202878.patch.9eb4186cbc82@nixpkgs.nixlore.dev>
 In-Reply-To: <202878@nixpkgs.nixlore.dev>
 References: <202878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202878/commits/c783530ecf0a3fbeaed71a83facd66629bdc5068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202878/commits/9eb4186cbc824d996a13f043fe3fe13bd5b051a5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ef34b5ae875a9bbb81bb6e1f12703b7d20fca22)
+(cherry picked from commit 8183079716e67518a8fc62f701f280924374bf67)
 ---
- pkgs/tools/package-management/comma/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/tools/package-management/comma/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/package-management/comma/default.nix b/pkgs/tools/package-management/comma/default.nix
-index 604c7fbd89b6..1e8bd0afd327 100644
+index 1e8bd0afd327..d46db680c88f 100644
 --- a/pkgs/tools/package-management/comma/default.nix
 +++ b/pkgs/tools/package-management/comma/default.nix
-@@ -2,9 +2,8 @@
- , fetchFromGitHub
- , fzy
- , lib
--, makeWrapper
--, nix
--, nix-index
-+, makeBinaryWrapper
-+, nix-index-unwrapped
- , rustPlatform
- , testers
- }:
-@@ -22,11 +21,11 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-/1b3GF0flhvejZ3C/yOzRGl50sWR4IxprwRoMUYEvm8=";
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeBinaryWrapper ];
- 
-   postInstall = ''
-     wrapProgram $out/bin/comma \
--      --prefix PATH : ${lib.makeBinPath [ nix fzy nix-index ]}
-+      --prefix PATH : ${lib.makeBinPath [ fzy nix-index-unwrapped ]}
-     ln -s $out/bin/comma $out/bin/,
-   '';
- 
-@@ -39,6 +38,5 @@ rustPlatform.buildRustPackage rec {
+@@ -37,6 +37,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/nix-community/comma";
      description = "Runs programs without installing them";
      license = licenses.mit;
-     maintainers = with maintainers; [ Enzime artturin ];
--    platforms = platforms.all;
+-    maintainers = with maintainers; [ Enzime artturin ];
++    maintainers = with maintainers; [ Enzime artturin marsam ];
    };
  }
