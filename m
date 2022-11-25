@@ -1,15 +1,15 @@
-From: "shadaj" <shadaj@users.noreply.github.com>
+From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.69.2 -> 1.73.1
-Date: Fri, 25 Nov 2022 19:50:02 +0000
-Message-ID: <201715.c1327839362@nixpkgs.nixlore.dev>
-In-Reply-To: <201715@nixpkgs.nixlore.dev>
-References: <201715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
+Date: Fri, 25 Nov 2022 19:59:09 +0000
+Message-ID: <202022.c1327845078@nixpkgs.nixlore.dev>
+In-Reply-To: <202022@nixpkgs.nixlore.dev>
+References: <202022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201715#issuecomment-1327839362
-X-GitHub-Login: shadaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1327845078
+X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooh that makes sense, misread your patch. I'll update to include it shortly!
+@sternenseemann `base` bound was bumped on Hackage via a revision. For low-maintenance packages GitHub version may not catch for quite a while. Is Hackage version bump not enough?
