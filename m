@@ -1,41 +1,39 @@
-From: "ziguana" <git@ziguana.dev>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.torch: 1.12.1 -> 1.13.0
-Date: Fri, 25 Nov 2022 03:55:27 +0000
-Message-ID: <202769.patch.db152526571d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.torchvision: 0.13.1 -> 0.14.0
+Date: Fri, 25 Nov 2022 03:55:28 +0000
+Message-ID: <202769.patch.05a8ff099f34@nixpkgs.nixlore.dev>
 In-Reply-To: <202769@nixpkgs.nixlore.dev>
 References: <202769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202769/commits/db152526571d9e12c7789b9abb774e87847ebc34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202769/commits/05a8ff099f34fe774fab8d49ac95b257dc4f9772
 X-GitHub-Login: Jingles52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pytorch/pytorch/releases/tag/v1.13.0
+https://github.com/pytorch/vision/releases/tag/v0.14.0
 ---
- pkgs/development/python-modules/torch/default.nix | 4 ++--
+ pkgs/development/python-modules/torchvision/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index 2c619f46ac37..887738f2c5ff 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -124,7 +124,7 @@ let
+diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
+index c44413ba4948..223ef3f1d861 100644
+--- a/pkgs/development/python-modules/torchvision/default.nix
++++ b/pkgs/development/python-modules/torchvision/default.nix
+@@ -24,13 +24,13 @@ let
+   cudaArchStr = lib.optionalString cudaSupport lib.strings.concatStringsSep ";" torch.cudaArchList;
  in buildPythonPackage rec {
-   pname = "torch";
-   # Don't forget to update torch-bin to the same version.
--  version = "1.12.1";
-+  version = "1.13.0";
-   format = "setuptools";
+   pname = "torchvision";
+-  version = "0.13.1";
++  version = "0.14.0";
  
-   disabled = pythonOlder "3.7.0";
-@@ -140,7 +140,7 @@ in buildPythonPackage rec {
-     repo = "pytorch";
+   src = fetchFromGitHub {
+     owner = "pytorch";
+     repo = "vision";
      rev = "refs/tags/v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-8378BVOBFCRYRG1+yIYFSPKmb1rFOLgR+8pNZKt9NfI=";
-+    hash = "sha256-jlXd+9fYWePDevXRxsjtL4oEdTWirv1ObH0B4A6o6Q4=";
+-    hash = "sha256-QlUAFAG6zEDCDSXR5n2CznspU3fT0kbqySzofGLPgK4=";
++    hash = "sha256-uoy9okPvFH89FJPRRFseHQisw42mWCSuPNADoGa39fc=";
    };
  
-   patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+   nativeBuildInputs = [ libpng ninja which ]
