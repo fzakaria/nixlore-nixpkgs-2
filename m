@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses: use jdk17
-Date: Fri, 25 Nov 2022 18:18:07 +0000
-Message-ID: <202882.merged.1669400287@nixpkgs.nixlore.dev>
-In-Reply-To: <202882@nixpkgs.nixlore.dev>
-References: <202882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] python310Packages.pgpy: 0.5.4 -> 0.6.0
+Date: Fri, 25 Nov 2022 18:25:42 +0000
+Message-ID: <202761.merged.1669400742@nixpkgs.nixlore.dev>
+In-Reply-To: <202761@nixpkgs.nixlore.dev>
+References: <202761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202882
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202761
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6d06272a3a73e695bcd456f01e3952d2b0071ba.
+Merged into release-22.11 as 36d62df2a2b2d2f8b0568b65215f40dab5497471.
