@@ -1,59 +1,34 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] miniupnpc: use cmake for build
-Date: Fri, 25 Nov 2022 09:33:34 +0000
-Message-ID: <202815.patch.dade32b409eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitcoin: remove hardeningDisable for aarch64-darwin
+Date: Fri, 25 Nov 2022 09:33:35 +0000
+Message-ID: <202815.patch.610183429cfd@nixpkgs.nixlore.dev>
 In-Reply-To: <202815@nixpkgs.nixlore.dev>
 References: <202815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202815/commits/dade32b409ebb1ada3ca0f6f32b8aefd1260d42f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202815/commits/610183429cfd276c3de45b9720735a52d5df8882
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this fixes strange linking issues on darwin when any attempt to link
-with libminiupnpc ends with "Killed: 9"
+not required since dade32b409ebb1ada3ca0f6f32b8aefd1260d42f
 ---
- pkgs/tools/networking/miniupnpc/default.nix | 5 ++---
- pkgs/top-level/all-packages.nix             | 4 +---
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ pkgs/applications/blockchains/bitcoin/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/miniupnpc/default.nix b/pkgs/tools/networking/miniupnpc/default.nix
-index e3a97d1b4a6d..74406f2947da 100644
---- a/pkgs/tools/networking/miniupnpc/default.nix
-+++ b/pkgs/tools/networking/miniupnpc/default.nix
-@@ -1,8 +1,7 @@
- { lib
- , stdenv
- , fetchurl
--, which
--, cctools
-+, cmake
- }:
+diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
+index 04695b724511..4f0e8215f5e6 100644
+--- a/pkgs/applications/blockchains/bitcoin/default.nix
++++ b/pkgs/applications/blockchains/bitcoin/default.nix
+@@ -72,10 +72,6 @@ stdenv.mkDerivation rec {
+     "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
+   ];
  
- stdenv.mkDerivation rec {
-@@ -14,7 +13,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0jrc84lkc7xb53rb8dbswxrxj21ndj1iiclmk3r9wkp6xm55w6j8";
-   };
+-  # fix "Killed: 9  test/test_bitcoin"
+-  # https://github.com/NixOS/nixpkgs/issues/179474
+-  hardeningDisable = lib.optionals (stdenv.isAarch64 && stdenv.isDarwin) [ "fortify" "stackprotector" ];
+-
+   checkInputs = [ python3 ];
  
--  nativeBuildInputs = lib.optionals stdenv.isDarwin [ which cctools ];
-+  nativeBuildInputs = [ cmake ];
- 
-   patches = lib.optional stdenv.isFreeBSD ./freebsd.patch;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7ba6ca94e1f4..7949255efe61 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9318,9 +9318,7 @@ with pkgs;
- 
-   minissdpd = callPackage ../tools/networking/minissdpd { };
- 
--  miniupnpc = callPackage ../tools/networking/miniupnpc {
--    inherit (darwin) cctools;
--  };
-+  miniupnpc = callPackage ../tools/networking/miniupnpc { };
- 
-   miniupnpd = callPackage ../tools/networking/miniupnpd { };
- 
+   doCheck = true;
