@@ -1,41 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant.python.pkgs.arcam-fmj: fix tests
-Date: Fri, 25 Nov 2022 01:56:45 +0000
-Message-ID: <202759.patch.7258133d654c@nixpkgs.nixlore.dev>
-In-Reply-To: <202759@nixpkgs.nixlore.dev>
-References: <202759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qtwebengine: build using python3
+Date: Fri, 25 Nov 2022 01:59:52 +0000
+Message-ID: <202632.rc1031947232@nixpkgs.nixlore.dev>
+In-Reply-To: <202632.rc1031363019@nixpkgs.nixlore.dev>
+References: <202632@nixpkgs.nixlore.dev> <202632.rc1031363019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202759/commits/7258133d654c0e9b3151e298154b999b167642e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202632#discussion_r1031947232
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable the ones that are incompatible with home-assistant's version of
-pytest-aiohttp.
----
- pkgs/servers/home-assistant/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+> @@ -56,6 +57,9 @@ qtModule {
+>        # TODO: be more precise
+>        patchShebangs .
+>      )
+> +  '' + lib.optionalString (!isNull catapult) ''
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 6e8dbf7e7dbd..299be96bae04 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -41,6 +41,16 @@ let
-         };
-       });
- 
-+      arcam-fmj = super.arcam-fmj.overridePythonAttrs (old: rec {
-+        disabledTestPaths = [
-+          # incompatible with pytest-aiohttp 0.3.0
-+          # see https://github.com/elupus/arcam_fmj/pull/12
-+          "tests/test_fake.py"
-+          "tests/test_standard.py"
-+          "tests/test_utils.py"
-+        ];
-+      });
-+
-       backoff = super.backoff.overridePythonAttrs (oldAttrs: rec {
-         version = "1.11.1";
-         src = fetchFromGitHub {
+I decided to just add a `postPatch` argument to the expression for qtwebengine. It's the most generic solution.
