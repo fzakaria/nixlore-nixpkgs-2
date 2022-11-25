@@ -1,104 +1,20 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/mastodon: update test
-Date: Fri, 25 Nov 2022 11:51:48 +0000
-Message-ID: <202839.patch.826ac974db45@nixpkgs.nixlore.dev>
-In-Reply-To: <202839@nixpkgs.nixlore.dev>
-References: <202839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nixos/hedgedoc: configuration -> settings in option's description
+Date: Fri, 25 Nov 2022 11:52:07 +0000
+Message-ID: <202840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202839/commits/826ac974db45a57d3d257e389b38bcaecf4f911d
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202840
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/web-apps/mastodon.nix | 30 ++++++++++++------------------
- 1 file changed, 12 insertions(+), 18 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #202816.
 
-diff --git a/nixos/tests/web-apps/mastodon.nix b/nixos/tests/web-apps/mastodon.nix
-index 528246a684a2..d3d53dc31946 100644
---- a/nixos/tests/web-apps/mastodon.nix
-+++ b/nixos/tests/web-apps/mastodon.nix
-@@ -7,7 +7,7 @@ let
-   '';
- 
-   hosts = ''
--    192.168.2.11 mastodon.local
-+    192.168.2.101 mastodon.local
-   '';
- 
- in
-@@ -23,7 +23,7 @@ in
-       networking = {
-         interfaces.eth1 = {
-           ipv4.addresses = [
--            { address = "192.168.2.11"; prefixLength = 24; }
-+            { address = "192.168.2.101"; prefixLength = 24; }
-           ];
-         };
-         extraHosts = hosts;
-@@ -45,16 +45,6 @@ in
-         configureNginx = true;
-         localDomain = "mastodon.local";
-         enableUnixSocket = false;
--        redis = {
--          createLocally = true;
--          host = "127.0.0.1";
--          port = 31637;
--        };
--        database = {
--          createLocally = true;
--          host = "/run/postgresql";
--          port = 5432;
--        };
-         smtp = {
-           createLocally = false;
-           fromAddress = "mastodon@mastodon.local";
-@@ -78,7 +68,7 @@ in
-       networking = {
-         interfaces.eth1 = {
-           ipv4.addresses = [
--            { address = "192.168.2.12"; prefixLength = 24; }
-+            { address = "192.168.2.102"; prefixLength = 24; }
-           ];
-         };
-         extraHosts = hosts;
-@@ -93,9 +83,6 @@ in
-   testScript = ''
-     start_all()
- 
--    # Check that mastodon-media-auto-remove is scheduled
--    server.succeed("systemctl status mastodon-media-auto-remove.timer")
--
-     server.wait_for_unit("nginx.service")
-     server.wait_for_unit("redis-mastodon.service")
-     server.wait_for_unit("postgresql.service")
-@@ -105,10 +92,17 @@ in
-     server.wait_for_open_port(55000)
-     server.wait_for_open_port(55001)
- 
-+    # Check that mastodon-media-auto-remove is scheduled
-+    server.succeed("systemctl status mastodon-media-auto-remove.timer")
-+
-     # Check Mastodon version from remote client
-     client.succeed("curl --fail https://mastodon.local/api/v1/instance | jq -r '.version' | grep '${pkgs.mastodon.version}'")
- 
--    # Check using admin CLI
-+    # Check access from remote client
-+    client.succeed("curl --fail https://mastodon.local/about | grep 'Mastodon hosted on mastodon.local'")
-+    client.succeed("curl --fail $(curl https://mastodon.local/api/v1/instance 2> /dev/null | jq -r .thumbnail) --output /dev/null")
-+
-+    # Simple check tootctl commands
-     # Check Mastodon version
-     server.succeed("su - mastodon -s /bin/sh -c 'mastodon-env tootctl version' | grep '${pkgs.mastodon.version}'")
- 
-@@ -125,7 +119,7 @@ in
-     # Manage IP access
-     server.succeed("su - mastodon -s /bin/sh -c 'mastodon-env tootctl ip_blocks add 192.168.0.0/16 --severity=no_access'")
-     server.succeed("su - mastodon -s /bin/sh -c 'mastodon-env tootctl ip_blocks export' | grep '192.168.0.0/16'")
--    server.fail("su - mastodon -s /bin/sh -c 'mastodon-env tootctl p_blocks export' | grep '172.16.0.0/16'")
-+    server.fail("su - mastodon -s /bin/sh -c 'mastodon-env tootctl ip_blocks export' | grep '172.16.0.0/16'")
-     client.fail("curl --fail https://mastodon.local/about")
-     server.succeed("su - mastodon -s /bin/sh -c 'mastodon-env tootctl ip_blocks remove 192.168.0.0/16'")
-     client.succeed("curl --fail https://mastodon.local/about")
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202840
+base-commit: b08f7e08575a068fcd2e70a3d2486a6f370dc56c
