@@ -1,23 +1,23 @@
-From: "MatrixManAtYrService" <MatrixManAtYrService@users.noreply.github.com>
+From: "nanachi-gh" <nanachi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python311Packages.poetry has doctest failures
-Date: Fri, 25 Nov 2022 19:39:04 +0000
-Message-ID: <202732.c1327835095@nixpkgs.nixlore.dev>
-In-Reply-To: <202732@nixpkgs.nixlore.dev>
-References: <202732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gruvbox-dark-icons: fix icon theme name
+Date: Fri, 25 Nov 2022 19:39:41 +0000
+Message-ID: <202706.rc1032663431@nixpkgs.nixlore.dev>
+In-Reply-To: <202706.rc1031933034@nixpkgs.nixlore.dev>
+References: <202706@nixpkgs.nixlore.dev> <202706.rc1031933034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202732#issuecomment-1327835095
-X-GitHub-Login: MatrixManAtYrService
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202706#discussion_r1032663431
+X-GitHub-Login: nanachi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've found that I can work around this issue by replacing:
-```
-        pkgs.python311Packages.poetry
-```
-with
-```
-    pkgs.python311
-    pkgs.poetry
-```
+> diff --git a/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix b/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix
+> @@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
+>      homepage = "https://github.com/jmattheis/gruvbox-dark-gtk";
+>      license = licenses.gpl3Only;
+>      platforms = platforms.unix;
+> -    maintainers = [ maintainers.nomisiv ];
+> +    maintainers = with maintainers; [ nomisiv bigshaq9999 ];
+
+Removed myself from maintainers.
