@@ -1,27 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Fri, 25 Nov 2022 17:24:43 +0000
-Message-ID: <202015.rc1032618507@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1032137686@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1032137686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
+Date: Fri, 25 Nov 2022 17:26:13 +0000
+Message-ID: <202022.c1327735199@nixpkgs.nixlore.dev>
+In-Reply-To: <202022@nixpkgs.nixlore.dev>
+References: <202022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032618507
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1327735199
+X-GitHub-Login: ulysses4ever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-> @@ -1,34 +1,42 @@
-> [...]
-> +      name = repo;
-> +    })
-> +  ];
-> +
-> +  sourceRoot = pname;
-> +
-> +  postPatch = ''
-> +    sed -i '/MACOSX_BUNDLE/d' CMakeLists.txt
+@sternenseemann 
 
-Neat, that's a lot clearer IMO.
+> utf8-light is a real issue
+
+Hopefully, not anymore: there's a new maintainer (https://github.com/haskell-infra/hackage-trustees/issues/347#issuecomment-1327733545).
