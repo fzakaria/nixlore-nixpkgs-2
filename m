@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prefetch-npm-deps: fix hash stability
-Date: Fri, 25 Nov 2022 20:43:44 +0000
-Message-ID: <202599.merged.1669409024@nixpkgs.nixlore.dev>
-In-Reply-To: <202599@nixpkgs.nixlore.dev>
-References: <202599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] eclipses: use jdk17
+Date: Fri, 25 Nov 2022 20:43:45 +0000
+Message-ID: <202887.c1327875026@nixpkgs.nixlore.dev>
+In-Reply-To: <202887@nixpkgs.nixlore.dev>
+References: <202887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202599
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202887#issuecomment-1327875026
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d04740c3aae326531c451c071e093922cfdeb26b.
+Result of `nixpkgs-review pr 202887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- eclipses.eclipse-committers
+- eclipses.eclipse-cpp
+- eclipses.eclipse-java
+- eclipses.eclipse-jee
+- eclipses.eclipse-modeling
+- eclipses.eclipse-platform
+- eclipses.eclipse-rcp
+- eclipses.eclipse-sdk
