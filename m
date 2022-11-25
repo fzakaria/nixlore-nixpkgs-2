@@ -1,25 +1,17 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] J: fixing init script
-Date: Fri, 25 Nov 2022 20:23:39 +0000
-Message-ID: <202870.rc1032675218@nixpkgs.nixlore.dev>
-In-Reply-To: <202870.rc1032653885@nixpkgs.nixlore.dev>
-References: <202870@nixpkgs.nixlore.dev> <202870.rc1032653885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lokalize: init at 22.12.3
+Date: Fri, 25 Nov 2022 20:27:00 +0000
+Message-ID: <202740.c1327867935@nixpkgs.nixlore.dev>
+In-Reply-To: <202740@nixpkgs.nixlore.dev>
+References: <202740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202870#discussion_r1032675218
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202740#issuecomment-1327867935
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/j/default.nix b/pkgs/development/interpreters/j/default.nix
-> @@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
->      bc
->    ];
->  
-> +  patches = [
-> +    ./fix-install-path.patch
-> +  ];
-> +
+When clicking `OpenDocument translate` i do get the error `Install package "translate-toolkit" and try again`.
 
-Done
+Some of the listed  [dependencies](https://invent.kde.org/sdk/lokalize/-/blob/master/PACKAGING) for this application are also missing. Does the Application need these dependencies?
