@@ -1,15 +1,19 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/mutable-users: Check no uid is reused
-Date: Wed, 23 Nov 2022 22:21:30 +0000
-Message-ID: <151010.closed.1669242090@nixpkgs.nixlore.dev>
-In-Reply-To: <151010@nixpkgs.nixlore.dev>
-References: <151010@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Electrum Personal Server
+Date: Fri, 25 Nov 2022 10:26:59 +0000
+Message-ID: <150927.c1327297965@nixpkgs.nixlore.dev>
+In-Reply-To: <150927@nixpkgs.nixlore.dev>
+References: <150927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151010
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150927#issuecomment-1327297965
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+You can use electrs and fulcrum - both packaged in Nixpkgs.
+
+Unless there is strong reason for using EPS, I prefer not to package yet another implementation.
+
+Closing. Feel free to reopen when you really really need EPS.
