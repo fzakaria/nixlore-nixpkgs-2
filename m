@@ -1,42 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] buildNpmPackage: forward pre/postPatch to fetchNpmDeps
-Date: Fri, 25 Nov 2022 20:53:02 +0000
-Message-ID: <202912.patch.80735a19be27@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] npmHooks.npmInstallHook: pass --no-save to prune
+Date: Fri, 25 Nov 2022 20:53:03 +0000
+Message-ID: <202912.patch.1ec4725e4f84@nixpkgs.nixlore.dev>
 In-Reply-To: <202912@nixpkgs.nixlore.dev>
 References: <202912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202912/commits/80735a19be277ca304114bb272cb2fca6d75e626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202912/commits/1ec4725e4f84144fdb73d0b021768a5d9f6d514f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4698fe1f970feffa8ad730d78a2f9dd972a432e8)
+(cherry picked from commit 713040028b9f1fe551a10b8d86abbe68f301e39f)
 ---
- pkgs/build-support/node/build-npm-package/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../node/build-npm-package/hooks/npm-install-hook.sh            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-index 5ab86996e56b..26cc678c571e 100644
---- a/pkgs/build-support/node/build-npm-package/default.nix
-+++ b/pkgs/build-support/node/build-npm-package/default.nix
-@@ -4,7 +4,9 @@
- , src ? null
- , srcs ? null
- , sourceRoot ? null
-+, prePatch ? ""
- , patches ? [ ]
-+, postPatch ? ""
- , nativeBuildInputs ? [ ]
- , buildInputs ? [ ]
-   # The output hash of the dependencies for this project.
-@@ -30,7 +32,7 @@
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+index c3983e289568..59ea2da993d8 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+@@ -27,7 +27,7 @@ npmInstallHook() {
+     local -r nodeModulesPath="$packageOut/node_modules"
  
- let
-   npmDeps = fetchNpmDeps {
--    inherit src srcs sourceRoot patches;
-+    inherit src srcs sourceRoot prePatch patches postPatch;
-     name = "${name}-npm-deps";
-     hash = npmDepsHash;
-   };
+     if [ ! -d "$nodeModulesPath" ]; then
+-        npm prune --omit dev $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
++        npm prune --omit dev --no-save $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
+         find node_modules -maxdepth 1 -type d -empty -delete
+ 
+         cp -r node_modules "$nodeModulesPath"
