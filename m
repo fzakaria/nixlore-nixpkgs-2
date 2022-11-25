@@ -1,35 +1,105 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add hacker1024
-Date: Fri, 25 Nov 2022 12:08:04 +0000
-Message-ID: <202844.patch.0021872ccb01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nvidia-system-monitor-qt: init at 1.5
+Date: Fri, 25 Nov 2022 12:08:05 +0000
+Message-ID: <202844.patch.bd98173dbb59@nixpkgs.nixlore.dev>
 In-Reply-To: <202844@nixpkgs.nixlore.dev>
 References: <202844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202844/commits/0021872ccb01df3fc9ec844c51c8e0553884147b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202844/commits/bd98173dbb591072cbdde12960c0e98f35e71d33
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../nvidia-system-monitor-qt/default.nix      | 66 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/tools/system/nvidia-system-monitor-qt/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 34aa81dfd375..d9e7122f661c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5346,6 +5346,12 @@
-       fingerprint = "F7D3 7890 228A 9074 40E1  FD48 46B9 228E 814A 2AAC";
-     }];
-   };
-+  hacker1024 = {
-+    name = "hacker1024";
-+    email = "hacker1024@users.sourceforge.net";
-+    github = "hacker1024";
-+    githubId = 20849728;
+diff --git a/pkgs/tools/system/nvidia-system-monitor-qt/default.nix b/pkgs/tools/system/nvidia-system-monitor-qt/default.nix
+new file mode 100644
+index 000000000000..e4e1868997be
+--- /dev/null
++++ b/pkgs/tools/system/nvidia-system-monitor-qt/default.nix
+@@ -0,0 +1,66 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, qtbase
++, wrapQtAppsHook
++, makeDesktopItem
++, copyDesktopItems
++}:
++
++let
++  # Based in desktop files from official packages:
++  # https://github.com/congard/nvidia-system-monitor-qt/tree/master/package
++  desktopItem = makeDesktopItem {
++    name = "nvidia-system-monitor-qt";
++    desktopName = "NVIDIA System Monitor";
++    icon = "qnvsm";
++    exec = "qnvsm";
++    categories = [
++      "System"
++      "Utility"
++      "Qt"
++    ];
 +  };
-   hagl = {
-     email = "harald@glie.be";
-     github = "hagl";
++in
++stdenv.mkDerivation rec {
++  pname = "nvidia-system-monitor-qt";
++  version = "1.5";
++
++  src = fetchFromGitHub {
++    owner = "congard";
++    repo = "nvidia-system-monitor-qt";
++    rev = "v${version}";
++    sha256 = "sha256-VDw5Wp/QFDV1zKF4yz0aR0Hox9KHXZmeAKzKLSlu8Ck=";
++  };
++
++  buildInputs = [ qtbase ];
++  nativeBuildInputs = [ cmake wrapQtAppsHook copyDesktopItems ];
++
++  cmakeFlags = [
++    "-DIconPath=${placeholder "out"}/share/icons/hicolor/512x512/apps/qnvsm.png"
++    "-DVersionPrefix=(Nixpkgs)"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 qnvsm $out/bin/qnvsm
++    install -Dm644 $src/icon.png $out/share/icons/hicolor/512x512/apps/qnvsm.png
++
++    runHook postInstall
++  '';
++
++  desktopItems = [ desktopItem ];
++
++  meta = rec {
++    description = "Task Manager for Linux for NVIDIA graphics cards";
++    homepage = "https://github.com/congard/nvidia-system-monitor-qt";
++    downloadPage = "${homepage}/releases";
++    changelog = "${downloadPage}/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hacker1024 ];
++    mainProgram = "qnvsm";
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ba6ca94e1f4..93fbd4beb3c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21614,6 +21614,8 @@ with pkgs;
+ 
+   nvidia-optical-flow-sdk = callPackage ../development/libraries/nvidia-optical-flow-sdk { };
+ 
++  nvidia-system-monitor-qt = libsForQt5.callPackage ../tools/system/nvidia-system-monitor-qt { };
++
+   nvitop = callPackage ../tools/system/nvitop { };
+ 
+   nvtop = callPackage ../tools/system/nvtop { };
