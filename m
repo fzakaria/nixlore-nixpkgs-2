@@ -1,46 +1,27 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 107.0.5304.110 -> 107.0.5304.122
-Date: Fri, 25 Nov 2022 15:37:26 +0000
-Message-ID: <202869.patch.9fa2f1bf3eb6@nixpkgs.nixlore.dev>
-In-Reply-To: <202869@nixpkgs.nixlore.dev>
-References: <202869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 4.3.1 -> 4.3.4
+Date: Fri, 25 Nov 2022 15:40:13 +0000
+Message-ID: <202859.r1194591405@nixpkgs.nixlore.dev>
+In-Reply-To: <202859@nixpkgs.nixlore.dev>
+References: <202859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202869/commits/9fa2f1bf3eb6e2561f9e776d8dc57e8afc0edc1d
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202859#pullrequestreview-1194591405
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 4fc987fac694..d04678ab931c 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,9 +45,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "107.0.5304.110",
--    "sha256": "1k7yjsb4i7m8i5mk018v7z25r4x1ypyprz4hnyrn7vk2983lhdfk",
--    "sha256bin64": "06rlxwbvp7rpw2rdpnjzl1cn7cr1rwlb20wz8r0cndjcjyzd3rjj",
-+    "version": "107.0.5304.122",
-+    "sha256": "0f2jdvlnp1s5ia01lnqk0ykqji2x4ab9g4kxk637n4csf0i1gj85",
-+    "sha256bin64": null,
-     "deps": {
-       "gn": {
-         "version": "2022-09-14",
-@@ -56,8 +56,8 @@
-         "sha256": "1c0dvpp4im1hf277bs5w7rgqxz3g2bax266i2g6smi3pl7a8jpnp"
-       },
-       "ungoogled-patches": {
--        "rev": "107.0.5304.110-1",
--        "sha256": "14z9qi9i9l7kjx7gf74lzs63bpxqyd3wbqqpsvzvqgr2v0cgqahx"
-+        "rev": "107.0.5304.122-1",
-+        "sha256": "109j5jvsbj9dylj8prz7bkzc8czjv2c8bm0albwnkyxymcpd3w6p"
-       }
-     }
-   }
+Looks good to me, builds and runs fine.
+
+----
+
+Result of `nixpkgs-review pr 202859` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tdesktop
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>
