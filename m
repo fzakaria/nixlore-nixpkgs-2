@@ -1,29 +1,20 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] activitywatch: init at 0.12.2
-Date: Fri, 25 Nov 2022 23:29:14 +0000
-Message-ID: <202935.rc1032709672@nixpkgs.nixlore.dev>
-In-Reply-To: <202935.patch.c175aa624b32@nixpkgs.nixlore.dev>
-References: <202935@nixpkgs.nixlore.dev> <202935.patch.c175aa624b32@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] ungoogled-chromium: 107.0.5304.110 -> 107.0.5304.122
+Date: Fri, 25 Nov 2022 23:33:03 +0000
+Message-ID: <202936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935#discussion_r1032709672
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202936
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/activitywatch/default.nix b/pkgs/applications/office/activitywatch/default.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +
-> +    postPatch = ''
-> +      sed -E 's#PyQt6 = "6.3.1"#PyQt6 = "^6.4.0"#g' -i pyproject.toml
-> +    '';
-> +
-> +    postInstall = ''
-> +      install -D resources/aw-qt.desktop $out/share/applications/aw-qt.desktop
-> +      install -D resources/aw-qt.desktop $out/etc/xdg/autostart/aw-qt.desktop
+Bot-based backport to `release-22.05`, triggered by a label in #202869.
 
-```suggestion
-```
-This should be part of a possible module instead of the package itself.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202936
+base-commit: 695b3515251873e0a7e2021add4bba643c56cde3
