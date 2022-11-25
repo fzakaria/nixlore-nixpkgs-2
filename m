@@ -1,15 +1,23 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: init at 1.27.0
-Date: Fri, 25 Nov 2022 09:59:23 +0000
-Message-ID: <202085.c1327263709@nixpkgs.nixlore.dev>
-In-Reply-To: <202085@nixpkgs.nixlore.dev>
-References: <202085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rocm-related: 5.3.1 -> 5.3.3 & misc changes
+Date: Fri, 25 Nov 2022 10:04:18 +0000
+Message-ID: <202373.rc1032207500@nixpkgs.nixlore.dev>
+In-Reply-To: <202373.patch.6eefaa031c52@nixpkgs.nixlore.dev>
+References: <202373@nixpkgs.nixlore.dev> <202373.patch.6eefaa031c52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202085#issuecomment-1327263709
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202373#discussion_r1032207500
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build supabase-cli
+> diff --git a/pkgs/development/compilers/llvm/rocm/default.nix b/pkgs/development/compilers/llvm/rocm/default.nix
+> @@ -1,7 +1,7 @@
+>  { stdenv, lib, buildPackages, fetchFromGitHub, callPackage, wrapCCWith, overrideCC }:
+>  
+>  let
+> -  version = "5.3.1";
+> +  version = "5.3.3";
+
+version changed, but hash stayed the same?
