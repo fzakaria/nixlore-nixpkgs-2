@@ -1,31 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] python310Packages.pgpy: 0.5.4 -> 0.6.0
-Date: Fri, 25 Nov 2022 18:17:06 +0000
-Message-ID: <202761.c1327766630@nixpkgs.nixlore.dev>
-In-Reply-To: <202761@nixpkgs.nixlore.dev>
-References: <202761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses: use jdk17
+Date: Fri, 25 Nov 2022 18:18:07 +0000
+Message-ID: <202882.merged.1669400287@nixpkgs.nixlore.dev>
+In-Reply-To: <202882@nixpkgs.nixlore.dev>
+References: <202882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202761#issuecomment-1327766630
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202882
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  13 packages built:
-
-- python310Packages.pgpy
-- python39Packages.pgpy
-- sourcehut.buildsrht
-- sourcehut.coresrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
+Merged into master as d6d06272a3a73e695bcd456f01e3952d2b0071ba.
