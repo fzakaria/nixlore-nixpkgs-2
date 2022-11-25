@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pubnub: 7.0.1 -> 7.0.2
-Date: Fri, 25 Nov 2022 09:32:41 +0000
-Message-ID: <202801.merged.1669368761@nixpkgs.nixlore.dev>
-In-Reply-To: <202801@nixpkgs.nixlore.dev>
-References: <202801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: fix build with musl
+Date: Fri, 25 Nov 2022 09:33:22 +0000
+Message-ID: <202618.c1327211538@nixpkgs.nixlore.dev>
+In-Reply-To: <202618@nixpkgs.nixlore.dev>
+References: <202618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202801
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202618#issuecomment-1327211538
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c09a8a9721e73b978ecf6054d95bb859fea93ea4.
+Is it perhaps supposed to be backported to release-22.11 AND release-22.05? Currently it's only being backported to release-22.05, which seems wrong.
