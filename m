@@ -1,42 +1,54 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] telepathy-logger: build using python3
-Date: Fri, 25 Nov 2022 17:46:12 +0000
-Message-ID: <202883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] telepathy-logger: build using python3
+Date: Fri, 25 Nov 2022 17:46:13 +0000
+Message-ID: <202883.patch.8fbec14a7182@nixpkgs.nixlore.dev>
+In-Reply-To: <202883@nixpkgs.nixlore.dev>
+References: <202883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202883/commits/8fbec14a71827220bbc9211c3a2a201f1ea9feb0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivated by https://github.com/NixOS/nixpkgs/pull/201859.
-
-###### Description of changes
-Move Python to `nativeBuildInputs` because it's only used at build time according to Arch's PKGBUILD and Alpine's APKBUILD.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202883
-base-commit: d6d06272a3a73e695bcd456f01e3952d2b0071ba
+ .../telepathy/logger/default.nix                 | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telepathy/logger/default.nix b/pkgs/applications/networking/instant-messengers/telepathy/logger/default.nix
+index 1bf0e329073d..ac03ee20ff95 100644
+--- a/pkgs/applications/networking/instant-messengers/telepathy/logger/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telepathy/logger/default.nix
+@@ -1,5 +1,7 @@
+-{ lib, stdenv, fetchurl, dbus-glib, libxml2, sqlite, telepathy-glib, python2, pkg-config
+-, dconf, makeWrapper, intltool, libxslt, gobject-introspection, dbus }:
++{ lib, stdenv, fetchurl, dbus-glib, libxml2, sqlite, telepathy-glib, python3, pkg-config
++, dconf, makeWrapper, intltool, libxslt, gobject-introspection, dbus
++, fetchpatch
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "telepathy-logger";
+@@ -10,12 +12,20 @@ stdenv.mkDerivation rec {
+     sha256 = "1bjx85k7jyfi5pvl765fzc7q2iz9va51anrc2djv7caksqsdbjlg";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/archlinux/svntogit-packages/raw/2b5bdbb4739d3517f5e7300edc8dab775743b96d/trunk/0001-tools-Fix-the-build-with-Python-3.patch";
++      hash = "sha256-o1lfdZIIqaxn7ntQZnoOMqquc6efTHgSIxB5dpFWRgg=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     makeWrapper pkg-config intltool libxslt gobject-introspection
++    python3
+   ];
+   buildInputs = [
+     dbus-glib libxml2 sqlite telepathy-glib
+-    dbus python2
++    dbus
+   ];
+ 
+   configureFlags = [ "--enable-call" ];
