@@ -1,38 +1,41 @@
-From: "thedaemon" <thedaemon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Blender having GLX / OpenGL issue, won't launch.
-Date: Fri, 25 Nov 2022 20:34:57 +0000
-Message-ID: <202907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] polychromatic: fix qt wrapper
+Date: Fri, 25 Nov 2022 20:36:37 +0000
+Message-ID: <202908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202907
-X-GitHub-Login: thedaemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202908
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Blender crashes after a clean install, says cannot find GLX extension. Blender (3d) doesn't run.
+Before the qt wrapper did nothing because dontWrapQtApps was set but the arguments where not used anywhere.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Here is my history exactly.
-2. 54  sh <(curl -L https://nixos.org/nix/install) --daemon
-   55  nix-env -qaP blender
-   56  nix-env -qaP blender
-   57  nix-env -iA nixpkgs.blender
-   58  cd /nix/store/70yxqrmbf3bxjnfn0pbpbfyh9r5y1vkw-blender-3.3.1/bin/
-   60  ./blender
-3. Error message:
-clay@claydoh:/nix/store/70yxqrmbf3bxjnfn0pbpbfyh9r5y1vkw-blender-3.3.1/bin$ ./blender
-Warning: Falling back to the standard locale ("C")
-Read prefs: /home/clay/.config/blender/3.3/config/userpref.blend
-intern/ghost/intern/GHOST_WindowX11.cpp:191: X11 glXChooseVisual() failed, verify working openGL system!
-initial window could not find the GLX extension
-Writing: /tmp/blender.crash.txt
-Segmentation fault (core dumped)
+###### Description of changes
 
-### Expected behavior
-Blender to run. I did this today.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/202907
+GitHub: https://github.com/NixOS/nixpkgs/pull/202908
+base-commit: bebec27baa36fea8e6e758238895a81770e6af5d
