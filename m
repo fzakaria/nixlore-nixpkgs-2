@@ -1,39 +1,80 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsCross.musl64.go: fix build
-Date: Fri, 25 Nov 2022 14:04:08 +0000
-Message-ID: <202856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsCross.musl64.go: fix build
+Date: Fri, 25 Nov 2022 14:04:09 +0000
+Message-ID: <202856.patch.2ff2dc185192@nixpkgs.nixlore.dev>
+In-Reply-To: <202856@nixpkgs.nixlore.dev>
+References: <202856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202856/commits/2ff2dc185192fa169452447cb5852855c911de72
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202856
-base-commit: f1f6ca8bcd8d85a22a6f3e3d02c4e0bf9cb2c9cc
+ pkgs/development/compilers/go/1.18.nix | 4 ++--
+ pkgs/development/compilers/go/1.19.nix | 4 ++--
+ pkgs/development/compilers/go/1.20.nix | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
+index a6ecf62bbcb7..2e05fac64ffc 100644
+--- a/pkgs/development/compilers/go/1.18.nix
++++ b/pkgs/development/compilers/go/1.18.nix
+@@ -149,13 +149,13 @@ stdenv.mkDerivation rec {
+     # Contains the wrong perl shebang when cross compiling,
+     # since it is not used for anything we can deleted as well.
+     rm src/regexp/syntax/make_perl_groups.pl
+-  '' + (if (stdenv.buildPlatform != stdenv.hostPlatform) then ''
++  '' + (if (stdenv.buildPlatform.system != stdenv.hostPlatform.system) then ''
+     mv bin/*_*/* bin
+     rmdir bin/*_*
+     ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOHOSTOS}_${GOHOSTARCH} pkg/tool/${GOHOSTOS}_${GOHOSTARCH}
+     ''}
+-  '' else lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) ''
++  '' else lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system) ''
+     rm -rf bin/*_*
+     ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOOS}_${GOARCH} pkg/tool/${GOOS}_${GOARCH}
+diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
+index 0ed55a7afc92..ecaecd960fd5 100644
+--- a/pkgs/development/compilers/go/1.19.nix
++++ b/pkgs/development/compilers/go/1.19.nix
+@@ -149,13 +149,13 @@ stdenv.mkDerivation rec {
+     # Contains the wrong perl shebang when cross compiling,
+     # since it is not used for anything we can deleted as well.
+     rm src/regexp/syntax/make_perl_groups.pl
+-  '' + (if (stdenv.buildPlatform != stdenv.hostPlatform) then ''
++  '' + (if (stdenv.buildPlatform.system != stdenv.hostPlatform.system) then ''
+     mv bin/*_*/* bin
+     rmdir bin/*_*
+     ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOHOSTOS}_${GOHOSTARCH} pkg/tool/${GOHOSTOS}_${GOHOSTARCH}
+     ''}
+-  '' else lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) ''
++  '' else lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system) ''
+     rm -rf bin/*_*
+     ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOOS}_${GOARCH} pkg/tool/${GOOS}_${GOARCH}
+diff --git a/pkgs/development/compilers/go/1.20.nix b/pkgs/development/compilers/go/1.20.nix
+index 6d08c18b143e..4456301be918 100644
+--- a/pkgs/development/compilers/go/1.20.nix
++++ b/pkgs/development/compilers/go/1.20.nix
+@@ -141,13 +141,13 @@ stdenv.mkDerivation rec {
+     # Contains the wrong perl shebang when cross compiling,
+     # since it is not used for anything we can deleted as well.
+     rm src/regexp/syntax/make_perl_groups.pl
+-  '' + (if (stdenv.buildPlatform != stdenv.hostPlatform) then ''
++  '' + (if (stdenv.buildPlatform.system != stdenv.hostPlatform.system) then ''
+     mv bin/*_*/* bin
+     rmdir bin/*_*
+     ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOHOSTOS}_${GOHOSTARCH} pkg/tool/${GOHOSTOS}_${GOHOSTARCH}
+     ''}
+-  '' else lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform) ''
++  '' else lib.optionalString (stdenv.hostPlatform.system != stdenv.targetPlatform.system) ''
+     rm -rf bin/*_*
+     ${lib.optionalString (!(GOHOSTARCH == GOARCH && GOOS == GOHOSTOS)) ''
+       rm -rf pkg/${GOOS}_${GOARCH} pkg/tool/${GOOS}_${GOARCH}
