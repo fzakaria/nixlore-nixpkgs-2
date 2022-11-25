@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fsmon: 1.8.4 -> 1.8.5
-Date: Fri, 25 Nov 2022 12:05:17 +0000
-Message-ID: <202843.patch.e03d562dd1f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fsmon: add changelog to meta
+Date: Fri, 25 Nov 2022 12:05:18 +0000
+Message-ID: <202843.patch.5a8d23aa4e41@nixpkgs.nixlore.dev>
 In-Reply-To: <202843@nixpkgs.nixlore.dev>
 References: <202843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202843/commits/e03d562dd1f87aadd4306473e9b271ddedfba1c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202843/commits/5a8d23aa4e4175fee0206b2233386a58c52989f7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fsmon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/fsmon/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/misc/fsmon/default.nix b/pkgs/tools/misc/fsmon/default.nix
-index 94b209bcd000..d89fdcd484ae 100644
+index d89fdcd484ae..6cde8a2150be 100644
 --- a/pkgs/tools/misc/fsmon/default.nix
 +++ b/pkgs/tools/misc/fsmon/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,4 +1,7 @@
+-{ lib, stdenv, fetchFromGitHub }:
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
  
  stdenv.mkDerivation rec {
    pname = "fsmon";
--  version = "1.8.4";
-+  version = "1.8.5";
- 
+@@ -7,8 +10,8 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
      owner = "nowsecure";
      repo = "fsmon";
-     rev = version;
--    sha256 = "sha256-4KF8h+YdCMrF9Yk/9y71WqNjzyoEZnddriDZAdpIaa4=";
-+    sha256 = "sha256-vAlAnGeFMgLIKaqUusBV7QalYh0+dZdifUvZwebk65U=";
+-    rev = version;
+-    sha256 = "sha256-vAlAnGeFMgLIKaqUusBV7QalYh0+dZdifUvZwebk65U=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-vAlAnGeFMgLIKaqUusBV7QalYh0+dZdifUvZwebk65U=";
    };
  
    installPhase = ''
+@@ -18,8 +21,9 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "FileSystem Monitor utility";
+     homepage = "https://github.com/nowsecure/fsmon";
++    changelog = "https://github.com/nowsecure/fsmon/releases/tag/${version}";
+     license = licenses.mit;
+-    maintainers = [ maintainers.dezgeg ];
++    maintainers = with maintainers; [ dezgeg ];
+     platforms = platforms.linux;
+   };
+ }
