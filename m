@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] fq: 0.0.10 -> 0.1.0
-Date: Fri, 25 Nov 2022 01:38:29 +0000
-Message-ID: <202758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fq: 0.0.10 -> 0.1.0
+Date: Fri, 25 Nov 2022 01:38:30 +0000
+Message-ID: <202757.c1326937650@nixpkgs.nixlore.dev>
+In-Reply-To: <202757@nixpkgs.nixlore.dev>
+References: <202757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202757#issuecomment-1326937650
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #202757.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/202758
-base-commit: e46bb002dd7c72c412d4e87e079df76dc86fb640
+Git push to origin failed for release-22.11 with exitcode 1
