@@ -1,21 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordzy-cursor-theme: 0.1.0 -> 0.6.0
-Date: Thu, 24 Nov 2022 05:03:24 +0000
-Message-ID: <179488.c1325961141@nixpkgs.nixlore.dev>
-In-Reply-To: <179488@nixpkgs.nixlore.dev>
-References: <179488@nixpkgs.nixlore.dev>
+Subject: Re: bitcoin: broken on aarch64-darwin
+Date: Fri, 25 Nov 2022 10:07:42 +0000
+Message-ID: <179474.c1327277422@nixpkgs.nixlore.dev>
+In-Reply-To: <179474@nixpkgs.nixlore.dev>
+References: <179474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179488#issuecomment-1325961141
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179474#issuecomment-1327277422
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the pr should be good to go and `nixpkgs-review` is still happy
-
-Result of `nixpkgs-review pr 179488` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nordzy-cursor-theme
+Fix in https://github.com/NixOS/nixpkgs/pull/202815
