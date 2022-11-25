@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "msm-code" <msm-code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] nixos/alps: fixes for service hardening and Hydra failure
-Date: Fri, 25 Nov 2022 00:56:46 +0000
-Message-ID: <202755.merged.1669337806@nixpkgs.nixlore.dev>
-In-Reply-To: <202755@nixpkgs.nixlore.dev>
-References: <202755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ursadb: 1.2.0 -> 1.5.0
+Date: Fri, 25 Nov 2022 00:58:10 +0000
+Message-ID: <202613.rc1031929467@nixpkgs.nixlore.dev>
+In-Reply-To: <202613.rc1031534651@nixpkgs.nixlore.dev>
+References: <202613@nixpkgs.nixlore.dev> <202613.rc1031534651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202755
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202613#discussion_r1031929467
+X-GitHub-Login: msm-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as e14b0d7c13be278be1bc0dc217b71aef368ac3ce.
+> diff --git a/pkgs/servers/ursadb/default.nix b/pkgs/servers/ursadb/default.nix
+> @@ -1,38 +1,46 @@
+> [...]
+> +      --replace "target_clangformat_setup(ursadb_test)" "" \
+> +      --replace 'target_include_directories(ursadb_test PUBLIC ${"$"}{CMAKE_SOURCE_DIR})' "" \
+> +      --replace "ursadb_test" ""
+>    '';
+>  
+>    installPhase = ''
+>      mkdir -p $out/bin
+> +
+
+Looks like you're right - I've removed it altogether.
