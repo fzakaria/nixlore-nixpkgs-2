@@ -1,19 +1,27 @@
-From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
-Date: Fri, 25 Nov 2022 17:26:13 +0000
-Message-ID: <202022.c1327735199@nixpkgs.nixlore.dev>
-In-Reply-To: <202022@nixpkgs.nixlore.dev>
-References: <202022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] qt6: add darwin support
+Date: Fri, 25 Nov 2022 17:26:36 +0000
+Message-ID: <202015.rc1032619264@nixpkgs.nixlore.dev>
+In-Reply-To: <202015.patch.c0d8c84f4024@nixpkgs.nixlore.dev>
+References: <202015@nixpkgs.nixlore.dev> <202015.patch.c0d8c84f4024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1327735199
-X-GitHub-Login: ulysses4ever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032619264
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann 
+> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+> @@ -53,9 +54,14 @@ let
+> [...]
+> +        inherit (darwin.apple_sdk_11_0.frameworks) AGL AVFoundation AppKit GSS MetalKit;
+>          patches = [
+>            ./patches/qtbase-qmake-pkg-config.patch
+>            ./patches/qtbase-tzdir.patch
+> +          (fetchpatch {
+> +            url = "https://github.com/Homebrew/formula-patches/raw/c363f0edf9e90598d54bc3f4f1bacf95abbda282/qt/qt_internal_check_if_path_has_symlinks.patch";
+> +            sha256 = "sha256-Gv2L8ymZSbJxcmUijKlT2NnkIB3bVH9D7YSsDX2noTU=";
+> +          })
 
-> utf8-light is a real issue
-
-Hopefully, not anymore: there's a new maintainer (https://github.com/haskell-infra/hackage-trustees/issues/347#issuecomment-1327733545).
+Small comment why this is necessary and when it could be removed (if applicable) would be nice.
