@@ -1,13 +1,13 @@
-From: "LeifAndersen" <LeifAndersen@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Thu, 24 Nov 2022 22:46:36 +0000
-Message-ID: <192285.rc1031898169@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.patch.2490ee906edf@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.patch.2490ee906edf@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 11:38:21 +0000
+Message-ID: <192285.rc1032369876@nixpkgs.nixlore.dev>
+In-Reply-To: <192285.rc1031898169@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev> <192285.rc1031898169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1031898169
-X-GitHub-Login: LeifAndersen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1032369876
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            mastodon = {
 > +              package = pkgs.akkoma-frontends.mastodon-fe;
 
-This package does not seem to exist in this PR.
+That is correct – I have not yet packaged any other frontends. I can remove the reference if you think that this would lead to confusion.
