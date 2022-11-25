@@ -1,83 +1,87 @@
 From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.persist-queue: init at 0.8.0
-Date: Fri, 25 Nov 2022 23:28:22 +0000
-Message-ID: <202935.patch.96b99eceae25@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.timeslot: init at 0.1.2
+Date: Fri, 25 Nov 2022 23:28:23 +0000
+Message-ID: <202935.patch.dc1834765273@nixpkgs.nixlore.dev>
 In-Reply-To: <202935@nixpkgs.nixlore.dev>
 References: <202935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935/commits/96b99eceae25d76ac48f8b8ff9935c479e2b652d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935/commits/dc1834765273a071d734e5c7f5b38cf118ec6a3a
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/persist-queue/default.nix  | 44 +++++++++++++++++++
+ .../python-modules/timeslot/default.nix       | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/persist-queue/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/timeslot/default.nix
 
-diff --git a/pkgs/development/python-modules/persist-queue/default.nix b/pkgs/development/python-modules/persist-queue/default.nix
+diff --git a/pkgs/development/python-modules/timeslot/default.nix b/pkgs/development/python-modules/timeslot/default.nix
 new file mode 100644
-index 000000000000..4a34e6e7eb72
+index 000000000000..1a71651ca054
 --- /dev/null
-+++ b/pkgs/development/python-modules/persist-queue/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/timeslot/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, pythonOlder
-+, msgpack
-+, nose2
++, poetry-core
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "persist-queue";
-+  version = "0.8.0";
++  pname = "timeslot";
++  version = "0.1.2";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-vapNz8SyCpzh9cttoxFrbLj+N1J9mR/SQoVu8szNIY4=";
++  # pypi distribution doesn't include tests, so build from source instead
++  src = fetchFromGitHub {
++    owner = "ErikBjare";
++    repo = pname;
++    rev = "af35445e96cbb2f3fb671a75aac6aa93e4e7e7a6";
++    sha256 = "sha256-GEhg2iMsYMfalT7L9TCd1KHU6oa/wTl5m3mRC0zOH9Q=";
 +  };
++
++  format = "pyproject";
 +
 +  disabled = pythonOlder "3.6";
 +
-+  nativeCheckInputs = [
-+    msgpack
-+    nose2
++  nativeBuildInputs = [
++    poetry-core
 +  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
 +
-+    # Don't run MySQL tests, as they require a MySQL server running
-+    rm persistqueue/tests/test_mysqlqueue.py
++  pytestFlagsArray = [
++    # The pyproject.toml specifies the flag `--cov=timeslot`,
++    # This causes an error when running without pytest-cov,
++    # so use this flag to override that option, as we don't need coverage.
++    "--override-ini addopts=''"
++  ];
 +
-+    nose2
-+
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [ "persistqueue" ];
++  pythonImportsCheck = [ "timeslot" ];
 +
 +  meta = with lib; {
-+    description = "Thread-safe disk based persistent queue in Python";
-+    homepage = "https://github.com/peter-wangxu/persist-queue";
-+    license = licenses.bsd3;
++    description = "Data type for representing time slots with a start and end";
++    homepage = "https://github.com/ErikBjare/timeslot";
 +    maintainers = with maintainers; [ huantian ];
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 548d2698591d..5c7d144cd4cc 100644
+index 5c7d144cd4cc..1510a4a0efaf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7221,6 +7221,8 @@ self: super: with self; {
+@@ -11816,6 +11816,8 @@ self: super: with self; {
  
-   persim = callPackage ../development/python-modules/persim { };
+   timeout-decorator = callPackage ../development/python-modules/timeout-decorator { };
  
-+  persist-queue = callPackage ../development/python-modules/persist-queue { };
++  timeslot = callPackage ../development/python-modules/timeslot { };
 +
-   persistent = callPackage ../development/python-modules/persistent { };
+   timetagger = callPackage ../development/python-modules/timetagger { };
  
-   persisting-theory = callPackage ../development/python-modules/persisting-theory { };
+   timezonefinder = callPackage ../development/python-modules/timezonefinder { };
