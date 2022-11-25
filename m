@@ -1,27 +1,20 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Fri, 25 Nov 2022 11:21:17 +0000
-Message-ID: <202015.rc1032356699@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1027743948@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1027743948@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 11:22:15 +0000
+Message-ID: <202015.r1194012694@nixpkgs.nixlore.dev>
+In-Reply-To: <202015@nixpkgs.nixlore.dev>
+References: <202015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032356699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#pullrequestreview-1194012694
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-> @@ -197,14 +216,22 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "-DQT_FEATURE_vulkan=ON"
->      "-DQT_FEATURE_openssl_linked=ON"
-> +  ] ++ lib.optionals (!stdenv.isDarwin) [
-> +    "-DQT_FEATURE_sctp=ON"
-> +    "-DQT_FEATURE_journald=ON"
-> +    "-DQT_FEATURE_vulkan=ON"
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    "-DFEATURE_framework=OFF"
+Changes requested.
 
-Could you add that as a comment?
+A couple small things and a couple questions.
+
+Generally, I think platform-specific deps should be guarded behind positive platform flags. It only ever makes sense to use these on the specific platforms they support/are made for.  
+Things that should work on multiple platforms but we don't support it on a specific one yet is okay behind negative flags; ideally with a comment.
