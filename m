@@ -1,23 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Fri, 25 Nov 2022 17:24:17 +0000
-Message-ID: <202015.rc1032618325@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1032142686@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1032142686@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 17:24:43 +0000
+Message-ID: <202015.rc1032618507@nixpkgs.nixlore.dev>
+In-Reply-To: <202015.rc1032137686@nixpkgs.nixlore.dev>
+References: <202015@nixpkgs.nixlore.dev> <202015.rc1032137686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032618325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032618507
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-> @@ -43,12 +51,23 @@ in gcc11Stdenv.mkDerivation {
->    ];
->  
->    cmakeFlags = [
-> -    "-DSERENITY_SOURCE_DIR=${serenity}"
-> +    "-DSERENITY_SOURCE_DIR=${builtins.elemAt srcs 1}"
+> @@ -1,34 +1,42 @@
+> [...]
+> +      name = repo;
+> +    })
+> +  ];
+> +
+> +  sourceRoot = pname;
+> +
+> +  postPatch = ''
+> +    sed -i '/MACOSX_BUNDLE/d' CMakeLists.txt
 
-Yeah, I started the review before you pushed :)
+Neat, that's a lot clearer IMO.
