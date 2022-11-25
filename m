@@ -1,31 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "thedaemon" <thedaemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxml2Python: use python3
+Subject: Blender having GLX / OpenGL issue, won't launch.
 Date: Fri, 25 Nov 2022 20:34:57 +0000
-Message-ID: <202906.patch.c1ac5b674c2b@nixpkgs.nixlore.dev>
-In-Reply-To: <202906@nixpkgs.nixlore.dev>
-References: <202906@nixpkgs.nixlore.dev>
+Message-ID: <202907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202906/commits/c1ac5b674c2baccbede8a49ea2574e740310fe6d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202907
+X-GitHub-Login: thedaemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+Blender crashes after a clean install, says cannot find GLX extension. Blender (3d) doesn't run.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d524ae61b3a..ddd3f57f82b8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21178,7 +21178,7 @@ with pkgs;
-   };
- 
-   libxml2Python = let
--    libxml2 = python2Packages.libxml2;
-+    inherit (python3.pkgs) libxml2;
-   in pkgs.buildEnv { # slightly hacky
-     name = "libxml2+py-${res.libxml2.version}";
-     paths = with libxml2; [ dev bin py ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Here is my history exactly.
+2. 54  sh <(curl -L https://nixos.org/nix/install) --daemon
+   55  nix-env -qaP blender
+   56  nix-env -qaP blender
+   57  nix-env -iA nixpkgs.blender
+   58  cd /nix/store/70yxqrmbf3bxjnfn0pbpbfyh9r5y1vkw-blender-3.3.1/bin/
+   60  ./blender
+3. Error message:
+clay@claydoh:/nix/store/70yxqrmbf3bxjnfn0pbpbfyh9r5y1vkw-blender-3.3.1/bin$ ./blender
+Warning: Falling back to the standard locale ("C")
+Read prefs: /home/clay/.config/blender/3.3/config/userpref.blend
+intern/ghost/intern/GHOST_WindowX11.cpp:191: X11 glXChooseVisual() failed, verify working openGL system!
+initial window could not find the GLX extension
+Writing: /tmp/blender.crash.txt
+Segmentation fault (core dumped)
+
+### Expected behavior
+Blender to run. I did this today.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202907
