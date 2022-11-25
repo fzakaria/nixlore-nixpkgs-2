@@ -1,17 +1,17 @@
-From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lokalize: init at 22.12.3
-Date: Fri, 25 Nov 2022 20:27:00 +0000
-Message-ID: <202740.c1327867935@nixpkgs.nixlore.dev>
-In-Reply-To: <202740@nixpkgs.nixlore.dev>
-References: <202740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicorn: 2.0.1 -> 2.0.1.post1
+Date: Fri, 25 Nov 2022 20:28:48 +0000
+Message-ID: <202793.c1327868645@nixpkgs.nixlore.dev>
+In-Reply-To: <202793@nixpkgs.nixlore.dev>
+References: <202793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202740#issuecomment-1327867935
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202793#issuecomment-1327868645
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When clicking `OpenDocument translate` i do get the error `Install package "translate-toolkit" and try again`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Some of the listed  [dependencies](https://invent.kde.org/sdk/lokalize/-/blob/master/PACKAGING) for this application are also missing. Does the Application need these dependencies?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1470
