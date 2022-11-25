@@ -1,39 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] acl2: remove python2 usage
-Date: Fri, 25 Nov 2022 08:11:56 +0000
-Message-ID: <202797.patch.7163503e90b1@nixpkgs.nixlore.dev>
-In-Reply-To: <202797@nixpkgs.nixlore.dev>
-References: <202797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sdrplay: add support for aarch64
+Date: Fri, 25 Nov 2022 08:13:41 +0000
+Message-ID: <202798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202797/commits/7163503e90b12a35bbe47c7e657a140cd14c5b0c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202798
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/acl2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
-index e42f26f0bdaf..9953eaa3144c 100644
---- a/pkgs/development/interpreters/acl2/default.nix
-+++ b/pkgs/development/interpreters/acl2/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, callPackage, fetchFromGitHub, runCommandLocal, makeWrapper, substituteAll
- , sbcl, bash, which, perl, hostname
--, openssl, glucose, minisat, abc-verifier, z3, python2
-+, openssl, glucose, minisat, abc-verifier, z3, python3
- , certifyBooks ? true
- } @ args:
- 
-@@ -50,7 +50,7 @@ in stdenv.mkDerivation rec {
-     which perl hostname
-     # Some of the books require one or more of these external tools:
-     glucose minisat abc-verifier libipasir
--    z3 (python2.withPackages (ps: [ ps.z3 ]))
-+    z3 (python3.withPackages (ps: [ ps.z3 ]))
-   ];
- 
-   # NOTE: Parallel building can be memory-intensive depending on the number of
+The `sdrplay` is a binary-only service that also distribute aarch64-compatible binaries. This work is for pulling the appropriate binary given the current architecture.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+/cc @pmenke-de
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202798
+base-commit: 7b9e7eb91c1a298d61b9eeb86723f561b8691cba
