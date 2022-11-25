@@ -1,32 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.bootstrapped-pip: inherit pip postPatch
-Date: Fri, 25 Nov 2022 07:17:11 +0000
-Message-ID: <202787.patch.7c180f439cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <202787@nixpkgs.nixlore.dev>
-References: <202787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] gnat11: Fix by building with older gnatboot
+Date: Fri, 25 Nov 2022 07:21:03 +0000
+Message-ID: <202788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202787/commits/7c180f439cdccdecdcd58728793fe1d4f01b1bb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202788
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 66fc54234316e91418bbc8741b57005044a98b54)
----
- pkgs/development/python-modules/bootstrapped-pip/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #201637.
 
-diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
-index b2846e3a13a1..812ff1a64cb6 100644
---- a/pkgs/development/python-modules/bootstrapped-pip/default.nix
-+++ b/pkgs/development/python-modules/bootstrapped-pip/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     mkdir -p $out/bin
--  '';
-+  '' + pip.postPatch;
- 
-   nativeBuildInputs = [ makeWrapper unzip ];
-   buildInputs = [ python ];
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202788
+base-commit: e46bb002dd7c72c412d4e87e079df76dc86fb640
