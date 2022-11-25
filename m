@@ -1,27 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 4.3.1 -> 4.3.4
-Date: Fri, 25 Nov 2022 15:40:13 +0000
-Message-ID: <202859.r1194591405@nixpkgs.nixlore.dev>
-In-Reply-To: <202859@nixpkgs.nixlore.dev>
-References: <202859@nixpkgs.nixlore.dev>
+Subject: Re: systemd initrd loads graphics driver too late
+Date: Fri, 25 Nov 2022 15:40:16 +0000
+Message-ID: <202846.c1327638915@nixpkgs.nixlore.dev>
+In-Reply-To: <202846@nixpkgs.nixlore.dev>
+References: <202846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202859#pullrequestreview-1194591405
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202846#issuecomment-1327638915
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me, builds and runs fine.
-
-----
-
-Result of `nixpkgs-review pr 202859` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tdesktop
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+Per the information I have had, the vconsole setup issue is a won't fix, due to the natural of async device probing, imaging the scenario that a particular mother board powering up the GPU halfway through the boot process, after `systemd-modules-load.service`, whatever ordering of services won't be able to handle this. The mysterious scrolling requires further investigation though.
