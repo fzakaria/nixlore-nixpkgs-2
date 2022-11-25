@@ -1,41 +1,55 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] btcpayserver: 1.6.12 -> 1.7.1
-Date: Fri, 25 Nov 2022 19:06:18 +0000
-Message-ID: <202893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nbxplorer: 2.3.41 -> 2.3.49
+Date: Fri, 25 Nov 2022 19:06:19 +0000
+Message-ID: <202893.patch.3ec15a353f39@nixpkgs.nixlore.dev>
+In-Reply-To: <202893@nixpkgs.nixlore.dev>
+References: <202893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202893/commits/3ec15a353f39287a0bc22ff47d21b464f4997bbb
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- new release: https://github.com/btcpayserver/btcpayserver/releases/tag/v1.7.1
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202893
-base-commit: 4ea4a36a0046b30eb7fb74ea89c7d7111153fc3f
+ pkgs/applications/blockchains/nbxplorer/default.nix | 4 ++--
+ pkgs/applications/blockchains/nbxplorer/deps.nix    | 5 +++++
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/nbxplorer/default.nix b/pkgs/applications/blockchains/nbxplorer/default.nix
+index a9e77ae6fb28..f4f082047396 100644
+--- a/pkgs/applications/blockchains/nbxplorer/default.nix
++++ b/pkgs/applications/blockchains/nbxplorer/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "nbxplorer";
+-  version = "2.3.41";
++  version = "2.3.49";
+ 
+   src = fetchFromGitHub {
+     owner = "dgarage";
+     repo = "NBXplorer";
+     rev = "v${version}";
+-    sha256 = "sha256-xifL6XafK8FCtOoXt5H8ymCWETZlfzTKk51/saBGxHE=";
++    sha256 = "sha256-ErAdFY65EYY988+xqSd6v57NbFeOE3Yt5mvn6C0TuRE=";
+   };
+ 
+   projectFile = "NBXplorer/NBXplorer.csproj";
+diff --git a/pkgs/applications/blockchains/nbxplorer/deps.nix b/pkgs/applications/blockchains/nbxplorer/deps.nix
+index b32c7d1a0cf8..a646fd1e8339 100644
+--- a/pkgs/applications/blockchains/nbxplorer/deps.nix
++++ b/pkgs/applications/blockchains/nbxplorer/deps.nix
+@@ -199,6 +199,11 @@
+     version = "7.0.14";
+     sha256 = "18nxx13fz3i7kmigijnynvrbx2i5cb3v4m89nvnxl38vcw7w5jys";
+   })
++  (fetchNuGet {
++    pname = "NBitcoin";
++    version = "7.0.18";
++    sha256 = "02kkgymdb80cidibrs6qpy1zjwcfbkwv9zqz9s0swf5zp7qvcakn";
++  })
+   (fetchNuGet {
+     pname = "NETStandard.Library";
+     version = "1.6.1";
