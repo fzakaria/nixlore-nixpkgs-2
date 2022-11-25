@@ -1,16 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: create missing static gzip and brotli files
-Date: Tue, 22 Nov 2022 19:37:54 +0000
-Message-ID: <187936.c1324153218@nixpkgs.nixlore.dev>
-In-Reply-To: <187936@nixpkgs.nixlore.dev>
-References: <187936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ola: build with ftdidmx support
+Date: Fri, 25 Nov 2022 20:28:45 +0000
+Message-ID: <187703.c1327868621@nixpkgs.nixlore.dev>
+In-Reply-To: <187703@nixpkgs.nixlore.dev>
+References: <187703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187936#issuecomment-1324153218
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187703#issuecomment-1327868621
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Judging by fact that PR has not yet been adopted, they have little interest in adding such a optimization :( . If you want, service administrator can do it himself. And this optimization will increase installation time of mastodon service.
-In our case the package is built once in hydra.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1470
