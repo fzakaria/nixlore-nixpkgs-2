@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.0.433 -> 0.0.435
-Date: Fri, 25 Nov 2022 19:42:30 +0000
-Message-ID: <202853.merged.1669405350@nixpkgs.nixlore.dev>
-In-Reply-To: <202853@nixpkgs.nixlore.dev>
-References: <202853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] loupe: init at unstable-2023-03-14
+Date: Fri, 25 Nov 2022 19:42:36 +0000
+Message-ID: <202692.c1327836459@nixpkgs.nixlore.dev>
+In-Reply-To: <202692@nixpkgs.nixlore.dev>
+References: <202692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202853
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202692#issuecomment-1327836459
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a45d4edfd9506b6a1e0f8b3290d3b29cf3547e6.
+Result of `nixpkgs-review pr 202692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- loupe
