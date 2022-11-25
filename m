@@ -1,15 +1,15 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 7.5 -> 7.5.1, 6.9.2 -> 6.9.3
-Date: Fri, 25 Nov 2022 15:14:08 +0000
-Message-ID: <200035.closed.1669389248@nixpkgs.nixlore.dev>
-In-Reply-To: <200035@nixpkgs.nixlore.dev>
-References: <200035@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Zero_Hydra_Failures?=
+Date: Fri, 25 Nov 2022 16:56:27 +0000
+Message-ID: <199919.c1327710645@nixpkgs.nixlore.dev>
+In-Reply-To: <199919@nixpkgs.nixlore.dev>
+References: <199919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200035
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199919#issuecomment-1327710645
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Almost all Go packages are broken on darwin: `Get "https://proxy.golang.org/...": x509: OSStatus -26276`. Any ideas what's the reason?
