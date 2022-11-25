@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.0.136 -> 3.0.137
-Date: Fri, 25 Nov 2022 07:05:13 +0000
-Message-ID: <202785.patch.b507f64b8692@nixpkgs.nixlore.dev>
-In-Reply-To: <202785@nixpkgs.nixlore.dev>
-References: <202785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] apache-airflow: 2.4.1 -> 2.4.3
+Date: Fri, 25 Nov 2022 07:07:04 +0000
+Message-ID: <202747.r1193905274@nixpkgs.nixlore.dev>
+In-Reply-To: <202747@nixpkgs.nixlore.dev>
+References: <202747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202785/commits/b507f64b8692b525f0d7b154c570bdc2b3511d75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202747#pullrequestreview-1193905274
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/aliyun-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/admin/aliyun-cli/default.nix b/pkgs/tools/admin/aliyun-cli/default.nix
-index 9459108071c5..7ba54de461f9 100644
---- a/pkgs/tools/admin/aliyun-cli/default.nix
-+++ b/pkgs/tools/admin/aliyun-cli/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "aliyun-cli";
--  version = "3.0.136";
-+  version = "3.0.137";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "aliyun";
-     repo = pname;
-     fetchSubmodules = true;
--    sha256 = "sha256-W3QWXaVyrCYNqS2WKR4c7vK1gPmfDs+tZORzSHO345o=";
-+    sha256 = "sha256-m+vbLdIpkPLHB8izhOAfpUJ/lTU0VeO/dPdm4cvPD7U=";
-   };
- 
-   vendorSha256 = "sha256-aviRsflpS9/o2B7mpYQE7d9ahLclM+jiVz+cJOlegCY=";
+Reviewed-by: graham33 <graham33@users.noreply.github.com>
