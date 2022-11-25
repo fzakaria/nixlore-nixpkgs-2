@@ -1,35 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tlsx: 0.0.8 -> 0.0.9
-Date: Fri, 25 Nov 2022 18:01:52 +0000
-Message-ID: <202885.patch.8c6856ef2cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <202885@nixpkgs.nixlore.dev>
-References: <202885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.gcal-sync: 4.0.2 -> 4.0.3
+Date: Fri, 25 Nov 2022 18:05:16 +0000
+Message-ID: <202886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202885/commits/8c6856ef2cdc15cb8159bcdfed1bd2075b284602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202886
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/projectdiscovery/tlsx/releases/tag/v0.0.9
----
- pkgs/tools/security/tlsx/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Changelog: https://github.com/allenporter/gcal_sync/releases/tag/4.0.3
 
-diff --git a/pkgs/tools/security/tlsx/default.nix b/pkgs/tools/security/tlsx/default.nix
-index d420e801eec1..56986d8fc098 100644
---- a/pkgs/tools/security/tlsx/default.nix
-+++ b/pkgs/tools/security/tlsx/default.nix
-@@ -14,7 +14,10 @@ buildGoModule rec {
-     hash = "sha256-DcC08KmSXYOk4jlU0KIdu5zziWZLYlWetN+/ZGaY4RQ=";
-   };
- 
--  vendorHash = "sha256-BppRtzTjiMcuc7xIz37bDcjnQHhOlstncES1vILTKYM=";
-+  vendorHash = "sha256-MC7mS+GMfQUZPW6i/lDPW8qAHzT1Cr7gYYG9V4CTCM0=";
-+
-+  # Tests require network access
-+  doCheck = false;
- 
-   meta = with lib; {
-     description = "TLS grabber focused on TLS based data collection";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202886
+base-commit: e8667afe7e04c5d5de1b709b6d9ace20bbb9ad38
