@@ -1,27 +1,27 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: updating all-cabal-hashes do not invalidate callHackage
-Date: Fri, 25 Nov 2022 16:52:36 +0000
-Message-ID: <194753.rc1032602945@nixpkgs.nixlore.dev>
-In-Reply-To: <194753.rc1015694842@nixpkgs.nixlore.dev>
-References: <194753@nixpkgs.nixlore.dev> <194753.rc1015694842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeblocksFull: 20.03 -> unstable-2023-01-17
+Date: Fri, 25 Nov 2022 16:55:21 +0000
+Message-ID: <194674.rc1032604299@nixpkgs.nixlore.dev>
+In-Reply-To: <194674.rc1032602468@nixpkgs.nixlore.dev>
+References: <194674@nixpkgs.nixlore.dev> <194674.rc1032602468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194753#discussion_r1032602945
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194674#discussion_r1032604299
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/lib/default.nix b/pkgs/development/haskell-modules/lib/default.nix
-> @@ -354,4 +354,32 @@ rec {
+> diff --git a/pkgs/applications/editors/codeblocks/default.nix b/pkgs/applications/editors/codeblocks/default.nix
+> @@ -1,81 +1,91 @@
 > [...]
-> +  # haskell.lib.collectAllCabal2nixDeriver ((haskellPackages.ghcWithPackages
-> +  #  (p: [ p.aeson p.generic-lens (p.callHackage "PyF" "0.11.0.0" { }) ])).paths)
-> +  # ```
-> +
-> +  collectAllCabal2nixDeriver = drvs: pkgs.linkFarmFromDrvs "all-cabal2nix-deriver"
-> +    (builtins.filter (x: x!= null)
-> +      (builtins.map (x: x.passthru.cabal2nixDeriver or null)
-> +        (lib.closePropagation drvs)));
+> -  src = fetchurl {
+> -    url = "mirror://sourceforge/codeblocks/Sources/${version}/codeblocks-${version}.tar.xz";
+> -    sha256 = "1idaksw1vacmm83krxh5zlb12kad3dkz9ixh70glw1gaibib7vhm";
+> +  src = fetchFromGitHub {
+> +    owner = "arnholm";
+> +    repo = "codeblocks_sfmirror";
+> +    rev = "4d3041fe5201173effe1bda2c8db274f74ff47b2";
+> +    leaveDotGit = true;
 
-I removed that part of the changes, so this is no longer relevant. Only the initial fix remains. Tell me what you think about it.
+Arch Linux was already applying [14 patches](https://github.com/archlinux/svntogit-community/blob/packages/codeblocks/trunk/PKGBUILD), maybe more for darwin...
