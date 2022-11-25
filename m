@@ -1,15 +1,22 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] wasabiwallet: 2.0.1.3 -> 2.0.2
-Date: Fri, 25 Nov 2022 09:33:24 +0000
-Message-ID: <202809.merged.1669368804@nixpkgs.nixlore.dev>
-In-Reply-To: <202809@nixpkgs.nixlore.dev>
-References: <202809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.gradient-utils: relax pymongo constraint
+Date: Fri, 25 Nov 2022 09:33:28 +0000
+Message-ID: <202813.c1327211629@nixpkgs.nixlore.dev>
+In-Reply-To: <202813@nixpkgs.nixlore.dev>
+References: <202813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202809
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202813#issuecomment-1327211629
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 03bcf3a0834df6c8dec5bd09c97e99ffaec39466.
+Result of `nixpkgs-review pr 202813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.gradient
+- python310Packages.gradient-utils
+- python39Packages.gradient
+- python39Packages.gradient-utils
