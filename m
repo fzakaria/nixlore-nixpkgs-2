@@ -1,40 +1,42 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fetchNpmDeps: allow package-json.lock symlinks, update hint
-Date: Fri, 25 Nov 2022 20:53:01 +0000
-Message-ID: <202912.patch.4bf8e82a6d01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] buildNpmPackage: forward pre/postPatch to fetchNpmDeps
+Date: Fri, 25 Nov 2022 20:53:02 +0000
+Message-ID: <202912.patch.80735a19be27@nixpkgs.nixlore.dev>
 In-Reply-To: <202912@nixpkgs.nixlore.dev>
 References: <202912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202912/commits/4bf8e82a6d01bfa8e181bd60e48d88c46ca3172e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202912/commits/80735a19be277ca304114bb272cb2fca6d75e626
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8784305f8d01fe34d044f505e96abd0ed3d4e77c)
+(cherry picked from commit 4698fe1f970feffa8ad730d78a2f9dd972a432e8)
 ---
- pkgs/build-support/node/fetch-npm-deps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/node/build-npm-package/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
-index 7d5ea7cbfbe8..9e21836e5834 100644
---- a/pkgs/build-support/node/fetch-npm-deps/default.nix
-+++ b/pkgs/build-support/node/fetch-npm-deps/default.nix
-@@ -140,14 +140,14 @@
-       buildPhase = ''
-         runHook preBuild
+diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+index 5ab86996e56b..26cc678c571e 100644
+--- a/pkgs/build-support/node/build-npm-package/default.nix
++++ b/pkgs/build-support/node/build-npm-package/default.nix
+@@ -4,7 +4,9 @@
+ , src ? null
+ , srcs ? null
+ , sourceRoot ? null
++, prePatch ? ""
+ , patches ? [ ]
++, postPatch ? ""
+ , nativeBuildInputs ? [ ]
+ , buildInputs ? [ ]
+   # The output hash of the dependencies for this project.
+@@ -30,7 +32,7 @@
  
--        if [[ ! -f package-lock.json ]]; then
-+        if [[ ! -e package-lock.json ]]; then
-           echo
-           echo "ERROR: The package-lock.json file does not exist!"
-           echo
-           echo "package-lock.json is required to make sure that npmDepsHash doesn't change"
-           echo "when packages are updated on npm."
-           echo
--          echo "Hint: You can use the patches attribute to add a package-lock.json manually to the build."
-+          echo "Hint: You can copy a vendored package-lock.json file via postPatch."
-           echo
- 
-           exit 1
+ let
+   npmDeps = fetchNpmDeps {
+-    inherit src srcs sourceRoot patches;
++    inherit src srcs sourceRoot prePatch patches postPatch;
+     name = "${name}-npm-deps";
+     hash = npmDepsHash;
+   };
