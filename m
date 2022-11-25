@@ -1,29 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sapling: fix on macOS
-Date: Fri, 25 Nov 2022 00:54:29 +0000
-Message-ID: <202754.c1326922056@nixpkgs.nixlore.dev>
-In-Reply-To: <202754@nixpkgs.nixlore.dev>
-References: <202754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] nixos/alps: fixes for service hardening and Hydra failure
+Date: Fri, 25 Nov 2022 00:56:46 +0000
+Message-ID: <202755.merged.1669337806@nixpkgs.nixlore.dev>
+In-Reply-To: <202755@nixpkgs.nixlore.dev>
+References: <202755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202754#issuecomment-1326922056
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202755
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-~/dev » sl clone https://github.com/lf-/dotfiles
-watchman sockpath is set as /opt/facebook/watchman/var/run/watchman/jade-state/sock
-~/dev » cd dotfiles
-dev/dotfiles » ls
-dev/dotfiles » sl 
-watchman sockpath is set as /opt/facebook/watchman/var/run/watchman/jade-state/sock
-dev/dotfiles » pgrep watchman
-dev/dotfiles » sl --version
-Sapling 0.1.20221118-210929-cfbb68aa
-dev/dotfiles » ls /opt
-homebrew
-```
-
-Maybe this is interesting? I did `sl config --user ui.debug true`.
+Merged into release-22.11 as e14b0d7c13be278be1bc0dc217b71aef368ac3ce.
