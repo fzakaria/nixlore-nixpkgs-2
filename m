@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] eclipses: use jdk17
-Date: Fri, 25 Nov 2022 18:26:06 +0000
-Message-ID: <202887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses: use jdk17
+Date: Fri, 25 Nov 2022 18:26:07 +0000
+Message-ID: <202882.c1327771557@nixpkgs.nixlore.dev>
+In-Reply-To: <202882@nixpkgs.nixlore.dev>
+References: <202882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202882#issuecomment-1327771557
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #202882.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/202887
-base-commit: 36d62df2a2b2d2f8b0568b65215f40dab5497471
+Successfully created backport PR #202887 for `release-22.11`.
