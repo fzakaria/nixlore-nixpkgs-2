@@ -1,44 +1,81 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/ipp-usb: add package and module
-Date: Fri, 25 Nov 2022 20:44:23 +0000
-Message-ID: <202909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ipp-usb: init at 0.9.23
+Date: Fri, 25 Nov 2022 20:44:24 +0000
+Message-ID: <202909.patch.c3c187bfd680@nixpkgs.nixlore.dev>
+In-Reply-To: <202909@nixpkgs.nixlore.dev>
+References: <202909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202909/commits/c3c187bfd680e89b5fa5e4d7814fea149609d03a
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-this allow printing and scanning without vendor-specific driver with any AirPrint, WSD, AirScan capable printer, but over USB instead of network.
-tested rebased on 22.11 on one (1) printer :)
-
-needs #202874 for scanning
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202909
-base-commit: ad25aa109830df7e8a0237e33638cdccf3cc9daa
+ pkgs/os-specific/linux/ipp-usb/default.nix | 42 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/ipp-usb/default.nix
+
+diff --git a/pkgs/os-specific/linux/ipp-usb/default.nix b/pkgs/os-specific/linux/ipp-usb/default.nix
+new file mode 100644
+index 000000000000..0e79b89cfa34
+--- /dev/null
++++ b/pkgs/os-specific/linux/ipp-usb/default.nix
+@@ -0,0 +1,42 @@
++{ buildGoModule, avahi, libusb1, pkg-config, lib, fetchFromGitHub, ronn }:
++buildGoModule rec {
++  pname = "ipp-usb";
++  version = "0.9.23";
++
++  src = fetchFromGitHub {
++    owner = "openprinting";
++    repo = "ipp-usb";
++    rev = version;
++    sha256 = "sha256-sbPQWKqkTaD3kLNs0noVIzAN9cwDEaULsqO7SMQH2Jo=";
++  };
++
++  postPatch = ''
++    # rebuild with patched paths
++    rm ipp-usb.8
++    substituteInPlace Makefile --replace "install: all" "install: man"
++    substituteInPlace systemd-udev/ipp-usb.service --replace "/sbin" "$out/bin"
++    for i in Makefile paths.go ipp-usb.8.md; do
++      substituteInPlace $i --replace "/usr" "$out"
++      substituteInPlace $i --replace "/var/ipp-usb" "/var/lib/ipp-usb"
++    done
++  '';
++
++  nativeBuildInputs = [ pkg-config ronn ];
++  buildInputs = [ libusb1 avahi ];
++
++  vendorSha256 = "sha256-KwW6KgopjF4tVo8eB4OtpXF5R8jfrJ9nibNmaN8U4l8=";
++
++  postInstall = ''
++    # to accomodate the makefile
++    cp $out/bin/ipp-usb .
++    make install DESTDIR=$out
++  '';
++
++  meta = {
++    description = "Daemon to use the IPP everywhere protocol with USB printers";
++    homepage = "https://github.com/OpenPrinting/ipp-usb";
++    maintainers = [ lib.maintainers.symphorien ];
++    platforms = lib.platforms.linux;
++    license = lib.licenses.bsd2;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aa0c6b4c803a..31ad518a2c63 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2806,6 +2806,8 @@ with pkgs;
+ 
+   ipgrep = callPackage ../tools/networking/ipgrep { };
+ 
++  ipp-usb = callPackage ../os-specific/linux/ipp-usb { };
++
+   itch = callPackage ../games/itch {};
+ 
+   itd = callPackage ../applications/misc/itd { };
