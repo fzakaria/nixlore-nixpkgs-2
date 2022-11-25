@@ -1,15 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] miniupnpc: use cmake for build
-Date: Fri, 25 Nov 2022 12:05:45 +0000
-Message-ID: <202832.merged.1669377945@nixpkgs.nixlore.dev>
-In-Reply-To: <202832@nixpkgs.nixlore.dev>
-References: <202832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.appthreat-vulnerability-db: 2.0.9 -> 3.0.2
+Date: Fri, 25 Nov 2022 12:06:28 +0000
+Message-ID: <202683.c1327395236@nixpkgs.nixlore.dev>
+In-Reply-To: <202683@nixpkgs.nixlore.dev>
+References: <202683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202832
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202683#issuecomment-1327395236
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 9b2dddb95e24cdb0c7de7c2e33564508d6121cbc.
+Result of `nixpkgs-review pr 202683` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- appthreat-depscan
+- python310Packages.appthreat-vulnerability-db
+- python310Packages.cvss
+- python39Packages.appthreat-vulnerability-db
+- python39Packages.cvss
