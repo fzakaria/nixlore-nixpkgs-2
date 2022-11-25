@@ -1,15 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/moonraker: moved default options
-Date: Mon, 21 Nov 2022 08:26:03 +0000
-Message-ID: <173300.closed.1669019163@nixpkgs.nixlore.dev>
-In-Reply-To: <173300@nixpkgs.nixlore.dev>
-References: <173300@nixpkgs.nixlore.dev>
+Subject: Re: dotnet 5 is EOL
+Date: Fri, 25 Nov 2022 02:51:20 +0000
+Message-ID: <173115.c1326967946@nixpkgs.nixlore.dev>
+In-Reply-To: <173115@nixpkgs.nixlore.dev>
+References: <173115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173300
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173115#issuecomment-1326967946
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I believe that after all the above PRs are merged, we should be able to safely remove .NET 5 from nixpkgs :)
