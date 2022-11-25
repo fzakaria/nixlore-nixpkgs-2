@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-22.11] hunspell: fix hash
-Date: Fri, 25 Nov 2022 19:19:27 +0000
-Message-ID: <202895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspell: fix hash
+Date: Fri, 25 Nov 2022 19:19:28 +0000
+Message-ID: <202890.c1327806131@nixpkgs.nixlore.dev>
+In-Reply-To: <202890@nixpkgs.nixlore.dev>
+References: <202890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202890#issuecomment-1327806131
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-22.11`, triggered by a label in #202890.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/202895
-base-commit: 24962fccc40144319d7911771b75f6098b54c522
+Successfully created backport PR #202895 for `staging-22.11`.
