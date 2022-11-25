@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyturbojpeg: 1.6.7 -> 1.7.0
-Date: Fri, 25 Nov 2022 01:39:53 +0000
-Message-ID: <200897.merged.1669340393@nixpkgs.nixlore.dev>
-In-Reply-To: <200897@nixpkgs.nixlore.dev>
-References: <200897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] services.postgresql: Allow configuration of user roles in ensureUser
+Date: Fri, 25 Nov 2022 02:21:58 +0000
+Message-ID: <200724.c1326955971@nixpkgs.nixlore.dev>
+In-Reply-To: <200724@nixpkgs.nixlore.dev>
+References: <200724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200897
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200724#issuecomment-1326955971
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ceb1f221a0745a1e1de42fde1229d25d295ed261.
+Thinking about it a bit more, maybe it would be better to move all these ensure options into a separate module (accessible under e.g. `services.postgresql.provision` to follow what Grafana does). That way it would be clearer that this is something extra.
