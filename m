@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] services.postgresql: Allow configuration of user roles in ensureUser
-Date: Fri, 25 Nov 2022 02:21:58 +0000
-Message-ID: <200724.c1326955971@nixpkgs.nixlore.dev>
-In-Reply-To: <200724@nixpkgs.nixlore.dev>
-References: <200724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneDNN: 2.3.2 -> 2.5.2
+Date: Fri, 25 Nov 2022 02:23:34 +0000
+Message-ID: <200665.c1326956614@nixpkgs.nixlore.dev>
+In-Reply-To: <200665@nixpkgs.nixlore.dev>
+References: <200665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200724#issuecomment-1326955971
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200665#issuecomment-1326956614
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking about it a bit more, maybe it would be better to move all these ensure options into a separate module (accessible under e.g. `services.postgresql.provision` to follow what Grafana does). That way it would be clearer that this is something extra.
+Result of `nixpkgs-review pr 200665` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- aitrack
+- obs-studio-plugins.obs-backgroundremoval
+- oneDNN
+- onnxruntime
+- python310Packages.onnxruntime
+- python39Packages.onnxruntime
