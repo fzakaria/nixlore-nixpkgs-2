@@ -1,16 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.types-setuptools: 65.5.0.3 -> 65.6.0.0, python310Packages.types-colorama: 0.4.15.3 -> 0.4.15.4
-Date: Fri, 25 Nov 2022 12:06:14 +0000
-Message-ID: <202419.c1327395040@nixpkgs.nixlore.dev>
-In-Reply-To: <202419@nixpkgs.nixlore.dev>
-References: <202419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_p11: fix by pinning libp11 to openssl_1_1 as well
+Date: Fri, 25 Nov 2022 13:42:33 +0000
+Message-ID: <202345.merged.1669383753@nixpkgs.nixlore.dev>
+In-Reply-To: <202345@nixpkgs.nixlore.dev>
+References: <202345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202419#issuecomment-1327395040
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202345
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--  `gradient` should be fixed with https://github.com/NixOS/nixpkgs/pull/202813
-- `statmake` will be fixed with https://github.com/NixOS/nixpkgs/pull/202845
+Merged into master as 482476bc1e5e01a17f474f10a75f06bafa38e101.
