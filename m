@@ -1,19 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fq: 0.0.10 -> 0.1.0
-Date: Fri, 25 Nov 2022 01:12:11 +0000
-Message-ID: <202757.c1326929141@nixpkgs.nixlore.dev>
-In-Reply-To: <202757@nixpkgs.nixlore.dev>
-References: <202757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.ssr-nvim: init at 2022-11-24
+Date: Fri, 25 Nov 2022 01:12:12 +0000
+Message-ID: <202739.merged.1669338732@nixpkgs.nixlore.dev>
+In-Reply-To: <202739@nixpkgs.nixlore.dev>
+References: <202739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202757#issuecomment-1326929141
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202739
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202757` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fq
+Merged into master as f56cb2a318a9dcdf59d5d3c72902810b0029bece.
