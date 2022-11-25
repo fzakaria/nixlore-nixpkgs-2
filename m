@@ -1,43 +1,53 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "BlackBeans" <adrien.lc.mathieu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] J: fixing init script
-Date: Fri, 25 Nov 2022 15:43:29 +0000
-Message-ID: <202870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] J: fixing init script
+Date: Fri, 25 Nov 2022 15:43:30 +0000
+Message-ID: <202870.patch.ef7e85259026@nixpkgs.nixlore.dev>
+In-Reply-To: <202870@nixpkgs.nixlore.dev>
+References: <202870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202870/commits/ef7e852590269426404f3704217ae1f3a8cd1888
 X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The startup script used by jconsole (/bin/profile.ijs) doesn't try very hard to understand the file hierarchy it lives in, and just did not work with NixOS. For reasons unknown, it Just Worked for some time, but finally broke with an actual error message every time you launch jconsole in recent versions of nixpkgs. This commit just overwrites all the heuristics J uses to find out where its installation files are, to point where they actually are put by the installer.
-
-###### Description of changes
-
-A patch of the above mentioned init script has been added.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The startup script used by jconsole (/bin/profile.ijs) doesn't try very hard to understand the file hierarchy it lives in, and just did not work with NixOS. For reasons unknown, it Just Worked for some time, but finally broke with an actual error message every time you launch jconsole in recent versions of nixpkgs.
+This commit just overwrites all the heuristics J uses to find out where its installation files are, to point where they actually are put by the installer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202870
-base-commit: e62efc669497efe400eaa752bf6bdeb5893e3075
+ pkgs/development/interpreters/j/default.nix            |  4 ++++
+ pkgs/development/interpreters/j/fix-install-path.patch | 10 ++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/interpreters/j/fix-install-path.patch
+
+diff --git a/pkgs/development/interpreters/j/default.nix b/pkgs/development/interpreters/j/default.nix
+index 5e67986ac105..2da499352b3e 100644
+--- a/pkgs/development/interpreters/j/default.nix
++++ b/pkgs/development/interpreters/j/default.nix
+@@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
+     bc
+   ];
+ 
++  patches = [
++    ./fix-install-path.patch
++  ];
++
+   dontConfigure = true;
+ 
+   # emulating build_all.sh configuration variables
+diff --git a/pkgs/development/interpreters/j/fix-install-path.patch b/pkgs/development/interpreters/j/fix-install-path.patch
+new file mode 100644
+index 000000000000..08f3f98962c9
+--- /dev/null
++++ b/pkgs/development/interpreters/j/fix-install-path.patch
+@@ -0,0 +1,10 @@
++--- a/jlibrary/bin/profile.ijs	2022-11-23 18:45:50.049675025 +0100
+++++ b/jlibrary/bin/profile.ijs	2022-11-23 18:47:43.798532581 +0100
++@@ -13,6 +13,7 @@
++ fhs=. (FHS"_)^:(0=4!:0<'FHS')(5=systype)*.0=#1!:0<BINPATH,'/../system/util/boot.ijs'
++ install=. (0&~:fhs){::install;install,'/share/j/',omitversion{::'9.03';'0'
++ install=. (INSTALLROOT"_)^:(0=4!:0<'INSTALLROOT') install
+++install=. bin,'/../share/j'
++ addons=. install,'/addons'
++ system=. install,'/system'
++ tools=. install,'/tools'
