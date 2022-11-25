@@ -1,15 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "gp2112" <gp2112@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/alps: fixes for service hardening and Hydra failure
-Date: Fri, 25 Nov 2022 00:41:29 +0000
-Message-ID: <202187.c1326917056@nixpkgs.nixlore.dev>
-In-Reply-To: <202187@nixpkgs.nixlore.dev>
-References: <202187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i2p: 1.9.0 -> 2.0.0
+Date: Fri, 25 Nov 2022 00:44:07 +0000
+Message-ID: <202275.c1326918126@nixpkgs.nixlore.dev>
+In-Reply-To: <202275@nixpkgs.nixlore.dev>
+References: <202275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202187#issuecomment-1326917056
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202275#issuecomment-1326918126
+X-GitHub-Login: gp2112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #202755 for `release-22.11`.
+ping @joelmo ?
+I'll add myself as a maintainer, if that's ok
