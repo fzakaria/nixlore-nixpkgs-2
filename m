@@ -1,23 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Fri, 25 Nov 2022 09:00:14 +0000
-Message-ID: <202015.rc1032142686@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.r1194012694@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.r1194012694@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 09:02:21 +0000
+Message-ID: <202015.rc1032144499@nixpkgs.nixlore.dev>
+In-Reply-To: <202015.patch.c0d8c84f4024@nixpkgs.nixlore.dev>
+References: <202015@nixpkgs.nixlore.dev> <202015.patch.c0d8c84f4024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032142686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032144499
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-> @@ -43,12 +51,23 @@ in gcc11Stdenv.mkDerivation {
->    ];
->  
->    cmakeFlags = [
-> -    "-DSERENITY_SOURCE_DIR=${serenity}"
-> +    "-DSERENITY_SOURCE_DIR=${builtins.elemAt srcs 1}"
+> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+> @@ -121,19 +128,23 @@ let
+> [...]
+> +        {
+> +          deps = [ self.qtbase.dev ];
+> +          substitutions = {
+> +            inherit debug;
+> +            fix_qmake_libtool = ./hooks/fix-qmake-libtool.sh;
+> +          };
+> +        } ./hooks/qmake-hook.sh;
+>      };
 
-I don't like this. I'd prefer you give each source a name using a let statement, add them to `srcs` by their names and use the name here.
+Could you drop this unnecessary formatting change? I don't see how the other is better and it seems accidential
