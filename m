@@ -1,80 +1,108 @@
 From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.takethetime: init at 0.3.1
-Date: Fri, 25 Nov 2022 23:28:24 +0000
-Message-ID: <202935.patch.d868a4026344@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.aw-core: init at 0.5.12
+Date: Fri, 25 Nov 2022 23:28:25 +0000
+Message-ID: <202935.patch.91f97cae903f@nixpkgs.nixlore.dev>
 In-Reply-To: <202935@nixpkgs.nixlore.dev>
 References: <202935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935/commits/d868a4026344809497f2f83dfaacafd67496f438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202935/commits/91f97cae903fe739799183fc0cdb9b4287d5c61b
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/takethetime/default.nix    | 41 +++++++++++++++++++
+ .../python-modules/aw-core/default.nix        | 69 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/takethetime/default.nix
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aw-core/default.nix
 
-diff --git a/pkgs/development/python-modules/takethetime/default.nix b/pkgs/development/python-modules/takethetime/default.nix
+diff --git a/pkgs/development/python-modules/aw-core/default.nix b/pkgs/development/python-modules/aw-core/default.nix
 new file mode 100644
-index 000000000000..e6f5dd93b29f
+index 000000000000..e0caf6b41c0e
 --- /dev/null
-+++ b/pkgs/development/python-modules/takethetime/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/aw-core/default.nix
+@@ -0,0 +1,69 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
++, poetry-core
++, jsonschema
++, peewee
++, appdirs
++, iso8601
++, rfc3339-validator
++, takethetime
++, strict-rfc3339
++, tomlkit
++, deprecation
++, timeslot
 +, pytestCheckHook
 +}:
 +
-+buildPythonPackage {
-+  pname = "takethetime";
-+  version = "0.3.1";
++buildPythonPackage rec {
++  pname = "aw-core";
++  version = "0.5.12";
++
++  format = "pyproject";
 +
 +  # pypi distribution doesn't include tests, so build from source instead
 +  src = fetchFromGitHub {
-+    owner = "ErikBjare";
-+    repo = "TakeTheTime";
-+    rev = "b0042ac5b1cc9d3b70ef59167b094469ceb660dd";
-+    sha256 = "sha256-DwsMnP6G3BzOnINttaSC6QKkIKK5qyhUz+lN1DSvkw0=";
++    owner = "ActivityWatch";
++    repo = "aw-core";
++    rev = "v${version}";
++    sha256 = "sha256-DbugVMaQHlHpfbFEsM6kfpDL2VzRs0TDn9klWjAwz64=";
 +  };
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
 +
-+  pytestFlagsArray = [ "tests/tests.py" ];
++  propagatedBuildInputs = [
++    jsonschema
++    peewee
++    appdirs
++    iso8601
++    rfc3339-validator
++    takethetime
++    strict-rfc3339
++    tomlkit
++    deprecation
++    timeslot
++  ];
 +
-+  pythonImportsCheck = [ "takethetime" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
 +
-+  # Latest release is v0.3.1 on pypi, but this version was not bumped in
-+  # the setup.py, causing packages that depend on v0.3.1 to fail to build.
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "version='0.3'" "version='0.3.1'"
++  preCheck = ''
++    # Fake home folder for tests that write to $HOME
++    export HOME="$TMPDIR"
 +  '';
 +
++  pythonImportsCheck = [ "aw_core" ];
++
 +  meta = with lib; {
-+    description = "Simple time taking library using context managers";
-+    homepage = "https://github.com/ErikBjare/TakeTheTime";
++    description = "Core library for ActivityWatch";
++    homepage = "https://github.com/ActivityWatch/aw-core";
 +    maintainers = with maintainers; [ huantian ];
-+    license = licenses.mit;
++    license = licenses.mpl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1510a4a0efaf..0af5df74e9f8 100644
+index 0af5df74e9f8..8d4a6187eba5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11548,6 +11548,8 @@ self: super: with self; {
+@@ -847,6 +847,8 @@ self: super: with self; {
  
-   tailscale = callPackage ../development/python-modules/tailscale { };
+   avro-python3 = callPackage ../development/python-modules/avro-python3 { };
  
-+  takethetime = callPackage ../development/python-modules/takethetime { };
++  aw-core = callPackage ../development/python-modules/aw-core { };
 +
-   tank-utility = callPackage ../development/python-modules/tank-utility { };
+   awacs = callPackage ../development/python-modules/awacs { };
  
-   tappy = callPackage ../development/python-modules/tappy { };
+   awesome-slugify = callPackage ../development/python-modules/awesome-slugify { };
