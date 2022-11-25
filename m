@@ -1,25 +1,23 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Fri, 25 Nov 2022 17:22:39 +0000
-Message-ID: <202015.rc1032617694@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1032318559@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1032318559@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 17:24:17 +0000
+Message-ID: <202015.rc1032618325@nixpkgs.nixlore.dev>
+In-Reply-To: <202015.rc1032142686@nixpkgs.nixlore.dev>
+References: <202015@nixpkgs.nixlore.dev> <202015.rc1032142686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032617694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1032618325
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
-> @@ -47,7 +46,9 @@
+> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+> @@ -43,12 +51,23 @@ in gcc11Stdenv.mkDerivation {
+>    ];
 >  
->      preConfigure = ''
->        # we don't want to build a .pkg
-> -      sed -i 's/ADD_SUBDIRECTORY(osxinstall)//g' CMakeLists.txt
-> +      substituteInPlace CMakeLists.txt \
-> +        --replace "IF(APPLE)" "IF(0)" \
-> +        --replace "CMAKE_SYSTEM_NAME MATCHES AIX" "APPLE"
+>    cmakeFlags = [
+> -    "-DSERENITY_SOURCE_DIR=${serenity}"
+> +    "-DSERENITY_SOURCE_DIR=${builtins.elemAt srcs 1}"
 
-In cmake 0 == False, now I got it. I thought you had substituted the apple check for a tautology.
+Yeah, I started the review before you pushed :)
