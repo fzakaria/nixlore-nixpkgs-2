@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_nnn:_4.6_=E2=86=92_4.7?=
-Date: Fri, 25 Nov 2022 03:16:46 +0000
-Message-ID: <202722.rc1031973429@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 03:22:05 +0000
+Message-ID: <202722.rc1031974974@nixpkgs.nixlore.dev>
 In-Reply-To: <202722.rc1031903083@nixpkgs.nixlore.dev>
 References: <202722@nixpkgs.nixlore.dev> <202722.rc1031903083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202722#discussion_r1031973429
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202722#discussion_r1031974974
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -stdenv.mkDerivation rec {
 > +stdenv.mkDerivation (finalAttrs: {
 
-That's new recless style (https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes).
+Are there any benefits or conventions to use this instead of `rec`?
