@@ -1,41 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polychromatic: fix qt wrapper
-Date: Fri, 25 Nov 2022 20:36:38 +0000
-Message-ID: <202908.patch.fd9fef233ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <202908@nixpkgs.nixlore.dev>
-References: <202908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sane-backends: 1.0.32 -> 1.1.1
+Date: Fri, 25 Nov 2022 20:37:00 +0000
+Message-ID: <202874.rc1032679417@nixpkgs.nixlore.dev>
+In-Reply-To: <202874.rc1032666822@nixpkgs.nixlore.dev>
+References: <202874@nixpkgs.nixlore.dev> <202874.rc1032666822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202908/commits/fd9fef233ab2fea7adebd152e71f881f5b0d26c8
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202874#discussion_r1032679417
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before the qt wrapper did nothing because dontWrapQtApps was set but the
-arguments where not used anywhere.
----
- pkgs/applications/misc/polychromatic/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
+> @@ -16,17 +16,19 @@
+> [...]
+>      # https://gitlab.com/sane-project/backends/-/issues/440
+>      # unfortunately this make the url unpredictable on update, to find the link
+>      # go to https://gitlab.com/sane-project/backends/-/releases and choose
+> -    # the link with other in the URL.
+> -    url = "https://gitlab.com/sane-project/backends/uploads/104f09c07d35519cc8e72e604f11643f/sane-backends-1.0.32.tar.gz";
+> -    sha256 = "055iicihxa6b28iv5fnz13n67frdr5nrydq2c846f9x7q0vw4a1s";
+> +    # the link under the heading "Other".
+> +    src = fetchurl {
 
-diff --git a/pkgs/applications/misc/polychromatic/default.nix b/pkgs/applications/misc/polychromatic/default.nix
-index fc6b6a1e2d4a..4dd441ad7ca6 100644
---- a/pkgs/applications/misc/polychromatic/default.nix
-+++ b/pkgs/applications/misc/polychromatic/default.nix
-@@ -41,7 +41,7 @@ python3Packages.buildPythonApplication rec {
-     scripts/build-styles.sh
-   '';
- 
--  nativeBuildInputs = with python3Packages; [
-+  nativeBuildInputs = [
-     gettext
-     gobject-introspection
-     meson
-@@ -67,6 +67,7 @@ python3Packages.buildPythonApplication rec {
- 
-   makeWrapperArgs = [
-     "\${gappsWrapperArgs[@]}"
-+    "\${qtWrapperArgs[@]}"
-   ];
- 
-   meta = with lib; {
+ahah I had fixed it locally but forgot to force push... thanks!
