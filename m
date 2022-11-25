@@ -1,41 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sapling: init at 0.1.20221118-210929-cfbb68aa
-Date: Fri, 25 Nov 2022 20:17:45 +0000
-Message-ID: <201798.rc1032673727@nixpkgs.nixlore.dev>
-In-Reply-To: <201798.rc1027231600@nixpkgs.nixlore.dev>
-References: <201798@nixpkgs.nixlore.dev> <201798.rc1027231600@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 20:26:43 +0000
+Message-ID: <201798.c1327867834@nixpkgs.nixlore.dev>
+In-Reply-To: <201798@nixpkgs.nixlore.dev>
+References: <201798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201798#discussion_r1032673727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201798#issuecomment-1327867834
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sapling/default.nix b/pkgs/applications/version-management/sapling/default.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +      ln -s ${decorator} decorator-5.0.9-py3-none-any.whl
-> +      ln -s ${pickleshare} pickleshare-0.7.5-py2.py3-none-any.whl
-> +      ln -s ${Pygments} Pygments-2.9.0-py3-none-any.whl
-> +      ln -s ${traitlets} traitlets-4.3.3-py2.py3-none-any.whl
-> +      ln -s ${six} six-1.16.0-py2.py3-none-any.whl
-> +      ln -s ${ipython_genutils} ipython_genutils-0.2.0-py2.py3-none-any.whl
-> +      ln -s ${ipdb} ipdb-0.13.9.tar.gz
-> +      ln -s ${Cython} Cython-0.29.26.tar.gz )
+> Basically looks good to me, assuming we're all on board with the Rust and Python stuff going on here. I could make one or two minor nits but it isn't worth it honestly.
 
-> Part of the problem is that we're going to need continuous integration and testing with upstream's builds in order to make sure this works,
+As someone who has its sleeves really deep into nixpkgs python ecosystem the merged solution here is not acceptable from the view of python packages. If something is broken from the python side because of the non standard vendoring here then you are most likely out of luck and need to solve it yourself. 
 
-Yes, like for *any* other program in nixpkgs which is not using upstreams vendored dependencies (which no program should) and where upstream does not have really tight version ranges which has its own problems.
+> I'm not an expert in the Python dependency management world and haven't fully explored choices like poetry and others. If there is a format to declare the dependencies (requirements.txt?) more formally, I think we can support that.
 
-> I know Nix is a build paltform
+nixpkgs supports setup.py/setuptools, requirements.txt, pyproject, flit, hatchling and probably some more. Anything would be better for us than directly downloading things from pypi and vendoring them.
 
-yes and nixpkgs is a package collection that is comparable to the ones used by apt and rpm and using such hacks would be completely unacceptable for the main repository. 
+> @pbar1 The dependencies are the same for all platforms. The zip used on Windows is an optimization since reading too many small files are slower on Windows' filesystem. On other platforms, we use `site-packages/` or just provide the dependencies as plain files for the dependencies. That said, they are mainly just `IPython` dependencies for the `debugshell` command, and `toml` for EdenFS on Windows support. So if they are missing most commands might still run. The documentation site has a few references to the `debugshell` command though, since it could be useful for developers to explore internals.
 
-If you need something that "just works" then upstreaming to nixpkgs might not be the option you are searching for for packages like sapling that have such a horrible build process. 
+We do not have support for python on windows out of the box or target that, so nothing to worry about yet. Most of python build systems support making dependencies platform specific.
 
-> I know I sound very bitter but I see this attitude repeatedly where PR creators are punished for their attempts. OP has a working binary, great, lets go with it. I am all for maintainability but hey, there are no spaces at the end of newline so that should be good enough!
+---
 
-nixpkgs has a higher standard then things working. Otherwise managing security patches would be impossible. If this is the best solution we have right now then I'd rather not have sapling.
-
-I just skimmed through @thoughtpolice posts but this PR should have not be merged in this state and I am voting for reverting it rather than having this compromise.
+If you need this package a week after its release and are fine with using such workarounds, then having the nix file out of tree would be a better solution than having major compromises. I am not happy that this got merged at this stage.
