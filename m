@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: fix build with musl
-Date: Fri, 25 Nov 2022 09:33:22 +0000
-Message-ID: <202618.c1327211538@nixpkgs.nixlore.dev>
-In-Reply-To: <202618@nixpkgs.nixlore.dev>
-References: <202618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] wasabiwallet: 2.0.1.3 -> 2.0.2
+Date: Fri, 25 Nov 2022 09:33:24 +0000
+Message-ID: <202809.merged.1669368804@nixpkgs.nixlore.dev>
+In-Reply-To: <202809@nixpkgs.nixlore.dev>
+References: <202809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202618#issuecomment-1327211538
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202809
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it perhaps supposed to be backported to release-22.11 AND release-22.05? Currently it's only being backported to release-22.05, which seems wrong.
+Merged into release-22.11 as 03bcf3a0834df6c8dec5bd09c97e99ffaec39466.
