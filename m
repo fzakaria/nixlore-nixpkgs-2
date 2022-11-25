@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eventstore: 22.6.0 -> 22.10.0
+Subject: Re: [PATCH 0/2] wasabiwallet: 2.0.1.3 -> 2.0.2
 Date: Fri, 25 Nov 2022 02:58:27 +0000
-Message-ID: <202571.c1326970997@nixpkgs.nixlore.dev>
-In-Reply-To: <202571@nixpkgs.nixlore.dev>
-References: <202571@nixpkgs.nixlore.dev>
+Message-ID: <202582.c1326971002@nixpkgs.nixlore.dev>
+In-Reply-To: <202582@nixpkgs.nixlore.dev>
+References: <202582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202571#issuecomment-1326970997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202582#issuecomment-1326971002
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
