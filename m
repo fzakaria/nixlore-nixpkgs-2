@@ -1,17 +1,17 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "machadofguilherme" <machadofguilherme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searx: 1.0.0 -> 1.1.0
-Date: Wed, 23 Nov 2022 22:14:22 +0000
-Message-ID: <191550.r1192314857@nixpkgs.nixlore.dev>
-In-Reply-To: <191550@nixpkgs.nixlore.dev>
-References: <191550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.21 -> 8.0.30
+Date: Fri, 25 Nov 2022 01:53:07 +0000
+Message-ID: <191174.c1326942530@nixpkgs.nixlore.dev>
+In-Reply-To: <191174@nixpkgs.nixlore.dev>
+References: <191174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191550#pullrequestreview-1192314857
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191174#issuecomment-1326942530
+X-GitHub-Login: machadofguilherme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It didn't work here. I executed the following command :
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+`nix-env -iA nixos.mysql-workbench`
