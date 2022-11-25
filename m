@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signald: use Gradle 7
-Date: Fri, 25 Nov 2022 21:42:52 +0000
-Message-ID: <202905.c1327897554@nixpkgs.nixlore.dev>
-In-Reply-To: <202905@nixpkgs.nixlore.dev>
-References: <202905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 1.7 -> 1.7.1
+Date: Fri, 25 Nov 2022 21:44:01 +0000
+Message-ID: <202913.r1194779407@nixpkgs.nixlore.dev>
+In-Reply-To: <202913@nixpkgs.nixlore.dev>
+References: <202913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202905#issuecomment-1327897554
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202913#pullrequestreview-1194779407
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #202921 for `release-22.11`.
+> criu: load libcriu dynamically.
+
+we might need to do something about this, libcriu no longer shows up in the `ldd` output
