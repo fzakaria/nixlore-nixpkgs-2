@@ -1,64 +1,41 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildCargoPackage fails when a dependency uses `[workspace.dependencies]`
-Date: Fri, 25 Nov 2022 02:18:02 +0000
-Message-ID: <202762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freefilesync: 11.27 -> 11.28
+Date: Fri, 25 Nov 2022 02:20:31 +0000
+Message-ID: <202763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202762
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202763
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-When a rust crate [uses workspace.dependencies](https://github.com/YoloDev/hass-rs/blob/0014313a19be1160da2a7d180a567edae7e72cfb/Cargo.toml#L10) and a nix package attempts to depend on it, building fails:
+https://freefilesync.org/download.php
 
-```
-++ env CC_x86_64-unknown-linux-gnu=/nix/store/dq0xwmsk1g0i2ayg6pb7y87na2knzylh-gcc-wrapper-11.3.0/bin/cc CXX_x86_64-unknown-linux-gnu=/nix/store/dq0xwmsk1g0i2ayg6pb7y87na2knzylh-gcc-wrapper-11.3.0/bin/c++ CC_x86_64-unknown-linux-gnu=/nix/store/dq0xwmsk1g0i2ayg6pb7y87na2knzylh-gcc-wrapper-11.3.0/bin/cc CXX_x86_64-unknown-linux-gnu=/nix/store/dq0xwmsk1g0i2ayg6pb7y87na2knzylh-gcc-wrapper-11.3.0/bin/c++ cargo build -j 32 --target x86_64-unknown-linux-gnu --frozen --release
-failed to get `hass-mqtt-discovery` as a dependency of package `test v0.0.0 (/build/source)`
+###### Things done
 
-Caused by:
-  failed to load source for dependency `hass-mqtt-discovery`
-
-Caused by:
-  Unable to update https://github.com/YoloDev/hass-rs?branch=poc/builder#0014313a
-
-Caused by:
-  failed to update replaced source https://github.com/YoloDev/hass-rs?branch=poc/builder#0014313a
-
-Caused by:
-  failed to parse manifest at `/build/cargo-vendor-dir/hass-mqtt-discovery-macros-0.0.0/Cargo.toml`
-
-Caused by:
-  failed to find a workspace root
-
-```
-
-### Steps To Reproduce
-
-Try building a [test package that depends on such a crate](https://github.com/arcnmx/hass-rs/blob/nixpkgs-repro/flake.nix):
-
-```bash
-nix build -L github:arcnmx/hass-rs/nixpkgs-repro#
-```
-
-### Expected behavior
-It should build!
-
-### Additional context
-
-[Removing the workspace.dependencies](https://github.com/arcnmx/hass-rs/commit/c0dff6de4f0b509a05ae6e585d123c7c2e495c8c) (and updating the package to use it) allows the build to work normally.
-
-This issue presumably interacts with cargo vendor and `importCargoLock` in some way, but I'm not really sure what's at fault here?
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-:; nix run nixpkgs#nix-info
-system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.11.0, nixpkgs: /home/arc/.config/nix/path/nixpkgs)
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/202762
+GitHub: https://github.com/NixOS/nixpkgs/pull/202763
+base-commit: 59acc59808dffdf2d7dbc3097b4d41036be26ad5
