@@ -1,23 +1,19 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gruvbox-dark-icons: fix icon theme name
-Date: Fri, 25 Nov 2022 01:12:25 +0000
-Message-ID: <202706.rc1031933034@nixpkgs.nixlore.dev>
-In-Reply-To: <202706.patch.c0492c5ae582@nixpkgs.nixlore.dev>
-References: <202706@nixpkgs.nixlore.dev> <202706.patch.c0492c5ae582@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 01:12:33 +0000
+Message-ID: <202706.r1193730951@nixpkgs.nixlore.dev>
+In-Reply-To: <202706@nixpkgs.nixlore.dev>
+References: <202706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202706#discussion_r1031933034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202706#pullrequestreview-1193730951
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix b/pkgs/data/icons/gruvbox-dark-icons-gtk/default.nix
-> @@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
->      homepage = "https://github.com/jmattheis/gruvbox-dark-gtk";
->      license = licenses.gpl3Only;
->      platforms = platforms.unix;
-> -    maintainers = [ maintainers.nomisiv ];
-> +    maintainers = with maintainers; [ nomisiv bigshaq9999 ];
+Changes requested.
 
-Are you a contributor already? O.o
+When I told you to modify the commit message, I was not referring about the title of Github web GUI, but about the message you wrote when you fire `git commit` before `git push`.
+
+ You can reword it via `git commit --amend`.
