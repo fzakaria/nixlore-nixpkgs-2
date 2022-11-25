@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: include upstream udev rules
-Date: Thu, 24 Nov 2022 22:07:36 +0000
-Message-ID: <198823.c1326862840@nixpkgs.nixlore.dev>
-In-Reply-To: <198823@nixpkgs.nixlore.dev>
-References: <198823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashrat: init at 1.15
+Date: Fri, 25 Nov 2022 08:45:15 +0000
+Message-ID: <198633.c1327166050@nixpkgs.nixlore.dev>
+In-Reply-To: <198633@nixpkgs.nixlore.dev>
+References: <198633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198823#issuecomment-1326862840
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198633#issuecomment-1327166050
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the `reload-systemd-vconsole-setup` service might be interfering with the tests since it is pulled by `multi-user.target`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/689
