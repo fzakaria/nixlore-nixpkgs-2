@@ -1,27 +1,24 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/mastodon: fix init db on remote postgresql
-Date: Fri, 25 Nov 2022 09:05:19 +0000
-Message-ID: <117126.rc1032147181@nixpkgs.nixlore.dev>
-In-Reply-To: <117126.rc1030170336@nixpkgs.nixlore.dev>
-References: <117126@nixpkgs.nixlore.dev> <117126.rc1030170336@nixpkgs.nixlore.dev>
+Date: Fri, 25 Nov 2022 09:08:09 +0000
+Message-ID: <117126.rc1032149608@nixpkgs.nixlore.dev>
+In-Reply-To: <117126.patch.883a56c0cc44@nixpkgs.nixlore.dev>
+References: <117126@nixpkgs.nixlore.dev> <117126.patch.883a56c0cc44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#discussion_r1032147181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#discussion_r1032149608
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -511,7 +538,16 @@ in {
-> [...]
-> +
-> +        export PGPASSFILE
-> +        PGPASSFILE=$(mktemp)
-> +        cat > $PGPASSFILE <<EOF
-> +        ${cfg.database.host}:${toString cfg.database.port}:${cfg.database.name}:${cfg.database.user}:$(cat ${cfg.database.passwordFile})
-> +        EOF
-> +
-> +      '' + ''
+> diff --git a/nixos/tests/web-apps/mastodon/default.nix b/nixos/tests/web-apps/mastodon/default.nix
+> @@ -0,0 +1,5 @@
+> +{ system ? builtins.currentSystem, handleTestOn }:
+> +{
+> +  mastodon-standart = handleTestOn [ "x86_64-linux" "i686-linux" "aarch64-linux" ] ./mastodon-std.nix { inherit system; };
 
-Ah yes thanks! My bad.
+```suggestion
+  standard = handleTestOn [ "x86_64-linux" "i686-linux" "aarch64-linux" ] ./standard.nix { inherit system; };
+```
+This seems like a good solution to group the tests! Now since `mastodon` then already serves as a namespace in the attribute names and file names, we can simplify this, fix a typo and make it consistent.
