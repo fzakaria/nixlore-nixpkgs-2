@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aspino, avy, glucose: fix build
-Date: Fri, 25 Nov 2022 15:50:06 +0000
-Message-ID: <198871.rc1032566692@nixpkgs.nixlore.dev>
-In-Reply-To: <198871.rc1010689134@nixpkgs.nixlore.dev>
-References: <198871@nixpkgs.nixlore.dev> <198871.rc1010689134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashrat: init at 1.15
+Date: Fri, 25 Nov 2022 17:00:33 +0000
+Message-ID: <198633.rc1032607009@nixpkgs.nixlore.dev>
+In-Reply-To: <198633.patch.badc84b69e4b@nixpkgs.nixlore.dev>
+References: <198633@nixpkgs.nixlore.dev> <198633.patch.badc84b69e4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198871#discussion_r1032566692
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198633#discussion_r1032607009
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/aspino/default.nix b/pkgs/applications/science/logic/aspino/default.nix
-> @@ -23,7 +23,10 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/tools/security/hashrat/default.nix b/pkgs/tools/security/hashrat/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
->      substituteInPlace Makefile \
->        --replace "GCC = g++" "GCC = c++"
-> -
-> +    substituteInPlace src/main.cc \
-> +      --replace "defined(__linux__)" "defined(__linux__) && defined(__x86_64__)"
-> +    substituteInPlace src/MaxSatSolver.cc \
-> +      --replace "occ[i][sign(softLiterals[j])] > 0" "occ[i][sign(softLiterals[j])] != 0"
->      patchShebangs .
+> +  src = fetchFromGitHub {
+> +    owner = "ColumPaget";
+> +    repo = "Hashrat";
+> +    rev = "v${version}";
+> +    hash = "sha256-+3IPCJS++7CE0ZrJb62LCRrAn2J4uCF3a1oOzDoOW0w=";
+> +  };
+> +
+> +  configureFlags = [ "--enable-xattr" ];
 
-I think we can even remove patchShebangs: #!/bin/sh seems perfectly legal to me.
+Does removing this for darwin make it build? Otherwise just mark it broken or change platform if upstream has no darwin support.
