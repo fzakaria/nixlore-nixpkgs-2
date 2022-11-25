@@ -1,76 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] z3: use python3
-Date: Fri, 25 Nov 2022 21:52:30 +0000
-Message-ID: <202797.c1327902910@nixpkgs.nixlore.dev>
-In-Reply-To: <202797@nixpkgs.nixlore.dev>
-References: <202797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jackmix: build using python3
+Date: Fri, 25 Nov 2022 21:54:33 +0000
+Message-ID: <202925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202797#issuecomment-1327902910
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202925
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202797` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Motivated by https://github.com/NixOS/nixpkgs/pull/201859.
 
-  8 packages marked as broken and skipped:
+###### Description of changes
 
-- libsForQt512.kdev-php
-- libsForQt512.kdev-python
-- libsForQt512.kdevelop
-- libsForQt512.kdevelop-unwrapped
-- libsForQt514.kdev-php
-- libsForQt514.kdev-python
-- libsForQt514.kdevelop
-- libsForQt514.kdevelop-unwrapped
+###### Things done
 
-  2 packages failed to build:
-
-- acl2
-- freeorion
-
-  38 packages built:
-
-- boogie (dotnetPackages.Boogie)
-- cppcheck
-- dafny (dotnetPackages.Dafny)
-- dotnetPackages.Boogie_2_4_1
-- echidna
-- fstar
-- hal-hardware-analyzer
-- haskellPackages.crackNum
-- haskellPackages.hevm
-- haskellPackages.hz3
-- haskellPackages.linearEqSolver
-- haskellPackages.ntha
-- haskellPackages.sbv
-- haskellPackages.z3
-- isabelle
-- isabelle-components.isabelle-linter
-- klee
-- libbap
-- libsForQt5.kdev-php (libsForQt515.kdev-php ,plasma5Packages.kdev-php)
-- libsForQt5.kdev-python (libsForQt515.kdev-python ,plasma5Packages.kdev-python)
-- libsForQt5.kdevelop (libsForQt515.kdevelop ,plasma5Packages.kdevelop)
-- libsForQt5.kdevelop-unwrapped (libsForQt515.kdevelop-unwrapped ,plasma5Packages.kdevelop-unwrapped)
-- petrinizer
-- pony-corral
-- ponyc
-- python310Packages.bap
-- python39Packages.bap
-- python39Packages.manticore
-- rsstail
-- solc
-- sqlitecpp
-- tlaps
-- vampire
-- z3 (z3_4_8)
-- z3-tptp
-- z3_4_11
-- z3_4_7
-- zz
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-acl2 has an unfree license and freeorion fails because boost 1.69.0 fails to build.
+GitHub: https://github.com/NixOS/nixpkgs/pull/202925
+base-commit: 9ecb3b8e4440db6051202d5183139c2608ea8ba4
