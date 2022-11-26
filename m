@@ -1,35 +1,17 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] kodi: addon updates
-Date: Sat, 26 Nov 2022 21:05:00 +0000
-Message-ID: <201836.r1194908375@nixpkgs.nixlore.dev>
-In-Reply-To: <201836@nixpkgs.nixlore.dev>
-References: <201836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] cups-kyocera: fix source URL
+Date: Sat, 26 Nov 2022 21:16:43 +0000
+Message-ID: <202016.c1328115980@nixpkgs.nixlore.dev>
+In-Reply-To: <202016@nixpkgs.nixlore.dev>
+References: <202016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201836#pullrequestreview-1194908375
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202016#issuecomment-1328115980
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last round of testing.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tested with no issues:
-```
-kodi.packages.libretro-genplus
-kodi.packages.libretro-mgba
-kodi.packages.libretro-snes9x
-kodi.packages.orftvthek
-kodi.packages.svtplay
-kodi.packages.visualization-waveform
-```
-
-Not tested, I just installed them. Could not find a use case to test them.
-```
-kodi.packages.pvr-iptvsimple
-kodi.packages.vfs-libarchive
-kodi.packages.vfs-sftp
-```
-Conclusion: Apart from `svtplay` everything seems to work.
-
-Thanks for the packaging work.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1474
