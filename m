@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tile38: 1.29.1 -> 1.30.0
-Date: Sat, 26 Nov 2022 09:00:54 +0000
-Message-ID: <200973.merged.1669453254@nixpkgs.nixlore.dev>
-In-Reply-To: <200973@nixpkgs.nixlore.dev>
-References: <200973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bkcrack: init at 1.5.0
+Date: Sat, 26 Nov 2022 12:41:02 +0000
+Message-ID: <200762.r1194870961@nixpkgs.nixlore.dev>
+In-Reply-To: <200762@nixpkgs.nixlore.dev>
+References: <200762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200973
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200762#pullrequestreview-1194870961
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a4ed475c9041ce5e8040aa5edaa1d3f56fabb9d.
+Approved.
+
+nah, that fixed date string is really standard; I would have expected it to be 1970-01-01, but it is not worth fixing or patching.
+
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
