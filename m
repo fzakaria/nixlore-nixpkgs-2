@@ -1,33 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python310Packages.zha-quirks: add changelog to meta
-Date: Sat, 26 Nov 2022 15:25:51 +0000
-Message-ID: <203081.patch.c15346330266@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python310Packages.zha-quirks: 0.0.86 -> 0.0.87
+Date: Sat, 26 Nov 2022 15:25:52 +0000
+Message-ID: <203081.patch.c66e8379f85b@nixpkgs.nixlore.dev>
 In-Reply-To: <203081@nixpkgs.nixlore.dev>
 References: <203081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203081/commits/c15346330266b114d947e6dc003a923b2687c350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203081/commits/c66e8379f85be7712f1074c1a3640a9af12024e6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.87
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index f81a155bdfa5..c58e3e1d6fbb 100644
+index c58e3e1d6fbb..86059d60b0cb 100644
 --- a/pkgs/development/python-modules/zha-quirks/default.nix
 +++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -39,8 +39,9 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "ZHA Device Handlers are custom quirks implementations for Zigpy";
-     homepage = "https://github.com/dmulcahey/zha-device-handlers";
-+    changelog = "https://github.com/zigpy/zha-device-handlers/releases/tag/${version}";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ fab ];
-     platforms = platforms.linux;
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "zha-quirks";
+-  version = "0.0.86";
++  version = "0.0.87";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha-device-handlers";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-gKYpjen5JLMiZITLGZbcgqDZedsxeofZyMhRR2ti3Ew=";
++    hash = "sha256-MX+UWS1h2HMIhyrhtn/tzti2w9RBHptVE3klATIXvAM=";
    };
- }
+ 
+   propagatedBuildInputs = [
