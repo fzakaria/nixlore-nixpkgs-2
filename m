@@ -1,47 +1,55 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_the-foundation:_1.4.0_=E2=86=92_1.5.0?=
-Date: Sat, 26 Nov 2022 08:16:10 +0000
-Message-ID: <202997.patch.ff883d255701@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_lagrange:_1.13.8_=E2=86=92_1.14.1?=
+Date: Sat, 26 Nov 2022 08:16:11 +0000
+Message-ID: <202997.patch.57041d44e8d4@nixpkgs.nixlore.dev>
 In-Reply-To: <202997@nixpkgs.nixlore.dev>
 References: <202997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202997/commits/ff883d2557013b5cc1dad788eba5abf4e4975da5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202997/commits/57041d44e8d42ac173ecf061472171c14aa6cc32
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/the-foundation/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../networking/browsers/lagrange/default.nix         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/the-foundation/default.nix b/pkgs/development/libraries/the-foundation/default.nix
-index 95c8653a4663..95ea916e09b9 100644
---- a/pkgs/development/libraries/the-foundation/default.nix
-+++ b/pkgs/development/libraries/the-foundation/default.nix
-@@ -10,16 +10,16 @@
- , zlib
+diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+index b41f95b0b0cc..989903329778 100644
+--- a/pkgs/applications/networking/browsers/lagrange/default.nix
++++ b/pkgs/applications/networking/browsers/lagrange/default.nix
+@@ -15,15 +15,15 @@
+ , enableTUI ? false, ncurses, sealcurses
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "the-foundation";
--  version = "1.4.0";
-+  version = "1.5.0";
+   pname = "lagrange";
+-  version = "1.13.8";
++  version = "1.14.1";
  
-   src = fetchFromGitea {
-     domain = "git.skyjake.fi";
+   src = fetchFromGitHub {
      owner = "skyjake";
-     repo = "the_Foundation";
+     repo = "lagrange";
 -    rev = "v${version}";
--    hash = "sha256-IHwWJryG4HcrW9Bf8KJrisCrbF86RBQj6Xl1HTmcr6k=";
+-    sha256 = "sha256-SdncFkMCAY28njw361R70h6gcK0YHSU7AUwf9wzxCRo=";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-wPFBKc20/ED58RFpDhmPnlSHCf3FG5sD2ubQOl5NF+o=";
++    hash = "sha256-xS6cyramlcItjRBSSunzm39zcGXdX9s/pvi0tsaTkW8=";
    };
  
-   nativeBuildInputs = [ cmake pkg-config ];
-@@ -38,4 +38,4 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake pkg-config zip ];
+@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = nix-update-script {
+-      attrPath = pname;
++      attrPath = finalAttrs.pname;
+     };
+   };
+ 
+@@ -62,4 +62,4 @@ stdenv.mkDerivation rec {
      maintainers = with maintainers; [ sikmir ];
      platforms = platforms.unix;
    };
