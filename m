@@ -1,122 +1,15 @@
-From: "Krisztian Szabo" <krisztian@deep-impact.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asc: 2.6.0.0 -> 2.6.3.0
-Date: Sat, 26 Nov 2022 12:10:29 +0000
-Message-ID: <203045.patch.a63ffb18cbea@nixpkgs.nixlore.dev>
-In-Reply-To: <203045@nixpkgs.nixlore.dev>
-References: <203045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purple-plugin-pack: 2.7.0 -> 2.8.0
+Date: Sat, 26 Nov 2022 12:11:40 +0000
+Message-ID: <202955.merged.1669464700@nixpkgs.nixlore.dev>
+In-Reply-To: <202955@nixpkgs.nixlore.dev>
+References: <202955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203045/commits/a63ffb18cbea25f8dbe7d7f83600d293842d8176
-X-GitHub-Login: thenonameguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202955
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fixes build
-- Updated to new source repository which users newer libraries
----
- pkgs/games/asc/default.nix      | 72 ++++++++++++++++++++++++++-------
- pkgs/top-level/all-packages.nix |  1 -
- 2 files changed, 57 insertions(+), 16 deletions(-)
-
-diff --git a/pkgs/games/asc/default.nix b/pkgs/games/asc/default.nix
-index f351040ff883..94a16f60140d 100644
---- a/pkgs/games/asc/default.nix
-+++ b/pkgs/games/asc/default.nix
-@@ -1,27 +1,69 @@
--{ fetchurl, lib, stdenv, SDL, SDL_image, SDL_mixer, SDL_sound, libsigcxx, physfs
--, boost, expat, freetype, libjpeg, wxGTK32, lua, perl, pkg-config, zlib, zip, bzip2
--, libpng, libtiff, fluidsynth, libmikmod, libvorbis, flac, libogg }:
-+{ fetchFromGitHub
-+, lib
-+, stdenv
-+, SDL
-+, SDL_image
-+, SDL_mixer
-+, SDL_sound
-+, libsigcxx
-+, physfs
-+, boost
-+, expat
-+, freetype
-+, libjpeg
-+, wxGTK32
-+, lua
-+, perl
-+, pkg-config
-+, zlib
-+, zip
-+, bzip2
-+, libpng
-+, libtiff
-+, fluidsynth
-+, libmikmod
-+, libvorbis
-+, flac
-+, libogg
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "asc";
--  version = "2.6.0.0";
-+  version = "2.6.3.0";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/asc-hq/asc-${version}.tar.bz2";
--    sha256 = "1fybasb6srqfg6pqbvh0s0vvzjq9r0n6aq0z44hs7n68kmaam775";
-+  src = fetchFromGitHub {
-+    owner = "ValHaris";
-+    repo = "asc-hq";
-+    rev = "fa3bca082a5cea2b35812349f99b877f0113aef0";
-+    sha256 = "atamYCN2mOqxV6auToTeWdpKuFfC+GLfLdRsfT0ouwQ=";
-   };
- 
--  configureFlags = [ "--disable-paragui" "--disable-paraguitest" ];
--
--  NIX_CFLAGS_COMPILE = "-fpermissive -Wno-error=narrowing -std=c++11"; # I'm too lazy to catch all gcc47-related problems
--  hardeningDisable = [ "format" ];
--
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
--    SDL SDL_image SDL_mixer SDL_sound libsigcxx physfs boost expat
--    freetype libjpeg wxGTK32 lua perl zlib zip bzip2 libpng
--    libtiff fluidsynth libmikmod flac libvorbis libogg
-+    SDL
-+    SDL_image
-+    SDL_mixer
-+    SDL_sound
-+    physfs
-+    boost
-+    expat
-+    freetype
-+    libjpeg
-+    wxGTK32
-+    lua
-+    perl
-+    zlib
-+    zip
-+    bzip2
-+    libpng
-+    libtiff
-+    fluidsynth
-+    libmikmod
-+    flac
-+    libvorbis
-+    libogg
-+    libsigcxx
-   ];
- 
-   meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e923ae3062c8..83211fc1705f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33961,7 +33961,6 @@ with pkgs;
- 
-   asc = callPackage ../games/asc {
-     lua = lua5_1;
--    libsigcxx = libsigcxx12;
-     physfs = physfs_2;
-   };
- 
+Merged into master as ac21be8ae4a15415d55a979e0d7efe6d073cc5d5.
