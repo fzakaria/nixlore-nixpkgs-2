@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.torch: 1.12.1 -> 1.13.0
-Date: Sat, 26 Nov 2022 21:22:17 +0000
-Message-ID: <202769.c1328116644@nixpkgs.nixlore.dev>
-In-Reply-To: <202769@nixpkgs.nixlore.dev>
-References: <202769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxpanel: use gtk3 by default
+Date: Sat, 26 Nov 2022 21:24:46 +0000
+Message-ID: <202962.r1194909522@nixpkgs.nixlore.dev>
+In-Reply-To: <202962@nixpkgs.nixlore.dev>
+References: <202962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202769#issuecomment-1328116644
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202962#pullrequestreview-1194909522
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, *somewhere* being the key word.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
