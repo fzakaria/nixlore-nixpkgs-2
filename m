@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gostatic: init at 2.34
+Subject: Re: [PATCH 0/1] speedtest-exporter: init at 0.3.2
 Date: Sat, 26 Nov 2022 10:35:12 +0000
-Message-ID: <202982.c1328021892@nixpkgs.nixlore.dev>
-In-Reply-To: <202982@nixpkgs.nixlore.dev>
-References: <202982@nixpkgs.nixlore.dev>
+Message-ID: <203012.c1328021895@nixpkgs.nixlore.dev>
+In-Reply-To: <203012@nixpkgs.nixlore.dev>
+References: <203012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202982#issuecomment-1328021892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203012#issuecomment-1328021895
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
