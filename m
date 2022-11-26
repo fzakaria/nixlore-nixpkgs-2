@@ -1,15 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maddy: enable pam support
-Date: Sat, 26 Nov 2022 12:42:40 +0000
-Message-ID: <202926.merged.1669466560@nixpkgs.nixlore.dev>
+Date: Sat, 26 Nov 2022 12:42:47 +0000
+Message-ID: <202926.c1328039788@nixpkgs.nixlore.dev>
 In-Reply-To: <202926@nixpkgs.nixlore.dev>
 References: <202926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202926#issuecomment-1328039788
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbccfdd60b34e87a9a9229d1a76de8e9fbd23514.
+Thank you!
