@@ -1,30 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.aioesphomeapi: add changelog to meta
-Date: Sat, 26 Nov 2022 07:12:05 +0000
-Message-ID: <202993.patch.41ad2282d50a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aioesphomeapi: 11.5.0 -> 12.0.0
+Date: Sat, 26 Nov 2022 07:41:32 +0000
+Message-ID: <202993.r1194835929@nixpkgs.nixlore.dev>
 In-Reply-To: <202993@nixpkgs.nixlore.dev>
 References: <202993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202993/commits/41ad2282d50aa84149a1c13fb014a592dfe4d823
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202993#pullrequestreview-1194835929
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 00feae39a1b7..08e4e81a1a44 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -48,6 +48,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python Client for ESPHome native API";
-     homepage = "https://github.com/esphome/aioesphomeapi";
-+    changelog = "https://github.com/esphome/aioesphomeapi/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab hexa ];
-   };
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
