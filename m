@@ -1,27 +1,28 @@
-From: "roosemberth" <roosemberth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioquic: fix build
-Date: Sat, 26 Nov 2022 12:12:07 +0000
-Message-ID: <203043.rc1032780230@nixpkgs.nixlore.dev>
-In-Reply-To: <203043.rc1032779658@nixpkgs.nixlore.dev>
-References: <203043@nixpkgs.nixlore.dev> <203043.rc1032779658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-language-server: use latest OpenJDK
+Date: Sat, 26 Nov 2022 12:15:32 +0000
+Message-ID: <202961.c1328036152@nixpkgs.nixlore.dev>
+In-Reply-To: <202961@nixpkgs.nixlore.dev>
+References: <202961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203043#discussion_r1032780230
-X-GitHub-Login: roosemberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202961#issuecomment-1328036152
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioquic/default.nix b/pkgs/development/python-modules/aioquic/default.nix
-> @@ -17,6 +18,19 @@ buildPythonPackage rec {
-> [...]
-> +    (fetchpatch {
-> +      url = "https://github.com/aiortc/aioquic/commit/3930580b50831a034d21ee4689362188b21a4d6a.patch";
-> +      hash = "sha256-XjhyajDawN/G1nPtkMbNe66iJCo76UpdA7PqwtxO5ag=";
-> +    })
-> +    # Fixes test failure due pyopenssl==22
-> +    (assert lib.versions.major pyopenssl.version == "22"; fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/aiortc/aioquic/pull/349.patch";
-> +      hash = "sha256-AjW+U9DpNXgA5yqKkWnx0OYpY2sZR9KIdQ3pSzxU+uY=";
+lgtm.
 
-Applied suggestion.
+````
+❯ ./result/bin/kotlin-language-server
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Content-Length: 139
+
+{"jsonrpc":"2.0","method":"window/logMessage","params":{"type":3,"message":"main      Adding script definitions [ScriptTemplateWithArgs]"}}Content-Length: 126
+
+{"jsonrpc":"2.0","method":"window/logMessage","params":{"type":3,"message":"main      Kotlin Language Server: Version 1.3.1"}}Content-Length: 108
+
+{"jsonrpc":"2.0","method":"window/logMessage","params":{"type":3,"message":"main      Connected to client"}}
