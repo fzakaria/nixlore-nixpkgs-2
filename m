@@ -1,47 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libkkc-data: build using python3
-Date: Sat, 26 Nov 2022 13:07:04 +0000
-Message-ID: <203060.patch.812f834a8d17@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libkkc: build using python3
+Date: Sat, 26 Nov 2022 13:07:05 +0000
+Message-ID: <203060.patch.a0db67a101ee@nixpkgs.nixlore.dev>
 In-Reply-To: <203060@nixpkgs.nixlore.dev>
 References: <203060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203060/commits/812f834a8d176a833253c5f3c461c4b983142fbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203060/commits/a0db67a101ee16e5a8ae1f42b56f0affd6e57b9a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34465f99eee4b5ce9f9c2ee690403d52750b6940)
+(cherry picked from commit d568d9f9366d33067eb9e9d5569a285cd4d23733)
 ---
- pkgs/data/misc/libkkc-data/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/tools/inputmethods/libkkc/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/misc/libkkc-data/default.nix b/pkgs/data/misc/libkkc-data/default.nix
-index 7fcd2fbf516f..516dd61c60f3 100644
---- a/pkgs/data/misc/libkkc-data/default.nix
-+++ b/pkgs/data/misc/libkkc-data/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, python2, libkkc }:
-+{ lib, stdenv, fetchurl, fetchpatch, python3, libkkc }:
- 
- stdenv.mkDerivation rec {
-   pname = "libkkc-data";
-@@ -9,7 +9,16 @@ stdenv.mkDerivation rec {
-     sha256 = "16avb50jasq2f1n9xyziky39dhlnlad0991pisk3s11hl1aqfrwy";
+diff --git a/pkgs/tools/inputmethods/libkkc/default.nix b/pkgs/tools/inputmethods/libkkc/default.nix
+index 0252efa3cdaa..06bc775689f2 100644
+--- a/pkgs/tools/inputmethods/libkkc/default.nix
++++ b/pkgs/tools/inputmethods/libkkc/default.nix
+@@ -1,5 +1,5 @@
+-{ lib, stdenv, fetchurl
+-, vala, gobject-introspection, intltool, python2Packages, glib
++{ lib, stdenv, fetchurl, fetchpatch
++, vala, gobject-introspection, intltool, python3, glib
+ , pkg-config
+ , libgee, json-glib, marisa, libkkc-data
+ }:
+@@ -13,9 +13,17 @@ stdenv.mkDerivation rec {
+     sha256 = "89b07b042dae5726d306aaa1296d1695cb75c4516f4b4879bc3781fe52f62aef";
    };
  
--  nativeBuildInputs = [ python2.pkgs.marisa ];
 +  patches = [
 +    (fetchpatch {
 +      name = "build-python3.patch";
 +      url = "https://github.com/ueno/libkkc/commit/ba1c1bd3eb86d887fc3689c3142732658071b5f7.patch";
-+      relative = "data/templates/libkkc-data";
-+      hash = "sha256-q4zUclJtDQ1E5v2PW00zRZz6GXllLUcp2h3tugufrRU=";
++      hash = "sha256-4IVpcJJFrxmxJGNiRHteleAa6trOwbvMHRTE/qyjOPY=";
 +    })
 +  ];
 +
-+  nativeBuildInputs = [ python3.pkgs.marisa ];
- 
-   strictDeps = true;
+   nativeBuildInputs = [
+     vala gobject-introspection
+-    python2Packages.python python2Packages.marisa
++    python3 python3.pkgs.marisa
+     intltool glib pkg-config
+   ];
  
