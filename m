@@ -1,41 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mucommander: use latest JDK
-Date: Sat, 26 Nov 2022 03:57:41 +0000
-Message-ID: <202963.patch.bfd0306a32c5@nixpkgs.nixlore.dev>
-In-Reply-To: <202963@nixpkgs.nixlore.dev>
-References: <202963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nsis: build using python3
+Date: Sat, 26 Nov 2022 03:59:58 +0000
+Message-ID: <202964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202963/commits/bfd0306a32c5422257ef1c7b8d6a8fbbce43b71a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202964
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream recommends using JRE 17.
----
- pkgs/applications/file-managers/mucommander/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Motivated by https://github.com/NixOS/nixpkgs/pull/201859.
 
-diff --git a/pkgs/applications/file-managers/mucommander/default.nix b/pkgs/applications/file-managers/mucommander/default.nix
-index 5e474f81f187..d9d570db6aa3 100644
---- a/pkgs/applications/file-managers/mucommander/default.nix
-+++ b/pkgs/applications/file-managers/mucommander/default.nix
-@@ -5,7 +5,7 @@
- , perl
- , makeWrapper
- , writeText
--, jdk11
-+, jdk
- , gsettings-desktop-schemas
- }:
- 
-@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
- 
-     makeWrapper $out/share/mucommander/mucommander.sh $out/bin/mucommander \
-       --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name} \
--      --set JAVA_HOME ${jdk11}
-+      --set JAVA_HOME ${jdk}
-   '';
- 
-   meta = with lib; {
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @maisem
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202964
+base-commit: 2afac7a20c199d8cbd2645597c02beb5edfa7614
