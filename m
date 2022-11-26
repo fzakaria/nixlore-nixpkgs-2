@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scdoc: fix cross compilation by setting HOST_SCDOC
-Date: Sat, 26 Nov 2022 19:06:30 +0000
-Message-ID: <202153.merged.1669489590@nixpkgs.nixlore.dev>
-In-Reply-To: <202153@nixpkgs.nixlore.dev>
-References: <202153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openssl_legacy: init and use
+Date: Sat, 26 Nov 2022 22:47:31 +0000
+Message-ID: <202126.merged.1669502851@nixpkgs.nixlore.dev>
+In-Reply-To: <202126@nixpkgs.nixlore.dev>
+References: <202126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202153
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202126
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d30627c25c1ec6953f00e7e2f27015de6e179528.
+Merged into staging as 53d777c56f853bbc81ec45fd739623f0ac786c87.
