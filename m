@@ -1,17 +1,19 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-zsh-completions: remove broken _nix completion function
-Date: Sat, 26 Nov 2022 22:42:38 +0000
-Message-ID: <202750.c1328125763@nixpkgs.nixlore.dev>
-In-Reply-To: <202750@nixpkgs.nixlore.dev>
-References: <202750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] grafana: 9.2.5 -> 9.2.6
+Date: Sat, 26 Nov 2022 22:48:57 +0000
+Message-ID: <202838.r1194914145@nixpkgs.nixlore.dev>
+In-Reply-To: <202838@nixpkgs.nixlore.dev>
+References: <202838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202750#issuecomment-1328125763
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202838#pullrequestreview-1194914145
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, it seems as if the linked repository is used for regular zsh completions, and this *only* for nix-zsh completion, so removing `_nix` from it makes it redundant.
+Approved.
 
-Shouldn't we then check if deprecation is possible?
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64-linux. `nixosTests.grafana` passes, x86_64 & aarch64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
