@@ -1,22 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spring: use python3
-Date: Sat, 26 Nov 2022 13:42:35 +0000
-Message-ID: <202973.c1328048863@nixpkgs.nixlore.dev>
-In-Reply-To: <202973@nixpkgs.nixlore.dev>
-References: <202973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blitz: 1.0.1 -> 1.0.2
+Date: Sat, 26 Nov 2022 13:43:13 +0000
+Message-ID: <202877.c1328048962@nixpkgs.nixlore.dev>
+In-Reply-To: <202877@nixpkgs.nixlore.dev>
+References: <202877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202973#issuecomment-1328048863
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202877#issuecomment-1328048962
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I get the following error when trying to run `spring`
-> 
-> ```
-> [nix-shell:~/.cache/nixpkgs-review/pr-202973]$ ./results/spring/bin/spring
-> ./results/spring/bin/spring: /nix/store/v3kykyqz2nz9cbp7zhxxnbx6434vaqij-gcc-10.4.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.29' not found (required by /nix/store/k304mhzy9qsah5470ga30dzbx71qsm8j-openexr-2.5.8/lib/libIlmImf-2_5.so.26)
-> ```
+Could you please update license according to:
 
-Is that caused by this change?
+> Blitz++ is distributed under the Perl Artistic License version 2.0 (see below),
+> the simplified BSD license (see COPYRIGHT), or the GNU Lesser General Public 
+> License, version 3 (see COPYING and COPYING.LESSER) or any later version.  
+> Please choose whichever license best suits your needs.
+
+```nix
+license = with licenses; [ artistic2 /* or */ bsd3 /* or */ lgpl3Plus ];
+```
