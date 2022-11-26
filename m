@@ -1,44 +1,45 @@
-From: "thenonameguy" <thenonameguy@users.noreply.github.com>
+From: "Krisztian Szabo" <krisztian@deep-impact.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hotpatch: fix build
-Date: Sat, 26 Nov 2022 10:47:00 +0000
-Message-ID: <203025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hotpatch: fix build
+Date: Sat, 26 Nov 2022 10:47:01 +0000
+Message-ID: <203025.patch.f5286cdea6d4@nixpkgs.nixlore.dev>
+In-Reply-To: <203025@nixpkgs.nixlore.dev>
+References: <203025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203025/commits/f5286cdea6d4feb6fa15c12a0c4a331cd1797386
 X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-An assertion in the test failed because of lack of Nix lib32 build support.
-The binary seems to work.
-
-Fixes a build for ZHF (https://github.com/NixOS/nixpkgs/issues/199919)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203025
-base-commit: 81c0d0c5f4ebf361f46e6ce68379843820e432d4
+ pkgs/development/libraries/hotpatch/default.nix | 14 --------------
+ 1 file changed, 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/hotpatch/default.nix b/pkgs/development/libraries/hotpatch/default.nix
+index 84803159a2b3..ac9a721a6ae6 100644
+--- a/pkgs/development/libraries/hotpatch/default.nix
++++ b/pkgs/development/libraries/hotpatch/default.nix
+@@ -11,22 +11,8 @@ stdenv.mkDerivation rec {
+     sha256 = "169vdh55wsbn6fl58lpzqx64v6ifzh7krykav33x1d9hsk98qjqh";
+   };
+ 
+-  doCheck = true;
+-
+   nativeBuildInputs = [ cmake ];
+ 
+-  preConfigure = ''
+-    substituteInPlace test/loader.c \
+-      --replace \"/lib64/ld-linux-x86-64.so.2 \""$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --replace \"/lib/ld-linux-x86-64.so.2 \""$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --replace \"/lib/ld-linux.so.2 \""$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --replace \"/lib32/ld-linux.so.2 \""$(cat $NIX_CC/nix-support/dynamic-linker)"
+-  '';
+-
+-  checkPhase = ''
+-    LD_LIBRARY_PATH=$(pwd)/src make test
+-  '';
+-
+   meta = with lib; {
+     description = "Hot patching executables on Linux using .so file injection";
+     homepage = src.meta.homepage;
