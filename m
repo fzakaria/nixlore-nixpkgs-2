@@ -1,25 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purple-plugin-pack: 2.7.0 -> 2.8.0
-Date: Sat, 26 Nov 2022 02:51:35 +0000
-Message-ID: <202955.c1327966731@nixpkgs.nixlore.dev>
-In-Reply-To: <202955@nixpkgs.nixlore.dev>
-References: <202955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix typo in 22.11 release notes
+Date: Sat, 26 Nov 2022 02:53:14 +0000
+Message-ID: <202866.r1194816691@nixpkgs.nixlore.dev>
+In-Reply-To: <202866@nixpkgs.nixlore.dev>
+References: <202866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202955#issuecomment-1327966731
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202866#pullrequestreview-1194816691
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A hacky solution:
+Approved.
 
-```
-  postPatch = ''
-    substituteInPlace meson.build \
-      --replace "PURPLE.get_pkgconfig_variable('plugindir')" "'$out/lib/purple-2'" \
-      --replace "PURPLE.get_pkgconfig_variable('datadir')" "'$out/share'" \
-      --replace "PIDGIN.get_pkgconfig_variable('plugindir')" "'$out/lib/pidgin'" \
-      --replace "PIDGIN.get_pkgconfig_variable('datadir')" "'$out/share'"
-  '';
-```
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>
