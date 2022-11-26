@@ -1,92 +1,74 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_s2geometry:_0.9.0_=E2=86=92_0.11.1?=
-Date: Sat, 26 Nov 2022 21:23:39 +0000
-Message-ID: <203123.patch.218a039c98aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pure-maps: fix build with s2geometry 0.11.1
+Date: Sat, 26 Nov 2022 21:23:40 +0000
+Message-ID: <203123.patch.5523c5e72d20@nixpkgs.nixlore.dev>
 In-Reply-To: <203123@nixpkgs.nixlore.dev>
 References: <203123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203123/commits/218a039c98aae01e80252e6aa46ddb12ccc7ce9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203123/commits/5523c5e72d20b574a367560c15ff29fb92bd1993
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/s2geometry/default.nix          | 39 +++++++------------
- pkgs/top-level/all-packages.nix               |  4 +-
- 2 files changed, 18 insertions(+), 25 deletions(-)
+ pkgs/applications/misc/pure-maps/default.nix | 15 ++++++++++++---
+ pkgs/top-level/all-packages.nix              |  4 +++-
+ 2 files changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/s2geometry/default.nix b/pkgs/development/libraries/s2geometry/default.nix
-index a8893b698a48..02cb3148497c 100644
---- a/pkgs/development/libraries/s2geometry/default.nix
-+++ b/pkgs/development/libraries/s2geometry/default.nix
-@@ -1,38 +1,29 @@
--{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake, pkg-config, openssl, gtest }:
-+{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, openssl, gtest, abseil-cpp }:
+diff --git a/pkgs/applications/misc/pure-maps/default.nix b/pkgs/applications/misc/pure-maps/default.nix
+index 1531d6edb7a8..979788f23d36 100644
+--- a/pkgs/applications/misc/pure-maps/default.nix
++++ b/pkgs/applications/misc/pure-maps/default.nix
+@@ -1,6 +1,6 @@
+-{ lib, mkDerivation, fetchFromGitHub
++{ lib, mkDerivation, fetchFromGitHub, fetchpatch
+ , cmake, qttools, kirigami2, qtquickcontrols2, qtlocation, qtsensors
+-, nemo-qml-plugin-dbus, mapbox-gl-qml, s2geometry
++, nemo-qml-plugin-dbus, mapbox-gl-qml, s2geometry, abseil-cpp
+ , python3, pyotherside
+ }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "s2geometry";
--  version = "0.9.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "s2geometry";
--    rev = "v${version}";
--    sha256 = "1mx61bnn2f6bd281qlhn667q6yfg1pxzd2js88l5wpkqlfzzhfaz";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-VjgGcGgQlKmjUq+JU0JpyhOZ9pqwPcBUFEPGV9XoHc0=";
+@@ -16,6 +16,14 @@ mkDerivation rec {
+     fetchSubmodules = true;
    };
  
--  patches = [
--    # Fix build https://github.com/google/s2geometry/issues/165
--    (fetchpatch {
--      url = "https://github.com/google/s2geometry/commit/a4dddf40647c68cd0104eafc31e9c8fb247a6308.patch";
--      sha256 = "0fp3w4bg7pgf5vv4vacp9g06rbqzhxc2fg6i5appp93q6phiinvi";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [ openssl gtest ];
-+  buildInputs = [ openssl gtest (abseil-cpp.override { cxxStandard = "14"; }) ];
- 
--  # Default of C++11 is too low for gtest.
--  # In newer versions of s2geometry this can be done with cmakeFlags.
--  postPatch = ''
--    substituteInPlace CMakeLists.txt --replace "CMAKE_CXX_STANDARD 11" "CMAKE_CXX_STANDARD 14"
--  '';
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-+    (lib.cmakeFeature "GOOGLETEST_ROOT" "${gtest.src}")
++  patches = [
++    # Fix build failure with s2geometry 0.11.1
++    (fetchpatch {
++      url = "https://github.com/rinigus/pure-maps/commit/9f1e3124cf876ca5ab26d717a34e8d925834b044.patch";
++      hash = "sha256-N2FxxJ9qFTRi2cGXl85IySrmc9p6fR3ak9J9QsVzprQ=";
++    })
 +  ];
++
+   nativeBuildInputs = [
+     cmake python3 qttools python3.pkgs.wrapPython
+   ];
+@@ -23,9 +31,10 @@ mkDerivation rec {
+   buildInputs = [
+     kirigami2 qtquickcontrols2 qtlocation qtsensors
+     nemo-qml-plugin-dbus pyotherside mapbox-gl-qml s2geometry
++    (abseil-cpp.override { cxxStandard = "14"; })
+   ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Computational geometry and spatial indexing on the sphere";
-     homepage = "http://s2geometry.io/";
--    license = licenses.asl20;
--    maintainers = [ maintainers.Thra11 ];
--    platforms = platforms.linux;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ Thra11 ];
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+-  cmakeFlags = [ "-DFLAVOR=kirigami" ];
++  cmakeFlags = [ "-DFLAVOR=kirigami" "-DCMAKE_CXX_STANDARD=14" ];
+ 
+   pythonPath = with python3.pkgs; [ gpxpy ];
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7af2a949ef06..176e7a1d18f2 100644
+index 176e7a1d18f2..6bf8abb3ed32 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23393,7 +23393,9 @@ with pkgs;
+@@ -32704,7 +32704,9 @@ with pkgs;
  
-   rustc-demangle = callPackage ../development/libraries/rustc-demangle { };
+   puremapping = callPackage ../applications/audio/pd-plugins/puremapping { };
  
--  s2geometry = callPackage ../development/libraries/s2geometry { };
-+  s2geometry = callPackage ../development/libraries/s2geometry {
+-  pure-maps = libsForQt5.callPackage ../applications/misc/pure-maps { };
++  pure-maps = libsForQt5.callPackage ../applications/misc/pure-maps {
 +    abseil-cpp = abseil-cpp_202401;
 +  };
  
-   safefile = callPackage ../development/libraries/safefile { };
+   pwdsafety = callPackage ../tools/security/pwdsafety { };
  
