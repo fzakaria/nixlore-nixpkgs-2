@@ -1,17 +1,20 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: support Go workspaces (or introduce buildGoWorkspace?)
-Date: Sat, 26 Nov 2022 12:29:55 +0000
-Message-ID: <203039.c1328038065@nixpkgs.nixlore.dev>
-In-Reply-To: <203039@nixpkgs.nixlore.dev>
-References: <203039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] reptyr: run tests using python3
+Date: Sat, 26 Nov 2022 12:30:14 +0000
+Message-ID: <203052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203039#issuecomment-1328038065
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203052
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, misread the source; but you piqued my interest and `proxyVendor = true;` made it work. should we document this better?
+Bot-based backport to `release-22.11`, triggered by a label in #202965.
 
-meta question, why is `proxyVendor ? true` not default?
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203052
+base-commit: 899e7caf59d1954882a8e2dff45ccc0387c186f6
