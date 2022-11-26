@@ -1,41 +1,88 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.svg2tikz: 1.0.0 -> unstable-2021-01-12
-Date: Sat, 26 Nov 2022 04:08:14 +0000
-Message-ID: <202969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.svg2tikz: 1.0.0 -> unstable-2021-01-12
+Date: Sat, 26 Nov 2022 04:08:15 +0000
+Message-ID: <202969.patch.cc4a9cedba6a@nixpkgs.nixlore.dev>
+In-Reply-To: <202969@nixpkgs.nixlore.dev>
+References: <202969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202969/commits/cc4a9cedba6a5a8f6ffd60727f66597fee53a73c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivated by https://github.com/NixOS/nixpkgs/pull/201859.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202969
-base-commit: 2afac7a20c199d8cbd2645597c02beb5edfa7614
+ .../python-modules/svg2tikz/default.nix       | 34 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 23 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/svg2tikz/default.nix b/pkgs/development/python-modules/svg2tikz/default.nix
+index c15e88ebeb24..b902572dbe81 100644
+--- a/pkgs/development/python-modules/svg2tikz/default.nix
++++ b/pkgs/development/python-modules/svg2tikz/default.nix
+@@ -2,29 +2,39 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , lxml
+-, isPy27
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage {
+   pname = "svg2tikz";
+-  version = "1.0.0";
+-  disabled = ! isPy27;
++  version = "unstable-2021-01-12";
+ 
+-  propagatedBuildInputs = [ lxml ];
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+-    owner = "kjellmf";
++    owner = "xyz2tex";
+     repo = "svg2tikz";
+-    rev = "ad36f2c3818da13c4136d70a0fd8153acf8daef4";
+-    sha256 = "sha256-QpQo7ENeU2crhc37uJu4rw/5+COPXQWXBynlF30lLV8=";
+-    fetchSubmodules = true;
++    rev = "7a9959c295e1ed73e543474c6f3679d04cebc9e9";
++    hash = "sha256-OLMFtEEdcY8ARI+hUSOhMwwcrtOAsbKRJRdDJcuaIBg=";
+   };
+ 
++  propagatedBuildInputs = [
++    lxml
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  # upstream hasn't updated the tests in a while
++  doCheck = false;
++
++  pythonImportsCheck = [ "svg2tikz" ];
++
+   meta = with lib; {
+-    homepage = "https://github.com/kjellmf/svg2tikz";
+-    description = "An SVG to TikZ converter";
++    homepage = "https://github.com/xyz2tex/svg2tikz";
++    description = "Set of tools for converting SVG graphics to TikZ/PGF code";
+     license = licenses.gpl2Plus;
+-    maintainers =  with maintainers; [ gal_bolle ];
++    maintainers = with maintainers; [ dotlambda gal_bolle ];
+   };
+-
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ddd3f57f82b8..9efe3daf57b3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15947,7 +15947,7 @@ with pkgs;
+   pysideApiextractor = callPackage ../development/python-modules/pyside/apiextractor.nix { };
+   pysideGeneratorrunner = callPackage ../development/python-modules/pyside/generatorrunner.nix { };
+ 
+-  svg2tikz = python27Packages.svg2tikz;
++  svg2tikz = with python3.pkgs; toPythonApplication svg2tikz;
+ 
+   svg2pdf = callPackage ../tools/graphics/svg2pdf { };
+ 
