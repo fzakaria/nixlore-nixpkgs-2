@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_1.13.8_=E2=86=92_1.14.1?=
-Date: Sat, 26 Nov 2022 18:12:52 +0000
-Message-ID: <202997.merged.1669486372@nixpkgs.nixlore.dev>
-In-Reply-To: <202997@nixpkgs.nixlore.dev>
-References: <202997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] pkgsMusl.libavc1394: fix build
+Date: Sat, 26 Nov 2022 18:13:00 +0000
+Message-ID: <202985.r1194897343@nixpkgs.nixlore.dev>
+In-Reply-To: <202985@nixpkgs.nixlore.dev>
+References: <202985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202997
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202985#pullrequestreview-1194897343
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0cda149350b2bb1c3a68982d8ad1c07867e9cf4.
+Approved.
+
+Builds for me, regular and `pkgsMusl` variant, x86_64 nixos.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
