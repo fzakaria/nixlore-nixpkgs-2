@@ -1,30 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.globus-sdk: add changelog to meta
-Date: Sat, 26 Nov 2022 22:30:40 +0000
-Message-ID: <203137.patch.44bdf18ff036@nixpkgs.nixlore.dev>
-In-Reply-To: <203137@nixpkgs.nixlore.dev>
-References: <203137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tts: migrate to torch source builds; torchaudio: init at 0.13.0
+Date: Sat, 26 Nov 2022 22:42:29 +0000
+Message-ID: <203136.c1328125745@nixpkgs.nixlore.dev>
+In-Reply-To: <203136@nixpkgs.nixlore.dev>
+References: <203136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203137/commits/44bdf18ff03657594b985479c56fc43e203c37ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203136#issuecomment-1328125745
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/globus-sdk/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+The build currently fails because it can't find some header file:
 
-diff --git a/pkgs/development/python-modules/globus-sdk/default.nix b/pkgs/development/python-modules/globus-sdk/default.nix
-index 08a7679df45e..b8526212b752 100644
---- a/pkgs/development/python-modules/globus-sdk/default.nix
-+++ b/pkgs/development/python-modules/globus-sdk/default.nix
-@@ -56,6 +56,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Interface to Globus REST APIs, including the Transfer API and the Globus Auth API";
-     homepage =  "https://github.com/globus/globus-sdk-python";
-+    changelog = "https://github.com/globus/globus-sdk-python/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ixxie ];
-   };
+````
+torchaudio> FAILED: torchaudio/csrc/CMakeFiles/libtorchaudio.dir/kaldi.cpp.o 
+torchaudio> /nix/store/dq0xwmsk1g0i2ayg6pb7y87na2knzylh-gcc-wrapper-11.3.0/bin/g++ -DINCLUDE_KALDI -DINCLUDE_SOX -DUSE_C10D_GLOO -DUSE_DISTRIBUTED -DUSE_RPC -DUSE_TENSORPIPE -Dlibtorchaudio_EXPORTS -I/build/source -isystem /nix/store/hsy4nya1yb9sn8c40863x8igck4z9bzi-python3.10-torch-1.13.0/lib/python3.10/site-packages/torch/include -isystem /nix/store/hsy4nya1yb9sn8c40863x8igck4z9bzi-python3.10-torch-1.13.0/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -Wall -D_GLIBCXX_USE_CXX11_ABI=1 -O3 -DNDEBUG -fPIC -D_GLIBCXX_USE_CXX11_ABI=1 -fopenmp -std=gnu++14 -MD -MT torchaudio/csrc/CMakeFiles/libtorchaudio.dir/kaldi.cpp.o -MF torchaudio/csrc/CMakeFiles/libtorchaudio.dir/kaldi.cpp.o.d -o torchaudio/csrc/CMakeFiles/libtorchaudio.dir/kaldi.cpp.o -c /build/source/torchaudio/csrc/kaldi.cpp
+torchaudio> /build/source/torchaudio/csrc/kaldi.cpp:2:10: fatal error: feat/pitch-functions.h: No such file or directory
+torchaudio>     2 | #include "feat/pitch-functions.h"
+torchaudio>       |          ^~~~~~~~~~~~~~~~~~~~~~~~
+torchaudio> compilation terminated.
+````
+
+The header file is part of the `ptyhon3.pkgs.torchaudio.kaldi.dev` output and `kaldi'`  is in `buildInputs`, but since kaldi does not provide pkg-config support :shrug: 
+
+```
+include/kaldi/feat/pitch-functions.h
+```
+
+Tried
+- ``-DCMAKE_INCLUDE_PATH=${lib.getDev kaldi'}/include/kaldi``
+- `-DCMAKE_CXX_FLAGS=-I${lib.getDev kaldi'}/include/kaldi`, 
+- ``NIX_CFLAGS_COMPILE = "-I${lib.getDev kaldi'}/include/kaldi";``
+
+without success.
