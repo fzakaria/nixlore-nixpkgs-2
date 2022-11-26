@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecracker: 1.1.2 -> 1.1.3
-Date: Sat, 26 Nov 2022 12:06:57 +0000
-Message-ID: <202979.merged.1669464417@nixpkgs.nixlore.dev>
-In-Reply-To: <202979@nixpkgs.nixlore.dev>
-References: <202979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-stage-control: use postPatch for copying in package-lock.json
+Date: Sat, 26 Nov 2022 12:07:49 +0000
+Message-ID: <202914.c1328035062@nixpkgs.nixlore.dev>
+In-Reply-To: <202914@nixpkgs.nixlore.dev>
+References: <202914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202979
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202914#issuecomment-1328035062
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1554d9f2efe8664b4efdaf9a2326147259588f6a.
+> Can we ask upstream to add a `package-lock.json` to version control?
+
+I've opened jean-emmanuel/open-stage-control#805
