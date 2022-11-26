@@ -1,61 +1,44 @@
-From: "Anund" <anundm@gmail.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] filelight: fmt with nixpkgs-fmt
-Date: Sat, 26 Nov 2022 06:56:45 +0000
-Message-ID: <202990.patch.f19d19557f54@nixpkgs.nixlore.dev>
-In-Reply-To: <202990@nixpkgs.nixlore.dev>
-References: <202990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] patdiff: Fix patdiff-git-wrapper's shebang line
+Date: Sat, 26 Nov 2022 06:57:25 +0000
+Message-ID: <202991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202990/commits/f19d19557f54ebb65957963ba654fe5098878d64
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202991
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/filelight.nix | 28 +++++++++++++++++++++++-----
- 1 file changed, 23 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/kde/filelight.nix b/pkgs/applications/kde/filelight.nix
-index 239432a54d38..2a6e349f2f23 100644
---- a/pkgs/applications/kde/filelight.nix
-+++ b/pkgs/applications/kde/filelight.nix
-@@ -1,7 +1,17 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules, kdoctools,
--  kio, kparts, kxmlgui, qtbase, qtscript, solid, qtquickcontrols2, kdeclarative, kirigami2, kquickcharts
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, kio
-+, kparts
-+, kxmlgui
-+, qtbase
-+, qtscript
-+, solid
-+, qtquickcontrols2
-+, kdeclarative
-+, kirigami2
-+, kquickcharts
- }:
- 
- mkDerivation {
-@@ -15,7 +25,15 @@ mkDerivation {
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
--    kio kparts kxmlgui qtscript solid qtquickcontrols2 kdeclarative kirigami2 kquickcharts
-+    kio
-+    kparts
-+    kxmlgui
-+    qtscript
-+    solid
-+    qtquickcontrols2
-+    kdeclarative
-+    kirigami2
-+    kquickcharts
-   ];
-   outputs = [ "out" "dev" ];
- }
+###### Description of changes
+
+This package uses /bin/bash, which wasn't being automatically patched because it wasn't provided bash as a build input.
+
+This PR just adds bash as a build input, so that the shebang line is automatically patched and so that bash is available at runtime.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202991
+base-commit: 6b86759692b80e2b563e7f6c608f753de4aad3a7
