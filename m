@@ -1,37 +1,38 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] klipper-genconf: use python3
-Date: Sat, 26 Nov 2022 03:49:34 +0000
-Message-ID: <202960.patch.03ecfc468242@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] klipper-firmware: use python3 only
+Date: Sat, 26 Nov 2022 03:49:35 +0000
+Message-ID: <202960.patch.02677fc1e182@nixpkgs.nixlore.dev>
 In-Reply-To: <202960@nixpkgs.nixlore.dev>
 References: <202960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202960/commits/03ecfc4682421cc4f06c2db1ab3e8a1342de3831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202960/commits/02677fc1e182a5d0611eea043265e9fdf5d54c27
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/klipper/klipper-genconf.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/klipper/klipper-firmware.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/servers/klipper/klipper-genconf.nix b/pkgs/servers/klipper/klipper-genconf.nix
-index 42eb519e8c19..d810bccd4366 100644
---- a/pkgs/servers/klipper/klipper-genconf.nix
-+++ b/pkgs/servers/klipper/klipper-genconf.nix
-@@ -1,12 +1,12 @@
- { writeShellApplication
- , klipper
+diff --git a/pkgs/servers/klipper/klipper-firmware.nix b/pkgs/servers/klipper/klipper-firmware.nix
+index 704a7310cb8c..3d37f91b11f6 100644
+--- a/pkgs/servers/klipper/klipper-firmware.nix
++++ b/pkgs/servers/klipper/klipper-firmware.nix
+@@ -6,7 +6,6 @@
+ , libffi
+ , libusb1
+ , wxGTK30-gtk3
 -, python2
-+, python3
- , gnumake
- , pkgsCross
- }: writeShellApplication {
-   name = "klipper-genconf";
-   runtimeInputs = [
+ , python3
+ , gcc-arm-embedded
+ , klipper
+@@ -20,7 +19,6 @@
+   src = klipper.src;
+ 
+   nativeBuildInputs = [
 -    python2
-+    python3
+     python3
      pkgsCross.avr.stdenv.cc
-     gnumake
-   ];
+     gcc-arm-embedded
