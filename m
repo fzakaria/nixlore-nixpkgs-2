@@ -1,41 +1,17 @@
-From: "Krisztian Szabo" <krisztian@deep-impact.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libharu: 2.4.0 -> 2.4.3
-Date: Sat, 26 Nov 2022 12:25:24 +0000
-Message-ID: <203050.patch.cb5b8563a37c@nixpkgs.nixlore.dev>
-In-Reply-To: <203050@nixpkgs.nixlore.dev>
-References: <203050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.svg2tikz: 1.0.0 -> unstable-2021-01-12
+Date: Sat, 26 Nov 2022 12:25:30 +0000
+Message-ID: <202969.c1328037488@nixpkgs.nixlore.dev>
+In-Reply-To: <202969@nixpkgs.nixlore.dev>
+References: <202969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203050/commits/cb5b8563a37c6027e6516328365e087a4779e51c
-X-GitHub-Login: thenonameguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202969#issuecomment-1328037488
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libharu/libharu/releases/tag/v2.4.3
-
-Fixes build of `hyp2mat` for ZHF (raccoon NixOS 22.11 - Zero Hydra Failures #199919) at #ZurichZHF :)
----
- pkgs/development/libraries/libharu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libharu/default.nix b/pkgs/development/libraries/libharu/default.nix
-index 5860d557407e..35a52c0ba54c 100644
---- a/pkgs/development/libraries/libharu/default.nix
-+++ b/pkgs/development/libraries/libharu/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libharu";
--  version = "2.4.0";
-+  version = "2.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "libharu";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-85o9pb2zJVYbM0SHxCNgJuDkcsHuFuwFe6B6xivoUUg=";
-+    sha256 = "v8eD1ZEFQFA7ceWOgOmq7hP0ZMPfxjdAp7ov4PBPaAE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+````
+$ ./results/svg2tikz/bin/svg2tikz 
+The fantastic lxml wrapper for libxml2 is required by inkex.py and therefore this extension. Please download and install the latest version from http://cheeseshop.python.org/pypi/lxml/, or install it through your package manager by a command like: sudo apt-get install python-lxml
