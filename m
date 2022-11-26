@@ -1,31 +1,20 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] screenfetch: update pname to reflect attribute path and executable name
-Date: Sat, 26 Nov 2022 21:49:15 +0000
-Message-ID: <203132.patch.a548967a8709@nixpkgs.nixlore.dev>
-In-Reply-To: <203132@nixpkgs.nixlore.dev>
-References: <203132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] shellhub-agent: 0.10.4 -> 0.10.8
+Date: Sat, 26 Nov 2022 21:52:19 +0000
+Message-ID: <203133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203132/commits/a548967a87091df02afcc87ca088a9139812a801
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203133
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/screenfetch/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.05`, triggered by a label in #203110.
 
-diff --git a/pkgs/tools/misc/screenfetch/default.nix b/pkgs/tools/misc/screenfetch/default.nix
-index 3d42ab9374a0..83edfec25812 100644
---- a/pkgs/tools/misc/screenfetch/default.nix
-+++ b/pkgs/tools/misc/screenfetch/default.nix
-@@ -19,7 +19,7 @@ let
-   ]));
- 
- in stdenv.mkDerivation rec {
--  pname = "screenFetch";
-+  pname = "screenfetch";
-   version = "3.9.1";
- 
-   src = fetchFromGitHub {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203133
+base-commit: 446cc74ab901026a690f2c9de5c964cec6252139
