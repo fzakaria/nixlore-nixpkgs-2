@@ -1,39 +1,71 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "Florian Engel" <florianengel39@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ical2orgpy: init at 0.4.0
-Date: Sat, 26 Nov 2022 10:17:02 +0000
-Message-ID: <203015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ical2orgpy: init at 0.4.0
+Date: Sat, 26 Nov 2022 10:17:03 +0000
+Message-ID: <203015.patch.77f2a209e919@nixpkgs.nixlore.dev>
+In-Reply-To: <203015@nixpkgs.nixlore.dev>
+References: <203015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203015/commits/77f2a209e91931ecf2fe28352dcb4a0834030c6c
 X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203015
-base-commit: efe2c76c30d678584b66f16726eaebe907a93740
+ pkgs/tools/misc/ical2orgpy/default.nix | 32 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/misc/ical2orgpy/default.nix
+
+diff --git a/pkgs/tools/misc/ical2orgpy/default.nix b/pkgs/tools/misc/ical2orgpy/default.nix
+new file mode 100644
+index 000000000000..3b1eb11594bf
+--- /dev/null
++++ b/pkgs/tools/misc/ical2orgpy/default.nix
+@@ -0,0 +1,32 @@
++{ lib, python3Packages, ... }:
++
++python3Packages.buildPythonPackage rec {
++  pname = "ical2orgpy";
++  version = "0.4.0";
++
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-7/kWW1oTSJXPJtN02uIDrFdNJ9ExKRUa3tUNA0oJSoc=";
++  };
++
++  disabled = python3Packages.pythonOlder "3.9";
++
++  propagatedBuildInputs = with python3Packages; [
++    click
++    future
++    icalendar
++    pytz
++    tzlocal
++    recurring-ical-events
++  ];
++  checkInputs = with python3Packages; [ freezegun pytest pyyaml ];
++  nativeBuildInputs = [ python3Packages.pbr ];
++
++  meta = with lib; {
++    description = "Converting ICAL file into org-mode format.";
++    homepage = "https://github.com/ical2org-py/ical2org.py";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ StillerHarpo ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 01aa8b59017b..5b10ffeab9e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31667,6 +31667,8 @@ with pkgs;
+ 
+   i810switch = callPackage ../os-specific/linux/i810switch { };
+ 
++  ical2orgpy = callPackage ../tools/misc/ical2orgpy { };
++
+   icewm = callPackage ../applications/window-managers/icewm { };
+ 
+   icon-library = callPackage ../applications/graphics/icon-library { };
