@@ -1,41 +1,43 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <mrcjkb89@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncnn: fix build
-Date: Sat, 26 Nov 2022 13:39:18 +0000
-Message-ID: <203067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncnn: fix build
+Date: Sat, 26 Nov 2022 13:39:19 +0000
+Message-ID: <203067.patch.95ff06cd9088@nixpkgs.nixlore.dev>
+In-Reply-To: <203067@nixpkgs.nixlore.dev>
+References: <203067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203067/commits/95ff06cd9088e370910b57fc2fec6802b049dc7c
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixed the build for ZHF (:raccoon: https://github.com/https://github.com/NixOS/nixpkgs/issues/199919) at #ZurichZHF :)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203067
-base-commit: 16ae6d613612fae5a5bde822f8b0649c317c5a5a
+ pkgs/development/libraries/ncnn/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/ncnn/default.nix b/pkgs/development/libraries/ncnn/default.nix
+index 0b07fab8668c..41eb9a75fa47 100644
+--- a/pkgs/development/libraries/ncnn/default.nix
++++ b/pkgs/development/libraries/ncnn/default.nix
+@@ -16,8 +16,9 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "Tencent";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-hZVeW3svuVpwQhQz67uqTPZ7B9pisLCwHhXB2zMLygo=";
++    rev = "b4ba207c18d3103d6df890c0e3a97b469b196b26";
++    sha256 = "0wTwBD1wfHb9ggCTYXV+Z4rGZKSB582GYCp9vNvOeQI=";
++    fetchSubmodules = true;
+   };
+ 
+   patches = [
+@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
+     "-DNCNN_VULKAN=1"
+     "-DNCNN_BUILD_EXAMPLES=0"
+     "-DNCNN_BUILD_TOOLS=0"
+-    "-DNCNN_SYSTEM_GLSLANG=1"
++    "-DNCNN_SYSTEM_GLSLANG=0"
+     "-DNCNN_PYTHON=0" # Should be an attribute
+ 
+     "-DGLSLANG_TARGET_DIR=${glslang}/lib/cmake"
