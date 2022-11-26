@@ -1,47 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libva: add intel-compute-runtime to passthru.tests
-Date: Sat, 26 Nov 2022 00:08:36 +0000
-Message-ID: <202943.patch.bf679264499e@nixpkgs.nixlore.dev>
-In-Reply-To: <202943@nixpkgs.nixlore.dev>
-References: <202943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?The_`slade`_package_doesn=E2=80=99t_create_a_desktop_entry_for_?= =?utf-8?q?Slade?=
+Date: Sat, 26 Nov 2022 00:08:42 +0000
+Message-ID: <202944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202943/commits/bf679264499efd92b5dabaf4120bd2ebe672368d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202944
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libva/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+### Describe the bug
+The `slade` package doesn’t create a desktop entry for Slade.
 
-diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-index 0ded7e20088e..bad8e14d59e4 100644
---- a/pkgs/development/libraries/libva/default.nix
-+++ b/pkgs/development/libraries/libva/default.nix
-@@ -3,7 +3,13 @@
- , minimal ? false, libva-minimal
- , libX11, libXext, libXfixes, wayland, libffi, libGL
- , mesa
-+# for passthru.tests
-+, intel-compute-runtime
- , intel-media-driver
-+, ffmpeg
-+, mpv
-+, vaapiIntel
-+, vlc
- }:
- 
- stdenv.mkDerivation rec {
-@@ -31,7 +37,9 @@ stdenv.mkDerivation rec {
-   ];
- 
-   passthru.tests = {
--    inherit intel-media-driver;
-+    # other drivers depending on libva and selected application users.
-+    # Please get a confirmation from the maintainer before adding more applications.
-+    inherit intel-compute-runtime intel-media-driver vaapiIntel mpv vlc;
-   };
- 
-   meta = with lib; {
+### Steps To Reproduce
+1. Install `slade`.
+2. Check your DE’s application launcher for Slade.
+
+### Expected behavior
+There should be a desktop entry for Slade
+
+### Notify maintainers
+
+@abbradar
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.79, NixOS, 22.05 (Quokka), 22.05.4328.68ba2f40991`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202944
