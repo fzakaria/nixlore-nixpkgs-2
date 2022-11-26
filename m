@@ -1,39 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pyskyqremote: add changelog to meta
-Date: Sat, 26 Nov 2022 12:54:15 +0000
-Message-ID: <203059.patch.95f1158868c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pyskyqremote: 0.3.20 -> 0.3.21
+Date: Sat, 26 Nov 2022 12:54:16 +0000
+Message-ID: <203059.patch.a4631004dc0a@nixpkgs.nixlore.dev>
 In-Reply-To: <203059@nixpkgs.nixlore.dev>
 References: <203059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203059/commits/95f1158868c91d98414ac0ab95419a130e1528ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203059/commits/a4631004dc0a1ae3d296b5660168c7782b8aa8d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/RogerSelwyn/skyq_remote/releases/tag/0.3.21
 ---
- pkgs/development/python-modules/pyskyqremote/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyskyqremote/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyskyqremote/default.nix b/pkgs/development/python-modules/pyskyqremote/default.nix
-index 3d14c10bcd50..16896c334eb2 100644
+index 16896c334eb2..687fc3c65994 100644
 --- a/pkgs/development/python-modules/pyskyqremote/default.nix
 +++ b/pkgs/development/python-modules/pyskyqremote/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyskyqremote";
+-  version = "0.3.20";
++  version = "0.3.21";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
 @@ -18,7 +18,7 @@ buildPythonPackage rec {
      owner = "RogerSelwyn";
      repo = "skyq_remote";
      rev = "refs/tags/${version}";
--    sha256 = "sha256-HLiLFuMJL9iXv7FckoVVK02jOhSRMrU8FohkD4gKjmM=";
-+    hash = "sha256-HLiLFuMJL9iXv7FckoVVK02jOhSRMrU8FohkD4gKjmM=";
+-    hash = "sha256-HLiLFuMJL9iXv7FckoVVK02jOhSRMrU8FohkD4gKjmM=";
++    hash = "sha256-SVNvgQe4OonR6sVIMUeMYfs7fjL6JMnVEsQuw7VrJhQ=";
    };
  
    propagatedBuildInputs = [
-@@ -37,6 +37,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module for accessing SkyQ boxes";
-     homepage = "https://github.com/RogerSelwyn/skyq_remote";
-+    changelog = "https://github.com/RogerSelwyn/skyq_remote/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
