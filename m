@@ -1,50 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libkkc: build using python3
-Date: Sat, 26 Nov 2022 13:07:05 +0000
-Message-ID: <203060.patch.a0db67a101ee@nixpkgs.nixlore.dev>
-In-Reply-To: <203060@nixpkgs.nixlore.dev>
-References: <203060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] d2-lang: init at 0.0.13
+Date: Sat, 26 Nov 2022 13:09:48 +0000
+Message-ID: <203061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203060/commits/a0db67a101ee16e5a8ae1f42b56f0affd6e57b9a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203061
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d568d9f9366d33067eb9e9d5569a285cd4d23733)
----
- pkgs/tools/inputmethods/libkkc/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/inputmethods/libkkc/default.nix b/pkgs/tools/inputmethods/libkkc/default.nix
-index 0252efa3cdaa..06bc775689f2 100644
---- a/pkgs/tools/inputmethods/libkkc/default.nix
-+++ b/pkgs/tools/inputmethods/libkkc/default.nix
-@@ -1,5 +1,5 @@
--{ lib, stdenv, fetchurl
--, vala, gobject-introspection, intltool, python2Packages, glib
-+{ lib, stdenv, fetchurl, fetchpatch
-+, vala, gobject-introspection, intltool, python3, glib
- , pkg-config
- , libgee, json-glib, marisa, libkkc-data
- }:
-@@ -13,9 +13,17 @@ stdenv.mkDerivation rec {
-     sha256 = "89b07b042dae5726d306aaa1296d1695cb75c4516f4b4879bc3781fe52f62aef";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "build-python3.patch";
-+      url = "https://github.com/ueno/libkkc/commit/ba1c1bd3eb86d887fc3689c3142732658071b5f7.patch";
-+      hash = "sha256-4IVpcJJFrxmxJGNiRHteleAa6trOwbvMHRTE/qyjOPY=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     vala gobject-introspection
--    python2Packages.python python2Packages.marisa
-+    python3 python3.pkgs.marisa
-     intltool glib pkg-config
-   ];
- 
+Added [D2](https://d2lang.com).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203061
+base-commit: d7454622c5805cc995bf7691a3e89a754d103a96
