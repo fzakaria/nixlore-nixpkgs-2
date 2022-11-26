@@ -1,55 +1,50 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_geogebra6:_6-0-723-0_=E2=86=92_6-0-745-0?=
-Date: Sat, 26 Nov 2022 10:58:44 +0000
-Message-ID: <203029.patch.bb92198f4c3d@nixpkgs.nixlore.dev>
-In-Reply-To: <203029@nixpkgs.nixlore.dev>
-References: <203029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httping: pull upstream fix for darwin
+Date: Sat, 26 Nov 2022 11:00:07 +0000
+Message-ID: <203030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203029/commits/bb92198f4c3dcf923f0f9ee21aafbefcd9d4ed86
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203030
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/geogebra/geogebra6.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Without the change build fails as:
 
-diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
-index ea565eaca061..22978347f4c0 100644
---- a/pkgs/applications/science/math/geogebra/geogebra6.nix
-+++ b/pkgs/applications/science/math/geogebra/geogebra6.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, unzip, fetchurl, electron, makeWrapper, geogebra }:
- let
-   pname = "geogebra";
--  version = "6-0-723-0";
-+  version = "6-0-745-0";
- 
-   srcIcon = geogebra.srcIcon;
-   desktopItem = geogebra.desktopItem;
-@@ -30,9 +30,9 @@ let
-     src = fetchurl {
-       urls = [
-         "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
--        "https://web.archive.org/web/20220807022226/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
-+        "https://web.archive.org/web/20221126110648/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
-       ];
--      sha256 = "f0b8a5bdadd3599489872ffe8e0bfd9e42ce3d28b1f6072001cc74f7d3e9e647";
-+      hash = "sha256-UksHZt7bEs/aRzFiJrT1Quz/SFSvA88sdhoi1IEVdBc=";
-     };
- 
-     dontConfigure = true;
-@@ -65,9 +65,9 @@ let
-     src = fetchurl {
-       urls = [
-         "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
--        "https://web.archive.org/web/20220807022337/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
-+        "https://web.archive.org/web/20221126111123/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
-       ];
--      sha256 = "463ca067c5187e0b639b72bef577b2f1bf73c394c9a1a88071c547e3e1c1888c";
-+      hash = "sha256-Qn2MD3W5icX45Tfs19oRV8J3lYmL8T+hp7A+crRb9tQ=";
-     };
- 
-     dontUnpack = true;
+    clang -Wall -W -Wextra -pedantic -D_FORTIFY_SOURCE=2  -DVERSION=\"2.9\" -DLOCALEDIR=\"/usr/share/locale\" -DNC -DFW -D_DEBUG -ggdb   -c -o nc.o nc.c
+    In file included from nc.c:22:
+    ./utils.h:19:15: error: unknown type name 'useconds_t'
+    void myusleep(useconds_t v);
+                  ^
+    make: *** [<builtin>: nc.o] Error 1
+
+Closes: https://github.com/NixOS/nixpkgs/issues/202946
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203030
+base-commit: 81c0d0c5f4ebf361f46e6ce68379843820e432d4
