@@ -1,17 +1,28 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] warzone2100: 4.3.1 -> 4.3.2, add nixos test
-Date: Sat, 26 Nov 2022 08:50:28 +0000
-Message-ID: <202728.r1194840968@nixpkgs.nixlore.dev>
-In-Reply-To: <202728@nixpkgs.nixlore.dev>
-References: <202728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] honk: init at 0.9.8
+Date: Sat, 26 Nov 2022 08:53:43 +0000
+Message-ID: <202698.rc1032759819@nixpkgs.nixlore.dev>
+In-Reply-To: <202698.patch.f5339d2339eb@nixpkgs.nixlore.dev>
+References: <202698@nixpkgs.nixlore.dev> <202698.patch.f5339d2339eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202728#pullrequestreview-1194840968
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202698#discussion_r1032759819
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/honk/default.nix b/pkgs/servers/honk/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  subPackages = [ "." ];
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/${pname}
+> +    mkdir -p $out/share/doc/${pname}
+> +    mkdir -p $out/share/man/man{1,3,5,7,8}
+> +
+> +    ls docs
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+```suggestion
+```
