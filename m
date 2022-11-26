@@ -1,15 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] blitz: 1.0.1 -> 1.0.2
-Date: Sat, 26 Nov 2022 22:49:41 +0000
-Message-ID: <203129.merged.1669502981@nixpkgs.nixlore.dev>
-In-Reply-To: <203129@nixpkgs.nixlore.dev>
-References: <203129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport staging-22.11] openssl_legacy: init and use
+Date: Sat, 26 Nov 2022 22:54:10 +0000
+Message-ID: <203138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203129
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203138
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as fb18a8a238a39a2ddbb5862af914b038cb99e3a2.
+Bot-based backport to `staging-22.11`, triggered by a label in #202126.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203138
+base-commit: 2abad1d38c368020d999417acb30cfb1db436291
