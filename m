@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/noXlibs breaks gtk2 / gtk3 / gtk4
-Date: Sat, 12 Nov 2022 21:19:31 +0000
-Message-ID: <135810.c1312574093@nixpkgs.nixlore.dev>
-In-Reply-To: <135810@nixpkgs.nixlore.dev>
-References: <135810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitlab: Improve support for GitLab Pages
+Date: Sat, 26 Nov 2022 12:19:54 +0000
+Message-ID: <135926.c1328036692@nixpkgs.nixlore.dev>
+In-Reply-To: <135926@nixpkgs.nixlore.dev>
+References: <135926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135810#issuecomment-1312574093
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135926#issuecomment-1328036692
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also don't like this but I think this is more or less "intended" behaviour and probably not easily fixable.
-
-Yes and I personally stumbled over this option a couple of times and rather would remove it to reduce unexpected build failures in containers.
+Would be nice to get this fixed :) Do you mind rebase your PR on the recent changes?
