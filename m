@@ -1,66 +1,19 @@
-From: "Colin Arnott" <colin@urandom.co.uk>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speedtest-exporter: init at 0.3.2
-Date: Sat, 26 Nov 2022 10:05:32 +0000
-Message-ID: <203012.patch.7037d9d527d9@nixpkgs.nixlore.dev>
-In-Reply-To: <203012@nixpkgs.nixlore.dev>
-References: <203012@nixpkgs.nixlore.dev>
+Subject: Re: httping fails to build
+Date: Sat, 26 Nov 2022 10:06:33 +0000
+Message-ID: <202946.c1328018333@nixpkgs.nixlore.dev>
+In-Reply-To: <202946@nixpkgs.nixlore.dev>
+References: <202946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203012/commits/7037d9d527d9fc1c58cc11bff480e099edde8985
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202946#issuecomment-1328018333
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #107588
----
- .../libraries/speedtest-exporter/default.nix  | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/speedtest-exporter/default.nix
+> `error: 1 dependencies of derivation '/nix/store/cphasgk20rb6284d9sd80vh92cx0si2h-darwin-system-23.05.20221125.32802ab+darwin4.6349b99.drv' failed to build`
 
-diff --git a/pkgs/development/libraries/speedtest-exporter/default.nix b/pkgs/development/libraries/speedtest-exporter/default.nix
-new file mode 100644
-index 000000000000..51ab1ac33d03
---- /dev/null
-+++ b/pkgs/development/libraries/speedtest-exporter/default.nix
-@@ -0,0 +1,26 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, lib
-+}:
-+
-+buildGoModule rec {
-+  pname = "speedtest-exporter";
-+  version = "0.3.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "nlamirault";
-+    repo = "speedtest_exporter";
-+    rev = "v${version}";
-+    hash = "sha256-WIMDv63sHyZVw3Ct5LFXCIufj7sU2H81n+hT/NiPMeQ=";
-+  };
-+
-+  vendorHash = "sha256-Lm73pZzdNZv7J+vKrtQXxm4HiAuB9lugKT/oanmD0HM=";
-+
-+  meta = with lib; {
-+    description = "Prometheus exporter for Speedtest metrics";
-+    homepage = "https://github.com/nlamirault/speedtest_exporter";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ urandom ];
-+    mainProgram = "speedtest_exporter";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ddd3f57f82b8..655cc11bc2a8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22561,6 +22561,8 @@ with pkgs;
- 
-   speech-tools = callPackage ../development/libraries/speech-tools {};
- 
-+  speedtest-exporter = callPackage ../development/libraries/speedtest-exporter {};
-+
-   speex = callPackage ../development/libraries/speex {
-     fftw = fftwFloat;
-   };
+I guess you are on darwin? I think it is failing on hydra then, log: https://hydra.nixos.org/build/199361431/nixlog/2
+
+Edit: Oh it's useconds_t, so it's https://github.com/folkertvanheusden/HTTPing/issues/4?
