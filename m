@@ -1,64 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.fasteners: add changelog to meta
-Date: Sat, 26 Nov 2022 16:25:20 +0000
-Message-ID: <203088.patch.bc07c78d85af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.fasteners: 0.17.3 -> 0.18
+Date: Sat, 26 Nov 2022 16:25:21 +0000
+Message-ID: <203088.patch.f118aac1f5c3@nixpkgs.nixlore.dev>
 In-Reply-To: <203088@nixpkgs.nixlore.dev>
 References: <203088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203088/commits/bc07c78d85af5525f85a743b2983614b9713dd42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203088/commits/f118aac1f5c3903cff8adc2a63fe4c0b15e06941
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsported Python releases
+Changelog: https://github.com/harlowja/fasteners/releases/tag/0.18
 ---
- .../python-modules/fasteners/default.nix            | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../python-modules/fasteners/default.nix         | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/fasteners/default.nix b/pkgs/development/python-modules/fasteners/default.nix
-index 7072e4b3378c..a6b4ef8790d0 100644
+index a6b4ef8790d0..2b376777f0f3 100644
 --- a/pkgs/development/python-modules/fasteners/default.nix
 +++ b/pkgs/development/python-modules/fasteners/default.nix
-@@ -1,10 +1,11 @@
+@@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
--, fetchFromGitHub
--, setuptools
  , diskcache
-+, fetchFromGitHub
++, eventlet
+ , fetchFromGitHub
  , more-itertools
  , pytestCheckHook
-+, pythonOlder
-+, setuptools
- }:
+@@ -10,16 +11,16 @@
  
  buildPythonPackage rec {
-@@ -12,10 +13,12 @@ buildPythonPackage rec {
-   version = "0.17.3";
+   pname = "fasteners";
+-  version = "0.17.3";
++  version = "0.18";
    format = "pyproject";
  
-+  disabled = pythonOlder "3.6";
-+
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
    src = fetchFromGitHub {
      owner = "harlowja";
      repo = pname;
--    rev = version;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-FVhHp8BZ/wQQyr5AcuDo94LlflixhjZ0SnheSdHuDVQ=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-FVhHp8BZ/wQQyr5AcuDo94LlflixhjZ0SnheSdHuDVQ=";
++    hash = "sha256-FGcGGRfObOqXuURyEuNt/KDn51POpdNPUJJKtMcLJNI=";
    };
  
-@@ -30,10 +33,10 @@ buildPythonPackage rec {
+   nativeBuildInputs = [
+@@ -28,10 +29,19 @@ buildPythonPackage rec {
+ 
+   checkInputs = [
+     diskcache
++    eventlet
+     more-itertools
+     pytestCheckHook
    ];
  
++  pythonImportsCheck = [
++    "fasteners"
++  ];
++
++  pytestFlagsArray = [
++    "tests/"
++  ];
++
    meta = with lib; {
--    description = "A python package that provides useful locks";
-+    description = "Module that provides useful locks";
+     description = "Module that provides useful locks";
      homepage = "https://github.com/harlowja/fasteners";
-+    changelog = "https://github.com/harlowja/fasteners/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ];
-   };
--
- }
