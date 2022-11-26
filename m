@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reptyr: run tests using python3
-Date: Sat, 26 Nov 2022 12:23:19 +0000
-Message-ID: <202965.merged.1669465399@nixpkgs.nixlore.dev>
-In-Reply-To: <202965@nixpkgs.nixlore.dev>
-References: <202965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmbootstrap: 1.45.0 -> 1.50.0
+Date: Sat, 26 Nov 2022 12:24:35 +0000
+Message-ID: <202984.c1328037377@nixpkgs.nixlore.dev>
+In-Reply-To: <202984@nixpkgs.nixlore.dev>
+References: <202984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202965
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202984#issuecomment-1328037377
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d51c16969a8e7d4c8d448c02128e6f76982973ea.
+Result of `nixpkgs-review pr 202984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pmbootstrap
