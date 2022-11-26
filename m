@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: reinit at 6.1.0-beta.1
-Date: Sat, 26 Nov 2022 10:35:05 +0000
-Message-ID: <199592.c1328021870@nixpkgs.nixlore.dev>
-In-Reply-To: <199592@nixpkgs.nixlore.dev>
-References: <199592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipath-tools: 0.8.3 -> 0.9.3
+Date: Sat, 26 Nov 2022 16:32:13 +0000
+Message-ID: <199710.rc1032807629@nixpkgs.nixlore.dev>
+In-Reply-To: <199710.patch.a39a869cac6d@nixpkgs.nixlore.dev>
+References: <199710@nixpkgs.nixlore.dev> <199710.patch.a39a869cac6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199592#issuecomment-1328021870
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199710#discussion_r1032807629
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
+> @@ -1,27 +1,30 @@
+> [...]
+> +    repo = "multipath-tools";
+> +    rev = "refs/tags/${version}";
+> +    sha256 = "sha256-pIGeZ+jB+6GqkfVN83axHIuY/BobQ+zs+tH+MkLIln0=";
+>    };
+>  
+> -  patches = [
+> -    # fix build with json-c 0.14 https://www.redhat.com/archives/dm-devel/2020-May/msg00261.html
+> -    ./json-c-0.14.patch
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1471
+Is the patch used somewhere else or can we remove the file?
