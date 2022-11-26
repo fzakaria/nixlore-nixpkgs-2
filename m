@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwdata: 0.363 -> 0.364
-Date: Sat, 26 Nov 2022 09:26:43 +0000
-Message-ID: <203006.patch.fbe881688593@nixpkgs.nixlore.dev>
-In-Reply-To: <203006@nixpkgs.nixlore.dev>
-References: <203006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphviz: 7.0.0 -> 7.0.2
+Date: Sat, 26 Nov 2022 09:42:17 +0000
+Message-ID: <202627.r1194844856@nixpkgs.nixlore.dev>
+In-Reply-To: <202627@nixpkgs.nixlore.dev>
+References: <202627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203006/commits/fbe881688593179cd89eaa3dd4e519807bc2bf34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202627#pullrequestreview-1194844856
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/hwdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
-index c121ef6f6f53..8fb826833704 100644
---- a/pkgs/os-specific/linux/hwdata/default.nix
-+++ b/pkgs/os-specific/linux/hwdata/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hwdata";
--  version = "0.363";
-+  version = "0.364";
- 
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
-     rev = "v${version}";
--    sha256 = "sha256-A6GNrHc/t2SVyAyJWmzQTa+pD9wGESsz7DNruW2kH4s=";
-+    sha256 = "sha256-9fGYoyj7vN3j72H+6jv/R0MaWPZ+4UNQhCSWnZRZZS4=";
-   };
- 
-   postPatch = ''
+Reviewed-by: trofi <trofi@users.noreply.github.com>
