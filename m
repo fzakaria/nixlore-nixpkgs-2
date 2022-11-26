@@ -1,43 +1,101 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thumbdrives: init at 0.3.1
-Date: Sat, 26 Nov 2022 10:06:40 +0000
-Message-ID: <203013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thumbdrives: init at 0.3.1
+Date: Sat, 26 Nov 2022 10:06:41 +0000
+Message-ID: <203013.patch.02590ae0639f@nixpkgs.nixlore.dev>
+In-Reply-To: <203013@nixpkgs.nixlore.dev>
+References: <203013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203013/commits/02590ae0639f8f7f17ef2812d191f4b29fb77e87
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-USB mass storage emulator for Linux handhelds. https://sr.ht/~martijnbraam/thumbdrives/
-
-Tested on my oneplus-enchilada.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203013
-base-commit: ae466ee0acf8da56e5b47c9f88f48982223d0424
+ .../system/thumbdrives/default.nix            | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/applications/system/thumbdrives/default.nix
+
+diff --git a/pkgs/applications/system/thumbdrives/default.nix b/pkgs/applications/system/thumbdrives/default.nix
+new file mode 100644
+index 000000000000..d70ea9580629
+--- /dev/null
++++ b/pkgs/applications/system/thumbdrives/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, python3
++, fetchFromSourcehut
++, gtk3
++, libhandy_0
++, gobject-introspection
++, meson
++, pkg-config
++, ninja
++, gettext
++, glib
++, desktop-file-utils
++, wrapGAppsHook
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "thumbdrives";
++  version = "0.3.1";
++
++  format = "other";
++
++  src = fetchFromSourcehut {
++    owner = "~martijnbraam";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-CPZKswbvsG61A6J512FOCKAntoJ0sUb2s+MKb0rO+Xw=";
++  };
++
++  postPatch = ''
++    patchShebangs build-aux/meson
++  '';
++
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    ninja
++    gettext
++    glib
++    gtk3
++    desktop-file-utils
++    wrapGAppsHook
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    gtk3
++    libhandy_0
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pygobject3
++    pyxdg
++  ];
++
++  meta = with lib; {
++    description = "USB mass storage emulator for Linux handhelds";
++    homepage = "https://sr.ht/~martijnbraam/thumbdrives/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ chuangzhu ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ddd3f57f82b8..c148229ae98c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12040,6 +12040,8 @@ with pkgs;
+ 
+   threema-desktop = callPackage ../applications/networking/instant-messengers/threema-desktop { };
+ 
++  thumbdrives = callPackage ../applications/system/thumbdrives { };
++
+   tidy-viewer = callPackage ../tools/text/tidy-viewer { };
+ 
+   tiled = libsForQt5.callPackage ../applications/editors/tiled { };
