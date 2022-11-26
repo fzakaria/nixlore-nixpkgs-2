@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gopass: 1.14.10 -> 1.14.11
-Date: Sat, 26 Nov 2022 15:50:33 +0000
-Message-ID: <202860.merged.1669477833@nixpkgs.nixlore.dev>
-In-Reply-To: <202860@nixpkgs.nixlore.dev>
-References: <202860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] pam_p11: fix by pinning libp11 to openssl_1_1 as well
+Date: Sat, 26 Nov 2022 16:03:04 +0000
+Message-ID: <202852.r1194887409@nixpkgs.nixlore.dev>
+In-Reply-To: <202852@nixpkgs.nixlore.dev>
+References: <202852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202860
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202852#pullrequestreview-1194887409
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6043f15c17fddf22ee840c205e25f481585cdea2.
+Approved.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
