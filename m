@@ -1,46 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: remove unused inputs
-Date: Sat, 26 Nov 2022 00:09:05 +0000
-Message-ID: <202945.patch.b99f5f5301c5@nixpkgs.nixlore.dev>
-In-Reply-To: <202945@nixpkgs.nixlore.dev>
-References: <202945@nixpkgs.nixlore.dev>
+Subject: httping fails to build
+Date: Sat, 26 Nov 2022 00:12:28 +0000
+Message-ID: <202946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202945/commits/b99f5f5301c588149454b0c8538ca15cff52c8ae
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202946
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+```
+error: builder for '/nix/store/29zy295s47w7nlx0bd8d82kiyp883spk-httping-2.9.drv' failed with exit code 2;
+       last 10 log lines:
+       > void update_stats(stats_t *resolve, stats_t *connect, stats_t *request, stats_t *total, stats_t *ssl_setup, int n_ok, int n_fail, const char *last_connect_str, const char *fp, char use_tfo, char dg, stats_t *st_to, stats_t *tcp_rtt_stats, int re_tx, int pmtu, int tos, stats_t *close_st, stats_t *t_write, int n_cookies, char abbreviate, stats_t *stats_header_size)
+       >                                                                                                                                                                                                                                 ^
+       > nc.c:738:244: warning: unused parameter 're_tx' [-Wunused-parameter]
+       > void update_stats(stats_t *resolve, stats_t *connect, stats_t *request, stats_t *total, stats_t *ssl_setup, int n_ok, int n_fail, const char *last_connect_str, const char *fp, char use_tfo, char dg, stats_t *st_to, stats_t *tcp_rtt_stats, int re_tx, int pmtu, int tos, stats_t *close_st, stats_t *t_write, int n_cookies, char abbreviate, stats_t *stats_header_size)
+       >                                                                                                                                                                                                                                                    ^
+       > nc.c:738:255: warning: unused parameter 'pmtu' [-Wunused-parameter]
+       > void update_stats(stats_t *resolve, stats_t *connect, stats_t *request, stats_t *total, stats_t *ssl_setup, int n_ok, int n_fail, const char *last_connect_str, const char *fp, char use_tfo, char dg, stats_t *st_to, stats_t *tcp_rtt_stats, int re_tx, int pmtu, int tos, stats_t *close_st, stats_t *t_write, int n_cookies, char abbreviate, stats_t *stats_header_size)
+       >                                                                                                                                                                                                                                                               ^
+       > 4 warnings and 1 error generated.
+       > make: *** [<builtin>: nc.o] Error 1
+       For full logs, run 'nix log /nix/store/29zy295s47w7nlx0bd8d82kiyp883spk-httping-2.9.drv'.
+error: 1 dependencies of derivation '/nix/store/l44iyn6hij0bk9y3hzdcxmkl4j0lqg8b-system-applications.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/cphasgk20rb6284d9sd80vh92cx0si2h-darwin-system-23.05.20221125.32802ab+darwin4.6349b99.drv' failed to build
+```
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 6110d459ecca..f93db9284c1d 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -3,7 +3,6 @@
- , buildPackages
- , fetchFromGitLab
- , fetchpatch
--, removeReferencesTo
- , python3
- , meson
- , ninja
-@@ -20,7 +19,6 @@
- , libjack2
- , libusb1
- , udev
--, libva
- , libsndfile
- , vulkan-headers
- , vulkan-loader
-@@ -33,7 +31,6 @@
- , nixosTests
- , withValgrind ? lib.meta.availableOn stdenv.hostPlatform valgrind
- , valgrind
--, withMediaSession ? true
- , libcameraSupport ? true
- , libcamera
- , libdrm
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202946
