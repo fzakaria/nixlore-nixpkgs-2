@@ -1,17 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: support Go workspaces (or introduce buildGoWorkspace?)
-Date: Sat, 26 Nov 2022 12:18:59 +0000
-Message-ID: <203039.c1328036568@nixpkgs.nixlore.dev>
-In-Reply-To: <203039@nixpkgs.nixlore.dev>
-References: <203039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.11] klipper: use python3
+Date: Sat, 26 Nov 2022 12:19:10 +0000
+Message-ID: <203047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203039#issuecomment-1328036568
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203047
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/NixOS/nixpkgs/compare/master...urandom2:nixpkgs:atlas
+Bot-based backport to `release-22.11`, triggered by a label in #202960.
 
-That isn't using `GOPROXY=file://` ?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203047
+base-commit: 9a9c078b131936267eaab77dd0b15e054a5cde47
