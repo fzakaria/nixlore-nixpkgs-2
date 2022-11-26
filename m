@@ -1,64 +1,152 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mythtv: 31.0 -> 32.0
-Date: Sat, 26 Nov 2022 23:41:27 +0000
-Message-ID: <203145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mythtv: 31.0 -> 32.0
+Date: Sat, 26 Nov 2022 23:41:28 +0000
+Message-ID: <203145.patch.19b68139ce69@nixpkgs.nixlore.dev>
+In-Reply-To: <203145@nixpkgs.nixlore.dev>
+References: <203145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203145/commits/19b68139ce697621742ccf8fdf26a978c8c1b65f
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-MythTV version bump, drawing from #197930 and K900's patch
-
-I do *not* actually use this software myself and only care as it relates to dropping old Qt5 versions. I only confirmed that it builds (x86_64-linux and aarch64-linux), so if someone who actually uses this software could test it that would be very helpful
-
-Related to dropping Qt 5.14: #201765
-
-cc: @acarrico @zero-one01 @K900
-
-Supersedes and closes #197930
-Closes #190082
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-###### nixpkgs-review
-
-Result of `nixpkgs-review pr 203145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mythtv
-
-Result of `nixpkgs-review pr 203145` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mythtv
-
+Co-authored-by: zero_one <zero_one_01@outlook.de>
+Co-authored-by: Anthony Carrico <acarrico@memebeam.org>
+Co-authored-by: K900 <me@0upti.me>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203145
-base-commit: b863103eaff9d092602963838e9c22a45bb8a30d
+ pkgs/applications/video/mythtv/default.nix    | 27 ++++++++++------
+ .../video/mythtv/disable-os-detection.patch   | 31 -------------------
+ .../video/mythtv/dont-source-os-release.patch | 15 +++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 34 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/applications/video/mythtv/disable-os-detection.patch
+ create mode 100644 pkgs/applications/video/mythtv/dont-source-os-release.patch
+
+diff --git a/pkgs/applications/video/mythtv/default.nix b/pkgs/applications/video/mythtv/default.nix
+index cf307f0da34e..117212813594 100644
+--- a/pkgs/applications/video/mythtv/default.nix
++++ b/pkgs/applications/video/mythtv/default.nix
+@@ -1,32 +1,41 @@
+-{ lib, mkDerivation, fetchFromGitHub, which, qtbase, qtwebkit, qtscript, xlibsWrapper
++{ lib, mkDerivation, fetchFromGitHub, fetchpatch, which, qtbase, qtwebkit, qtscript, xlibsWrapper
+ , libpulseaudio, fftwSinglePrec , lame, zlib, libGLU, libGL, alsa-lib, freetype
+ , perl, pkg-config , libsamplerate, libbluray, lzo, libX11, libXv, libXrandr, libXvMC, libXinerama, libXxf86vm
+-, libXmu , yasm, libuuid, taglib, libtool, autoconf, automake, file, exiv2, linuxHeaders
++, libXmu , yasm, libuuid, taglib, libtool, autoconf, automake, file, exiv2, linuxHeaders, soundtouch, libzip
++, withWebKit ? false
+ }:
+ 
+ mkDerivation rec {
+   pname = "mythtv";
+-  version = "31.0";
++  version = "32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "MythTV";
+     repo = "mythtv";
+     rev = "v${version}";
+-    sha256 = "092w5kvc1gjz6jd2lk2jhcazasz2h3xh0i5iq80k8x3znyp4i6v5";
++    sha256 = "0i4fs3rbk1jggh62wflpa2l03na9i1ihpz2vsdic9vfahqqjxff1";
+   };
+ 
+   patches = [
+-    # Disables OS detection used while checking if enforce_wshadow should be disabled.
+-    ./disable-os-detection.patch
++    # Disable sourcing /etc/os-release
++    ./dont-source-os-release.patch
++
++    # Fix QMake variable substitution syntax - MythTV/mythtv#550
++    (fetchpatch {
++      name = "fix-qmake-var-syntax.patch";
++      url = "https://github.com/MythTV/mythtv/commit/a8da7f7e7ec069164adbef65a8104adc9bb52e36.patch";
++      stripLen = 1;
++      hash = "sha256-JfRME00YNNjl6SKs1HBa0wBa/lR/Rt3zbQtWhsC36JM=";
++    })
+   ];
+ 
+   setSourceRoot = "sourceRoot=$(echo */mythtv)";
+ 
+   buildInputs = [
+-    freetype qtbase qtwebkit qtscript lame zlib xlibsWrapper libGLU libGL
++    freetype qtbase qtscript lame zlib xlibsWrapper libGLU libGL
+     perl libsamplerate libbluray lzo alsa-lib libpulseaudio fftwSinglePrec libX11 libXv libXrandr libXvMC
+-    libXmu libXinerama libXxf86vm libXmu libuuid taglib exiv2
+-  ];
++    libXmu libXinerama libXxf86vm libXmu libuuid taglib exiv2 soundtouch libzip
++  ] ++ lib.optional withWebKit qtwebkit;
+   nativeBuildInputs = [ pkg-config which yasm libtool autoconf automake file ];
+ 
+   configureFlags =
+diff --git a/pkgs/applications/video/mythtv/disable-os-detection.patch b/pkgs/applications/video/mythtv/disable-os-detection.patch
+deleted file mode 100644
+index 09ce6f6ca4f8..000000000000
+--- a/pkgs/applications/video/mythtv/disable-os-detection.patch
++++ /dev/null
+@@ -1,31 +0,0 @@
+---- a/configure	2020-07-21 20:50:58.653989766 +0200
+-+++ b/configure	2020-07-21 20:52:21.236610586 +0200
+-@@ -6537,17 +6537,17 @@
+-                 }
+- 
+- enable enforce_wshadow
+--case $target_os in
+--    android)
+--        disable enforce_wshadow
+--        ;;
+--    linux)
+--        . /etc/os-release
+--        if test $ID = "centos"; then
+--            disable enforce_wshadow
+--        fi
+--        ;;
+--esac
+-+#case $target_os in
+-+#    android)
+-+#        disable enforce_wshadow
+-+#        ;;
+-+#    linux)
+-+#        . /etc/os-release
+-+#        if test $ID = "centos"; then
+-+#            disable enforce_wshadow
+-+#        fi
+-+#        ;;
+-+#esac
+- 
+- if $(pkg-config --exists Qt5WebKit) || $(pkg-config --exists QtWebKit) ; then
+-     enable qtwebkit
+diff --git a/pkgs/applications/video/mythtv/dont-source-os-release.patch b/pkgs/applications/video/mythtv/dont-source-os-release.patch
+new file mode 100644
+index 000000000000..fb4dc686af6a
+--- /dev/null
++++ b/pkgs/applications/video/mythtv/dont-source-os-release.patch
+@@ -0,0 +1,15 @@
++--- a/configure
+++++ b/configure
++@@ -5894,9 +5894,9 @@ else
++     die "ERROR: cannot find soundtouch 1.8.0 or later."
++ fi
++ 
++-if [ $target_os = "linux" ] ; then
++-    . /etc/os-release
++-fi
+++# if [ $target_os = "linux" ] ; then
+++#     . /etc/os-release
+++# fi
++ 
++ # libudfread
++ if enabled system_libudfread ; then
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed7f7bd924b5..d06d455c9210 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30973,7 +30973,7 @@ with pkgs;
+ 
+   mypaint-brushes = callPackage ../development/libraries/mypaint-brushes { };
+ 
+-  mythtv = libsForQt514.callPackage ../applications/video/mythtv { };
++  mythtv = libsForQt5.callPackage ../applications/video/mythtv { };
+ 
+   micro = callPackage ../applications/editors/micro { };
+ 
