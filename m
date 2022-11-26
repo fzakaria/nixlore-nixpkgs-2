@@ -1,102 +1,41 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vmTools: update current maintained debian versions
-Date: Sat, 26 Nov 2022 20:58:09 +0000
-Message-ID: <203117.patch.dd1c4ff5fc4e@nixpkgs.nixlore.dev>
-In-Reply-To: <203117@nixpkgs.nixlore.dev>
-References: <203117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkSSLCert: Add missing runtime dependencies
+Date: Sat, 26 Nov 2022 20:59:19 +0000
+Message-ID: <203118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203117/commits/dd1c4ff5fc4ee926b7640ef2eecd81c7bbb4d2c4
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203118
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/os-prober.nix         |  2 +-
- pkgs/build-support/vm/default.nix | 40 +++++++++++++++----------------
- 2 files changed, 21 insertions(+), 21 deletions(-)
+Not all of the required or optional dependencies listed under <https://github.com/matteocorti/check_ssl_cert/blob/master/INSTALL.md> were present, causing the program to fail due to the lack of the `bc` binary.
 
-diff --git a/nixos/tests/os-prober.nix b/nixos/tests/os-prober.nix
-index 1c89cf8c1c67..8f3e2494047c 100644
---- a/nixos/tests/os-prober.nix
-+++ b/nixos/tests/os-prober.nix
-@@ -1,7 +1,7 @@
- import ./make-test-python.nix ({pkgs, lib, ...}:
- let
-   # A filesystem image with a (presumably) bootable debian
--  debianImage = pkgs.vmTools.diskImageFuns.debian9i386 {
-+  debianImage = pkgs.vmTools.diskImageFuns.debian11i386 {
-     # os-prober cannot detect systems installed on disks without a partition table
-     # so we create the disk ourselves
-     createRootFS = with pkgs; ''
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 06e1deb47845..6ddb2c573cb9 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -977,45 +977,45 @@ rec {
-       packages = commonDebPackages ++ [ "diffutils" "libc-bin" ];
-     };
- 
--    debian9i386 = {
--      name = "debian-9.13-stretch-i386";
--      fullName = "Debian 9.13 Stretch (i386)";
-+    debian10i386 = {
-+      name = "debian-10.13-buster-i386";
-+      fullName = "Debian 10.13 Buster (i386)";
-       packagesList = fetchurl {
--        url = "https://snapshot.debian.org/archive/debian/20210526T143040Z/dists/stretch/main/binary-i386/Packages.xz";
--        sha256 = "sha256-fFRumd20wuVaYxzw0VPkAw5mQo8kIg+eXII15VSz9wA=";
-+        url = "https://snapshot.debian.org/archive/debian/20221126T084953Z/dists/buster/main/binary-i386/Packages.xz";
-+        hash = "sha256-n9JquhtZgxw3qr9BX0MQoY3ZTIHN0dit+iru3DC31UY=";
-       };
-       urlPrefix = "mirror://debian";
-       packages = commonDebianPackages;
-     };
- 
--    debian9x86_64 = {
--      name = "debian-9.13-stretch-amd64";
--      fullName = "Debian 9.13 Stretch (amd64)";
-+    debian10x86_64 = {
-+      name = "debian-10.13-buster-amd64";
-+      fullName = "Debian 10.13 Buster (amd64)";
-       packagesList = fetchurl {
--        url = "https://snapshot.debian.org/archive/debian/20210526T143040Z/dists/stretch/main/binary-amd64/Packages.xz";
--        sha256 = "sha256-1p4DEVpTGlBE3PtbQ90kYw4QNHkW0F4rna/Xz+ncMhw=";
-+        url = "https://snapshot.debian.org/archive/debian/20221126T084953Z/dists/buster/main/binary-amd64/Packages.xz";
-+        hash = "sha256-YukIIB3u87jgp9oudwklsxyKVKjSL618wFgDSXiFmjU=";
-       };
-       urlPrefix = "mirror://debian";
-       packages = commonDebianPackages;
-     };
- 
--    debian10i386 = {
--      name = "debian-10.9-buster-i386";
--      fullName = "Debian 10.9 Buster (i386)";
-+    debian11i386 = {
-+      name = "debian-11.5-bullseye-i386";
-+      fullName = "Debian 11.5 Bullseye (i386)";
-       packagesList = fetchurl {
--        url = "https://snapshot.debian.org/archive/debian/20210526T143040Z/dists/buster/main/binary-i386/Packages.xz";
--        sha256 = "sha256-zlkbKV+IGBCyWKD4v4LFM/EUA4TYS9fkLBPuF6MgUDo=";
-+        url = "https://snapshot.debian.org/archive/debian/20221126T084953Z/dists/bullseye/main/binary-i386/Packages.xz";
-+        hash = "sha256-tHrWSd4K5TCwIaLTPqK/Rcon0O0r+Jsxb7OcchOo8Vo=";
-       };
-       urlPrefix = "mirror://debian";
-       packages = commonDebianPackages;
-     };
- 
--    debian10x86_64 = {
--      name = "debian-10.9-buster-amd64";
--      fullName = "Debian 10.9 Buster (amd64)";
-+    debian11x86_64 = {
-+      name = "debian-11.5-bullseye-amd64";
-+      fullName = "Debian 11.5 Bullseye (amd64)";
-       packagesList = fetchurl {
--        url = "https://snapshot.debian.org/archive/debian/20210526T143040Z/dists/buster/main/binary-amd64/Packages.xz";
--        sha256 = "sha256-k13toY1b3CX7GBPQ7Jm24OMqCEsgPlGK8M99x57o69o=";
-+        url = "https://snapshot.debian.org/archive/debian/20221126T084953Z/dists/bullseye/main/binary-amd64/Packages.xz";
-+        hash = "sha256-whpBERKOPyhrWguVQ2QchrwRHU4tCkGwu42x6khF/2g=";
-       };
-       urlPrefix = "mirror://debian";
-       packages = commonDebianPackages;
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203118
+base-commit: d92b76ef8bd0754abd2f5b104fcf75d87cd708b2
