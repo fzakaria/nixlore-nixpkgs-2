@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane-backends: 1.0.32 -> 1.1.1
-Date: Sat, 26 Nov 2022 22:28:05 +0000
-Message-ID: <202874.c1328124059@nixpkgs.nixlore.dev>
-In-Reply-To: <202874@nixpkgs.nixlore.dev>
-References: <202874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-zsh-completions: remove broken _nix completion function
+Date: Sat, 26 Nov 2022 22:39:49 +0000
+Message-ID: <202750.c1328125419@nixpkgs.nixlore.dev>
+In-Reply-To: <202750@nixpkgs.nixlore.dev>
+References: <202750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202874#issuecomment-1328124059
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202750#issuecomment-1328125419
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #195568, but I'm inclined to go with this PR instead of the old one, because you're adding yourself as a maintainer here.
-
-cc @heinrich5991
+Is there actually a reason to not use https://github.com/zsh-users/zsh-completions? It doesn't seem to contain `_nix` (which we do not want anyway) and receives steady contribution.
