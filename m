@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.svg2tikz: 1.0.0 -> unstable-2021-01-12
-Date: Sat, 26 Nov 2022 18:07:08 +0000
-Message-ID: <202969.merged.1669486028@nixpkgs.nixlore.dev>
-In-Reply-To: <202969@nixpkgs.nixlore.dev>
-References: <202969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] purple-plugin-pack: 2.7.0 -> 2.8.0
+Date: Sat, 26 Nov 2022 18:10:56 +0000
+Message-ID: <203046.c1328090783@nixpkgs.nixlore.dev>
+In-Reply-To: <203046@nixpkgs.nixlore.dev>
+References: <203046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202969
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203046#issuecomment-1328090783
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a2798e49e4ca37b13abf0979b4a599185f7180d.
+Result of `nixpkgs-review pr 203046` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- purple-plugin-pack
