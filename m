@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portmaster: init at 1.0.0
-Date: Sat, 26 Nov 2022 10:35:14 +0000
-Message-ID: <203020.c1328021901@nixpkgs.nixlore.dev>
-In-Reply-To: <203020@nixpkgs.nixlore.dev>
-References: <203020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add wait-online.enable option
+Date: Sat, 26 Nov 2022 10:36:11 +0000
+Message-ID: <202956.r1194848977@nixpkgs.nixlore.dev>
+In-Reply-To: <202956@nixpkgs.nixlore.dev>
+References: <202956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203020#issuecomment-1328021901
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202956#pullrequestreview-1194848977
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1471
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
