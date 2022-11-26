@@ -1,33 +1,19 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lispPackages_new.sbclPackages.cl-devil: Fix build
-Date: Sat, 26 Nov 2022 11:47:08 +0000
-Message-ID: <203038.patch.f08f01e84053@nixpkgs.nixlore.dev>
-In-Reply-To: <203038@nixpkgs.nixlore.dev>
-References: <203038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gostatic: init at 2.34
+Date: Sat, 26 Nov 2022 11:48:44 +0000
+Message-ID: <202982.c1328032179@nixpkgs.nixlore.dev>
+In-Reply-To: <202982@nixpkgs.nixlore.dev>
+References: <202982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203038/commits/f08f01e84053871787ba1247a90549f84384b980
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202982#issuecomment-1328032179
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lisp-modules-new/ql.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 202982` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/lisp-modules-new/ql.nix b/pkgs/development/lisp-modules-new/ql.nix
-index 07dd90feb302..001f7b754c70 100644
---- a/pkgs/development/lisp-modules-new/ql.nix
-+++ b/pkgs/development/lisp-modules-new/ql.nix
-@@ -190,6 +190,10 @@ let
-       nativeBuildInputs = [ pkgs.zeromq ];
-       nativeLibs = [ pkgs.zeromq ];
-     };
-+    cl-devil = pkg: {
-+      nativeBuildInputs = [ pkgs.libdevil ];
-+      nativeLibs = [ pkgs.libdevil ];
-+    };
-   };
- 
-   qlpkgs =
+  1 package built:
+
+- gostatic
