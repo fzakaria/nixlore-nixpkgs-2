@@ -1,44 +1,55 @@
-From: "bcc32" <bcc32@users.noreply.github.com>
+From: "Aaron L. Zeng" <me@bcc32.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patdiff: Fix patdiff-git-wrapper's shebang line
-Date: Sat, 26 Nov 2022 06:57:25 +0000
-Message-ID: <202991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patdiff: Fix patdiff-git-wrapper's shebang line
+Date: Sat, 26 Nov 2022 06:57:26 +0000
+Message-ID: <202991.patch.770217e139bc@nixpkgs.nixlore.dev>
+In-Reply-To: <202991@nixpkgs.nixlore.dev>
+References: <202991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202991/commits/770217e139bcf66c7c839f1de80d9acd5c0f9f04
 X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-This package uses /bin/bash, which wasn't being automatically patched because it wasn't provided bash as a build input.
-
-This PR just adds bash as a build input, so that the shebang line is automatically patched and so that bash is available at runtime.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This package uses /bin/bash, which wasn't being automatically patched
+because it wasn't provided bash as a build input.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202991
-base-commit: 6b86759692b80e2b563e7f6c608f753de4aad3a7
+ pkgs/development/ocaml-modules/janestreet/0.15.nix | 5 +++++
+ pkgs/top-level/ocaml-packages.nix                  | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+index 19d0219e384d..0afbfad2f77d 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+@@ -1,4 +1,5 @@
+ { self
++, bash
+ , fetchpatch
+ , lib
+ , openssl
+@@ -481,6 +482,10 @@ with self;
+   patdiff = janePackage {
+     pname = "patdiff";
+     hash = "0623a7n5r659rkxbp96g361mvxkcgc6x9lcbkm3glnppplk5kxr9";
++
++    # Used by patdiff-git-wrapper.  Providing it here also causes the shebang
++    # line to be automatically patched.
++    buildInputs = [ bash ];
+     propagatedBuildInputs = [ core_unix patience_diff ocaml_pcre ];
+     meta = {
+       description = "File Diff using the Patience Diff algorithm";
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 0a218ef11d9d..45e32c82b85d 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1584,7 +1584,7 @@ let
+     if lib.versionOlder "4.10.2" ocaml.version
+     then import ../development/ocaml-modules/janestreet/0.15.nix {
+       inherit self;
+-      inherit (pkgs) fetchpatch lib openssl zstd;
++      inherit (pkgs) bash fetchpatch lib openssl zstd;
+     }
+     else if lib.versionOlder "4.08" ocaml.version
+     then import ../development/ocaml-modules/janestreet/0.14.nix {
