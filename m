@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surelog: use latest OpenJDK
-Date: Sat, 26 Nov 2022 12:33:26 +0000
-Message-ID: <202972.merged.1669466006@nixpkgs.nixlore.dev>
-In-Reply-To: <202972@nixpkgs.nixlore.dev>
-References: <202972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gostatic: 2.34 -> 2.35
+Date: Sat, 26 Nov 2022 12:35:05 +0000
+Message-ID: <203042.c1328038744@nixpkgs.nixlore.dev>
+In-Reply-To: <203042@nixpkgs.nixlore.dev>
+References: <203042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202972
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203042#issuecomment-1328038744
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40d2157f923b2b5514d06c20d3522546ee0157ad.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1472
