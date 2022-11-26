@@ -1,112 +1,47 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wasmer: rework to use upstream build system
-Date: Sat, 26 Nov 2022 11:11:54 +0000
-Message-ID: <203033.patch.075c8dd98398@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wasmer: 3.0.2 -> 3.1.0
+Date: Sat, 26 Nov 2022 11:11:55 +0000
+Message-ID: <203033.patch.6c0e29e3cd97@nixpkgs.nixlore.dev>
 In-Reply-To: <203033@nixpkgs.nixlore.dev>
 References: <203033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203033/commits/075c8dd98398a8934ad5154117254ba13ec7a28b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203033/commits/6c0e29e3cd97e4adb647fbadfcd58d43e0daf9c1
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/wasmer/default.nix           | 57 +++++++++++--------
- 1 file changed, 34 insertions(+), 23 deletions(-)
+ pkgs/development/interpreters/wasmer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
-index c6786852b76e..4b11349c76c5 100644
+index 4b11349c76c5..3f6c8470c55b 100644
 --- a/pkgs/development/interpreters/wasmer/default.nix
 +++ b/pkgs/development/interpreters/wasmer/default.nix
-@@ -1,7 +1,10 @@
--{ stdenv
--, lib
--, rustPlatform
-+{ lib
-+, stdenv
- , fetchFromGitHub
-+, fetchpatch
-+, rustPlatform
-+, nodejs
-+, jq
- , llvmPackages
- , libffi
- , libxml2
-@@ -9,10 +12,9 @@
- , SystemConfiguration
- , Security
- , withLLVM ? !stdenv.isDarwin
--, withSinglepass ? !(stdenv.isDarwin && stdenv.isx86_64)
- }:
+@@ -16,13 +16,13 @@
  
--rustPlatform.buildRustPackage rec {
-+stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
    pname = "wasmer";
-   version = "3.0.2";
+-  version = "3.0.2";
++  version = "3.1.0";
  
-@@ -20,12 +22,32 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
      owner = "wasmerio";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-VCPA0/hcbagprr7Ztizkka7W5pkDPgAnqHaxQaY4H4o=";
-+    hash = "sha256-os1TvqDTn+WJjX0fREFlNsd8bASdnOOvnCyAkplTVrA=";
+-    hash = "sha256-os1TvqDTn+WJjX0fREFlNsd8bASdnOOvnCyAkplTVrA=";
++    hash = "sha256-t/ObsvUSNGFvHkVH2nl8vLFI+5GUQx6niCgeH4ykk/0=";
    };
  
--  cargoSha256 = "sha256-BzDud7IQiW/LosLDliORmYS+dNG+L6PY0rGEtAmiKhU=";
-+  patches = [
-+    # Use cargo read-manifest instead of pkgid to get package version
-+    # https://github.com/wasmerio/wasmer/pull/3380
-+    (fetchpatch {
-+      url = "https://github.com/wasmerio/wasmer/commit/f2118b3aefe73af20c447e71fa9ca50ffaf96018.patch";
-+      hash = "sha256-4HkjlVKWjkM3UT6UhZlXLgJYmwlIaJr8fVyOFvIckYE=";
-+    })
-+  ];
+   patches = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
  
--  nativeBuildInputs = [ rustPlatform.bindgenHook ];
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    hash = "sha256-MUlwhf8MOcXAysKtVotvafovGpBt4Z4ctHDKZRCUPxM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    jq
-+  ] ++ (with rustPlatform; [
-+    rust.rustc
-+    rust.cargo
-+    cargoSetupHook
-+    bindgenHook
-+  ]);
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+-    hash = "sha256-MUlwhf8MOcXAysKtVotvafovGpBt4Z4ctHDKZRCUPxM=";
++    hash = "sha256-wXVHxEPmHPeRnNytxl7bghxEp/WYOqAKMt5OCpxGcOA=";
+   };
  
-   buildInputs = lib.optionals withLLVM [
-     llvmPackages.llvm
-@@ -39,23 +61,12 @@ rustPlatform.buildRustPackage rec {
- 
-   LLVM_SYS_120_PREFIX = lib.optionalString withLLVM llvmPackages.llvm.dev;
- 
--  # check references to `compiler_features` in Makefile on update
--  buildFeatures = checkFeatures ++ [
--    "webc_runner"
-+  makeFlags = [
-+    "DESTDIR=$(out)"
-+    "WASMER_INSTALL_PREFIX=$(out)"
-+    "ENABLE_LLVM=${builtins.toString withLLVM}"
-   ];
- 
--  checkFeatures = [
--    "cranelift"
--    "wasmer-artifact-create"
--    "static-artifact-create"
--    "wasmer-artifact-load"
--    "static-artifact-load"
--  ]
--  ++ lib.optional withLLVM "llvm"
--  ++ lib.optional withSinglepass "singlepass";
--
--  cargoBuildFlags = [ "--manifest-path" "lib/cli/Cargo.toml" "--bin" "wasmer" ];
--
-   meta = with lib; {
-     description = "The Universal WebAssembly Runtime";
-     longDescription = ''
+   nativeBuildInputs = [
