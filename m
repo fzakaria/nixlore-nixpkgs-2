@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_15: build with support for zstd compression
-Date: Sat, 26 Nov 2022 13:30:30 +0000
-Message-ID: <202471.merged.1669469430@nixpkgs.nixlore.dev>
-In-Reply-To: <202471@nixpkgs.nixlore.dev>
-References: <202471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages: adopt maintainership of core haskell infra pkgs from peti
+Date: Sat, 26 Nov 2022 13:38:39 +0000
+Message-ID: <202386.c1328048187@nixpkgs.nixlore.dev>
+In-Reply-To: <202386@nixpkgs.nixlore.dev>
+References: <202386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202471
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202386#issuecomment-1328048187
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16ae6d613612fae5a5bde822f8b0649c317c5a5a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/call-for-maintainers-xmonad/23499/1
