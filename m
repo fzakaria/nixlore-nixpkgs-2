@@ -1,55 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python310Packages.sanic: 22.6.2 -> 22.9.1
-Date: Sat, 26 Nov 2022 15:56:52 +0000
-Message-ID: <203084.patch.ecc39e9153b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python310Packages.elastic-apm: add changelog to meta
+Date: Sat, 26 Nov 2022 15:56:53 +0000
+Message-ID: <203084.patch.8648077748d1@nixpkgs.nixlore.dev>
 In-Reply-To: <203084@nixpkgs.nixlore.dev>
 References: <203084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203084/commits/ecc39e9153b8f6c6cd29895d52fb3cfb77f0e05a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203084/commits/8648077748d1238ebdd4862628a98c34a155d6c7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sanic-org/sanic/releases/tag/v22.9.1
 ---
- pkgs/development/python-modules/sanic/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/elastic-apm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-index 5c9e9fd86644..3302fa028ea9 100644
---- a/pkgs/development/python-modules/sanic/default.nix
-+++ b/pkgs/development/python-modules/sanic/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "sanic";
--  version = "22.6.2";
-+  version = "22.9.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "sanic-org";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-krEQd0ak9Uua+r+pYmLStlizgE4HmZBO8Q0I2/gWAwU=";
-+    hash = "sha256-KbcHnAdr59hk7W36BiTb/hD74ktj/DGzq1vcuZ/lGfQ=";
+diff --git a/pkgs/development/python-modules/elastic-apm/default.nix b/pkgs/development/python-modules/elastic-apm/default.nix
+index 8b697fe2442c..47f3ac8d27de 100644
+--- a/pkgs/development/python-modules/elastic-apm/default.nix
++++ b/pkgs/development/python-modules/elastic-apm/default.nix
+@@ -84,6 +84,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python agent for the Elastic APM";
+     homepage = "https://github.com/elastic/apm-agent-python";
++    changelog = "https://github.com/elastic/apm-agent-python/releases/tag/v${version}";
+     license = with licenses; [ bsd3 ];
+     maintainers = with maintainers; [ fab ];
    };
- 
-   propagatedBuildInputs = [
-@@ -104,6 +104,13 @@ buildPythonPackage rec {
-     "test_keep_alive_client_timeout"
-     "test_keep_alive_server_timeout"
-     "test_zero_downtime"
-+    # TLS tests
-+    "test_missing_sni"
-+    "test_no_matching_cert"
-+    "test_wildcards"
-+    # They thtow execptions
-+    "test_load_app_simple"
-+    "worker/test_loader.py"
-     # broke with ujson 5.4 upgrade
-     # https://github.com/sanic-org/sanic/pull/2504
-     "test_json_response_json"
