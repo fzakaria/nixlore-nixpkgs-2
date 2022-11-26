@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ffaf1" <ffaf1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.tensorflow: 2.10.0 -> 2.10.1, tensorflow-bin: 2.9.1 -> 2.9.3
-Date: Sat, 26 Nov 2022 13:28:37 +0000
-Message-ID: <201997.c1328046714@nixpkgs.nixlore.dev>
-In-Reply-To: <201997@nixpkgs.nixlore.dev>
-References: <201997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
+Date: Sat, 26 Nov 2022 15:01:19 +0000
+Message-ID: <202022.c1328061227@nixpkgs.nixlore.dev>
+In-Reply-To: <202022@nixpkgs.nixlore.dev>
+References: <202022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201997#issuecomment-1328046714
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1328061227
+X-GitHub-Login: ffaf1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, but note because I thought it was broken, I did _not_ update that hash in this PR. So it's likely there's a mismatch, and you're building against the `deps` of a prior version.
+`utf8-light` now works with both GHC≥9.2 and <9.2.
