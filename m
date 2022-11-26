@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] libsidplayfp: 2.4.0 -> 2.4.1
-Date: Sat, 26 Nov 2022 12:20:09 +0000
-Message-ID: <203040.merged.1669465209@nixpkgs.nixlore.dev>
-In-Reply-To: <203040@nixpkgs.nixlore.dev>
-References: <203040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nsis: build using python3
+Date: Sat, 26 Nov 2022 12:20:58 +0000
+Message-ID: <202964.c1328036855@nixpkgs.nixlore.dev>
+In-Reply-To: <202964@nixpkgs.nixlore.dev>
+References: <202964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203040
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202964#issuecomment-1328036855
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 6afd04d12b334933eaa4ddeae11bf078a1eb489b.
+Please mark this package broken on darwin.
