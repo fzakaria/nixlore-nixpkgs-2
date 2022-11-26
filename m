@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] highfive: 2.6.1 -> 2.6.2
-Date: Sat, 26 Nov 2022 09:19:18 +0000
-Message-ID: <203005.patch.3fae5920e1cf@nixpkgs.nixlore.dev>
-In-Reply-To: <203005@nixpkgs.nixlore.dev>
-References: <203005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gremlin: use openjdk17
+Date: Sat, 26 Nov 2022 09:21:30 +0000
+Message-ID: <202903.c1328012581@nixpkgs.nixlore.dev>
+In-Reply-To: <202903@nixpkgs.nixlore.dev>
+References: <202903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203005/commits/3fae5920e1cf4aecd6862a371af648dcfa01b916
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202903#issuecomment-1328012581
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/highfive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Unfortunately, gremlin doesn't support java 17:
 
-diff --git a/pkgs/development/libraries/highfive/default.nix b/pkgs/development/libraries/highfive/default.nix
-index 3ddba9e327db..769da9546e49 100644
---- a/pkgs/development/libraries/highfive/default.nix
-+++ b/pkgs/development/libraries/highfive/default.nix
-@@ -12,13 +12,13 @@ assert mpiSupport -> mpi != null;
- 
- stdenv.mkDerivation rec {
-   pname = "highfive${lib.optionalString mpiSupport "-mpi"}";
--  version = "2.6.1";
-+  version = "2.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "BlueBrain";
-     repo = "HighFive";
-     rev = "v${version}";
--    sha256 = "sha256-jo/yGcDnT/L/CMU3XpuhyzlBgvMxgNm9Y1qSVwZJihA=";
-+    sha256 = "sha256-rUuhhoVH4Jdve7eY0M5THWtoHoIluiujfQwfTYULEiQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+> gremlin Console and Gremlin Server are compatible with Java 8/11. 
+
+src: https://tinkerpop.apache.org/download.html
+
+And Gremlin from this PR results in:
+```
+Exception in thread "main" BUG! exception in phase 'semantic analysis' in source unit 'Script1.groovy' Unsupported class file major version 61
+```
