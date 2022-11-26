@@ -1,47 +1,54 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon: 31.3.1 -> 31.4.0
-Date: Sat, 26 Nov 2022 21:01:21 +0000
-Message-ID: <203119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: 31.3.1 -> 31.4.0
+Date: Sat, 26 Nov 2022 21:01:22 +0000
+Message-ID: <203119.patch.be825b650a91@nixpkgs.nixlore.dev>
+In-Reply-To: <203119@nixpkgs.nixlore.dev>
+References: <203119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203119/commits/be825b650a91ce7558fbac2190d5f496b16268fc
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.palemoon.org/releasenotes.shtml
-
-![Bildschirmfoto von 2022-11-26 21-01-08](https://user-images.githubusercontent.com/23431373/204106990-2bd4ee79-7ae0-40e8-a401-ef22db413eab.png)
-
-Updated mozconfig flags according to https://developer.palemoon.org/build/linux/.
-
-Tested launching, watching YouTube videos, running a WebGL test.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203119
-base-commit: d92b76ef8bd0754abd2f5b104fcf75d87cd708b2
+ pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
+ pkgs/applications/networking/browsers/palemoon/mozconfig   | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index 3d3339d06b5e..c20eb7b1b90a 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -45,7 +45,7 @@ assert with lib.strings; (
+ 
+ stdenv.mkDerivation rec {
+   pname = "palemoon";
+-  version = "31.3.1";
++  version = "31.4.0";
+ 
+   src = fetchFromGitea {
+     domain = "repo.palemoon.org";
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+     repo = "Pale-Moon";
+     rev = "${version}_Release";
+     fetchSubmodules = true;
+-    sha256 = "sha256-oLtCS5Izdk2ImyzKx2IXkzv6pJp86mvP99P0+XIteRA=";
++    sha256 = "sha256-x+o1Bb0HwtWsIhz1gI/s5a4qCdOrni7KsF0ZZAlJBzg=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/applications/networking/browsers/palemoon/mozconfig b/pkgs/applications/networking/browsers/palemoon/mozconfig
+index d680dc1ab44c..c481dbc29e8e 100644
+--- a/pkgs/applications/networking/browsers/palemoon/mozconfig
++++ b/pkgs/applications/networking/browsers/palemoon/mozconfig
+@@ -19,7 +19,7 @@ ac_add_options --enable-jemalloc
+ ac_add_options --enable-strip
+ ac_add_options --enable-devtools
+ ac_add_options --enable-av1
+-ac_add_options --enable-phoenix-extensions
++ac_add_options --enable-jxl
+ 
+ ac_add_options --disable-eme
+ ac_add_options --disable-webrtc
