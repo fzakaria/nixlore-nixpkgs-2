@@ -1,48 +1,55 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] geogebra6: fix the meta data to allow autoupdate
-Date: Sat, 26 Nov 2022 10:58:43 +0000
-Message-ID: <203029.patch.5b4bf09237ec@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_geogebra6:_6-0-723-0_=E2=86=92_6-0-745-0?=
+Date: Sat, 26 Nov 2022 10:58:44 +0000
+Message-ID: <203029.patch.bb92198f4c3d@nixpkgs.nixlore.dev>
 In-Reply-To: <203029@nixpkgs.nixlore.dev>
 References: <203029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203029/commits/5b4bf09237ec95189037003bb97a7b47997635f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203029/commits/bb92198f4c3dcf923f0f9ee21aafbefcd9d4ed86
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolve #188260
 ---
- .../science/math/geogebra/geogebra6.nix          | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/applications/science/math/geogebra/geogebra6.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
-index de75e558dc67..ea565eaca061 100644
+index ea565eaca061..22978347f4c0 100644
 --- a/pkgs/applications/science/math/geogebra/geogebra6.nix
 +++ b/pkgs/applications/science/math/geogebra/geogebra6.nix
-@@ -6,10 +6,22 @@ let
+@@ -1,7 +1,7 @@
+ { lib, stdenv, unzip, fetchurl, electron, makeWrapper, geogebra }:
+ let
+   pname = "geogebra";
+-  version = "6-0-723-0";
++  version = "6-0-745-0";
+ 
    srcIcon = geogebra.srcIcon;
    desktopItem = geogebra.desktopItem;
+@@ -30,9 +30,9 @@ let
+     src = fetchurl {
+       urls = [
+         "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+-        "https://web.archive.org/web/20220807022226/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
++        "https://web.archive.org/web/20221126110648/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+       ];
+-      sha256 = "f0b8a5bdadd3599489872ffe8e0bfd9e42ce3d28b1f6072001cc74f7d3e9e647";
++      hash = "sha256-UksHZt7bEs/aRzFiJrT1Quz/SFSvA88sdhoi1IEVdBc=";
+     };
  
--  meta = with lib; geogebra.meta // {
--    license = licenses.geogebra;
-+  meta = with lib; {
-+    description = "Dynamic mathematics software with graphics, algebra and spreadsheets";
-+    longDescription = ''
-+      Dynamic mathematics software for all levels of education that brings
-+      together geometry, algebra, spreadsheets, graphing, statistics and
-+      calculus in one easy-to-use package.
-+    '';
-+    homepage = "https://www.geogebra.org/";
-     maintainers = with maintainers; [ voidless sikmir ];
-+    license = licenses.geogebra;
-+    sourceProvenance = with sourceTypes; [
-+      binaryBytecode
-+      binaryNativeCode  # some jars include native binaries
-+    ];
-     platforms = with platforms; linux ++ darwin;
-+    hydraPlatforms = [];
-   };
+     dontConfigure = true;
+@@ -65,9 +65,9 @@ let
+     src = fetchurl {
+       urls = [
+         "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
+-        "https://web.archive.org/web/20220807022337/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
++        "https://web.archive.org/web/20221126111123/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
+       ];
+-      sha256 = "463ca067c5187e0b639b72bef577b2f1bf73c394c9a1a88071c547e3e1c1888c";
++      hash = "sha256-Qn2MD3W5icX45Tfs19oRV8J3lYmL8T+hp7A+crRb9tQ=";
+     };
  
-   linuxPkg = stdenv.mkDerivation {
+     dontUnpack = true;
