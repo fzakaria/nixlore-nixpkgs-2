@@ -1,57 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiften: 4.0.2 -> 4.0.3
-Date: Sat, 26 Nov 2022 04:10:13 +0000
-Message-ID: <202971.patch.6d5896b64768@nixpkgs.nixlore.dev>
-In-Reply-To: <202971@nixpkgs.nixlore.dev>
-References: <202971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] surelog: use latest OpenJDK
+Date: Sat, 26 Nov 2022 04:12:20 +0000
+Message-ID: <202972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202971/commits/6d5896b6476873ff3aaa39461d05aeabce99d7c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202972
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/swiften/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Motivated by https://github.com/NixOS/nixpkgs/pull/201859. OpenJDK 11 depends on Python 2.
 
-diff --git a/pkgs/development/libraries/swiften/default.nix b/pkgs/development/libraries/swiften/default.nix
-index 848fd57336ee..c779e16cbbb3 100644
---- a/pkgs/development/libraries/swiften/default.nix
-+++ b/pkgs/development/libraries/swiften/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "swiften";
--  version = "4.0.2";
-+  version = "4.0.3";
- 
-   src = fetchurl {
--    url = "https://swift.im/downloads/releases/swift-${version}/swift-${version}.tar.gz";
--    sha256 = "0w0aiszjd58ynxpacwcgf052zpmbpcym4dhci64vbfgch6wryz0w";
-+    url = "http://swift.im/git/swift/snapshot/swift-${version}.tar.bz2";
-+    hash = "sha256-aj+T6AevtR8birbsj+83nfzFC6cf72q+7nwSM0jaZrA=";
-   };
- 
-   patches = [
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [
--    sconsPackages.scons_3_1_2
-+    sconsPackages.scons_latest
-   ];
- 
-   buildInputs = [
-@@ -65,6 +65,10 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     # Ensure bundled dependencies cannot be used.
-     rm -rf 3rdParty
-+
-+    find . \( \
-+      -name '*.py' -o -name SConscript -o -name SConstruct \
-+      \) -exec 2to3 -w {} +
-   '';
- 
-   installTargets = "${placeholder "out"}";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202972
+base-commit: 2afac7a20c199d8cbd2645597c02beb5edfa7614
