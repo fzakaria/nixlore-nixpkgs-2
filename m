@@ -1,55 +1,39 @@
-From: "K900" <me@0upti.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xygrib: 1.2.6.1 -> unstable-2022-05-16
-Date: Sat, 26 Nov 2022 12:53:45 +0000
-Message-ID: <203058.patch.d97c858d1c2f@nixpkgs.nixlore.dev>
-In-Reply-To: <203058@nixpkgs.nixlore.dev>
-References: <203058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.pyskyqremote: 0.3.20 -> 0.3.21
+Date: Sat, 26 Nov 2022 12:54:14 +0000
+Message-ID: <203059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203058/commits/d97c858d1c2f43a9847a36c9a387d7922afc5421
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203059
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream hasn't had a release since 2019, and this makes it build with Qt 5.15.
----
- pkgs/applications/misc/xygrib/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix           | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/xygrib/default.nix b/pkgs/applications/misc/xygrib/default.nix
-index 580faa360268..6fedf6751205 100644
---- a/pkgs/applications/misc/xygrib/default.nix
-+++ b/pkgs/applications/misc/xygrib/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, wrapQtAppsHook, cmake, bzip2, qtbase, qttools, libnova, proj_7, libpng, openjpeg }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2.6.1";
-+  version = "unstable-2022-05-16";
-   pname = "xygrib";
- 
-   src = fetchFromGitHub {
-     owner = "opengribs";
-     repo = "XyGrib";
--    rev = "v${version}";
--    sha256 = "0xzsm8pr0zjk3f8j880fg5n82jyxn8xf1330qmmq1fqv7rsrg9ia";
-+    rev = "88c425ca2d7f4ba5d7ab75bfa25e177bee02d310";
-+    sha256 = "sha256-qMMeRYIQqJpVRE3YjbXIiXHwS/CHs9l2QihszwQIr/A=";
-   };
- 
-   nativeBuildInputs = [ cmake qttools wrapQtAppsHook ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed7f7bd924b5..23692a772349 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33379,7 +33379,7 @@ with pkgs;
- 
-   xnotify = callPackage ../tools/X11/xnotify { };
- 
--  xygrib = libsForQt514.callPackage ../applications/misc/xygrib {};
-+  xygrib = libsForQt5.callPackage ../applications/misc/xygrib { };
- 
-   xzgv = callPackage ../applications/graphics/xzgv { };
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203059
+base-commit: dd085c683a56189d03078b48dee33559b27682d6
