@@ -1,23 +1,17 @@
-From: "borgmanJeremy" <borgmanJeremy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: add darwin support
-Date: Sat, 26 Nov 2022 16:00:54 +0000
-Message-ID: <202228.rc1032804263@nixpkgs.nixlore.dev>
-In-Reply-To: <202228.rc1028896026@nixpkgs.nixlore.dev>
-References: <202228@nixpkgs.nixlore.dev> <202228.rc1028896026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undocker: init at 1.0.3
+Date: Sat, 26 Nov 2022 16:38:43 +0000
+Message-ID: <202205.c1328076941@nixpkgs.nixlore.dev>
+In-Reply-To: <202205@nixpkgs.nixlore.dev>
+References: <202205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202228#discussion_r1032804263
-X-GitHub-Login: borgmanJeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202205#issuecomment-1328076941
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/flameshot/default.nix b/pkgs/tools/misc/flameshot/default.nix
-> @@ -33,6 +33,6 @@ mkDerivation rec {
->      homepage = "https://github.com/flameshot-org/flameshot";
->      maintainers = with maintainers; [ scode oxalica ];
->      license = licenses.gpl3Plus;
-> -    platforms = platforms.linux;
-> +    platforms = platforms.linux ++ platforms.darwin;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I guess I explicitly just added Darwin since I had not tested on any of the BSD's. I'm fine with either way.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1473
