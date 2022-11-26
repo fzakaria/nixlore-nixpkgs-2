@@ -1,96 +1,41 @@
-From: "MayNiklas" <info@niklas-steffen.de>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.PyLaTeX: init at 1.4.2
-Date: Sat, 26 Nov 2022 17:38:31 +0000
-Message-ID: <203093.patch.20172d624ead@nixpkgs.nixlore.dev>
-In-Reply-To: <203093@nixpkgs.nixlore.dev>
-References: <203093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.discord.py: 2.0.1 -> 2.1.0
+Date: Sat, 26 Nov 2022 17:45:02 +0000
+Message-ID: <203094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203093/commits/20172d624ead0be96887bdb4bc66878f9e12d32c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203094
 X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pylatex/default.nix        | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylatex/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pylatex/default.nix b/pkgs/development/python-modules/pylatex/default.nix
-new file mode 100644
-index 000000000000..44926587aa33
---- /dev/null
-+++ b/pkgs/development/python-modules/pylatex/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, setuptools
-+, ordered-set
-+, pytestCheckHook
-+, matplotlib
-+, quantities
-+, texlive
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pylatex";
-+  version = "1.4.2";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "JelteF";
-+    repo = "PyLaTeX";
-+    rev = "v${version}";
-+    hash = "sha256-gZKMYGMp7bzDY5+Xx9h1AFP4l0Zd936fDfSXyW5lY1k=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [ ordered-set ];
-+
-+  pythonImportsCheck = [
-+    "pylatex"
-+    "pylatex.base_classes"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    matplotlib
-+    quantities
-+    (texlive.combine { inherit (texlive)
-+      scheme-small
-+      lastpage
-+      collection-fontsrecommended
-+    ;})
-+  ];
-+
-+  meta = with lib; {
-+    description = "A Python library for creating LaTeX files and snippets";
-+    homepage = "https://jeltef.github.io/PyLaTeX/current/";
-+    downloadPage = "https://github.com/JelteF/PyLaTeX/releases";
-+    changelog = "https://jeltef.github.io/PyLaTeX/current/changelog.html";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ MayNiklas ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0c8b32b1e8b7..d0938fe13282 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9130,6 +9130,8 @@ self: super: with self; {
- 
-   pylast = callPackage ../development/python-modules/pylast { };
- 
-+  pylatex = callPackage ../development/python-modules/pylatex { };
-+
-   pylatexenc = callPackage ../development/python-modules/pylatexenc { };
- 
-   pylaunches = callPackage ../development/python-modules/pylaunches { };
+Changelog: https://discordpy.readthedocs.io/en/stable/whats_new.html
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203094
+base-commit: 7948c710ff81a6dbf5f45e12460e2b4b6eb23179
