@@ -1,17 +1,36 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purple-plugin-pack: 2.7.0 -> 2.8.0
-Date: Sat, 26 Nov 2022 09:14:13 +0000
-Message-ID: <202955.r1194842738@nixpkgs.nixlore.dev>
-In-Reply-To: <202955@nixpkgs.nixlore.dev>
-References: <202955@nixpkgs.nixlore.dev>
+Subject: (Gnome Extension) Arc Menu
+Date: Sat, 26 Nov 2022 09:14:24 +0000
+Message-ID: <203004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202955#pullrequestreview-1194842738
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203004
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Checklist
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Closest was #189308
+###### Project name
+`nix search` name: gnomeExtensions.arcmenu
+
+current version: 37
+desired version: 42
+
+###### Notify maintainers
+
+maintainers:
+@dkabot
+@piegamesde
+@jtojnar
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203004
