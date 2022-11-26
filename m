@@ -1,32 +1,17 @@
-From: "ADKaster" <ADKaster@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ladybird: 2022-11-09
-Date: Sat, 26 Nov 2022 21:34:42 +0000
-Message-ID: <200495.c1328118057@nixpkgs.nixlore.dev>
-In-Reply-To: <200495@nixpkgs.nixlore.dev>
-References: <200495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-web: convert to buildNpmPackage
+Date: Sat, 26 Nov 2022 22:15:52 +0000
+Message-ID: <200475.c1328122790@nixpkgs.nixlore.dev>
+In-Reply-To: <200475@nixpkgs.nixlore.dev>
+References: <200475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200495#issuecomment-1328118057
-X-GitHub-Login: ADKaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200475#issuecomment-1328122790
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is  erroring out because the default.nix file is completely disabling the UCD and CLDR downloads, rather than providing a local copy of them from nixpkgs. Looks like we broke non-unicode DB downloads recently. 
+> Maybe, there should be a discussion on (a) what is the objective of lockfile reduction in nixpkgs? (b) how to balance this out with our objective of observability/SBOMs/supply chain security/transparency/auditability/etc. ?
 
-However, the browser is severely limited without those files, as any and all unicode and calendar and timezone support will just error out the JS engine.
-
-See https://github.com/NixOS/nixpkgs/pull/186484/files#diff-14f7abcc87051d753d55fcb19df574b2b603f37ac730a906a9f718f5026b6599R37-R59
-
-
-You can set the expected location of the extracted files with -DUCD_PATH, -DTZDB_PATH, -DCLDR_PATH and their respective UCD_ZIP_PATH, CLDR_ZIP_PATH, TZDB_ZIP_PATH cmake variables.
-
-Note that if the version of those packages (tzdata, unicode-character-database, cldr-annotations-json) and the dumped version.txt for each must match the expected versions in `serenity/Meta/CMake/{time_zone_data, unicode_data, locale_data}.cmake` or it will try to download them anyway.
-
-Note that the build also wants to download the "emoji-test.txt" file, which is not part of either unicode.org data set .zip file.:
-```
-set(EMOJI_TEST_URL "https://unicode.org/Public/emoji/${EMOJI_VERSION}/emoji-test.txt")
-set(EMOJI_TEST_PATH "${UCD_PATH}/emoji-test.txt")
-```
-
-As long as that file exists in the UCD_PATH before running cmake, it won't try to download it.
+Odd idea for (b): how about dumping a list of dependencies in a separate `output`?
