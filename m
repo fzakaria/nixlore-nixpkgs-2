@@ -1,21 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.maestral: disable failing test
-Date: Sat, 26 Nov 2022 17:49:43 +0000
-Message-ID: <203092.c1328087717@nixpkgs.nixlore.dev>
-In-Reply-To: <203092@nixpkgs.nixlore.dev>
-References: <203092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] multipath-tools: 0.8.3 -> 0.9.3
+Date: Sat, 26 Nov 2022 18:00:33 +0000
+Message-ID: <203096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203092#issuecomment-1328087717
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203096
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 203092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #199710.
 
-  3 packages built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- maestral (python310Packages.maestral)
-- maestral-gui
-- python39Packages.maestral
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203096
+base-commit: 695b3515251873e0a7e2021add4bba643c56cde3
