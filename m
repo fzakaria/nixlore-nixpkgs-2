@@ -1,19 +1,27 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bkcrack: init at 1.5.0
-Date: Sat, 26 Nov 2022 12:41:02 +0000
-Message-ID: <200762.r1194870961@nixpkgs.nixlore.dev>
-In-Reply-To: <200762@nixpkgs.nixlore.dev>
-References: <200762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmenu-rs: add package
+Date: Sat, 26 Nov 2022 16:47:18 +0000
+Message-ID: <200977.rc1032809430@nixpkgs.nixlore.dev>
+In-Reply-To: <200977.rc1029757708@nixpkgs.nixlore.dev>
+References: <200977@nixpkgs.nixlore.dev> <200977.rc1029757708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200762#pullrequestreview-1194870961
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200977#discussion_r1032809430
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/dmenu-rs/default.nix b/pkgs/applications/misc/dmenu-rs/default.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +    owner = "Shizcow";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-WpDqBjIZ5ESnoRtWZmvm+gNTLKqxL4IibRVCj0yRIFM=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    clang
 
-nah, that fixed date string is really standard; I would have expected it to be 1970-01-01, but it is not worth fixing or patching.
-
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+please drop clang and modify https://github.com/Shizcow/dmenu-rs/blob/master/config.mk#L14 as suggested by the error message
