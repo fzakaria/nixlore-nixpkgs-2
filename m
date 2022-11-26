@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] haskellPackages: update stackage and hackage
-Date: Sat, 26 Nov 2022 16:43:58 +0000
-Message-ID: <199424.c1328077743@nixpkgs.nixlore.dev>
-In-Reply-To: <199424@nixpkgs.nixlore.dev>
-References: <199424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openpgp-card-tools: 0.0.12 -> 0.9.0
+Date: Sat, 26 Nov 2022 18:59:46 +0000
+Message-ID: <199092.merged.1669489186@nixpkgs.nixlore.dev>
+In-Reply-To: <199092@nixpkgs.nixlore.dev>
+References: <199092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199424#issuecomment-1328077743
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199092
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/stack-new-error-attribute-ghc-missing/23405/4
+Merged into master as a059450a0315d071bca9fd52e89e69cbb275e537.
