@@ -1,15 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfp: 0.5.5 -> 1.0.0
-Date: Wed, 23 Nov 2022 18:22:30 +0000
-Message-ID: <184929.closed.1669227750@nixpkgs.nixlore.dev>
-In-Reply-To: <184929@nixpkgs.nixlore.dev>
-References: <184929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/osk-sdl: init
+Date: Sat, 26 Nov 2022 05:15:21 +0000
+Message-ID: <184833.c1327982854@nixpkgs.nixlore.dev>
+In-Reply-To: <184833@nixpkgs.nixlore.dev>
+References: <184833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184929
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184833#issuecomment-1327982854
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I'll take a look at unl0kr. Maybe it works well enough.
+
+I'm close to getting that working. I'll close this for now, and re-open if needed.
