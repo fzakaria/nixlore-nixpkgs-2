@@ -1,40 +1,112 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wasmer: rework to use upstream build system
-Date: Sat, 26 Nov 2022 11:11:53 +0000
-Message-ID: <203033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wasmer: rework to use upstream build system
+Date: Sat, 26 Nov 2022 11:11:54 +0000
+Message-ID: <203033.patch.075c8dd98398@nixpkgs.nixlore.dev>
+In-Reply-To: <203033@nixpkgs.nixlore.dev>
+References: <203033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203033/commits/075c8dd98398a8934ad5154117254ba13ec7a28b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This builds the c-api, also reduces maintenance burden, however wasmer create-exe is still broken due to missing libwamser.a, likely an upstream issue.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203033
-base-commit: 7634c3250b6870e76f2e611cb95b72392add9aef
+ .../interpreters/wasmer/default.nix           | 57 +++++++++++--------
+ 1 file changed, 34 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
+index c6786852b76e..4b11349c76c5 100644
+--- a/pkgs/development/interpreters/wasmer/default.nix
++++ b/pkgs/development/interpreters/wasmer/default.nix
+@@ -1,7 +1,10 @@
+-{ stdenv
+-, lib
+-, rustPlatform
++{ lib
++, stdenv
+ , fetchFromGitHub
++, fetchpatch
++, rustPlatform
++, nodejs
++, jq
+ , llvmPackages
+ , libffi
+ , libxml2
+@@ -9,10 +12,9 @@
+ , SystemConfiguration
+ , Security
+ , withLLVM ? !stdenv.isDarwin
+-, withSinglepass ? !(stdenv.isDarwin && stdenv.isx86_64)
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++stdenv.mkDerivation rec {
+   pname = "wasmer";
+   version = "3.0.2";
+ 
+@@ -20,12 +22,32 @@ rustPlatform.buildRustPackage rec {
+     owner = "wasmerio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-VCPA0/hcbagprr7Ztizkka7W5pkDPgAnqHaxQaY4H4o=";
++    hash = "sha256-os1TvqDTn+WJjX0fREFlNsd8bASdnOOvnCyAkplTVrA=";
+   };
+ 
+-  cargoSha256 = "sha256-BzDud7IQiW/LosLDliORmYS+dNG+L6PY0rGEtAmiKhU=";
++  patches = [
++    # Use cargo read-manifest instead of pkgid to get package version
++    # https://github.com/wasmerio/wasmer/pull/3380
++    (fetchpatch {
++      url = "https://github.com/wasmerio/wasmer/commit/f2118b3aefe73af20c447e71fa9ca50ffaf96018.patch";
++      hash = "sha256-4HkjlVKWjkM3UT6UhZlXLgJYmwlIaJr8fVyOFvIckYE=";
++    })
++  ];
+ 
+-  nativeBuildInputs = [ rustPlatform.bindgenHook ];
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    hash = "sha256-MUlwhf8MOcXAysKtVotvafovGpBt4Z4ctHDKZRCUPxM=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    jq
++  ] ++ (with rustPlatform; [
++    rust.rustc
++    rust.cargo
++    cargoSetupHook
++    bindgenHook
++  ]);
+ 
+   buildInputs = lib.optionals withLLVM [
+     llvmPackages.llvm
+@@ -39,23 +61,12 @@ rustPlatform.buildRustPackage rec {
+ 
+   LLVM_SYS_120_PREFIX = lib.optionalString withLLVM llvmPackages.llvm.dev;
+ 
+-  # check references to `compiler_features` in Makefile on update
+-  buildFeatures = checkFeatures ++ [
+-    "webc_runner"
++  makeFlags = [
++    "DESTDIR=$(out)"
++    "WASMER_INSTALL_PREFIX=$(out)"
++    "ENABLE_LLVM=${builtins.toString withLLVM}"
+   ];
+ 
+-  checkFeatures = [
+-    "cranelift"
+-    "wasmer-artifact-create"
+-    "static-artifact-create"
+-    "wasmer-artifact-load"
+-    "static-artifact-load"
+-  ]
+-  ++ lib.optional withLLVM "llvm"
+-  ++ lib.optional withSinglepass "singlepass";
+-
+-  cargoBuildFlags = [ "--manifest-path" "lib/cli/Cargo.toml" "--bin" "wasmer" ];
+-
+   meta = with lib; {
+     description = "The Universal WebAssembly Runtime";
+     longDescription = ''
