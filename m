@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_martin:_0.5.0_=E2=86=92_0.6.1?=
-Date: Sat, 26 Nov 2022 18:15:44 +0000
-Message-ID: <202221.merged.1669486544@nixpkgs.nixlore.dev>
-In-Reply-To: <202221@nixpkgs.nixlore.dev>
-References: <202221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf-linux: tweak make flags to supress build warnings
+Date: Sat, 26 Nov 2022 18:33:55 +0000
+Message-ID: <202129.c1328094223@nixpkgs.nixlore.dev>
+In-Reply-To: <202129@nixpkgs.nixlore.dev>
+References: <202129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202221
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202129#issuecomment-1328094223
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1a272ab1bd5f9faf00c068b031a18abb722485f.
+Aha, makes sense. Worth moving `"ASCIIDOC8=1"` to `makeFlags` as well just for consistency?
