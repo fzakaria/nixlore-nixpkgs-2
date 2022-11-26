@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undocker: init at 1.0.3
-Date: Sat, 26 Nov 2022 16:38:43 +0000
-Message-ID: <202205.c1328076941@nixpkgs.nixlore.dev>
-In-Reply-To: <202205@nixpkgs.nixlore.dev>
-References: <202205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.11] glslang: fix broken paths in output cmake files
+Date: Sat, 26 Nov 2022 17:07:09 +0000
+Message-ID: <202292.merged.1669482429@nixpkgs.nixlore.dev>
+In-Reply-To: <202292@nixpkgs.nixlore.dev>
+References: <202292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202205#issuecomment-1328076941
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202292
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1473
+Merged into staging-22.11 as 2abad1d38c368020d999417acb30cfb1db436291.
