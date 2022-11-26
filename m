@@ -1,41 +1,46 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: switch remaining things verified to run on Qt 5.15 to Qt 5.15
-Date: Sat, 26 Nov 2022 13:20:18 +0000
-Message-ID: <203064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cb2bib: wrap correctly
+Date: Sat, 26 Nov 2022 13:20:19 +0000
+Message-ID: <203064.patch.d17ed94be11a@nixpkgs.nixlore.dev>
+In-Reply-To: <203064@nixpkgs.nixlore.dev>
+References: <203064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203064/commits/d17ed94be11a720042f9e8c12b9007db9eb8929d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#201765
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203064
-base-commit: 7b9b222763f3ab3046fe3d2759e14535e080a0bc
+ pkgs/applications/office/cb2bib/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/office/cb2bib/default.nix b/pkgs/applications/office/cb2bib/default.nix
+index b0a0fded80ae..331e6a7c3a26 100644
+--- a/pkgs/applications/office/cb2bib/default.nix
++++ b/pkgs/applications/office/cb2bib/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, qmake, qtbase, qtwebkit, qtx11extras, lzo, libX11 }:
++{ lib, stdenv, fetchurl, qmake, qtbase, qtwebkit, qtx11extras, lzo, libX11, wrapQtAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cb2bib";
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0gv7cnxi84lr6d5y71pd67h0ilmf5c88j1jxgyn9dvj19smrv99h";
+   };
+   buildInputs = [ qtbase qtwebkit qtx11extras lzo libX11 ];
+-  nativeBuildInputs = [ qmake ];
++  nativeBuildInputs = [ qmake wrapQtAppsHook ];
+ 
+   configurePhase = ''
+     runHook preConfigure
+@@ -16,8 +16,6 @@ stdenv.mkDerivation rec {
+     runHook postConfigure
+   '';
+ 
+-  dontWrapQtApps = true;
+-
+   meta = with lib; {
+     description = "Rapidly extract unformatted, or unstandardized bibliographic references from email alerts, journal Web pages and PDF files";
+     homepage = "http://www.molspaces.com/d_cb2bib-overview.php";
