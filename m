@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] graphinder: 1.11.5 -> 1.11.6
-Date: Sat, 26 Nov 2022 09:03:18 +0000
-Message-ID: <203002.patch.6e51090efdd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] graphinder: add changelog to meta
+Date: Sat, 26 Nov 2022 09:03:19 +0000
+Message-ID: <203002.patch.283ec701d914@nixpkgs.nixlore.dev>
 In-Reply-To: <203002@nixpkgs.nixlore.dev>
 References: <203002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203002/commits/6e51090efdd911078659d4e8ade8966c2e8f4edc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203002/commits/283ec701d914dcb651e2618929bb67f21b0a1c59
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/graphinder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/graphinder/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/security/graphinder/default.nix b/pkgs/tools/security/graphinder/default.nix
-index 46081281fc5f..5ca83f0e1607 100644
+index 5ca83f0e1607..ce9ccc7079ca 100644
 --- a/pkgs/tools/security/graphinder/default.nix
 +++ b/pkgs/tools/security/graphinder/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "graphinder";
--  version = "1.11.5";
-+  version = "1.11.6";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "Escape-Technologies";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ds0XPDDeBtN9AXGIyxqj9aDJyQWekWVL8zbSYRKWw18=";
-+    hash = "sha256-TDc6aIFkxShlfC6fLYMKULfrFUAYhQZrIHZNDuMh68g=";
+@@ -49,6 +49,7 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Tool to find GraphQL endpoints using subdomain enumeration";
+     homepage = "https://github.com/Escape-Technologies/graphinder";
++    changelog = "https://github.com/Escape-Technologies/graphinder/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
    };
- 
-   nativeBuildInputs = with python3.pkgs; [
