@@ -1,27 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-googlechat: init at 0.4.0
-Date: Sat, 26 Nov 2022 13:29:37 +0000
-Message-ID: <202953.c1328046857@nixpkgs.nixlore.dev>
-In-Reply-To: <202953@nixpkgs.nixlore.dev>
-References: <202953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blitz: 1.0.1 -> 1.0.2
+Date: Sat, 26 Nov 2022 13:31:17 +0000
+Message-ID: <202877.r1194874801@nixpkgs.nixlore.dev>
+In-Reply-To: <202877@nixpkgs.nixlore.dev>
+References: <202877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202953#issuecomment-1328046857
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202877#pullrequestreview-1194874801
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-interested in testing this. 
-nixpkgs-review pr 202953 fails with
-```
-Automatic merge went well; stopped before committing as requested
-error: undefined variable 'ruamel_yaml'
+Approved.
 
-       at /home/teto/.cache/nixpkgs-review/pr-202953/nixpkgs/pkgs/servers/mautrix-googlechat/default.nix:44:5:
+Result of `nixpkgs-review pr 202877` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-           43|     asyncpg
-           44|     ruamel_yaml
-             |     ^
-           45|     CommonMark
-```
+  1 package built:
+
+- blitz
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
