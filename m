@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aws-lambda-builders: 1.23.0 -> 1.23.1
-Date: Sat, 26 Nov 2022 13:06:27 +0000
-Message-ID: <203037.r1194872950@nixpkgs.nixlore.dev>
-In-Reply-To: <203037@nixpkgs.nixlore.dev>
-References: <203037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libkkc: build using python3
+Date: Sat, 26 Nov 2022 13:07:04 +0000
+Message-ID: <202915.c1328043380@nixpkgs.nixlore.dev>
+In-Reply-To: <202915@nixpkgs.nixlore.dev>
+References: <202915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203037#pullrequestreview-1194872950
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202915#issuecomment-1328043380
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Successfully created backport PR #203060 for `release-22.11`.
