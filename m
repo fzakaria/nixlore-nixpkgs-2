@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: httping fails to build
-Date: Sat, 26 Nov 2022 10:42:06 +0000
-Message-ID: <202946.c1328022755@nixpkgs.nixlore.dev>
-In-Reply-To: <202946@nixpkgs.nixlore.dev>
-References: <202946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackmix: build using python3
+Date: Sat, 26 Nov 2022 10:45:24 +0000
+Message-ID: <202925.merged.1669459524@nixpkgs.nixlore.dev>
+In-Reply-To: <202925@nixpkgs.nixlore.dev>
+References: <202925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202946#issuecomment-1328022755
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202925
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be enough to fix the upstream build https://github.com/folkertvanheusden/HTTPing/pull/8. We can pull it downstream once it gets accepted (or after some reasonable time).
+Merged into master as 81c0d0c5f4ebf361f46e6ce68379843820e432d4.
