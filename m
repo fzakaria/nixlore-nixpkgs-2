@@ -1,34 +1,35 @@
 From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxKernel.kernels.linux_lqx: 6.0.8 -> 6.0.10
-Date: Sat, 26 Nov 2022 19:14:45 +0000
-Message-ID: <203105.patch.1b5ad5946f42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxKernel.kernels.linux_zen: 6.0.8-zen1 -> 6.0.10-zen2
+Date: Sat, 26 Nov 2022 19:14:46 +0000
+Message-ID: <203105.patch.41dbacdcd87a@nixpkgs.nixlore.dev>
 In-Reply-To: <203105@nixpkgs.nixlore.dev>
 References: <203105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203105/commits/1b5ad5946f42dd41abcf6c88de1670c96ebd271d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203105/commits/41dbacdcd87ae38cf4e5f0273691b066b48c748b
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 9863e3c4f4ee..40ce7182a4e9 100644
+index 40ce7182a4e9..6ee6c38a31b8 100644
 --- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -11,9 +11,9 @@ let
+@@ -4,9 +4,9 @@ let
+   # comments with variant added for update script
+   # ./update-zen.py zen
+   zenVariant = {
+-    version = "6.0.8"; #zen
+-    suffix = "zen1"; #zen
+-    sha256 = "0vp6vp77blrxa8rcl8wl81di7m4s1cmbznzacx3729560km98ki8"; #zen
++    version = "6.0.10"; #zen
++    suffix = "zen2"; #zen
++    sha256 = "12mpgw1maa5yi35ls4j1m0vmlw4fka69n0pidbxqi3yadbfn2iy5"; #zen
+     isLqx = false;
    };
    # ./update-zen.py lqx
-   lqxVariant = {
--    version = "6.0.8"; #lqx
-+    version = "6.0.10"; #lqx
-     suffix = "lqx1"; #lqx
--    sha256 = "1jjna3g1x58r8qz323fmdzf6ws3anjqdw57r12fnvq3by660p0qh"; #lqx
-+    sha256 = "0hbak9m4j259xrhbv173axbfzr13r47xqsax7s64ga9688bra1m7"; #lqx
-     isLqx = true;
-   };
-   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
