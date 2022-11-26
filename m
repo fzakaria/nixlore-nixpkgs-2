@@ -1,34 +1,34 @@
-From: "ajs124" <git@ajs124.de>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] openldap: use openssl_legacy
-Date: Sat, 26 Nov 2022 22:54:15 +0000
-Message-ID: <203138.patch.f0e99e8fa0fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] openldap: try to fix test error
+Date: Sat, 26 Nov 2022 22:54:16 +0000
+Message-ID: <203138.patch.90dbd7005dd6@nixpkgs.nixlore.dev>
 In-Reply-To: <203138@nixpkgs.nixlore.dev>
 References: <203138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203138/commits/f0e99e8fa0fe8d2d88d1a82304881ccf5933489c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203138/commits/90dbd7005dd67f2463e7c32b6d2f360e1d594063
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff4dcc5559fee6f139c4e8c951888b98563f1194)
+(cherry picked from commit c1e0845d84a0442eacb06c5748461af06eef17d7)
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
+ pkgs/development/libraries/openldap/default.nix | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3350133beec7..fdc55b5b6ce8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21674,7 +21674,9 @@ with pkgs;
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index 97a84356f818..ad4654d88b3e 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -38,7 +38,9 @@ stdenv.mkDerivation rec {
+   ];
  
-   openexrid-unstable = callPackage ../development/libraries/openexrid-unstable { };
- 
--  openldap = callPackage ../development/libraries/openldap { };
-+  openldap = callPackage ../development/libraries/openldap {
-+    openssl = openssl_legacy;
-+  };
- 
-   opencolorio = darwin.apple_sdk_11_0.callPackage ../development/libraries/opencolorio {
-     inherit (darwin.apple_sdk_11_0.frameworks) Carbon GLUT Cocoa;
+   buildInputs = [
+-    cyrus_sasl
++    (cyrus_sasl.override {
++      inherit openssl;
++    })
+     db
+     libsodium
+     libtool
