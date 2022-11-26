@@ -1,43 +1,51 @@
-From: "sveitser" <sveitser@users.noreply.github.com>
+From: "sveitser" <sveitser@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.acoustics: fix build
-Date: Sat, 26 Nov 2022 15:29:37 +0000
-Message-ID: <203082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.acoustics: fix build
+Date: Sat, 26 Nov 2022 15:29:38 +0000
+Message-ID: <203082.patch.2abf4e596782@nixpkgs.nixlore.dev>
+In-Reply-To: <203082@nixpkgs.nixlore.dev>
+References: <203082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203082/commits/2abf4e596782dfd9b96e3abe1c9cb7bc4091ed59
 X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes a build for ZHF (https://github.com/NixOS/nixpkgs/issues/199919)
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python310Packages.acoustics.x86_64-linux
-
-At #ZurichZHF hackathon.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203082
-base-commit: 814bb900764ee44c7debfaa5603c3142eb528e67
+ pkgs/development/python-modules/acoustics/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/acoustics/default.nix b/pkgs/development/python-modules/acoustics/default.nix
+index f81f382b956e..7de65d83fb65 100644
+--- a/pkgs/development/python-modules/acoustics/default.nix
++++ b/pkgs/development/python-modules/acoustics/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, flit-core
+ , matplotlib
+ , numpy
+ , pandas
+@@ -20,6 +21,9 @@ buildPythonPackage rec {
+     inherit pname version;
+     sha256 = "sha256-0CvMhCUc+i7dPiHH+IXdlj+OjFh/l1wvnU4dmxQrzFI=";
+   };
++  format = "pyproject";
++
++  nativeBuildInputs = [ flit-core ];
+ 
+   propagatedBuildInputs = [
+     matplotlib
+@@ -44,8 +48,8 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTestPaths = [
+-    # All tests fail with TypeError
+-    "tests/test_aio.py"
++    # ValueError: Unknown window type: "hanning"
++    "tests/standards/test_iso_1996_2_2007.py"
+   ];
+ 
+   pythonImportsCheck = [ "acoustics" ];
