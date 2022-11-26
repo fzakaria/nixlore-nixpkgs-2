@@ -1,46 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pygmars: add changelog to meta
-Date: Sat, 26 Nov 2022 16:12:27 +0000
-Message-ID: <203087.patch.d6c4e1c52054@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pygmars: 0.7.0 -> 0.8.0
+Date: Sat, 26 Nov 2022 16:12:28 +0000
+Message-ID: <203087.patch.9aff71cf8290@nixpkgs.nixlore.dev>
 In-Reply-To: <203087@nixpkgs.nixlore.dev>
 References: <203087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203087/commits/d6c4e1c520543a17be2309403d3d4984ea01bf92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203087/commits/9aff71cf8290046107fbf46873db12b23f05c8fc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/nexB/pygmars/releases/tag/v0.8.0
 ---
- pkgs/development/python-modules/pygmars/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pygmars/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pygmars/default.nix b/pkgs/development/python-modules/pygmars/default.nix
-index e0764ecb3a4b..1d2109a321f5 100644
+index 1d2109a321f5..2408a934b09c 100644
 --- a/pkgs/development/python-modules/pygmars/default.nix
 +++ b/pkgs/development/python-modules/pygmars/default.nix
-@@ -9,13 +9,14 @@
+@@ -8,7 +8,7 @@
+ 
  buildPythonPackage rec {
    pname = "pygmars";
-   version = "0.7.0";
-+  format = "setuptools";
+-  version = "0.7.0";
++  version = "0.8.0";
+   format = "setuptools";
  
    disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
      owner = "nexB";
      repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     sha256 = "0wghk4nzplpl26iwrgvm0n9x88nyxlcxz4ywss4nwdr4hfccl28l";
+     rev = "refs/tags/v${version}";
+-    sha256 = "0wghk4nzplpl26iwrgvm0n9x88nyxlcxz4ywss4nwdr4hfccl28l";
++    sha256 = "sha256-PiH1lV1Vt9VTSOB+jep8FHIdk8qnauxj4nP3CIi/m7o=";
    };
  
-@@ -36,6 +37,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python lexing and parsing library";
-     homepage = "https://github.com/nexB/pygmars";
-+    changelog = "https://github.com/nexB/pygmars/releases/tag/v${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-   };
+   dontConfigure = true;
