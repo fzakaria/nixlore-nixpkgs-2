@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.libv8: use python3
-Date: Sat, 26 Nov 2022 20:50:18 +0000
-Message-ID: <202967.c1328112079@nixpkgs.nixlore.dev>
-In-Reply-To: <202967@nixpkgs.nixlore.dev>
-References: <202967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-zsh-completions: remove broken _nix completion function
+Date: Sat, 26 Nov 2022 21:08:50 +0000
+Message-ID: <202750.r1194908589@nixpkgs.nixlore.dev>
+In-Reply-To: <202750@nixpkgs.nixlore.dev>
+References: <202750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202967#issuecomment-1328112079
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202750#pullrequestreview-1194908589
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #203116 for `release-22.11`.
+Approved.
+
+Applied this patch to my 22.11 system and confirmed it fixes broken Nix completion on Zsh.
+
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>
