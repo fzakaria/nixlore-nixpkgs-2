@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] ostree: 2022.6 -> 2022.7
-Date: Sun, 27 Nov 2022 13:23:35 +0000
-Message-ID: <203258.patch.74330e1b9248@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] apkeep: 0.13.0 -> 0.14.1
+Date: Sun, 27 Nov 2022 13:23:36 +0000
+Message-ID: <203258.patch.65ab1ed44510@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/74330e1b92489386dfc1936f5809bdc89c803e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/65ab1ed445109bab9b69f99d5362c6c3cf9c1178
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ostree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/apkeep/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
-index 3ef92d895a06..c0ef2a037db6 100644
---- a/pkgs/tools/misc/ostree/default.nix
-+++ b/pkgs/tools/misc/ostree/default.nix
-@@ -43,13 +43,13 @@ let
-   ]));
- in stdenv.mkDerivation rec {
-   pname = "ostree";
--  version = "2022.6";
-+  version = "2022.7";
+diff --git a/pkgs/tools/misc/apkeep/default.nix b/pkgs/tools/misc/apkeep/default.nix
+index 59a2edf41544..2165390744c4 100644
+--- a/pkgs/tools/misc/apkeep/default.nix
++++ b/pkgs/tools/misc/apkeep/default.nix
+@@ -2,14 +2,14 @@
  
-   outputs = [ "out" "dev" "man" "installedTests" ];
+ rustPlatform.buildRustPackage rec {
+   pname = "apkeep";
+-  version = "0.13.0";
++  version = "0.14.1";
  
-   src = fetchurl {
-     url = "https://github.com/ostreedev/ostree/releases/download/v${version}/libostree-${version}.tar.xz";
--    sha256 = "sha256-g170fZoLNaEMd//X8PvS4rh/fMy1iNonRCoF/3H/rYw=";
-+    sha256 = "sha256-i+KpJhyU6LnsQRM4D/xID4WYJF+zIaAJutT65LgiQR8=";
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-wFrpzemqBdhEO8cahSV9Qjw4HxCk+TgAVpGaa/IaO0Q=";
++    sha256 = "sha256-ikI178fExFHYapg95NKtMxKT/4mXfVH+Jvaw8i1pSu4=";
    };
  
-   patches = [
+-  cargoSha256 = "sha256-6DAzNiNHmzOwg7RlRCorUCW33FTYdfLf6PnTygcL1ok=";
++  cargoSha256 = "sha256-hA/GIj5MunflLlwa0S4o4EEr6Us+34dgYAAc43C6EXo=";
+ 
+   prePatch = ''
+     rm .cargo/config.toml
