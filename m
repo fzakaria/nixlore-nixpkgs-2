@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] miopen: init at 2.18.0-5.3.3
-Date: Sun, 27 Nov 2022 13:12:40 +0000
-Message-ID: <202476.rc1032929607@nixpkgs.nixlore.dev>
-In-Reply-To: <202476.patch.5a5e63cb6507@nixpkgs.nixlore.dev>
-References: <202476@nixpkgs.nixlore.dev> <202476.patch.5a5e63cb6507@nixpkgs.nixlore.dev>
+Date: Sun, 27 Nov 2022 13:13:36 +0000
+Message-ID: <202476.rc1032929746@nixpkgs.nixlore.dev>
+In-Reply-To: <202476.rc1032929607@nixpkgs.nixlore.dev>
+References: <202476@nixpkgs.nixlore.dev> <202476.rc1032929607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202476#discussion_r1032929607
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202476#discussion_r1032929746
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +, buildDocs ? false
 > +, buildTests ? false
 
-Why are the tests optional?
+They are not needed for use as a dependency or for end-user functionality.
+They can also be costly to build.
