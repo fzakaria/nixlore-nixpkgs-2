@@ -1,49 +1,60 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frr: 8.3.1 -> 8.4.1
-Date: Sun, 27 Nov 2022 13:38:14 +0000
-Message-ID: <203261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frr: 8.3.1 -> 8.4.1
+Date: Sun, 27 Nov 2022 13:38:15 +0000
+Message-ID: <203261.patch.a7e1d5114d27@nixpkgs.nixlore.dev>
+In-Reply-To: <203261@nixpkgs.nixlore.dev>
+References: <203261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203261/commits/a7e1d5114d278a5fdd5cb90f477fb8d611dcca91
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/FRRouting/frr/releases/tag/frr-8.4.1 https://github.com/FRRouting/frr/releases/tag/frr-8.4.0
+https://github.com/FRRouting/frr/releases/tag/frr-8.4.1
+https://github.com/FRRouting/frr/releases/tag/frr-8.4.0
 
 This upgrade allows to cleanup the patches since the fix is available in 8.4.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- frr
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203261
-base-commit: dab1ad3daa443bec6e0fae899fe012c6e219ce26
+ pkgs/servers/frr/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+index 1215fbd34094..88648fa1e131 100644
+--- a/pkgs/servers/frr/default.nix
++++ b/pkgs/servers/frr/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ 
+ # build time
+ , autoreconfHook
+@@ -33,23 +32,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "frr";
+-  version = "8.3.1";
++  version = "8.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "FRRouting";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    hash = "sha256-+M4xTdjCp5TJh0U8ZfUmw84Y7O0TZ9mmUXhh2J/QOE0=";
++    hash = "sha256-SJKDIs6bL8NroSieNeSYBv+8JTGgFdhP4WYKUWYhpbk=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2022-37032.patch";
+-      url = "https://github.com/FRRouting/frr/commit/ff6db1027f8f36df657ff2e5ea167773752537ed.patch";
+-      sha256 = "sha256-b3nT6xco620hMSqlj/nTWTJCegf3ARAGaQbii4Yq6Ag=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     bison
