@@ -1,39 +1,61 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python310Packages.psutil: 5.9.3 -> 5.9.4
-Date: Sun, 27 Nov 2022 16:57:57 +0000
-Message-ID: <203291.patch.9a0946a1b1fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] harfbuzz: 5.2.0 -> 5.3.1
+Date: Sun, 27 Nov 2022 16:57:58 +0000
+Message-ID: <203291.patch.b40e6283a748@nixpkgs.nixlore.dev>
 In-Reply-To: <203291@nixpkgs.nixlore.dev>
 References: <203291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/9a0946a1b1fc31d24bced17af3f4181a9328d169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/b40e6283a748cdee21e9cbae45be94fe66451709
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: sternenseemann <sternenseemann@systemli.org>
 ---
- pkgs/development/python-modules/psutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/harfbuzz/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index b461bc6fdcf0..01f48e627bd2 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index 0bb6546543dc..13f73a7ac1af 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , pkg-config
+ , glib
+ , freetype
+@@ -30,7 +31,7 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "psutil";
--  version = "5.9.3";
-+  version = "5.9.4";
-   format = "setuptools";
+ let
+-  version = "5.2.0";
++  version = "5.3.1";
+   inherit (lib) optional optionals optionalString;
+   mesonFeatureFlag = opt: b:
+     "-D${opt}=${if b then "enabled" else "disabled"}";
+@@ -42,9 +43,19 @@ stdenv.mkDerivation {
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fM/N/qT8SwoCyiwx3n/NGGvrnP+CB4AOFKtm95x3OvY=";
-+    hash = "sha256-PX+XOetDXUsTOJRKviP0lYS95TlfJ0h9LuJa2ah3SmI=";
+   src = fetchurl {
+     url = "https://github.com/harfbuzz/harfbuzz/releases/download/${version}/harfbuzz-${version}.tar.xz";
+-    sha256 = "0b4lpkidwx0lf8slczjji652yll6g5zgmm5lmisnb4s7gf8r8nkk";
++    sha256 = "sha256-Smzgl7dagSH6zEuoO1sIO/7GV/RbADzVo0JPKua0Q00=";
    };
  
-   buildInputs =
++  patches = [
++    # Pick upstream patch for exported symbol test failing on darwin
++    # https://github.com/harfbuzz/harfbuzz/issues/3850
++    (fetchpatch {
++      name = "harfbuzz-fix-check-symbol-tests-lto-and-darwin.patch";
++      url = "https://github.com/harfbuzz/harfbuzz/commit/b0b7a65388da25ae3fa01e969ad6abc67eed4f49.patch";
++      sha256 = "0my064r88pikw6q70hbgf6hwfkw544b9f5ai73qhn2a3c83jqn06";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs src/*.py test
+   '' + lib.optionalString stdenv.isDarwin ''
