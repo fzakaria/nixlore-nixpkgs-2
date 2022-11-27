@@ -1,41 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python310Packages.discord.py: add changelog to meta
-Date: Sun, 27 Nov 2022 13:23:14 +0000
-Message-ID: <203258.patch.5a485895f3cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] rubyPackages.libv8: use python3
+Date: Sun, 27 Nov 2022 13:23:15 +0000
+Message-ID: <203258.patch.110794f36ec2@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/5a485895f3cd3ebec712bdb69399ebee3c4dae31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/110794f36ec2e2b93499344613ee5c4528e6fbf8
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/discordpy/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/ruby-modules/gem-config/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
-index 05b079f3f4e5..07008fac336b 100644
---- a/pkgs/development/python-modules/discordpy/default.nix
-+++ b/pkgs/development/python-modules/discordpy/default.nix
-@@ -19,8 +19,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "Rapptz";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-243w3J3nb/6GV5ogS/Ev9X3r0GrgUokMq14r5rjOdrA=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-243w3J3nb/6GV5ogS/Ev9X3r0GrgUokMq14r5rjOdrA=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -56,6 +56,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python wrapper for the Discord API";
-     homepage = "https://discordpy.rtfd.org/";
-+    changelog = "https://github.com/Rapptz/discord.py/blob/v${version}/docs/whats_new.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ivar ];
-   };
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 2885eeb04119..236570be0dcf 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -370,7 +370,7 @@ in
+   # otherwise the gem will fail to link to the libv8 binary.
+   # see: https://github.com/cowboyd/libv8/pull/161
+   libv8 = attrs: {
+-    buildInputs = [ which v8 python2 ];
++    buildInputs = [ which v8 python3 ];
+     buildFlags = [ "--with-system-v8=true" ];
+     dontBuild = false;
+     # The gem includes broken symlinks which are ignored during unpacking, but
