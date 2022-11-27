@@ -1,21 +1,29 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apkeep: 0.13.0 -> 0.14.1
-Date: Sun, 27 Nov 2022 00:36:59 +0000
-Message-ID: <202778.r1194919360@nixpkgs.nixlore.dev>
-In-Reply-To: <202778@nixpkgs.nixlore.dev>
-References: <202778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txt2tags: 2.6 -> unstable-2022-10-17
+Date: Sun, 27 Nov 2022 00:52:10 +0000
+Message-ID: <202902.c1328143062@nixpkgs.nixlore.dev>
+In-Reply-To: <202902@nixpkgs.nixlore.dev>
+References: <202902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202778#pullrequestreview-1194919360
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202902#issuecomment-1328143062
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 202902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-./results/apkeep/bin/apkeep --app com.termux -d f-droid .
-```
+  2 packages marked as broken and skipped:
 
-Reviewed-by: jyooru <jyooru@users.noreply.github.com>
+- qgis
+- qgis-ltr
+
+  6 packages built:
+
+- grml-zsh-config
+- libixp
+- thunderbolt
+- txt2tags
+- wmii
+- xdgmenumaker
