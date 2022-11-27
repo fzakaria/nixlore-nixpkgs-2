@@ -1,15 +1,16 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.alsa-firmware: fix build
-Date: Sun, 27 Nov 2022 14:25:28 +0000
-Message-ID: <203251.merged.1669559128@nixpkgs.nixlore.dev>
-In-Reply-To: <203251@nixpkgs.nixlore.dev>
-References: <203251@nixpkgs.nixlore.dev>
+Subject: Re: wavebox: does not build
+Date: Sun, 27 Nov 2022 14:25:58 +0000
+Message-ID: <203120.c1328258343@nixpkgs.nixlore.dev>
+In-Reply-To: <203120@nixpkgs.nixlore.dev>
+References: <203120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203251
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203120#issuecomment-1328258343
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d96fdeca4533ee942688d50dd1532eb7a451c3c.
+It would be easy to pack `appimage` format. 
+https://paste.rs/dPE
