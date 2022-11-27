@@ -1,33 +1,20 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] vscode-extensions.redhat.vscode-yaml: 1.9.1 -> 1.11.10112022
-Date: Sun, 27 Nov 2022 01:00:23 +0000
-Message-ID: <203155.patch.f007d4148ef9@nixpkgs.nixlore.dev>
-In-Reply-To: <203155@nixpkgs.nixlore.dev>
-References: <203155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] moodle: 4.0.4 -> 4.0.5
+Date: Sun, 27 Nov 2022 01:02:34 +0000
+Message-ID: <203156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203155/commits/f007d4148ef9bbcc92093b4ee5e196798f397d9f
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203156
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #203091.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 3dd19f111fcb..cff8e68ada1f 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2117,8 +2117,8 @@ let
-         mktplcRef = {
-           name = "vscode-yaml";
-           publisher = "redhat";
--          version = "1.9.1";
--          sha256 = "10m70sahl7vf8y82gqz9yk6bk4k4b923xn5rk7fax1nqw0pkln2w";
-+          version = "1.11.10112022";
-+          sha256 = "0i53n9whcfpds9496r4pa27j3zmd4jc1kpkf4m4rfxzswwngg47x";
-         };
-         meta = {
-           license = lib.licenses.mit;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203156
+base-commit: d4add2650c1ea9c27add9b7a22622262a2566ac8
