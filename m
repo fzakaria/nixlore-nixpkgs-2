@@ -1,41 +1,18 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uniffi-bindgen: add update script
-Date: Sun, 27 Nov 2022 15:57:06 +0000
-Message-ID: <203281.patch.b28c6639e365@nixpkgs.nixlore.dev>
-In-Reply-To: <203281@nixpkgs.nixlore.dev>
-References: <203281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox-pro: 1.5.0 -> 2.0.9
+Date: Sun, 27 Nov 2022 15:58:22 +0000
+Message-ID: <203280.c1328275786@nixpkgs.nixlore.dev>
+In-Reply-To: <203280@nixpkgs.nixlore.dev>
+References: <203280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203281/commits/b28c6639e36505a6f880643e9bcc4d01a036655c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203280#issuecomment-1328275786
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/uniffi-bindgen/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/tools/uniffi-bindgen/default.nix b/pkgs/development/tools/uniffi-bindgen/default.nix
-index 818d86f09d23..8511d3c249aa 100644
---- a/pkgs/development/tools/uniffi-bindgen/default.nix
-+++ b/pkgs/development/tools/uniffi-bindgen/default.nix
-@@ -6,6 +6,7 @@
- , yapf
- , rubocop
- , rustfmt
-+, nix-update-script
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -31,6 +32,10 @@ rustPlatform.buildRustPackage rec {
-       --suffix PATH : ${lib.strings.makeBinPath [ ktlint yapf rubocop rustfmt ] }
-   '';
- 
-+  passthru.updateScript = nix-update-script {
-+    attrPath = pname;
-+  };
-+
-   meta = with lib; {
-     description = "Toolkit for building cross-platform software components in Rust";
-     homepage = "https://mozilla.github.io/uniffi-rs/";
+This PR should open up the following discussion:
+The open-source project Rambox is not being maintained anymore and now exists as a public [community-edition](https://github.com/ramboxapp/community-edition). RamboxPro is now Rambox and can only be used with the newest version.
+It might make sense to change the naming and add an update-script to keep this package always at the newest version, as it cannot be used otherwise.
+@cawilliamson
