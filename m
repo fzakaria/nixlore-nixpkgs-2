@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] [Backport release-22.11] Linux kernel updates 2022-11-27
-Date: Sun, 27 Nov 2022 14:13:20 +0000
-Message-ID: <203266@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] linux/hardened/patches/5.10: 5.10.154-hardened1 -> 5.10.156-hardened1
+Date: Sun, 27 Nov 2022 14:13:21 +0000
+Message-ID: <203265.patch.cd84dbb32ad0@nixpkgs.nixlore.dev>
+In-Reply-To: <203265@nixpkgs.nixlore.dev>
+References: <203265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203265/commits/cd84dbb32ad0a04ecc375a0b7a8bb70c02b86bb2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #203207.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 5c01fb26770d403cea128f8650561142b6bd94ad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203266
-base-commit: 89612a901f23d57f4eb8a1bf865b7b9dfb960a0f
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index a336187a9a8e..34109d9856e7 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -22,12 +22,12 @@
+     "5.10": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-5.10.154-hardened1.patch",
+-            "sha256": "0srwi4033h8ypxbwwp1hb3y989jvlwzckvsfjkxzgpnj91i68hn9",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.154-hardened1/linux-hardened-5.10.154-hardened1.patch"
++            "name": "linux-hardened-5.10.156-hardened1.patch",
++            "sha256": "1caf5136i8k4afr1jfbnnqgbhq877in3azicbpazcgv1js9f0n30",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.156-hardened1/linux-hardened-5.10.156-hardened1.patch"
+         },
+-        "sha256": "12763vlnrgmgj03khj9ls2g7zlhclj9g1l3008b36j9jli6kvbn6",
+-        "version": "5.10.154"
++        "sha256": "08srjps110zi4ivzh0z2jf78ddyfj2wivdliffb2f03jr9j9k7k7",
++        "version": "5.10.156"
+     },
+     "5.15": {
+         "patch": {
