@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ola: build with ftdidmx support
-Date: Fri, 25 Nov 2022 20:28:45 +0000
-Message-ID: <187703.c1327868621@nixpkgs.nixlore.dev>
-In-Reply-To: <187703@nixpkgs.nixlore.dev>
-References: <187703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diswall: init at 0.2.0
+Date: Sun, 27 Nov 2022 14:00:54 +0000
+Message-ID: <187596.merged.1669557654@nixpkgs.nixlore.dev>
+In-Reply-To: <187596@nixpkgs.nixlore.dev>
+References: <187596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187703#issuecomment-1327868621
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187596
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1470
+Merged into master as 93ecaab8f8b80abf42b2c7e682603ae3744a2c6d.
