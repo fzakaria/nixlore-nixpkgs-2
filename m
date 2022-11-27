@@ -1,38 +1,84 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] picom: 10 -> 10.1
-Date: Sun, 27 Nov 2022 13:23:33 +0000
-Message-ID: <203258.patch.a8ee73099417@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] txt2tags: 2.6 -> unstable-2022-10-17
+Date: Sun, 27 Nov 2022 13:23:34 +0000
+Message-ID: <203258.patch.9e976a72fe12@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/a8ee730994178a44ea127e50fa74975ec6a795fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/9e976a72fe12ff159b0b3ff3945f3346f74acbf6
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/picom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/txt2tags/default.nix | 49 +++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
-index 86329782255d..384b806ce2f7 100644
---- a/pkgs/applications/window-managers/picom/default.nix
-+++ b/pkgs/applications/window-managers/picom/default.nix
-@@ -32,13 +32,13 @@
+diff --git a/pkgs/tools/text/txt2tags/default.nix b/pkgs/tools/text/txt2tags/default.nix
+index 9f237066d7c1..68bc86f144ab 100644
+--- a/pkgs/tools/text/txt2tags/default.nix
++++ b/pkgs/tools/text/txt2tags/default.nix
+@@ -1,35 +1,38 @@
+-{ lib, stdenv, fetchurl, python2 }:
++{ lib
++, python3
++, fetchFromGitHub
++, fetchpatch
++}:
  
- stdenv.mkDerivation rec {
-   pname = "picom";
--  version = "10";
-+  version = "10.1";
+-stdenv.mkDerivation rec {
+-  version = "2.6";
++python3.pkgs.buildPythonApplication rec {
+   pname = "txt2tags";
++  version = "unstable-2022-10-17";
  
-   src = fetchFromGitHub {
-     owner = "yshui";
-     repo = "picom";
-     rev = "v${version}";
--    sha256 = "sha256-ACQBgAYtJ4OOQIismNYJB3z426GmlyUtXXbH06eRsgg=";
-+    hash = "sha256-EYNLLAz7CkbVGv2XMT+73RR58HzxG+Gy7b5x1qahAgo=";
-     fetchSubmodules = true;
+-  dontBuild = true;
++  format = "setuptools";
+ 
+-  # Python script, needs the interpreter
+-  propagatedBuildInputs = [ python2 ];
++  src = fetchFromGitHub {
++    owner = "txt2tags";
++    repo = "txt2tags";
++    rev = "114ab24ea9111060df136bfc1c8b1a35a59fe0f2";
++    hash = "sha256-h2OtlUMzEHKyJ9AIO1Uo9Lx7jMYZNMtC6U+usBu7gNU=";
++  };
+ 
+-  installPhase = ''
+-    mkdir -p "$out/bin"
+-    mkdir -p "$out/share/doc"
+-    mkdir -p "$out/share/man/man1/"
+-    sed '1s|/usr/bin/env python|${python2}/bin/python|' < txt2tags > "$out/bin/txt2tags"
+-    chmod +x "$out/bin/txt2tags"
+-    gzip - < doc/manpage.man > "$out/share/man/man1/txt2tags.1.gz"
+-    cp doc/userguide.pdf "$out/share/doc"
+-    cp -r extras/ samples/ test/ "$out/share"
++  postPatch = ''
++    substituteInPlace test/lib.py \
++      --replace 'TXT2TAGS = os.path.join(TEST_DIR, "..", "txt2tags.py")' \
++                'TXT2TAGS = "${placeholder "out"}/bin/txt2tags"' \
++      --replace "[PYTHON] + TXT2TAGS" "TXT2TAGS"
+   '';
+ 
+-  src = fetchurl {
+-    url = "http://txt2tags.googlecode.com/files/${pname}-${version}.tgz";
+-    sha256 = "0p5hql559pk8v5dlzgm75yrcxwvz4z30f1q590yzng0ghvbnf530";
+-  };
++  checkPhase = ''
++    ${python3.interpreter} test/run.py
++  '';
+ 
+   meta = {
++    changelog = "https://github.com/txt2tags/txt2tags/blob/${src.rev}/CHANGELOG.md";
++    description = "Convert between markup languages";
+     homepage = "https://txt2tags.org/";
+-    description = "A KISS markup language";
+-    license  = lib.licenses.gpl2;
+-    maintainers = with lib.maintainers; [ kovirobi ];
+-    platforms = with lib.platforms; unix;
++    license  = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ dotlambda kovirobi ];
    };
- 
+ }
