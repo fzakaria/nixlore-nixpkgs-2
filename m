@@ -1,18 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubioath-desktop: drop as has been replaced by upstream
-Date: Sun, 27 Nov 2022 17:34:31 +0000
-Message-ID: <202411.c1328301473@nixpkgs.nixlore.dev>
-In-Reply-To: <202411@nixpkgs.nixlore.dev>
-References: <202411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-cpp: unstable-2021-10-13 -> 1.0.1
+Date: Sun, 27 Nov 2022 19:20:59 +0000
+Message-ID: <202439.c1328321142@nixpkgs.nixlore.dev>
+In-Reply-To: <202439@nixpkgs.nixlore.dev>
+References: <202439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202411#issuecomment-1328301473
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202439#issuecomment-1328321142
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`yubikey-manager` provides a `ykman` binary, which you can use to list all available TOTPs and get codes for individual ones.
-
- - Use `ykman oath accounts list` to get the list.
- - Use `ykman oath accounts code <name>` to display the code. If a touch is required, the CLI will prompt you to do so.
+@onny Could this be backported to 22.11? Current `ananicy-cpp` fails to build.
