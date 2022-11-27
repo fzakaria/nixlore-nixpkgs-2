@@ -1,41 +1,89 @@
-From: "afwlehmann" <afwlehmann@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] pcal: init at 4.11.0
-Date: Sun, 27 Nov 2022 13:22:34 +0000
-Message-ID: <203258@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] gomuks: 0.2.4 -> 0.3.0
+Date: Sun, 27 Nov 2022 13:22:35 +0000
+Message-ID: <203258.patch.7a7e849ee6c8@nixpkgs.nixlore.dev>
+In-Reply-To: <203258@nixpkgs.nixlore.dev>
+References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/7a7e849ee6c8c9f609a4c80112cb325f8f57e24e
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds `pcal` to `pkgs.misc`. [pcal](https://pcal.sourceforge.net/) is a feature-rich utility for creating daily, monthly or yearly calendars in postscript format. 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/tulir/gomuks/releases/tag/v0.3.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203258
-base-commit: ce41be99da868d926fbe42146bc4cbc4dab5f4c0
+ .../instant-messengers/gomuks/default.nix        | 16 ++++++----------
+ .../gomuks/hardcoded_path.patch                  | 15 ---------------
+ 2 files changed, 6 insertions(+), 25 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch
+
+diff --git a/pkgs/applications/networking/instant-messengers/gomuks/default.nix b/pkgs/applications/networking/instant-messengers/gomuks/default.nix
+index 695089c23e61..55b3ef6899f7 100644
+--- a/pkgs/applications/networking/instant-messengers/gomuks/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gomuks/default.nix
+@@ -13,28 +13,22 @@
+ 
+ buildGoModule rec {
+   pname = "gomuks";
+-  version = "0.2.4";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tulir";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "bTOfnEmJHTuniewH//SugNNDuKIFMQb1Safs0UVKH1c=";
++    sha256 = "sha256-gLyjqmGZudj8PmsYUGXHOjetZzi6u5CFI7Y50y2XAzk=";
+   };
+ 
+-  vendorSha256 = "PuNROoxL7UmcuYDgfnsMUsGk9i1jnQyWtaUmT7vXdKE=";
++  vendorSha256 = "sha256-FmQJG6hv0YPyHVjZ/DvkQExrGLc1hjoiPS59MnqG2gU=";
+ 
+   doCheck = false;
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ olm ];
+ 
+-  # Upstream issue: https://github.com/tulir/gomuks/issues/260
+-  patches = lib.optional stdenv.isLinux (substituteAll {
+-    src = ./hardcoded_path.patch;
+-    soundTheme = sound-theme-freedesktop;
+-  });
+-
+   postInstall = ''
+     cp -r ${
+       makeDesktopItem {
+@@ -49,7 +43,9 @@ buildGoModule rec {
+     }/* $out/
+     substituteAllInPlace $out/share/applications/*
+     wrapProgram $out/bin/gomuks \
+-      --prefix PATH : "${lib.makeBinPath (lib.optionals stdenv.isLinux [ libnotify pulseaudio ])}"
++      --prefix PATH : "${lib.makeBinPath (lib.optionals stdenv.isLinux [ libnotify pulseaudio ])}" \
++      --set-default GOMUKS_SOUND_NORMAL "${sound-theme-freedesktop}/share/sounds/freedesktop/stereo/message-new-instant.oga" \
++      --set-default GOMUKS_SOUND_CRITICAL "${sound-theme-freedesktop}/share/sounds/freedesktop/stereo/complete.oga"
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch b/pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch
+deleted file mode 100644
+index dd89c92fd3d4..000000000000
+--- a/pkgs/applications/networking/instant-messengers/gomuks/hardcoded_path.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/lib/notification/notify_xdg.go b/lib/notification/notify_xdg.go
+-index 7f102b8..996c15f 100644
+---- a/lib/notification/notify_xdg.go
+-+++ b/lib/notification/notify_xdg.go
+-@@ -26,8 +26,8 @@ import (
+- var notifySendPath string
+- var audioCommand string
+- var tryAudioCommands = []string{"ogg123", "paplay"}
+--var soundNormal = "/usr/share/sounds/freedesktop/stereo/message-new-instant.oga"
+--var soundCritical = "/usr/share/sounds/freedesktop/stereo/complete.oga"
+-+var soundNormal = "@soundTheme@/share/sounds/freedesktop/stereo/message-new-instant.oga"
+-+var soundCritical = "@soundTheme@/share/sounds/freedesktop/stereo/complete.oga"
+- 
+- func getSoundPath(env, defaultPath string) string {
+- 	if path, ok := os.LookupEnv(env); ok {
