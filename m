@@ -1,40 +1,31 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] openpgp-card-tools: 0.0.12 -> 0.9.0
-Date: Sun, 27 Nov 2022 13:22:59 +0000
-Message-ID: <203258.patch.cc93f9efc818@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] nsis: build using python3
+Date: Sun, 27 Nov 2022 13:23:00 +0000
+Message-ID: <203258.patch.4f436eefde8b@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/cc93f9efc81898de84f00c1906b245f057e51f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/4f436eefde8b4bf5dea4acf4c95987c3bcaf8f81
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/openpgp-card-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/nsis/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/openpgp-card-tools/default.nix b/pkgs/tools/security/openpgp-card-tools/default.nix
-index 572c862b7f1f..c3c512081c62 100644
---- a/pkgs/tools/security/openpgp-card-tools/default.nix
-+++ b/pkgs/tools/security/openpgp-card-tools/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/tools/nsis/default.nix b/pkgs/development/tools/nsis/default.nix
+index 48651435d371..6e784a2b110b 100644
+--- a/pkgs/development/tools/nsis/default.nix
++++ b/pkgs/development/tools/nsis/default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     chmod -R u+w $out/share/nsis
+   '';
  
- rustPlatform.buildRustPackage rec {
-   pname = "openpgp-card-tools";
--  version = "0.0.12";
-+  version = "0.9.0";
+-  nativeBuildInputs = [ sconsPackages.scons_3_1_2 ];
++  nativeBuildInputs = [ sconsPackages.scons_latest ];
+   buildInputs = [ zlib ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
  
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-3OKOMe7Uj+8qpzfu0DzqwIGa/QJ0YoKczPN9W8HXJZU=";
-+    sha256 = "sha256-Mvnj8AEhREP+nGrioC9IHYX3k6sKGKzOh00V8nslyhw=";
-   };
- 
--  cargoHash = "sha256-gq17BXorXrlJx4zlvLuOT8XGUCqZXFDSxgs/Fv9dChk=";
-+  cargoHash = "sha256-0KRq8GsrQaLJ6fopZpdzgxIWHIse9QWDo24IQj1eAhc=";
- 
-   nativeBuildInputs = [ pkg-config rustPlatform.bindgenHook ];
-   buildInputs = [ pcsclite nettle ] ++ lib.optionals stdenv.isDarwin [ PCSC ];
+   CPPPATH = symlinkJoin {
