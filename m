@@ -1,15 +1,31 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] Merge staging-next into staging
-Date: Sun, 27 Nov 2022 16:58:06 +0000
-Message-ID: <203291.patch.9295782ba258@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] stdenv: fix succeedOnFailure
+Date: Sun, 27 Nov 2022 16:58:07 +0000
+Message-ID: <203291.patch.9f4143e964bf@nixpkgs.nixlore.dev>
 In-Reply-To: <203291@nixpkgs.nixlore.dev>
 References: <203291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/9295782ba2588b1e3587f9e1aa8ac273dd4b068d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/9f4143e964bff2d96d2e2c370182b7973a226e07
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9295782ba2588b1e3587f9e1aa8ac273dd4b068d is a merge and has no patch of its own.]
+---
+ pkgs/stdenv/generic/setup.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 62f9121d73d6..c6cdb6c3df75 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -144,7 +144,7 @@ exitHandler() {
+             echo "build failed with exit code $exitCode (ignored)"
+             mkdir -p "$out/nix-support"
+             printf "%s" "$exitCode" > "$out/nix-support/failed"
+-            return 0
++            exit 0
+         fi
+ 
+     else
