@@ -1,32 +1,37 @@
-From: "gefla" <gefla@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: vector-test1 failure
-Date: Sun, 27 Nov 2022 16:58:27 +0000
-Message-ID: <203292@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] libxcrypt: 4.4.30 -> 4.4.31
+Date: Sun, 27 Nov 2022 16:58:28 +0000
+Message-ID: <203291.patch.d456674f5863@nixpkgs.nixlore.dev>
+In-Reply-To: <203291@nixpkgs.nixlore.dev>
+References: <203291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203292
-X-GitHub-Login: gefla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/d456674f5863f9e49d21c0ee76f824273b14d5e3
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```
-# curl https://hydra.nixos.org/build/199992662/reproduce | bash
-```
-
-### Build log
-```
-Failed to load ["/nix/store/6b7gy097b0aisxli50z7cwpcs5w9a51d-vector.toml"]
---------------------------------------------------------------------------
-x unknown variant `ndjson`, expected one of `avro`, `gelf`, `json`, `logfmt`, `native`, `native_json`, `raw_message`, `text` for key `sinks.file`
-```
-
-### Additional context
-File sink encoding `ndjson` isn't supported in recent versions.
-
-@happysalada
-
+https://github.com/besser82/libxcrypt/releases/tag/v4.4.31
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/203292
+ pkgs/development/libraries/libxcrypt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+index d4ce1f8bc735..b0484a2c1c91 100644
+--- a/pkgs/development/libraries/libxcrypt/default.nix
++++ b/pkgs/development/libraries/libxcrypt/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libxcrypt";
+-  version = "4.4.30";
++  version = "4.4.31";
+ 
+   src = fetchurl {
+     url = "https://github.com/besser82/libxcrypt/releases/download/v${version}/libxcrypt-${version}.tar.xz";
+-    sha256 = "sha256-s2Z/C6hdqtavJGukCQ++UxY62TyLaioSV9IqeLt87ro=";
++    hash = "sha256-wBgbao7qg4UM/neDEZv3H9295prd3aHRV0e6Qz1cV7o=";
+   };
+ 
+   outputs = [
