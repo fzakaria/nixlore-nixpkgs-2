@@ -1,19 +1,17 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: Bind NixOS directories to sandbox last
-Date: Sun, 27 Nov 2022 08:05:12 +0000
-Message-ID: <201219.r1194944223@nixpkgs.nixlore.dev>
-In-Reply-To: <201219@nixpkgs.nixlore.dev>
-References: <201219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite3-to-mysql: init at 1.4.16
+Date: Sun, 27 Nov 2022 10:25:50 +0000
+Message-ID: <201060.c1328215447@nixpkgs.nixlore.dev>
+In-Reply-To: <201060@nixpkgs.nixlore.dev>
+References: <201060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201219#pullrequestreview-1194944223
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201060#issuecomment-1328215447
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Online Accounts, Epiphany, and Tangram all seem to be fixed for me with this PR.
-
-Reviewed-by: austinbutler <austinbutler@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1477
