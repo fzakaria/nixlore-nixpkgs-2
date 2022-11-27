@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tts: migrate to torch source builds; torchaudio: init at 0.13.0
-Date: Sun, 27 Nov 2022 12:57:34 +0000
-Message-ID: <203136.c1328241300@nixpkgs.nixlore.dev>
-In-Reply-To: <203136@nixpkgs.nixlore.dev>
-References: <203136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.alsa-firmware: fix build
+Date: Sun, 27 Nov 2022 12:59:59 +0000
+Message-ID: <203251.r1194981704@nixpkgs.nixlore.dev>
+In-Reply-To: <203251@nixpkgs.nixlore.dev>
+References: <203251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203136#issuecomment-1328241300
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203251#pullrequestreview-1194981704
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we need a patched kaldi build. https://github.com/pytorch/audio/tree/main/third_party/kaldi
+Approved.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
