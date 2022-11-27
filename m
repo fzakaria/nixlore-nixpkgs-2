@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaldi: 2021-12-03 -> 2022-09-26
-Date: Sun, 27 Nov 2022 12:52:59 +0000
-Message-ID: <203242.merged.1669553579@nixpkgs.nixlore.dev>
-In-Reply-To: <203242@nixpkgs.nixlore.dev>
-References: <203242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.40.2 -> 0.41.0
+Date: Sun, 27 Nov 2022 12:57:00 +0000
+Message-ID: <203220.r1194981312@nixpkgs.nixlore.dev>
+In-Reply-To: <203220@nixpkgs.nixlore.dev>
+References: <203220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203242
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203220#pullrequestreview-1194981312
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecc68fd878f3d607c62d9ca903566d6c03447cb4.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
