@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] [Backport release-22.05] Linux kernel updates 2022-11-27 and -12-02
-Date: Sun, 27 Nov 2022 14:13:11 +0000
-Message-ID: <203265@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] linux: 4.14.299 -> 4.14.300
+Date: Sun, 27 Nov 2022 14:13:12 +0000
+Message-ID: <203265.patch.8d4c7e351de7@nixpkgs.nixlore.dev>
+In-Reply-To: <203265@nixpkgs.nixlore.dev>
+References: <203265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203265/commits/8d4c7e351de7fa2a7e611b536d3a6c35d426a11c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #203207.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 2d7d63b45279e0b3e3b980ec6922bc1fc4b53abc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203265
-base-commit: fecf05d4861f3985e8dee73f08bc82668ef75125
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 7c2fc0ee9fdf..676302eb1e05 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.14.299";
++  version = "4.14.300";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0p5ic2mrb9vl3qkzvqxhia3kygjv8xa6s1kqkwgd6b4rmq1kc8r6";
++    sha256 = "047vmh09icm45g7mnmdvyj9cam7747bcpah1s7n9dm5i2j2f906y";
+   };
+ } // (args.argsOverride or {}))
