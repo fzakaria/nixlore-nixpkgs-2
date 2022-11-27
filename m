@@ -1,31 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.homematicip: update disabled
-Date: Sun, 27 Nov 2022 03:54:14 +0000
-Message-ID: <203185.patch.d6b142e58703@nixpkgs.nixlore.dev>
-In-Reply-To: <203185@nixpkgs.nixlore.dev>
-References: <203185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.10.9 -> 0.11.1
+Date: Sun, 27 Nov 2022 03:57:45 +0000
+Message-ID: <203127.merged.1669521465@nixpkgs.nixlore.dev>
+In-Reply-To: <203127@nixpkgs.nixlore.dev>
+References: <203127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203185/commits/d6b142e587033d77acc26fa2950a3255fa152d85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203127
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/homematicip/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
-index b0d8b8eca96b..1c8cd9417827 100644
---- a/pkgs/development/python-modules/homematicip/default.nix
-+++ b/pkgs/development/python-modules/homematicip/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   version = "1.0.10";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "hahn-th";
+Merged into master as 864961cdd0d03c64e9882c551401302c14f3d727.
