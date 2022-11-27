@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openpgp-card-tools: 0.0.12 -> 0.9.0
-Date: Sat, 26 Nov 2022 18:59:46 +0000
-Message-ID: <199092.merged.1669489186@nixpkgs.nixlore.dev>
-In-Reply-To: <199092@nixpkgs.nixlore.dev>
-References: <199092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krill: 0.11.0 -> 0.12.0
+Date: Sun, 27 Nov 2022 12:37:42 +0000
+Message-ID: <199086.merged.1669552662@nixpkgs.nixlore.dev>
+In-Reply-To: <199086@nixpkgs.nixlore.dev>
+References: <199086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199092
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199086
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a059450a0315d071bca9fd52e89e69cbb275e537.
+Merged into master as 8b5b7e1ff670fe9707a307d2eefc507b5f17822c.
