@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.geomet: 0.3.1 -> 1.0.0
-Date: Sun, 27 Nov 2022 07:45:21 +0000
-Message-ID: <203135.merged.1669535121@nixpkgs.nixlore.dev>
-In-Reply-To: <203135@nixpkgs.nixlore.dev>
-References: <203135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mythtv: 31.0 -> 32.0
+Date: Sun, 27 Nov 2022 07:48:21 +0000
+Message-ID: <203145.r1194942522@nixpkgs.nixlore.dev>
+In-Reply-To: <203145@nixpkgs.nixlore.dev>
+References: <203145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203135
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203145#pullrequestreview-1194942522
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b45ec953794bb07922f0468152ad1ebaf8a084b3.
+Approved.
+
+Diff LGTM, it... starts, at least. Can't really test much more.
+
+Reviewed-by: K900 <K900@users.noreply.github.com>
