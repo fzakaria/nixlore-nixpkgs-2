@@ -1,41 +1,54 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kaldi: 2021-12-03 -> 2022-09-26
-Date: Sun, 27 Nov 2022 12:22:05 +0000
-Message-ID: <203242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kaldi: 2021-12-03 -> 2022-09-26
+Date: Sun, 27 Nov 2022 12:22:06 +0000
+Message-ID: <203242.patch.dd647368ff9d@nixpkgs.nixlore.dev>
+In-Reply-To: <203242@nixpkgs.nixlore.dev>
+References: <203242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203242/commits/dd647368ff9dc178d44b3b95b1970592276db720
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Not tested yet beyond having the project compiled.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203242
-base-commit: cd9af1e65a2a4d2df99fde0dcea18a0eef0223a1
+ pkgs/tools/audio/kaldi/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/audio/kaldi/default.nix b/pkgs/tools/audio/kaldi/default.nix
+index 57c46ce6cfdf..79da94f72435 100644
+--- a/pkgs/tools/audio/kaldi/default.nix
++++ b/pkgs/tools/audio/kaldi/default.nix
+@@ -25,19 +25,18 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "kaldi";
+-  version = "2021-12-03";
++  version = "unstable-2022-09-26";
+ 
+   src = fetchFromGitHub {
+     owner = "kaldi-asr";
+     repo = "kaldi";
+-    rev = "2b016ab8cb018e031ab3bf01ec36cc2950c7e509";
+-    sha256 = "sha256-R8CrY7cwU5XfeGEgeFuZ0ApsEcEmWN/lrZaCjz85tyk=";
++    rev = "f6f4ccaf213f0fe8b26e633a7dc0c802150626a0";
++    sha256 = "sha256-ybW2J4lWf6YaQGZZvxEVDUMAg84DC17W+yX6ZsuBDac=";
+   };
+ 
+   cmakeFlags = [
+     "-DKALDI_BUILD_TEST=off"
+     "-DBUILD_SHARED_LIBS=on"
+-  ] ++ lib.optionals stdenv.isDarwin [
+     "-DBLAS_LIBRARIES=-lblas"
+     "-DLAPACK_LIBRARIES=-llapack"
+   ];
+@@ -71,6 +70,8 @@ stdenv.mkDerivation {
+     export PATH=$(pwd)/bin:$PATH
+   '';
+ 
++  outputs = [ "out" "dev" ];
++
+   buildInputs = [
+     openblas
+     openfst
