@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Sun, 27 Nov 2022 19:37:24 +0000
-Message-ID: <201859.r1195046335@nixpkgs.nixlore.dev>
+Date: Sun, 27 Nov 2022 19:40:12 +0000
+Message-ID: <201859.c1328324449@nixpkgs.nixlore.dev>
 In-Reply-To: <201859@nixpkgs.nixlore.dev>
 References: <201859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#pullrequestreview-1195046335
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1328324449
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, did we ever considering patching `python27` for the few actual valid use cases for it (as a build dependency vs runtime dependency?).
+I think we should deprecate it instead of trying to provide any level of life support. We won't be able to keep up properly anyway. If resholve is the final big blocker, then we can keep it as an implementation detail of resholve.
 
-It seems there is at least one company actively supporting Python 2.7 security issues, and while their support is paid [the code is open](https://github.com/ActiveState/cpython/tree/2.7). Also, [Arch Linux does patch their package](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=python2#n42), so it should be relatively straightforward to port the patches to nixpkgs.
+(but also, I would argue _against_ backporting this to 22.11 - there's definitely people running this in production with similar or higher complexity than resholve, so a full release cycle of advance warning sounds appropriate)
