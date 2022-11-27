@@ -1,39 +1,21 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "cornerman" <cornerman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkcord4: init at 0.0.6
-Date: Sun, 27 Nov 2022 10:50:15 +0000
-Message-ID: <200179.c1328219618@nixpkgs.nixlore.dev>
-In-Reply-To: <200179@nixpkgs.nixlore.dev>
-References: <200179@nixpkgs.nixlore.dev>
+Subject: Re: channel 22.05 broken for nvidia_x11{,_beta} users
+Date: Sun, 27 Nov 2022 14:02:30 +0000
+Message-ID: <200415.c1328253738@nixpkgs.nixlore.dev>
+In-Reply-To: <200415@nixpkgs.nixlore.dev>
+References: <200415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200179#issuecomment-1328219618
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200415#issuecomment-1328253738
+X-GitHub-Login: cornerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+I am having this issue as well and cannot downgrade to kernel 5.15, because my xserver would not start then. I do not remember exactly, but there was an issue between the kernel 5.15 and 5.18. I previously got it working with 5.18, but now that it is end-of-life, I cannot use any configuration.
 
-Result of `nixpkgs-review pr 200179` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+For now, I have disabled the nvidia driver and just use the intel driver, but there hardware acceleration is not working.
 
-1 package built:
+Anything that I can do?
 
-- gtkcord4
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-gtkcord4:
-
-got build log for '/nix/store/k1q8zkd9ni485fwwh2rvy382kmcdnkq3-gtkcord4-0.0.5' from 'daemon'
-When evaluating attribute ‘gtkcord4’:
-warning: unclear-gpl
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/audio/gtkcord4/default.nix:48:5:
-```
-   |
-48 |     license = licenses.gpl3;
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+Edit: I got it working by using the unstable channel (`https://nixos.org/channels/nixos-unstable`)
