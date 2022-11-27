@@ -1,32 +1,17 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zig: builds for -march=native by default
-Date: Sun, 27 Nov 2022 17:01:11 +0000
-Message-ID: <185665.c1328295046@nixpkgs.nixlore.dev>
-In-Reply-To: <185665@nixpkgs.nixlore.dev>
-References: <185665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
+Date: Sun, 27 Nov 2022 18:03:27 +0000
+Message-ID: <185719.c1328306831@nixpkgs.nixlore.dev>
+In-Reply-To: <185719@nixpkgs.nixlore.dev>
+References: <185719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185665#issuecomment-1328295046
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1328306831
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just wanted to make sure if `-Dcpu=baseline` really is the right way to address this. Does this work when cross-compiling Zig packages with Nix?
+It seems to pass any URL it gets into `gen_src_from_git_url`: https://github.com/nix-community/luarocks-nix/blob/7b3cc90ebf07813ed511f530cc50d602e9502001/src/luarocks/cmd/nix.lua#L459
 
-I tried building `ncdu` for `aarch64-linux` and the 1.x version (the non-Zig version) worked fine when called with `qemu` but the `2.x` version gave me this error:
-```
-ld.lld: error: /build/ncdu-2.1.2/zig-cache/o/38c185940cff86169251500b2f734d09/ncdu.o is incompatible with elf64-littleaarch64
-```
-I'm not sure if I even did the cross-compilation correctly though, based it on the expression from https://nixos.wiki/wiki/Cross_Compiling and did something like:
-```nix
-with import <nixpkgs> {
-  crossSystem = {
-    config = "aarch64-unknown-linux-gnu";
-  };
-};
-
-mkShell {
-  buildInputs = [ ncdu ncdu_1 ];
-}
-```
+Should there be a check around this code to use a different prefetcher if needed?
