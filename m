@@ -1,38 +1,20 @@
-From: "Albert Safin" <xzfcpw@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wapm: fix build
-Date: Sun, 27 Nov 2022 14:47:33 +0000
-Message-ID: <203273.patch.2d66b81a1c18@nixpkgs.nixlore.dev>
-In-Reply-To: <203273@nixpkgs.nixlore.dev>
-References: <203273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] ballerina: use openjdk_headless
+Date: Sun, 27 Nov 2022 14:47:54 +0000
+Message-ID: <203274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203273/commits/2d66b81a1c181adf7eb177b84ba7dbbd19195e76
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203274
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/wapm/cli/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-22.11`, triggered by a label in #202784.
 
-diff --git a/pkgs/tools/package-management/wapm/cli/default.nix b/pkgs/tools/package-management/wapm/cli/default.nix
-index b71bb166ea8b..fcb206b1a752 100644
---- a/pkgs/tools/package-management/wapm/cli/default.nix
-+++ b/pkgs/tools/package-management/wapm/cli/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , fetchFromGitHub
-+, perl
- , libiconv
- , openssl
- , rustPlatform
-@@ -21,6 +22,8 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "sha256-dv04AXOnzizjq/qx3qy524ylQHgE4gIBgeYI+2IRTug=";
- 
-+  nativeBuildInputs = [ perl ];
-+
-   buildInputs = [ libiconv openssl ]
-     ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
- 
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203274
+base-commit: ce5fe99df1f15a09a91a86be9738d68fadfbad82
