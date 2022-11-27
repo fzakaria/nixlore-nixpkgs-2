@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] commonsBcel: 5.2 -> 6.6.1
-Date: Sun, 27 Nov 2022 21:07:21 +0000
-Message-ID: <203323.merged.1669583241@nixpkgs.nixlore.dev>
-In-Reply-To: <203323@nixpkgs.nixlore.dev>
-References: <203323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glab: 1.22.0 -> 1.23.0, switch to new upstream
+Date: Sun, 27 Nov 2022 21:10:06 +0000
+Message-ID: <203337.r1195055551@nixpkgs.nixlore.dev>
+In-Reply-To: <203337@nixpkgs.nixlore.dev>
+References: <203337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203323
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203337#pullrequestreview-1195055551
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as aabe2d89ba519eb4a75bfb8947dcd320d5f21ccb.
+Approved.
+
+Didn't see the repo change, seems legit
+
+LGTM
+
+Reviewed-by: freezeboy <freezeboy@users.noreply.github.com>
