@@ -1,16 +1,263 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdogs-sdl: 1.3.1 -> 1.4.0
-Date: Sun, 27 Nov 2022 11:52:50 +0000
-Message-ID: <201147.c1328229798@nixpkgs.nixlore.dev>
-In-Reply-To: <201147@nixpkgs.nixlore.dev>
-References: <201147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: Bind NixOS directories to sandbox last
+Date: Sun, 27 Nov 2022 12:25:20 +0000
+Message-ID: <201219.c1328235986@nixpkgs.nixlore.dev>
+In-Reply-To: <201219@nixpkgs.nixlore.dev>
+References: <201219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201147#issuecomment-1328229798
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201219#issuecomment-1328235986
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cxong/cdogs-sdl/commit/d2c8c80803e2971f499c7e3aaab024f890c9ac98
-Did not test, can we remove gtk3-x11?
+Result of `nixpkgs-review pr 201219` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  18 packages marked as broken and skipped:
+
+- elementary-planner
+- gnome.gnome-todo
+- lispPackages_new.sbclPackages.nyxt_slash_application_slash_tests
+- lispPackages_new.sbclPackages.nyxt_slash_benchmark
+- lispPackages_new.sbclPackages.nyxt_slash_documentation
+- lispPackages_new.sbclPackages.nyxt_slash_gi-gtk
+- lispPackages_new.sbclPackages.nyxt_slash_gi-gtk-application
+- lispPackages_new.sbclPackages.nyxt_slash_gi-gtk_slash_tests
+- lispPackages_new.sbclPackages.nyxt_slash_gtk
+- lispPackages_new.sbclPackages.nyxt_slash_gtk-application
+- lispPackages_new.sbclPackages.nyxt_slash_tests
+- lispPackages_new.sbclPackages.nyxt_slash_version
+- mailnagWithPlugins
+- nasc
+- pantheon.elementary-tasks
+- qgis
+- qgis-ltr
+- xmonad_log_applet
+
+  11 packages failed to build:
+
+- aws-workspaces
+- citrix_workspace (citrix_workspace_22_07_0)
+- citrix_workspace_21_01_0
+- citrix_workspace_21_03_0
+- citrix_workspace_21_06_0
+- citrix_workspace_21_08_0
+- citrix_workspace_21_09_0
+- citrix_workspace_21_12_0
+- citrix_workspace_22_05_0
+- lispPackages_new.sbclPackages.nyxt-ubuntu-package
+- timeline
+
+  210 packages built:
+
+- ChowKick
+- adapta-gtk-theme
+- alfis
+- almanah
+- apache-directory-studio
+- apostrophe
+- astroid
+- balsa
+- bespokesynth
+- bespokesynth-with-vst2
+- birdfont
+- bookworm
+- bottles
+- bubblemail
+- calls
+- cambalache
+- cargo-tauri
+- chatty
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.pix
+- cinnamon.xreader
+- cinny-desktop
+- claws-mail
+- cog
+- dbeaver
+- eclipse-mat
+- eclipses.eclipse-committers
+- eclipses.eclipse-cpp
+- eclipses.eclipse-java
+- eclipses.eclipse-jee
+- eclipses.eclipse-modeling
+- eclipses.eclipse-platform
+- eclipses.eclipse-rcp
+- eclipses.eclipse-scala-sdk
+- eclipses.eclipse-sdk
+- empathy (gnome.empathy)
+- endeavour
+- eolie
+- ephemeral
+- epiphany (gnome.epiphany)
+- evolution
+- evolution-data-server (gnome.evolution-data-server)
+- evolution-data-server-gtk4
+- evolution-ews
+- evolutionWithPlugins
+- foliate
+- folks
+- font-manager
+- formiko
+- gamehub
+- gfbgraph
+- giara
+- glade
+- gnome-browser-connector
+- gnome-builder
+- gnome-feeds
+- gnome-inform7
+- gnome-online-accounts
+- gnome-photos
+- gnome-recipes
+- gnome.cheese
+- gnome.devhelp
+- gnome.geary
+- gnome.gnome-applets
+- gnome.gnome-boxes
+- gnome.gnome-calendar
+- gnome.gnome-contacts
+- gnome.gnome-control-center
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-music
+- gnome.gnome-notes
+- gnome.gnome-online-miners
+- gnome.gnome-panel
+- gnome.gnome-session
+- gnome.gnome-shell
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.gvfs
+- gnome.nixos-gsettings-overrides
+- gnome.polari
+- gnome.sushi
+- gnome.totem
+- yelp (gnome.yelp)
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.system-monitor
+- gnucash
+- gnunet-gtk
+- gnvim
+- gnvim-unwrapped
+- grass
+- grilo-plugins
+- gthumb
+- haskellPackages.ghcjs-dom-hello
+- haskellPackages.gi-javascriptcore
+- haskellPackages.gi-webkit2
+- haskellPackages.gi-webkit2webextension
+- haskellPackages.jsaddle-hello
+- haskellPackages.jsaddle-webkit2gtk
+- haskellPackages.reflex-dom
+- haskellPackages.webkit2gtk3-javascriptcore
+- holochain-launcher
+- kicad-small
+- kicad-unstable-small
+- kotatogram-desktop-with-webkit
+- libgdata
+- libgepub
+- libzapojit
+- liferea
+- lispPackages.cl-webkit2
+- lispPackages.nyxt
+- lispPackages_new.sbclPackages.cl-webkit2
+- lispPackages_new.sbclPackages.nyxt (lispPackages_new.sbclPackages.nyxt-gtk)
+- loxodo
+- luakit
+- lutris
+- lutris-free
+- lutris-unwrapped
+- marker
+- mate.atril
+- mate.mate-user-guide
+- mavproxy
+- meerk40t
+- metamorphose2
+- meteo
+- midori-unwrapped
+- minigalaxy
+- mmex
+- mojave-gtk-theme
+- newsflash
+- notes-up
+- nyxt
+- onboard
+- osmo
+- pantheon.elementary-calendar
+- pantheon.elementary-capnet-assist
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-photos
+- pantheon.elementary-session-settings
+- pantheon.epiphany
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- pdfpc
+- phosh
+- playonlinux
+- poedit
+- portfolio
+- printrun
+- protonvpn-gui
+- python310Packages.humblewx
+- python310Packages.kicad
+- python310Packages.wxPython_4_0
+- python310Packages.wxPython_4_1
+- python310Packages.wxPython_4_2
+- python39Packages.humblewx
+- python39Packages.kicad
+- python39Packages.wxPython_4_0
+- python39Packages.wxPython_4_1
+- python39Packages.wxPython_4_2
+- pytrainer
+- quisk
+- quodlibet
+- quodlibet-full
+- quodlibet-without-gst-plugins
+- quodlibet-xine
+- quodlibet-xine-full
+- rednotebook
+- remmina
+- rnnoise-plugin
+- rymcast
+- setzer
+- shotwell
+- skytemple
+- slade
+- sladeUnstable
+- sparkleshare
+- surf
+- surf-display
+- tangram
+- tdesktop
+- thiefmd
+- tonelib-zoom
+- trillian-im
+- tunefish
+- ulauncher
+- vala-language-server
+- vimb-unwrapped
+- vimix-gtk-themes
+- vocal
+- wails
+- webkit2-sharp
+- webkitgtk
+- webkitgtk_4_1
+- webkitgtk_5_0
+- whatsapp-for-linux
+- whitesur-gtk-theme
+- wike
+- woeusb-ng
+- xiphos
