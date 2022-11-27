@@ -1,45 +1,31 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] shellhub-agent: 0.10.4 -> 0.10.8
-Date: Sun, 27 Nov 2022 13:23:30 +0000
-Message-ID: <203258.patch.5f372b1f5a6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] screenfetch: update pname to reflect attribute path and executable name
+Date: Sun, 27 Nov 2022 13:23:31 +0000
+Message-ID: <203258.patch.4cc7fb323ab2@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/5f372b1f5a6a5bb02116f16bd5ee5dfa53bbe380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/4cc7fb323ab2247cf3b8a4e5b1e87b266d12ed99
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
- pkgs/applications/networking/shellhub-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/screenfetch/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index 4016ca04b454..8d404d4ebd25 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -9,18 +9,18 @@
+diff --git a/pkgs/tools/misc/screenfetch/default.nix b/pkgs/tools/misc/screenfetch/default.nix
+index 3d42ab9374a0..83edfec25812 100644
+--- a/pkgs/tools/misc/screenfetch/default.nix
++++ b/pkgs/tools/misc/screenfetch/default.nix
+@@ -19,7 +19,7 @@ let
+   ]));
  
- buildGoModule rec {
-   pname = "shellhub-agent";
--  version = "0.10.4";
-+  version = "0.10.8";
+ in stdenv.mkDerivation rec {
+-  pname = "screenFetch";
++  pname = "screenfetch";
+   version = "3.9.1";
  
    src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    sha256 = "ov1hA+3sKh9Ms5D3/+ubwcAp+skuIfB3pvsvNSUKiSE=";
-+    sha256 = "BtD22Ss5PuVx2RVLQIsUeGBJBl5lh1XHJ0vcM2bOEwk=";
-   };
- 
-   modRoot = "./agent";
- 
--  vendorSha256 = "sha256-IYDy3teo+hm+yEfZa9V9MFNGmO2tqeh3lAq+Eh4Ek+A=";
-+  vendorSha256 = "sha256-tvKiTQioj999oIUDHUSXTMXOh/LKoykzu8JEUnrelws=";
- 
-   ldflags = [ "-s" "-w" "-X main.AgentVersion=v${version}" ];
- 
