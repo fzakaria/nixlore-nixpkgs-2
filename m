@@ -1,72 +1,40 @@
-From: "Colin Arnott" <colin@urandom.co.uk>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emptty: init at 0.9.0
-Date: Sun, 27 Nov 2022 02:46:09 +0000
-Message-ID: <203179.patch.d32346df9a42@nixpkgs.nixlore.dev>
-In-Reply-To: <203179@nixpkgs.nixlore.dev>
-References: <203179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: configuration common cleanup
+Date: Sun, 27 Nov 2022 02:50:14 +0000
+Message-ID: <203180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203179/commits/d32346df9a42870f1e70ab60155b9ab6fbe3c061
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203180
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #158258
----
- .../display-managers/emptty/default.nix       | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/display-managers/emptty/default.nix
+###### Description of changes
+Looks like many overrides are not needed anymore.
 
-diff --git a/pkgs/applications/display-managers/emptty/default.nix b/pkgs/applications/display-managers/emptty/default.nix
-new file mode 100644
-index 000000000000..d4224893ba48
---- /dev/null
-+++ b/pkgs/applications/display-managers/emptty/default.nix
-@@ -0,0 +1,32 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, lib
-+, libX11
-+, pam
-+, stdenv
-+}:
-+
-+buildGoModule rec {
-+  pname = "emptty";
-+  version = "0.9.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "tvrzna";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-iT7wdxHC+/3fvBbSrHHuqNYWiqwL48NYzFmtmgVaFik=";
-+  };
-+
-+  buildInputs = [ pam libX11 ];
-+
-+  vendorHash = "sha256-tviPb05puHvBdDkSsRrBExUVxQy+DzmkjB+W9W2CG4M=";
-+
-+  meta = with lib; {
-+    description = "Dead simple CLI Display Manager on TTY";
-+    homepage = "https://github.com/tvrzna/emptty";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ urandom ];
-+    # many undefined functions
-+    broken = stdenv.isDarwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e0250438fa03..370ed50be394 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28239,6 +28239,8 @@ with pkgs;
- 
-   inherit (gnome) empathy;
- 
-+  emptty = callPackage ../applications/display-managers/emptty {};
-+
-   endeavour = callPackage ../applications/office/endeavour { };
- 
-   enhanced-ctorrent = callPackage ../applications/networking/p2p/enhanced-ctorrent { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203180
+base-commit: 62e19542b6ef587f01be8ec90fe0ba4e3095c7c9
