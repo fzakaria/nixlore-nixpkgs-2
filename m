@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mgmt, nex: init at unstable
-Date: Sat, 26 Nov 2022 10:35:04 +0000
-Message-ID: <198963.c1328021866@nixpkgs.nixlore.dev>
-In-Reply-To: <198963@nixpkgs.nixlore.dev>
-References: <198963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfs3g: 2022.5.17 -> 2022.10.3
+Date: Sun, 27 Nov 2022 01:33:36 +0000
+Message-ID: <198862.c1328148594@nixpkgs.nixlore.dev>
+In-Reply-To: <198862@nixpkgs.nixlore.dev>
+References: <198862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198963#issuecomment-1328021866
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198862#issuecomment-1328148594
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1471
+Too big an update for 22.05 imo. We can patch: https://security-tracker.debian.org/tracker/CVE-2022-40284
