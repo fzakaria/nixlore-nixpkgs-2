@@ -1,51 +1,42 @@
-From: "Colin Arnott" <colin@urandom.co.uk>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] oh-my-posh: 12.17.2 -> 12.20.0
-Date: Sun, 27 Nov 2022 13:23:45 +0000
-Message-ID: <203258.patch.322b54035b37@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] netbird: 0.10.9 -> 0.11.1
+Date: Sun, 27 Nov 2022 13:23:46 +0000
+Message-ID: <203258.patch.9740919c9a8a@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/322b54035b37ac19b1c187742ebd76aa71791de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/9740919c9a8a1e0a5bff829bfec4b94f791b0991
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have also added myself as a review to help spread the load.
 ---
- pkgs/development/tools/oh-my-posh/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/netbird/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/oh-my-posh/default.nix b/pkgs/development/tools/oh-my-posh/default.nix
-index 858da93e96e6..92e1efefbc8d 100644
---- a/pkgs/development/tools/oh-my-posh/default.nix
-+++ b/pkgs/development/tools/oh-my-posh/default.nix
-@@ -2,16 +2,16 @@
- 
+diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+index 7cc169173004..7997962f3b97 100644
+--- a/pkgs/tools/networking/netbird/default.nix
++++ b/pkgs/tools/networking/netbird/default.nix
+@@ -14,16 +14,16 @@ let
+ in
  buildGoModule rec {
-   pname = "oh-my-posh";
--  version = "12.17.2";
-+  version = "12.20.0";
+   pname = "netbird";
+-  version = "0.10.9";
++  version = "0.11.1";
  
    src = fetchFromGitHub {
-     owner = "jandedobbeleer";
+     owner = "netbirdio";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-3/spbZhFa9IwScjJqdiwASiojXxuFLW+WXCteOAePOM=";
-+    hash = "sha256-nGhPfwZw73w0iJLdBiXjRQnKPnKIuk6K/5GFKeHlcVw=";
+-    sha256 = "sha256-i9vbzb/FKaT8Aqqqb8Nlb24Mdu8epPprOiGlt1ER39I=";
++    sha256 = "sha256-9dp/OMHIA1qYM4XLWOTPmlUm6+7EOE9PFsIa8IcZ/8M=";
    };
  
--  vendorSha256 = "sha256-OrtKFkWXqVoXKmN6BT8YbCNjR1gRTT4gPNwmirn7fjU=";
-+  vendorHash = "sha256-OrtKFkWXqVoXKmN6BT8YbCNjR1gRTT4gPNwmirn7fjU=";
+-  vendorSha256 = "sha256-c4LyIEyFNseFuHIGZanzIYSBkDtV0XtEvohAkRCBDbo=";
++  vendorSha256 = "sha256-TfHBvcG3e+yjifPVo0ZgcvLvD16fni4m71nCr4cCBD4=";
  
-   sourceRoot = "source/src";
+   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
  
-@@ -34,6 +34,6 @@ buildGoModule rec {
-     description = "A prompt theme engine for any shell";
-     homepage = "https://ohmyposh.dev";
-     license = licenses.mit;
--    maintainers = with maintainers; [ lucperkins ];
-+    maintainers = with maintainers; [ lucperkins urandom ];
-   };
- }
