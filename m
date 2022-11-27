@@ -1,41 +1,64 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_libappindicator:_remove_unnecessary_=3F_null_from_i?= =?utf-8?q?nputs,_remove_global=E2=80=A6?=
-Date: Sun, 27 Nov 2022 21:27:08 +0000
-Message-ID: <203347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libappindicator: remove unnecessary ? null from inputs, remove global with lib
+Date: Sun, 27 Nov 2022 21:27:09 +0000
+Message-ID: <203347.patch.fe9411fe9ba0@nixpkgs.nixlore.dev>
+In-Reply-To: <203347@nixpkgs.nixlore.dev>
+References: <203347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203347/commits/fe9411fe9ba084fab80d9459afcf5c09203832ae
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… with lib
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203347
-base-commit: cdad0ce127b0b32ae8c5c07233f44dd63a85661a
+ .../libraries/libappindicator/default.nix      | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/libappindicator/default.nix b/pkgs/development/libraries/libappindicator/default.nix
+index 8ca2acc11c71..9df992a5763d 100644
+--- a/pkgs/development/libraries/libappindicator/default.nix
++++ b/pkgs/development/libraries/libappindicator/default.nix
+@@ -2,17 +2,15 @@
+ 
+ { stdenv, fetchgit, lib
+ , pkg-config, autoreconfHook
+-, glib, dbus-glib, gtkVersion ? "3"
+-, gtk2 ? null, libindicator-gtk2 ? null, libdbusmenu-gtk2 ? null
+-, gtk3 ? null, libindicator-gtk3 ? null, libdbusmenu-gtk3 ? null
++, glib, dbus-glib
++, gtkVersion ? "3"
++, gtk2, libindicator-gtk2, libdbusmenu-gtk2
++, gtk3, libindicator-gtk3, libdbusmenu-gtk3
+ , gtk-doc, vala, gobject-introspection
+-, monoSupport ? false, mono ? null, gtk-sharp-2_0 ? null
++, monoSupport ? false, mono, gtk-sharp-2_0
+  }:
+ 
+-with lib;
+-
+-
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = let postfix = if gtkVersion == "2" && monoSupport then "sharp" else "gtk${gtkVersion}";
+           in "libappindicator-${postfix}";
+   version = "12.10.1+20.10.20200706.1";
+@@ -35,7 +33,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     glib dbus-glib
+   ] ++ (if gtkVersion == "2"
+-    then [ libindicator-gtk2 ] ++ optionals monoSupport [ mono gtk-sharp-2_0 ]
++    then [ libindicator-gtk2 ] ++ lib.optionals monoSupport [ mono gtk-sharp-2_0 ]
+     else [ libindicator-gtk3 ]);
+ 
+   preAutoreconf = ''
+@@ -56,7 +54,7 @@ stdenv.mkDerivation rec {
+     "localstatedir=\${TMPDIR}"
+   ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A library to allow applications to export a menu into the Unity Menu bar";
+     homepage = "https://launchpad.net/libappindicator";
+     license = with licenses; [ lgpl21 lgpl3 ];
