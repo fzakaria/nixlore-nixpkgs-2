@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] nixpacks: 0.14.0 -> 0.15.0
-Date: Sun, 27 Nov 2022 13:23:48 +0000
-Message-ID: <203258.patch.d51e1bcff3c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] moodle: reference nixos test in passthru.tests
+Date: Sun, 27 Nov 2022 13:23:49 +0000
+Message-ID: <203258.patch.aa1039507cad@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/d51e1bcff3c79a3279801d0b2aec48a0760d697d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/aa1039507cadce8b9cd1759cb2c56da20ce87883
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/nixpacks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/web-apps/moodle/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/nixpacks/default.nix b/pkgs/applications/virtualization/nixpacks/default.nix
-index 198a2a0b71a5..abb8770297e6 100644
---- a/pkgs/applications/virtualization/nixpacks/default.nix
-+++ b/pkgs/applications/virtualization/nixpacks/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
+index efaf274c0947..02bb13f5f7e3 100644
+--- a/pkgs/servers/web-apps/moodle/default.nix
++++ b/pkgs/servers/web-apps/moodle/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, writeText, plugins ? [ ] }:
++{ lib, stdenv, fetchurl, writeText, plugins ? [ ], nixosTests }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "nixpacks";
--  version = "0.14.0";
-+  version = "0.15.0";
+ let
+   version = "4.0.5";
+@@ -56,6 +56,10 @@ in stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
-   src = fetchFromGitHub {
-     owner = "railwayapp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-az4DllTkGP80Jf0NeaKrBI0zz56chPizJGu97cqXrJ4=";
-+    sha256 = "sha256-c1AqqbeBKXfXUKgalbo5OXc0oVyQyntqwmpB0AFlwRs=";
-   };
- 
--  cargoSha256 = "sha256-ghbJBhoU41yJ3qZBaKzEybNuCLdSqoL30+1h9d56b4A=";
-+  cargoSha256 = "sha256-SybFjc1oyfJpen+KH2xj/u3i1S5SLiprwkUPp9IpMfc=";
- 
-   # skip test due FHS dependency
-   doCheck = false;
++  passthru.tests = {
++    inherit (nixosTests) moodle;
++  };
++
+   meta = with lib; {
+     description =
+       "Free and open-source learning management system (LMS) written in PHP";
