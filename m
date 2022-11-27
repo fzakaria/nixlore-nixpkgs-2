@@ -1,17 +1,29 @@
-From: "alexbakker" <alexbakker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Since systemd-251.3 mdadm doesn't start at boot time
-Date: Sun, 27 Nov 2022 16:27:26 +0000
-Message-ID: <196800.c1328285221@nixpkgs.nixlore.dev>
-In-Reply-To: <196800@nixpkgs.nixlore.dev>
-References: <196800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mari0: use copyDesktopItems
+Date: Sun, 27 Nov 2022 23:14:04 +0000
+Message-ID: <196969.rc1033027532@nixpkgs.nixlore.dev>
+In-Reply-To: <196969.patch.b95d3db40c55@nixpkgs.nixlore.dev>
+References: <196969@nixpkgs.nixlore.dev> <196969.patch.b95d3db40c55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196800#issuecomment-1328285221
-X-GitHub-Login: alexbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196969#discussion_r1033027532
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing this as well after updating to the 22.11 beta. Your setup appears to be very similar to mine, with the main difference being that I don't use LVM. Did you ever figure out a workaround for this by any chance?
+> diff --git a/pkgs/games/mari0/default.nix b/pkgs/games/mari0/default.nix
+> @@ -1,41 +1,36 @@
+> [...]
+>      zip -9 -r ${pname}.love ./*
+> -    mv ${pname}.love $out/share/games/lovegames/${pname}.love
+> -    makeWrapper ${love_11}/bin/love $out/bin/${pname} --add-flags $out/share/games/lovegames/${pname}.love
+> -    ln -s ${desktopItem}/share/applications/* $out/share/applications/
+> -    chmod +x $out/bin/${pname}
+> +    install -Dm444 -t $out/share/games/lovegames/ ${pname}.love
+> +    makeWrapper ${love}/bin/love $out/bin/${pname} \
+> +                --add-flags $out/share/games/lovegames/${pname}.love
 
-(And if not, would this qualify as a release blocker? I imagine anyone using a combination of LUKS and RAID is going to get bitten by this)
+```suggestion
+      --add-flags $out/share/games/lovegames/${pname}.love
+```
