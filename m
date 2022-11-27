@@ -1,39 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.jsonschema: 4.16.0 -> 4.17.0
-Date: Sun, 27 Nov 2022 16:58:56 +0000
-Message-ID: <203291.patch.48f69ab38dfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] synth: apply patch to fix on rust 1.65
+Date: Sun, 27 Nov 2022 16:58:57 +0000
+Message-ID: <203291.patch.a30aa05f5605@nixpkgs.nixlore.dev>
 In-Reply-To: <203291@nixpkgs.nixlore.dev>
 References: <203291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/48f69ab38dfd142af8dc3b4bb98768548dcac002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/a30aa05f56052bb84d448426dc8e23ab1ccd7102
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsonschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/synth/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
-index 536389fb3b10..69dba8bd472e 100644
---- a/pkgs/development/python-modules/jsonschema/default.nix
-+++ b/pkgs/development/python-modules/jsonschema/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/tools/misc/synth/default.nix b/pkgs/tools/misc/synth/default.nix
+index 8be135c59d28..a0d0d509f6bb 100644
+--- a/pkgs/tools/misc/synth/default.nix
++++ b/pkgs/tools/misc/synth/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, fetchpatch
+ , stdenv
+ , AppKit
+ , Security
+@@ -19,6 +20,15 @@ rustPlatform.buildRustPackage rec {
  
- buildPythonPackage rec {
-   pname = "jsonschema";
--  version = "4.16.0";
-+  version = "4.17.0";
-   format = "pyproject";
+   cargoSha256 = "sha256-COy8szsYKEzjtRBH8063ug5BkMv3qpc3i2RNb+n4I04=";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-FlBZ8Hbv9pcbrlt0L8App7TvP5vPBMFOR3anYF3hSyM=";
-+    sha256 = "sha256-W/zyvKFqCHreF+ArKC00r3zNdJ73YkHn+b18DLipQk0=";
-   };
- 
-   postPatch = ''
++  patches = [
++    # https://github.com/shuttle-hq/synth/pull/391
++    (fetchpatch {
++      name = "fix-for-rust-1.65.patch";
++      url = "https://github.com/shuttle-hq/synth/commit/c69b9b5c72441a51d09fc977de16b09a60eeecd3.patch";
++      hash = "sha256-uRCf+rEYTRgYPyrAbcXNEwpB92tzN8oYgv+/TyJaoHo=";
++    })
++  ];
++
+   buildInputs = lib.optionals stdenv.isDarwin [
+     AppKit
+     Security
