@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runitor: 1.0.0 -> 1.1.1
-Date: Sun, 27 Nov 2022 02:27:12 +0000
-Message-ID: <203177.patch.e5836fa254cf@nixpkgs.nixlore.dev>
-In-Reply-To: <203177@nixpkgs.nixlore.dev>
-References: <203177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] lvtk: build using python3
+Date: Sun, 27 Nov 2022 02:31:28 +0000
+Message-ID: <203159.c1328156688@nixpkgs.nixlore.dev>
+In-Reply-To: <203159@nixpkgs.nixlore.dev>
+References: <203159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203177/commits/e5836fa254cf07ff5cb6a9b34c233b32b21dc808
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203159#issuecomment-1328156688
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/runitor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 203159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/system/runitor/default.nix b/pkgs/tools/system/runitor/default.nix
-index 6af7e76dfd2a..3cb12bd64524 100644
---- a/pkgs/tools/system/runitor/default.nix
-+++ b/pkgs/tools/system/runitor/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "runitor";
--  version = "1.0.0";
-+  version = "1.1.1";
-   vendorSha256 = null;
- 
-   src = fetchFromGitHub {
-     owner = "bdd";
-     repo = "runitor";
-     rev = "v${version}";
--    sha256 = "sha256-6+U6Mh1XMdGaAmOrqUlVBX9d/GfOgXE22GwcLl0EfIU=";
-+    sha256 = "sha256-Vm982XbbFuwCNBkGWKoPdvOFoQEq4mVCPj4nXHEFnZ8=";
-   };
- 
-   ldflags = [
+  3 packages built:
+
+- ams-lv2
+- fmsynth
+- lvtk
