@@ -1,25 +1,22 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-hack: 0.5.22 -> 0.5.23
-Date: Sun, 27 Nov 2022 19:50:27 +0000
-Message-ID: <203282.r1195047482@nixpkgs.nixlore.dev>
-In-Reply-To: <203282@nixpkgs.nixlore.dev>
-References: <203282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: fix build on aarch64-linux
+Date: Sun, 27 Nov 2022 19:50:34 +0000
+Message-ID: <203267.rc1033000607@nixpkgs.nixlore.dev>
+In-Reply-To: <203267.rc1032993842@nixpkgs.nixlore.dev>
+References: <203267@nixpkgs.nixlore.dev> <203267.rc1032993842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203282#pullrequestreview-1195047482
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203267#discussion_r1033000607
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36275,6 +36275,7 @@ with pkgs;
+>    root = callPackage ../applications/science/misc/root {
+>      python = python3;
+>      inherit (darwin.apple_sdk.frameworks) Cocoa CoreSymbolication OpenGL;
+> +    stdenv = if stdenv.isLinux then gcc11Stdenv else stdenv;
 
-Result of `nixpkgs-review pr 203282` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cargo-hack
-
-`cargo hack build --no-dev-deps --clean-per-run` works
-
-Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
+Okay, but what happens if x86 stdenv switches to gcc12, but aarch64 doesn't?
