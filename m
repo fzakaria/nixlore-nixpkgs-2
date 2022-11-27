@@ -1,21 +1,20 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install pkgs.plasma5Packages.kdeGear
-Date: Sun, 27 Nov 2022 19:12:04 +0000
-Message-ID: <203270.c1328319624@nixpkgs.nixlore.dev>
-In-Reply-To: <203270@nixpkgs.nixlore.dev>
-References: <203270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] pyTelegramBotAPI: fix build
+Date: Sun, 27 Nov 2022 19:13:49 +0000
+Message-ID: <203326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203270#issuecomment-1328319624
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203326
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, `pkgs.plasma5Packages.kdeGear` is not a package, but an attrSet of derivations (and the the override function).
+Bot-based backport to `release-22.11`, triggered by a label in #203284.
 
-The following should do:
-```
-environment.systemPackages = with pkgs; [ firefox emacs sl ] 
-    ++ (with lib; filter isDerivation (attrValues pkgs.plasma5Packages.kdeGear));
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203326
+base-commit: bd25762cbcab83307617f0c9fc853e5b4dfae7f6
