@@ -1,37 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linx-server: init at unstable-2021-12-24
-Date: Sun, 27 Nov 2022 10:34:23 +0000
-Message-ID: <202978.c1328216856@nixpkgs.nixlore.dev>
-In-Reply-To: <202978@nixpkgs.nixlore.dev>
-References: <202978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] terraform-providers: various
+Date: Sun, 27 Nov 2022 10:53:42 +0000
+Message-ID: <203000.rc1032908600@nixpkgs.nixlore.dev>
+In-Reply-To: <203000.patch.ef108aa7c3d3@nixpkgs.nixlore.dev>
+References: <203000@nixpkgs.nixlore.dev> <203000.patch.ef108aa7c3d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202978#issuecomment-1328216856
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203000#discussion_r1032908600
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+> @@ -87,17 +87,24 @@ let
+> [...]
+>      let
+>        archived = name: date: throw "the ${name} terraform provider has been archived by upstream on ${date}";
+> +      license = name: date: throw "the ${name} terraform provider removed from nixpkgs on ${date} because of unclear licensing";
+>        removed = name: date: throw "the ${name} terraform provider removed from nixpkgs on ${date}";
+>      in
+>      lib.optionalAttrs config.allowAliases {
+>        b2 = removed "b2" "2022/06";
+> +      checkly = license "checkly" "2022/11";
 
-Result of `nixpkgs-review pr 202978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build and are new build failure:
-
-- linx-server: log was empty
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-linx-server:
-
-warning: unclear-gpl
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/servers/web-apps/linx-server/default.nix:27:5:
-```
-   |
-27 |     license = licenses.gpl3;
-   |     ^
-```
-See: https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md
+I wonder what it need for github to pickup the license correctly: https://github.com/checkly/terraform-provider-checkly/blob/main/LICENSE
