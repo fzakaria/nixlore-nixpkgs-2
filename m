@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freenet: build01480 -> build01494
-Date: Sun, 27 Nov 2022 23:15:54 +0000
-Message-ID: <200101.rc1033027832@nixpkgs.nixlore.dev>
-In-Reply-To: <200101.patch.d190c70591b8@nixpkgs.nixlore.dev>
-References: <200101@nixpkgs.nixlore.dev> <200101.patch.d190c70591b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamtinkerlaunch: init at 11.11
+Date: Sun, 27 Nov 2022 23:43:12 +0000
+Message-ID: <200157.c1328371082@nixpkgs.nixlore.dev>
+In-Reply-To: <200157@nixpkgs.nixlore.dev>
+References: <200157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200101#discussion_r1033027832
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200157#issuecomment-1328371082
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/freenet/default.nix b/pkgs/applications/networking/p2p/freenet/default.nix
-> @@ -1,72 +1,64 @@
-> -{ lib, stdenv, fetchurl, fetchFromGitHub, ant, jdk, bash, coreutils, substituteAll }:
-> +{ lib, stdenv, fetchurl, jdk, bash, coreutils, substituteAll }:
->  
->  let
-> +  version = "build01494";
+ok, so this just looks like a bash behaviour, see [upstream docs](https://www.gnu.org/software/bash/manual/html_node/Special-Parameters.html#index-0), you cannot lie about argv0; as such, I will patch the script to hardcode the binary name
 
-We should maybe strip the build prefix
+EDIT: this is a documented bug in makeWrapper: #150841
