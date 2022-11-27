@@ -1,51 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] lvtk: build using python3
-Date: Sun, 27 Nov 2022 13:23:38 +0000
-Message-ID: <203258.patch.65ce96369052@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] swtpm: 0.7.3 -> 0.8.0
+Date: Sun, 27 Nov 2022 13:23:39 +0000
+Message-ID: <203258.patch.e65fec6f05f9@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/65ce96369052a3888f84ef5a12025622819850df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/e65fec6f05f9035c1181cd12129bc6b322527327
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/audio/lvtk/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/tools/security/swtpm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/audio/lvtk/default.nix b/pkgs/development/libraries/audio/lvtk/default.nix
-index 414634f07070..9822640f8d67 100644
---- a/pkgs/development/libraries/audio/lvtk/default.nix
-+++ b/pkgs/development/libraries/audio/lvtk/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, boost, gtkmm2, lv2, pkg-config, python2, wafHook }:
-+{ lib, stdenv, fetchFromGitHub, boost, gtkmm2, lv2, pkg-config, python3, wafHook }:
+diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
+index 5d20b65d5914..635fccc00632 100644
+--- a/pkgs/tools/security/swtpm/default.nix
++++ b/pkgs/tools/security/swtpm/default.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "lvtk";
-@@ -11,14 +11,20 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-6IoyhBig3Nvc4Y8F0w8b1up6sn8O2RmoUVaBQ//+Aaw=";
+   pname = "swtpm";
+-  version = "0.7.3";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stefanberger";
+     repo = "swtpm";
+     rev = "v${version}";
+-    sha256 = "sha256-YaNQgxk0uT8FLUIxF80jpgO/L9ygGRHaABEcs5ukq5E=";
++    sha256 = "sha256-O+sHkmQ47FbqsgWpaqAc/j2AJ5xzsvpBj/p0Zea1nSI=";
    };
  
--  nativeBuildInputs = [ pkg-config python2 wafHook ];
-+  nativeBuildInputs = [ pkg-config python3 wafHook ];
-   buildInputs = [ boost gtkmm2 lv2 ];
- 
-   enableParallelBuilding = true;
- 
--  # Fix including the boost libraries during linking
-   postPatch = ''
-+    # Fix including the boost libraries during linking
-     sed -i '/target[ ]*= "ttl2c"/ ilib=["boost_system"],' tools/wscript_build
-+
-+    # don't use bundled waf
-+    rm waf
-+
-+    # remove (useless) python2 based print
-+    sed -e '/print/d' -i wscript
-   '';
- 
-   wafConfigureFlags = [
+   nativeBuildInputs = [
