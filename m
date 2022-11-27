@@ -1,39 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python310Packages.pybind11: 2.10.0 -> 2.10.1
-Date: Sun, 27 Nov 2022 16:57:39 +0000
-Message-ID: <203291.patch.3f623f2b19c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.wrapt: 1.13.3 -> 1.14.1
+Date: Sun, 27 Nov 2022 16:57:40 +0000
+Message-ID: <203291.patch.6bf318171bce@nixpkgs.nixlore.dev>
 In-Reply-To: <203291@nixpkgs.nixlore.dev>
 References: <203291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/3f623f2b19c52fd639f3e4457cd2252ce64f446a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/6bf318171bcea970cbc9d2ef9033b03298c18073
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pybind/pybind11/releases/tag/v2.10.1
 ---
- pkgs/development/python-modules/pybind11/default.nix | 4 ++--
+ pkgs/development/python-modules/wrapt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index e97db8beefe0..c962e2897421 100644
---- a/pkgs/development/python-modules/pybind11/default.nix
-+++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/development/python-modules/wrapt/default.nix b/pkgs/development/python-modules/wrapt/default.nix
+index b53c52d6098a..8074cf940c9b 100644
+--- a/pkgs/development/python-modules/wrapt/default.nix
++++ b/pkgs/development/python-modules/wrapt/default.nix
+@@ -6,14 +6,14 @@
  
  buildPythonPackage rec {
-   pname = "pybind11";
--  version = "2.10.0";
-+  version = "2.10.1";
+   pname = "wrapt";
+-  version = "1.13.3";
++  version = "1.14.1";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "pybind";
+     owner = "GrahamDumpleton";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-/X8DZPFsNrKGbhjZ1GFOj17/NU6p4R+saCW3pLKVNeA=";
-+    hash = "sha256-9NS0/fLW2zEmEXhI9GfNN3C/CeI5xibFHwMoUebI90U=";
+     rev = version;
+-    hash = "sha256-kq3Ujkn4HzonzjuQfVnPNnQV+2Rnbr3ZfYmrnY3upxU=";
++    hash = "sha256-nXwDuNo4yZxgjnkus9bVwIZltPaSH93D+PcZMGT2nGM=";
    };
  
-   postPatch = ''
+   checkInputs = [
