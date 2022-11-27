@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gremlin: use openjdk17
-Date: Sun, 27 Nov 2022 09:02:41 +0000
-Message-ID: <202903.c1328200547@nixpkgs.nixlore.dev>
-In-Reply-To: <202903@nixpkgs.nixlore.dev>
-References: <202903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] honk: init at 0.9.8
+Date: Sun, 27 Nov 2022 09:08:30 +0000
+Message-ID: <202698.c1328201732@nixpkgs.nixlore.dev>
+In-Reply-To: <202698@nixpkgs.nixlore.dev>
+References: <202698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202903#issuecomment-1328200547
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202698#issuecomment-1328201732
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, that's a bit unfortunate since python2.7 is only used at build time :(
+You should replace it with $out/share/honk.
