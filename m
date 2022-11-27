@@ -1,41 +1,38 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "alyaeanyx" <alyaeanyx@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xournalpp: 1.1.2 -> 1.1.3
-Date: Sun, 27 Nov 2022 20:47:12 +0000
-Message-ID: <203336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xournalpp: 1.1.2 -> 1.1.3
+Date: Sun, 27 Nov 2022 20:47:13 +0000
+Message-ID: <203336.patch.4d40b87e35a6@nixpkgs.nixlore.dev>
+In-Reply-To: <203336@nixpkgs.nixlore.dev>
+References: <203336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203336/commits/4d40b87e35a6511b8870e819e1bff1eff41bb5c8
 X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/xournalpp/xournalpp/releases/tag/v1.1.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203336
-base-commit: e78bdee4aafb29e638cc62618ec97f756fe35677
+ pkgs/applications/graphics/xournalpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
+index ce262d73be43..b36ac5968b38 100644
+--- a/pkgs/applications/graphics/xournalpp/default.nix
++++ b/pkgs/applications/graphics/xournalpp/default.nix
+@@ -23,13 +23,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xournalpp";
+-  version = "1.1.2";
++  version = "1.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "xournalpp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-E/7S4JGLXR8u9fE8bTVPFb6XVKOC/BHnQwLhr7N2A48=";
++    sha256 = "sha256-Hn7IDnbrmK3V+iz8UqdmHRV2TS4MwYSgYtnH6igbGJ8=";
+   };
+ 
+   nativeBuildInputs = [ cmake gettext pkg-config wrapGAppsHook ];
