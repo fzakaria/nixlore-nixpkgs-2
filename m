@@ -1,41 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Icy-Thought" <icy-thought@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] lxpanel: don't use alias libwnck3
-Date: Sun, 27 Nov 2022 13:23:32 +0000
-Message-ID: <203258.patch.fca2cab823b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] picom: 10 -> 10.1
+Date: Sun, 27 Nov 2022 13:23:33 +0000
+Message-ID: <203258.patch.a8ee73099417@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/fca2cab823b59a195e0483cd8373cf9e2d9024a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/a8ee730994178a44ea127e50fa74975ec6a795fa
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxde/core/lxpanel/default.nix | 4 ++--
+ pkgs/applications/window-managers/picom/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxde/core/lxpanel/default.nix b/pkgs/desktops/lxde/core/lxpanel/default.nix
-index 214c2b14dd2c..3fc8f0b06cd8 100644
---- a/pkgs/desktops/lxde/core/lxpanel/default.nix
-+++ b/pkgs/desktops/lxde/core/lxpanel/default.nix
-@@ -12,8 +12,8 @@
- , gtk3
- , libX11
- , libfm
-+, libwnck
- , libwnck2
--, libwnck3
- , libXmu
- , libXpm
- , cairo
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     (if withGtk3 then gtk3 else gtk2)
-     libX11
-     (libfm.override { inherit withGtk3; })
--    (if withGtk3 then libwnck3 else libwnck2)
-+    (if withGtk3 then libwnck else libwnck2)
-     libXmu
-     libXpm
-     cairo
+diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
+index 86329782255d..384b806ce2f7 100644
+--- a/pkgs/applications/window-managers/picom/default.nix
++++ b/pkgs/applications/window-managers/picom/default.nix
+@@ -32,13 +32,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "picom";
+-  version = "10";
++  version = "10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "yshui";
+     repo = "picom";
+     rev = "v${version}";
+-    sha256 = "sha256-ACQBgAYtJ4OOQIismNYJB3z426GmlyUtXXbH06eRsgg=";
++    hash = "sha256-EYNLLAz7CkbVGv2XMT+73RR58HzxG+Gy7b5x1qahAgo=";
+     fetchSubmodules = true;
+   };
+ 
