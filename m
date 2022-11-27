@@ -1,15 +1,15 @@
-From: "hbjydev" <hbjydev@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slidev: Presentation Slides for Developers
-Date: Sun, 27 Nov 2022 14:49:03 +0000
-Message-ID: <198297.c1328262423@nixpkgs.nixlore.dev>
-In-Reply-To: <198297@nixpkgs.nixlore.dev>
-References: <198297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add proxyCache options
+Date: Sun, 27 Nov 2022 14:51:10 +0000
+Message-ID: <198314.merged.1669560670@nixpkgs.nixlore.dev>
+In-Reply-To: <198314@nixpkgs.nixlore.dev>
+References: <198314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198297#issuecomment-1328262423
-X-GitHub-Login: hbjydev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198314
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although @aarmn I think it should be under nodePackages, because there are already plenty of tools in there, like `tailwindcss` and a lot of the JS-based LSP servers
+Merged into master as df85dda331359fa8d8dd824195c48ac7432e24dd.
