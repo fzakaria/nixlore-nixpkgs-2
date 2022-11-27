@@ -1,73 +1,27 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cypherpunkpay: fix the package
-Date: Sun, 27 Nov 2022 21:10:40 +0000
-Message-ID: <203341.patch.a5039f795208@nixpkgs.nixlore.dev>
-In-Reply-To: <203341@nixpkgs.nixlore.dev>
-References: <203341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocprofiler: init at 5.3.3
+Date: Sun, 27 Nov 2022 21:14:23 +0000
+Message-ID: <203226.rc1033010513@nixpkgs.nixlore.dev>
+In-Reply-To: <203226.patch.182c27e02f00@nixpkgs.nixlore.dev>
+References: <203226@nixpkgs.nixlore.dev> <203226.patch.182c27e02f00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203341/commits/a5039f7952087913b8e66be61813a5ef955cf499
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203226#discussion_r1033010513
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By (1) relaxing dependencies, (2) updating disabled test paths, and (3)
-adding new tests that must be disabled.
----
- .../python-modules/cypherpunkpay/default.nix  | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/development/libraries/hsa-amd-aqlprofile/default.nix b/pkgs/development/libraries/hsa-amd-aqlprofile/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  rocmVersion = "5.3.3";
+> +  modVersion = with lib.strings; concatStrings (intersperse "0" (splitString "." finalAttrs.rocmVersion));
+> +  magicVersion = "99";
+> +  ubuntuVersion = "22.04";
+> +  version = finalAttrs.rocmVersion;
+> +
+> +  src = fetchurl {
+> +    url = "https://repo.radeon.com/rocm/apt/${finalAttrs.rocmVersion}/pool/main/h/${finalAttrs.pname}/${finalAttrs.pname}_1.0.0.${finalAttrs.modVersion}-${finalAttrs.magicVersion}~${finalAttrs.ubuntuVersion}_amd64.deb";
 
-diff --git a/pkgs/development/python-modules/cypherpunkpay/default.nix b/pkgs/development/python-modules/cypherpunkpay/default.nix
-index 8ef0f4cac78c..db95ee9e62a9 100644
---- a/pkgs/development/python-modules/cypherpunkpay/default.nix
-+++ b/pkgs/development/python-modules/cypherpunkpay/default.nix
-@@ -36,7 +36,9 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace 'monero = "^0.99"' 'monero = ">=0.99"' \
-+      --replace "bitstring = '^3.1.9'" "bitstring = '>=3.1.9'" \
-+      --replace 'cffi = "1.15.0"' 'cffi = ">=1.15.0"' \
-+      --replace 'ecdsa = "^0.17.0"' 'ecdsa = ">=0.17.0"' \
-       --replace 'pypng = "^0.0.20"' 'pypng = ">=0.0.20"' \
-       --replace 'tzlocal = "2.1"' 'tzlocal = ">=2.1"'
-   '';
-@@ -70,22 +72,26 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [
-     # performance test
--    "test/unit/tools/pbkdf2_test.py"
-+    "tests/unit/tools/pbkdf2_test.py"
-     # tests require network connection
--    "test/network/explorers/bitcoin"
--    "test/network/net/http_client"
--    "test/network/prices"
-+    "tests/network/explorers/bitcoin"
-+    "tests/network/monero/monero_address_transactions_db_test.py"
-+    "tests/network/net/http_client"
-+    "tests/network/prices"
-     # tests require bitcoind running
--    "test/network/full_node_clients"
-+    "tests/network/full_node_clients"
-     # tests require lnd running
--    "test/network/ln"
-+    "tests/network/ln"
-     # tests require tor running
--    "test/network/net/tor_client"
-+    "tests/network/monero/monero_test.py"
-+    "tests/network/net/tor_client"
-+    "tests/network/usecases/calc_monero_address_credits_uc_test.py"
-+    "tests/network/usecases/fetch_monero_txs_from_open_node_uc_test.py"
-     # tests require the full environment running
--    "test/acceptance/views"
--    "test/acceptance/views_admin"
--    "test/acceptance/views_donations"
--    "test/acceptance/views_dummystore"
-+    "tests/acceptance/views"
-+    "tests/acceptance/views_admin"
-+    "tests/acceptance/views_donations"
-+    "tests/acceptance/views_dummystore"
-   ];
- 
-   meta = with lib; {
+Would recommend to use a with finalAttrs for this one line to reduce code duplication
