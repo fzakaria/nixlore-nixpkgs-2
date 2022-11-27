@@ -1,26 +1,26 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bazel_4: only use python3
-Date: Sun, 27 Nov 2022 17:57:52 +0000
-Message-ID: <203306.patch.227d4fb65a52@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bazel_5: only use python3
+Date: Sun, 27 Nov 2022 17:57:53 +0000
+Message-ID: <203306.patch.e8b077d14fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <203306@nixpkgs.nixlore.dev>
 References: <203306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203306/commits/227d4fb65a526af40478adf0f2a2a8e51ea86808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203306/commits/e8b077d14fc4d327be50c5b507ae139ae999fdbf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c0143fbd4f90bf8b19b8d74d66e154d422a66804)
+(cherry picked from commit 6c251ae60b13243423a48bfae4100546cdd27e29)
 ---
- .../build-managers/bazel/bazel_4/default.nix    | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ .../build-managers/bazel/bazel_5/default.nix  | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-index 99897364e6af..24580faa20ff 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+index 491a02d74d0d..7b2bef113b33 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
 @@ -7,7 +7,7 @@
  , lr, xe, zip, unzip, bash, writeCBin, coreutils
  , which, gawk, gnused, gnutar, gnugrep, gzip, findutils
@@ -28,9 +28,9 @@ index 99897364e6af..24580faa20ff 100644
 -, python27, python3, writeScript
 +, python3, writeScript
  # Apple dependencies
- , cctools, libcxx, CoreFoundation, CoreServices, Foundation
+ , cctools, libcxx, sigtool, CoreFoundation, CoreServices, Foundation
  # Allow to independently override the jdks used to build and run respectively
-@@ -102,10 +102,6 @@ let
+@@ -100,10 +100,6 @@ let
      #            "@bison//:bin/bison",
      #        ],
      #     )
@@ -41,7 +41,7 @@ index 99897364e6af..24580faa20ff 100644
      [
        bash
        coreutils
-@@ -116,7 +112,6 @@ let
+@@ -114,7 +110,6 @@ let
        gnused
        gnutar
        gzip
@@ -49,7 +49,7 @@ index 99897364e6af..24580faa20ff 100644
        python3
        unzip
        which
-@@ -432,11 +427,9 @@ stdenv.mkDerivation rec {
+@@ -393,11 +388,9 @@ stdenv.mkDerivation rec {
  
      genericPatches = ''
        # Substitute j2objc and objc wrapper's python shebang to plain python path.
@@ -64,7 +64,7 @@ index 99897364e6af..24580faa20ff 100644
  
        # md5sum is part of coreutils
        sed -i 's|/sbin/md5|md5sum|g' \
-@@ -450,8 +443,6 @@ stdenv.mkDerivation rec {
+@@ -414,8 +407,6 @@ stdenv.mkDerivation rec {
        grep -rlZ /bin/ src/main/java/com/google/devtools | while IFS="" read -r -d "" path; do
          # If you add more replacements here, you must change the grep above!
          # Only files containing /bin are taken into account.
@@ -73,3 +73,12 @@ index 99897364e6af..24580faa20ff 100644
          substituteInPlace "$path" \
            --replace /bin/bash ${bash}/bin/bash \
            --replace "/usr/bin/env bash" ${bash}/bin/bash \
+@@ -426,7 +417,7 @@ stdenv.mkDerivation rec {
+ 
+       grep -rlZ /bin/ tools/python | while IFS="" read -r -d "" path; do
+         substituteInPlace "$path" \
+-          --replace "/usr/bin/env python2" ${python27}/bin/python \
++          --replace "/usr/bin/env python2" ${python3.interpreter} \
+           --replace "/usr/bin/env python3" ${python3}/bin/python \
+           --replace /usr/bin/env ${coreutils}/bin/env
+       done
