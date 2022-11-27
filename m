@@ -1,60 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python310Packages.bitstring: 3.1.9 -> 4.0.1
-Date: Sun, 27 Nov 2022 18:18:49 +0000
-Message-ID: <203309.c1328310217@nixpkgs.nixlore.dev>
+Date: Sun, 27 Nov 2022 18:20:19 +0000
+Message-ID: <203309.c1328310515@nixpkgs.nixlore.dev>
 In-Reply-To: <203309@nixpkgs.nixlore.dev>
 References: <203309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203309#issuecomment-1328310217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203309#issuecomment-1328310515
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 203309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages failed to build:
-
-- electrum-grs
-- esphome
-- esptool
-- pynitrokey
-- python310Packages.angrop
-- python310Packages.cypherpunkpay
-- python310Packages.spsdk
-- python39Packages.angrop
-- python39Packages.cypherpunkpay
-- python39Packages.spsdk
-
-  29 packages built:
-
-- cantoolz
-- chia
-- electrum
-- electrum-ltc
-- home-assistant-component-tests.lifx
-- opsdroid
-- python310Packages.ailment
-- python310Packages.aiolifx
-- python310Packages.aiolifx-connection
-- python310Packages.aiolifx-effects
-- python310Packages.aiolifx-themes
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.bitstring
-- python310Packages.cle
-- python310Packages.pysml
-- python310Packages.pyvex
-- python39Packages.ailment
-- python39Packages.aiolifx
-- python39Packages.aiolifx-connection
-- python39Packages.aiolifx-effects
-- python39Packages.aiolifx-themes
-- python39Packages.angr
-- python39Packages.angrcli
-- python39Packages.bitstring
-- python39Packages.cle
-- python39Packages.pysml
-- python39Packages.pyvex
-- resp-app
+Some packages fail to build because they specify bitstring<=3.1. Upstream (bitstring) says 3.1.x is still supported, should we keep it as well?
