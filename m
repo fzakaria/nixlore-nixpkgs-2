@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] pkgsMusl.spice-gtk: fix build
-Date: Sun, 27 Nov 2022 18:31:09 +0000
-Message-ID: <203318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.spice-gtk: fix build
+Date: Sun, 27 Nov 2022 18:31:10 +0000
+Message-ID: <203318.patch.f5a4927cade4@nixpkgs.nixlore.dev>
+In-Reply-To: <203318@nixpkgs.nixlore.dev>
+References: <203318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203318/commits/f5a4927cade4b0caca6337a0ba65a9be555ca67a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #203254.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit c204574575dd786276f1a265af88dff164227c3b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203318
-base-commit: 6e40924b360a87f17aeba395f1093a94b3ede6ed
+ pkgs/development/libraries/spice-gtk/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
+index 2564162c3bf1..cb5065144c37 100644
+--- a/pkgs/development/libraries/spice-gtk/default.nix
++++ b/pkgs/development/libraries/spice-gtk/default.nix
+@@ -137,6 +137,8 @@ stdenv.mkDerivation rec {
+     "-Dpolkit=disabled"
+   ] ++ lib.optionals (!stdenv.isLinux) [
+     "-Dlibcap-ng=disabled"
++  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
++    "-Dcoroutine=gthread" # Fixes "Function missing:makecontext"
+   ];
+ 
+   meta = with lib; {
