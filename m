@@ -1,17 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: unbreak selected packages
-Date: Sun, 27 Nov 2022 23:23:05 +0000
-Message-ID: <203327.c1328367137@nixpkgs.nixlore.dev>
-In-Reply-To: <203327@nixpkgs.nixlore.dev>
-References: <203327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.coc-ltex: add to vim plugins
+Date: Sun, 27 Nov 2022 23:24:46 +0000
+Message-ID: <203277.r1195073565@nixpkgs.nixlore.dev>
+In-Reply-To: <203277@nixpkgs.nixlore.dev>
+References: <203277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203327#issuecomment-1328367137
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203277#pullrequestreview-1195073565
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I think traditionally our bar for jailbreaks in configuration-common is a link to an upstream issue or PR regarding those wrong bounds.
+Approved.
 
-I agree with this in general, but right now we have so many things that are broken.  I'd be worried how long it would end up taking to get `haskell-updates` merged in if we had to upstream all of our `dontCheck` and `doJailbreak` changes.  (Although once we get `haskell-updates` basically in a working state this round, I think we should go back to trying to at least report things upstream.)
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
