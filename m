@@ -1,41 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] home-assistant.python.pkgs.arcam-fmj: fix tests
-Date: Sun, 27 Nov 2022 13:23:55 +0000
-Message-ID: <203258.patch.a5e20cad206c@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] simdjson: 3.0.0 -> 3.0.1
+Date: Sun, 27 Nov 2022 13:23:56 +0000
+Message-ID: <203258.patch.eec8ac478baa@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/a5e20cad206c17371ef15cf511fae8c1b902fac2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/eec8ac478baadb7106459f7c18bf141c747f4a09
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable the ones that are incompatible with home-assistant's version of
-pytest-aiohttp.
 ---
- pkgs/servers/home-assistant/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/libraries/simdjson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 6e8dbf7e7dbd..299be96bae04 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -41,6 +41,16 @@ let
-         };
-       });
+diff --git a/pkgs/development/libraries/simdjson/default.nix b/pkgs/development/libraries/simdjson/default.nix
+index 5a4e82d815fc..215b1ebc4f01 100644
+--- a/pkgs/development/libraries/simdjson/default.nix
++++ b/pkgs/development/libraries/simdjson/default.nix
+@@ -2,13 +2,13 @@
  
-+      arcam-fmj = super.arcam-fmj.overridePythonAttrs (old: rec {
-+        disabledTestPaths = [
-+          # incompatible with pytest-aiohttp 0.3.0
-+          # see https://github.com/elupus/arcam_fmj/pull/12
-+          "tests/test_fake.py"
-+          "tests/test_standard.py"
-+          "tests/test_utils.py"
-+        ];
-+      });
-+
-       backoff = super.backoff.overridePythonAttrs (oldAttrs: rec {
-         version = "1.11.1";
-         src = fetchFromGitHub {
+ stdenv.mkDerivation rec {
+   pname = "simdjson";
+-  version = "3.0.0";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "simdjson";
+     repo = "simdjson";
+     rev = "v${version}";
+-    sha256 = "sha256-Ub0gHxnc4ljVqbAWuFJYBuhA4FjX4ypg1gaPXUrcWkE=";
++    sha256 = "sha256-e5u9+H4rILIDpnZxzVV9wbjhR9tRqnf11i2Kn39DTzo=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
