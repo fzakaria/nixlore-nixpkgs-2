@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: reference nixos test in passthru.tests
-Date: Sun, 27 Nov 2022 04:49:29 +0000
-Message-ID: <203162.merged.1669524569@nixpkgs.nixlore.dev>
-In-Reply-To: <203162@nixpkgs.nixlore.dev>
-References: <203162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] moodle: reference nixos test in passthru.tests
+Date: Sun, 27 Nov 2022 04:56:17 +0000
+Message-ID: <203190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203162
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203190
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11edd8f1fca1bd8a6253d470dc739180f728e4e5.
+Bot-based backport to `release-22.11`, triggered by a label in #203162.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203190
+base-commit: 127846808d1900c27cedf47f19b0652fd463cc76
