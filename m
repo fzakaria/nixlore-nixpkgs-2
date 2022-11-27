@@ -1,85 +1,88 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python310Packages.x-wr-timezone: init at 0.0.5
-Date: Sun, 27 Nov 2022 21:25:40 +0000
-Message-ID: <203344.patch.7f6c18115bdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python310Packages.recurring-ical-events: init at 1.1.0b0
+Date: Sun, 27 Nov 2022 21:25:41 +0000
+Message-ID: <203344.patch.ed494457d346@nixpkgs.nixlore.dev>
 In-Reply-To: <203344@nixpkgs.nixlore.dev>
 References: <203344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203344/commits/7f6c18115bdbf1abc973b75b559e0ec7e24f7cd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203344/commits/ed494457d34697da25cb707cbf921e2fe3e3ce41
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/x-wr-timezone/default.nix  | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/x-wr-timezone/default.nix
+ .../recurring-ical-events/default.nix         | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/recurring-ical-events/default.nix
 
-diff --git a/pkgs/development/python-modules/x-wr-timezone/default.nix b/pkgs/development/python-modules/x-wr-timezone/default.nix
+diff --git a/pkgs/development/python-modules/recurring-ical-events/default.nix b/pkgs/development/python-modules/recurring-ical-events/default.nix
 new file mode 100644
-index 000000000000..1e16db7c30a7
+index 000000000000..a40b4a089e11
 --- /dev/null
-+++ b/pkgs/development/python-modules/x-wr-timezone/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/recurring-ical-events/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, icalendar
 +, pytz
++, python-dateutil
++, x-wr-timezone
 +, pytestCheckHook
 +, restructuredtext_lint
 +, pygments
++, tzdata
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "x-wr-timezone";
-+  version = "0.0.5";
++  pname = "recurring-ical-events";
++  version = "1.1.0b0";
 +
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
 +    owner = "niccokunzmann";
-+    repo = "x-wr-timezone";
++    repo = "python-recurring-ical-events";
 +    rev = "v${version}";
-+    hash = "sha256-vUhAq6b5I0gYbXmbElxSSL6Mu9BSLs0uT5gb8zXdmpg=";
++    hash = "sha256-ePbyZd/l/O3p/6Mbq1kMFsktkFKpPAw/u7uUynZYP2Y=";
 +  };
 +
 +  propagatedBuildInputs = [
 +    icalendar
 +    pytz
++    python-dateutil
++    x-wr-timezone
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +    restructuredtext_lint
 +    pygments
++    tzdata
 +  ];
 +
-+  preCheck = ''
-+    export PATH=$out/bin:$PATH
-+  '';
-+
-+  pythonImportsCheck = [ "x_wr_timezone" ];
++  pythonImportsCheck = [ "recurring_ical_events" ];
 +
 +  meta = {
-+    description = "Convert calendars using X-WR-TIMEZONE to standard ones";
-+    homepage = "https://github.com/niccokunzmann/x-wr-timezone";
++    description = "Repeat ICalendar events by RRULE, RDATE and EXDATE";
++    homepage = "https://github.com/niccokunzmann/python-recurring-ical-events";
 +    license = lib.licenses.lgpl3Plus;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5dcbcdf5abb3..db6b06580225 100644
+index db6b06580225..0aa32b3a8070 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12037,6 +12037,7 @@ self: super: with self; {
-     };
-   };
+@@ -9638,6 +9638,8 @@ self: super: with self; {
  
-+  x-wr-timezone = callPackage ../development/python-modules/x-wr-timezone { };
+   recordlinkage = callPackage ../development/python-modules/recordlinkage { };
  
-   x11_hash = callPackage ../development/python-modules/x11_hash { };
++  recurring-ical-events = callPackage ../development/python-modules/recurring-ical-events { };
++
+   redbaron = callPackage ../development/python-modules/redbaron { };
  
+   redis = callPackage ../development/python-modules/redis { };
