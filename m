@@ -1,17 +1,30 @@
 From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] undocker: init at 1.0.3
-Date: Sun, 27 Nov 2022 10:00:36 +0000
-Message-ID: <202205.r1194958517@nixpkgs.nixlore.dev>
-In-Reply-To: <202205@nixpkgs.nixlore.dev>
-References: <202205@nixpkgs.nixlore.dev>
+Date: Sun, 27 Nov 2022 10:01:10 +0000
+Message-ID: <202205.rc1032901322@nixpkgs.nixlore.dev>
+In-Reply-To: <202205.patch.98156284c2f5@nixpkgs.nixlore.dev>
+References: <202205@nixpkgs.nixlore.dev> <202205.patch.98156284c2f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202205#pullrequestreview-1194958517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202205#discussion_r1032901322
 X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/undocker/default.nix b/pkgs/tools/misc/undocker/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +}:
+> +buildGoModule rec {
+> +  pname = "undocker";
+> +  version = "1.0.3";
+> +
+> +  src = fetchFromSourcehut {
+> +    owner = "~motiejus";
+> +    repo = "undocker";
 
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+consider 
+```suggestion
+    repo = pname;
+```
