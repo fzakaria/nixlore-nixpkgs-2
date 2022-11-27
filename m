@@ -1,43 +1,51 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] moodle: 4.0.4 -> 4.0.5
-Date: Sun, 27 Nov 2022 13:23:37 +0000
-Message-ID: <203258.patch.b3568e6b0447@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] lvtk: build using python3
+Date: Sun, 27 Nov 2022 13:23:38 +0000
+Message-ID: <203258.patch.65ce96369052@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/b3568e6b04475bf413b46f1f0416030f42e19260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/65ce96369052a3888f84ef5a12025622819850df
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-45149, CVE-2022-45150 and CVE-2022-45151.
-
-https://moodledev.io/general/releases/4.0/4.0.5
 ---
- pkgs/servers/web-apps/moodle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/audio/lvtk/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
-index 8dbf9a385a8a..efaf274c0947 100644
---- a/pkgs/servers/web-apps/moodle/default.nix
-+++ b/pkgs/servers/web-apps/moodle/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, writeText, plugins ? [ ] }:
+diff --git a/pkgs/development/libraries/audio/lvtk/default.nix b/pkgs/development/libraries/audio/lvtk/default.nix
+index 414634f07070..9822640f8d67 100644
+--- a/pkgs/development/libraries/audio/lvtk/default.nix
++++ b/pkgs/development/libraries/audio/lvtk/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, boost, gtkmm2, lv2, pkg-config, python2, wafHook }:
++{ lib, stdenv, fetchFromGitHub, boost, gtkmm2, lv2, pkg-config, python3, wafHook }:
  
- let
--  version = "4.0.4";
-+  version = "4.0.5";
- 
-   versionParts = lib.take 2 (lib.splitVersion version);
-   # 4.2 -> 402, 3.11 -> 311
-@@ -15,7 +15,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://download.moodle.org/stable${stableVersion}/${pname}-${version}.tgz";
--    sha256 = "sha256-mwfUTMjNj9BKqIFezaekUtR9lwAMmsHaAUt6rkqfW8k=";
-+    sha256 = "sha256-m4LyAg/C/ZV3nBD4gNFNjwI6glg7ZAH2nSGg0mU2DsI=";
+ stdenv.mkDerivation rec {
+   pname = "lvtk";
+@@ -11,14 +11,20 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-6IoyhBig3Nvc4Y8F0w8b1up6sn8O2RmoUVaBQ//+Aaw=";
    };
  
-   phpConfig = writeText "config.php" ''
+-  nativeBuildInputs = [ pkg-config python2 wafHook ];
++  nativeBuildInputs = [ pkg-config python3 wafHook ];
+   buildInputs = [ boost gtkmm2 lv2 ];
+ 
+   enableParallelBuilding = true;
+ 
+-  # Fix including the boost libraries during linking
+   postPatch = ''
++    # Fix including the boost libraries during linking
+     sed -i '/target[ ]*= "ttl2c"/ ilib=["boost_system"],' tools/wscript_build
++
++    # don't use bundled waf
++    rm waf
++
++    # remove (useless) python2 based print
++    sed -e '/print/d' -i wscript
+   '';
+ 
+   wafConfigureFlags = [
