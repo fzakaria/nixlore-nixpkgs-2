@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add albumentations, qudida, grad-cam, and ttach
-Date: Thu, 17 Nov 2022 22:43:05 +0000
-Message-ID: <165715.closed.1668724985@nixpkgs.nixlore.dev>
-In-Reply-To: <165715@nixpkgs.nixlore.dev>
-References: <165715@nixpkgs.nixlore.dev>
+Subject: Re: Mediathekview version 13.8.0 -> 13.8.1 (official log4j)
+Date: Sun, 27 Nov 2022 21:44:32 +0000
+Message-ID: <165881.c1328346763@nixpkgs.nixlore.dev>
+In-Reply-To: <165881@nixpkgs.nixlore.dev>
+References: <165881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165715
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165881#issuecomment-1328346763
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in #194125
