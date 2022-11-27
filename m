@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] dune_3: 3.6.0 -> 3.6.1
-Date: Sun, 27 Nov 2022 13:23:51 +0000
-Message-ID: <203258.patch.650b52d6e3a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] luaPackages.sqlite: fix build on darwin
+Date: Sun, 27 Nov 2022 13:23:52 +0000
+Message-ID: <203258.patch.9cf6ce8274d1@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/650b52d6e3a04fd0bd3fe7d0b18efa38ae94b662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/9cf6ce8274d117bfabd581f57a9babd0a1196a58
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/dune/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/lua-modules/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/ocaml/dune/3.nix b/pkgs/development/tools/ocaml/dune/3.nix
-index bdcf05d97001..c6e5c3da0164 100644
---- a/pkgs/development/tools/ocaml/dune/3.nix
-+++ b/pkgs/development/tools/ocaml/dune/3.nix
-@@ -6,11 +6,11 @@ else
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 5becc91699bf..c4c22170ba35 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -497,7 +497,7 @@ with prev;
  
- stdenv.mkDerivation rec {
-   pname = "dune";
--  version = "3.6.0";
-+  version = "3.6.1";
+     # we override 'luarocks test' because otherwise neovim doesn't find/load the plenary plugin
+     checkPhase = ''
+-      export LIBSQLITE="${sqlite.out}/lib/libsqlite3.so"
++      export LIBSQLITE="${sqlite.out}/lib/libsqlite3${stdenv.hostPlatform.extensions.sharedLibrary}"
+       export HOME="$TMPDIR";
  
-   src = fetchurl {
-     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
--    sha256 = "sha256-CKDGyVIWBOYM82r7oDbs8bEH31Hu0Uovt+72z90r8ng=";
-+    sha256 = "sha256-8dWsBLegJ/PVSeJc+IXr96zBNeApHBjmtDEjp5nBQ84=";
-   };
- 
-   nativeBuildInputs = [ ocaml findlib ];
+       nvim --headless -i NONE \
