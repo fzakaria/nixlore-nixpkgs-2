@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] moodle: 4.0.4 -> 4.0.5
-Date: Sun, 27 Nov 2022 01:02:34 +0000
-Message-ID: <203156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 4.0.4 -> 4.0.5
+Date: Sun, 27 Nov 2022 01:02:35 +0000
+Message-ID: <203091.c1328144302@nixpkgs.nixlore.dev>
+In-Reply-To: <203091@nixpkgs.nixlore.dev>
+References: <203091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203091#issuecomment-1328144302
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #203091.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/203156
-base-commit: d4add2650c1ea9c27add9b7a22622262a2566ac8
+Successfully created backport PR #203156 for `release-22.11`.
