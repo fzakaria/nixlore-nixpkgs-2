@@ -1,47 +1,41 @@
-From: "Albert Safin" <xzfcpw@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] piston-cli: fix build
-Date: Sun, 27 Nov 2022 16:38:05 +0000
-Message-ID: <203287.patch.779cfe0054de@nixpkgs.nixlore.dev>
-In-Reply-To: <203287@nixpkgs.nixlore.dev>
-References: <203287@nixpkgs.nixlore.dev>
+Subject: realesrgan-ncnn-vulkan: can't compile
+Date: Sun, 27 Nov 2022 16:38:38 +0000
+Message-ID: <203288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203287/commits/779cfe0054de825f059c637b0ee0310ba39cfaef
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203288
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/piston-cli/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+### Describe the bug
+Can't compile the program.
 
-diff --git a/pkgs/tools/misc/piston-cli/default.nix b/pkgs/tools/misc/piston-cli/default.nix
-index 8059038327bb..44faa2342f93 100644
---- a/pkgs/tools/misc/piston-cli/default.nix
-+++ b/pkgs/tools/misc/piston-cli/default.nix
-@@ -3,6 +3,7 @@
- python3Packages.buildPythonApplication rec {
-   pname = "piston-cli";
-   version = "1.4.3";
-+  format = "pyproject";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
-@@ -15,6 +16,16 @@ python3Packages.buildPythonApplication rec {
-     $out/bin/piston --help > /dev/null
-   '';
- 
-+  nativeBuildInputs = with python3Packages; [
-+    poetry-core
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'rich = "^10.1.0"' 'rich = "*"' \
-+      --replace 'PyYAML = "^5.4.1"' 'PyYAML = "*"'
-+  '';
-+
-   meta = with lib; {
-     broken = stdenv.isDarwin;
-     description = "Piston api tool";
+Log:
+[report.txt](https://github.com/NixOS/nixpkgs/files/10098746/report.txt)
+
+
+### Additional context
+I'm using home-manager but I don't think that matters.
+
+### Notify maintainers
+@TilCreator 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.8-zen1, NixOS, 23.05 (Stoat), 23.05pre429553.5dc7114b7b2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos"`
+ - channels(m911t): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203288
