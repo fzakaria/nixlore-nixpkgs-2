@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_s2geometry:_0.9.0_=E2=86=92_0.11.1,_enable_on_d?= =?utf-8?q?arwin?=
-Date: Sun, 27 Nov 2022 13:58:56 +0000
-Message-ID: <203123.c1328252814@nixpkgs.nixlore.dev>
-In-Reply-To: <203123@nixpkgs.nixlore.dev>
-References: <203123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stratis-cli: 3.3.0 -> 3.4.0
+Date: Sun, 27 Nov 2022 13:59:02 +0000
+Message-ID: <203194.closed.1669557542@nixpkgs.nixlore.dev>
+In-Reply-To: <203194@nixpkgs.nixlore.dev>
+References: <203194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203123#issuecomment-1328252814
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203194
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pure-maps
-
-Fails for me on aarch64-linux
+Closed without merging.
