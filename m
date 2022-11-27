@@ -1,84 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] txt2tags: 2.6 -> unstable-2022-10-17
-Date: Sun, 27 Nov 2022 13:23:34 +0000
-Message-ID: <203258.patch.9e976a72fe12@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] ostree: 2022.6 -> 2022.7
+Date: Sun, 27 Nov 2022 13:23:35 +0000
+Message-ID: <203258.patch.74330e1b9248@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/9e976a72fe12ff159b0b3ff3945f3346f74acbf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/74330e1b92489386dfc1936f5809bdc89c803e9e
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/txt2tags/default.nix | 49 +++++++++++++++-------------
- 1 file changed, 26 insertions(+), 23 deletions(-)
+ pkgs/tools/misc/ostree/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/txt2tags/default.nix b/pkgs/tools/text/txt2tags/default.nix
-index 9f237066d7c1..68bc86f144ab 100644
---- a/pkgs/tools/text/txt2tags/default.nix
-+++ b/pkgs/tools/text/txt2tags/default.nix
-@@ -1,35 +1,38 @@
--{ lib, stdenv, fetchurl, python2 }:
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, fetchpatch
-+}:
+diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
+index 3ef92d895a06..c0ef2a037db6 100644
+--- a/pkgs/tools/misc/ostree/default.nix
++++ b/pkgs/tools/misc/ostree/default.nix
+@@ -43,13 +43,13 @@ let
+   ]));
+ in stdenv.mkDerivation rec {
+   pname = "ostree";
+-  version = "2022.6";
++  version = "2022.7";
  
--stdenv.mkDerivation rec {
--  version = "2.6";
-+python3.pkgs.buildPythonApplication rec {
-   pname = "txt2tags";
-+  version = "unstable-2022-10-17";
+   outputs = [ "out" "dev" "man" "installedTests" ];
  
--  dontBuild = true;
-+  format = "setuptools";
- 
--  # Python script, needs the interpreter
--  propagatedBuildInputs = [ python2 ];
-+  src = fetchFromGitHub {
-+    owner = "txt2tags";
-+    repo = "txt2tags";
-+    rev = "114ab24ea9111060df136bfc1c8b1a35a59fe0f2";
-+    hash = "sha256-h2OtlUMzEHKyJ9AIO1Uo9Lx7jMYZNMtC6U+usBu7gNU=";
-+  };
- 
--  installPhase = ''
--    mkdir -p "$out/bin"
--    mkdir -p "$out/share/doc"
--    mkdir -p "$out/share/man/man1/"
--    sed '1s|/usr/bin/env python|${python2}/bin/python|' < txt2tags > "$out/bin/txt2tags"
--    chmod +x "$out/bin/txt2tags"
--    gzip - < doc/manpage.man > "$out/share/man/man1/txt2tags.1.gz"
--    cp doc/userguide.pdf "$out/share/doc"
--    cp -r extras/ samples/ test/ "$out/share"
-+  postPatch = ''
-+    substituteInPlace test/lib.py \
-+      --replace 'TXT2TAGS = os.path.join(TEST_DIR, "..", "txt2tags.py")' \
-+                'TXT2TAGS = "${placeholder "out"}/bin/txt2tags"' \
-+      --replace "[PYTHON] + TXT2TAGS" "TXT2TAGS"
-   '';
- 
--  src = fetchurl {
--    url = "http://txt2tags.googlecode.com/files/${pname}-${version}.tgz";
--    sha256 = "0p5hql559pk8v5dlzgm75yrcxwvz4z30f1q590yzng0ghvbnf530";
--  };
-+  checkPhase = ''
-+    ${python3.interpreter} test/run.py
-+  '';
- 
-   meta = {
-+    changelog = "https://github.com/txt2tags/txt2tags/blob/${src.rev}/CHANGELOG.md";
-+    description = "Convert between markup languages";
-     homepage = "https://txt2tags.org/";
--    description = "A KISS markup language";
--    license  = lib.licenses.gpl2;
--    maintainers = with lib.maintainers; [ kovirobi ];
--    platforms = with lib.platforms; unix;
-+    license  = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ dotlambda kovirobi ];
+   src = fetchurl {
+     url = "https://github.com/ostreedev/ostree/releases/download/v${version}/libostree-${version}.tar.xz";
+-    sha256 = "sha256-g170fZoLNaEMd//X8PvS4rh/fMy1iNonRCoF/3H/rYw=";
++    sha256 = "sha256-i+KpJhyU6LnsQRM4D/xID4WYJF+zIaAJutT65LgiQR8=";
    };
- }
+ 
+   patches = [
