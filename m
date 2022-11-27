@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] miopen: init at 2.18.0-5.3.3
-Date: Sun, 27 Nov 2022 13:16:14 +0000
-Message-ID: <202476.rc1032930112@nixpkgs.nixlore.dev>
+Date: Sun, 27 Nov 2022 13:18:06 +0000
+Message-ID: <202476.rc1032930390@nixpkgs.nixlore.dev>
 In-Reply-To: <202476.rc1032929330@nixpkgs.nixlore.dev>
 References: <202476@nixpkgs.nixlore.dev> <202476.rc1032929330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202476#discussion_r1032930112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202476#discussion_r1032930390
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    doxygen
 > +    sphinx
 
-Because I first spotted it here. It's a recommendation to simplify things, not a precondition to get things merged.
+Not having this built on hydra is rough and makes it obvious why parts of the build were made conditional.
