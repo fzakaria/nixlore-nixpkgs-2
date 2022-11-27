@@ -1,15 +1,17 @@
-From: "shadaj" <shadaj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.69.2 -> 1.73.1
-Date: Sun, 27 Nov 2022 00:00:01 +0000
-Message-ID: <201715.c1328135579@nixpkgs.nixlore.dev>
-In-Reply-To: <201715@nixpkgs.nixlore.dev>
-References: <201715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.tensorflow: 2.10.0 -> 2.10.1, tensorflow-bin: 2.9.1 -> 2.9.3
+Date: Sun, 27 Nov 2022 00:59:44 +0000
+Message-ID: <201997.c1328143861@nixpkgs.nixlore.dev>
+In-Reply-To: <201997@nixpkgs.nixlore.dev>
+References: <201997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201715#issuecomment-1328135579
-X-GitHub-Login: shadaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201997#issuecomment-1328143861
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dguenther integrated your patch!
+Ah, it's probably only possible for nixpkgs committers.
+
+Can get a big x86_64 darwin machine going tomorrow - probably.
