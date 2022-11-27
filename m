@@ -1,17 +1,15 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] page: 3.1.2 -> 4.1.0
-Date: Sun, 27 Nov 2022 06:53:06 +0000
-Message-ID: <203152.r1194937789@nixpkgs.nixlore.dev>
-In-Reply-To: <203152@nixpkgs.nixlore.dev>
-References: <203152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stratis-cli: 3.3.0 -> 3.4.0
+Date: Sun, 27 Nov 2022 06:55:00 +0000
+Message-ID: <203194.c1328183720@nixpkgs.nixlore.dev>
+In-Reply-To: <203194@nixpkgs.nixlore.dev>
+References: <203194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203152#pullrequestreview-1194937789
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203194#issuecomment-1328183720
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: s1341 <s1341@users.noreply.github.com>
+part of https://github.com/NixOS/nixpkgs/pull/202619
