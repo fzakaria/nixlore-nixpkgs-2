@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python310Packages.cloudscraper: 1.2.65 -> 1.2.66
-Date: Sun, 27 Nov 2022 13:23:23 +0000
-Message-ID: <203258.patch.36b918d096d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python310Packages.cloudscraper: add changelog to meta
+Date: Sun, 27 Nov 2022 13:23:24 +0000
+Message-ID: <203258.patch.5316732e035c@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/36b918d096d634a778e149657e8d9c462a973f07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/5316732e035ca364daaff58c47ec9012b3186289
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cloudscraper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cloudscraper/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/cloudscraper/default.nix b/pkgs/development/python-modules/cloudscraper/default.nix
-index 85b7a9447919..424f4737a241 100644
+index 424f4737a241..d3e9431e6743 100644
 --- a/pkgs/development/python-modules/cloudscraper/default.nix
 +++ b/pkgs/development/python-modules/cloudscraper/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "cloudscraper";
--  version = "1.2.65";
-+  version = "1.2.66";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vwH5sSA9rFrnFO4zIvjloYXSNWK5Vn1rODO74vPWvEE=";
-+    hash = "sha256-XwzeI3dCcOigkt5o4PvWjheFTHZ/wtQEKpG9qeSBaHE=";
+@@ -36,6 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python module to bypass Cloudflare's anti-bot page";
+     homepage = "https://github.com/venomous/cloudscraper";
++    changelog = "https://github.com/VeNoMouS/cloudscraper/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ kini ];
    };
- 
-   propagatedBuildInputs = [
