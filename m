@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tut: 1.0.19 -> 1.0.22
-Date: Sun, 27 Nov 2022 18:56:40 +0000
-Message-ID: <203232.merged.1669575400@nixpkgs.nixlore.dev>
-In-Reply-To: <203232@nixpkgs.nixlore.dev>
-References: <203232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isync: Fix SSL error "unexpected eof while reading"
+Date: Sun, 27 Nov 2022 18:57:22 +0000
+Message-ID: <203227.merged.1669575442@nixpkgs.nixlore.dev>
+In-Reply-To: <203227@nixpkgs.nixlore.dev>
+References: <203227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203232
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203227
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86dab27165bfbd9c8b8cfe36d264d94a2d2a61d9.
+Merged into master as 1480e5a011135f09bcd18a23c93c78805779260d.
