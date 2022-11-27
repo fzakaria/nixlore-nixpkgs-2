@@ -1,19 +1,20 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: 1.7 -> 1.8
-Date: Sun, 27 Nov 2022 14:10:04 +0000
-Message-ID: <203221.c1328255339@nixpkgs.nixlore.dev>
-In-Reply-To: <203221@nixpkgs.nixlore.dev>
-References: <203221@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] [Backport release-22.05] Linux kernel updates 2022-11-27 and -12-02
+Date: Sun, 27 Nov 2022 14:13:11 +0000
+Message-ID: <203265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203221#issuecomment-1328255339
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203265
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * we might want to support this via the NixOS module
+Bot-based backport to `release-22.05`, triggered by a label in #203207.
 
-That would be nice.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Thanks for the draft, saving me two cents of time.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203265
+base-commit: fecf05d4861f3985e8dee73f08bc82668ef75125
