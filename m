@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tippecanoe: 2.13.0 -> 2.13.1
-Date: Sun, 27 Nov 2022 10:41:06 +0000
-Message-ID: <203223.patch.1fd9168913e8@nixpkgs.nixlore.dev>
-In-Reply-To: <203223@nixpkgs.nixlore.dev>
-References: <203223@nixpkgs.nixlore.dev>
+Subject: srb2 assets outdated
+Date: Sun, 27 Nov 2022 10:42:23 +0000
+Message-ID: <203224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203223/commits/1fd9168913e8b0d0ced80b4830b297d49ec9d018
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203224
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tippecanoe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The srb2 assets are outdated.
 
-diff --git a/pkgs/applications/misc/tippecanoe/default.nix b/pkgs/applications/misc/tippecanoe/default.nix
-index 7eccdbcc8d48..4d0936c0b431 100644
---- a/pkgs/applications/misc/tippecanoe/default.nix
-+++ b/pkgs/applications/misc/tippecanoe/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tippecanoe";
--  version = "2.13.0";
-+  version = "2.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "felt";
-     repo = "tippecanoe";
-     rev = finalAttrs.version;
--    hash = "sha256-YgmePs0GxygR0hvcnRngzW77QZTOygSYvRaYk6oCVls=";
-+    hash = "sha256-cDNaZ3ZYCUWg30Td1hlzzaB46tI7cFZLvgwCAZN72QI=";
-   };
- 
-   buildInputs = [ sqlite zlib ];
+### Steps To Reproduce
+Steps to reproduce the behaviour:
+1. Launch the game or run the `playintro` command while in game
+
+### Expected behaviour
+[The Sonic Team Jr splash screen should appear](https://cdn.discordapp.com/attachments/796954415591981116/1046362316444278875/SRB2_v2.2.10_2022-11-27_14-49-44.mp4)
+
+### Observed behaviour
+[the graphics that are supposed to be shown are replaced with a white question mark](https://cdn.discordapp.com/attachments/796954415591981116/1046368788754464828/Screencast_from_2022-11-27_09-50-16.webm)
+
+### Additional context
+The [current repo](https://github.com/mazmazz/SRB2) that the assets are being downloaded from hasn't been updated since 2020
+
+### Notify maintainers
+@zeratax 
+
+### Metadata
+```console
+[pinkcreeper100@pc100:~]$ nix-shell -p nix-info --run "nix-info -m"
+these 3 paths will be fetched (0.63 MiB download, 9.25 MiB unpacked):
+  /nix/store/25nm17pd42qmyczrkh80ya2hh9jvgp0g-gnumake-4.3
+  /nix/store/48mnkga4kh84xyiqwzx8v7iv090i7z66-stdenv-linux
+  /nix/store/dxz4jr6gj2day09ribxiai0406p64nm0-file-5.43
+copying path '/nix/store/dxz4jr6gj2day09ribxiai0406p64nm0-file-5.43' from 'https://cache.nixos.org'...
+copying path '/nix/store/25nm17pd42qmyczrkh80ya2hh9jvgp0g-gnumake-4.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/48mnkga4kh84xyiqwzx8v7iv090i7z66-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.9, SnowflakeOS, 23.05 (Stoat), 23.05.20221122.2788904`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203224
