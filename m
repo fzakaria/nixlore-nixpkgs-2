@@ -1,42 +1,20 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl.gjs: fix build
-Date: Sun, 27 Nov 2022 18:17:31 +0000
-Message-ID: <203312.patch.d66c3f242f49@nixpkgs.nixlore.dev>
-In-Reply-To: <203312@nixpkgs.nixlore.dev>
-References: <203312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] pkgsMusl.nfs-utils: fix build
+Date: Sun, 27 Nov 2022 18:17:38 +0000
+Message-ID: <203313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203312/commits/d66c3f242f49a6b9cb2d2527fda0faff67bc083a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203313
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d00730bd373c850a33507094951b6cdbbaf16f0e)
----
- pkgs/development/libraries/gjs/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #203275.
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index 540fe842c5a7..8b15bbf608d5 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -79,7 +79,7 @@ in stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
--  ] ++ lib.optionals (!stdenv.isLinux) [
-+  ] ++ lib.optionals (!stdenv.isLinux || stdenv.hostPlatform.isMusl) [
-     "-Dprofiler=disabled"
-   ];
- 
-@@ -88,6 +88,9 @@ in stdenv.mkDerivation rec {
-   postPatch = ''
-     patchShebangs build/choose-tests-locale.sh
-     substituteInPlace installed-tests/debugger-test.sh --subst-var-by gjsConsole $out/bin/gjs-console
-+  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+    substituteInPlace installed-tests/js/meson.build \
-+      --replace "'Encoding'," "#'Encoding',"
-   '';
- 
-   preCheck = ''
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203313
+base-commit: 3bd527095dbbb4c6f61905c5890b14d8c5aa26d8
