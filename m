@@ -1,15 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkYarnPackage: fix meta
-Date: Sun, 27 Nov 2022 13:15:28 +0000
-Message-ID: <202328.merged.1669554928@nixpkgs.nixlore.dev>
-In-Reply-To: <202328@nixpkgs.nixlore.dev>
-References: <202328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miopen: init at 2.18.0-5.3.3
+Date: Sun, 27 Nov 2022 13:16:14 +0000
+Message-ID: <202476.rc1032930112@nixpkgs.nixlore.dev>
+In-Reply-To: <202476.rc1032929330@nixpkgs.nixlore.dev>
+References: <202476@nixpkgs.nixlore.dev> <202476.rc1032929330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202328
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202476#discussion_r1032930112
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12f4dc49408387e0b368451b9a9d5fcf2e7c6b39.
+> diff --git a/pkgs/development/libraries/miopen/default.nix b/pkgs/development/libraries/miopen/default.nix
+> @@ -0,0 +1,215 @@
+> [...]
+> +    half
+> +    boost
+> +    sqlite
+> +    bzip2
+> +  ] ++ lib.optionals buildDocs [
+> +    latex
+> +    doxygen
+> +    sphinx
+
+Because I first spotted it here. It's a recommendation to simplify things, not a precondition to get things merged.
