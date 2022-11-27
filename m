@@ -1,69 +1,110 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] lxpanel: use gtk3 by default
-Date: Sun, 27 Nov 2022 13:23:26 +0000
-Message-ID: <203258.patch.cd354a96de96@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] blitz: 1.0.1 -> 1.0.2
+Date: Sun, 27 Nov 2022 13:23:27 +0000
+Message-ID: <203258.patch.e42d15aea65a@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/cd354a96de969829a3e0be37fb9e8a33acddbf29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/e42d15aea65a653bd1bb133be99c86d410f5b175
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/blitzpp/blitz/releases/tag/1.0.2
 ---
- pkgs/desktops/lxde/core/lxpanel/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/blitz/default.nix | 51 +++++++++++---------
+ 1 file changed, 27 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/desktops/lxde/core/lxpanel/default.nix b/pkgs/desktops/lxde/core/lxpanel/default.nix
-index 1208f9cd64cf..214c2b14dd2c 100644
---- a/pkgs/desktops/lxde/core/lxpanel/default.nix
-+++ b/pkgs/desktops/lxde/core/lxpanel/default.nix
-@@ -7,10 +7,13 @@
- , intltool
- , libxmlxx
- , keybinder
-+, keybinder3
- , gtk2
-+, gtk3
- , libX11
- , libfm
- , libwnck2
-+, libwnck3
- , libXmu
- , libXpm
- , cairo
-@@ -21,6 +24,7 @@
- , wirelesstools
- , curl
- , supportAlsa ? false, alsa-lib
-+, withGtk3 ? true
- }:
- 
+diff --git a/pkgs/development/libraries/blitz/default.nix b/pkgs/development/libraries/blitz/default.nix
+index 2b5e5a4addca..d48669845485 100644
+--- a/pkgs/development/libraries/blitz/default.nix
++++ b/pkgs/development/libraries/blitz/default.nix
+@@ -1,10 +1,12 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
++, fetchpatch
++, cmake
+ , pkg-config
+ , gfortran
+ , texinfo
+-, python2
++, python3
+ , boost
+   # Select SIMD alignment width (in bytes) for vectorization.
+ , simdWidth ? 1
+@@ -23,35 +25,37 @@ let
+ in
  stdenv.mkDerivation rec {
-@@ -34,11 +38,11 @@ stdenv.mkDerivation rec {
+   pname = "blitz++";
+-  version = "1.0.1";
++  version = "1.0.2";
  
-   nativeBuildInputs = [ pkg-config gettext m4 intltool libxmlxx ];
-   buildInputs = [
--    keybinder
--    gtk2
-+    (if withGtk3 then keybinder3 else keybinder)
-+    (if withGtk3 then gtk3 else gtk2)
-     libX11
--    libfm
--    libwnck2
-+    (libfm.override { inherit withGtk3; })
-+    (if withGtk3 then libwnck3 else libwnck2)
-     libXmu
-     libXpm
-     cairo
-@@ -58,6 +62,8 @@ stdenv.mkDerivation rec {
-       --replace "@PACKAGE_CFLAGS@" "@PACKAGE_CFLAGS@ -I${gdk-pixbuf-xlib.dev}/include/gdk-pixbuf-2.0"
-   '';
+   src = fetchFromGitHub {
+     owner = "blitzpp";
+     repo = "blitz";
+-    rev = "1.0.1";
+-    sha256 = "0nq84vwvvbq7m0my6h835ijfw53bxdp42qjc6kjhk436888qy9rh";
++    rev = version;
++    hash = "sha256-wZDg+4lCd9iHvxuQQE/qs58NorkxZ0+mf+8PKQ57CDE=";
+   };
  
-+  configureFlags = lib.optional withGtk3 "--enable-gtk3";
+-  nativeBuildInputs = [ pkg-config python2 texinfo ];
++  patches = [
++    # https://github.com/blitzpp/blitz/pull/180
++    (fetchpatch {
++      name = "use-cmake-install-full-dir.patch";
++      url = "https://github.com/blitzpp/blitz/commit/020f1d768c7fa3265cec244dc28f3dc8572719c5.patch";
++      hash = "sha256-8hYFNyWrejjIWPN/HzIOphD4Aq6Soe0FFUBmwV4tpWQ=";
++    })
++  ];
 +
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    python3
++    texinfo
++  ];
++
+   buildInputs = [ gfortran texinfo boost ];
+ 
+-  configureFlags =
+-    [
+-      "--enable-shared"
+-      "--disable-static"
+-      "--enable-fortran"
+-      "--enable-optimize"
+-      "--with-pic=yes"
+-      "--enable-html-docs"
+-      "--disable-doxygen"
+-      "--disable-dot"
+-      "--disable-latex-docs"
+-      "--enable-simd-width=${toString simdWidth}"
+-      "--with-boost=${boost.dev}"
+-      "--with-boost-libdir=${boost.out}/lib"
+-    ] ++ optional enablePadding "--enable-array-length-padding"
+-    ++ optional enableSerialization "--enable-serialization"
+-    ++ optional stdenv.is64bit "--enable-64bit";
++  cmakeFlags = optional enablePadding "-DARRAY_LENGTH_PADDING=ON"
++    ++ optional enableSerialization "-DENABLE_SERIALISATION=ON"
++    ++ optional stdenv.is64bit "-DBZ_FULLY64BIT=ON";
++    # FIXME ++ optional doCheck "-DBUILD_TESTING=ON";
+ 
+   # skip broken library name detection
+   ax_boost_user_serialization_lib = lib.optionalString stdenv.isDarwin "boost_serialization";
+@@ -59,12 +63,11 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   inherit doCheck;
+-  checkTarget = "check-testsuite check-examples";
+ 
    meta = with lib; {
-     description = "Lightweight X11 desktop panel for LXDE";
-     homepage = "https://lxde.org/";
+     description = "Fast multi-dimensional array library for C++";
+     homepage = "https://sourceforge.net/projects/blitz/";
+-    license = licenses.lgpl3;
++    license = with licenses; [ artistic2 /* or */ bsd3 /* or */ lgpl3Plus ];
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ ToxicFrog ];
+     longDescription = ''
