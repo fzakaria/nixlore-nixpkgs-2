@@ -1,228 +1,43 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] nixos/tests: Add tests for dockerTools.buildNixShellImage
-Date: Sun, 27 Nov 2022 13:23:06 +0000
-Message-ID: <203258.patch.34b7a306c35b@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] dockerTools.buildNixShellImage: Chown nix directories
+Date: Sun, 27 Nov 2022 13:23:07 +0000
+Message-ID: <203258.patch.e80cfcce48da@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/34b7a306c35b279929eebbdb43af071fd92d0d4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/e80cfcce48da821548715f4029c91974a1fe82a6
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+To the user running the docker image. If a Nix binary is available in
+the resulting derivation, this then behaves like a single-user Nix
+installation, except that already-written /nix/store paths can't be
+changed. Most notably it makes Nix work not have to rely on a chroot
+store in the image
 ---
- nixos/tests/docker-tools.nix           |  53 +++++++++++
- pkgs/build-support/docker/default.nix  |   2 +-
- pkgs/build-support/docker/examples.nix | 116 ++++++++++++++++++++++++-
- 3 files changed, 169 insertions(+), 2 deletions(-)
+ pkgs/build-support/docker/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
-index 21a727dbd97c..e76a46131929 100644
---- a/nixos/tests/docker-tools.nix
-+++ b/nixos/tests/docker-tools.nix
-@@ -431,5 +431,58 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         docker.succeed("docker run --rm image-with-certs:latest test -r /etc/pki/tls/certs/ca-bundle.crt")
-         docker.succeed("docker image rm image-with-certs:latest")
- 
-+    with subtest("buildNixShellImage: Can build a basic derivation"):
-+        docker.succeed(
-+            "${examples.nix-shell-basic} | docker load",
-+            "docker run --rm nix-shell-basic bash -c 'buildDerivation && $out/bin/hello' | grep '^Hello, world!$'"
-+        )
-+
-+    with subtest("buildNixShellImage: Runs the shell hook"):
-+        docker.succeed(
-+            "${examples.nix-shell-hook} | docker load",
-+            "docker run --rm -it nix-shell-hook | grep 'This is the shell hook!'"
-+        )
-+
-+    with subtest("buildNixShellImage: Sources stdenv, making build inputs available"):
-+        docker.succeed(
-+            "${examples.nix-shell-inputs} | docker load",
-+            "docker run --rm -it nix-shell-inputs | grep 'Hello, world!'"
-+        )
-+
-+    with subtest("buildNixShellImage: passAsFile works"):
-+        docker.succeed(
-+            "${examples.nix-shell-pass-as-file} | docker load",
-+            "docker run --rm -it nix-shell-pass-as-file | grep 'this is a string'"
-+        )
-+
-+    with subtest("buildNixShellImage: run argument works"):
-+        docker.succeed(
-+            "${examples.nix-shell-run} | docker load",
-+            "docker run --rm -it nix-shell-run | grep 'This shell is not interactive'"
-+        )
-+
-+    with subtest("buildNixShellImage: command argument works"):
-+        docker.succeed(
-+            "${examples.nix-shell-command} | docker load",
-+            "docker run --rm -it nix-shell-command | grep 'This shell is interactive'"
-+        )
-+
-+    with subtest("buildNixShellImage: home directory is writable by default"):
-+        docker.succeed(
-+            "${examples.nix-shell-writable-home} | docker load",
-+            "docker run --rm -it nix-shell-writable-home"
-+        )
-+
-+    with subtest("buildNixShellImage: home directory can be made non-existent"):
-+        docker.succeed(
-+            "${examples.nix-shell-nonexistent-home} | docker load",
-+            "docker run --rm -it nix-shell-nonexistent-home"
-+        )
-+
-+    with subtest("buildNixShellImage: can build derivations"):
-+        docker.succeed(
-+            "${examples.nix-shell-build-derivation} | docker load",
-+            "docker run --rm -it nix-shell-build-derivation"
-+        )
-   '';
- })
 diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index f68073fa4b04..c316998c01d7 100644
+index c316998c01d7..9a0d01acaae8 100644
 --- a/pkgs/build-support/docker/default.nix
 +++ b/pkgs/build-support/docker/default.nix
-@@ -80,7 +80,7 @@ let
- in
- rec {
-   examples = callPackage ./examples.nix {
--    inherit buildImage buildLayeredImage fakeNss pullImage shadowSetup buildImageWithNixDb;
-+    inherit buildImage buildLayeredImage fakeNss pullImage shadowSetup buildImageWithNixDb streamNixShellImage;
-   };
+@@ -1185,9 +1185,12 @@ rec {
+         ];
  
-   tests = {
-diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
-index 1e9f07045e37..802b2f79f0fc 100644
---- a/pkgs/build-support/docker/examples.nix
-+++ b/pkgs/build-support/docker/examples.nix
-@@ -7,7 +7,7 @@
- #  $ nix-build '<nixpkgs>' -A dockerTools.examples.redis
- #  $ docker load < result
+         fakeRootCommands = ''
+-          # Allows any user to create new directories in the Nix store (for the build result)
+-          mkdir -p .${storeDir}
+-          chmod a+w+t .${storeDir}
++          # Effectively a single-user installation of Nix, giving the user full
++          # control over the Nix store. Needed for building the derivation this
++          # shell is for, but also in case one wants to use Nix inside the
++          # image
++          mkdir -p ./nix/{store,var/nix} ./etc/nix
++          chown -R ${toString uid}:${toString gid} ./nix ./etc/nix
  
--{ pkgs, buildImage, buildLayeredImage, fakeNss, pullImage, shadowSetup, buildImageWithNixDb, pkgsCross }:
-+{ pkgs, buildImage, buildLayeredImage, fakeNss, pullImage, shadowSetup, buildImageWithNixDb, pkgsCross, streamNixShellImage }:
- 
- let
-   nixosLib = import ../../../nixos/lib {
-@@ -715,4 +715,118 @@ rec {
-     config = {
-     };
-   };
-+
-+  nix-shell-basic = streamNixShellImage {
-+    name = "nix-shell-basic";
-+    tag = "latest";
-+    drv = pkgs.hello;
-+  };
-+
-+  nix-shell-hook = streamNixShellImage {
-+    name = "nix-shell-hook";
-+    tag = "latest";
-+    drv = pkgs.mkShell {
-+      shellHook = ''
-+        echo "This is the shell hook!"
-+        exit
-+      '';
-+    };
-+  };
-+
-+  nix-shell-inputs = streamNixShellImage {
-+    name = "nix-shell-inputs";
-+    tag = "latest";
-+    drv = pkgs.mkShell {
-+      nativeBuildInputs = [
-+        pkgs.hello
-+      ];
-+    };
-+    command = ''
-+      hello
-+    '';
-+  };
-+
-+  nix-shell-pass-as-file = streamNixShellImage {
-+    name = "nix-shell-pass-as-file";
-+    tag = "latest";
-+    drv = pkgs.mkShell {
-+      str = "this is a string";
-+      passAsFile = [ "str" ];
-+    };
-+    command = ''
-+      cat "$strPath"
-+    '';
-+  };
-+
-+  nix-shell-run = streamNixShellImage {
-+    name = "nix-shell-run";
-+    tag = "latest";
-+    drv = pkgs.mkShell {};
-+    run = ''
-+      case "$-" in
-+      *i*) echo This shell is interactive ;;
-+      *) echo This shell is not interactive ;;
-+      esac
-+    '';
-+  };
-+
-+  nix-shell-command = streamNixShellImage {
-+    name = "nix-shell-command";
-+    tag = "latest";
-+    drv = pkgs.mkShell {};
-+    command = ''
-+      case "$-" in
-+      *i*) echo This shell is interactive ;;
-+      *) echo This shell is not interactive ;;
-+      esac
-+    '';
-+  };
-+
-+  nix-shell-writable-home = streamNixShellImage {
-+    name = "nix-shell-writable-home";
-+    tag = "latest";
-+    drv = pkgs.mkShell {};
-+    run = ''
-+      if [[ "$HOME" != "$(eval "echo ~$(whoami)")" ]]; then
-+        echo "\$HOME ($HOME) is not the same as ~\$(whoami) ($(eval "echo ~$(whoami)"))"
-+        exit 1
-+      fi
-+
-+      if ! touch $HOME/test-file; then
-+        echo "home directory is not writable"
-+        exit 1
-+      fi
-+      echo "home directory is writable"
-+    '';
-+  };
-+
-+  nix-shell-nonexistent-home = streamNixShellImage {
-+    name = "nix-shell-nonexistent-home";
-+    tag = "latest";
-+    drv = pkgs.mkShell {};
-+    homeDirectory = "/homeless-shelter";
-+    run = ''
-+      if [[ "$HOME" != "$(eval "echo ~$(whoami)")" ]]; then
-+        echo "\$HOME ($HOME) is not the same as ~\$(whoami) ($(eval "echo ~$(whoami)"))"
-+        exit 1
-+      fi
-+
-+      if -e $HOME; then
-+        echo "home directory exists"
-+        exit 1
-+      fi
-+      echo "home directory doesn't exist"
-+    '';
-+  };
-+
-+  nix-shell-build-derivation = streamNixShellImage {
-+    name = "nix-shell-build-derivation";
-+    tag = "latest";
-+    drv = pkgs.hello;
-+    run = ''
-+      buildDerivation
-+      $out/bin/hello
-+    '';
-+  };
-+
- }
+           # Gives the user control over the build directory
+           mkdir -p .${sandboxBuildDir}
