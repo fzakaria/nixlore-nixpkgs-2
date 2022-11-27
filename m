@@ -1,17 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] terraform-providers: various
-Date: Sat, 26 Nov 2022 23:51:34 +0000
-Message-ID: <203000.c1328134496@nixpkgs.nixlore.dev>
-In-Reply-To: <203000@nixpkgs.nixlore.dev>
-References: <203000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] kotlin-language-server: use latest OpenJDK
+Date: Sun, 27 Nov 2022 00:16:40 +0000
+Message-ID: <203048.c1328138590@nixpkgs.nixlore.dev>
+In-Reply-To: <203048@nixpkgs.nixlore.dev>
+References: <203048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203000#issuecomment-1328134496
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203048#issuecomment-1328138590
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually managing licences is a maintenance burden when it can be resolved by a simple upstream fix. Removing packages without a working `spdx_id` for now, they can be added back when they have been fixed upstream.
+Result of `nixpkgs-review pr 203048` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`gitlab` is reading the license from the "old" github repo, it's correct at the moment and hopefully it won't change. Adding proper support for providers hosted on gitlab isn't worth the hassle for one provider.
+  1 package built:
+
+- kotlin-language-server
