@@ -1,29 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] nsis: mark broken on Darwin
-Date: Sun, 27 Nov 2022 13:23:01 +0000
-Message-ID: <203258.patch.972ae42952c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] scdoc: fix cross compilation by setting HOST_SCDOC
+Date: Sun, 27 Nov 2022 13:23:02 +0000
+Message-ID: <203258.patch.ebf3045fff1c@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/972ae42952c045ffdb98d5002ae0a7122cac2c86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/ebf3045fff1c4ff9ab520b9e9a990720a4d474c8
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/nsis/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/typesetting/scdoc/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/nsis/default.nix b/pkgs/development/tools/nsis/default.nix
-index 6e784a2b110b..b9fb3aa711c2 100644
---- a/pkgs/development/tools/nsis/default.nix
-+++ b/pkgs/development/tools/nsis/default.nix
-@@ -71,5 +71,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ pombeirp ];
-     mainProgram = "makensis";
-+    broken = stdenv.isDarwin;
-   };
- }
+diff --git a/pkgs/tools/typesetting/scdoc/default.nix b/pkgs/tools/typesetting/scdoc/default.nix
+index c64136ad6b98..17a91d18e393 100644
+--- a/pkgs/tools/typesetting/scdoc/default.nix
++++ b/pkgs/tools/typesetting/scdoc/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromSourcehut }:
++{ lib, stdenv, fetchFromSourcehut, buildPackages }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "scdoc";
+@@ -17,6 +17,10 @@ stdenv.mkDerivation rec {
+       --replace "/usr/local" "$out"
+   '';
+ 
++  makeFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "HOST_SCDOC=${buildPackages.scdoc}/bin/scdoc"
++  ];
++
+   doCheck = true;
+ 
+   meta = with lib; {
