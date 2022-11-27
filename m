@@ -1,15 +1,17 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] honk: init at 0.9.8
-Date: Sun, 27 Nov 2022 14:04:56 +0000
-Message-ID: <202698.c1328254333@nixpkgs.nixlore.dev>
-In-Reply-To: <202698@nixpkgs.nixlore.dev>
-References: <202698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nim: 1.6.8 -> 1.6.10
+Date: Sun, 27 Nov 2022 14:15:32 +0000
+Message-ID: <202983.r1194992416@nixpkgs.nixlore.dev>
+In-Reply-To: <202983@nixpkgs.nixlore.dev>
+References: <202983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202698#issuecomment-1328254333
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202983#pullrequestreview-1194992416
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the `intro.1` `vim.3`, and `activitypub.7` manpages are installed without the honk- prefix. At least for `intro` and `vim`, that's not great.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
