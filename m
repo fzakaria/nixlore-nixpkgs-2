@@ -1,41 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] webanalyze: add changelog to meta
-Date: Sun, 27 Nov 2022 14:30:09 +0000
-Message-ID: <203268.patch.5feb4e39442a@nixpkgs.nixlore.dev>
-In-Reply-To: <203268@nixpkgs.nixlore.dev>
-References: <203268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] pkgsMusl.alsa-firmware: fix build
+Date: Sun, 27 Nov 2022 14:31:05 +0000
+Message-ID: <203269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203268/commits/5feb4e39442afe8dfcd846c22761ba84f9284215
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203269
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/webanalyze/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #203251.
 
-diff --git a/pkgs/tools/security/webanalyze/default.nix b/pkgs/tools/security/webanalyze/default.nix
-index 65197cff4ca5..cfce48228b57 100644
---- a/pkgs/tools/security/webanalyze/default.nix
-+++ b/pkgs/tools/security/webanalyze/default.nix
-@@ -10,15 +10,16 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "rverton";
-     repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-1z4hi9a/OzBXIMBk1f0JpPMV/kRgBnTQAEygIZqV+1w=";
-   };
- 
--  vendorSha256 = "sha256-kXtWYGsZUUhBNvkTOah3Z+ta118k6PXfpBx6MLr/pq0=";
-+  vendorHash = "sha256-kXtWYGsZUUhBNvkTOah3Z+ta118k6PXfpBx6MLr/pq0=";
- 
-   meta = with lib; {
-     description = "Tool to uncover technologies used on websites";
-     homepage = "https://github.com/rverton/webanalyze";
-+    changelog = "https://github.com/rverton/webanalyze/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203269
+base-commit: ce5fe99df1f15a09a91a86be9738d68fadfbad82
