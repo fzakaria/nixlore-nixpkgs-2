@@ -1,20 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-22.11] pinnwand: 1.3.0 -> 1.4.0
-Date: Sun, 27 Nov 2022 13:57:17 +0000
-Message-ID: <203262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.maestral: disable failing test
+Date: Sun, 27 Nov 2022 13:57:18 +0000
+Message-ID: <203092.merged.1669557438@nixpkgs.nixlore.dev>
+In-Reply-To: <203092@nixpkgs.nixlore.dev>
+References: <203092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203262
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203092
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #203245.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/203262
-base-commit: 23f5b9742e317d2949151f16a3a766ef65e726e6
+Merged into master as 9d801103142e49b2d4e491ea7830915c002c5184.
