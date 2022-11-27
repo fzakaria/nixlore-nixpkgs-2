@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gringo: remove at 4.5.4
-Date: Sun, 27 Nov 2022 19:06:28 +0000
-Message-ID: <202792.c1328318591@nixpkgs.nixlore.dev>
-In-Reply-To: <202792@nixpkgs.nixlore.dev>
-References: <202792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] terraform-providers: various
+Date: Sun, 27 Nov 2022 19:20:42 +0000
+Message-ID: <203000.rc1032996926@nixpkgs.nixlore.dev>
+In-Reply-To: <203000.patch.ef108aa7c3d3@nixpkgs.nixlore.dev>
+References: <203000@nixpkgs.nixlore.dev> <203000.patch.ef108aa7c3d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202792#issuecomment-1328318591
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203000#discussion_r1032996926
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #203324 for `release-22.11`.
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+> @@ -17,15 +17,18 @@ let
+>      ({ owner
+>       , repo
+>       , rev
+> -     , version
+> +     , spdx ? "UNSET"
+> +     , version ? "${lib.removePrefix "v" rev}"
+
+```suggestion
+     , version ? lib.removePrefix "v" rev
+```
+the interpolation is not needed here
