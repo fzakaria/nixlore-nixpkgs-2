@@ -1,43 +1,75 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/zfs: Ensure pool has datasets to decrypt
-Date: Sun, 27 Nov 2022 01:42:17 +0000
-Message-ID: <203171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/zfs: Ensure pool has datasets to decrypt
+Date: Sun, 27 Nov 2022 01:42:18 +0000
+Message-ID: <203171.patch.a45968c1e425@nixpkgs.nixlore.dev>
+In-Reply-To: <203171@nixpkgs.nixlore.dev>
+References: <203171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203171/commits/a45968c1e42527e3e2442f63205033b95d29959a
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This should fix #203083 and fix #202164. The ZFS module was incorrectly emitting `zfs list -Ho name,keylocation,keystatus` with no dataset argument in cases where `requestEncryptionCredentials` is a list that doesn't have at least one dataset from each pool.
-
-###### Things done
-
-~~I haven't tested this yet, so I need to write a test for it.~~ Done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203171
-base-commit: 109dcb6baa78a6017cb999e405e2944b1a3c50e3
+ nixos/modules/tasks/filesystems/zfs.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 4b4f4cc801ab..e50f74592d4e 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -97,10 +97,15 @@ let
+     in
+       map (x: "${mountPoint x}.mount") (getPoolFilesystems pool);
+ 
+-  getKeyLocations = pool:
+-    if isBool cfgZfs.requestEncryptionCredentials
+-    then "${cfgZfs.package}/sbin/zfs list -rHo name,keylocation,keystatus ${pool}"
+-    else "${cfgZfs.package}/sbin/zfs list -Ho name,keylocation,keystatus ${toString (filter (x: datasetToPool x == pool) cfgZfs.requestEncryptionCredentials)}";
++  getKeyLocations = pool: if isBool cfgZfs.requestEncryptionCredentials then {
++    hasKeys = cfgZfs.requestEncryptionCredentials;
++    command = "${cfgZfs.package}/sbin/zfs list -rHo name,keylocation,keystatus ${pool}";
++  } else let
++    keys = filter (x: datasetToPool x == pool) cfgZfs.requestEncryptionCredentials;
++  in {
++    hasKeys = keys != [];
++    command = "${cfgZfs.package}/sbin/zfs list -Ho name,keylocation,keystatus ${toString keys}";
++  };
+ 
+   createImportService = { pool, systemd, force, prefix ? "" }:
+     nameValuePair "zfs-import-${pool}" {
+@@ -124,7 +129,9 @@ let
+         RemainAfterExit = true;
+       };
+       environment.ZFS_FORCE = optionalString force "-f";
+-      script = (importLib {
++      script = let
++        keyLocations = getKeyLocations pool;
++      in (importLib {
+         # See comments at importLib definition.
+         zpoolCmd = "${cfgZfs.package}/sbin/zpool";
+         awkCmd = "${pkgs.gawk}/bin/awk";
+@@ -139,10 +146,8 @@ let
+         done
+         poolImported "${pool}" || poolImport "${pool}"  # Try one last time, e.g. to import a degraded pool.
+         if poolImported "${pool}"; then
+-          ${optionalString (if isBool cfgZfs.requestEncryptionCredentials
+-                            then cfgZfs.requestEncryptionCredentials
+-                            else cfgZfs.requestEncryptionCredentials != []) ''
+-            ${getKeyLocations pool} | while IFS=$'\t' read ds kl ks; do
++          ${optionalString keyLocations.hasKeys ''
++            ${keyLocations.command} | while IFS=$'\t' read ds kl ks; do
+               {
+               if [[ "$ks" != unavailable ]]; then
+                 continue
+@@ -561,7 +566,7 @@ in
+               ''
+               else concatMapStrings (fs: ''
+                 zfs load-key -- ${escapeShellArg fs}
+-              '') cfgZfs.requestEncryptionCredentials}
++              '') (filter (x: datasetToPool x == pool) cfgZfs.requestEncryptionCredentials)}
+         '') rootPools));
+ 
+         # Systemd in stage 1
