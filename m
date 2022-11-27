@@ -1,37 +1,20 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl.libcdio: fix build
-Date: Sun, 27 Nov 2022 18:29:42 +0000
-Message-ID: <203317.patch.3340182cc2ec@nixpkgs.nixlore.dev>
-In-Reply-To: <203317@nixpkgs.nixlore.dev>
-References: <203317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] pkgsMusl.spice-gtk: fix build
+Date: Sun, 27 Nov 2022 18:31:09 +0000
+Message-ID: <203318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203317/commits/3340182cc2ec295d5a13cad0f6df9ac5963c64bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203318
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bca81add450920749c43935c5cc5e0d9621f449b)
----
- pkgs/development/libraries/libcdio/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Bot-based backport to `release-22.11`, triggered by a label in #203254.
 
-diff --git a/pkgs/development/libraries/libcdio/default.nix b/pkgs/development/libraries/libcdio/default.nix
-index 546573c62306..324f0669af31 100644
---- a/pkgs/development/libraries/libcdio/default.nix
-+++ b/pkgs/development/libraries/libcdio/default.nix
-@@ -17,6 +17,13 @@ stdenv.mkDerivation rec {
-       url = "https://savannah.gnu.org/patch/download.php?file_id=52179";
-       sha256 = "1v15gxhpi4bgcr12pb3d9c3hiwj0drvc832vic7sham34lhjmcbb";
-     })
-+  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
-+    (fetchpatch {
-+      name = "musl-realpath-test.patch";
-+      url = "https://git.alpinelinux.org/aports/plain/community/libcdio/disable-broken-test.patch?id=058a8695c12ae13b40c981ee98809352490b6155";
-+      includes = [ "test/driver/realpath.c" ];
-+      sha256 = "sha256-6j2bjMed2l+TFZ5emjCcozzF/kkGA8FVifJB8U7QceU=";
-+    })
-   ];
- 
-   postPatch = ''
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203318
+base-commit: 6e40924b360a87f17aeba395f1093a94b3ede6ed
