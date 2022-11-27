@@ -1,31 +1,29 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] nsis: build using python3
-Date: Sun, 27 Nov 2022 13:23:00 +0000
-Message-ID: <203258.patch.4f436eefde8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] nsis: mark broken on Darwin
+Date: Sun, 27 Nov 2022 13:23:01 +0000
+Message-ID: <203258.patch.972ae42952c0@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/4f436eefde8b4bf5dea4acf4c95987c3bcaf8f81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/972ae42952c045ffdb98d5002ae0a7122cac2c86
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/nsis/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/nsis/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/tools/nsis/default.nix b/pkgs/development/tools/nsis/default.nix
-index 48651435d371..6e784a2b110b 100644
+index 6e784a2b110b..b9fb3aa711c2 100644
 --- a/pkgs/development/tools/nsis/default.nix
 +++ b/pkgs/development/tools/nsis/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     chmod -R u+w $out/share/nsis
-   '';
- 
--  nativeBuildInputs = [ sconsPackages.scons_3_1_2 ];
-+  nativeBuildInputs = [ sconsPackages.scons_latest ];
-   buildInputs = [ zlib ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
- 
-   CPPPATH = symlinkJoin {
+@@ -71,5 +71,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ pombeirp ];
+     mainProgram = "makensis";
++    broken = stdenv.isDarwin;
+   };
+ }
