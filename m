@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] dropbear: apply patch for CVE-2021-36369
-Date: Sun, 27 Nov 2022 19:41:26 +0000
-Message-ID: <203325.merged.1669578086@nixpkgs.nixlore.dev>
-In-Reply-To: <203325@nixpkgs.nixlore.dev>
-References: <203325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wapm: fix build
+Date: Sun, 27 Nov 2022 19:45:55 +0000
+Message-ID: <203273.merged.1669578355@nixpkgs.nixlore.dev>
+In-Reply-To: <203273@nixpkgs.nixlore.dev>
+References: <203273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203325
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203273
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 56514fb03daf4490f2c2c4f76e627ff6227de093.
+Merged into master as c8ae32968cfb226f74410ebf3968db4afff29414.
