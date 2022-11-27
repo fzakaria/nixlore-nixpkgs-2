@@ -1,15 +1,23 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diswall: init at 0.2.0
-Date: Sun, 27 Nov 2022 14:00:54 +0000
-Message-ID: <187596.merged.1669557654@nixpkgs.nixlore.dev>
-In-Reply-To: <187596@nixpkgs.nixlore.dev>
-References: <187596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nginx: add recommended brotli settings
+Date: Sun, 27 Nov 2022 16:31:54 +0000
+Message-ID: <188002.rc1032960142@nixpkgs.nixlore.dev>
+In-Reply-To: <188002.rc955861019@nixpkgs.nixlore.dev>
+References: <188002@nixpkgs.nixlore.dev> <188002.rc955861019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187596
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002#discussion_r1032960142
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93ecaab8f8b80abf42b2c7e682603ae3744a2c6d.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22836,7 +22836,7 @@ with pkgs;
+>      withPerl = false;
+>      # We don't use `with` statement here on purpose!
+>      # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
+> -    modules = [ nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
+> +    modules = [ nginxModules.brotli nginxModules.rtmp nginxModules.dav nginxModules.moreheaders ];
+
+Removed this changes.
