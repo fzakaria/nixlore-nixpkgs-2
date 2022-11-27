@@ -1,22 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: fix build on aarch64-linux
-Date: Sun, 27 Nov 2022 18:55:54 +0000
-Message-ID: <203267.rc1032993842@nixpkgs.nixlore.dev>
-In-Reply-To: <203267.patch.8a9251cf5c82@nixpkgs.nixlore.dev>
-References: <203267@nixpkgs.nixlore.dev> <203267.patch.8a9251cf5c82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: switch remaining things verified to run on Qt 5.15 to Qt 5.15
+Date: Sun, 27 Nov 2022 18:56:01 +0000
+Message-ID: <203064.merged.1669575361@nixpkgs.nixlore.dev>
+In-Reply-To: <203064@nixpkgs.nixlore.dev>
+References: <203064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203267#discussion_r1032993842
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203064
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -36275,6 +36275,7 @@ with pkgs;
->    root = callPackage ../applications/science/misc/root {
->      python = python3;
->      inherit (darwin.apple_sdk.frameworks) Cocoa CoreSymbolication OpenGL;
-> +    stdenv = if stdenv.isLinux then gcc11Stdenv else stdenv;
-
-Is this specific to aarch64-linux?
+Merged into master as 0ca0937e42c3cf19eb7e0883391c98e60191e028.
