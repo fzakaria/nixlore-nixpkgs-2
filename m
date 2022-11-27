@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.spice-gtk: fix build
-Date: Sun, 27 Nov 2022 18:24:12 +0000
-Message-ID: <203254.merged.1669573452@nixpkgs.nixlore.dev>
-In-Reply-To: <203254@nixpkgs.nixlore.dev>
-References: <203254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] drogon: 1.8.1 -> 1.8.2
+Date: Sun, 27 Nov 2022 18:25:11 +0000
+Message-ID: <203165.c1328311439@nixpkgs.nixlore.dev>
+In-Reply-To: <203165@nixpkgs.nixlore.dev>
+References: <203165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203254
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203165#issuecomment-1328311439
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 081d01470d6252296f078c2d98bcc37f8152eb7e.
+Hmm fails on x86_64 darwin, I get the same error as ofborg
