@@ -1,30 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python310Packages.geomet: add changelog to meta
-Date: Sun, 27 Nov 2022 13:24:07 +0000
-Message-ID: <203258.patch.978bf8cad3a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] maestral-qt: set mainProgram and changelog meta attributes
+Date: Sun, 27 Nov 2022 13:24:08 +0000
+Message-ID: <203258.patch.72c8e4ea33e3@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/978bf8cad3a4d21ab19c540dfa1aeb1693cf55a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/72c8e4ea33e370b557e0462645f832095794c791
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/geomet/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/networking/maestral-qt/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/geomet/default.nix b/pkgs/development/python-modules/geomet/default.nix
-index b8ee1ea7e756..fb5f098f0d9f 100644
---- a/pkgs/development/python-modules/geomet/default.nix
-+++ b/pkgs/development/python-modules/geomet/default.nix
-@@ -32,6 +32,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
+index 1be323decab4..62f44f6f134a 100644
+--- a/pkgs/applications/networking/maestral-qt/default.nix
++++ b/pkgs/applications/networking/maestral-qt/default.nix
+@@ -56,9 +56,11 @@ python3.pkgs.buildPythonApplication rec {
+ 
    meta = with lib; {
-     description = "Convert GeoJSON to WKT/WKB (Well-Known Text/Binary) and vice versa";
-     homepage = "https://github.com/geomet/geomet";
-+    changelog = "https://github.com/geomet/geomet/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ turion ris ];
+     description = "GUI front-end for maestral (an open-source Dropbox client) for Linux";
++    homepage = "https://maestral.app";
++    changelog = "https://github.com/samschott/maestral/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ peterhoeg sfrijters ];
+     platforms = platforms.linux;
+-    homepage = "https://maestral.app";
++    mainProgram = "maestral_qt";
    };
+ }
