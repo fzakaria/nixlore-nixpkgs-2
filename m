@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: fix linking against mariadb
-Date: Sun, 27 Nov 2022 23:39:43 +0000
-Message-ID: <203369.c1328370387@nixpkgs.nixlore.dev>
-In-Reply-To: <203369@nixpkgs.nixlore.dev>
-References: <203369@nixpkgs.nixlore.dev>
+Subject: Re: glib fails to build for aarch64-linux
+Date: Sun, 27 Nov 2022 23:42:01 +0000
+Message-ID: <203363.c1328370845@nixpkgs.nixlore.dev>
+In-Reply-To: <203363@nixpkgs.nixlore.dev>
+References: <203363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203369#issuecomment-1328370387
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203363#issuecomment-1328370845
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/zoneminder-service-exit-code-127/23529/2
+The problem does not occur on my aarch64-linux machine. Looks like it's cross-compiling only?
