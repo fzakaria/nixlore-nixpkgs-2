@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stratisd: 3.3.0 -> 3.4.0
-Date: Sun, 27 Nov 2022 13:58:59 +0000
-Message-ID: <202619.merged.1669557539@nixpkgs.nixlore.dev>
-In-Reply-To: <202619@nixpkgs.nixlore.dev>
-References: <202619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] honk: init at 0.9.8
+Date: Sun, 27 Nov 2022 14:04:56 +0000
+Message-ID: <202698.c1328254333@nixpkgs.nixlore.dev>
+In-Reply-To: <202698@nixpkgs.nixlore.dev>
+References: <202698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202619
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202698#issuecomment-1328254333
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98d30160b437c5d6f6d9338e565e1f47a3ebda14.
+Now the `intro.1` `vim.3`, and `activitypub.7` manpages are installed without the honk- prefix. At least for `intro` and `vim`, that's not great.
