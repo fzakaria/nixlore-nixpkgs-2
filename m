@@ -1,39 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python310Packages.cryptography: remove unused patch
-Date: Sun, 27 Nov 2022 13:23:54 +0000
-Message-ID: <203258.patch.010425a7b1fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] home-assistant.python.pkgs.arcam-fmj: fix tests
+Date: Sun, 27 Nov 2022 13:23:55 +0000
+Message-ID: <203258.patch.a5e20cad206c@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/010425a7b1fcf0ae1e6aa8fe9dea9ec36e2fec41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/a5e20cad206c17371ef15cf511fae8c1b902fac2
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Disable the ones that are incompatible with home-assistant's version of
+pytest-aiohttp.
 ---
- .../cryptography/cryptography-py27-warning.patch   | 14 --------------
- 1 file changed, 14 deletions(-)
- delete mode 100644 pkgs/development/python-modules/cryptography/cryptography-py27-warning.patch
+ pkgs/servers/home-assistant/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cryptography/cryptography-py27-warning.patch b/pkgs/development/python-modules/cryptography/cryptography-py27-warning.patch
-deleted file mode 100644
-index 8233af78a9de..000000000000
---- a/pkgs/development/python-modules/cryptography/cryptography-py27-warning.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--Delete the warning that breaks tests of dependent projects.
--
----- a/src/cryptography/__init__.py
--+++ b/src/cryptography/__init__.py
--@@ -33,9 +32,0 @@ __all__ = [
---
---if sys.version_info[0] == 2:
---    warnings.warn(
---        "Python 2 is no longer supported by the Python core team. Support for "
---        "it is now deprecated in cryptography, and will be removed in the "
---        "next release.",
---        CryptographyDeprecationWarning,
---        stacklevel=2,
---    )
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 6e8dbf7e7dbd..299be96bae04 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -41,6 +41,16 @@ let
+         };
+       });
+ 
++      arcam-fmj = super.arcam-fmj.overridePythonAttrs (old: rec {
++        disabledTestPaths = [
++          # incompatible with pytest-aiohttp 0.3.0
++          # see https://github.com/elupus/arcam_fmj/pull/12
++          "tests/test_fake.py"
++          "tests/test_standard.py"
++          "tests/test_utils.py"
++        ];
++      });
++
+       backoff = super.backoff.overridePythonAttrs (oldAttrs: rec {
+         version = "1.11.1";
+         src = fetchFromGitHub {
