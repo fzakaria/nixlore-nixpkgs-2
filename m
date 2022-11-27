@@ -1,40 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/20] linux: 4.14.299 -> 4.14.300
-Date: Sun, 27 Nov 2022 14:13:12 +0000
-Message-ID: <203265.patch.8d4c7e351de7@nixpkgs.nixlore.dev>
-In-Reply-To: <203265@nixpkgs.nixlore.dev>
-References: <203265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Linux kernel updates 2022-11-27
+Date: Sun, 27 Nov 2022 14:13:13 +0000
+Message-ID: <203207.c1328255983@nixpkgs.nixlore.dev>
+In-Reply-To: <203207@nixpkgs.nixlore.dev>
+References: <203207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203265/commits/8d4c7e351de7fa2a7e611b536d3a6c35d426a11c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203207#issuecomment-1328255983
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d7d63b45279e0b3e3b980ec6922bc1fc4b53abc)
----
- pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
-index 7c2fc0ee9fdf..676302eb1e05 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "4.14.299";
-+  version = "4.14.300";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0p5ic2mrb9vl3qkzvqxhia3kygjv8xa6s1kqkwgd6b4rmq1kc8r6";
-+    sha256 = "047vmh09icm45g7mnmdvyj9cam7747bcpah1s7n9dm5i2j2f906y";
-   };
- } // (args.argsOverride or {}))
+Successfully created backport PR #203265 for `release-22.05`.
