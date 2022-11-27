@@ -1,37 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xz: 5.2.7 -> 5.2.8
-Date: Sun, 27 Nov 2022 08:40:14 +0000
-Message-ID: <203202.patch.cd3cadc00a2b@nixpkgs.nixlore.dev>
-In-Reply-To: <203202@nixpkgs.nixlore.dev>
-References: <203202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.47.2 -> 3.48.0
+Date: Sun, 27 Nov 2022 08:42:05 +0000
+Message-ID: <203164.r1194948372@nixpkgs.nixlore.dev>
+In-Reply-To: <203164@nixpkgs.nixlore.dev>
+References: <203164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203202/commits/cd3cadc00a2bad1a6b614ffa85ac75251d65e003
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203164#pullrequestreview-1194948372
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://git.tukaani.org/?p=xz.git;a=blob;f=NEWS;hb=HEAD
----
- pkgs/tools/compression/xz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index 1f898dbdef4b..3b7600661067 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xz";
--  version = "5.2.7";
-+  version = "5.2.8";
- 
-   src = fetchurl {
-     url = "https://tukaani.org/xz/xz-${version}.tar.bz2";
--    sha256 = "tl8dDCcI5XcW9N0iFpiac4R6xv20Fo/86xVXZ+Irg0s=";
-+    sha256 = "H4pD2fzzJdBJox/kUU3IxEptAM6IYNSMQhLR40nSo+0=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: Trundle <Trundle@users.noreply.github.com>
