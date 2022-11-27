@@ -1,12 +1,12 @@
 From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] vscode-extensions.ms-vscode.PowerShell: 2022.7.2 -> 2022.11.0
-Date: Sun, 27 Nov 2022 01:00:21 +0000
-Message-ID: <203155.patch.7781a88a7819@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] vscode-extensions.pkief.material-icon-theme: 4.19.0 -> 4.22.0
+Date: Sun, 27 Nov 2022 01:00:22 +0000
+Message-ID: <203155.patch.e8acc24008c7@nixpkgs.nixlore.dev>
 In-Reply-To: <203155@nixpkgs.nixlore.dev>
 References: <203155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203155/commits/7781a88a781913580e9120b6564f1f4b220ea600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203155/commits/e8acc24008c7cfef5ea0e95d406ce4790d80f592
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f005a059aee8..ec866ebfdee4 100644
+index ec866ebfdee4..3dd19f111fcb 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1876,8 +1876,8 @@ let
+@@ -2173,8 +2173,8 @@ let
          mktplcRef = {
-           name = "PowerShell";
-           publisher = "ms-vscode";
--          version = "2022.7.2";
--          sha256 = "sha256-YL90dRmOvfbizT+hfkNu267JtG122LTMS9MHCfaMzkk=";
-+          version = "2022.11.0";
-+          sha256 = "01pq84rqh2q6rd0ljfql37q6i1kg597qy0mr7fiz5ddi15zcfn19";
+           name = "material-icon-theme";
+           publisher = "PKief";
+-          version = "4.19.0";
+-          sha256 = "1azkkp4bnd7n8v0m4325hfrr6p6ikid88xbxaanypji25pnyq5a4";
++          version = "4.22.0";
++          sha256 = "0irrivfidgjqfd205gh27r2ccj2anvqgvq7lfaaf92wrrc2zvlsk";
          };
-         meta = with lib; {
-           description = "A Visual Studio Code extension for PowerShell language support";
+         meta = {
+           license = lib.licenses.mit;
