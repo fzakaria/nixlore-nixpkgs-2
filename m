@@ -1,15 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nbconvert: 7.2.3 -> 7.2.5
-Date: Sun, 27 Nov 2022 13:15:28 +0000
-Message-ID: <203192.c1328244732@nixpkgs.nixlore.dev>
-In-Reply-To: <203192@nixpkgs.nixlore.dev>
-References: <203192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vale: 2.21.1 -> 2.21.2
+Date: Sun, 27 Nov 2022 13:16:41 +0000
+Message-ID: <203238.merged.1669555001@nixpkgs.nixlore.dev>
+In-Reply-To: <203238@nixpkgs.nixlore.dev>
+References: <203238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203192#issuecomment-1328244732
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203238
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't checked all logs yet however it seems as if none of them are caused by this PR.
+Merged into master as 537b31017dc6ed38ceeca0b89a576e95edca8919.
