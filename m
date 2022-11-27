@@ -1,30 +1,43 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] AMB-plugins: fix cross compilation by replacing hardcoded g++ with CXX
-Date: Sun, 27 Nov 2022 13:23:03 +0000
-Message-ID: <203258.patch.2f385d8e568b@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] fake-nss: Add support for extra passwd and group lines
+Date: Sun, 27 Nov 2022 13:23:04 +0000
+Message-ID: <203258.patch.be5fad6f989b@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/2f385d8e568b47a19a2ec503b4a6a9e7c008efe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/be5fad6f989bc4f023819420b64105784caa52ea
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/AMB-plugins/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/build-support/fake-nss/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/AMB-plugins/default.nix b/pkgs/applications/audio/AMB-plugins/default.nix
-index 8b03a97d1280..b388674fa449 100644
---- a/pkgs/applications/audio/AMB-plugins/default.nix
-+++ b/pkgs/applications/audio/AMB-plugins/default.nix
-@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
-     sed -i 's@/usr/bin/install@install@g' Makefile
-     sed -i 's@/bin/rm@rm@g' Makefile
-     sed -i 's@/usr/lib/ladspa@$(out)/lib/ladspa@g' Makefile
-+    sed -i 's@g++@$(CXX)@g' Makefile
-   '';
- 
-   preInstall="mkdir -p $out/lib/ladspa";
+diff --git a/pkgs/build-support/fake-nss/default.nix b/pkgs/build-support/fake-nss/default.nix
+index 9e0b60133e00..7d85ec5fc0a5 100644
+--- a/pkgs/build-support/fake-nss/default.nix
++++ b/pkgs/build-support/fake-nss/default.nix
+@@ -2,17 +2,17 @@
+ # Useful when packaging binaries that insist on using nss to look up
+ # username/groups (like nginx).
+ # /bin/sh is fine to not exist, and provided by another shim.
+-{ symlinkJoin, writeTextDir, runCommand }:
++{ lib, symlinkJoin, writeTextDir, runCommand, extraPasswdLines ? [], extraGroupLines ? [] }:
+ symlinkJoin {
+   name = "fake-nss";
+   paths = [
+     (writeTextDir "etc/passwd" ''
+       root:x:0:0:root user:/var/empty:/bin/sh
+-      nobody:x:65534:65534:nobody:/var/empty:/bin/sh
++      ${lib.concatStrings (map (line: line + "\n") extraPasswdLines)}nobody:x:65534:65534:nobody:/var/empty:/bin/sh
+     '')
+     (writeTextDir "etc/group" ''
+       root:x:0:
+-      nobody:x:65534:
++      ${lib.concatStrings (map (line: line + "\n") extraGroupLines)}nobody:x:65534:
+     '')
+     (writeTextDir "etc/nsswitch.conf" ''
+       hosts: files dns
