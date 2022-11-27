@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ballerina: use openjdk_headless
-Date: Sun, 27 Nov 2022 14:47:56 +0000
-Message-ID: <202784.c1328262235@nixpkgs.nixlore.dev>
-In-Reply-To: <202784@nixpkgs.nixlore.dev>
-References: <202784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spring: use python3
+Date: Sun, 27 Nov 2022 14:52:20 +0000
+Message-ID: <202973.r1194997409@nixpkgs.nixlore.dev>
+In-Reply-To: <202973@nixpkgs.nixlore.dev>
+References: <202973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202784#issuecomment-1328262235
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202973#pullrequestreview-1194997409
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #203274 for `release-22.11`.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
