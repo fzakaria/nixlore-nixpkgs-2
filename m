@@ -1,39 +1,30 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] scdoc: fix cross compilation by setting HOST_SCDOC
-Date: Sun, 27 Nov 2022 13:23:02 +0000
-Message-ID: <203258.patch.ebf3045fff1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] AMB-plugins: fix cross compilation by replacing hardcoded g++ with CXX
+Date: Sun, 27 Nov 2022 13:23:03 +0000
+Message-ID: <203258.patch.2f385d8e568b@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/ebf3045fff1c4ff9ab520b9e9a990720a4d474c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/2f385d8e568b47a19a2ec503b4a6a9e7c008efe8
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/scdoc/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/AMB-plugins/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/typesetting/scdoc/default.nix b/pkgs/tools/typesetting/scdoc/default.nix
-index c64136ad6b98..17a91d18e393 100644
---- a/pkgs/tools/typesetting/scdoc/default.nix
-+++ b/pkgs/tools/typesetting/scdoc/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromSourcehut }:
-+{ lib, stdenv, fetchFromSourcehut, buildPackages }:
- 
- stdenv.mkDerivation rec {
-   pname = "scdoc";
-@@ -17,6 +17,10 @@ stdenv.mkDerivation rec {
-       --replace "/usr/local" "$out"
+diff --git a/pkgs/applications/audio/AMB-plugins/default.nix b/pkgs/applications/audio/AMB-plugins/default.nix
+index 8b03a97d1280..b388674fa449 100644
+--- a/pkgs/applications/audio/AMB-plugins/default.nix
++++ b/pkgs/applications/audio/AMB-plugins/default.nix
+@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
+     sed -i 's@/usr/bin/install@install@g' Makefile
+     sed -i 's@/bin/rm@rm@g' Makefile
+     sed -i 's@/usr/lib/ladspa@$(out)/lib/ladspa@g' Makefile
++    sed -i 's@g++@$(CXX)@g' Makefile
    '';
  
-+  makeFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "HOST_SCDOC=${buildPackages.scdoc}/bin/scdoc"
-+  ];
-+
-   doCheck = true;
- 
-   meta = with lib; {
+   preInstall="mkdir -p $out/lib/ladspa";
