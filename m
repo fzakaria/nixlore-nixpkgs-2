@@ -1,26 +1,26 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] xorg.imake: fix cross
-Date: Sun, 27 Nov 2022 16:57:48 +0000
-Message-ID: <203291.patch.ddb88250e40a@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] xorg.xdm: fix cross
+Date: Sun, 27 Nov 2022 16:57:49 +0000
+Message-ID: <203291.patch.efb9b804a7aa@nixpkgs.nixlore.dev>
 In-Reply-To: <203291@nixpkgs.nixlore.dev>
 References: <203291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/ddb88250e40a7a68f07130413efae0c863831125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/efb9b804a7aae14aec9872650e0cf5d12acd47fe
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ```
-imake-aarch64-unknown-linux-gnu> checking for cpp... no
-imake-aarch64-unknown-linux-gnu> checking if aarch64-unknown-linux-gnu-gcc -E requires -undef... aarch64-unknown-linux-gnu-gcc: fatal error: noinput files
-imake-aarch64-unknown-linux-gnu> compilation terminated.
-imake-aarch64-unknown-linux-gnu> aarch64-unknown-linux-gnu-gcc: fatal error: no input files
-imake-aarch64-unknown-linux-gnu> compilation terminated.
-imake-aarch64-unknown-linux-gnu> aarch64-unknown-linux-gnu-gcc: fatal error: no input files
-imake-aarch64-unknown-linux-gnu> compilation terminated.
-imake-aarch64-unknown-linux-gnu> configure: error: aarch64-unknown-linux-gnu-gcc -E defines unix with or without -undef.  I don't know what to do.
+xdm-aarch64-unknown-linux-gnu> checking for cpp... no
+xdm-aarch64-unknown-linux-gnu> checking if aarch64-unknown-linux-gnu-gcc -E requires -undef... aarch64-unknown-linux-gnu-gcc: fatal error: noinput files
+xdm-aarch64-unknown-linux-gnu> compilation terminated.
+xdm-aarch64-unknown-linux-gnu> aarch64-unknown-linux-gnu-gcc: fatal error: no input files
+xdm-aarch64-unknown-linux-gnu> compilation terminated.
+xdm-aarch64-unknown-linux-gnu> aarch64-unknown-linux-gnu-gcc: fatal error: no input files
+xdm-aarch64-unknown-linux-gnu> compilation terminated.
+xdm-aarch64-unknown-linux-gnu> configure: error: aarch64-unknown-linux-gnu-gcc -E defines unix with or without -undef.  I don't know what to do.
 ```
 
 it appears that the configure script isn't checking
@@ -36,19 +36,22 @@ $as_echo_n "checking for $ac_word... " >&6; }
 if ${ac_cv_path_RAWCPP+:} false; then :
 ```
 ---
- pkgs/servers/x11/xorg/overrides.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/x11/xorg/overrides.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index baf968fe309f..a472c1983223 100644
+index a472c1983223..ae6f437d4a19 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -68,6 +68,8 @@ self: super:
-       then "${tradcpp}/bin/cpp"
-       else "gcc"}\"'";
+@@ -153,6 +153,11 @@ self: super:
  
-+    configureFlags = attrs.configureFlags or [] ++ [ "ac_cv_path_RAWCPP=${stdenv.cc.targetPrefix}cpp" ];
-+
-     inherit tradcpp;
+   xdm = super.xdm.overrideAttrs (attrs: {
+     buildInputs = attrs.buildInputs ++ [ libxcrypt ];
++    configureFlags = attrs.configureFlags or [] ++ [
++      "ac_cv_path_RAWCPP=${stdenv.cc.targetPrefix}cpp"
++    ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
++      # checking for /dev/urandom... configure: error: cannot check for file existence when cross compiling
++      [ "ac_cv_file__dev_urandom=true" "ac_cv_file__dev_random=true" ];
    });
  
+   # Propagate some build inputs because of header file dependencies.
