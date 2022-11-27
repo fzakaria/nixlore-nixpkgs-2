@@ -1,54 +1,24 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaldi: 2021-12-03 -> 2022-09-26
-Date: Sun, 27 Nov 2022 12:22:06 +0000
-Message-ID: <203242.patch.dd647368ff9d@nixpkgs.nixlore.dev>
-In-Reply-To: <203242@nixpkgs.nixlore.dev>
-References: <203242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.can: 4.0.0 -> 4.1.0
+Date: Sun, 27 Nov 2022 12:23:49 +0000
+Message-ID: <203239.c1328235648@nixpkgs.nixlore.dev>
+In-Reply-To: <203239@nixpkgs.nixlore.dev>
+References: <203239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203242/commits/dd647368ff9dc178d44b3b95b1970592276db720
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203239#issuecomment-1328235648
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/kaldi/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 203239` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/audio/kaldi/default.nix b/pkgs/tools/audio/kaldi/default.nix
-index 57c46ce6cfdf..79da94f72435 100644
---- a/pkgs/tools/audio/kaldi/default.nix
-+++ b/pkgs/tools/audio/kaldi/default.nix
-@@ -25,19 +25,18 @@ let
- in
- stdenv.mkDerivation {
-   pname = "kaldi";
--  version = "2021-12-03";
-+  version = "unstable-2022-09-26";
- 
-   src = fetchFromGitHub {
-     owner = "kaldi-asr";
-     repo = "kaldi";
--    rev = "2b016ab8cb018e031ab3bf01ec36cc2950c7e509";
--    sha256 = "sha256-R8CrY7cwU5XfeGEgeFuZ0ApsEcEmWN/lrZaCjz85tyk=";
-+    rev = "f6f4ccaf213f0fe8b26e633a7dc0c802150626a0";
-+    sha256 = "sha256-ybW2J4lWf6YaQGZZvxEVDUMAg84DC17W+yX6ZsuBDac=";
-   };
- 
-   cmakeFlags = [
-     "-DKALDI_BUILD_TEST=off"
-     "-DBUILD_SHARED_LIBS=on"
--  ] ++ lib.optionals stdenv.isDarwin [
-     "-DBLAS_LIBRARIES=-lblas"
-     "-DLAPACK_LIBRARIES=-llapack"
-   ];
-@@ -71,6 +70,8 @@ stdenv.mkDerivation {
-     export PATH=$(pwd)/bin:$PATH
-   '';
- 
-+  outputs = [ "out" "dev" ];
-+
-   buildInputs = [
-     openblas
-     openfst
+  6 packages built:
+
+- expliot
+- gallia
+- python310Packages.can
+- python310Packages.canopen
+- python39Packages.can
+- python39Packages.canopen
