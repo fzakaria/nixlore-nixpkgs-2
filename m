@@ -1,23 +1,20 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocm-related: build documentation by default
-Date: Sun, 27 Nov 2022 19:05:37 +0000
-Message-ID: <203301.rc1032995059@nixpkgs.nixlore.dev>
-In-Reply-To: <203301.rc1032987249@nixpkgs.nixlore.dev>
-References: <203301@nixpkgs.nixlore.dev> <203301.rc1032987249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] gringo: remove at 4.5.4
+Date: Sun, 27 Nov 2022 19:06:26 +0000
+Message-ID: <203324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203301#discussion_r1032995059
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203324
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/miopen/default.nix b/pkgs/development/libraries/miopen/default.nix
-> @@ -179,22 +172,14 @@ in stdenv.mkDerivation (finalAttrs: {
->  
->    postInstall = ''
->      rm $out/bin/install_precompiled_kernels.sh
-> +    mv ../doc/html $out/share/doc/miopen-${if useOpenCL then "opencl" else "hip"}
-> +    mv ../doc/pdf/miopen.pdf $out/share/doc/miopen-${if useOpenCL then "opencl" else "hip"}
+Bot-based backport to `release-22.11`, triggered by a label in #202792.
 
-Ah, so it happens automatically? Makes sense then.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203324
+base-commit: bd25762cbcab83307617f0c9fc853e5b4dfae7f6
