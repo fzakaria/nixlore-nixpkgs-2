@@ -1,43 +1,36 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] perf-linux: tweak make flags to supress build warnings
-Date: Sun, 27 Nov 2022 13:24:09 +0000
-Message-ID: <203258.patch.45b100554d51@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python310Packages.flake8-import-order: 0.18.1 -> 0.18.2
+Date: Sun, 27 Nov 2022 13:24:10 +0000
+Message-ID: <203258.patch.87c8b4724b97@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/45b100554d51fade8098a7fea314d24af1395d15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/87c8b4724b971aaefb58f3be431e4383cf390fcc
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/perf/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/flake8-import-order/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-index e4c8be02cbb0..ae028b980ce2 100644
---- a/pkgs/os-specific/linux/kernel/perf/default.nix
-+++ b/pkgs/os-specific/linux/kernel/perf/default.nix
-@@ -78,7 +78,10 @@ stdenv.mkDerivation {
-     patchShebangs pmu-events/jevents.py
-   '';
+diff --git a/pkgs/development/python-modules/flake8-import-order/default.nix b/pkgs/development/python-modules/flake8-import-order/default.nix
+index 25aa995f9122..be89c1fcab21 100644
+--- a/pkgs/development/python-modules/flake8-import-order/default.nix
++++ b/pkgs/development/python-modules/flake8-import-order/default.nix
+@@ -2,11 +2,11 @@
  
--  makeFlags = [ "prefix=$(out)" "WERROR=0" ] ++ kernel.makeFlags;
-+  makeFlags = [ "prefix=$(out)" "WERROR=0" "ASCIIDOC8=1" ] ++ kernel.makeFlags
-+    ++ lib.optional (!withGtk) "NO_GTK2=1"
-+    ++ lib.optional (!withZstd) "NO_LIBZSTD=1"
-+    ++ lib.optional (!withLibcap) "NO_LIBCAP=1";
+ buildPythonPackage rec {
+   pname = "flake8-import-order";
+-  version = "0.18.1";
++  version = "0.18.2";
  
-   hardeningDisable = [ "format" ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "14kfvsagqc6lrplvf3x58ia6x744bk8fj91wmk0hcipa8naw73d2";
++    sha256 = "sha256-4jlB+JLaPgwJ1xG6u7DHO8c1JC6bIWtyZhZ1ipINkA4=";
+   };
  
-@@ -127,7 +130,7 @@ stdenv.mkDerivation {
- 
-   doCheck = false; # requires "sparse"
- 
--  installFlags = [ "install" "install-man" "ASCIIDOC8=1" "prefix=$(out)" ];
-+  installTargets = [ "install" "install-man" ];
- 
-   # TODO: Add completions based on perf-completion.sh
-   postInstall = ''
+   propagatedBuildInputs = [ pycodestyle ] ++ lib.optional (!isPy3k) enum34;
