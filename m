@@ -1,15 +1,26 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] ungoogled-chromium: 107.0.5304.110 -> 107.0.5304.122
-Date: Sun, 27 Nov 2022 11:02:25 +0000
-Message-ID: <202937.merged.1669546945@nixpkgs.nixlore.dev>
-In-Reply-To: <202937@nixpkgs.nixlore.dev>
-References: <202937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] terraform-providers: various
+Date: Sun, 27 Nov 2022 11:04:51 +0000
+Message-ID: <203000.rc1032910288@nixpkgs.nixlore.dev>
+In-Reply-To: <203000.rc1032909829@nixpkgs.nixlore.dev>
+References: <203000@nixpkgs.nixlore.dev> <203000.rc1032909829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202937
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203000#discussion_r1032910288
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 835f32ed66ef1604c46cedc8232d466c1b6f3da7.
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+> @@ -1221,15 +1176,6 @@
+>      "spdx": "MPL-2.0",
+>      "vendorHash": "sha256-smeySV1kReZyF9bRCunEr89IV219f9845wcHHI1zFz8="
+>    },
+> -  "vercel": {
+> -    "hash": "sha256-/LHyNxal5Il/UzXdCKfVRzK/VVfSYMgoeKerWsedmho=",
+> -    "homepage": "https://registry.terraform.io/providers/ondrejsika/vercel",
+> -    "owner": "ondrejsika",
+> -    "repo": "terraform-provider-vercel",
+
+https://api.github.com/repos/ondrejsika/terraform-provider-vercel/license
