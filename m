@@ -1,21 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patchelf_0_14: rename to patchelfStable
-Date: Sun, 27 Nov 2022 17:04:02 +0000
-Message-ID: <203295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patchelf_0_14: rename to patchelfStable
+Date: Sun, 27 Nov 2022 17:04:03 +0000
+Message-ID: <203295.patch.ec045d118ac4@nixpkgs.nixlore.dev>
+In-Reply-To: <203295@nixpkgs.nixlore.dev>
+References: <203295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203295/commits/ec045d118ac4997d537892155d48ceaefe690d01
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 It was 0.15.x already, and r-ryantm keeps suggesting updates.
-
-###### Description of changes
-
-No rebuilds, so the usual checklist doesn't apply.  Discussed around https://github.com/NixOS/nixpkgs/pull/198375#issuecomment-1295717860
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203295
-base-commit: f56d74c14806d7cdfae292d9d48de81c68f4c6a2
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 39e432804015..ab072e03a2d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17534,11 +17534,11 @@ with pkgs;
+   patchelf = if with stdenv.buildPlatform; isAarch64 && isMusl then
+     patchelf_0_13
+   else
+-    patchelf_0_14;
++    patchelfStable;
+   patchelf_0_13 = callPackage ../development/tools/misc/patchelf/0.13.nix {
+-    patchelf = patchelf_0_14;
++    patchelf = patchelfStable;
+   };
+-  patchelf_0_14 = callPackage ../development/tools/misc/patchelf { };
++  patchelfStable = callPackage ../development/tools/misc/patchelf { };
+ 
+   patchelfUnstable = lowPrio (callPackage ../development/tools/misc/patchelf/unstable.nix { });
+ 
