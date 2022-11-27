@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlit: 1.13.0 -> 1.15.0
-Date: Sun, 27 Nov 2022 23:16:51 +0000
-Message-ID: <203249.c1328365901@nixpkgs.nixlore.dev>
-In-Reply-To: <203249@nixpkgs.nixlore.dev>
-References: <203249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: fix build on aarch64-linux
+Date: Sun, 27 Nov 2022 23:18:52 +0000
+Message-ID: <203267.r1195072683@nixpkgs.nixlore.dev>
+In-Reply-To: <203267@nixpkgs.nixlore.dev>
+References: <203267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203249#issuecomment-1328365901
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203267#pullrequestreview-1195072683
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Approved.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
