@@ -1,40 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python310Packages.frozenlist: 1.3.1 -> 1.3.3
-Date: Sun, 27 Nov 2022 16:58:01 +0000
-Message-ID: <203291.patch.46827e6a5b3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python310Packages.httplib2: 0.20.4 -> 0.21.0
+Date: Sun, 27 Nov 2022 16:58:02 +0000
+Message-ID: <203291.patch.75921c996ce1@nixpkgs.nixlore.dev>
 In-Reply-To: <203291@nixpkgs.nixlore.dev>
 References: <203291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/46827e6a5b3ef3ef8cffbe6ce93ef9aba41ea05e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203291/commits/75921c996ce1e7ffc1951f863f50f612f88d88e4
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/frozenlist/default.nix | 4 ++--
+ pkgs/development/python-modules/httplib2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/frozenlist/default.nix b/pkgs/development/python-modules/frozenlist/default.nix
-index 73a5bfdb73fc..531ee2b925b2 100644
---- a/pkgs/development/python-modules/frozenlist/default.nix
-+++ b/pkgs/development/python-modules/frozenlist/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
+index 7f331c8edad4..f817d8dff2d5 100644
+--- a/pkgs/development/python-modules/httplib2/default.nix
++++ b/pkgs/development/python-modules/httplib2/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "frozenlist";
--  version = "1.3.1";
-+  version = "1.3.3";
+   pname = "httplib2";
+-  version = "0.20.4";
++  version = "0.21.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "aio-libs";
+   src = fetchFromGitHub {
+     owner = pname;
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-nOzS004uduS5C8y4ig0IaYyfk+h94uTiN048X66HO+Q=";
-+    hash = "sha256-lJWRdXvuzyvJwNSpv0+ojY4rwws3jwDtlLOqYyLPrZc=";
+-    sha256 = "sha256-eLvxmG9PUX+2RB3M6oG442Wmh6c5GI/aKP/Z8Z5Ixq8=";
++    sha256 = "sha256-1Pl+l28J7crfO2UY/9/D019IzOHWOwjR+UvVEHICTqU=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
