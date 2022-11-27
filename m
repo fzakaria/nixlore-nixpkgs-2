@@ -1,205 +1,39 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pyocd: move from all-packages
-Date: Sun, 27 Nov 2022 21:25:33 +0000
-Message-ID: <203343.patch.3eebbbde10d6@nixpkgs.nixlore.dev>
-In-Reply-To: <203343@nixpkgs.nixlore.dev>
-References: <203343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python310Packages.caldav: 0.9.1 -> 0.11.0
+Date: Sun, 27 Nov 2022 21:25:39 +0000
+Message-ID: <203344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203343/commits/3eebbbde10d69a0502b6a12efa3c32c37e62c7d8
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203344
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/embedded/pyocd/default.nix   | 72 -------------------
- .../python-modules/pyocd/default.nix          | 72 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- pkgs/top-level/python-packages.nix            |  2 +
- 4 files changed, 75 insertions(+), 73 deletions(-)
- delete mode 100644 pkgs/development/embedded/pyocd/default.nix
- create mode 100644 pkgs/development/python-modules/pyocd/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/embedded/pyocd/default.nix b/pkgs/development/embedded/pyocd/default.nix
-deleted file mode 100644
-index 52cf703a71aa..000000000000
---- a/pkgs/development/embedded/pyocd/default.nix
-+++ /dev/null
-@@ -1,72 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, fetchpatch
--, capstone
--, cmsis-pack-manager
--, colorama
--, intelhex
--, intervaltree
--, natsort
--, prettytable
--, pyelftools
--, pylink-square
--, pyusb
--, pyyaml
--, typing-extensions
--, stdenv
--, hidapi
--, pytestCheckHook
--}:
--
--buildPythonPackage rec {
--  pname = "pyocd";
--  version = "0.34.1";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-Fpa2IEsLOQ8ylGI/5D6h+22j1pvrvE9IMIyhCtyM6qU=";
--  };
--
--  patches = [
--    # https://github.com/pyocd/pyOCD/pull/1332
--    (fetchpatch {
--      name = "libusb-package-optional.patch";
--      url = "https://github.com/pyocd/pyOCD/commit/0b980cf253e3714dd2eaf0bddeb7172d14089649.patch";
--      sha256 = "sha256-B2+50VntcQELeakJbCeJdgI1iBU+h2NkXqba+LRYa/0=";
--    })
--  ];
--
--  propagatedBuildInputs = [
--    capstone
--    cmsis-pack-manager
--    colorama
--    intelhex
--    intervaltree
--    natsort
--    prettytable
--    pyelftools
--    pylink-square
--    pyusb
--    pyyaml
--    typing-extensions
--  ] ++ lib.optionals (!stdenv.isLinux) [
--    hidapi
--  ];
--
--  checkInputs = [ pytestCheckHook ];
--
--  pythonImportsCheck = [ "pyocd" ];
--
--  postPatch = ''
--    substituteInPlace setup.cfg \
--        --replace "libusb-package>=1.0,<2.0" ""
--  '';
--
--  meta = with lib; {
--    description = "Python library for programming and debugging Arm Cortex-M microcontrollers";
--    homepage = "https://pyocd.io/";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ frogamic sbruder ];
--  };
--}
-diff --git a/pkgs/development/python-modules/pyocd/default.nix b/pkgs/development/python-modules/pyocd/default.nix
-new file mode 100644
-index 000000000000..52cf703a71aa
---- /dev/null
-+++ b/pkgs/development/python-modules/pyocd/default.nix
-@@ -0,0 +1,72 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, fetchpatch
-+, capstone
-+, cmsis-pack-manager
-+, colorama
-+, intelhex
-+, intervaltree
-+, natsort
-+, prettytable
-+, pyelftools
-+, pylink-square
-+, pyusb
-+, pyyaml
-+, typing-extensions
-+, stdenv
-+, hidapi
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyocd";
-+  version = "0.34.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-Fpa2IEsLOQ8ylGI/5D6h+22j1pvrvE9IMIyhCtyM6qU=";
-+  };
-+
-+  patches = [
-+    # https://github.com/pyocd/pyOCD/pull/1332
-+    (fetchpatch {
-+      name = "libusb-package-optional.patch";
-+      url = "https://github.com/pyocd/pyOCD/commit/0b980cf253e3714dd2eaf0bddeb7172d14089649.patch";
-+      sha256 = "sha256-B2+50VntcQELeakJbCeJdgI1iBU+h2NkXqba+LRYa/0=";
-+    })
-+  ];
-+
-+  propagatedBuildInputs = [
-+    capstone
-+    cmsis-pack-manager
-+    colorama
-+    intelhex
-+    intervaltree
-+    natsort
-+    prettytable
-+    pyelftools
-+    pylink-square
-+    pyusb
-+    pyyaml
-+    typing-extensions
-+  ] ++ lib.optionals (!stdenv.isLinux) [
-+    hidapi
-+  ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "pyocd" ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+        --replace "libusb-package>=1.0,<2.0" ""
-+  '';
-+
-+  meta = with lib; {
-+    description = "Python library for programming and debugging Arm Cortex-M microcontrollers";
-+    homepage = "https://pyocd.io/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ frogamic sbruder ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 550a07a09112..191cc12287b6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10721,7 +10721,7 @@ with pkgs;
- 
-   pympress = callPackage ../applications/office/pympress { };
- 
--  pyocd = python3Packages.callPackage ../development/embedded/pyocd { };
-+  pyocd = with python3Packages; toPythonApplication pyocd;
- 
-   pypass = with python3Packages; toPythonApplication pypass;
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5c357d23bfc9..0f22e1761ccf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8264,6 +8264,8 @@ self: super: with self; {
- 
-   pyobihai = callPackage ../development/python-modules/pyobihai { };
- 
-+  pyocd = callPackage ../development/python-modules/pyocd { };
-+
-   pyocr = callPackage ../development/python-modules/pyocr {
-     tesseract = pkgs.tesseract4;
-   };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203344
+base-commit: cdad0ce127b0b32ae8c5c07233f44dd63a85661a
