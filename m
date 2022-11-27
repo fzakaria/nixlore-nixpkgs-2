@@ -1,15 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] txt2tags: 2.6 -> unstable-2022-10-17
-Date: Sun, 27 Nov 2022 00:58:13 +0000
-Message-ID: <202902.c1328143727@nixpkgs.nixlore.dev>
-In-Reply-To: <202902@nixpkgs.nixlore.dev>
-References: <202902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvtk: build using python3
+Date: Sun, 27 Nov 2022 01:00:52 +0000
+Message-ID: <202766.c1328144033@nixpkgs.nixlore.dev>
+In-Reply-To: <202766@nixpkgs.nixlore.dev>
+References: <202766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202902#issuecomment-1328143727
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202766#issuecomment-1328144033
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #203154 for `release-22.11`.
+Result of `nixpkgs-review pr 202766` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- ams-lv2
+- fmsynth
+- lvtk
