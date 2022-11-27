@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unciv: 4.3.1 -> 4.4.3
-Date: Sun, 27 Nov 2022 11:37:55 +0000
-Message-ID: <203234.patch.e550b2c9c816@nixpkgs.nixlore.dev>
-In-Reply-To: <203234@nixpkgs.nixlore.dev>
-References: <203234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pe-bear: init at 0.6.1
+Date: Sun, 27 Nov 2022 11:38:28 +0000
+Message-ID: <203139.c1328227572@nixpkgs.nixlore.dev>
+In-Reply-To: <203139@nixpkgs.nixlore.dev>
+References: <203139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203234/commits/e550b2c9c8166f053c71361db52130362325fb6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203139#issuecomment-1328227572
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/unciv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/unciv/default.nix b/pkgs/games/unciv/default.nix
-index 604f01fafd1e..76dac1e5e278 100644
---- a/pkgs/games/unciv/default.nix
-+++ b/pkgs/games/unciv/default.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "unciv";
--  version = "4.3.1";
-+  version = "4.4.3";
- 
-   src = fetchurl {
-     url = "https://github.com/yairm210/Unciv/releases/download/${version}/Unciv.jar";
--    sha256 = "sha256-qgjMQSkSYp/Tk9Acr21Nd5gLq9JLmEYsfSC+Ia362+c=";
-+    sha256 = "sha256-oPZdQEfWgVo4M0WDhKfDDB4GqnzQEM8x79FSa3jC+U0=";
-   };
- 
-   dontUnpack = true;
+It would be great if we had some `drv.passthru.tests.some-basic-check` test for this in order to make maintenance easier.
