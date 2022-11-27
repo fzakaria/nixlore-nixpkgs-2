@@ -1,110 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] blitz: 1.0.1 -> 1.0.2
-Date: Sun, 27 Nov 2022 13:23:27 +0000
-Message-ID: <203258.patch.e42d15aea65a@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] linuxKernel.kernels.linux_lqx: 6.0.8 -> 6.0.10
+Date: Sun, 27 Nov 2022 13:23:28 +0000
+Message-ID: <203258.patch.be48c4d6aa89@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/e42d15aea65a653bd1bb133be99c86d410f5b175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/be48c4d6aa896c077f978bb3bbd39aa0a0e34e9f
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/blitzpp/blitz/releases/tag/1.0.2
 ---
- pkgs/development/libraries/blitz/default.nix | 51 +++++++++++---------
- 1 file changed, 27 insertions(+), 24 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/blitz/default.nix b/pkgs/development/libraries/blitz/default.nix
-index 2b5e5a4addca..d48669845485 100644
---- a/pkgs/development/libraries/blitz/default.nix
-+++ b/pkgs/development/libraries/blitz/default.nix
-@@ -1,10 +1,12 @@
- { stdenv
- , lib
- , fetchFromGitHub
-+, fetchpatch
-+, cmake
- , pkg-config
- , gfortran
- , texinfo
--, python2
-+, python3
- , boost
-   # Select SIMD alignment width (in bytes) for vectorization.
- , simdWidth ? 1
-@@ -23,35 +25,37 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "blitz++";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "blitzpp";
-     repo = "blitz";
--    rev = "1.0.1";
--    sha256 = "0nq84vwvvbq7m0my6h835ijfw53bxdp42qjc6kjhk436888qy9rh";
-+    rev = version;
-+    hash = "sha256-wZDg+4lCd9iHvxuQQE/qs58NorkxZ0+mf+8PKQ57CDE=";
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 9863e3c4f4ee..40ce7182a4e9 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -11,9 +11,9 @@ let
    };
- 
--  nativeBuildInputs = [ pkg-config python2 texinfo ];
-+  patches = [
-+    # https://github.com/blitzpp/blitz/pull/180
-+    (fetchpatch {
-+      name = "use-cmake-install-full-dir.patch";
-+      url = "https://github.com/blitzpp/blitz/commit/020f1d768c7fa3265cec244dc28f3dc8572719c5.patch";
-+      hash = "sha256-8hYFNyWrejjIWPN/HzIOphD4Aq6Soe0FFUBmwV4tpWQ=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    python3
-+    texinfo
-+  ];
-+
-   buildInputs = [ gfortran texinfo boost ];
- 
--  configureFlags =
--    [
--      "--enable-shared"
--      "--disable-static"
--      "--enable-fortran"
--      "--enable-optimize"
--      "--with-pic=yes"
--      "--enable-html-docs"
--      "--disable-doxygen"
--      "--disable-dot"
--      "--disable-latex-docs"
--      "--enable-simd-width=${toString simdWidth}"
--      "--with-boost=${boost.dev}"
--      "--with-boost-libdir=${boost.out}/lib"
--    ] ++ optional enablePadding "--enable-array-length-padding"
--    ++ optional enableSerialization "--enable-serialization"
--    ++ optional stdenv.is64bit "--enable-64bit";
-+  cmakeFlags = optional enablePadding "-DARRAY_LENGTH_PADDING=ON"
-+    ++ optional enableSerialization "-DENABLE_SERIALISATION=ON"
-+    ++ optional stdenv.is64bit "-DBZ_FULLY64BIT=ON";
-+    # FIXME ++ optional doCheck "-DBUILD_TESTING=ON";
- 
-   # skip broken library name detection
-   ax_boost_user_serialization_lib = lib.optionalString stdenv.isDarwin "boost_serialization";
-@@ -59,12 +63,11 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   inherit doCheck;
--  checkTarget = "check-testsuite check-examples";
- 
-   meta = with lib; {
-     description = "Fast multi-dimensional array library for C++";
-     homepage = "https://sourceforge.net/projects/blitz/";
--    license = licenses.lgpl3;
-+    license = with licenses; [ artistic2 /* or */ bsd3 /* or */ lgpl3Plus ];
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ ToxicFrog ];
-     longDescription = ''
+   # ./update-zen.py lqx
+   lqxVariant = {
+-    version = "6.0.8"; #lqx
++    version = "6.0.10"; #lqx
+     suffix = "lqx1"; #lqx
+-    sha256 = "1jjna3g1x58r8qz323fmdzf6ws3anjqdw57r12fnvq3by660p0qh"; #lqx
++    sha256 = "0hbak9m4j259xrhbv173axbfzr13r47xqsax7s64ga9688bra1m7"; #lqx
+     isLqx = true;
+   };
+   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
