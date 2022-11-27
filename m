@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emptty: init at 0.9.0
+Subject: Re: [PATCH 0/1] popura: init at 0.4.6
 Date: Sun, 27 Nov 2022 09:59:48 +0000
-Message-ID: <203179.c1328210227@nixpkgs.nixlore.dev>
-In-Reply-To: <203179@nixpkgs.nixlore.dev>
-References: <203179@nixpkgs.nixlore.dev>
+Message-ID: <203186.c1328210231@nixpkgs.nixlore.dev>
+In-Reply-To: <203186@nixpkgs.nixlore.dev>
+References: <203186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203179#issuecomment-1328210227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203186#issuecomment-1328210231
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
