@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sbcl: 2.2.9 -> 2.2.10
-Date: Sat, 26 Nov 2022 17:36:02 +0000
-Message-ID: <200994.merged.1669484162@nixpkgs.nixlore.dev>
-In-Reply-To: <200994@nixpkgs.nixlore.dev>
-References: <200994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swtpm: 0.7.3 -> 0.8.0
+Date: Sun, 27 Nov 2022 01:29:57 +0000
+Message-ID: <200965.merged.1669512597@nixpkgs.nixlore.dev>
+In-Reply-To: <200965@nixpkgs.nixlore.dev>
+References: <200965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200994
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200965
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f49ee75d3ebbd2eb94c1ea54637e209be4605f7e.
+Merged into master as 40979144425046ebc249942aa3d00bd96315de5d.
