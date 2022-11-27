@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] simdjson: 3.0.0 -> 3.0.1
-Date: Sun, 27 Nov 2022 13:23:56 +0000
-Message-ID: <203258.patch.eec8ac478baa@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python310Packages.pydeps: add changelog to meta
+Date: Sun, 27 Nov 2022 13:23:57 +0000
+Message-ID: <203258.patch.f710be97474e@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/eec8ac478baadb7106459f7c18bf141c747f4a09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/f710be97474e4c2a51c3fece62e42884baf66c1e
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/simdjson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pydeps/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/simdjson/default.nix b/pkgs/development/libraries/simdjson/default.nix
-index 5a4e82d815fc..215b1ebc4f01 100644
---- a/pkgs/development/libraries/simdjson/default.nix
-+++ b/pkgs/development/libraries/simdjson/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "simdjson";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "simdjson";
-     repo = "simdjson";
-     rev = "v${version}";
--    sha256 = "sha256-Ub0gHxnc4ljVqbAWuFJYBuhA4FjX4ypg1gaPXUrcWkE=";
-+    sha256 = "sha256-e5u9+H4rILIDpnZxzVV9wbjhR9tRqnf11i2Kn39DTzo=";
+diff --git a/pkgs/development/python-modules/pydeps/default.nix b/pkgs/development/python-modules/pydeps/default.nix
+index 00f257be765e..88d2d521dfde 100644
+--- a/pkgs/development/python-modules/pydeps/default.nix
++++ b/pkgs/development/python-modules/pydeps/default.nix
+@@ -54,6 +54,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python module dependency visualization";
+     homepage = "https://github.com/thebjorn/pydeps";
++    changelog = "https://github.com/thebjorn/pydeps/releases/tag/v${version}";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   nativeBuildInputs = [ cmake ];
