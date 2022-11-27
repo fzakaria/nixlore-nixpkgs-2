@@ -1,43 +1,20 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl.cmocka: fix build on aarch64
-Date: Sun, 27 Nov 2022 17:57:57 +0000
-Message-ID: <203307.patch.66afbaf96178@nixpkgs.nixlore.dev>
-In-Reply-To: <203307@nixpkgs.nixlore.dev>
-References: <203307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] flatpak-builder: skip tests that depend on python2
+Date: Sun, 27 Nov 2022 17:58:49 +0000
+Message-ID: <203308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203307/commits/66afbaf96178ffbdb6912e414c0a9d8ad234d39a
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203308
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cmocka/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #202884.
 
-diff --git a/pkgs/development/libraries/cmocka/default.nix b/pkgs/development/libraries/cmocka/default.nix
-index 9bfbc410c007..ed78f4f9ec84 100644
---- a/pkgs/development/libraries/cmocka/default.nix
-+++ b/pkgs/development/libraries/cmocka/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, lib, stdenv, cmake }:
-+{ fetchurl, fetchpatch, lib, stdenv, cmake }:
- 
- stdenv.mkDerivation rec {
-   pname = "cmocka";
-@@ -10,6 +10,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1dm8pdvkyfa8dsbz9bpq7wwgixjij4sii9bbn5sgvqjm5ljdik7h";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "musl-uintptr.patch";
-+      url = "https://git.alpinelinux.org/aports/plain/main/cmocka/musl_uintptr.patch?id=6a15dd0d0ba9cc354a621fb359ca5e315ff2eabd";
-+      sha256 = "sha256-fhb2Tax30kRTGuaKvzSzglSd/ntxiNeGFJt5I8poa24=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203308
+base-commit: ed38bb5008d644c9bf00d0bd53572600008b260a
