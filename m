@@ -1,29 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undocker: init at 1.0.3
-Date: Sun, 27 Nov 2022 10:03:34 +0000
-Message-ID: <202205.rc1032901737@nixpkgs.nixlore.dev>
-In-Reply-To: <202205.patch.98156284c2f5@nixpkgs.nixlore.dev>
-References: <202205@nixpkgs.nixlore.dev> <202205.patch.98156284c2f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubioath-desktop: drop as has been replaced by upstream
+Date: Sun, 27 Nov 2022 10:17:11 +0000
+Message-ID: <202411.c1328213917@nixpkgs.nixlore.dev>
+In-Reply-To: <202411@nixpkgs.nixlore.dev>
+References: <202411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202205#discussion_r1032901737
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202411#issuecomment-1328213917
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/undocker/default.nix b/pkgs/tools/misc/undocker/default.nix
-> @@ -0,0 +1,25 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromSourcehut,
-> +}:
-
-somebody is probably going to complain about this not following nixpkgs-fmt standards
-```suggestion
-{ lib
-, buildGoModule
-, fetchFromSourcehut
-}:
-```
+No. No plans. I don't use it and the current package is broken and no longer maintained by upstream. I don't think there is any infrastructure for flutter in nix either.
