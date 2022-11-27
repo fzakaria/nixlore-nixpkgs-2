@@ -1,43 +1,37 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] dockerTools.buildNixShellImage: Chown nix directories
-Date: Sun, 27 Nov 2022 13:23:07 +0000
-Message-ID: <203258.patch.e80cfcce48da@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] miniplayer: 1.7.3 -> 1.8.1
+Date: Sun, 27 Nov 2022 13:23:08 +0000
+Message-ID: <203258.patch.a3bc8329a36f@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/e80cfcce48da821548715f4029c91974a1fe82a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/a3bc8329a36f54a736500f8cae37853cbbfe1796
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To the user running the docker image. If a Nix binary is available in
-the resulting derivation, this then behaves like a single-user Nix
-installation, except that already-written /nix/store paths can't be
-changed. Most notably it makes Nix work not have to rely on a chroot
-store in the image
 ---
- pkgs/build-support/docker/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/miniplayer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index c316998c01d7..9a0d01acaae8 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -1185,9 +1185,12 @@ rec {
-         ];
+diff --git a/pkgs/applications/audio/miniplayer/default.nix b/pkgs/applications/audio/miniplayer/default.nix
+index 53fa9d8a10bf..bc9c88b292a0 100644
+--- a/pkgs/applications/audio/miniplayer/default.nix
++++ b/pkgs/applications/audio/miniplayer/default.nix
+@@ -6,12 +6,12 @@ with python3Packages;
  
-         fakeRootCommands = ''
--          # Allows any user to create new directories in the Nix store (for the build result)
--          mkdir -p .${storeDir}
--          chmod a+w+t .${storeDir}
-+          # Effectively a single-user installation of Nix, giving the user full
-+          # control over the Nix store. Needed for building the derivation this
-+          # shell is for, but also in case one wants to use Nix inside the
-+          # image
-+          mkdir -p ./nix/{store,var/nix} ./etc/nix
-+          chown -R ${toString uid}:${toString gid} ./nix ./etc/nix
+ buildPythonApplication rec {
+   pname = "miniplayer";
+-  version = "1.7.3";
++  version = "1.8.1";
+   format = "pyproject";
  
-           # Gives the user control over the build directory
-           mkdir -p .${sandboxBuildDir}
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-GxbsDIZ5LvxMqbDC81rerrk0mn94qHlX1uxrNL+vxSU=";
++    hash = "sha256-iUUsVIDLQAiaMomfA2LvvJZ2ePhgADtC6GCwIpRC1MA=";
+   };
+ 
+   propagatedBuildInputs = [
