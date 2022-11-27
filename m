@@ -1,50 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "MayNiklas" <info@niklas-steffen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] telepathy-gabble: build using python3
-Date: Sun, 27 Nov 2022 13:23:12 +0000
-Message-ID: <203258.patch.816c30f12331@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] discord.py: 2.0.1 -> 2.1.0
+Date: Sun, 27 Nov 2022 13:23:13 +0000
+Message-ID: <203258.patch.78a553793a6f@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/816c30f123314496b71ef41a29c7ce7d7391885d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/78a553793a6fbb5658f268566155203f5c578213
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../telepathy/gabble/default.nix                | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/discordpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix b/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
-index 3b1775a7ba8c..b3fe15fcaac6 100644
---- a/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
-@@ -1,5 +1,7 @@
--{ lib, stdenv, fetchurl, pkg-config, libxslt, telepathy-glib, python2, libxml2, dbus-glib, dbus
--, sqlite, libsoup, libnice, gnutls}:
-+{ lib, stdenv, fetchurl, pkg-config, libxslt, telepathy-glib, python3, libxml2, dbus-glib, dbus
-+, sqlite, libsoup, libnice, gnutls
-+, fetchpatch
-+}:
+diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+index 2bcba19d03ac..05b079f3f4e5 100644
+--- a/pkgs/development/python-modules/discordpy/default.nix
++++ b/pkgs/development/python-modules/discordpy/default.nix
+@@ -11,7 +11,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "telepathy-gabble";
-@@ -10,8 +12,15 @@ stdenv.mkDerivation rec {
-     sha256 = "174nlkqm055vrhv11gy73m20jbsggcb0ddi51c7s9m3j5ibr2p0i";
+ buildPythonPackage rec {
+   pname = "discord.py";
+-  version = "2.0.1";
++  version = "2.1.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "Rapptz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-DX9AmVhwP7XgzUApY8d+UB6LGqymErsaSzaisuKAOB0=";
++    sha256 = "sha256-243w3J3nb/6GV5ogS/Ev9X3r0GrgUokMq14r5rjOdrA=";
    };
  
--  nativeBuildInputs = [ pkg-config libxslt ];
--  buildInputs = [ libxml2 dbus-glib sqlite libsoup libnice telepathy-glib gnutls python2 ];
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/archlinux/svntogit-packages/raw/edcf78c831894000f2fbfd3e5818e363911c746a/trunk/telepathy-gabble-0.18.4-python3.patch";
-+      hash = "sha256-bvcZW6gbCNogqwPDaXHTbohe7c2GAYjXeHGyBEDVsB4=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config libxslt python3 ];
-+  buildInputs = [ libxml2 dbus-glib sqlite libsoup libnice telepathy-glib gnutls ];
- 
-   checkInputs = [ dbus.daemon ];
- 
+   propagatedBuildInputs = [
