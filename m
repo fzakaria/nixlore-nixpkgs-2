@@ -1,27 +1,15 @@
-From: "yangm97" <yangm97@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Sat, 26 Nov 2022 18:42:55 +0000
-Message-ID: <197613.rc1032820419@nixpkgs.nixlore.dev>
-In-Reply-To: <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
-References: <197613@nixpkgs.nixlore.dev> <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-lsp: 14.0.0 -> 14.1.0
+Date: Sun, 27 Nov 2022 12:19:04 +0000
+Message-ID: <198046.merged.1669551544@nixpkgs.nixlore.dev>
+In-Reply-To: <198046@nixpkgs.nixlore.dev>
+References: <198046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1032820419
-X-GitHub-Login: yangm97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198046
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/coder/default.nix b/pkgs/development/tools/coder/default.nix
-> @@ -1,37 +1,93 @@
-> [...]
-> +, terraform
->  }:
-> -buildGoModule rec {
-> +
-> +let
->    pname = "coder";
-> -  version = "0.12.5";
-> +  version = "0.12.4";
-
-You forgot to pick upstream while rebasing here (and on the hash bellow).
+Merged into master as cd9af1e65a2a4d2df99fde0dcea18a0eef0223a1.
