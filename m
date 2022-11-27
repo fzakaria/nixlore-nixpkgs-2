@@ -1,38 +1,47 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patchelf_0_14: rename to patchelfStable
-Date: Sun, 27 Nov 2022 17:04:03 +0000
-Message-ID: <203295.patch.ec045d118ac4@nixpkgs.nixlore.dev>
-In-Reply-To: <203295@nixpkgs.nixlore.dev>
-References: <203295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 12.50 -> 12.51
+Date: Sun, 27 Nov 2022 17:04:50 +0000
+Message-ID: <203241.c1328295815@nixpkgs.nixlore.dev>
+In-Reply-To: <203241@nixpkgs.nixlore.dev>
+References: <203241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203295/commits/ec045d118ac4997d537892155d48ceaefe690d01
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203241#issuecomment-1328295815
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was 0.15.x already, and r-ryantm keeps suggesting updates.
----
- pkgs/top-level/all-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 203241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 39e432804015..ab072e03a2d3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17534,11 +17534,11 @@ with pkgs;
-   patchelf = if with stdenv.buildPlatform; isAarch64 && isMusl then
-     patchelf_0_13
-   else
--    patchelf_0_14;
-+    patchelfStable;
-   patchelf_0_13 = callPackage ../development/tools/misc/patchelf/0.13.nix {
--    patchelf = patchelf_0_14;
-+    patchelf = patchelfStable;
-   };
--  patchelf_0_14 = callPackage ../development/tools/misc/patchelf { };
-+  patchelfStable = callPackage ../development/tools/misc/patchelf { };
- 
-   patchelfUnstable = lowPrio (callPackage ../development/tools/misc/patchelf/unstable.nix { });
- 
+2 packages marked as broken and skipped:
+
+- paperless
+- paperless-ng
+
+24 packages built:
+
+- digikam
+- exiftool
+- fgallery
+- gcstar
+- hugin
+- img2pdf (python310Packages.img2pdf)
+- manga-cli
+- mat2 (python310Packages.mat2)
+- megapixels
+- metadata-cleaner
+- ocrmypdf (python310Packages.ocrmypdf)
+- paperless-ngx
+- pdfarranger
+- perl534Packages.ImageExifTool
+- phockup
+- photoprism
+- pict-rs
+- python39Packages.img2pdf
+- python39Packages.mat2
+- python39Packages.ocrmypdf
+- rapid-photo-downloader
+- shutter
+- styx
+- timelapse-deflicker
