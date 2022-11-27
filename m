@@ -1,15 +1,24 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qview: 4.0 -> 5.0
-Date: Sun, 27 Nov 2022 16:09:09 +0000
-Message-ID: <203246.c1328278345@nixpkgs.nixlore.dev>
-In-Reply-To: <203246@nixpkgs.nixlore.dev>
-References: <203246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyTelegramBotAPI: fix build
+Date: Sun, 27 Nov 2022 16:21:54 +0000
+Message-ID: <203284.rc1032958137@nixpkgs.nixlore.dev>
+In-Reply-To: <203284.patch.e4a3681a21cc@nixpkgs.nixlore.dev>
+References: <203284@nixpkgs.nixlore.dev> <203284.patch.e4a3681a21cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203246#issuecomment-1328278345
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203284#discussion_r1032958137
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the patch! I can't build this as I'm on aarch64 and qtbase5 is broken there at the moment. The update looks reasonable to me. Just to explicitly confirm, @zendo , you've built and used this?
+> diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
+> @@ -4,6 +4,7 @@
+>  , aiohttp
+>  , requests
+>  , pythonOlder
+> +, python310Packages
+
+```suggestion
+, fastapi
+```
