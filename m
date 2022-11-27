@@ -1,37 +1,20 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kamid: fix cross-compilation
-Date: Sun, 27 Nov 2022 18:25:41 +0000
-Message-ID: <203314.patch.7cb7cac6a543@nixpkgs.nixlore.dev>
-In-Reply-To: <203314@nixpkgs.nixlore.dev>
-References: <203314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] patchelf_0_14: rename to patchelfStable
+Date: Sun, 27 Nov 2022 18:27:23 +0000
+Message-ID: <203315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203314/commits/7cb7cac6a543c25918c2b8272668c353e10aaea0
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203315
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/ftp/kamid/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #203295.
 
-diff --git a/pkgs/servers/ftp/kamid/default.nix b/pkgs/servers/ftp/kamid/default.nix
-index bd787665acf6..625f391dae8f 100644
---- a/pkgs/servers/ftp/kamid/default.nix
-+++ b/pkgs/servers/ftp/kamid/default.nix
-@@ -28,11 +28,13 @@ stdenv.mkDerivation rec {
-     libbsd
-   ];
- 
-+  makeFlags = [ "AR:=$(AR)" ];
-+
-   meta = with lib; {
-     description = "A FREE, easy-to-use and portable implementation of a 9p file server daemon for UNIX-like systems";
-     homepage = "https://kamid.omarpolo.com";
-     license = licenses.isc;
-     maintainers = with maintainers; [ heph2 ];
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-   };
- }
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203315
+base-commit: 6e40924b360a87f17aeba395f1093a94b3ede6ed
