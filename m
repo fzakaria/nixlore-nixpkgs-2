@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] netbird: 0.10.9 -> 0.11.1
-Date: Sun, 27 Nov 2022 13:23:46 +0000
-Message-ID: <203258.patch.9740919c9a8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] nats-server: 2.9.7 -> 2.9.8
+Date: Sun, 27 Nov 2022 13:23:47 +0000
+Message-ID: <203258.patch.491d832a5d29@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/9740919c9a8a1e0a5bff829bfec4b94f791b0991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/491d832a5d29ebd8b9cdcb92c55e4dcaae716d51
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/nats-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 7cc169173004..7997962f3b97 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -14,16 +14,16 @@ let
- in
+diff --git a/pkgs/servers/nats-server/default.nix b/pkgs/servers/nats-server/default.nix
+index 52c26b780a20..e20381a33845 100644
+--- a/pkgs/servers/nats-server/default.nix
++++ b/pkgs/servers/nats-server/default.nix
+@@ -2,13 +2,13 @@
+ 
  buildGoModule rec {
-   pname = "netbird";
--  version = "0.10.9";
-+  version = "0.11.1";
+   pname = "nats-server";
+-  version = "2.9.7";
++  version = "2.9.8";
  
    src = fetchFromGitHub {
-     owner = "netbirdio";
+     owner = "nats-io";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-i9vbzb/FKaT8Aqqqb8Nlb24Mdu8epPprOiGlt1ER39I=";
-+    sha256 = "sha256-9dp/OMHIA1qYM4XLWOTPmlUm6+7EOE9PFsIa8IcZ/8M=";
+-    sha256 = "sha256-HsVJ5F0vOWeJoIXwWQEiYDZdKVqUL5enH7LNEkC0DTM=";
++    sha256 = "sha256-yJF5azPsTw6DN2c7Rf3cAeydaQh2kxqniEasPgkRS/E=";
    };
  
--  vendorSha256 = "sha256-c4LyIEyFNseFuHIGZanzIYSBkDtV0XtEvohAkRCBDbo=";
-+  vendorSha256 = "sha256-TfHBvcG3e+yjifPVo0ZgcvLvD16fni4m71nCr4cCBD4=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+   vendorSha256 = "sha256-ASLy0rPuCSYGyy5Pw9fj559nxO4vPPagDKAe8wM29lo=";
