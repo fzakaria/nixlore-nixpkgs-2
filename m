@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-22.11] Linux kernel updates 2022-11-27
-Date: Sun, 27 Nov 2022 15:05:42 +0000
-Message-ID: <203266.merged.1669561542@nixpkgs.nixlore.dev>
-In-Reply-To: <203266@nixpkgs.nixlore.dev>
-References: <203266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock: 1.6 -> 1.7
+Date: Sun, 27 Nov 2022 15:06:13 +0000
+Message-ID: <203276.r1194999370@nixpkgs.nixlore.dev>
+In-Reply-To: <203276@nixpkgs.nixlore.dev>
+References: <203276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203266
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203276#pullrequestreview-1194999370
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as f1bead822f5ac3684065b794d960a25d4179ab72.
+Approved.
+
+Correctly locks my screen.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
