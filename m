@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom: 10 -> 10.1
-Date: Sun, 27 Nov 2022 00:39:19 +0000
-Message-ID: <203149.merged.1669509559@nixpkgs.nixlore.dev>
-In-Reply-To: <203149@nixpkgs.nixlore.dev>
-References: <203149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostree: 2022.6 -> 2022.7
+Date: Sun, 27 Nov 2022 00:43:02 +0000
+Message-ID: <203150.c1328142045@nixpkgs.nixlore.dev>
+In-Reply-To: <203150@nixpkgs.nixlore.dev>
+References: <203150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203149
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203150#issuecomment-1328142045
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0c86410e9de76506056de2bad9d9565feca5034.
+rpm-ostree is already broken on master.
