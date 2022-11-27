@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] apkeep: 0.13.0 -> 0.14.1
-Date: Sun, 27 Nov 2022 13:23:36 +0000
-Message-ID: <203258.patch.65ab1ed44510@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] moodle: 4.0.4 -> 4.0.5
+Date: Sun, 27 Nov 2022 13:23:37 +0000
+Message-ID: <203258.patch.b3568e6b0447@nixpkgs.nixlore.dev>
 In-Reply-To: <203258@nixpkgs.nixlore.dev>
 References: <203258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/65ab1ed445109bab9b69f99d5362c6c3cf9c1178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258/commits/b3568e6b04475bf413b46f1f0416030f42e19260
 X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/apkeep/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes CVE-2022-45149, CVE-2022-45150 and CVE-2022-45151.
 
-diff --git a/pkgs/tools/misc/apkeep/default.nix b/pkgs/tools/misc/apkeep/default.nix
-index 59a2edf41544..2165390744c4 100644
---- a/pkgs/tools/misc/apkeep/default.nix
-+++ b/pkgs/tools/misc/apkeep/default.nix
-@@ -2,14 +2,14 @@
+https://moodledev.io/general/releases/4.0/4.0.5
+---
+ pkgs/servers/web-apps/moodle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
+index 8dbf9a385a8a..efaf274c0947 100644
+--- a/pkgs/servers/web-apps/moodle/default.nix
++++ b/pkgs/servers/web-apps/moodle/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, writeText, plugins ? [ ] }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "apkeep";
--  version = "0.13.0";
-+  version = "0.14.1";
+ let
+-  version = "4.0.4";
++  version = "4.0.5";
  
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-wFrpzemqBdhEO8cahSV9Qjw4HxCk+TgAVpGaa/IaO0Q=";
-+    sha256 = "sha256-ikI178fExFHYapg95NKtMxKT/4mXfVH+Jvaw8i1pSu4=";
+   versionParts = lib.take 2 (lib.splitVersion version);
+   # 4.2 -> 402, 3.11 -> 311
+@@ -15,7 +15,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://download.moodle.org/stable${stableVersion}/${pname}-${version}.tgz";
+-    sha256 = "sha256-mwfUTMjNj9BKqIFezaekUtR9lwAMmsHaAUt6rkqfW8k=";
++    sha256 = "sha256-m4LyAg/C/ZV3nBD4gNFNjwI6glg7ZAH2nSGg0mU2DsI=";
    };
  
--  cargoSha256 = "sha256-6DAzNiNHmzOwg7RlRCorUCW33FTYdfLf6PnTygcL1ok=";
-+  cargoSha256 = "sha256-hA/GIj5MunflLlwa0S4o4EEr6Us+34dgYAAc43C6EXo=";
- 
-   prePatch = ''
-     rm .cargo/config.toml
+   phpConfig = writeText "config.php" ''
