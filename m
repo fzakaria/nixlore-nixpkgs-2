@@ -1,33 +1,33 @@
 From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] grafanaPlugins.grafana-clock-panel: 1.1.3 -> 2.1.2
-Date: Sun, 27 Nov 2022 01:30:46 +0000
-Message-ID: <203163.patch.00fa8622d5ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] grafanaPlugins.grafana-piechart-panel: 1.6.2 -> 1.6.4
+Date: Sun, 27 Nov 2022 01:30:47 +0000
+Message-ID: <203163.patch.4d9be6400d2f@nixpkgs.nixlore.dev>
 In-Reply-To: <203163@nixpkgs.nixlore.dev>
 References: <203163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203163/commits/00fa8622d5abd1a9c2142e94ef1e4a71175fd3e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203163/commits/4d9be6400d2fe355bf567608f0a0410f17433360
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../grafana/plugins/grafana-clock-panel/default.nix           | 4 ++--
+ .../grafana/plugins/grafana-piechart-panel/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
-index 365c188541b4..76493726c3a6 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-piechart-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-piechart-panel/default.nix
+index 3787c6cc5e1d..168295c64cd5 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-piechart-panel/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-piechart-panel/default.nix
 @@ -2,8 +2,8 @@
  
  grafanaPlugin rec {
-   pname = "grafana-clock-panel";
--  version = "1.1.3";
--  zipHash = "sha256-80JaMhY/EduSWvFrScfua99DGhT/FJUqY/kl0CafKCs=";
-+  version = "2.1.2";
-+  zipHash = "sha256-LRlyK0mv5gFNknjc9mDr84NDTIXDzlKV9spQVhZSv+I=";
+   pname = "grafana-piechart-panel";
+-  version = "1.6.2";
+-  zipHash = "sha256-xKyVT092Ffgzl0BewQw5iZ14I/q6CviUR5t9BVM0bf0=";
++  version = "1.6.4";
++  zipHash = "sha256-bdAl3OmZgSNB+IxxlCb81abR+4dykKkRY3MpQUQyLks=";
    meta = with lib; {
-     description = "Clock panel for Grafana";
+     description = "Pie chart panel for Grafana";
      license = licenses.mit;
