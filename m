@@ -1,18 +1,43 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox-pro: 1.5.0 -> 2.0.9
-Date: Sun, 27 Nov 2022 15:58:22 +0000
-Message-ID: <203280.c1328275786@nixpkgs.nixlore.dev>
-In-Reply-To: <203280@nixpkgs.nixlore.dev>
-References: <203280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-hack: 0.5.22 -> 0.5.23
+Date: Sun, 27 Nov 2022 16:02:53 +0000
+Message-ID: <203282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203280#issuecomment-1328275786
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203282
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR should open up the following discussion:
-The open-source project Rambox is not being maintained anymore and now exists as a public [community-edition](https://github.com/ramboxapp/community-edition). RamboxPro is now Rambox and can only be used with the newest version.
-It might make sense to change the naming and add an update-script to keep this package always at the newest version, as it cannot be used otherwise.
-@cawilliamson
+Changelog: https://github.com/taiki-e/cargo-hack/blob/v0.5.23/CHANGELOG.md
+
+###### Description of changes
+
+https://github.com/taiki-e/cargo-hack/compare/v0.5.22...v0.5.23
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203282
+base-commit: 413bf055c8d3937bef4c4dcf5d23cb5ab4a3a964
