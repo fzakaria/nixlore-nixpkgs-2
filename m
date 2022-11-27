@@ -1,19 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Sun, 27 Nov 2022 22:47:21 +0000
-Message-ID: <201859.c1328358909@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] cups-kyocera: fix source URL
+Date: Sun, 27 Nov 2022 23:04:59 +0000
+Message-ID: <202016.merged.1669590299@nixpkgs.nixlore.dev>
+In-Reply-To: <202016@nixpkgs.nixlore.dev>
+References: <202016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1328358909
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202016
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can try to work in adding the patches[...]
-
-Done: https://github.com/NixOS/nixpkgs/pull/203362
-
-Targeting `staging`, so it would make this PR obsolete once merged (it fixes all CVEs listed in this PR). I still think deprecating `python27` in unstable should be done, but I think we can do it in another way.
+Merged into release-22.05 as 07ad858a509d9054d8fb9dc0c835b8a568f96078.
