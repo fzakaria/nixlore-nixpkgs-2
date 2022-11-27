@@ -1,150 +1,125 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nbconvert: 7.2.3 -> 7.2.5
-Date: Sun, 27 Nov 2022 13:12:41 +0000
-Message-ID: <203192.c1328244244@nixpkgs.nixlore.dev>
-In-Reply-To: <203192@nixpkgs.nixlore.dev>
-References: <203192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cryptopp: 8.6.0 -> 8.7.0
+Date: Sun, 27 Nov 2022 13:14:35 +0000
+Message-ID: <203253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203192#issuecomment-1328244244
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203253
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 203192` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  18 packages marked as broken and skipped:
+https://github.com/weidai11/cryptopp/releases/tag/CRYPTOPP_8_7_0
 
-- python310Packages.qiskit
-- python310Packages.qiskit-aer
-- python310Packages.qiskit-finance
-- python310Packages.qiskit-ibmq-provider
-- python310Packages.qiskit-ignis
-- python310Packages.qiskit-machine-learning
-- python310Packages.qiskit-nature
-- python310Packages.qiskit-optimization
-- python310Packages.qiskit-terra
-- python39Packages.qiskit
-- python39Packages.qiskit-aer
-- python39Packages.qiskit-finance
-- python39Packages.qiskit-ibmq-provider
-- python39Packages.qiskit-ignis
-- python39Packages.qiskit-machine-learning
-- python39Packages.qiskit-nature
-- python39Packages.qiskit-optimization
-- python39Packages.qiskit-terra
+Note there is a bogus CVE ID assigned to versions <= 8.6.0 (CVE-2021-43398).
+See upstream discussion for more information https://github.com/weidai11/cryptopp/issues/1080
 
-  10 packages failed to build:
+###### Things done
 
-- python310Packages.batchspawner
-- python310Packages.dockerspawner
-- python310Packages.jupyterhub
-- python310Packages.jupyterhub-ldapauthenticator
-- python310Packages.jupyterhub-systemdspawner
-- python310Packages.jupyterhub-tmpauthenticator
-- python310Packages.oauthenticator
-- python39Packages.modeled
-- python39Packages.robotframework-tools
-- wolfram-notebook
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  98 packages built:
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- ihaskell
-- jupyter
-- manim
-- opsdroid
-- python310Packages.Nikola
-- python310Packages.Pweave
-- python310Packages.ansible-kernel
-- python310Packages.arviz
-- python310Packages.augmax
-- python310Packages.dalle-mini
-- python310Packages.datashader
-- python310Packages.einops
-- python310Packages.elegy
-- python310Packages.folium
-- python310Packages.jupyter
-- python310Packages.jupyter-lsp
-- python310Packages.jupyter-server-mathjax
-- python310Packages.jupyter-sphinx
-- python310Packages.jupyter_server
-- python310Packages.jupyterlab
-- python310Packages.jupyterlab-git
-- python310Packages.jupyterlab-lsp
-- python310Packages.jupyterlab_launcher
-- python310Packages.jupyterlab_server
-- python310Packages.jupytext
-- python310Packages.livelossplot
-- python310Packages.mkdocs-jupyter
-- python310Packages.nbclassic
-- python310Packages.nbconflux
-- python310Packages.nbconvert
-- python310Packages.nbdime
-- python310Packages.nbsmoke
-- python310Packages.nbsphinx
-- python310Packages.nix-kernel
-- python310Packages.notebook
-- python310Packages.notebook-shim
-- python310Packages.notedown
+  4 packages marked as broken and skipped:
+
+- postgis
+- python310Packages.worldengine
+- python39Packages.worldengine
+- rockbox_utility
+
+  9 packages failed to build:
+
+- apacheHttpdPackages.mod_tile
+- mysql-workbench
+- perl534Packages.Tirex
+- perl536Packages.Tirex
+- python310Packages.cartopy
+- python310Packages.rlax
+- python39Packages.cartopy
+- python39Packages.rlax
+- t-rex
+
+  55 packages built:
+
+- amule
+- amule-daemon
+- amule-gui
+- amule-web
+- cie-middleware-linux
+- cloudcompare
+- cryptopp
+- entwine
+- gdal (python310Packages.gdal)
+- gmt
+- gplates
+- grass
+- libLAS
+- mapcache
+- mapnik
+- mapproxy
+- mapserver
+- megacmd
+- megasync
+- merkaartor
+- openorienteering-mapper
+- paraview
+- pdal
+- postgresql11Packages.postgis
+- postgresql12Packages.postgis
+- postgresql13Packages.postgis
+- postgresql14Packages.postgis
+- postgresql15Packages.postgis
+- python310Packages.asf-search
+- python310Packages.bsuite
+- python310Packages.fiona
+- python310Packages.geopandas
 - python310Packages.osmnx
-- python310Packages.phik
-- python310Packages.pymc
-- python310Packages.pymoo
-- spyder (python310Packages.spyder)
-- python310Packages.treex
-- python310Packages.vega
-- python310Packages.xarray-einstats
-- python39Packages.Nikola
-- python39Packages.Pweave
-- python39Packages.ansible-kernel
-- python39Packages.arviz
-- python39Packages.augmax
-- python39Packages.batchspawner
-- python39Packages.dalle-mini
-- python39Packages.datashader
-- python39Packages.dockerspawner
-- python39Packages.einops
-- python39Packages.elegy
-- python39Packages.folium
-- python39Packages.jupyter
-- python39Packages.jupyter-lsp
-- python39Packages.jupyter-server-mathjax
-- python39Packages.jupyter-sphinx
-- python39Packages.jupyter_server
-- python39Packages.jupyterhub
-- python39Packages.jupyterhub-ldapauthenticator
-- python39Packages.jupyterhub-systemdspawner
-- python39Packages.jupyterhub-tmpauthenticator
-- python39Packages.jupyterlab
-- python39Packages.jupyterlab-git
-- python39Packages.jupyterlab-lsp
-- python39Packages.jupyterlab_launcher
-- python39Packages.jupyterlab_server
-- python39Packages.jupytext
-- python39Packages.livelossplot
-- python39Packages.mkdocs-jupyter
-- python39Packages.moretools
-- python39Packages.nbclassic
-- python39Packages.nbconflux
-- python39Packages.nbconvert
-- python39Packages.nbdime
-- python39Packages.nbsmoke
-- python39Packages.nbsphinx
-- python39Packages.nix-kernel
-- python39Packages.notebook
-- python39Packages.notebook-shim
-- python39Packages.notedown
-- python39Packages.oauthenticator
+- python310Packages.plotnine
+- python310Packages.pygmt
+- python310Packages.python-mapnik
+- python310Packages.rasterio
+- python310Packages.wktutils
+- python39Packages.asf-search
+- python39Packages.bsuite
+- python39Packages.fiona
+- python39Packages.gdal
+- python39Packages.geopandas
 - python39Packages.osmnx
-- python39Packages.phik
-- python39Packages.pymc
-- python39Packages.pymoo
-- python39Packages.spyder
-- python39Packages.treex
-- python39Packages.vega
-- python39Packages.xarray-einstats
-- python39Packages.zetup
-- quarto
-- sage
-- sageWithDoc
+- python39Packages.plotnine
+- python39Packages.pygmt
+- python39Packages.python-mapnik
+- python39Packages.rasterio
+- python39Packages.wktutils
+- pytrainer
+- qmapshack
+- rockbox-utility
+- saga
+- sumo
+- udig
+
+It seems there is no new failures.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203253
+base-commit: 890a64a8ced96bc0f2a5e7d6ded0333ec565fbfb
