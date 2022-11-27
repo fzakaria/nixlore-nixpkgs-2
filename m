@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Gerd Flaig" <gefla@pond.sub.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] Use file sink encoding `json`
-Date: Sun, 27 Nov 2022 19:26:20 +0000
-Message-ID: <203328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Use file sink encoding `json`
+Date: Sun, 27 Nov 2022 19:26:21 +0000
+Message-ID: <203328.patch.47c143ae9b44@nixpkgs.nixlore.dev>
+In-Reply-To: <203328@nixpkgs.nixlore.dev>
+References: <203328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203328/commits/47c143ae9b44aa3fa0b222a4bb413e22ba9347bc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #203294.
+Encoding ndjson isn't supported in recent versions.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit f7860db91e4fb841c093971461c531c5d6ca2d14)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203328
-base-commit: bd25762cbcab83307617f0c9fc853e5b4dfae7f6
+ nixos/tests/vector.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/vector.nix b/nixos/tests/vector.nix
+index ecf94e33ff17..9309f6a14dd7 100644
+--- a/nixos/tests/vector.nix
++++ b/nixos/tests/vector.nix
+@@ -21,7 +21,7 @@ with pkgs.lib;
+               type = "file";
+               inputs = [ "journald" ];
+               path = "/var/lib/vector/logs.log";
+-              encoding = { codec = "ndjson"; };
++              encoding = { codec = "json"; };
+             };
+           };
+         };
