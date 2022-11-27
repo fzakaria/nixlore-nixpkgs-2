@@ -1,39 +1,73 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.cypherpunkpay: fix the package
-Date: Sun, 27 Nov 2022 21:10:39 +0000
-Message-ID: <203341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.cypherpunkpay: fix the package
+Date: Sun, 27 Nov 2022 21:10:40 +0000
+Message-ID: <203341.patch.a5039f795208@nixpkgs.nixlore.dev>
+In-Reply-To: <203341@nixpkgs.nixlore.dev>
+References: <203341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203341/commits/a5039f7952087913b8e66be61813a5ef955cf499
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By (1) relaxing dependencies, (2) updating disabled test paths, and (3) adding new tests that must be disabled.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+By (1) relaxing dependencies, (2) updating disabled test paths, and (3)
+adding new tests that must be disabled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203341
-base-commit: f2f39a2aff7a458d05f205a63d805029ae8f5be5
+ .../python-modules/cypherpunkpay/default.nix  | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cypherpunkpay/default.nix b/pkgs/development/python-modules/cypherpunkpay/default.nix
+index 8ef0f4cac78c..db95ee9e62a9 100644
+--- a/pkgs/development/python-modules/cypherpunkpay/default.nix
++++ b/pkgs/development/python-modules/cypherpunkpay/default.nix
+@@ -36,7 +36,9 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'monero = "^0.99"' 'monero = ">=0.99"' \
++      --replace "bitstring = '^3.1.9'" "bitstring = '>=3.1.9'" \
++      --replace 'cffi = "1.15.0"' 'cffi = ">=1.15.0"' \
++      --replace 'ecdsa = "^0.17.0"' 'ecdsa = ">=0.17.0"' \
+       --replace 'pypng = "^0.0.20"' 'pypng = ">=0.0.20"' \
+       --replace 'tzlocal = "2.1"' 'tzlocal = ">=2.1"'
+   '';
+@@ -70,22 +72,26 @@ buildPythonPackage rec {
+ 
+   disabledTestPaths = [
+     # performance test
+-    "test/unit/tools/pbkdf2_test.py"
++    "tests/unit/tools/pbkdf2_test.py"
+     # tests require network connection
+-    "test/network/explorers/bitcoin"
+-    "test/network/net/http_client"
+-    "test/network/prices"
++    "tests/network/explorers/bitcoin"
++    "tests/network/monero/monero_address_transactions_db_test.py"
++    "tests/network/net/http_client"
++    "tests/network/prices"
+     # tests require bitcoind running
+-    "test/network/full_node_clients"
++    "tests/network/full_node_clients"
+     # tests require lnd running
+-    "test/network/ln"
++    "tests/network/ln"
+     # tests require tor running
+-    "test/network/net/tor_client"
++    "tests/network/monero/monero_test.py"
++    "tests/network/net/tor_client"
++    "tests/network/usecases/calc_monero_address_credits_uc_test.py"
++    "tests/network/usecases/fetch_monero_txs_from_open_node_uc_test.py"
+     # tests require the full environment running
+-    "test/acceptance/views"
+-    "test/acceptance/views_admin"
+-    "test/acceptance/views_donations"
+-    "test/acceptance/views_dummystore"
++    "tests/acceptance/views"
++    "tests/acceptance/views_admin"
++    "tests/acceptance/views_donations"
++    "tests/acceptance/views_dummystore"
+   ];
+ 
+   meta = with lib; {
