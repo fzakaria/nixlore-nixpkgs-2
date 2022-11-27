@@ -1,42 +1,50 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "j-hui" <j-hui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdlib: 1.8.7 -> 1.8.8
-Date: Sun, 27 Nov 2022 06:28:05 +0000
-Message-ID: <203197.patch.dde0ac4ca922@nixpkgs.nixlore.dev>
-In-Reply-To: <203197@nixpkgs.nixlore.dev>
-References: <203197@nixpkgs.nixlore.dev>
+Subject: Unable to upgrade due to click-8.1.3 not supported for interpreter python 2.7
+Date: Sun, 27 Nov 2022 06:41:30 +0000
+Message-ID: <203198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203197/commits/dde0ac4ca9227ffe33b754b3c83566c0f2fb1d70
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203198
+X-GitHub-Login: j-hui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tdlib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
-index afbdc374ce49..ca0f98acc2e5 100644
---- a/pkgs/development/libraries/tdlib/default.nix
-+++ b/pkgs/development/libraries/tdlib/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tdlib";
--  version = "1.8.7";
-+  version = "1.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "tdlib";
-@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
-     # The tdlib authors do not set tags for minor versions, but
-     # external programs depending on tdlib constrain the minor
-     # version, hence we set a specific commit with a known version.
--    rev = "a7a17b34b3c8fd3f7f6295f152746beb68f34d83";
--    sha256 = "sha256:0a5609knn7rmiiblz315yrvc9f2r207l2nl6brjy5bnhjdspmzs6";
-+    rev = "bbe37ee594d97f3c7820dd23ebcd9c9b8dac51a0";
-+    sha256 = "jLJglvq+7f+zCoanDRTFpUsH/M1Qf7PWJ1JjvmZsa24=";
-   };
- 
-   buildInputs = [ gperf openssl readline zlib ];
+I'm runnig NixOS and am trying to upgrade to 22.11 channel. However, I get this error message:
+```console
+$ sudo nixos-rebuild switch
+building Nix...
+building the system configuration...
+error: click-8.1.3 not supported for interpreter python2.7
+```
+The trace does not appear to be helpful. I don't direclty depend on `click` so I'm not sure what's causing my build to fail.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ```sudo nix-channel --add https://nixos.org/channels/nixos-22.11 nixos && sudo nix-channel --update```
+2. ```sudo nixos-rebuilt switch```
+### Expected behavior
+Upgrade my system without errors.
+
+### Notify maintainers
+
+@SuperSandro2000
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.111, NixOS, 22.05 (Quokka), 22.05.2199.478f3cbc844`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.11, nixpkgs-unstable"`
+ - channels(j-hui): `"nixpkgs-unstable-22.05pre344968.8928525bd8b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203198
