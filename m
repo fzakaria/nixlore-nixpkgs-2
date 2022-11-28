@@ -1,85 +1,67 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] python3Packages.backports_abc: drop
-Date: Mon, 28 Nov 2022 01:42:34 +0000
-Message-ID: <203385.patch.d6940e54e9f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] python3Packages.backports-datetime-fromisoformat: 1.0.0 -> 2.0.0
+Date: Mon, 28 Nov 2022 01:42:35 +0000
+Message-ID: <203385.patch.ec0029965cb9@nixpkgs.nixlore.dev>
 In-Reply-To: <203385@nixpkgs.nixlore.dev>
 References: <203385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385/commits/d6940e54e9f8aa3fce41ce2fae2cd0d731c57e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385/commits/ec0029965cb9274eb69d5bb1f67a253db48b28d7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of collections.abc additions from one EOL version to another.
+https://github.com/movermeyer/backports.datetime_fromisoformat/releases/tag/v2.0.0
 ---
- .../python-modules/backports_abc/default.nix  | 23 -------------------
- pkgs/servers/calibre-web/default.nix          |  3 ++-
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 2 insertions(+), 26 deletions(-)
- delete mode 100644 pkgs/development/python-modules/backports_abc/default.nix
+ .../default.nix                               | 31 +++++++++++++------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/backports_abc/default.nix b/pkgs/development/python-modules/backports_abc/default.nix
-deleted file mode 100644
-index 684626c0780f..000000000000
---- a/pkgs/development/python-modules/backports_abc/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, unittestCheckHook
--}:
--
--buildPythonPackage rec {
--  pname = "backports_abc";
--  version = "0.5";
--
+diff --git a/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
+index 7db161b86110..40014adb9088 100644
+--- a/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
++++ b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
+@@ -1,21 +1,34 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytz
++, unittestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "backports-datetime-fromisoformat";
+-  version = "1.0.0";
++  version = "2.0.0";
++  format = "setuptools";
+ 
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "033be54514a03e255df75c5aee8f9e672f663f93abb723444caec8fe43437bde";
--  };
--
--  checkInputs = [ unittestCheckHook ];
--
--  meta = {
--    homepage = "https://github.com/cython/backports_abc";
--    license = lib.licenses.psfl;
--    description = "A backport of recent additions to the 'collections.abc' module";
--  };
--}
-diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
-index 6047eae3c962..14c4822f3fb4 100644
---- a/pkgs/servers/calibre-web/default.nix
-+++ b/pkgs/servers/calibre-web/default.nix
-@@ -18,7 +18,6 @@ python3.pkgs.buildPythonApplication rec {
-   propagatedBuildInputs = with python3.pkgs; [
-     APScheduler
-     advocate
--    backports_abc
-     chardet
-     flask-babel
-     flask-login
-@@ -54,6 +53,8 @@ python3.pkgs.buildPythonApplication rec {
-     mv cps.py src/calibreweb/__init__.py
-     mv cps src/calibreweb
+-    sha256 = "0p0gyhfqq6gssf3prsy0pcfq5w0wx2w3pcjqbwx3imvc92ls4xwm";
++  src = fetchFromGitHub {
++    owner = "movermeyer";
++    repo = "backports.datetime_fromisoformat";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-aHF3E/fLN+j/T4W9lvuVSMy6iRSEn+ARWmL01rY+ixs=";
+   };
  
-+    sed -i "/backports_abc/d" setup.cfg
-+
-     substituteInPlace setup.cfg \
-       --replace "cps = calibreweb:main" "calibre-web = calibreweb:main" \
-       --replace "chardet>=3.0.0,<4.1.0" "chardet>=3.0.0,<6" \
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 643b99011b8c..c195b70de664 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1098,8 +1098,6 @@ self: super: with self; {
+-  # no tests in pypi package
+-  doCheck = false;
++  checkInputs = [
++    pytz
++    unittestCheckHook
++  ];
  
-   backports-cached-property = callPackage ../development/python-modules/backports-cached-property { };
+-  pythonImportsCheck = [ "backports.datetime_fromisoformat" ];
++  pythonImportsCheck = [
++    "backports.datetime_fromisoformat"
++  ];
  
--  backports_abc = callPackage ../development/python-modules/backports_abc { };
--
-   backports_csv = callPackage ../development/python-modules/backports_csv { };
- 
-   backports-datetime-fromisoformat = callPackage ../development/python-modules/backports-datetime-fromisoformat { };
+   meta = with lib; {
+-    description = "Backport of Python 3.7's datetime.fromisoformat";
++    changelog = "https://github.com/movermeyer/backports.datetime_fromisoformat/releases/tag/v${version}";
++    description = "Backport of Python 3.11's datetime.fromisoformat";
+     homepage = "https://github.com/movermeyer/backports.datetime_fromisoformat";
+     license = licenses.mit;
+     maintainers = with maintainers; [ SuperSandro2000 ];
