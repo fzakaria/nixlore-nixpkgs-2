@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.20.2291 -> 0.20.2297
-Date: Mon, 28 Nov 2022 19:21:22 +0000
-Message-ID: <203496.patch.a1d742d758b6@nixpkgs.nixlore.dev>
-In-Reply-To: <203496@nixpkgs.nixlore.dev>
-References: <203496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libportal-qt5: fix build
+Date: Mon, 28 Nov 2022 19:22:51 +0000
+Message-ID: <203488.c1329628743@nixpkgs.nixlore.dev>
+In-Reply-To: <203488@nixpkgs.nixlore.dev>
+References: <203488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203496/commits/a1d742d758b6556713e944badbb3062516c9c220
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203488#issuecomment-1329628743
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 71b144a21b34..1c14bc608931 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -9,13 +9,13 @@
- 
- buildDotnetModule rec {
-   pname = "jackett";
--  version = "0.20.2291";
-+  version = "0.20.2297";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "cJ+muM6dv7pgV1uKsvZuodghi7Y1K5HQKt9ZcIrYLmw=";
-+    sha256 = "p130QRxa0/VG7tJ5aXCeoH1jPjJWnxM63DYOGpos7qI=";
-   };
- 
-   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
+I have no idea what's wrong with the darwin builds.
