@@ -1,39 +1,79 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/90] haskellPackages.Unique: allow hashable 1.4.*
-Date: Mon, 28 Nov 2022 19:49:45 +0000
-Message-ID: <203499.patch.e5b17a43c151@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/90] haskellPackages.rope-utf16-splay: downgrade to match text version
+Date: Mon, 28 Nov 2022 19:49:46 +0000
+Message-ID: <203499.patch.ad62c4a5ca18@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/e5b17a43c1514683260813622016d1d3cb2d5214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/ad62c4a5ca180d8d39ca2ef2d2376cfd59dde21a
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../haskell-modules/configuration-ghc-9.4.x.nix |  1 +
+ .../configuration-hackage2nix/main.yaml         |  1 +
+ .../haskell-modules/hackage-packages.nix        | 17 +++++++++++++++++
+ 3 files changed, 19 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d7c8f659f008..e0836d2aebe7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2275,13 +2275,15 @@ self: super: {
-   # Upgrade of unordered-containers in Stackage causes ordering-sensitive test to fail
-   # https://github.com/commercialhaskell/stackage/issues/6366
-   # https://github.com/kapralVV/Unique/issues/9
-+  # Too strict bounds on hashable
-+   # https://github.com/kapralVV/Unique/pull/10
-   Unique = assert super.Unique.version == "0.4.7.9"; overrideCabal (drv: {
-     testFlags = [
-       "--skip" "/Data.List.UniqueUnsorted.removeDuplicates/removeDuplicates: simple test/"
-       "--skip" "/Data.List.UniqueUnsorted.repeatedBy,repeated,unique/unique: simple test/"
-       "--skip" "/Data.List.UniqueUnsorted.repeatedBy,repeated,unique/repeatedBy: simple test/"
-     ] ++ drv.testFlags or [];
--  }) super.Unique;
-+  }) (doJailbreak super.Unique);
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index 0a4ffddc051c..1069984ba9ed 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -105,6 +105,7 @@ in {
+   regex-posix = doJailbreak super.regex-posix;
+   resolv = doJailbreak super.resolv;
+   singleton-bool = doJailbreak super.singleton-bool;
++  rope-utf16-splay = doDistribute self.rope-utf16-splay_0_4_0_0;
  
-   # https://github.com/AndrewRademacher/aeson-casing/issues/8
-   aeson-casing = assert super.aeson-casing.version == "0.2.0.0"; overrideCabal (drv: {
+   base-orphans = dontCheck super.base-orphans;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 891af8e0bca7..00e8b57f9afb 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -91,6 +91,7 @@ default-package-overrides:
+   - hasql-dynamic-statements < 0.3.1.2
+   # Its dependency brick >= 1.0 is not yet in stackage
+   - brick-skylighting < 1.0
++  - rope-utf16-splay < 0.4.0.0
+ 
+ extra-packages:
+   - Cabal == 2.2.*                      # required for jailbreak-cabal etc.
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index dd4ed4f3f6ef..c4e06210c816 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -243167,6 +243167,22 @@ self: {
+      }) {};
+ 
+   "rope-utf16-splay" = callPackage
++    ({ mkDerivation, base, QuickCheck, tasty, tasty-hunit
++     , tasty-quickcheck, text
++     }:
++     mkDerivation {
++       pname = "rope-utf16-splay";
++       version = "0.3.2.0";
++       sha256 = "0yacy3iqx52nz2ja6fx5di7z3xjzakcmld2l1gixyawfvhavh17p";
++       libraryHaskellDepends = [ base text ];
++       testHaskellDepends = [
++         base QuickCheck tasty tasty-hunit tasty-quickcheck text
++       ];
++       description = "Ropes optimised for updating using UTF-16 code units and row/column pairs";
++       license = lib.licenses.bsd3;
++     }) {};
++
++  "rope-utf16-splay_0_4_0_0" = callPackage
+     ({ mkDerivation, base, QuickCheck, tasty, tasty-hunit
+      , tasty-quickcheck, text
+      }:
+@@ -243180,6 +243196,7 @@ self: {
+        ];
+        description = "Ropes optimised for updating using UTF-16 code units and row/column pairs";
+        license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "rosa" = callPackage
