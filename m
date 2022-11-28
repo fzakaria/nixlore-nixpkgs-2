@@ -1,67 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] python3Packages.backports-datetime-fromisoformat: 1.0.0 -> 2.0.0
-Date: Mon, 28 Nov 2022 01:42:35 +0000
-Message-ID: <203385.patch.ec0029965cb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] python3Packages.backports-entry-points-selectable: 1.1.1 -> 1.2.0
+Date: Mon, 28 Nov 2022 01:42:36 +0000
+Message-ID: <203385.patch.f9d1ea261f27@nixpkgs.nixlore.dev>
 In-Reply-To: <203385@nixpkgs.nixlore.dev>
 References: <203385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385/commits/ec0029965cb9274eb69d5bb1f67a253db48b28d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385/commits/f9d1ea261f276f956003cd29d59c7fe3781086c5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/movermeyer/backports.datetime_fromisoformat/releases/tag/v2.0.0
+https://github.com/jaraco/backports.entry_points_selectable/blob/v1.2.0/CHANGES.rst
 ---
- .../default.nix                               | 31 +++++++++++++------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+ .../default.nix                               | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
-index 7db161b86110..40014adb9088 100644
---- a/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
-+++ b/pkgs/development/python-modules/backports-datetime-fromisoformat/default.nix
-@@ -1,21 +1,34 @@
--{ lib, buildPythonPackage, fetchPypi }:
+diff --git a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+index 84618e8da1d8..9ff04e0e5038 100644
+--- a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
++++ b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
+@@ -1,16 +1,27 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder, setuptools-scm, importlib-metadata }:
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pytz
-+, unittestCheckHook
++, fetchPypi
++, pythonOlder
++, setuptools-scm
++, importlib-metadata
 +}:
  
  buildPythonPackage rec {
-   pname = "backports-datetime-fromisoformat";
--  version = "1.0.0";
-+  version = "2.0.0";
-+  format = "setuptools";
+   pname = "backports-entry-points-selectable";
+-  version = "1.1.1";
++  version = "1.2.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0p0gyhfqq6gssf3prsy0pcfq5w0wx2w3pcjqbwx3imvc92ls4xwm";
-+  src = fetchFromGitHub {
-+    owner = "movermeyer";
-+    repo = "backports.datetime_fromisoformat";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-aHF3E/fLN+j/T4W9lvuVSMy6iRSEn+ARWmL01rY+ixs=";
+   src = fetchPypi {
+     pname = "backports.entry_points_selectable";
+     inherit version;
+-    sha256 = "914b21a479fde881635f7af5adc7f6e38d6b274be32269070c53b698c60d5386";
++    hash = "sha256-Rwb1kXllfKfB0yWlQ+4TcPj0YzH0MrysYvqyQv3wr6U=";
    };
  
--  # no tests in pypi package
--  doCheck = false;
-+  checkInputs = [
-+    pytz
-+    unittestCheckHook
+-  nativeBuildInputs = [ setuptools-scm ];
++  nativeBuildInputs = [
++    setuptools-scm
 +  ];
  
--  pythonImportsCheck = [ "backports.datetime_fromisoformat" ];
-+  pythonImportsCheck = [
-+    "backports.datetime_fromisoformat"
-+  ];
+   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
+     importlib-metadata
+@@ -24,6 +35,7 @@ buildPythonPackage rec {
+   pythonNamespaces = [ "backports" ];
  
    meta = with lib; {
--    description = "Backport of Python 3.7's datetime.fromisoformat";
-+    changelog = "https://github.com/movermeyer/backports.datetime_fromisoformat/releases/tag/v${version}";
-+    description = "Backport of Python 3.11's datetime.fromisoformat";
-     homepage = "https://github.com/movermeyer/backports.datetime_fromisoformat";
++    changelog = "https://github.com/jaraco/backports.entry_points_selectable/blob/v${version}/CHANGES.rst";
+     description = "Compatibility shim providing selectable entry points for older implementations";
+     homepage = "https://github.com/jaraco/backports.entry_points_selectable";
      license = licenses.mit;
-     maintainers = with maintainers; [ SuperSandro2000 ];
