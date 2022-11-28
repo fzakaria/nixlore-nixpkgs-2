@@ -1,36 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appgate-sdp: 6.0.2 -> 6.0.3
-Date: Mon, 28 Nov 2022 06:46:10 +0000
-Message-ID: <203409.patch.311adbd52d66@nixpkgs.nixlore.dev>
-In-Reply-To: <203409@nixpkgs.nixlore.dev>
-References: <203409@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_s2geometry:_0.9.0_=E2=86=92_0.11.1,_enable_on_d?= =?utf-8?q?arwin?=
+Date: Mon, 28 Nov 2022 06:49:04 +0000
+Message-ID: <203123.c1328617534@nixpkgs.nixlore.dev>
+In-Reply-To: <203123@nixpkgs.nixlore.dev>
+References: <203123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203409/commits/311adbd52d663ffed6d1b201adc8bd75717c5578
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203123#issuecomment-1328617534
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/appgate-sdp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 203123` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/appgate-sdp/default.nix b/pkgs/applications/networking/appgate-sdp/default.nix
-index 320938eb39a6..c50e672d0753 100644
---- a/pkgs/applications/networking/appgate-sdp/default.nix
-+++ b/pkgs/applications/networking/appgate-sdp/default.nix
-@@ -86,11 +86,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "appgate-sdp";
--  version = "6.0.2";
-+  version = "6.0.3";
- 
-   src = fetchurl {
-     url = "https://bin.appgate-sdp.com/${versions.majorMinor version}/client/appgate-sdp_${version}_amd64.deb";
--    sha256 = "sha256-ut5a/tpWEQX1Jug9IZksnxbQ/rs2pGNh8zBb2a43KUE=";
-+    sha256 = "sha256-UDyVPoQM78CKVWXgr08An77QTiFVmRNHwQPGaj1jAIM=";
-   };
- 
-   # just patch interpreter
+  1 package failed to build:
+
+- pure-maps
+
+  1 package built:
+
+- s2geometry
+```
+error: builder for '/nix/store/qyphjxppjiz4bkg5vz77dzkvnx9ndn29-pure-maps-3.1.1.drv' failed with exit code 2;
+       last 10 log lines:
+       >                  from /build/source/build/src/pure-maps_autogen/EWIEGA46WW/moc_locationmodel.cpp:10,
+       >                  from /build/source/build/src/pure-maps_autogen/mocs_compilation.cpp:8:
+       > /nix/store/hbwrbpj61kpmcx2cnprw4r2kxk7x4nbf-s2geometry-0.10.0/include/s2/s2point.h:21:10: fatal error: absl/hash/hash.h: No such file or directory
+       >    21 | #include "absl/hash/hash.h"
+       >       |          ^~~~~~~~~~~~~~~~~~
+       > compilation terminated.
+```
