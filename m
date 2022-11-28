@@ -1,40 +1,44 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "georgewhewell" <georgerw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/erigon: add extraArgs
-Date: Mon, 28 Nov 2022 10:38:24 +0000
-Message-ID: <203435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/erigon: add extraArgs
+Date: Mon, 28 Nov 2022 10:38:25 +0000
+Message-ID: <203435.patch.0b1f35090d9b@nixpkgs.nixlore.dev>
+In-Reply-To: <203435@nixpkgs.nixlore.dev>
+References: <203435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203435/commits/0b1f35090d9bf5643ab365dc453f716ce4e048cb
 X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-added extraArgs config to erigon module
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203435
-base-commit: b0f8c96b9ef5998f3985c34c90cfd21f1ba8a1ce
+ nixos/modules/services/blockchain/ethereum/erigon.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/blockchain/ethereum/erigon.nix b/nixos/modules/services/blockchain/ethereum/erigon.nix
+index 9ff7df0b15e5..8ebe0fcaff54 100644
+--- a/nixos/modules/services/blockchain/ethereum/erigon.nix
++++ b/nixos/modules/services/blockchain/ethereum/erigon.nix
+@@ -13,6 +13,12 @@ in {
+     services.erigon = {
+       enable = mkEnableOption (lib.mdDoc "Ethereum implementation on the efficiency frontier");
+ 
++      extraArgs = mkOption {
++        type = types.listOf types.str;
++        description = lib.mdDoc "Additional arguments passed to Erigon";
++        default = [ ];
++      };
++
+       secretJwtPath = mkOption {
+         type = types.path;
+         description = lib.mdDoc ''
+@@ -86,7 +92,7 @@ in {
+ 
+       serviceConfig = {
+         LoadCredential = "ERIGON_JWT:${cfg.secretJwtPath}";
+-        ExecStart = "${pkgs.erigon}/bin/erigon --config ${configFile} --authrpc.jwtsecret=%d/ERIGON_JWT";
++        ExecStart = "${pkgs.erigon}/bin/erigon --config ${configFile} --authrpc.jwtsecret=%d/ERIGON_JWT ${lib.escapeShellArgs cfg.extraArgs}";
+         DynamicUser = true;
+         Restart = "on-failure";
+         StateDirectory = "erigon";
