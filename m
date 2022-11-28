@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: add dschrempf xmonad maintainer
-Date: Mon, 28 Nov 2022 07:54:53 +0000
-Message-ID: <203416.c1328673322@nixpkgs.nixlore.dev>
-In-Reply-To: <203416@nixpkgs.nixlore.dev>
-References: <203416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] rocm-related: misc changes
+Date: Mon, 28 Nov 2022 08:06:58 +0000
+Message-ID: <203412.c1328686223@nixpkgs.nixlore.dev>
+In-Reply-To: <203412@nixpkgs.nixlore.dev>
+References: <203412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203416#issuecomment-1328673322
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203412#issuecomment-1328686223
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/call-for-maintainers-xmonad/23499/6
+~~Please do review, but do not merge until I figure out what's going on with ``nixpkgs-review``.~~
+~~This is a new error now only showing and I suspect it might have to do with what SuperSandro2000 commented on about ``strictDeps``.~~
+Fixed.
