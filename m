@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] b3sum: 1.3.1 -> 1.3.3
-Date: Mon, 28 Nov 2022 09:59:58 +0000
-Message-ID: <202143.merged.1669629598@nixpkgs.nixlore.dev>
-In-Reply-To: <202143@nixpkgs.nixlore.dev>
-References: <202143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: 2022.10.14.1 -> 2022.11.14
+Date: Mon, 28 Nov 2022 10:08:08 +0000
+Message-ID: <202265.c1328824018@nixpkgs.nixlore.dev>
+In-Reply-To: <202265@nixpkgs.nixlore.dev>
+References: <202265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202143
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202265#issuecomment-1328824018
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c89ae66c22fdfa03275fd6266cfafe569fdfb5c5.
+Just a heads-up, I'm waiting for someone to tell me what to do. I'm not doing anything until then.
