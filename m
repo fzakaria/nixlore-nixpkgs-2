@@ -1,19 +1,28 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] am2r: init at 29
-Date: Fri, 25 Nov 2022 20:37:12 +0000
-Message-ID: <186726.c1327872628@nixpkgs.nixlore.dev>
-In-Reply-To: <186726@nixpkgs.nixlore.dev>
-References: <186726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.xinit: also use systemwide xinitrc
+Date: Mon, 28 Nov 2022 00:06:15 +0000
+Message-ID: <186997.rc1033035752@nixpkgs.nixlore.dev>
+In-Reply-To: <186997.patch.d9b9d697e25c@nixpkgs.nixlore.dev>
+References: <186997@nixpkgs.nixlore.dev> <186997.patch.d9b9d697e25c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186726#issuecomment-1327872628
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186997#discussion_r1033035752
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for the late reply! I currently don't have the time to work on this, so absolutely feel free to open your own PR in favour of this one. It'll most likely get merged quicker as I imagine i wont be able to address the feedback any time soon.
+> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+> @@ -978,7 +978,8 @@ self: super:
+>      propagatedBuildInputs = attrs.propagatedBuildInputs or [] ++ [ self.xauth ]
+>                           ++ lib.optionals isDarwin [ self.libX11 self.xorgproto ];
+>      postFixup = ''
+> -      substituteInPlace $out/bin/startx --replace $out/etc/X11/xinit/xserverrc /etc/X11/xinit/xserverrc
+> +      substituteInPlace $out/bin/startx --replace $out/etc/X11/xinit/xserverrc /etc/X11/xinit/xserverrc \
+> +                                        --replace $out/etc/X11/xinit/xinitrc /etc/X11/xinit/xinitrc
 
-One bit of advice I have is that it would be preferable to use the official tooling rather than doing all the logic manually inside of the derivation. The author of the official script is interested in this as well, so potential flaws with it would be best fixed upstream IMO.
-
-This PR in its current state does use said script which ends up working fine, no need to use the appimage.
+```suggestion
+      substituteInPlace $out/bin/startx \
+        --replace $out/etc/X11/xinit/xserverrc /etc/X11/xinit/xserverrc \
+        --replace $out/etc/X11/xinit/xinitrc /etc/X11/xinit/xinitrc
+```
