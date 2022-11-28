@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cffi: patch closures to work on M1 machines
-Date: Mon, 28 Nov 2022 13:25:02 +0000
-Message-ID: <187636.c1329087193@nixpkgs.nixlore.dev>
-In-Reply-To: <187636@nixpkgs.nixlore.dev>
-References: <187636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] seamly2d: init at 2022-08-15.0339
+Date: Mon, 28 Nov 2022 16:49:08 +0000
+Message-ID: <187665.closed.1669654148@nixpkgs.nixlore.dev>
+In-Reply-To: <187665@nixpkgs.nixlore.dev>
+References: <187665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187636#issuecomment-1329087193
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187665
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Closed without merging.
