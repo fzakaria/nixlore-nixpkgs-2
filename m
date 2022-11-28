@@ -1,66 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] python3Packages.sniffio: Use pytestCheckHook
-Date: Mon, 28 Nov 2022 01:42:39 +0000
-Message-ID: <203385.patch.19e6e26e8a43@nixpkgs.nixlore.dev>
-In-Reply-To: <203385@nixpkgs.nixlore.dev>
-References: <203385@nixpkgs.nixlore.dev>
+Subject: Re: glib fails to build for aarch64-linux
+Date: Mon, 28 Nov 2022 01:49:00 +0000
+Message-ID: <203363.c1328421646@nixpkgs.nixlore.dev>
+In-Reply-To: <203363@nixpkgs.nixlore.dev>
+References: <203363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385/commits/19e6e26e8a43a830e123449f376d1604f163d262
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203363#issuecomment-1328421646
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and set format. Reformat.
----
- .../python-modules/sniffio/default.nix        | 26 ++++++++++++-------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+> `meson.build:2413:2: ERROR: Program 'xsltproc' not found or not executable`
 
-diff --git a/pkgs/development/python-modules/sniffio/default.nix b/pkgs/development/python-modules/sniffio/default.nix
-index bc2cd66b0a33..0a8dc4aef4e5 100644
---- a/pkgs/development/python-modules/sniffio/default.nix
-+++ b/pkgs/development/python-modules/sniffio/default.nix
-@@ -1,25 +1,33 @@
--{ buildPythonPackage, lib, fetchPypi, glibcLocales, isPy3k
--, pythonOlder, pytest, curio
-+{ buildPythonPackage
-+, lib
-+, fetchPypi
-+, glibcLocales
-+, isPy3k
-+, pythonOlder
-+, pytestCheckHook
-+, curio
- }:
- 
- buildPythonPackage rec {
-   pname = "sniffio";
-   version = "1.3.0";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-5gMFxeXTFPU4klm38iqqM9j33uSXYxGSNK83VcVbkQE=";
-+    hash = "sha256-5gMFxeXTFPU4klm38iqqM9j33uSXYxGSNK83VcVbkQE=";
-   };
- 
-   disabled = !isPy3k;
- 
--  buildInputs = [ glibcLocales ];
-+  buildInputs = [
-+    glibcLocales
-+  ];
- 
--  checkInputs = [ pytest curio ];
--
--  checkPhase = ''
--    pytest
--  '';
-+  checkInputs = [
-+    curio
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/python-trio/sniffio";
+Duplicate of #201994
+
+- Fix for unstable: http://nixpk.gs/pr-tracker.html?pr=200760
+- Fix for 22.11: http://nixpk.gs/pr-tracker.html?pr=202257
