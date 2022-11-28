@@ -1,55 +1,33 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/90] haskell.packages.ghc9{2,4}.haskell-language-server: remove plugin overrides
-Date: Mon, 28 Nov 2022 19:49:29 +0000
-Message-ID: <203499.patch.f2deb0a2b5fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/90] haskellPackages.haskell-language-server: add missing dep
+Date: Mon, 28 Nov 2022 19:49:30 +0000
+Message-ID: <203499.patch.c0b360d063ba@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/f2deb0a2b5fbd51aea63d520b6556ebf90601046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/c0b360d063ba3098209d5cfd2cf36971200d6edd
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that the base compiler has been updated to GHC 9.2, the cabal file
-removes those unsupported plugins.
+This is needed because hackage2nix doesn't know we want to disable the
+`auto` flag, so it adds the wrong dependencies.
 ---
- .../haskell-modules/configuration-ghc-9.2.x.nix           | 8 --------
- .../haskell-modules/configuration-ghc-9.4.x.nix           | 3 ---
- 2 files changed, 11 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 49ed24fe367d..a6972a019f43 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -98,14 +98,6 @@ self: super: {
-   # 2022-08-01: Tests are broken on ghc 9.2.4: https://github.com/wz1000/HieDb/issues/46
-   hiedb = dontCheck super.hiedb;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c785b08b45e2..8e9053b40397 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1611,7 +1611,7 @@ self: super: {
+   });
  
--  # 2022-02-05: The following plugins don‘t work yet on ghc9.2.
--  # Compare: https://haskell-language-server.readthedocs.io/en/latest/supported-versions.html
--  haskell-language-server = super.haskell-language-server.override {
--    hls-haddock-comments-plugin = null;
--    hls-splice-plugin = null;
--    hls-tactics-plugin = null;
--  };
--
-   # https://github.com/fpco/inline-c/pull/131
-   inline-c-cpp =
-     (if isDarwin then appendConfigureFlags ["--ghc-option=-fcompact-unwind"] else x: x)
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index a46421f2d86b..0a4ffddc051c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -192,10 +192,7 @@ in {
-     hls-ormolu-plugin = null;
-     hls-rename-plugin = null;
-     hls-stylish-haskell-plugin = null;
--    hls-tactics-plugin = null;
--    hls-haddock-comments-plugin = null;
-     hls-retrie-plugin = null;
--    hls-splice-plugin = null;
-   };
+   # For -f-auto see cabal.project in haskell-language-server.
+-  ghc-lib-parser-ex = disableCabalFlag "auto" super.ghc-lib-parser-ex;
++  ghc-lib-parser-ex = addBuildDepend self.ghc-lib-parser (disableCabalFlag "auto" super.ghc-lib-parser-ex);
  
-   # https://github.com/tweag/ormolu/issues/941
+   # 2021-05-08: Tests fail: https://github.com/haskell/haskell-language-server/issues/1809
+   hls-eval-plugin = dontCheck super.hls-eval-plugin;
