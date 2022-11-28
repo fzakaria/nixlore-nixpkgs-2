@@ -1,17 +1,15 @@
-From: "syvb" <syvb@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcoro: 0.6.0 -> 0.7.0
-Date: Mon, 28 Nov 2022 14:59:48 +0000
-Message-ID: <202367.r1195968992@nixpkgs.nixlore.dev>
-In-Reply-To: <202367@nixpkgs.nixlore.dev>
-References: <202367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed: 1.2.0 -> 1.3.0
+Date: Mon, 28 Nov 2022 15:56:06 +0000
+Message-ID: <202528.merged.1669650966@nixpkgs.nixlore.dev>
+In-Reply-To: <202528@nixpkgs.nixlore.dev>
+References: <202528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202367#pullrequestreview-1195968992
-X-GitHub-Login: syvb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202528
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: syvb <syvb@users.noreply.github.com>
+Merged into master as 6c0f637b50ad9b0764aeeace12fea8955238d204.
