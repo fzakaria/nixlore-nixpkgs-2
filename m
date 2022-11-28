@@ -1,63 +1,68 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] python310Packages.pygls: 0.12.3 -> 0.13.0
-Date: Mon, 28 Nov 2022 04:18:59 +0000
-Message-ID: <203396.patch.cda726fdf330@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] python310Packages.jedi-language-server: 0.37.0 -> 0.39.0
+Date: Mon, 28 Nov 2022 04:19:00 +0000
+Message-ID: <203396.patch.0a653fd372ff@nixpkgs.nixlore.dev>
 In-Reply-To: <203396@nixpkgs.nixlore.dev>
 References: <203396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203396/commits/cda726fdf330b917ea0a1cce51fbb2fbfb31657c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203396/commits/0a653fd372ffd9d27a8e3a89a5f1af52c8255ed8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openlawlibrary/pygls/blob/v0.13.0/CHANGELOG.md
+https://github.com/pappasam/jedi-language-server/blob/v0.39.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/pygls/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../jedi-language-server/default.nix              | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
-index ce69c36d7461..5f837330754a 100644
---- a/pkgs/development/python-modules/pygls/default.nix
-+++ b/pkgs/development/python-modules/pygls/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/jedi-language-server/default.nix b/pkgs/development/python-modules/jedi-language-server/default.nix
+index af61a5d5f236..b6d0019407ca 100644
+--- a/pkgs/development/python-modules/jedi-language-server/default.nix
++++ b/pkgs/development/python-modules/jedi-language-server/default.nix
+@@ -2,7 +2,8 @@
+ , buildPythonPackage
+ , fetchPypi
+ , fetchFromGitHub
+-, poetry
++, poetry-core
++, pythonRelaxDepsHook
+ , docstring-to-markdown
+ , jedi
+ , pygls
+@@ -13,18 +14,23 @@
  
  buildPythonPackage rec {
-   pname = "pygls";
--  version = "0.12.3";
-+  version = "0.13.0";
-   format = "setuptools";
+   pname = "jedi-language-server";
+-  version = "0.37.0";
++  version = "0.39.0";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -21,16 +21,18 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "openlawlibrary";
-     repo = "pygls";
--    rev = "refs/tags/v${version}";
--    sha256 = "sha256-RtoRIfPIbERQFx0GzQqsxnKAMsIK5Zbf2sNtHhC2fmo=";
-+    rev = "v${version}";
-+    hash = "sha256-guwOnB4EEUpucfprNLLr49Yn8EdOpRzzG+cT4NCn0rA=";
+     owner = "pappasam";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-5il12WDmUkdud9zTpzTaoSXEqOaK15Ut3/fUAX422fA=";
++    sha256 = "sha256-nra2Xvfo1cfMoZkY7sem7NIEDwDmODWbGVNCeefSuQY=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
--  nativeBuildInputs = [ setuptools-scm ];
-+  nativeBuildInputs = [
-+    setuptools-scm
-+    toml
++  pythonRelaxDeps = [
++    "pygls"
 +  ];
- 
-   propagatedBuildInputs = [
-     pydantic
--    toml
-     typeguard
++
+   nativeBuildInputs = [
+-    poetry
++    poetry-core
++    pythonRelaxDepsHook
    ];
  
-@@ -46,6 +48,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "pygls" ];
+   propagatedBuildInputs = [
+@@ -49,6 +55,7 @@ buildPythonPackage rec {
  
    meta = with lib; {
-+    changelog = "https://github.com/openlawlibrary/pygls/blob/${src.rev}/CHANGELOG.md";
-     description = "Pythonic generic implementation of the Language Server Protocol";
-     homepage = "https://github.com/openlawlibrary/pygls";
-     license = licenses.asl20;
+     homepage = "https://github.com/pappasam/jedi-language-server";
++    changelog = "https://github.com/pappasam/jedi-language-server/blob/${src.rev}/CHANGELOG.md";
+     description = "A Language Server for the latest version(s) of Jedi";
+     license = licenses.mit;
+     maintainers = with maintainers; [ doronbehar ];
