@@ -1,15 +1,20 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python27: switch to ActiveState's fork for Python 2
-Date: Mon, 28 Nov 2022 14:48:59 +0000
-Message-ID: <203428.c1329235160@nixpkgs.nixlore.dev>
-In-Reply-To: <203428@nixpkgs.nixlore.dev>
-References: <203428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] rlaunch: fix build on aarch64-linux
+Date: Mon, 28 Nov 2022 14:50:23 +0000
+Message-ID: <203463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203428#issuecomment-1329235160
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203463
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good
+Bot-based backport to `release-22.11`, triggered by a label in #203423.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203463
+base-commit: e1dec7b31af2db9a9a80368625dae4e4184ea6c5
