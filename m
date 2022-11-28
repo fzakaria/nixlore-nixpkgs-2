@@ -1,15 +1,20 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.bitstring: 3.1.9 -> 4.0.1
-Date: Mon, 28 Nov 2022 22:28:07 +0000
-Message-ID: <203309.c1329837932@nixpkgs.nixlore.dev>
-In-Reply-To: <203309@nixpkgs.nixlore.dev>
-References: <203309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] evcc: 0.108.0 -> 0.108.2
+Date: Mon, 28 Nov 2022 22:29:29 +0000
+Message-ID: <203525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203309#issuecomment-1329837932
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203525
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @dotlambda I moved the `esptool` changes into this PR and kept the old patches and testing strategy unchanged. The esptool_3 patch is still being reviewed by upstream and could undergo additional changes.
+Bot-based backport to `release-22.11`, triggered by a label in #203518.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203525
+base-commit: 2fe3b25ff02415a7480d2d1fa9bb541662610764
