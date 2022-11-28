@@ -1,38 +1,40 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] nixos: disable systemd-oomd when enableUnifiedCgroupHierarchy is false
-Date: Mon, 28 Nov 2022 21:50:01 +0000
-Message-ID: <203517.patch.427b4b23e460@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python310Packages.diff-cover: 7.1.0 -> 7.1.1
+Date: Mon, 28 Nov 2022 21:50:02 +0000
+Message-ID: <203517.patch.f5f488ff9827@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/427b4b23e460918e6e98683fad3297dbf97052ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/f5f488ff9827ad653698db7ccb90beb73208703c
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or else systemd-oomd gets marked as failed due to
-"Userspace Out-Of-Memory (OOM) Killer was skipped because of a failed condition check (ConditionControlGroupController=v2)."
-and cause the system to enter degraded state.
-
-Ref https://github.com/NixOS/nixpkgs/issues/195085
 ---
- nixos/modules/system/boot/systemd.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/diff-cover/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 8f1086c9c539..e37ed8531810 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -612,6 +612,10 @@ in
+diff --git a/pkgs/development/python-modules/diff-cover/default.nix b/pkgs/development/python-modules/diff-cover/default.nix
+index c1afa7098009..6d5395f7eb00 100644
+--- a/pkgs/development/python-modules/diff-cover/default.nix
++++ b/pkgs/development/python-modules/diff-cover/default.nix
+@@ -18,7 +18,7 @@
  
-     boot.kernelParams = optional (!cfg.enableUnifiedCgroupHierarchy) "systemd.unified_cgroup_hierarchy=0";
+ buildPythonPackage rec {
+   pname = "diff-cover";
+-  version = "7.1.0";
++  version = "7.1.1";
+   format = "setuptools";
  
-+    # Avoid potentially degraded system state due to
-+    # "Userspace Out-Of-Memory (OOM) Killer was skipped because of a failed condition check (ConditionControlGroupController=v2)."
-+    systemd.services.systemd-oomd.enable = mkIf (!cfg.enableUnifiedCgroupHierarchy) false;
-+
-     services.logrotate.settings = {
-       "/var/log/btmp" = mapAttrs (_: mkDefault) {
-         frequency = "monthly";
+   disabled = pythonOlder "3.7";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "diff_cover";
+     inherit version;
+-    hash = "sha256-7RqhNSIUD3ofYoB7x1UoGdJDQ+6TmLenTpShjHji6GQ=";
++    hash = "sha256-1PXKCGunPas98XCVAAV7n7ihi6UWkjq/Qv5ltmgee6Y=";
+   };
+ 
+   propagatedBuildInputs = [
