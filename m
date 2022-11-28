@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grive2: 0.5.1 -> 0.5.3
-Date: Mon, 28 Nov 2022 11:40:23 +0000
-Message-ID: <203444.patch.930d8d5c74cf@nixpkgs.nixlore.dev>
-In-Reply-To: <203444@nixpkgs.nixlore.dev>
-References: <203444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python27: switch to ActiveState's fork for Python 2
+Date: Mon, 28 Nov 2022 11:43:38 +0000
+Message-ID: <203428.c1328938278@nixpkgs.nixlore.dev>
+In-Reply-To: <203428@nixpkgs.nixlore.dev>
+References: <203428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203444/commits/930d8d5c74cfe0997b6e5ebfdee84c8e1a9679d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203428#issuecomment-1328938278
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/grive2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> In `master` branch of ActiveState there is one other CVE that will be included in the 2.7.18.6 release: [ActiveState/cpython@eeb7fe5](https://github.com/ActiveState/cpython/commit/eeb7fe50450f08a782921f3229abed2f23e7b2d7)
+> 
+> However, this [CVE-2021-3733](https://github.com/advisories/GHSA-wj55-vqcq-gxcp) is a DoS bug so it shouldn't be that problematic. And it should be fixed soon anyway (once ActiveState tags a new release).
 
-diff --git a/pkgs/tools/filesystems/grive2/default.nix b/pkgs/tools/filesystems/grive2/default.nix
-index 9d1d021641a9..5c2508bc22c1 100644
---- a/pkgs/tools/filesystems/grive2/default.nix
-+++ b/pkgs/tools/filesystems/grive2/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, pkg-config, yajl, cmake, libgcrypt, curl, expat, boost, libiberty }:
- 
- stdenv.mkDerivation rec {
--  version = "0.5.1";
-+  version = "0.5.3";
-   pname = "grive2";
- 
-   src = fetchFromGitHub {
-     owner = "vitalif";
-     repo = "grive2";
-     rev =  "v${version}";
--    sha256 = "1kv34ys8qarjsxpb1kd8dp7b3b4ycyiwjzd6mg97d3jk7405g6nm";
-+    sha256 = "sha256-P6gitA5cXfNbNDy4ohRLyXj/5dUXkCkOdE/9rJPzNCg=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+Decided to backport this patch. Now all known issues from ActiveState should be fixed.
