@@ -1,59 +1,38 @@
-From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] scala-cli: 0.1.16 -> 0.1.17, set argv0
-Date: Mon, 28 Nov 2022 21:50:33 +0000
-Message-ID: <203517.patch.26336caa7575@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] go-swag: 1.8.7 -> 1.8.8
+Date: Mon, 28 Nov 2022 21:50:34 +0000
+Message-ID: <203517.patch.4ea2bcd9fba6@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/26336caa75753d9faed37d9f5ef3365ee9958705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/4ea2bcd9fba6bbf1ff5ead2a82e3eaaa51059801
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/scala-cli/default.nix            | 3 ++-
- .../tools/build-managers/scala-cli/sources.json           | 8 ++++----
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/tools/go-swag/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
-index 92ea26b83375..307efdd9458a 100644
---- a/pkgs/development/tools/build-managers/scala-cli/default.nix
-+++ b/pkgs/development/tools/build-managers/scala-cli/default.nix
-@@ -41,7 +41,8 @@ stdenv.mkDerivation {
-     runHook preInstall
-     install -Dm755 scala-cli $out/bin/.scala-cli-wrapped
-     makeWrapper $out/bin/.scala-cli-wrapped $out/bin/scala-cli \
--      --set JAVA_HOME ${jre.home}
-+      --set JAVA_HOME ${jre.home} \
-+      --argv0 "$out/bin/scala-cli"
-     runHook postInstall
-   '';
+diff --git a/pkgs/development/tools/go-swag/default.nix b/pkgs/development/tools/go-swag/default.nix
+index aed802868a41..49ffef19f779 100644
+--- a/pkgs/development/tools/go-swag/default.nix
++++ b/pkgs/development/tools/go-swag/default.nix
+@@ -2,13 +2,13 @@
  
-diff --git a/pkgs/development/tools/build-managers/scala-cli/sources.json b/pkgs/development/tools/build-managers/scala-cli/sources.json
-index e3df6799330d..6fb1463abcfe 100644
---- a/pkgs/development/tools/build-managers/scala-cli/sources.json
-+++ b/pkgs/development/tools/build-managers/scala-cli/sources.json
-@@ -1,17 +1,17 @@
- {
--  "version": "0.1.16",
-+  "version": "0.1.17",
-   "assets": {
-     "aarch64-darwin": {
-       "asset": "scala-cli-aarch64-apple-darwin.gz",
--      "sha256": "1ryjsf126dsqkpnkc2dmr3p373sb518q2ply0y1ifrx3rhqj0viq"
-+      "sha256": "0p3z4wvindcb9wahq2q8ca24zgl05qb3z2asmqi2z54pqfkc21d7"
-     },
-     "x86_64-darwin": {
-       "asset": "scala-cli-x86_64-apple-darwin.gz",
--      "sha256": "1vfx9ccl08mykr579nq9kwbv88d6gaq1vd9xscwyq5rps6lxrz92"
-+      "sha256": "17zj3g62b27blbdfa3j4lzvs3v13jyy7428zxalkpdx8ixy0ghyy"
-     },
-     "x86_64-linux": {
-       "asset": "scala-cli-x86_64-pc-linux.gz",
--      "sha256": "1p2lk2hkj149r27p4kwxvwlvjvzv9l0zncqfs3wa972jyn4hhr9g"
-+      "sha256": "0dm7jhsvrjb73wyvvds17r779gcm00yvsy31arc8552df5nkq4iz"
-     }
-   }
- }
+ buildGoModule rec {
+   pname = "go-swag";
+-  version = "1.8.7";
++  version = "1.8.8";
+ 
+   src = fetchFromGitHub {
+     owner = "swaggo";
+     repo = "swag";
+     rev = "v${version}";
+-    sha256 = "sha256-HQ3VsYnPZGGZkeu8sc1sfKfRdOUWmdb98OQaIB62Yk4=";
++    sha256 = "sha256-xERuD15NEmBqosNAUmWEGqWVXc9jLA9HrbZrqmzhLFA=";
+   };
+ 
+   vendorSha256 = "sha256-iu4rSgB7Gu5n1Sgu0jU9QwdwvuZ5rAqysvKuBnJd2jQ=";
