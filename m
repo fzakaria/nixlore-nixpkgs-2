@@ -1,52 +1,19 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ngn-k: allow cross compilation to FreeBSD 13
-Date: Mon, 28 Nov 2022 13:48:59 +0000
-Message-ID: <203451.patch.3356adf9425c@nixpkgs.nixlore.dev>
-In-Reply-To: <203451@nixpkgs.nixlore.dev>
-References: <203451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmdstan: unbreak on aarch64-linux
+Date: Mon, 28 Nov 2022 13:49:24 +0000
+Message-ID: <203381.c1329132100@nixpkgs.nixlore.dev>
+In-Reply-To: <203381@nixpkgs.nixlore.dev>
+References: <203381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203451/commits/3356adf9425c9a67ba955159397e3a6bcdc27b54
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203381#issuecomment-1329132100
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For this we just need to advance by one additional commit on master
-which fixes the compilation of libk.so on *BSD with -Werror.
-Additionally we need to reflect the change that the system double
-for x86_64 FreeBSD now also includes the FreeBSD version.
----
- pkgs/development/interpreters/ngn-k/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 203381` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/ngn-k/default.nix b/pkgs/development/interpreters/ngn-k/default.nix
-index d74fba0dacfb..0a24bbdfe0f7 100644
---- a/pkgs/development/interpreters/ngn-k/default.nix
-+++ b/pkgs/development/interpreters/ngn-k/default.nix
-@@ -15,14 +15,14 @@ in
- 
- useStdenv.mkDerivation {
-   pname = "ngn-k";
--  version = "unstable-2022-11-27";
-+  version = "unstable-2022-11-28";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "ngn";
-     repo = "k";
--    rev = "79834b6b9be2a23eec8027d0a2ce11e29f01959c";
--    sha256 = "0dczfyqf33mwxfly39xsgwwgjqqm6pjyrlr6gx04zg8n4ch11zhl";
-+    rev = "e5138f182a8ced07dd240e3fe58274130842a85d";
-+    sha256 = "1pn416znrdndb8iccprzx4zicmsx8c6i9dm3wq5z3jg8nan53p69";
-   };
- 
-   patches = [
-@@ -65,6 +65,6 @@ useStdenv.mkDerivation {
-     homepage = "https://codeberg.org/ngn/k";
-     license = lib.licenses.agpl3Only;
-     maintainers = [ lib.maintainers.sternenseemann ];
--    platforms = [ "x86_64-linux" "x86_64-freebsd" ];
-+    platforms = [ "x86_64-linux" "x86_64-freebsd13" ];
-   };
- }
+  1 package failed to build:
+
+- cmdstan
