@@ -1,68 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] tightvnc: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Mon, 28 Nov 2022 21:50:08 +0000
-Message-ID: <203517.patch.188c55ecd5ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] pip-audit: 2.4.6 -> 2.4.7
+Date: Mon, 28 Nov 2022 21:50:09 +0000
+Message-ID: <203517.patch.8b11ceb1e81f@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/188c55ecd5cec3a5e6d017bddab72dac82536231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/8b11ceb1e81fda034f43149a9828ceea2a2d0832
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Validated as no change in `out` output with `diffoscope`.
+Changelog: https://github.com/pypa/pip-audit/releases/tag/v2.4.7
 ---
- pkgs/tools/admin/tightvnc/default.nix | 34 +++++++++++++++++++++++----
- 1 file changed, 30 insertions(+), 4 deletions(-)
+ pkgs/development/tools/pip-audit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/tightvnc/default.nix b/pkgs/tools/admin/tightvnc/default.nix
-index e466b95c4f00..3c8f56a650fe 100644
---- a/pkgs/tools/admin/tightvnc/default.nix
-+++ b/pkgs/tools/admin/tightvnc/default.nix
-@@ -1,5 +1,20 @@
--{ lib, stdenv, fetchurl, xlibsWrapper, zlib, libjpeg, imake, gccmakedep, libXmu
--, libXaw, libXpm, libXp , perl, xauth, fontDirectories, openssh }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, zlib
-+, libjpeg
-+, imake
-+, gccmakedep
-+, libXaw
-+, libXext
-+, libXmu
-+, libXp
-+, libXpm
-+, perl
-+, xauth
-+, fontDirectories
-+, openssh
-+}:
+diff --git a/pkgs/development/tools/pip-audit/default.nix b/pkgs/development/tools/pip-audit/default.nix
+index f787cbe864a7..c734cfd3c0f0 100644
+--- a/pkgs/development/tools/pip-audit/default.nix
++++ b/pkgs/development/tools/pip-audit/default.nix
+@@ -25,14 +25,14 @@ with py.pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "tightvnc";
-@@ -22,8 +37,19 @@ stdenv.mkDerivation rec {
+ buildPythonApplication rec {
+   pname = "pip-audit";
+-  version = "2.4.6";
++  version = "2.4.7";
+   format = "pyproject";
  
-   hardeningDisable = [ "format" ];
+   src = fetchFromGitHub {
+     owner = "trailofbits";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-GArssIXq7htxQLitAjkdQYrtH6YDECptRL2iy4TZmy0=";
++    hash = "sha256-LiL1TtMKypI8tVa0uZm1sCudCbw+pnTo/Z/J/PL2+44=";
+   };
  
--  buildInputs = [ xlibsWrapper zlib libjpeg imake gccmakedep libXmu libXaw
--                  libXpm libXp xauth openssh ];
-+  buildInputs = [
-+    zlib
-+    libjpeg
-+    imake
-+    gccmakedep
-+    libXaw
-+    libXext
-+    libXmu
-+    libXp
-+    libXpm
-+    xauth
-+    openssh
-+  ];
- 
-   postPatch = ''
-     fontPath=
+   nativeBuildInputs = [
