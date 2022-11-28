@@ -1,87 +1,102 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python310Packages.rsa: update and fix tests
-Date: Mon, 28 Nov 2022 09:28:51 +0000
-Message-ID: <203426.patch.867c3f3cb63e@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] subunit, python310Packages.subunit: 1.4.0 -> 1.4.2
+Date: Mon, 28 Nov 2022 09:28:52 +0000
+Message-ID: <203426.patch.89987638fa59@nixpkgs.nixlore.dev>
 In-Reply-To: <203426@nixpkgs.nixlore.dev>
 References: <203426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/867c3f3cb63ec9556e012f5c006179d081b39b85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/89987638fa594ae5520435de94293a65e92e8916
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rsa/default.nix            | 41 +++++++++++++------
- 1 file changed, 28 insertions(+), 13 deletions(-)
+ .../development/libraries/subunit/default.nix |  4 +-
+ .../python-modules/subunit/default.nix        | 44 +++++++++++++------
+ 2 files changed, 32 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
-index 0a70f8d8b088..74953fa66aad 100644
---- a/pkgs/development/python-modules/rsa/default.nix
-+++ b/pkgs/development/python-modules/rsa/default.nix
-@@ -1,36 +1,51 @@
- { lib
- , buildPythonPackage
--, fetchPypi
--, unittest2
-+, fetchFromGitHub
-+, poetry-core
- , pyasn1
--, mock
--, isPy3k
-+, pytestCheckHook
- , pythonOlder
- }:
+diff --git a/pkgs/development/libraries/subunit/default.nix b/pkgs/development/libraries/subunit/default.nix
+index 9cc61d200086..61c30ebcf033 100644
+--- a/pkgs/development/libraries/subunit/default.nix
++++ b/pkgs/development/libraries/subunit/default.nix
+@@ -4,11 +4,11 @@
  
- buildPythonPackage rec {
-   pname = "rsa";
-   version = "4.9";
-+  format = "pyproject";
+ stdenv.mkDerivation rec {
+   pname = "subunit";
+-  version = "1.4.0";
++  version = "1.4.2";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-44RkpJxshdfxNRsBJmYUh6fgoUpQ8WdexQ6zTU8g7yE=";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "sybrenstuvel";
-+    repo = "python-rsa";
-+    rev = "version-${version}";
-+    hash = "sha256-PwaRe+ICy0UoguXSMSh3PFl5R+YAhJwNdNN9isadlJY=";
+   src = fetchurl {
+     url = "https://launchpad.net/subunit/trunk/${version}/+download/${pname}-${version}.tar.gz";
+-    sha256 = "1h7i5ifcx20qkya24j11nbwa829klw7dvnlljdgivgvcx6b20y80";
++    hash = "sha256-hlOOv6kIC97w7ICVsuXeWrsUbVu3tCSzEVKUHXYG2dI=";
    };
  
--  checkInputs = [ unittest2 mock ];
-+  preConfigure = lib.optionalString (pythonOlder "3.7") ''
-+    substituteInPlace setup.py --replace "open('README.md')" "open('README.md',encoding='utf-8')"
+   nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/development/python-modules/subunit/default.nix b/pkgs/development/python-modules/subunit/default.nix
+index 704a4cb924ac..6f79bf563b80 100644
+--- a/pkgs/development/python-modules/subunit/default.nix
++++ b/pkgs/development/python-modules/subunit/default.nix
+@@ -9,30 +9,46 @@
+ # python dependencies
+ , fixtures
+ , hypothesis
+-, pytest
++, pytestCheckHook
++, setuptools
+ , testscenarios
+ , testtools
+-, unittest2
+ }:
+ 
+ buildPythonPackage {
+   inherit (subunit) name src meta;
++  format = "pyproject";
++
++  disabled = pythonOlder "3.6";
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "version=VERSION" 'version="${subunit.version}"'
 +  '';
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    pkg-config
++    setuptools
 +  ];
-+
-   propagatedBuildInputs = [ pyasn1 ];
  
--  preConfigure = lib.optionalString (isPy3k && pythonOlder "3.7") ''
--    substituteInPlace setup.py --replace "open('README.md')" "open('README.md',encoding='utf-8')"
-+  preCheck = ''
-+    sed -i '/addopts/d' tox.ini
-   '';
+-  nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ check cppunit ];
+   propagatedBuildInputs = [ testtools ];
  
--  # No tests in archive
--  doCheck = false;
+-  checkInputs = [ testscenarios hypothesis fixtures pytest unittest2 ];
 +  checkInputs = [
++    testscenarios
++    hypothesis
++    fixtures
 +    pytestCheckHook
 +  ];
-+
-+  disabledTestPaths = [
-+    "tests/test_mypy.py"
+ 
+-  # requires unittest2, which no longer supported in 3.10
+-  doCheck = pythonOlder "3.10";
+-  # ignore tests which call shell code, or call methods which haven't been implemented
+-  checkPhase = ''
+-    pytest python/subunit \
+-      --ignore=python/subunit/tests/test_{output_filter,test_protocol{,2}}.py
+-  '';
++  pytestFlagsArray = [
++    "python/subunit"
 +  ];
  
-   meta = with lib; {
-     homepage = "https://stuvel.eu/rsa";
-     license = licenses.asl20;
-     description = "A pure-Python RSA implementation";
-   };
--
+-  postPatch = ''
+-    sed -i 's/version=VERSION/version="${subunit.version}"/' setup.py
+-  '';
++  disabledTestPaths = [
++    # these tests require testtools and don't work with pytest
++    "python/subunit/tests/test_output_filter.py"
++    "python/subunit/tests/test_test_protocol.py"
++    "python/subunit/tests/test_test_protocol2.py"
++  ];
  }
