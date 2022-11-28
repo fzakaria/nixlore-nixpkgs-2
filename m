@@ -1,94 +1,70 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Kyle Butt" <kyle@iteratee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/90] haskellPackages: maralorn adopts packages from peti
-Date: Mon, 28 Nov 2022 19:49:50 +0000
-Message-ID: <203499.patch.c4f819c49c92@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/90] haskell.compiler.ghc92*: backport Cabal bugfix for Paths_ modules
+Date: Mon, 28 Nov 2022 19:49:51 +0000
+Message-ID: <203499.patch.765cb2112b38@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/c4f819c49c922508ac18f42dfa6f3ec2f46a8780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/765cb2112b3834b8411590da7a3c999ca6d13131
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-hackage2nix/main.yaml              |  6 ++++--
- .../development/haskell-modules/hackage-packages.nix | 12 ++++++++----
- 2 files changed, 12 insertions(+), 6 deletions(-)
+There is a code generation bug in Cabal-3.6.3.0. For packages configured with
+--enable-relocatable, Cabal would generate code that doesn't compile.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 35145003d8ae..5dd589edd345 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -300,6 +300,9 @@ package-maintainers:
-     - ghcide
-     - haskell-language-server
-     - hedgehog
-+    - hledger
-+    - hledger-ui
-+    - hledger-web
-     - hlint
-     - hmatrix
-     - hspec-discover
-@@ -307,6 +310,7 @@ package-maintainers:
-     - matrix-client
-     - neuron
-     - optics
-+    - pandoc
-     - paths
-     - postgresql-simple
-     - reflex-dom
-@@ -338,8 +342,6 @@ package-maintainers:
-     - funcmp
-     - git-annex
-     - hledger-interest
--    - hledger-ui
--    - hledger-web
-     - hopenssl
-     - hsdns
-     - hsemail
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 8dce37f8c569..9e7119b56ecf 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -138845,7 +138845,9 @@ self: {
-        description = "Command-line interface for the hledger accounting system";
-        license = lib.licenses.gpl3Only;
-        mainProgram = "hledger";
--       maintainers = [ lib.maintainers.sternenseemann ];
-+       maintainers = [
-+         lib.maintainers.maralorn lib.maintainers.sternenseemann
-+       ];
-      }) {};
+There isn't an upstream issue, but the issue is described in the commit that
+fixed it:
+https://github.com/haskell/cabal/commit/6c796218c92f93c95e94d5ec2d077f6956f68e98
+
+It was fixed in Cabal-3.8.*
+Backport the fix to the Cabal library that ships with ghc-9.2.4
+
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
+
+Closes #200063.
+---
+ pkgs/development/compilers/ghc/9.2.4.nix | 8 ++++++++
+ pkgs/development/compilers/ghc/9.2.5.nix | 8 ++++++++
+ 2 files changed, 16 insertions(+)
+
+diff --git a/pkgs/development/compilers/ghc/9.2.4.nix b/pkgs/development/compilers/ghc/9.2.4.nix
+index cfbc403a3891..68657c9178a0 100644
+--- a/pkgs/development/compilers/ghc/9.2.4.nix
++++ b/pkgs/development/compilers/ghc/9.2.4.nix
+@@ -194,6 +194,14 @@ stdenv.mkDerivation (rec {
+       extraPrefix = "utils/haddock/";
+       stripLen = 1;
+     })
++    # Don't generate code that doesn't compile when --enable-relocatable is passed to Setup.hs
++    # Can be removed if the Cabal library included with ghc backports the linked fix
++    (fetchpatch {
++      url = "https://github.com/haskell/cabal/commit/6c796218c92f93c95e94d5ec2d077f6956f68e98.patch";
++      stripLen = 1;
++      extraPrefix = "libraries/Cabal/";
++      sha256 = "sha256-yRQ6YmMiwBwiYseC5BsrEtDgFbWvst+maGgDtdD0vAY=";
++    })
+   ];
  
-   "hledger-api" = callPackage
-@@ -139124,7 +139126,7 @@ self: {
-        description = "Curses-style terminal interface for the hledger accounting system";
-        license = lib.licenses.gpl3Only;
-        mainProgram = "hledger-ui";
--       maintainers = [ lib.maintainers.peti ];
-+       maintainers = [ lib.maintainers.maralorn ];
-      }) {};
+   postPatch = "patchShebangs .";
+diff --git a/pkgs/development/compilers/ghc/9.2.5.nix b/pkgs/development/compilers/ghc/9.2.5.nix
+index b7798ad044aa..12511c761391 100644
+--- a/pkgs/development/compilers/ghc/9.2.5.nix
++++ b/pkgs/development/compilers/ghc/9.2.5.nix
+@@ -194,6 +194,14 @@ stdenv.mkDerivation (rec {
+       extraPrefix = "utils/haddock/";
+       stripLen = 1;
+     })
++    # Don't generate code that doesn't compile when --enable-relocatable is passed to Setup.hs
++    # Can be removed if the Cabal library included with ghc backports the linked fix
++    (fetchpatch {
++      url = "https://github.com/haskell/cabal/commit/6c796218c92f93c95e94d5ec2d077f6956f68e98.patch";
++      stripLen = 1;
++      extraPrefix = "libraries/Cabal/";
++      sha256 = "sha256-yRQ6YmMiwBwiYseC5BsrEtDgFbWvst+maGgDtdD0vAY=";
++    })
+   ];
  
-   "hledger-vty" = callPackage
-@@ -139181,7 +139183,7 @@ self: {
-        description = "Web-based user interface for the hledger accounting system";
-        license = lib.licenses.gpl3Only;
-        mainProgram = "hledger-web";
--       maintainers = [ lib.maintainers.peti ];
-+       maintainers = [ lib.maintainers.maralorn ];
-      }) {};
- 
-   "hlibBladeRF" = callPackage
-@@ -209693,7 +209695,9 @@ self: {
-        description = "Conversion between markup formats";
-        license = lib.licenses.gpl2Plus;
-        mainProgram = "pandoc";
--       maintainers = [ lib.maintainers.sternenseemann ];
-+       maintainers = [
-+         lib.maintainers.maralorn lib.maintainers.sternenseemann
-+       ];
-      }) {};
- 
-   "pandoc-citeproc" = callPackage
+   postPatch = "patchShebangs .";
