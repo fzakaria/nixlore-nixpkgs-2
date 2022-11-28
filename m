@@ -1,25 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2022-11-28
-Date: Mon, 28 Nov 2022 09:27:21 +0000
-Message-ID: <203426@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge staging-next into staging
+Date: Mon, 28 Nov 2022 09:27:22 +0000
+Message-ID: <203426.patch.e572426521c9@nixpkgs.nixlore.dev>
+In-Reply-To: <203426@nixpkgs.nixlore.dev>
+References: <203426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/e572426521c9db1e557b65399ebcdd082d9405e1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/200868
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/203426
-base-commit: 4f4073186f4714a6fbca4e649e568fb35ac8811e
+[nixlore: commit e572426521c9db1e557b65399ebcdd082d9405e1 is a merge and has no patch of its own.]
