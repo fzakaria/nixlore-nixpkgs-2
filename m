@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-launcher: init at 1.0.0
-Date: Mon, 28 Nov 2022 21:21:15 +0000
-Message-ID: <203476.merged.1669670475@nixpkgs.nixlore.dev>
-In-Reply-To: <203476@nixpkgs.nixlore.dev>
-References: <203476@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client 3.6.2 segfault
+Date: Mon, 28 Nov 2022 21:24:45 +0000
+Message-ID: <203322.c1329780894@nixpkgs.nixlore.dev>
+In-Reply-To: <203322@nixpkgs.nixlore.dev>
+References: <203322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203476
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203322#issuecomment-1329780894
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 482ddb710936765fbe6cf61a2dac72afbd5d0205.
+Indeed, you're right. `rm -rf ~/.cache/Nextcloud` did it for me. Hopefully this'll be fixed once and for all for all qt apps
