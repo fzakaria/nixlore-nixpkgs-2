@@ -1,72 +1,91 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.apprise: 1.1.0 -> 1.2.0
-Date: Mon, 28 Nov 2022 02:50:13 +0000
-Message-ID: <203390.patch.9b5fafa4d3fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] changedetection-io: 0.39.21.1 -> 0.39.22.1
+Date: Mon, 28 Nov 2022 02:50:14 +0000
+Message-ID: <203390.patch.029bc7714a58@nixpkgs.nixlore.dev>
 In-Reply-To: <203390@nixpkgs.nixlore.dev>
 References: <203390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203390/commits/9b5fafa4d3fc001b4e80524ee4890f8a9bf9b2c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203390/commits/029bc7714a589476a4f2eae6e27d39b9638331ef
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/apprise/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../web-apps/changedetection-io/default.nix   | 38 ++++++++++---------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
-index 864dd570209e..0eca7e2e977f 100644
---- a/pkgs/development/python-modules/apprise/default.nix
-+++ b/pkgs/development/python-modules/apprise/default.nix
-@@ -7,30 +7,29 @@
- , gntp
- , installShellFiles
- , markdown
--, mock
- , paho-mqtt
-+, pytest-mock
-+, pytest-xdist
- , pytestCheckHook
- , pythonOlder
- , pyyaml
- , requests
- , requests-oauthlib
--, slixmpp
- }:
- 
- buildPythonPackage rec {
-   pname = "apprise";
--  version = "1.1.0";
-+  version = "1.2.0";
+diff --git a/pkgs/servers/web-apps/changedetection-io/default.nix b/pkgs/servers/web-apps/changedetection-io/default.nix
+index 888ccf675e96..ac09e5325889 100644
+--- a/pkgs/servers/web-apps/changedetection-io/default.nix
++++ b/pkgs/servers/web-apps/changedetection-io/default.nix
+@@ -31,14 +31,14 @@ let
+ in
+ py.pkgs.buildPythonApplication rec {
+   pname = "changedetection-io";
+-  version = "0.39.21.1";
++  version = "0.39.22.1";
    format = "setuptools";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-92eoBwp3fcKb9zCBeeC2ndLeZeZpM+2JsZmef/5yO2A=";
-+    hash = "sha256-bjGvoY9HRS6szVb7fug9kkUsU00V85JAftGg48RlJEs=";
+   src = fetchFromGitHub {
+     owner = "dgtlmoon";
+     repo = "changedetection.io";
+     rev = version;
+-    sha256 = "sha256-cX2HwlsWOJ34msEnPP38jq+kzSxOM/spe0Ja2lZ/Q7w=";
++    sha256 = "sha256-qK44m64/skmeoBgHToTyOpeWUF2kgks10OHoAoLim+k=";
    };
  
-   nativeBuildInputs = [
--    babel
-     installShellFiles
-   ];
+   postPatch = ''
+@@ -49,33 +49,35 @@ py.pkgs.buildPythonApplication rec {
+   '';
  
-@@ -44,11 +43,12 @@ buildPythonPackage rec {
-   ];
+   propagatedBuildInputs = with py.pkgs; [
+-    flask
+-    flask-wtf
++    apprise
++    beautifulsoup4
++    brotli
++    chardet
++    cryptography
+     eventlet
+-    validators
+-    timeago
+-    inscriptis
+     feedgen
++    flask
+     flask-login
+     flask-restful
++    flask-wtf
++    inscriptis
+     jinja2
+     jinja2-time
+-    pytz
+-    brotli
+-    requests
+-    urllib3
+-    chardet
+-    wtforms
+     jsonpath-ng
+     jq
+-    apprise
+-    paho-mqtt
+-    cryptography
+-    beautifulsoup4
+     lxml
++    paho-mqtt
++    pillow
++    playwright
++    pytz
++    requests
+     selenium
++    setuptools
++    timeago
++    urllib3
++    validators
+     werkzeug
+-    playwright
++    wtforms
+   ] ++ requests.optional-dependencies.socks;
  
-   checkInputs = [
-+    babel
-     gntp
--    mock
-     paho-mqtt
-+    pytest-mock
-+    pytest-xdist
-     pytestCheckHook
--    slixmpp
-   ];
- 
-   disabledTests = [
+   # tests can currently not be run in one pytest invocation and without docker
