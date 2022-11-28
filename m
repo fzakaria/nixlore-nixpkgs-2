@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: add smtp assertions
-Date: Mon, 28 Nov 2022 11:14:31 +0000
-Message-ID: <202398.c1328904511@nixpkgs.nixlore.dev>
-In-Reply-To: <202398@nixpkgs.nixlore.dev>
-References: <202398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
+Date: Mon, 28 Nov 2022 11:21:02 +0000
+Message-ID: <202526.c1328913132@nixpkgs.nixlore.dev>
+In-Reply-To: <202526@nixpkgs.nixlore.dev>
+References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202398#issuecomment-1328904511
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#issuecomment-1328913132
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #203442 for `release-22.11`.
+Another one: https://www.phoronix.com/news/openSUSE-Tumbleweed-x86-64-v2
