@@ -1,19 +1,24 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Mon, 28 Nov 2022 14:57:43 +0000
-Message-ID: <201859.c1329248765@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Date: Mon, 28 Nov 2022 15:03:51 +0000
+Message-ID: <201859.rc1033656596@nixpkgs.nixlore.dev>
+In-Reply-To: <201859.patch.d9fbb33f9296@nixpkgs.nixlore.dev>
+References: <201859@nixpkgs.nixlore.dev> <201859.patch.d9fbb33f9296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1329248765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#discussion_r1033656596
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With https://github.com/NixOS/nixpkgs/pull/203428 merged, I would like to argue that it should be easier to keep up with security issues in Python 2.7, since we can leave it to ActiveState (that has an incentive to do it since they have paid customers).
+> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+> @@ -335,8 +335,14 @@ in with passthru; stdenv.mkDerivation ({
+>        license = lib.licenses.psfl;
+>        platforms = lib.platforms.all;
+>        maintainers = with lib.maintainers; [ fridh ];
+> -      # Higher priority than Python 3.x so that `/bin/python` points to `/bin/python2`
+> -      # in case both 2 and 3 are installed.
+> -      priority = -100;
 
-I still want to see some kinda of deprecation in Python 2 happening here in nixpkgs, mainly because we should be removing it from everywhere it makes sense. But I would like to see this being soft-deprecated instead of using `meta.knownVulnerabilities`, at least for one cycle (that is, 23.05).
-
-I would argue that using `lib.warn` should be enough, because people will start to complain that they're seeing warns about Python 2 being deprecated once they switch their configuration to the updated version, IHMO.
+Even with the recent patches for Python 2.7, we should probably go and give higher priority to Python 3 right now and see if something breaks.
