@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] aws-c-mqtt: 0.7.13 -> 0.8.0
-Date: Mon, 28 Nov 2022 21:50:22 +0000
-Message-ID: <203517.patch.0081c5aa4b68@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] async-profiler: 2.8.3 -> 2.9
+Date: Mon, 28 Nov 2022 21:50:23 +0000
+Message-ID: <203517.patch.92ef8e37c031@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/0081c5aa4b688ff549d21d8e7eedc58bfb1eb59f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/92ef8e37c031dcb444965ffbd851cfcc94d8314d
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aws-c-mqtt/default.nix | 4 ++--
+ pkgs/development/tools/async-profiler/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-c-mqtt/default.nix b/pkgs/development/libraries/aws-c-mqtt/default.nix
-index d364d8e9ac96..ffeedd93d3ff 100644
---- a/pkgs/development/libraries/aws-c-mqtt/default.nix
-+++ b/pkgs/development/libraries/aws-c-mqtt/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/tools/async-profiler/default.nix b/pkgs/development/tools/async-profiler/default.nix
+index cdb1f86f8c9c..57bb70c1dff1 100644
+--- a/pkgs/development/tools/async-profiler/default.nix
++++ b/pkgs/development/tools/async-profiler/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "aws-c-mqtt";
--  version = "0.7.13";
-+  version = "0.8.0";
+   pname = "async-profiler";
+-  version = "2.8.3";
++  version = "2.9";
  
    src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-mqtt";
+     owner = "jvm-profiling-tools";
+     repo = "async-profiler";
      rev = "v${version}";
--    sha256 = "sha256-m0PJTJ+yZdJ4zU25g6H80jURPPU7wHuePcgfN6y8SKU=";
-+    sha256 = "sha256-+Ah3D+cgGfunX46Fqv6NSNAOzVwrRdZz6oJKP+tHCmU=";
+-    sha256 = "sha256-25C3V3BVQ4YnuccW9o4LeS51V9542Jk3QYfoWNIbiBQ=";
++    sha256 = "sha256-ngLUg6Fq6Ay06klGa/y8lod8W6rYMqhMhXFn5OBCSpk=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ makeWrapper ];
