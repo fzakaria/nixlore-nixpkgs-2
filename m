@@ -1,48 +1,39 @@
 From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.tensorflow: set LIBTOOL env on aarch64-darwin
-Date: Mon, 28 Nov 2022 08:10:12 +0000
-Message-ID: <203417.patch.2311dabeab31@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.tensorflow: patch even more shebangs
+Date: Mon, 28 Nov 2022 08:10:13 +0000
+Message-ID: <203417.patch.1bd32e6b425f@nixpkgs.nixlore.dev>
 In-Reply-To: <203417@nixpkgs.nixlore.dev>
 References: <203417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203417/commits/2311dabeab316fa88e38b375cf18e84621bf60ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203417/commits/1bd32e6b425f5f942a453e8136c786d48df31fab
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/tensorflow/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/tensorflow/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index 9cfcdd0cd6be..8be4127458c2 100644
+index 8be4127458c2..4941f4e54a66 100644
 --- a/pkgs/development/python-modules/tensorflow/default.nix
 +++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -236,6 +236,9 @@ let
-     # arbitrarily set to the current latest bazel version, overly careful
-     TF_IGNORE_MAX_BAZEL_VERSION = true;
- 
-+    # aarch64-darwin needs this env set
-+    LIBTOOL = "${cctools}/bin/libtool";
-+
-     # Take as many libraries from the system as possible. Keep in sync with
-     # list of valid syslibs in
-     # https://github.com/tensorflow/tensorflow/blob/master/third_party/systemlibs/syslibs_configure.bzl
-@@ -370,11 +373,11 @@ let
-       # cudaSupport causes fetch of ncclArchive, resulting in different hashes
-       sha256 = if cudaSupport then
-         "sha256-SudzMTxfifKJJso6haCgOD2dXeAhYSXHA2nzq1ErTHg="
--      else if stdenv.isDarwin then
-+      else if stdenv.isDarwin && stdenv.isAarch64 then
-         # FIXME: this checksum is currently wrong, since the tensorflow dependency fetch is broken on darwin
--        "sha256-j2k9Q+k41444nP1VjjkkNjXRov1uAda4RCMDMAthjr0="
--      else if stdenv.isAarch64 then
--        "sha256-ZbCNZSHF9of+KGTNEqFdKQ44MVNto/rTyo2XEsKXISg="
-+        "sha256-u+ODHAZDlGe06PUWId4sNKyl60vhAPMd01jMm2EvN8E="
-+      else if stdenv.isDarwin && stdenv.isx86_64 then
-+        "sha256-/qPUDgfKsWCZh/pgZM4wm9+4U9U5kxxv7q3Uh7zKSO4="
-       else
-         "sha256-bwZwK24DlUevN5gIdKmBkq1dJpn0i2H4hq+IN77BzjE=";
-     };
+@@ -9,7 +9,7 @@
+ , termcolor, grpcio, six, wrapt, protobuf-python, tensorflow-estimator
+ , dill, flatbuffers-python, portpicker, tblib, typing-extensions
+ # Common deps
+-, git, pybind11, which, binutils, glibcLocales, cython, perl
++, git, pybind11, which, binutils, glibcLocales, cython, perl, coreutils
+ # Common libraries
+ , jemalloc, mpi, gast, grpc, sqlite, boringssl, jsoncpp, nsync
+ , curl, snappy, flatbuffers-core, lmdb-core, icu, double-conversion, libpng, libjpeg_turbo, giflib, protobuf-core
+@@ -311,6 +311,7 @@ let
+     postPatch = ''
+       # bazel 3.3 should work just as well as bazel 3.1
+       rm -f .bazelversion
++      patchShebangs .
+     '' + lib.optionalString (!withTensorboard) ''
+       # Tensorboard pulls in a bunch of dependencies, some of which may
+       # include security vulnerabilities. So we make it optional.
