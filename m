@@ -1,94 +1,133 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] nixos/kexec-boot: add `--append` option
-Date: Mon, 28 Nov 2022 07:53:28 +0000
-Message-ID: <203415.patch.001d9adafe2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] nixos/kexec-boot: add `--ssh-authorized-keys` option
+Date: Mon, 28 Nov 2022 07:53:29 +0000
+Message-ID: <203415.patch.285d93c7b49a@nixpkgs.nixlore.dev>
 In-Reply-To: <203415@nixpkgs.nixlore.dev>
 References: <203415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415/commits/001d9adafe2b4f505f2b4347eb084ea53f8ce36a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415/commits/285d93c7b49a12105b9fd26bb0b7f7eec0ed1d43
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow appending to the kernel command line without rebuilding the
-entire kexec tarball in cases where this is necessary or at least
-desirable to boot.
+Allow access to the system via SSH without rebuilding the entire
+kexec tarball.
 ---
- nixos/modules/installer/netboot/kexec-boot.sh | 26 ++++++++++++++++---
- nixos/tests/kexec.nix                         |  7 ++++-
- 2 files changed, 29 insertions(+), 4 deletions(-)
+ nixos/modules/installer/netboot/kexec-boot.sh | 35 +++++++++++++++++--
+ nixos/modules/installer/netboot/netboot.nix   |  7 ++++
+ nixos/tests/kexec.nix                         |  4 ++-
+ 3 files changed, 43 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/installer/netboot/kexec-boot.sh b/nixos/modules/installer/netboot/kexec-boot.sh
-index 946741ceabc9..d64a63e431d3 100755
+index d64a63e431d3..774c5fba966c 100755
 --- a/nixos/modules/installer/netboot/kexec-boot.sh
 +++ b/nixos/modules/installer/netboot/kexec-boot.sh
-@@ -1,6 +1,28 @@
- #!/usr/bin/env bash
+@@ -2,10 +2,12 @@
  set -e
  
-+kexecTree=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
-+kernelParams=$(<"$kexecTree/kernel-params")
-+
-+usage() {
-+    printf >&2 'usage: %s [%s]\n' "$0" \
-+        '--append <cmdline>'
-+    exit 2
-+}
-+
-+while (( $# )); do
-+    arg=$1; shift 1
-+    case "$arg" in
-+        --append)
+ kexecTree=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
++initrd=$kexecTree/initrd
+ kernelParams=$(<"$kexecTree/kernel-params")
+ 
+ usage() {
+-    printf >&2 'usage: %s [%s]\n' "$0" \
++    printf >&2 'usage: %s [%s] [%s]\n' "$0" \
++        '--ssh-authorized-keys <file>' \
+         '--append <cmdline>'
+     exit 2
+ }
+@@ -13,6 +15,10 @@ usage() {
+ while (( $# )); do
+     arg=$1; shift 1
+     case "$arg" in
++        --ssh-authorized-keys)
 +            (( $# )) || usage
-+            kernelParams="$kernelParams $1"; shift 1
++            authorizedKeysFile=$1; shift 1
 +            ;;
-+        *)
-+            usage
-+            ;;
-+    esac
-+done
-+
- if ! kexec --version &>/dev/null; then
-     printf >&2 'kexec not found: please install kexec-tools\n'
-     exit 1
-@@ -11,12 +33,10 @@ if (( EUID != 0 )); then
+         --append)
+             (( $# )) || usage
+             kernelParams="$kernelParams $1"; shift 1
+@@ -33,12 +39,37 @@ if (( EUID != 0 )); then
      exit 1
  fi
  
--kexecTree=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
--
++cleanup() {
++    if [[ -v workDir ]]; then
++        rm -rf "$workDir"
++    fi
++}
++
++trap cleanup EXIT
++
++if [[ -v authorizedKeysFile ]]; then
++    workDir=$(mktemp -d --tmpdir nixos-kexec-initrd.XXXXXXXXXX)
++    keysDir=$workDir/overlay/etc/ssh/authorized_keys.d
++    mkdir -p -- "$keysDir"
++    install --mode=0644 -- "$authorizedKeysFile" "$keysDir/nixos"
++    {
++        (
++            cd -- "$workDir"
++            find overlay -print0 | cpio -o -H newc --null --quiet
++        )
++        cat -- "$initrd"
++    } >"$workDir/initrd"
++    initrd="$workDir/initrd"
++fi
++
  kexec --load \
      --kexec-syscall-auto \
-     --initrd="$kexecTree/initrd" \
--    --append="$(<"$kexecTree/kernel-params")" \
-+    --append="$kernelParams" \
+-    --initrd="$kexecTree/initrd" \
++    --initrd="$initrd" \
+     --append="$kernelParams" \
      -- "$kexecTree/kernel"
  
++cleanup
++
  if [[ -d /run/systemd/system ]] && command -v systemctl >/dev/null; then
+     systemctl kexec
+ else
+diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
+index 55771766f730..6ae1475e1dd9 100644
+--- a/nixos/modules/installer/netboot/netboot.nix
++++ b/nixos/modules/installer/netboot/netboot.nix
+@@ -146,6 +146,13 @@ with lib;
+ 
+     boot.loader.timeout = 10;
+ 
++    boot.initrd.postMountCommands = ''
++      # Copy any overlays from the kexec script.
++      if [[ -d /overlay ]]; then
++        cp -a --target-directory=/mnt-root /overlay/.
++      fi
++    '';
++
+     boot.postBootCommands =
+       ''
+         # After booting, register the contents of the Nix store
 diff --git a/nixos/tests/kexec.nix b/nixos/tests/kexec.nix
-index 5616e82afad0..49c600bcf8d3 100644
+index 49c600bcf8d3..35b3aac2b3f3 100644
 --- a/nixos/tests/kexec.nix
 +++ b/nixos/tests/kexec.nix
-@@ -39,7 +39,11 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+@@ -37,10 +37,11 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     node2.shutdown()
+ 
      # Kexec node1 to the toplevel of node2 via the kexec-boot script
-     node1.succeed('touch /run/foo')
+-    node1.succeed('touch /run/foo')
++    node1.succeed('printf test-key >/run/foo')
      node1.fail('hello')
--    node1.execute('${nodes.node2.config.system.build.kexecTree}/kexec-boot', check_return=False)
-+    node1.execute(
-+        '${nodes.node2.config.system.build.kexecTree}/kexec-boot'
-+        ' --append nixos.foo=bar',
-+        check_return=False,
-+    )
-     node1.connected = False
-     node1.connect()
-     node1.wait_for_unit("multi-user.target")
-@@ -47,6 +51,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     node1.execute(
+         '${nodes.node2.config.system.build.kexecTree}/kexec-boot'
++        ' --ssh-authorized-keys /run/foo'
+         ' --append nixos.foo=bar',
+         check_return=False,
+     )
+@@ -51,6 +52,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
      node1.succeed('! test -e /run/foo')
      node1.succeed('hello')
      node1.succeed('[ "$(hostname)" = "node2" ]')
-+    node1.succeed('grep nixos.foo=bar /proc/cmdline')
++    node1.succeed('grep test-key /etc/ssh/authorized_keys.d/nixos')
+     node1.succeed('grep nixos.foo=bar /proc/cmdline')
  
      node1.shutdown()
-   '';
