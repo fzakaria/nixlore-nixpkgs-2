@@ -1,35 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "baronleonardo" <baronleonardo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bootstrap-studio: 6.0.1 -> 6.2.1
-Date: Mon, 28 Nov 2022 08:15:02 +0000
-Message-ID: <203418.patch.1861ae19f5a0@nixpkgs.nixlore.dev>
-In-Reply-To: <203418@nixpkgs.nixlore.dev>
-References: <203418@nixpkgs.nixlore.dev>
+Subject: missing desktop actions for firefox
+Date: Mon, 28 Nov 2022 08:15:51 +0000
+Message-ID: <203419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203418/commits/1861ae19f5a0b34747ed19cbf683fd22a4db7558
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203419
+X-GitHub-Login: baronleonardo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/bootstrap-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`firefox.desktop` file misses desktop actions like "Open a New Window" or "Open a New Private Window"
 
-diff --git a/pkgs/development/web/bootstrap-studio/default.nix b/pkgs/development/web/bootstrap-studio/default.nix
-index 988c27981460..67b2af313a6a 100644
---- a/pkgs/development/web/bootstrap-studio/default.nix
-+++ b/pkgs/development/web/bootstrap-studio/default.nix
-@@ -2,10 +2,10 @@
- 
- let
-   pname = "bootstrap-studio";
--  version = "6.0.1";
-+  version = "6.2.1";
-   src = fetchurl {
-     url = "https://bootstrapstudio.io/releases/desktop/${version}/Bootstrap%20Studio.AppImage";
--    sha256 = "sha256-piRqIB/bCF0IBZfXdlXrc7gmPTIUDbk8xhP7X5ozyWg=";
-+    sha256 = "sha256-1+3YCM1K2k1Gga7Y2ciMqmwzxYJQ7Ab5uDHP1iHXK7g=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. use `plank` app or "dash to dock" extension for gnome
+2. add or open firefox
+3. right click on its icon
+
+### Expected behavior
+I expect something like that in "firefox.desktop"
+
+```
+[Desktop Entry]
+Version=1.0
+Name=Firefox
+GenericName=Web Browser
+Comment=Browse the Web
+Exec=firefox %U
+Icon=org.mozilla.firefox
+Terminal=false
+Type=Application
+MimeType=text/html;text/xml;application/xhtml+xml;application/vnd.mozilla.xul+xml;text/mml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+Categories=Network;WebBrowser;
+Keywords=web;browser;internet;
+Actions=new-window;new-private-window;profile-manager-window;
+StartupWMClass=firefox
+X-Flatpak=org.mozilla.firefox
+
+[Desktop Action new-window]
+Name=Open a New Window
+Exec=firefox --new-window %U
+
+[Desktop Action new-private-window]
+Name=Open a New Private Window
+Exec=firefox --private-window %U
+
+[Desktop Action profile-manager-window]
+Name=Open the Profile Manager
+Exec=firefox --ProfileManager
+```
+
+### Notify maintainers
+@mweinelt  @vcunat 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.79, NixOS, 22.05 (Quokka), 22.05.4338.695b3515251`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203419
