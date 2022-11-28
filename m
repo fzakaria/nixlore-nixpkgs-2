@@ -1,17 +1,43 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimp: condition python2 behind new withPython argument
-Date: Mon, 28 Nov 2022 11:19:53 +0000
-Message-ID: <203395.r1195631146@nixpkgs.nixlore.dev>
-In-Reply-To: <203395@nixpkgs.nixlore.dev>
-References: <203395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] rocm-related: misc changes
+Date: Mon, 28 Nov 2022 11:24:45 +0000
+Message-ID: <203412.c1328918180@nixpkgs.nixlore.dev>
+In-Reply-To: <203412@nixpkgs.nixlore.dev>
+References: <203412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203395#pullrequestreview-1195631146
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203412#issuecomment-1328918180
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 203412` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+  25 packages built:
+
+- blender-hip
+- clang-ocl
+- composable_kernel
+- hip
+- hipcub
+- hipsparse
+- llvmPackages_rocm.clang
+- llvmPackages_rocm.clangNoCompilerRt
+- llvmPackages_rocm.llvm
+- miopengemm
+- rccl
+- rocblas
+- rocclr
+- rocm-comgr
+- rocm-device-libs
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- rocm-runtime
+- rocminfo
+- rocmlir
+- rocprim
+- rocrand
+- rocsparse
+- rocthrust
+- rocwmma
