@@ -1,52 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] nixos/release-notes: add entry for #191713
-Date: Mon, 28 Nov 2022 21:50:16 +0000
-Message-ID: <203517.patch.d8d6d605ef62@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] pgbackrest: 2.42 -> 2.43
+Date: Mon, 28 Nov 2022 21:50:17 +0000
+Message-ID: <203517.patch.4c9fec7e7df5@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/d8d6d605ef6290cdb16e66b1f4dd46b82eda3bc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/4c9fec7e7df5da924999564ab7dbb11118623061
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../doc/manual/from_md/release-notes/rl-2211.section.xml | 9 +++++++++
- nixos/doc/manual/release-notes/rl-2211.section.md        | 2 ++
- 2 files changed, 11 insertions(+)
+ pkgs/tools/backup/pgbackrest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 59f953d49169..8b79b09a8b38 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -814,6 +814,15 @@
-           <literal>nix.checkConfig</literal> previously did.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <literal>nix.buildMachines</literal> got a new submodule
-+          option <literal>protocol</literal>. An undocumented hack to
-+          set the protocol via <literal>hostName</literal> is no longer
-+          working and the <literal>protocol</literal> option should be
-+          used instead.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <literal>generateOptparseApplicativeCompletions</literal> and
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index f283b3c388ea..6d0bc1197768 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -266,6 +266,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+diff --git a/pkgs/tools/backup/pgbackrest/default.nix b/pkgs/tools/backup/pgbackrest/default.nix
+index 1df846399961..e6bdca7c92d8 100644
+--- a/pkgs/tools/backup/pgbackrest/default.nix
++++ b/pkgs/tools/backup/pgbackrest/default.nix
+@@ -13,13 +13,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "pgbackrest";
+-  version = "2.42";
++  version = "2.43";
  
- - The `nix.checkConfig` option now fully disables the config check. The new `nix.checkAllErrors` option behaves like `nix.checkConfig`  previously did.
+   src = fetchFromGitHub {
+     owner = "pgbackrest";
+     repo = "pgbackrest";
+     rev = "release/${version}";
+-    sha256 = "sha256-uI2/2zxCDgzapiGbZe+Y1lsZAMjScomvxFw4Lj/R1A0=";
++    sha256 = "sha256-JZHE68d8fzqr0kI35TxoVB3Frt/v22xkZexfzhkqzBU=";
+   };
  
-+- `nix.buildMachines` got a new submodule option `protocol`. An undocumented hack to set the protocol via `hostName` is no longer working and the `protocol` option should be used instead.
-+
- - `generateOptparseApplicativeCompletions` and `generateOptparseApplicativeCompletion` from `haskell.lib.compose`
-   (and `haskell.lib`) have been deprecated in favor of `generateOptparseApplicativeCompletions` (plural!) as
-   provided by the haskell package sets (so `haskellPackages.generateOptparseApplicativeCompletions` etc.).
+   nativeBuildInputs = [ pkg-config ];
