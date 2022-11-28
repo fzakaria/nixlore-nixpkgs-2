@@ -1,44 +1,127 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] aesmd: allow to customize quote provider library, init sgx-azure-dcap-client at 1.11.2
-Date: Mon, 28 Nov 2022 13:07:34 +0000
-Message-ID: <203449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sgx-azure-dcap-client: init at 1.11.2
+Date: Mon, 28 Nov 2022 13:07:35 +0000
+Message-ID: <203449.patch.7de32b0ce90b@nixpkgs.nixlore.dev>
+In-Reply-To: <203449@nixpkgs.nixlore.dev>
+References: <203449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203449/commits/7de32b0ce90bc507479ce6a4d83602c51e9eeb47
 X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* aesmd: allow to customize quote provider library
-* [sgx-azure-dcap-client](https://github.com/microsoft/azure-dcap-client): init at 1.11.2
-
-Tested in an Azure VM (with Enarx)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203449
-base-commit: d41aca6ea929dbed629c37c315434b649e173f4d
+ .../linux/sgx/azure-dcap-client/default.nix   | 88 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 90 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
+
+diff --git a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
+new file mode 100644
+index 000000000000..ce0a20de329c
+--- /dev/null
++++ b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
+@@ -0,0 +1,88 @@
++{ stdenv
++, fetchFromGitHub
++, fetchurl
++, lib
++, curl
++, nlohmann_json
++, openssl
++, pkg-config
++, linkFarmFromDrvs
++}:
++
++let
++  # Although those headers are also included in the source of `sgx-psw`, the `azure-dcap-client` build needs specific versions
++  filterSparse = list: ''
++    cp -r "$out"/. .
++    find "$out" -mindepth 1 -delete
++    cp ${lib.concatStringsSep " " list} "$out/"
++  '';
++  headers = linkFarmFromDrvs "azure-dcpa-client-intel-headers" [
++    (fetchFromGitHub rec {
++      name = "${repo}-headers";
++      owner = "intel";
++      repo = "SGXDataCenterAttestationPrimitives";
++      rev = "0436284f12f1bd5da7e7a06f6274d36b4c8d39f9";
++      sparseCheckout = [ "QuoteGeneration/quote_wrapper/common/inc/sgx_ql_lib_common.h" ];
++      hash = "sha256-ipKpYHbiwjCUXF/pCArJZy5ko1YX2wqMMdSnMUzhkgY=";
++      postFetch = filterSparse sparseCheckout;
++    })
++    (fetchFromGitHub rec {
++      name = "${repo}-headers";
++      owner = "intel";
++      repo = "linux-sgx";
++      rev = "1ccf25b64abd1c2eff05ead9d14b410b3c9ae7be";
++      hash = "sha256-WJRoS6+NBVJrFmHABEEDpDhW+zbWFUl65AycCkRavfs=";
++      sparseCheckout = [
++        "common/inc/sgx_report.h"
++        "common/inc/sgx_key.h"
++        "common/inc/sgx_attributes.h"
++      ];
++      postFetch = filterSparse sparseCheckout;
++    })
++  ];
++in
++stdenv.mkDerivation rec {
++  pname = "azure-dcap-client";
++  version = "1.11.2";
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = pname;
++    rev = version;
++    hash = "sha256-EYj3jnzTyJRl6N7avNf9VrB8r9U6zIE6wBNeVsMtWCA=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    curl
++    nlohmann_json
++    openssl
++  ];
++
++  postPatch = ''
++    mkdir -p src/Linux/ext/intel
++    find -L '${headers}' -type f -exec ln -s {} src/Linux/ext/intel \;
++
++    substitute src/Linux/Makefile{.in,} \
++      --replace '##CURLINC##' '${curl.dev}/include/curl/' \
++      --replace '$(TEST_SUITE): $(PROVIDER_LIB) $(TEST_SUITE_OBJ)' '$(TEST_SUITE): $(TEST_SUITE_OBJ)'
++  '';
++
++  NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
++
++  makeFlags = [
++    "-C src/Linux"
++    "prefix=$(out)"
++  ];
++
++  meta = with lib; {
++    description = "Interfaces between SGX SDKs and the Azure Attestation SGX Certification Cache";
++    homepage = "https://github.com/microsoft/azure-dcap-client";
++    maintainers = with maintainers; [ trundle veehaitch ];
++    platforms = [ "x86_64-linux" ];
++    license = [ licenses.mit ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 28ceea8c98bf..dd6d12eb346b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25808,6 +25808,8 @@ with pkgs;
+ 
+   seturgent = callPackage ../os-specific/linux/seturgent { };
+ 
++  sgx-azure-dcap-client = callPackage ../os-specific/linux/sgx/azure-dcap-client { };
++
+   sgx-sdk = callPackage ../os-specific/linux/sgx/sdk { };
+ 
+   sgx-ssl = callPackage ../os-specific/linux/sgx/ssl { };
