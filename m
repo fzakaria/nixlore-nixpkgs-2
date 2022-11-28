@@ -1,37 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: fix darwin build
-Date: Mon, 28 Nov 2022 23:53:17 +0000
-Message-ID: <203535.patch.3e52056bb39e@nixpkgs.nixlore.dev>
-In-Reply-To: <203535@nixpkgs.nixlore.dev>
-References: <203535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: 4.0.4 -> 5.0.2
+Date: Mon, 28 Nov 2022 23:54:02 +0000
+Message-ID: <203504.rc1034167138@nixpkgs.nixlore.dev>
+In-Reply-To: <203504.patch.27d6a8b410d9@nixpkgs.nixlore.dev>
+References: <203504@nixpkgs.nixlore.dev> <203504.patch.27d6a8b410d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203535/commits/3e52056bb39e815757f16042c961c64efc4cf76b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203504#discussion_r1034167138
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -37665,8 +37665,7 @@ with pkgs;
+>    xzoom = callPackage ../tools/X11/xzoom {};
+>  
+>    yabai = darwin.apple_sdk_11_0.callPackage ../os-specific/darwin/yabai {
+> -    inherit (darwin.apple_sdk.frameworks) Cocoa Carbon ScriptingBridge;
+> -    inherit (darwin.apple_sdk_11_0.frameworks) SkyLight;
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 90a17ae87f48..35416a898f06 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -15,10 +15,10 @@ rec {
-       , iptables, e2fsprogs, xz, util-linux, xfsprogs, git
-       , procps, rootlesskit, slirp4netns, fuse-overlayfs, nixosTests
-       , clientOnly ? !stdenv.isLinux, symlinkJoin
--      , withSystemd ? true, systemd
--      , withBtrfs ? true, btrfs-progs
--      , withLvm ? true, lvm2
--      , withSeccomp ? true, libseccomp
-+      , withSystemd ? stdenv.isLinux, systemd
-+      , withBtrfs ? stdenv.isLinux, btrfs-progs
-+      , withLvm ? stdenv.isLinux, lvm2
-+      , withSeccomp ? stdenv.isLinux, libseccomp
-     }:
-   let
-     docker-runc = runc.overrideAttrs (oldAttrs: {
+The syntax before was a bit sketchy. Don't mix SDK versions.
