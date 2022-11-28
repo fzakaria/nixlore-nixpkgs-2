@@ -1,42 +1,64 @@
-From: "prtzl" <prtzl@users.noreply.github.com>
+From: "prtzl" <matej.blagsic@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stm32cubemx: add working desktop file
-Date: Mon, 28 Nov 2022 08:53:25 +0000
-Message-ID: <203422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stm32cubemx: add working desktop file
+Date: Mon, 28 Nov 2022 08:53:26 +0000
+Message-ID: <203422.patch.3a35ba334a04@nixpkgs.nixlore.dev>
+In-Reply-To: <203422@nixpkgs.nixlore.dev>
+References: <203422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203422/commits/3a35ba334a04712539f4e29f52d027505fc86048
 X-GitHub-Login: prtzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added manual desktop file contents as the builtin version does not work (no file created in `$out/share/applications`).
-This is probably not a final solution since a (not working implementation of) builtin function could be fixed.
-
-###### Things done
-
-Create `$out/share/applications/stm32cubemx.desktop` file and fill the contents in *buildCommand*. This works on nixos and on non-nixos (Cinnamon 5.2.7, Gnome 42).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203422
-base-commit: 78dd6da1b938d662bc27159efa5a93185ff2165b
+ .../embedded/stm32/stm32cubemx/default.nix    | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/embedded/stm32/stm32cubemx/default.nix b/pkgs/development/embedded/stm32/stm32cubemx/default.nix
+index c2bdbcd038e2..bb2acf6a0adb 100644
+--- a/pkgs/development/embedded/stm32/stm32cubemx/default.nix
++++ b/pkgs/development/embedded/stm32/stm32cubemx/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     stripRoot = false;
+   };
+ 
+-  nativeBuildInputs = [ icoutils fdupes imagemagick copyDesktopItems];
++  nativeBuildInputs = [ icoutils fdupes imagemagick copyDesktopItems ];
+   desktopItems = [
+     (makeDesktopItem {
+       name = "stm32CubeMX";
+@@ -30,9 +30,11 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildCommand = ''
+-    mkdir -p $out/{bin,opt/STM32CubeMX}
++    mkdir -p $out/{bin,opt/STM32CubeMX,share/applications}
++
+     cp -r $src/MX/. $out/opt/STM32CubeMX/
+     chmod +rx $out/opt/STM32CubeMX/STM32CubeMX
++
+     cat << EOF > $out/bin/${pname}
+     #!${stdenv.shell}
+     ${jdk11}/bin/java -jar $out/opt/STM32CubeMX/STM32CubeMX
+@@ -52,6 +54,19 @@ stdenv.mkDerivation rec {
+           $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
+       fi
+     done;
++
++    cat << EOF > $out/share/applications/stm32cubemx.desktop
++    [Desktop Entry]
++    Name=STM32CubeMX
++    Exec=stm32cubemx %F
++    Terminal=false
++    Type=Application
++    Icon=stm32cubemx
++    StartupWMClass=STM32CubeMX
++    Comment=A graphical tool for configuring STM32 microcontrollers and microprocessors
++    MimeType=x-scheme-handler/sgnl;x-scheme-handler/signalcaptcha;
++    Categories=Programming;
++    EOF
+   '';
+ 
+   meta = with lib; {
