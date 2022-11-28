@@ -1,16 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python310Packages.pylsp-mypy: build fails
-Date: Mon, 28 Nov 2022 14:27:54 +0000
-Message-ID: <203459.c1329207517@nixpkgs.nixlore.dev>
-In-Reply-To: <203459@nixpkgs.nixlore.dev>
-References: <203459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python27: switch to ActiveState's fork for Python 2
+Date: Mon, 28 Nov 2022 14:29:35 +0000
+Message-ID: <203428.c1329209710@nixpkgs.nixlore.dev>
+In-Reply-To: <203428@nixpkgs.nixlore.dev>
+References: <203428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203459#issuecomment-1329207517
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203428#issuecomment-1329209710
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that it is caused by this recent change in `pylsp-mypy`:
-https://github.com/python-lsp/pylsp-mypy/commit/99cf687798464f810b128881dbbec82aa5353e04
+> Hey, I remember some time ago reading that the Python foundation made a public position that they would send c&d to forks of python 2 that created new tags (like 2.7.18.5) nad didn't differentiate the name enough from python.
+
+I wouldn't worry it too much right now, unless Python started to enforce it.
+
+In the worst case, we can patch ActiveState to show `2.7.18` instead. If I remember correctly, it is a one file patch.
