@@ -1,36 +1,38 @@
-From: "Smitty" <me@smitop.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] imageworsener: 1.3.4 -> 1.3.5
-Date: Mon, 28 Nov 2022 21:50:19 +0000
-Message-ID: <203517.patch.cf9e7c82aa02@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] signalbackup-tools: 20221122 -> 20221128
+Date: Mon, 28 Nov 2022 21:50:20 +0000
+Message-ID: <203517.patch.b87cb9702517@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/cf9e7c82aa02fd312682d19e4355e37f36998e73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/b87cb9702517aef1fe0c6362cd79229fe84fd810
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/imageworsener/default.nix | 4 ++--
+ .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/imageworsener/default.nix b/pkgs/tools/graphics/imageworsener/default.nix
-index ab0a4387162d..1da3b9f89050 100644
---- a/pkgs/tools/graphics/imageworsener/default.nix
-+++ b/pkgs/tools/graphics/imageworsener/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+index 87da61bb5bd4..281f30c6b831 100644
+--- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "imageworsener";
--  version = "1.3.4";
-+  version = "1.3.5";
+   pname = "signalbackup-tools";
+-  version = "20221122";
++  version = "20221128";
  
-   src = fetchurl {
-     url = "https://entropymine.com/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "1dhjhlfrdng50dxxd306adzm54ir62pz99h4v0yi6rg56nxv5q5s";
-+    sha256 = "sha256-p/u2XFreZ9nrwy5SxYmIpPmGuswAjJAh/ja1mEZtXI0=";
+   src = fetchFromGitHub {
+     owner = "bepaald";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Bq1m/p1RFfyOmyEdIuHcYruwZ8ol2Bl0pmd/yft6iXA=";
++    sha256 = "sha256-MpYesloIFBSOcBmkbzeKia3Gt6mwGq86GqqkgowY+Vk=";
    };
  
    postPatch = ''
