@@ -1,40 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.11] python310Packages.cleo: fix CVE-2022-42966
-Date: Mon, 28 Nov 2022 16:54:41 +0000
-Message-ID: <203477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.cleo: fix CVE-2022-42966
+Date: Mon, 28 Nov 2022 16:54:42 +0000
+Message-ID: <203477.patch.19bc1f31d934@nixpkgs.nixlore.dev>
+In-Reply-To: <203477@nixpkgs.nixlore.dev>
+References: <203477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203477/commits/19bc1f31d9343cab9c4116a4a5f8d6c0f83faecf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-"backport" of #203396
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203477
-base-commit: 2fe3b25ff02415a7480d2d1fa9bb541662610764
+ pkgs/development/python-modules/cleo/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/cleo/default.nix b/pkgs/development/python-modules/cleo/default.nix
+index e81ff175d533..b0716b7e2f39 100644
+--- a/pkgs/development/python-modules/cleo/default.nix
++++ b/pkgs/development/python-modules/cleo/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , crashtest
+ , poetry-core
+ , pylev
+@@ -20,6 +21,15 @@ buildPythonPackage rec {
+     hash = "sha256-FtGGIRF/tA2OWEjkCFwa1HHg6VY+5E5mAiJC/zjUC1g=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2022-42966.patch";
++      url = "https://github.com/python-poetry/cleo/commit/b5b9a04d2caf58bf7cf94eb7ae4a1ebbe60ea455.patch";
++      relative = "src";
++      hash = "sha256-nMmRipgQC/w4GIV+VHgKx1xmPm4j+4tR980sROmbfnM=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace 'crashtest = "^0.3.1"' 'crashtest = "*"'
