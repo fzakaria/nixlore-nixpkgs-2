@@ -1,31 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] manylinux: use libxcrypt for libcrypt.so.1
-Date: Mon, 28 Nov 2022 15:10:28 +0000
-Message-ID: <203464.patch.b244310a9ce1@nixpkgs.nixlore.dev>
-In-Reply-To: <203464@nixpkgs.nixlore.dev>
-References: <203464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel_6: 6.0.0-pre.20220720.3 -> 6.0.0-pre.20221020.1
+Date: Mon, 28 Nov 2022 15:11:58 +0000
+Message-ID: <203465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203464/commits/b244310a9ce1334d95ec2cacd8f3e32849026db3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203465
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/manylinux/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/python/manylinux/default.nix b/pkgs/development/interpreters/python/manylinux/default.nix
-index a44ead23752b..04f077961807 100644
---- a/pkgs/development/interpreters/python/manylinux/default.nix
-+++ b/pkgs/development/interpreters/python/manylinux/default.nix
-@@ -65,7 +65,7 @@ let
-   manylinux1Libs = getLibOutputs(manylinux2010Libs // (with pkgs; {
-     "libpanelw.so.5" = ncurses5;
-     "libncursesw.so.5" = ncurses5;
--    "libcrypt.so.1" = glibc;
-+    "libcrypt.so.1" = libxcrypt;
-     }));
- 
- in {
+https://github.com/bazelbuild/bazel/blob/master/CHANGELOG.md#release-600-pre202210201-2022-10-27
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203465
+base-commit: 3f1aa79da7448d4f041dc3c0e099b49c04d8fead
