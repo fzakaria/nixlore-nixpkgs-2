@@ -1,41 +1,85 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmdstan: unbreak on aarch64-linux
-Date: Mon, 28 Nov 2022 00:57:17 +0000
-Message-ID: <203381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmdstan: unbreak on aarch64-linux
+Date: Mon, 28 Nov 2022 00:57:18 +0000
+Message-ID: <203381.patch.79a7bab63067@nixpkgs.nixlore.dev>
+In-Reply-To: <203381@nixpkgs.nixlore.dev>
+References: <203381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203381/commits/79a7bab6306716bd244af47e00b3bf5acc85cc29
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The package also had 1 Hydra failures on aarch64-darwin (where no binaries are provided), so #199919.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203381
-base-commit: 2cf6e71cd7491b6d927281a43703241c40c28fb8
+ .../development/compilers/cmdstan/default.nix | 33 +++++++++++++------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/compilers/cmdstan/default.nix b/pkgs/development/compilers/cmdstan/default.nix
+index 6aa30a584a8e..c82fc654b47a 100644
+--- a/pkgs/development/compilers/cmdstan/default.nix
++++ b/pkgs/development/compilers/cmdstan/default.nix
+@@ -1,14 +1,25 @@
+ { lib, stdenv, fetchurl, python3, runtimeShell }:
+ 
+-stdenv.mkDerivation rec {
+-  pname = "cmdstan";
+-  version = "2.31.0";
+-
++let
++  # FIXME: remove conditional on future release
++  version = if stdenv.isx86_64 then "2.31.0" else "2.30.1";
+   # includes stanc binaries needed to build cmdstand
+-  src = fetchurl {
+-    url = "https://github.com/stan-dev/cmdstan/releases/download/v${version}/cmdstan-${version}.tar.gz";
+-    sha256 = "sha256-BMqRRWIC/Z7It2qkESJd9L3ycyxvA6NHiWbAvzVMzIQ=";
++  srcs = rec {
++    aarch64-linux = fetchurl {
++      url = "https://github.com/stan-dev/cmdstan/releases/download/v${version}/cmdstan-${version}-linux-arm64.tar.gz";
++      sha256 = "sha256-oj/7JHT4LZcRAHiA2KbM6pZbOe6C98Ff//cNsG9DIm8=";
++    };
++    x86_64-darwin = fetchurl {
++      url = "https://github.com/stan-dev/cmdstan/releases/download/v${version}/cmdstan-${version}.tar.gz";
++      sha256 = "sha256-BMqRRWIC/Z7It2qkESJd9L3ycyxvA6NHiWbAvzVMzIQ=";
++    };
++    x86_64-linux = x86_64-darwin;
+   };
++  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++in
++stdenv.mkDerivation rec {
++  pname = "cmdstan";
++  inherit version src;
+ 
+   buildFlags = [ "build" ];
+   enableParallelBuilding = true;
+@@ -22,6 +33,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace stan/lib/stan_math/make/libraries \
+       --replace "/usr/bin/env bash" "bash"
+     patchShebangs .
++  '' + lib.optionalString stdenv.isAarch64 ''
++    sed -z -i "s/TEST(CommandStansummary, check_console_output).*TEST(CommandStansummary, check_csv_output)/TEST(CommandStansummary, check_csv_output)/" \
++      src/test/interface/stansummary_test.cpp
+   '';
+ 
+   checkPhase = ''
+@@ -41,10 +55,9 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   # Hack to ensure that patchelf --shrink-rpath get rids of a $TMPDIR reference.
+-  preFixup = "rm -rf $(pwd)";
++  preFixup = "rm -rf stan";
+ 
+   meta = {
+-    broken = stdenv.isLinux && stdenv.isAarch64;
+     description = "Command-line interface to Stan";
+     longDescription = ''
+       Stan is a probabilistic programming language implementing full Bayesian
+@@ -54,6 +67,6 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://mc-stan.org/interfaces/cmdstan.html";
+     license = lib.licenses.bsd3;
+-    platforms = lib.platforms.all;
++    platforms = [ "aarch64-linux" "x86_64-darwin" "x86_64-linux" ];
+   };
+ }
