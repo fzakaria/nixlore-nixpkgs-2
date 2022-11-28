@@ -1,18 +1,22 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs*: normalise names to better fit other packages
-Date: Mon, 28 Nov 2022 03:20:29 +0000
-Message-ID: <199835.r1195150400@nixpkgs.nixlore.dev>
-In-Reply-To: <199835@nixpkgs.nixlore.dev>
-References: <199835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] lispPackagesLite: pure Nix: Common Lisp modules without QuickLisp
+Date: Mon, 28 Nov 2022 17:10:09 +0000
+Message-ID: <199851.c1329451156@nixpkgs.nixlore.dev>
+In-Reply-To: <199851@nixpkgs.nixlore.dev>
+References: <199851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199835#pullrequestreview-1195150400
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199851#issuecomment-1329451156
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Update: Over the last few weeks I have added some considerable features:
 
-1. Please fix eval.
-2. This seems to add a `node-composition.nix` file to `open-stage-control`, when it is not needed (the package uses `buildNpmPackage`).
+- tests
+- more packages
+- overridePackage support
+- More documentation, including a demo of flake support
+
+I have also created a script for updating sources ("https://github.com/hraban/nix-update-sources"). It's only a POC, but it demonstrates that this is possible. It also dogfoods the project.
