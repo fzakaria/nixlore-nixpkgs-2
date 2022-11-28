@@ -1,134 +1,203 @@
 From: "Artur Cygan" <arczicygan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/90] haskellPackages: remove unnecessary overrides from ghc-9.2.x
-Date: Mon, 28 Nov 2022 19:49:20 +0000
-Message-ID: <203499.patch.75ed44797152@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/90] haskellPackages: configuration cleanup
+Date: Mon, 28 Nov 2022 19:49:21 +0000
+Message-ID: <203499.patch.676c4d1fbf00@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/75ed44797152b64b13d0576c8082138143d7b559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/676c4d1fbf00e51d4101b9db1e1b60a0a181a7c8
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-ghc-9.2.x.nix               | 74 +------------------
- 1 file changed, 2 insertions(+), 72 deletions(-)
+ .../configuration-ghc-9.2.x.nix               |  2 +-
+ .../configuration-hackage2nix/broken.yaml     |  1 -
+ .../haskell-modules/configuration-nix.nix     | 89 +++++--------------
+ 3 files changed, 24 insertions(+), 68 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 7a39d50397b0..5c47303b5a16 100644
+index 5c47303b5a16..49ed24fe367d 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -49,9 +49,6 @@ self: super: {
-   # still the case when updating: https://gitlab.haskell.org/ghc/ghc/-/blob/0198841877f6f04269d6050892b98b5c3807ce4c/ghc.mk#L463
-   xhtml = if self.ghc.hasHaddock or true then null else self.xhtml_3000_2_2_1;
+@@ -63,7 +63,7 @@ self: super: {
  
--  # Tests fail because of typechecking changes
--  conduit = dontCheck super.conduit;
--
-   # cabal-install needs most recent versions of Cabal and Cabal-syntax
-   cabal-install = super.cabal-install.overrideScope (self: super: {
-     Cabal = self.Cabal_3_8_1_0;
-@@ -64,78 +61,17 @@ self: super: {
-     process = self.process_1_6_16_0;
-   });
- 
--  doctest = dontCheck (doJailbreak super.doctest);
--
--  # Tests fail in GHC 9.2
--  extra = dontCheck super.extra;
--
    # Jailbreaks & Version Updates
--  assoc = doJailbreak super.assoc;
--  async = doJailbreak super.async;
--  base64-bytestring = doJailbreak super.base64-bytestring;
--  binary-instances = doJailbreak super.binary-instances;
--  ChasingBottoms = doJailbreak super.ChasingBottoms;
--  constraints = doJailbreak super.constraints;
--  cpphs = overrideCabal (drv: { postPatch = "sed -i -e 's,time >=1.5 && <1.11,time >=1.5 \\&\\& <1.12,' cpphs.cabal";}) super.cpphs;
--  data-fix = doJailbreak super.data-fix;
--  dec = doJailbreak super.dec;
--  ed25519 = doJailbreak super.ed25519;
--  ghc-byteorder = doJailbreak super.ghc-byteorder;
--  ghc-exactprint = overrideCabal (drv: {
--    # HACK: ghc-exactprint 1.4.1 is not buildable for GHC < 9.2,
--    # but hackage2nix evaluates the cabal file with GHC 8.10.*,
--    # causing the build-depends to be skipped. Since the dependency
--    # list hasn't changed much since 0.6.4, we can just reuse the
--    # normal expression.
--    inherit (super.ghc-exactprint) src version;
--    revision = null; editedCabalFile = null;
--    libraryHaskellDepends = [
--      self.fail
--      self.ordered-containers
--      self.data-default
--    ] ++ drv.libraryHaskellDepends or [];
--  }) super.ghc-exactprint;
--  hackage-security = doJailbreak super.hackage-security;
    hashable-time = doJailbreak super.hashable-time;
--  HTTP = overrideCabal (drv: { postPatch = "sed -i -e 's,! Socket,!Socket,' Network/TCP.hs"; }) (doJailbreak super.HTTP);
--  integer-logarithms = overrideCabal (drv: { postPatch = "sed -i -e 's, <1.1, <1.3,' integer-logarithms.cabal"; }) (doJailbreak super.integer-logarithms);
--  indexed-traversable = doJailbreak super.indexed-traversable;
--  indexed-traversable-instances = doJailbreak super.indexed-traversable-instances;
--  lifted-async = doJailbreak super.lifted-async;
--  lukko = doJailbreak super.lukko;
--  lzma-conduit = doJailbreak super.lzma-conduit;
--  parallel = doJailbreak super.parallel;
--  path = doJailbreak super.path;
--  polyparse = overrideCabal (drv: { postPatch = "sed -i -e 's, <0.11, <0.12,' polyparse.cabal"; }) (doJailbreak super.polyparse);
--  primitive = doJailbreak super.primitive;
--  regex-posix = doJailbreak super.regex-posix;
--  resolv = doJailbreak super.resolv;
--  retrie = dontCheck super.retrie;
--  singleton-bool = doJailbreak super.singleton-bool;
-+  retrie = doJailbreak (dontCheck super.retrie_1_2_1_1);
+-  retrie = doJailbreak (dontCheck super.retrie_1_2_1_1);
++  retrie = doJailbreak super.retrie_1_2_1_1;
  
    # Depends on utf8-light which isn't maintained / doesn't support base >= 4.16
    # https://github.com/haskell-infra/hackage-trustees/issues/347
-   # https://mail.haskell.org/pipermail/haskell-cafe/2022-October/135613.html
-   language-javascript_0_7_0_0 = dontCheck super.language-javascript_0_7_0_0;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index b546933157fb..3ce85f32abbb 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4489,7 +4489,6 @@ broken-packages:
+   - sdl2-cairo-image
+   - sdl2-compositor
+   - sdl2-fps
+-  - SDL-mpeg
+   - sdr
+   - seacat
+   - seakale
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 1a8d3911ddc3..2e703ce91fc5 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -91,10 +91,6 @@ self: super: builtins.intersectAttrs super {
+     '';
+   }) super.jni;
  
--  shelly = doJailbreak super.shelly;
--  splitmix = doJailbreak super.splitmix;
--  tasty-hspec = doJailbreak super.tasty-hspec;
-   th-desugar = self.th-desugar_1_14;
--  time-compat = doJailbreak super.time-compat;
--  tomland = doJailbreak super.tomland;
--  type-equality = doJailbreak super.type-equality;
--  unordered-containers = doJailbreak super.unordered-containers;
-   vector = dontCheck super.vector;
--  vector-binary-instances = doJailbreak super.vector-binary-instances;
+-  # The package doesn't know about the AL include hierarchy.
+-  # https://github.com/phaazon/al/issues/1
+-  al = appendConfigureFlag "--extra-include-dirs=${pkgs.openal}/include/AL" super.al;
 -
--  hpack = overrideCabal (drv: {
--    # Cabal 3.6 seems to preserve comments when reading, which makes this test fail
--    # 2021-10-10: 9.2.1 is not yet supported (also no issue)
--    testFlags = [
--      "--skip=/Hpack/renderCabalFile/is inverse to readCabalFile/"
--    ] ++ drv.testFlags or [];
--  }) (doJailbreak super.hpack);
+   # Won't find it's header files without help.
+   sfml-audio = appendConfigureFlag "--extra-include-dirs=${pkgs.openal}/include/AL" super.sfml-audio;
  
-   # Apply patches from head.hackage.
-   language-haskell-extract = appendPatch (pkgs.fetchpatch {
-@@ -158,12 +94,9 @@ self: super: {
-   # need bytestring >= 0.11 which is only bundled with GHC >= 9.2
-   regex-rure = doDistribute (markUnbroken super.regex-rure);
-   jacinda = doDistribute super.jacinda;
--  some = doJailbreak super.some;
+@@ -119,29 +115,13 @@ self: super: builtins.intersectAttrs super {
+     ];
+   }) super.arbtt;
+ 
+-  hzk = overrideCabal (drv: {
+-    preConfigure = "sed -i -e /include-dirs/d hzk.cabal";
+-    configureFlags = [ "--extra-include-dirs=${pkgs.zookeeper_mt}/include/zookeeper" ];
+-  }) super.hzk;
 -
--  implicit-hie-cradle = doJailbreak super.implicit-hie-cradle;
- 
-   # 2022-08-01: Tests are broken on ghc 9.2.4: https://github.com/wz1000/HieDb/issues/46
--  hiedb = doJailbreak (dontCheck super.hiedb);
-+  hiedb = dontCheck super.hiedb;
- 
-   # 2022-02-05: The following plugins don‘t work yet on ghc9.2.
-   # Compare: https://haskell-language-server.readthedocs.io/en/latest/supported-versions.html
-@@ -177,7 +110,4 @@ self: super: {
-   inline-c-cpp =
-     (if isDarwin then appendConfigureFlags ["--ghc-option=-fcompact-unwind"] else x: x)
-     super.inline-c-cpp;
+-  haskakafka = overrideCabal (drv: {
+-    preConfigure = "sed -i -e /extra-lib-dirs/d -e /include-dirs/d haskakafka.cabal";
+-    configureFlags = [ "--extra-include-dirs=${pkgs.rdkafka}/include/librdkafka" ];
+-  }) super.haskakafka;
 -
--  relude = dontCheck super.relude;
--  hermes-json = doJailbreak super.hermes-json;
- }
+-  # library has hard coded directories that need to be removed. Reported upstream here https://github.com/haskell-works/hw-kafka-client/issues/32
+-  hw-kafka-client = dontCheck (overrideCabal (drv: {
+-    preConfigure = "sed -i -e /extra-lib-dirs/d -e /include-dirs/d -e /librdkafka/d hw-kafka-client.cabal";
+-    configureFlags = [ "--extra-include-dirs=${pkgs.rdkafka}/include/librdkafka" ];
+-  }) super.hw-kafka-client);
++  hzk = appendConfigureFlag "--extra-include-dirs=${pkgs.zookeeper_mt}/include/zookeeper" super.hzk;
+ 
+   # Foreign dependency name clashes with another Haskell package.
+   libarchive-conduit = super.libarchive-conduit.override { archive = pkgs.libarchive; };
+ 
+   # Heist's test suite requires system pandoc
+-  heist = overrideCabal (drv: {
+-    testToolDepends = [pkgs.pandoc];
+-  }) super.heist;
++  heist = addTestToolDepend pkgs.pandoc super.heist;
+ 
+   # https://github.com/NixOS/cabal2nix/issues/136 and https://github.com/NixOS/cabal2nix/issues/216
+   gio = disableHardening ["fortify"] (addPkgconfigDepend pkgs.glib (addBuildTool self.buildHaskellPackages.gtk2hs-buildtools super.gio));
+@@ -326,30 +306,16 @@ self: super: builtins.intersectAttrs super {
+   greenclip = addExtraLibrary pkgs.xorg.libXdmcp super.greenclip;
+ 
+   # The cabal files for these libraries do not list the required system dependencies.
+-  libjwt-typed = overrideCabal (drv: {
+-    librarySystemDepends = [ pkgs.libjwt ];
+-  }) super.libjwt-typed;
+-  miniball = overrideCabal (drv: {
+-    librarySystemDepends = [ pkgs.miniball ];
+-  }) super.miniball;
+-  SDL-image = overrideCabal (drv: {
+-    librarySystemDepends = [ pkgs.SDL pkgs.SDL_image ] ++ drv.librarySystemDepends or [];
+-  }) super.SDL-image;
+-  SDL-ttf = overrideCabal (drv: {
+-    librarySystemDepends = [ pkgs.SDL pkgs.SDL_ttf ];
+-  }) super.SDL-ttf;
+-  SDL-mixer = overrideCabal (drv: {
+-    librarySystemDepends = [ pkgs.SDL pkgs.SDL_mixer ];
+-  }) super.SDL-mixer;
+-  SDL-gfx = overrideCabal (drv: {
+-    librarySystemDepends = [ pkgs.SDL pkgs.SDL_gfx ];
+-  }) super.SDL-gfx;
+-  SDL-mpeg = overrideCabal (drv: {
+-    configureFlags = (drv.configureFlags or []) ++ [
+-      "--extra-lib-dirs=${pkgs.smpeg}/lib"
+-      "--extra-include-dirs=${pkgs.smpeg}/include/smpeg"
+-    ];
+-  }) super.SDL-mpeg;
++  libjwt-typed = addExtraLibrary pkgs.libjwt super.libjwt-typed;
++  miniball = addExtraLibrary pkgs.miniball super.miniball;
++  SDL-image = addExtraLibrary pkgs.SDL super.SDL-image;
++  SDL-ttf = addExtraLibrary pkgs.SDL super.SDL-ttf;
++  SDL-mixer = addExtraLibrary pkgs.SDL super.SDL-mixer;
++  SDL-gfx = addExtraLibrary pkgs.SDL super.SDL-gfx;
++  SDL-mpeg = appendConfigureFlags [
++    "--extra-lib-dirs=${pkgs.smpeg}/lib"
++    "--extra-include-dirs=${pkgs.smpeg.dev}/include/smpeg"
++  ] super.SDL-mpeg;
+ 
+   # https://github.com/ivanperez-keera/hcwiid/pull/4
+   hcwiid = overrideCabal (drv: {
+@@ -383,9 +349,7 @@ self: super: builtins.intersectAttrs super {
+   }) super.fltkhs;
+ 
+   # https://github.com/skogsbaer/hscurses/pull/26
+-  hscurses = overrideCabal (drv: {
+-    librarySystemDepends = (drv.librarySystemDepends or []) ++ [ pkgs.ncurses ];
+-  }) super.hscurses;
++  hscurses = addExtraLibrary pkgs.ncurses super.hscurses;
+ 
+   # Looks like Avahi provides the missing library
+   dnssd = super.dnssd.override { dns_sd = pkgs.avahi.override { withLibdnssdCompat = true; }; };
+@@ -407,9 +371,7 @@ self: super: builtins.intersectAttrs super {
+   # so disable this on Darwin only
+   ${if pkgs.stdenv.isDarwin then null else "GLUT"} = addPkgconfigDepend pkgs.freeglut (appendPatch ./patches/GLUT.patch super.GLUT);
+ 
+-  libsystemd-journal = overrideCabal (old: {
+-    librarySystemDepends = old.librarySystemDepends or [] ++ [ pkgs.systemd ];
+-  }) super.libsystemd-journal;
++  libsystemd-journal = doJailbreak (addExtraLibrary pkgs.systemd super.libsystemd-journal);
+ 
+   # does not specify tests in cabal file, instead has custom runTest cabal hook,
+   # so cabal2nix will not detect test dependencies.
+@@ -529,11 +491,11 @@ self: super: builtins.intersectAttrs super {
+       sed -i -e 's|"bitwuzla"|"${pkgs.bitwuzla}/bin/bitwuzla"|' Data/SBV/Provers/Bitwuzla.hs
+       sed -i -e 's|"boolector"|"${pkgs.boolector}/bin/boolector"|' Data/SBV/Provers/Boolector.hs
+       sed -i -e 's|"cvc4"|"${pkgs.cvc4}/bin/cvc4"|' Data/SBV/Provers/CVC4.hs
++      sed -i -e 's|"cvc5"|"${pkgs.cvc5}/bin/cvc5"|' Data/SBV/Provers/CVC5.hs
+       sed -i -e 's|"yices-smt2"|"${pkgs.yices}/bin/yices-smt2"|' Data/SBV/Provers/Yices.hs
+       sed -i -e 's|"z3"|"${pkgs.z3}/bin/z3"|' Data/SBV/Provers/Z3.hs
+ 
+       # Solvers we don't provide are removed from tests
+-      sed -i -e 's|, cvc5||' SBVTestSuite/SBVConnectionTest.hs
+       sed -i -e 's|, mathSAT||' SBVTestSuite/SBVConnectionTest.hs
+       sed -i -e 's|, dReal||' SBVTestSuite/SBVConnectionTest.hs
+     '';
+@@ -734,13 +696,9 @@ self: super: builtins.intersectAttrs super {
+   postgresql-libpq-notify = dontCheck super.postgresql-libpq-notify;
+   postgresql-pure = dontCheck super.postgresql-pure;
+ 
+-  retrie = overrideCabal (drv: {
+-    testToolDepends = [ pkgs.git pkgs.mercurial ] ++ drv.testToolDepends or [];
+-  }) super.retrie;
+-
+-  retrie_1_2_0_0 = overrideCabal (drv: {
+-    testToolDepends = [ pkgs.git pkgs.mercurial ] ++ drv.testToolDepends or [];
+-  }) super.retrie_1_2_0_0;
++  retrie = addTestToolDepends [pkgs.git pkgs.mercurial] super.retrie;
++  retrie_1_2_0_0 = addTestToolDepends [pkgs.git pkgs.mercurial] super.retrie_1_2_0_0;
++  retrie_1_2_1_1 = addTestToolDepends [pkgs.git pkgs.mercurial] super.retrie_1_2_1_1;
+ 
+   haskell-language-server = let
+     # This wrapper will be included in the sdist in the next release, then we can remove this custom fetch.
+@@ -1059,12 +1017,11 @@ self: super: builtins.intersectAttrs super {
+   # Tests assume dist-newstyle build directory is present
+   cabal-hoogle = dontCheck super.cabal-hoogle;
+ 
+-  nfc = overrideCabal (drv: {
+-    isExecutable = true;
+-    executableHaskellDepends = with self; drv.executableHaskellDepends or [] ++ [ base base16-bytestring bytestring ];
+-    configureFlags = drv.configureFlags or [] ++ [ "-fbuild-examples" ];
+-    enableSeparateBinOutput = true;
+-  }) super.nfc;
++  nfc = lib.pipe super.nfc [
++    enableSeparateBinOutput
++    (addBuildDepend self.base16-bytestring)
++    (appendConfigureFlag "-fbuild-examples")
++  ];
+ 
+   # Wants to execute cabal-install to (re-)build itself
+   hint = dontCheck super.hint;
