@@ -1,49 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] python310Packages.aioeafm: use poetry-core
-Date: Mon, 28 Nov 2022 04:18:57 +0000
-Message-ID: <203396.patch.7550631156c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] python310Packages.pytest-golden: use poetry-core
+Date: Mon, 28 Nov 2022 04:18:58 +0000
+Message-ID: <203396.patch.cba8cdcba11d@nixpkgs.nixlore.dev>
 In-Reply-To: <203396@nixpkgs.nixlore.dev>
 References: <203396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203396/commits/7550631156c1afa195fa5f83ecc1736fa9d07532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203396/commits/cba8cdcba11d918bae4c83f600483c19ae42566c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioeafm/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ .../python-modules/pytest-golden/default.nix           | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioeafm/default.nix b/pkgs/development/python-modules/aioeafm/default.nix
-index d8b8c11cef99..6200c60d4665 100644
---- a/pkgs/development/python-modules/aioeafm/default.nix
-+++ b/pkgs/development/python-modules/aioeafm/default.nix
-@@ -2,7 +2,8 @@
- , aiohttp
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/pytest-golden/default.nix b/pkgs/development/python-modules/pytest-golden/default.nix
+index d6fd3fe5d2d0..9d1ba62df41d 100644
+--- a/pkgs/development/python-modules/pytest-golden/default.nix
++++ b/pkgs/development/python-modules/pytest-golden/default.nix
+@@ -4,7 +4,7 @@
  , fetchFromGitHub
+   #, hatchling
+ , ruamel-yaml
 -, poetry
-+, fetchpatch
 +, poetry-core
- , pytest-aiohttp
+ , pytest
  , pytest-asyncio
- , pytest-cov
-@@ -21,7 +22,15 @@ buildPythonPackage rec {
-     sha256 = "048cxn3fw2hynp27zlizq7k8ps67qq9sib1ddgirnxy5zc87vgkc";
+ , pytestCheckHook
+@@ -27,13 +27,19 @@ buildPythonPackage rec {
+     hash = "sha256-l5fXWDK6gWJc3dkYFTokI9tWvawMRnF0td/lSwqkYXE=";
    };
  
--  nativeBuildInputs = [ poetry ];
-+  patches = [
-+    (fetchpatch {
-+      name = "use-poetry-core.patch";
-+      url = "https://github.com/Jc2k/aioeafm/commit/549590e2ed465be40e2406416d89b8a8cd8c6185.patch";
-+      hash = "sha256-cG/vQI1XQO8LVvWsHrAj8KlPGRulvO7Ny+k0CKUpPqQ=";
-+    })
-+  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "poetry>=0.12" poetry-core \
++      --replace poetry.masonry.api poetry.core.masonry.api
++  '';
 +
-+  nativeBuildInputs = [ poetry-core ];
+   pythonRelaxDeps = [
+     "testfixtures"
+   ];
  
-   propagatedBuildInputs = [ aiohttp ];
+   nativeBuildInputs = [
+     # hatchling used for > 0.2.2
+-    poetry
++    poetry-core
+     pythonRelaxDepsHook
+   ];
  
