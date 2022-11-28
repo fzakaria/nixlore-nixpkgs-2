@@ -1,404 +1,441 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] rocm-related: remove ? null and related asserts
-Date: Mon, 28 Nov 2022 07:45:12 +0000
-Message-ID: <203412.patch.2a44f631fa69@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] rocm-related: optional GITHUB_TOKEN for update script
+Date: Mon, 28 Nov 2022 07:45:13 +0000
+Message-ID: <203412.patch.3ced8179cd48@nixpkgs.nixlore.dev>
 In-Reply-To: <203412@nixpkgs.nixlore.dev>
 References: <203412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203412/commits/2a44f631fa69676d7f63d7833c1e98ec7632ba00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203412/commits/3ced8179cd48d784d8a68b4d9c5cd332a3ed48e4
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-composable_kernel: remove ? null and related asserts
+hip: optional GITHUB_TOKEN for update script
 
-hipcub: remove ? null and related asserts
+rocm-llvm: optional GITHUB_TOKEN for update script
 
-hipsparse: remove ? null and related asserts
+clang-ocl: optional GITHUB_TOKEN for update script
 
-miopen: remove ? null and related asserts
+hipcub: optional GITHUB_TOKEN for update script
 
-miopengemm: remove ? null and related asserts
+hipsparse: optional GITHUB_TOKEN for update script
 
-rccl: remove ? null and related asserts
+miopen: optional GITHUB_TOKEN for update script
 
-rocblas: remove ? null and related asserts
+miopengemm: optional GITHUB_TOKEN for update script
 
-rocfft: remove ? null and related asserts
+rccl: optional GITHUB_TOKEN for update script
 
-rocprim: remove ? null and related asserts
+rocblas: optional GITHUB_TOKEN for update script
 
-rocrand: remove ? null and related asserts
+rocclr: optional GITHUB_TOKEN for update script
 
-rocsparse: remove ? null and related asserts
+rocfft: optional GITHUB_TOKEN for update script
 
-rocthrust: remove ? null and related asserts
+rocm-comgr: optional GITHUB_TOKEN for update script
 
-rocwmma: remove ? null and related asserts
+rocm-device-libs: optional GITHUB_TOKEN for update script
+
+rocm-opencl-runtime: optional GITHUB_TOKEN for update script
+
+rocm-runtime: optional GITHUB_TOKEN for update script
+
+rocm-thunk: optional GITHUB_TOKEN for update script
+
+rocmlir: optional GITHUB_TOKEN for update script
+
+rocprim: optional GITHUB_TOKEN for update script
+
+rocrand: optional GITHUB_TOKEN for update script
+
+rocsparse: optional GITHUB_TOKEN for update script
+
+rocthrust: optional GITHUB_TOKEN for update script
+
+rocwmma: optional GITHUB_TOKEN for update script
+
+tensile: optional GITHUB_TOKEN for update script
+
+rocm-cmake: optional GITHUB_TOKEN for update script
+
+rocminfo: optional GITHUB_TOKEN for update script
+
+rocm-smi: optional GITHUB_TOKEN for update script
 ---
- .../libraries/composable_kernel/default.nix   |  4 +---
- pkgs/development/libraries/hipcub/default.nix |  7 ++----
- .../libraries/hipsparse/default.nix           |  4 +---
- pkgs/development/libraries/miopen/default.nix | 19 +++++-----------
- .../libraries/miopengemm/default.nix          | 16 +++++---------
- pkgs/development/libraries/rccl/default.nix   |  4 +---
- .../development/libraries/rocblas/default.nix | 22 ++++++-------------
- pkgs/development/libraries/rocfft/default.nix | 16 +++++---------
- .../development/libraries/rocprim/default.nix |  7 ++----
- .../development/libraries/rocrand/default.nix |  7 ++----
- .../libraries/rocsparse/default.nix           | 10 +++------
- .../libraries/rocthrust/default.nix           |  4 +---
- .../development/libraries/rocwmma/default.nix | 19 +++++-----------
- 13 files changed, 42 insertions(+), 97 deletions(-)
+ pkgs/development/compilers/hip/default.nix                   | 4 ++--
+ pkgs/development/compilers/llvm/rocm/llvm.nix                | 2 +-
+ pkgs/development/libraries/clang-ocl/default.nix             | 2 +-
+ pkgs/development/libraries/hipcub/default.nix                | 2 +-
+ pkgs/development/libraries/hipsparse/default.nix             | 2 +-
+ pkgs/development/libraries/miopen/default.nix                | 2 +-
+ pkgs/development/libraries/miopengemm/default.nix            | 2 +-
+ pkgs/development/libraries/rccl/default.nix                  | 2 +-
+ pkgs/development/libraries/rocblas/default.nix               | 2 +-
+ pkgs/development/libraries/rocclr/default.nix                | 2 +-
+ pkgs/development/libraries/rocfft/default.nix                | 2 +-
+ pkgs/development/libraries/rocm-comgr/default.nix            | 2 +-
+ pkgs/development/libraries/rocm-device-libs/default.nix      | 2 +-
+ pkgs/development/libraries/rocm-opencl-runtime/default.nix   | 2 +-
+ pkgs/development/libraries/rocm-runtime/default.nix          | 2 +-
+ pkgs/development/libraries/rocm-thunk/default.nix            | 2 +-
+ pkgs/development/libraries/rocmlir/default.nix               | 2 +-
+ pkgs/development/libraries/rocprim/default.nix               | 2 +-
+ pkgs/development/libraries/rocrand/default.nix               | 2 +-
+ pkgs/development/libraries/rocsparse/default.nix             | 2 +-
+ pkgs/development/libraries/rocthrust/default.nix             | 2 +-
+ pkgs/development/libraries/rocwmma/default.nix               | 2 +-
+ pkgs/development/libraries/tensile/default.nix               | 2 +-
+ pkgs/development/tools/build-managers/rocm-cmake/default.nix | 2 +-
+ pkgs/development/tools/rocminfo/default.nix                  | 2 +-
+ pkgs/tools/system/rocm-smi/default.nix                       | 2 +-
+ 26 files changed, 27 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/libraries/composable_kernel/default.nix b/pkgs/development/libraries/composable_kernel/default.nix
-index 8ce90c5f0ae5..29574c239696 100644
---- a/pkgs/development/libraries/composable_kernel/default.nix
-+++ b/pkgs/development/libraries/composable_kernel/default.nix
-@@ -5,14 +5,12 @@
- , rocm-cmake
- , hip
- , openmp
--, gtest ? null
-+, gtest
- , buildTests ? false
- , buildExamples ? false
- , gpuTargets ? [ ] # gpuTargets = [ "gfx803" "gfx900" "gfx1030" ... ]
- }:
+diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
+index e27f3c9a9817..6aa5463d4bf1 100644
+--- a/pkgs/development/compilers/hip/default.nix
++++ b/pkgs/development/compilers/hip/default.nix
+@@ -171,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts nix-prefetch-github
+-    version="$(curl -sL "https://api.github.com/repos/ROCm-Developer-Tools/HIP/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCm-Developer-Tools/HIP/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
+     current_version="$(grep "version =" pkgs/development/compilers/hip/default.nix | head -n1 | cut -d'"' -f2)"
+     if [[ "$version" != "$current_version" ]]; then
+       tarball_meta="$(nix-prefetch-github ROCm-Developer-Tools HIP --rev "rocm-$version")"
+@@ -183,7 +183,7 @@ stdenv.mkDerivation (finalAttrs: {
+       echo hip already up-to-date
+     fi
  
--assert buildTests -> gtest != null;
--
- # Several tests seem to either not compile or have a race condition
- # Undefined reference to symbol '_ZTIN7testing4TestE'
- # Try removing this next update
+-    version="$(curl -sL "https://api.github.com/repos/ROCm-Developer-Tools/hipamd/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCm-Developer-Tools/hipamd/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
+     current_version="$(grep "version =" pkgs/development/compilers/hip/default.nix | tail -n1 | cut -d'"' -f2)"
+     if [[ "$version" != "$current_version" ]]; then
+       tarball_meta="$(nix-prefetch-github ROCm-Developer-Tools hipamd --rev "rocm-$version")"
+diff --git a/pkgs/development/compilers/llvm/rocm/llvm.nix b/pkgs/development/compilers/llvm/rocm/llvm.nix
+index 6c62b02ed197..6e3be2afc178 100644
+--- a/pkgs/development/compilers/llvm/rocm/llvm.nix
++++ b/pkgs/development/compilers/llvm/rocm/llvm.nix
+@@ -66,7 +66,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts nix-prefetch-github
+ 
+-    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/llvm-project/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/RadeonOpenCompute/llvm-project/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     current_version="$(grep "version =" pkgs/development/compilers/llvm/rocm/default.nix | cut -d'"' -f2)"
+     if [[ "$version" != "$current_version" ]]; then
+       tarball_meta="$(nix-prefetch-github RadeonOpenCompute llvm-project --rev "rocm-$version")"
+diff --git a/pkgs/development/libraries/clang-ocl/default.nix b/pkgs/development/libraries/clang-ocl/default.nix
+index c4b7a3461444..eb5bde219f76 100644
+--- a/pkgs/development/libraries/clang-ocl/default.nix
++++ b/pkgs/development/libraries/clang-ocl/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    rocmVersion="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/clang-ocl/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
++    rocmVersion="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/RadeonOpenCompute/clang-ocl/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version clang-ocl "$rocmVersion" --ignore-same-hash --version-key=rocmVersion
+   '';
+ 
 diff --git a/pkgs/development/libraries/hipcub/default.nix b/pkgs/development/libraries/hipcub/default.nix
-index 7874f13c6de8..9d451d866cdc 100644
+index 9d451d866cdc..29310be85368 100644
 --- a/pkgs/development/libraries/hipcub/default.nix
 +++ b/pkgs/development/libraries/hipcub/default.nix
-@@ -9,15 +9,12 @@
- , rocm-comgr
- , rocprim
- , hip
--, gtest ? null
--, gbenchmark ? null
-+, gtest
-+, gbenchmark
- , buildTests ? false
- , buildBenchmarks ? false
- }:
- 
--assert buildTests -> gtest != null;
--assert buildBenchmarks -> gbenchmark != null;
--
- # CUB can also be used as a backend instead of rocPRIM.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hipcub";
+@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    json="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/hipCUB/releases?per_page=1")"
++    json="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/hipCUB/releases?per_page=1")"
+     repoVersion="$(echo "$json" | jq '.[0].name | split(" ") | .[1]' --raw-output)"
+     rocmVersion="$(echo "$json" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version hipcub "$repoVersion" --ignore-same-hash --version-key=repoVersion
 diff --git a/pkgs/development/libraries/hipsparse/default.nix b/pkgs/development/libraries/hipsparse/default.nix
-index 4eec6f354b2a..a2f580c0e027 100644
+index a2f580c0e027..68c94ba4867c 100644
 --- a/pkgs/development/libraries/hipsparse/default.nix
 +++ b/pkgs/development/libraries/hipsparse/default.nix
-@@ -11,12 +11,10 @@
- , hip
- , gfortran
- , git
--, gtest ? null
-+, gtest
- , buildTests ? false
- }:
- 
--assert buildTests -> gtest != null;
--
- # This can also use cuSPARSE as a backend instead of rocSPARSE
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hipsparse";
+@@ -117,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    json="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/hipSPARSE/releases?per_page=1")"
++    json="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/hipSPARSE/releases?per_page=1")"
+     repoVersion="$(echo "$json" | jq '.[0].name | split(" ") | .[1]' --raw-output)"
+     rocmVersion="$(echo "$json" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version hipsparse "$repoVersion" --ignore-same-hash --version-key=repoVersion
 diff --git a/pkgs/development/libraries/miopen/default.nix b/pkgs/development/libraries/miopen/default.nix
-index 58015654796e..5685817d47ce 100644
+index 5685817d47ce..ee3b4814dc22 100644
 --- a/pkgs/development/libraries/miopen/default.nix
 +++ b/pkgs/development/libraries/miopen/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchurl
- , writeScript
- , pkg-config
- , cmake
-@@ -21,12 +22,11 @@
- , boost
- , sqlite
- , bzip2
--, texlive ? null
--, doxygen ? null
--, sphinx ? null
--, python3Packages ? null
--, zlib ? null
--, fetchurl ? null
-+, texlive
-+, doxygen
-+, sphinx
-+, zlib
-+, python3Packages
- , buildDocs ? true
- , buildTests ? false
- # LFS isn't working, so we will manually fetch these
-@@ -36,13 +36,6 @@
- , useOpenCL ? false
- }:
+@@ -184,7 +184,7 @@ in stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    rocmVersion="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/MIOpen/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
++    rocmVersion="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/MIOpen/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version miopen "$rocmVersion" --ignore-same-hash --version-key=rocmVersion
+   '';
  
--assert buildDocs -> texlive != null;
--assert buildDocs -> doxygen != null;
--assert buildDocs -> sphinx != null;
--assert buildDocs -> python3Packages != null;
--assert buildTests -> zlib != null;
--assert fetchKDBs -> fetchurl != null;
--
- let
-   latex = lib.optionalAttrs buildDocs texlive.combine {
-     inherit (texlive) scheme-small
 diff --git a/pkgs/development/libraries/miopengemm/default.nix b/pkgs/development/libraries/miopengemm/default.nix
-index 7b2b5ff6f404..e2d2c8769d80 100644
+index e2d2c8769d80..9c944f43a75d 100644
 --- a/pkgs/development/libraries/miopengemm/default.nix
 +++ b/pkgs/development/libraries/miopengemm/default.nix
-@@ -6,22 +6,16 @@
- , rocm-cmake
- , rocm-opencl-runtime
- , clang
--, texlive ? null
--, doxygen ? null
--, sphinx ? null
--, python3Packages ? null
--, openblas ? null
-+, texlive
-+, doxygen
-+, sphinx
-+, openblas
-+, python3Packages
- , buildDocs ? true
- , buildTests ? false
- , buildBenchmarks ? false
- }:
+@@ -114,7 +114,7 @@ in stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    rocmVersion="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/MIOpenGEMM/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
++    rocmVersion="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/MIOpenGEMM/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version miopengemm "$rocmVersion" --ignore-same-hash --version-key=rocmVersion
+   '';
  
--assert buildDocs -> texlive != null;
--assert buildDocs -> doxygen != null;
--assert buildDocs -> sphinx != null;
--assert buildDocs -> python3Packages != null;
--assert buildTests -> openblas != null;
--
- let
-   latex = lib.optionalAttrs buildDocs texlive.combine {
-     inherit (texlive) scheme-small
 diff --git a/pkgs/development/libraries/rccl/default.nix b/pkgs/development/libraries/rccl/default.nix
-index f6b8671ac5d5..ad32aeab5364 100644
+index ad32aeab5364..ab735e5f06fe 100644
 --- a/pkgs/development/libraries/rccl/default.nix
 +++ b/pkgs/development/libraries/rccl/default.nix
-@@ -10,12 +10,10 @@
- , rocm-smi
- , hip
- , gtest
--, chrpath ? null
-+, chrpath
- , buildTests ? false
- }:
- 
--assert buildTests -> chrpath != null;
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rccl";
-   repoVersion = "2.12.10";
+@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    json="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rccl/releases?per_page=1")"
++    json="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rccl/releases?per_page=1")"
+     repoVersion="$(echo "$json" | jq '.[0].name | split(" ") | .[1]' --raw-output)"
+     rocmVersion="$(echo "$json" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version rccl "$repoVersion" --ignore-same-hash --version-key=repoVersion
 diff --git a/pkgs/development/libraries/rocblas/default.nix b/pkgs/development/libraries/rocblas/default.nix
-index 6664f8b1a770..5db9c83f4206 100644
+index 5db9c83f4206..b5393c4257db 100644
 --- a/pkgs/development/libraries/rocblas/default.nix
 +++ b/pkgs/development/libraries/rocblas/default.nix
-@@ -10,13 +10,13 @@
- , rocm-comgr
- , hip
- , python3
--, tensile ? null
--, msgpack ? null
--, libxml2 ? null
--, llvm ? null
--, python3Packages ? null
--, gtest ? null
--, gfortran ? null
-+, tensile
-+, msgpack
-+, libxml2
-+, llvm
-+, gtest
-+, gfortran
-+, python3Packages
- , buildTensile ? true
- , buildTests ? false
- , buildBenchmarks ? false
-@@ -28,14 +28,6 @@
- , gpuTargets ? [ "all" ]
- }:
+@@ -123,7 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    json="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocBLAS/releases?per_page=1")"
++    json="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocBLAS/releases?per_page=1")"
+     repoVersion="$(echo "$json" | jq '.[0].name | split(" ") | .[1]' --raw-output)"
+     rocmVersion="$(echo "$json" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version rocblas "$repoVersion" --ignore-same-hash --version-key=repoVersion
+diff --git a/pkgs/development/libraries/rocclr/default.nix b/pkgs/development/libraries/rocclr/default.nix
+index 6c6856e8e1de..88a2adb637e4 100644
+--- a/pkgs/development/libraries/rocclr/default.nix
++++ b/pkgs/development/libraries/rocclr/default.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    version="$(curl -sL "https://api.github.com/repos/ROCm-Developer-Tools/ROCclr/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCm-Developer-Tools/ROCclr/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
+     update-source-version rocclr "$version" --ignore-same-hash
+   '';
  
--assert buildTensile -> tensile != null;
--assert buildTensile -> msgpack != null;
--assert buildTensile -> libxml2 != null;
--assert buildTensile -> llvm != null;
--assert buildTensile -> python3Packages != null;
--assert buildTests -> gtest != null;
--assert buildTests -> gfortran != null;
--
- # Tests and benchmarks are a can of worms that I will tackle in a different PR
- # It involves completely rewriting the amd-blis derivation
- assert buildTests == false;
 diff --git a/pkgs/development/libraries/rocfft/default.nix b/pkgs/development/libraries/rocfft/default.nix
-index 9f97356fe711..d9ba6df7d614 100644
+index d9ba6df7d614..3536461469ee 100644
 --- a/pkgs/development/libraries/rocfft/default.nix
 +++ b/pkgs/development/libraries/rocfft/default.nix
-@@ -10,21 +10,15 @@
- , hip
- , sqlite
- , python3
--, gtest ? null
--, boost ? null
--, fftw ? null
--, fftwFloat ? null
--, llvmPackages ? null
-+, gtest
-+, boost
-+, fftw
-+, fftwFloat
-+, llvmPackages
- , buildTests ? false
- , buildBenchmarks ? false
- }:
+@@ -103,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    json="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocFFT/releases?per_page=1")"
++    json="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocFFT/releases?per_page=1")"
+     repoVersion="$(echo "$json" | jq '.[0].name | split(" ") | .[1]' --raw-output)"
+     rocmVersion="$(echo "$json" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version rocfft "$repoVersion" --ignore-same-hash --version-key=repoVersion
+diff --git a/pkgs/development/libraries/rocm-comgr/default.nix b/pkgs/development/libraries/rocm-comgr/default.nix
+index 28efaad31e33..d6dfaa006c37 100644
+--- a/pkgs/development/libraries/rocm-comgr/default.nix
++++ b/pkgs/development/libraries/rocm-comgr/default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/ROCm-CompilerSupport/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/RadeonOpenCompute/ROCm-CompilerSupport/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version rocm-comgr "$version" --ignore-same-hash
+   '';
  
--assert buildTests -> gtest != null;
--assert buildBenchmarks -> fftw != null;
--assert buildBenchmarks -> fftwFloat != null;
--assert (buildTests || buildBenchmarks) -> boost != null;
--assert (buildTests || buildBenchmarks) -> llvmPackages != null;
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocfft";
-   repoVersion = "1.0.18";
+diff --git a/pkgs/development/libraries/rocm-device-libs/default.nix b/pkgs/development/libraries/rocm-device-libs/default.nix
+index 27970319f8f7..906d33eb1744 100644
+--- a/pkgs/development/libraries/rocm-device-libs/default.nix
++++ b/pkgs/development/libraries/rocm-device-libs/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/ROCm-Device-Libs/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/RadeonOpenCompute/ROCm-Device-Libs/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version rocm-device-libs "$version" --ignore-same-hash
+   '';
+ 
+diff --git a/pkgs/development/libraries/rocm-opencl-runtime/default.nix b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
+index a5455619885e..a465db42a2bb 100644
+--- a/pkgs/development/libraries/rocm-opencl-runtime/default.nix
++++ b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/ROCm-OpenCL-Runtime/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/RadeonOpenCompute/ROCm-OpenCL-Runtime/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
+     update-source-version rocm-opencl-runtime "$version" --ignore-same-hash
+   '';
+ 
+diff --git a/pkgs/development/libraries/rocm-runtime/default.nix b/pkgs/development/libraries/rocm-runtime/default.nix
+index e1e394642835..a387449e0aaf 100644
+--- a/pkgs/development/libraries/rocm-runtime/default.nix
++++ b/pkgs/development/libraries/rocm-runtime/default.nix
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/ROCR-Runtime/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/RadeonOpenCompute/ROCR-Runtime/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version rocm-runtime "$version" --ignore-same-hash
+   '';
+ 
+diff --git a/pkgs/development/libraries/rocm-thunk/default.nix b/pkgs/development/libraries/rocm-thunk/default.nix
+index 93fe52bf32fc..d1934ed850cc 100644
+--- a/pkgs/development/libraries/rocm-thunk/default.nix
++++ b/pkgs/development/libraries/rocm-thunk/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/ROCT-Thunk-Interface/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/RadeonOpenCompute/ROCT-Thunk-Interface/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
+     update-source-version rocm-thunk "$version" --ignore-same-hash
+   '';
+ 
+diff --git a/pkgs/development/libraries/rocmlir/default.nix b/pkgs/development/libraries/rocmlir/default.nix
+index 5580e82470a9..6dbf70551b4d 100644
+--- a/pkgs/development/libraries/rocmlir/default.nix
++++ b/pkgs/development/libraries/rocmlir/default.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    rocmVersion="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocMLIR/tags?per_page=2" | jq '.[1].name | split("-") | .[1]' --raw-output)"
++    rocmVersion="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocMLIR/tags?per_page=2" | jq '.[1].name | split("-") | .[1]' --raw-output)"
+     update-source-version rocmlir "$rocmVersion" --ignore-same-hash --version-key=rocmVersion
+   '';
+ 
 diff --git a/pkgs/development/libraries/rocprim/default.nix b/pkgs/development/libraries/rocprim/default.nix
-index f59955f67160..1a4387365f1d 100644
+index 1a4387365f1d..8343b95a02d5 100644
 --- a/pkgs/development/libraries/rocprim/default.nix
 +++ b/pkgs/development/libraries/rocprim/default.nix
-@@ -8,15 +8,12 @@
- , rocm-device-libs
- , rocm-comgr
- , hip
--, gtest ? null
--, gbenchmark ? null
-+, gtest
-+, gbenchmark
- , buildTests ? false
- , buildBenchmarks ? false
- }:
- 
--assert buildTests -> gtest != null;
--assert buildBenchmarks -> gbenchmark != null;
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocprim";
-   repoVersion = "2.11.1";
+@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    json="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocPRIM/releases?per_page=1")"
++    json="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocPRIM/releases?per_page=1")"
+     repoVersion="$(echo "$json" | jq '.[0].name | split(" ") | .[1]' --raw-output)"
+     rocmVersion="$(echo "$json" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version rocprim "$repoVersion" --ignore-same-hash --version-key=repoVersion
 diff --git a/pkgs/development/libraries/rocrand/default.nix b/pkgs/development/libraries/rocrand/default.nix
-index cc3dbebd224b..706f32ab3613 100644
+index 706f32ab3613..3af874b3806a 100644
 --- a/pkgs/development/libraries/rocrand/default.nix
 +++ b/pkgs/development/libraries/rocrand/default.nix
-@@ -8,15 +8,12 @@
- , rocm-device-libs
- , rocm-comgr
- , hip
--, gtest ? null
--, gbenchmark ? null
-+, gtest
-+, gbenchmark
- , buildTests ? false
- , buildBenchmarks ? false
- }:
- 
--assert buildTests -> gtest != null;
--assert buildBenchmarks -> gbenchmark != null;
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocrand";
-   repoVersion = "2.10.15";
+@@ -80,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    json="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocRAND/releases?per_page=1")"
++    json="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocRAND/releases?per_page=1")"
+     repoVersion="$(echo "$json" | jq '.[0].name | split(" ") | .[1]' --raw-output)"
+     rocmVersion="$(echo "$json" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version rocrand "$repoVersion" --ignore-same-hash --version-key=repoVersion
 diff --git a/pkgs/development/libraries/rocsparse/default.nix b/pkgs/development/libraries/rocsparse/default.nix
-index 0f0ce977b1d2..d2dad1dd8859 100644
+index d2dad1dd8859..8d6d1322d3be 100644
 --- a/pkgs/development/libraries/rocsparse/default.nix
 +++ b/pkgs/development/libraries/rocsparse/default.nix
-@@ -12,17 +12,13 @@
- , hip
- , gfortran
- , git
--, gtest ? null
--, boost ? null
--, python3Packages ? null
-+, gtest
-+, boost
-+, python3Packages
- , buildTests ? false
- , buildBenchmarks ? false # Seems to depend on tests
- }:
- 
--assert (buildTests || buildBenchmarks) -> gtest != null;
--assert (buildTests || buildBenchmarks) -> boost != null;
--assert (buildTests || buildBenchmarks) -> python3Packages != null;
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocsparse";
-   repoVersion = "2.3.2";
+@@ -139,7 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = writeScript "update.sh" ''
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p curl jq common-updater-scripts
+-      json="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocSPARSE/releases?per_page=1")"
++      json="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocSPARSE/releases?per_page=1")"
+       repoVersion="$(echo "$json" | jq '.[0].name | split(" ") | .[1]' --raw-output)"
+       rocmVersion="$(echo "$json" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+       update-source-version rocsparse "$repoVersion" --ignore-same-hash --version-key=repoVersion
 diff --git a/pkgs/development/libraries/rocthrust/default.nix b/pkgs/development/libraries/rocthrust/default.nix
-index 02a7b086e7db..fa72e0619758 100644
+index fa72e0619758..2a59a72d9659 100644
 --- a/pkgs/development/libraries/rocthrust/default.nix
 +++ b/pkgs/development/libraries/rocthrust/default.nix
-@@ -9,13 +9,11 @@
- , rocm-comgr
- , rocprim
- , hip
--, gtest ? null
-+, gtest
- , buildTests ? false
- , buildBenchmarks ? false
- }:
- 
--assert buildTests -> gtest != null;
--
- # Doesn't seem to work, thousands of errors compiling with no clear fix
- # Is this an upstream issue? We don't seem to be missing dependencies
- assert buildTests == false;
+@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    json="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocThrust/releases?per_page=1")"
++    json="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocThrust/releases?per_page=1")"
+     repoVersion="$(echo "$json" | jq '.[0].name | split(" ") | .[1]' --raw-output)"
+     rocmVersion="$(echo "$json" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version rocthrust "$repoVersion" --ignore-same-hash --version-key=repoVersion
 diff --git a/pkgs/development/libraries/rocwmma/default.nix b/pkgs/development/libraries/rocwmma/default.nix
-index 8e66f9cf1327..61f23f6bca34 100644
+index 61f23f6bca34..e954e8f6c3de 100644
 --- a/pkgs/development/libraries/rocwmma/default.nix
 +++ b/pkgs/development/libraries/rocwmma/default.nix
-@@ -6,25 +6,18 @@
- , rocm-cmake
- , hip
- , openmp
--, gtest ? null
--, rocblas ? null
--, texlive ? null
--, doxygen ? null
--, sphinx ? null
--, python3Packages ? null
-+, gtest
-+, rocblas
-+, texlive
-+, doxygen
-+, sphinx
-+, python3Packages
- , buildDocs ? true
- , buildTests ? false
- , buildSamples ? false
- , gpuTargets ? [ ] # gpuTargets = [ "gfx908:xnack-" "gfx90a:xnack-" "gfx90a:xnack+" ... ]
- }:
+@@ -130,7 +130,7 @@ in stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    json="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocWMMA/releases?per_page=1")"
++    json="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/rocWMMA/releases?per_page=1")"
+     repoVersion="$(echo "$json" | jq '.[0].name | split(" ") | .[1]' --raw-output)"
+     rocmVersion="$(echo "$json" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version rocwmma "$repoVersion" --ignore-same-hash --version-key=repoVersion
+diff --git a/pkgs/development/libraries/tensile/default.nix b/pkgs/development/libraries/tensile/default.nix
+index bb5966fc812e..c3ee1e6ea768 100644
+--- a/pkgs/development/libraries/tensile/default.nix
++++ b/pkgs/development/libraries/tensile/default.nix
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    json="$(curl -sL "https://api.github.com/repos/ROCmSoftwarePlatform/Tensile/releases?per_page=1")"
++    json="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCmSoftwarePlatform/Tensile/releases?per_page=1")"
+     repoVersion="$(echo "$json" | jq '.[0].name | split(" ") | .[1]' --raw-output)"
+     rocmVersion="$(echo "$json" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version tensile "$repoVersion" --ignore-same-hash --version-key=repoVersion
+diff --git a/pkgs/development/tools/build-managers/rocm-cmake/default.nix b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
+index ae462e3508f0..e84f4cff67fa 100644
+--- a/pkgs/development/tools/build-managers/rocm-cmake/default.nix
++++ b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/rocm-cmake/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/RadeonOpenCompute/rocm-cmake/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
+     update-source-version rocm-cmake "$version" --ignore-same-hash
+   '';
  
--assert buildTests -> gtest != null;
--assert buildTests -> rocblas != null;
--assert buildDocs -> texlive != null;
--assert buildDocs -> doxygen != null;
--assert buildDocs -> sphinx != null;
--assert buildDocs -> python3Packages != null;
--
- # Building tests isn't working for now
- # undefined reference to symbol '_ZTIN7testing4TestE'
- assert buildTests == false;
+diff --git a/pkgs/development/tools/rocminfo/default.nix b/pkgs/development/tools/rocminfo/default.nix
+index 19dc6803f478..e69ba80e1364 100644
+--- a/pkgs/development/tools/rocminfo/default.nix
++++ b/pkgs/development/tools/rocminfo/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/rocminfo/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/RadeonOpenCompute/rocminfo/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
+     update-source-version rocminfo "$version" --ignore-same-hash
+   '';
+ 
+diff --git a/pkgs/tools/system/rocm-smi/default.nix b/pkgs/tools/system/rocm-smi/default.nix
+index c28682a071c5..3ade1088f968 100644
+--- a/pkgs/tools/system/rocm-smi/default.nix
++++ b/pkgs/tools/system/rocm-smi/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = writeScript "update.sh" ''
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl jq common-updater-scripts
+-    version="$(curl -sL "https://api.github.com/repos/RadeonOpenCompute/rocm_smi_lib/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
++    version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/RadeonOpenCompute/rocm_smi_lib/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
+     update-source-version rocm-smi "$version" --ignore-same-hash
+   '';
+ 
