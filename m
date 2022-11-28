@@ -1,41 +1,30 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Brian Leung" <leungbk@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: override built-in cl-print as null
-Date: Mon, 28 Nov 2022 20:21:23 +0000
-Message-ID: <203507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: override built-in cl-print as null
+Date: Mon, 28 Nov 2022 20:21:24 +0000
+Message-ID: <203507.patch.6dbbe2177085@nixpkgs.nixlore.dev>
+In-Reply-To: <203507@nixpkgs.nixlore.dev>
+References: <203507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203507/commits/6dbbe21770853556e7f48abdc1bf2e1648492c07
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--------
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203507
-base-commit: 67e575c5a71f2dbfa9fd27f481b83c86e2ed2f22
+ pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+index 3b19adfa1719..2a98995b5d59 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+@@ -60,6 +60,7 @@ self: let
+         else super.org-transclusion;
+       rcirc-menu = markBroken super.rcirc-menu; # Missing file header
+       cl-lib = null; # builtin
++      cl-print = null; # builtin
+       tle = null; # builtin
+       advice = null; # builtin
+       seq = if lib.versionAtLeast self.emacs.version "27"
