@@ -1,19 +1,20 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustPlatform.buildRustPackage: add cargo-nextest support
-Date: Mon, 28 Nov 2022 23:21:55 +0000
-Message-ID: <203520.r1196683685@nixpkgs.nixlore.dev>
-In-Reply-To: <203520@nixpkgs.nixlore.dev>
-References: <203520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] cbqn: 0.pre+date=2022-10-04 -> 0.pre+date=2022-11-27
+Date: Mon, 28 Nov 2022 23:23:32 +0000
+Message-ID: <203531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203520#pullrequestreview-1196683685
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203531
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #203460.
 
-I like this, thanks for adding this option!
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203531
+base-commit: 2156b688d150142a374b60f7628ca7fde10fe89c
