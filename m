@@ -1,15 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfarranger: 1.9.1 -> 1.9.2
-Date: Mon, 28 Nov 2022 20:18:21 +0000
-Message-ID: <203481.merged.1669666701@nixpkgs.nixlore.dev>
-In-Reply-To: <203481@nixpkgs.nixlore.dev>
-References: <203481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] jet: 0.1.0 -> 0.3.21
+Date: Mon, 28 Nov 2022 20:18:26 +0000
+Message-ID: <203505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203481
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203505
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67e575c5a71f2dbfa9fd27f481b83c86e2ed2f22.
+Bot-based backport to `release-22.11`, triggered by a label in #203478.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203505
+base-commit: 2fe3b25ff02415a7480d2d1fa9bb541662610764
