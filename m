@@ -1,149 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haste-server: 20919c946602b8151157f647e475e30687a43727 -> ccc5049b07e9f90ec19fc2a88e5056367c53e202
-Date: Mon, 28 Nov 2022 18:52:33 +0000
-Message-ID: <203490.patch.acb9a7d41256@nixpkgs.nixlore.dev>
-In-Reply-To: <203490@nixpkgs.nixlore.dev>
-References: <203490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python310Packages.pypykatz: 0.6.2 -> 0.6.3
+Date: Mon, 28 Nov 2022 19:04:02 +0000
+Message-ID: <203491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203490/commits/acb9a7d41256ad4942ea01519d952319e268be4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203491
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/haste-server/default.nix   |  4 +--
- pkgs/servers/haste-server/node-deps.nix | 42 +++++++++++++++----------
- 2 files changed, 28 insertions(+), 18 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/haste-server/default.nix b/pkgs/servers/haste-server/default.nix
-index de1747ac2853..cc445312e691 100644
---- a/pkgs/servers/haste-server/default.nix
-+++ b/pkgs/servers/haste-server/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "haste-server";
--  version = "20919c946602b8151157f647e475e30687a43727";
-+  version = "ccc5049b07e9f90ec19fc2a88e5056367c53e202";
- 
-   src = fetchFromGitHub {
-     owner = "toptal";
-     repo = "haste-server";
-     rev = version;
--    hash = "sha256-IPGsddPRu4/jT1NsUNOwUjSL3+ikGzMR3X3ohY66uAk=";
-+    hash = "sha256-ODFHB2QwfLPxfjFsHrblSeiqLc9nPo7EOPGQ3AoqzSQ=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/servers/haste-server/node-deps.nix b/pkgs/servers/haste-server/node-deps.nix
-index 863f58ef2db1..36a5d6fd3976 100644
---- a/pkgs/servers/haste-server/node-deps.nix
-+++ b/pkgs/servers/haste-server/node-deps.nix
-@@ -49,13 +49,13 @@ let
-         sha512 = "zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==";
-       };
-     };
--    "anymatch-3.1.2" = {
-+    "anymatch-3.1.3" = {
-       name = "anymatch";
-       packageName = "anymatch";
--      version = "3.1.2";
-+      version = "3.1.3";
-       src = fetchurl {
--        url = "https://registry.npmjs.org/anymatch/-/anymatch-3.1.2.tgz";
--        sha512 = "P43ePfOAIupkguHUycrc4qJ9kz8ZiuOUijaETwX7THt0Y/GNK7v0aa8rY816xWjZ7rJdA5XdMcpVFTKMq+RvWg==";
-+        url = "https://registry.npmjs.org/anymatch/-/anymatch-3.1.3.tgz";
-+        sha512 = "KMReFUr0B4t+D+OBkjR3KYqvocp2XaSzO55UcB6mgQMd3KbcE+mWTyvVV7D/zsdEbNnV6acZUutkiHQXvTr1Rw==";
-       };
-     };
-     "argparse-2.0.1" = {
-@@ -67,13 +67,13 @@ let
-         sha512 = "8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==";
-       };
-     };
--    "async-3.2.4" = {
-+    "async-2.6.4" = {
-       name = "async";
-       packageName = "async";
--      version = "3.2.4";
-+      version = "2.6.4";
-       src = fetchurl {
--        url = "https://registry.npmjs.org/async/-/async-3.2.4.tgz";
--        sha512 = "iAB+JbDEGXhyIUavoDl9WP/Jj106Kz9DEn1DPgYw5ruDn0e3Wgi3sKFm55sASdGBNOQB8F59d9qQ7deqrHA8wQ==";
-+        url = "https://registry.npmjs.org/async/-/async-2.6.4.tgz";
-+        sha512 = "mzo5dfJYwAn29PeiJ0zvwTo04zj8HDJj0Mn8TD7sno7q12prdbnasKJHhkm2c1LgrhlJ0teaea8860oxi51mGA==";
-       };
-     };
-     "async-cache-1.1.0" = {
-@@ -670,6 +670,15 @@ let
-         sha512 = "iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==";
-       };
-     };
-+    "lodash-4.17.21" = {
-+      name = "lodash";
-+      packageName = "lodash";
-+      version = "4.17.21";
-+      src = fetchurl {
-+        url = "https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz";
-+        sha512 = "v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==";
-+      };
-+    };
-     "log-symbols-4.0.0" = {
-       name = "log-symbols";
-       packageName = "log-symbols";
-@@ -1237,13 +1246,13 @@ let
-         sha512 = "QGkOQc8XL6Bt5PwnsExKBPuMKBxnGxWWW3fU55Xt4feHozMUhdUMaBCk290qpm/wG5u/RSKzwdAC4i51YigihA==";
-       };
-     };
--    "winston-2.4.6" = {
-+    "winston-2.4.7" = {
-       name = "winston";
-       packageName = "winston";
--      version = "2.4.6";
-+      version = "2.4.7";
-       src = fetchurl {
--        url = "https://registry.npmjs.org/winston/-/winston-2.4.6.tgz";
--        sha512 = "J5Zu4p0tojLde8mIOyDSsmLmcP8I3Z6wtwpTDHx1+hGcdhxcJaAmG4CFtagkb+NiN1M9Ek4b42pzMWqfc9jm8w==";
-+        url = "https://registry.npmjs.org/winston/-/winston-2.4.7.tgz";
-+        sha512 = "vLB4BqzCKDnnZH9PHGoS2ycawueX4HLqENXQitvFHczhgW2vFpSOn31LZtVr1KU8YTw7DS4tM+cqyovxo8taVg==";
-       };
-     };
-     "workerpool-6.1.0" = {
-@@ -1341,15 +1350,15 @@ let
-     name = "haste";
-     packageName = "haste";
-     version = "0.1.0";
--    src = ../../../../../../../../../nix/store/ksl6h7h03ks119z1skfipjh4irc8x80c-source;
-+    src = ../../../../../../../../../nix/store/zmi5rwpy1kmyj52ymv3yc8ziiypjgrxd-source;
-     dependencies = [
-       sources."@ungap/promise-all-settled-1.1.2"
-       sources."ansi-colors-4.1.1"
-       sources."ansi-regex-3.0.1"
-       sources."ansi-styles-4.3.0"
--      sources."anymatch-3.1.2"
-+      sources."anymatch-3.1.3"
-       sources."argparse-2.0.1"
--      sources."async-3.2.4"
-+      sources."async-2.6.4"
-       sources."async-cache-1.1.0"
-       sources."balanced-match-1.0.2"
-       sources."base64-js-1.5.1"
-@@ -1430,6 +1439,7 @@ let
-       sources."isstream-0.1.2"
-       sources."js-yaml-4.0.0"
-       sources."locate-path-6.0.0"
-+      sources."lodash-4.17.21"
-       sources."log-symbols-4.0.0"
-       sources."lru-cache-4.1.5"
-       sources."mime-2.6.0"
-@@ -1495,7 +1505,7 @@ let
-       sources."utils-merge-1.0.1"
-       sources."which-2.0.2"
-       sources."wide-align-1.1.3"
--      sources."winston-2.4.6"
-+      sources."winston-2.4.7"
-       sources."workerpool-6.1.0"
-       (sources."wrap-ansi-7.0.0" // {
-         dependencies = [
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203491
+base-commit: c0be9e4c71820c7a8cf01a1f6d4b68427b4c7b77
