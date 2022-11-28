@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.kaldi-active-grammar: fix build
-Date: Mon, 28 Nov 2022 20:15:03 +0000
-Message-ID: <203485.rc1034006837@nixpkgs.nixlore.dev>
-In-Reply-To: <203485.patch.46c2da3f1e0e@nixpkgs.nixlore.dev>
-References: <203485@nixpkgs.nixlore.dev> <203485.patch.46c2da3f1e0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfarranger: 1.9.1 -> 1.9.2
+Date: Mon, 28 Nov 2022 20:18:21 +0000
+Message-ID: <203481.merged.1669666701@nixpkgs.nixlore.dev>
+In-Reply-To: <203481@nixpkgs.nixlore.dev>
+References: <203481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203485#discussion_r1034006837
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203481
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kaldi-active-grammar/fork.nix b/pkgs/development/python-modules/kaldi-active-grammar/fork.nix
-> @@ -13,15 +13,33 @@
-> [...]
->      };
->      buildInputs = [ zlib ];
-> -  }); in
-> +  });
-> +
-> +  # commit f07a0615ea82351bbddc0799364774cb350ff759 "openblas: 0.3.20 -> 0.3.21"
-> +  # ... breaks header compatibility with the outdated kaldi-active-grammar tree.
-> +  old-openblas = openblas.overrideAttrs (prev: rec {
-
-Weird things might happen if this package were imported alongside `numpy`
+Merged into master as 67e575c5a71f2dbfa9fd27f481b83c86e2ed2f22.
