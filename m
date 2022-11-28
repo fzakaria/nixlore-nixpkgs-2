@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] python3Packages.mailman-fix: drop isPy36 reference
-Date: Mon, 28 Nov 2022 01:42:30 +0000
-Message-ID: <203385.patch.8d9ba3f12179@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] python3Packages.clickclick: drop isPy36 reference
+Date: Mon, 28 Nov 2022 01:42:31 +0000
+Message-ID: <203385.patch.5143e438e271@nixpkgs.nixlore.dev>
 In-Reply-To: <203385@nixpkgs.nixlore.dev>
 References: <203385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385/commits/8d9ba3f121793977416e06a90ee95f86cb760e98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385/commits/5143e438e27194d929859d4e248f4dd227f3cd38
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Python 3.6 was dropped a while ago.
 ---
- pkgs/development/python-modules/mailcap-fix/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/clickclick/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mailcap-fix/default.nix b/pkgs/development/python-modules/mailcap-fix/default.nix
-index da735d9d048d..3d644bec3a93 100644
---- a/pkgs/development/python-modules/mailcap-fix/default.nix
-+++ b/pkgs/development/python-modules/mailcap-fix/default.nix
-@@ -1,13 +1,12 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, isPy36
- }:
+diff --git a/pkgs/development/python-modules/clickclick/default.nix b/pkgs/development/python-modules/clickclick/default.nix
+index 8aeb73bb25b2..00bf8aba4709 100644
+--- a/pkgs/development/python-modules/clickclick/default.nix
++++ b/pkgs/development/python-modules/clickclick/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy36, flake8, click, pyyaml, six, pytestCheckHook, pytest-cov }:
++{ lib, buildPythonPackage, fetchFromGitHub, flake8, click, pyyaml, six, pytestCheckHook, pytest-cov }:
  
  buildPythonPackage rec {
-   pname = "mailcap-fix";
-   version = "1.0.1";
--  disabled = isPy36; # this fix is merged into python 3.6
-+  format = "setuptools";
+   pname = "clickclick";
+@@ -17,8 +17,6 @@ buildPythonPackage rec {
+   # test_cli asserts on exact quoting style of output
+   disabledTests = [
+     "test_cli"
+-  ] ++ lib.optionals isPy36 [
+-    "test_choice_default"
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
+   meta = with lib; {
