@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] go-swag: 1.8.7 -> 1.8.8
-Date: Mon, 28 Nov 2022 21:50:34 +0000
-Message-ID: <203517.patch.4ea2bcd9fba6@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] kics: 1.6.4 -> 1.6.5
+Date: Mon, 28 Nov 2022 21:50:35 +0000
+Message-ID: <203517.patch.82aa4dbf0774@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/4ea2bcd9fba6bbf1ff5ead2a82e3eaaa51059801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/82aa4dbf07745dfde3c955288b3b684e4c854f01
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/go-swag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/kics/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/go-swag/default.nix b/pkgs/development/tools/go-swag/default.nix
-index aed802868a41..49ffef19f779 100644
---- a/pkgs/development/tools/go-swag/default.nix
-+++ b/pkgs/development/tools/go-swag/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/admin/kics/default.nix b/pkgs/tools/admin/kics/default.nix
+index 6cd66011bb9e..81cd4dc88283 100644
+--- a/pkgs/tools/admin/kics/default.nix
++++ b/pkgs/tools/admin/kics/default.nix
+@@ -8,16 +8,16 @@
  
  buildGoModule rec {
-   pname = "go-swag";
--  version = "1.8.7";
-+  version = "1.8.8";
+   pname = "kics";
+-  version = "1.6.4";
++  version = "1.6.5";
  
    src = fetchFromGitHub {
-     owner = "swaggo";
-     repo = "swag";
+     owner = "Checkmarx";
+     repo = "kics";
      rev = "v${version}";
--    sha256 = "sha256-HQ3VsYnPZGGZkeu8sc1sfKfRdOUWmdb98OQaIB62Yk4=";
-+    sha256 = "sha256-xERuD15NEmBqosNAUmWEGqWVXc9jLA9HrbZrqmzhLFA=";
+-    sha256 = "sha256-QWu34BmmqqP4j3lU/25xnNdVRMKIPU4p6Ydh2jNiwEU=";
++    sha256 = "sha256-Y/fG10WKdSXNU9pLSItPKmTNfx8hL/YO8wtwTHob1QQ=";
    };
  
-   vendorSha256 = "sha256-iu4rSgB7Gu5n1Sgu0jU9QwdwvuZ5rAqysvKuBnJd2jQ=";
+-  vendorSha256 = "sha256-gOjlzo/28DC7dq/V88Sc5b88qX/WoBxyAS3P2n9jp6I=";
++  vendorSha256 = "sha256-sIIEWIVb1d4GDZVLfXz1myeQcxaG6aF8gYJn9+C8zQk=";
+ 
+   subPackages = [ "cmd/console" ];
+ 
