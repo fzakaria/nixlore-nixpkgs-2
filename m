@@ -1,128 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] opencl-clang: simplify, cleanup, adopt
-Date: Mon, 28 Nov 2022 04:36:30 +0000
-Message-ID: <203399.patch.25896f50fd02@nixpkgs.nixlore.dev>
-In-Reply-To: <203399@nixpkgs.nixlore.dev>
-References: <203399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spirv-*: use clickable homepage
+Date: Mon, 28 Nov 2022 04:38:39 +0000
+Message-ID: <203400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203399/commits/25896f50fd028fc1b88c4ffe0d22191e3077e462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203400
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/opencl-clang/default.nix        | 44 ++++++++-----------
- 1 file changed, 18 insertions(+), 26 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/opencl-clang/default.nix b/pkgs/development/libraries/opencl-clang/default.nix
-index f4897331c938..58307198f727 100644
---- a/pkgs/development/libraries/opencl-clang/default.nix
-+++ b/pkgs/development/libraries/opencl-clang/default.nix
-@@ -4,10 +4,8 @@
- , fetchpatch
- , cmake
- , git
--
- , llvmPackages_11
- , spirv-llvm-translator
--
- , buildWithPatches ? true
- }:
- 
-@@ -16,32 +14,25 @@ let
-     inherit spirv-llvm-translator;
-   };
- 
--  inherit (lib) getVersion;
--
--  addPatches = component: pkg:
--    with builtins; with lib;
--    let path = "${passthru.patchesOut}/${component}";
--    in pkg.overrideAttrs (super: {
--      postPatch = (if super ? postPatch then super.postPatch + "\n" else "") + ''
--        for p in ${path}/*
--        do
--          patch -p1 -i "$p"
--        done
--      '';
--    });
-+  addPatches = component: pkg: pkg.overrideAttrs (oldAttrs: {
-+    postPatch = oldAttrs.postPatch or "" + ''
-+      for p in ${passthru.patchesOut}/${component}/*; do
-+        patch -p1 -i "$p"
-+      done
-+    '';
-+  });
- 
-   passthru = rec {
--    spirv-llvm-translator = llvmPkgs.spirv-llvm-translator;
-+    spirv-llvm-translator = llvmPkgs.spirv-llvm-translator.override { llvm = llvmPackages_11.llvm; };
-     llvm = addPatches "llvm" llvmPkgs.llvm;
-     libclang = addPatches "clang" llvmPkgs.libclang;
- 
-     clang-unwrapped = libclang.out;
--
-     clang = llvmPkgs.clang.override {
-       cc = clang-unwrapped;
-     };
- 
--    patchesOut = stdenv.mkDerivation rec {
-+    patchesOut = stdenv.mkDerivation {
-       pname = "opencl-clang-patches";
-       inherit (library) version src patches;
-       # Clang patches assume the root is the llvm root dir
-@@ -62,14 +53,13 @@ let
-   };
- 
-   library = let
--    inherit (llvmPkgs) llvm;
-+    inherit (llvmPackages_11) llvm;
-     inherit (if buildWithPatches then passthru else llvmPkgs) libclang spirv-llvm-translator;
-   in
--    stdenv.mkDerivation rec {
-+    stdenv.mkDerivation {
-       pname = "opencl-clang";
-       version = "unstable-2022-03-16";
- 
--      inherit passthru;
- 
-       src = fetchFromGitHub {
-         owner = "intel";
-@@ -79,8 +69,8 @@ let
-       };
- 
-       patches = [
--      # Build script tries to find Clang OpenCL headers under ${llvm}
--      # Work around it by specifying that directory manually.
-+        # Build script tries to find Clang OpenCL headers under ${llvm}
-+        # Work around it by specifying that directory manually.
-         ./opencl-headers-dir.patch
-       ];
- 
-@@ -96,19 +86,21 @@ let
-       buildInputs = [ libclang llvm spirv-llvm-translator ];
- 
-       cmakeFlags = [
--        "-DPREFERRED_LLVM_VERSION=${getVersion llvm}"
--        "-DOPENCL_HEADERS_DIR=${libclang.lib}/lib/clang/${getVersion libclang}/include/"
-+        "-DPREFERRED_LLVM_VERSION=${lib.getVersion llvm}"
-+        "-DOPENCL_HEADERS_DIR=${libclang.lib}/lib/clang/${lib.getVersion libclang}/include/"
- 
-         "-DLLVMSPIRV_INCLUDED_IN_LLVM=OFF"
-         "-DSPIRV_TRANSLATOR_DIR=${spirv-llvm-translator}"
-       ];
- 
-+      inherit passthru;
-+
-       meta = with lib; {
-         homepage    = "https://github.com/intel/opencl-clang/";
-         description = "A clang wrapper library with an OpenCL-oriented API and the ability to compile OpenCL C kernels to SPIR-V modules";
-         license     = licenses.ncsa;
-         platforms   = platforms.all;
--        maintainers = with maintainers; [ gloaming ];
-+        maintainers = with maintainers; [ SuperSandro2000 ];
-       };
-     };
- in
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203400
+base-commit: 2eb0a97773a6cce3e07db1bdc859e310c09efd3b
