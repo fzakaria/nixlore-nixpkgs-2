@@ -1,36 +1,68 @@
-From: "Korny666" <phtde@web.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] smartgithg: 21.2.2 -> 22.1.0
-Date: Mon, 28 Nov 2022 21:50:07 +0000
-Message-ID: <203517.patch.75afab15734c@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] tightvnc: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Mon, 28 Nov 2022 21:50:08 +0000
+Message-ID: <203517.patch.188c55ecd5ce@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/75afab15734cbf54818ead8dca99722bbd2d6cef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/188c55ecd5cec3a5e6d017bddab72dac82536231
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Validated as no change in `out` output with `diffoscope`.
 ---
- pkgs/applications/version-management/smartgithg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/tightvnc/default.nix | 34 +++++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/version-management/smartgithg/default.nix b/pkgs/applications/version-management/smartgithg/default.nix
-index dab74a8ec5cb..885ee4a6ef93 100644
---- a/pkgs/applications/version-management/smartgithg/default.nix
-+++ b/pkgs/applications/version-management/smartgithg/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/tools/admin/tightvnc/default.nix b/pkgs/tools/admin/tightvnc/default.nix
+index e466b95c4f00..3c8f56a650fe 100644
+--- a/pkgs/tools/admin/tightvnc/default.nix
++++ b/pkgs/tools/admin/tightvnc/default.nix
+@@ -1,5 +1,20 @@
+-{ lib, stdenv, fetchurl, xlibsWrapper, zlib, libjpeg, imake, gccmakedep, libXmu
+-, libXaw, libXpm, libXp , perl, xauth, fontDirectories, openssh }:
++{ lib
++, stdenv
++, fetchurl
++, zlib
++, libjpeg
++, imake
++, gccmakedep
++, libXaw
++, libXext
++, libXmu
++, libXp
++, libXpm
++, perl
++, xauth
++, fontDirectories
++, openssh
++}:
  
  stdenv.mkDerivation rec {
-   pname = "smartgithg";
--  version = "21.2.2";
-+  version = "22.1.0";
+   pname = "tightvnc";
+@@ -22,8 +37,19 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "https://www.syntevo.com/downloads/smartgit/smartgit-linux-${builtins.replaceStrings [ "." ] [ "_" ] version}.tar.gz";
--    sha256 = "10v6sg0lmjby3v8g3sk2rzzvdx5p69ia4zz2c0hbf30rk0p6gqn3";
-+    sha256 = "sha256-CcujqgvNvHK4Si1KJq3vRER3SID2XKPbOXL0zd+ezpU=";
-   };
+   hardeningDisable = [ "format" ];
  
-   nativeBuildInputs = [ wrapGAppsHook ];
+-  buildInputs = [ xlibsWrapper zlib libjpeg imake gccmakedep libXmu libXaw
+-                  libXpm libXp xauth openssh ];
++  buildInputs = [
++    zlib
++    libjpeg
++    imake
++    gccmakedep
++    libXaw
++    libXext
++    libXmu
++    libXp
++    libXpm
++    xauth
++    openssh
++  ];
+ 
+   postPatch = ''
+     fontPath=
