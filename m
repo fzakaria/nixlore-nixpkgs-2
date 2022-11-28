@@ -1,19 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmdstan: unbreak on aarch64-linux
-Date: Mon, 28 Nov 2022 13:49:24 +0000
-Message-ID: <203381.c1329132100@nixpkgs.nixlore.dev>
-In-Reply-To: <203381@nixpkgs.nixlore.dev>
-References: <203381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages: fix build on aarch64-darwin
+Date: Mon, 28 Nov 2022 13:56:04 +0000
+Message-ID: <203175.r1195853287@nixpkgs.nixlore.dev>
+In-Reply-To: <203175@nixpkgs.nixlore.dev>
+References: <203175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203381#issuecomment-1329132100
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203175#pullrequestreview-1195853287
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 203381` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
-
-- cmdstan
+Reviewed-by: corngood <corngood@users.noreply.github.com>
