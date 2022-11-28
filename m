@@ -1,104 +1,62 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/doc/rl-2211: add entry for libxcrypt migration
-Date: Mon, 28 Nov 2022 03:18:13 +0000
-Message-ID: <203391.patch.b937bf637f14@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/doc/rl-2211: add entry for aarch64-linux jobset inclusion/images on homepage
+Date: Mon, 28 Nov 2022 03:18:14 +0000
+Message-ID: <203391.patch.881f22670ee4@nixpkgs.nixlore.dev>
 In-Reply-To: <203391@nixpkgs.nixlore.dev>
 References: <203391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203391/commits/b937bf637f14efa210afc83f30736cb3487d3ad9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203391/commits/881f22670ee42c5e22135f21822447d8d8b486b1
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../from_md/release-notes/rl-2211.section.xml | 56 +++++++++++++++++++
- .../manual/release-notes/rl-2211.section.md   |  7 +++
- 2 files changed, 63 insertions(+)
+ .../from_md/release-notes/rl-2211.section.xml   | 17 +++++++++++++++++
+ .../doc/manual/release-notes/rl-2211.section.md |  4 ++++
+ 2 files changed, 21 insertions(+)
 
 diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 7a8ab3c00e3c..7e9b19beeb40 100644
+index 7e9b19beeb40..54e40a8fba78 100644
 --- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
 +++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -11,6 +11,62 @@
-       includes the following highlights:
-     </para>
-     <itemizedlist>
+@@ -216,6 +216,23 @@
+           release announcement</link> for more information.
+         </para>
+       </listitem>
 +      <listitem>
 +        <para>
-+          Software that uses the <literal>crypt</literal> password
-+          hashing API is now using the implementation provided by
-+          <link xlink:href="https://github.com/besser82/libxcrypt"><literal>libxcrypt</literal></link>
-+          instead of glibc’s, which enables support for more secure
-+          algorithms.
++          <literal>aarch64-linux</literal> is now included in the
++          <literal>nixos-22.11</literal> and
++          <literal>nixos-22.11-small</literal> channels. This means that
++          <literal>x86_64-linux</literal> and
++          <literal>aarch64-linux</literal> will recieve updates at the
++          same time.
 +        </para>
-+        <itemizedlist spacing="compact">
-+          <listitem>
-+            <para>
-+              Support for algorithms that <literal>libxcrypt</literal>
-+              <link xlink:href="https://github.com/besser82/libxcrypt/blob/v4.4.28/lib/hashes.conf#L41">does
-+              not consider strong</link> are
-+              <emphasis role="strong">deprecated</emphasis> as of this
-+              release, and will be removed in NixOS 23.05.
-+            </para>
-+          </listitem>
-+          <listitem>
-+            <para>
-+              This includes system login passwords. Given this, we
-+              <emphasis role="strong">strongly encourage</emphasis> all
-+              users to update their system passwords, as you will be
-+              unable to login if password hashes are not migrated by the
-+              time their support is removed.
-+            </para>
-+            <itemizedlist spacing="compact">
-+              <listitem>
-+                <para>
-+                  When using
-+                  <literal>users.users.&lt;name&gt;.hashedPassword</literal>
-+                  to configure user passwords, run
-+                  <literal>mkpasswd</literal>, and use the yescrypt hash
-+                  that is provided as the new value.
-+                </para>
-+              </listitem>
-+              <listitem>
-+                <para>
-+                  On the other hand, for interactively configured user
-+                  passwords, simply re-set the passwords for all users
-+                  with <literal>passwd</literal>.
-+                </para>
-+              </listitem>
-+              <listitem>
-+                <para>
-+                  This release introduces warnings for the use of
-+                  deprecated hash algorithms for both methods of
-+                  configuring passwords. To make sure you migrated
-+                  correctly, run
-+                  <literal>nixos-rebuild switch</literal>.
-+                </para>
-+              </listitem>
-+            </itemizedlist>
-+          </listitem>
-+        </itemizedlist>
 +      </listitem>
-       <listitem>
-         <para>
-           GNOME has been upgraded to version 43. Please take a look at
++      <listitem>
++        <para>
++          <literal>aarch64-linux</literal> ISOs are now available on the
++          <link xlink:href="https://nixos.org/download.html">downloads
++          page</link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.11-internal">
 diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index 7a5e6ead8760..3229485e3282 100644
+index 3229485e3282..941bd0521eaf 100644
 --- a/nixos/doc/manual/release-notes/rl-2211.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -6,6 +6,13 @@ This release is supported until the end of June 2023, handing over to NixOS 23.0
+@@ -61,6 +61,10 @@ In addition to numerous new and upgraded packages, this release includes the fol
  
- In addition to numerous new and upgraded packages, this release includes the following highlights:
+ - `hardware.nvidia` has a new option, `hardware.nvidia.open`, that can be used to enable the usage of NVIDIA's open-source kernel driver. Note that the driver's support for GeForce and Workstation GPUs is still alpha quality, see [the release announcement](https://developer.nvidia.com/blog/nvidia-releases-open-source-gpu-kernel-modules/) for more information.
  
-+- Software that uses the `crypt` password hashing API is now using the implementation provided by [`libxcrypt`](https://github.com/besser82/libxcrypt) instead of glibc's, which enables support for more secure algorithms.
-+  - Support for algorithms that `libxcrypt` [does not consider strong](https://github.com/besser82/libxcrypt/blob/v4.4.28/lib/hashes.conf#L41) are **deprecated** as of this release, and will be removed in NixOS 23.05.
-+  - This includes system login passwords. Given this, we **strongly encourage** all users to update their system passwords, as you will be unable to login if password hashes are not migrated by the time their support is removed.
-+    - When using `users.users.<name>.hashedPassword` to configure user passwords, run `mkpasswd`, and use the yescrypt hash that is provided as the new value.
-+    - On the other hand, for interactively configured user passwords, simply re-set the passwords for all users with `passwd`.
-+    - This release introduces warnings for the use of deprecated hash algorithms for both methods of configuring passwords. To make sure you migrated correctly, run `nixos-rebuild switch`.
++- `aarch64-linux` is now included in the `nixos-22.11` and `nixos-22.11-small` channels. This means that `x86_64-linux` and `aarch64-linux` will recieve updates at the same time.
 +
- - GNOME has been upgraded to version 43. Please take a look at their [Release Notes](https://release.gnome.org/43/) for details.
++- `aarch64-linux` ISOs are now available on the [downloads page](https://nixos.org/download.html).
++
+ ## Internal changes {#sec-release-22.11-internal}
  
- - KDE Plasma has been upgraded from v5.24 to v5.26. Please see the release notes for [v5.25](https://kde.org/announcements/plasma/5/5.25.0/) and [v5.26](https://kde.org/announcements/plasma/5/5.26.0/) for more details on the included changes.
+ - Improved performances of `lib.closePropagation` which was previously quadratic. This is used in e.g. `ghcWithPackages`. Please see backward incompatibilities notes below.
