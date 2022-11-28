@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
-Date: Mon, 28 Nov 2022 11:21:02 +0000
-Message-ID: <202526.c1328913132@nixpkgs.nixlore.dev>
+Date: Mon, 28 Nov 2022 11:21:21 +0000
+Message-ID: <202526.c1328913625@nixpkgs.nixlore.dev>
 In-Reply-To: <202526@nixpkgs.nixlore.dev>
 References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#issuecomment-1328913132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#issuecomment-1328913625
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another one: https://www.phoronix.com/news/openSUSE-Tumbleweed-x86-64-v2
+Also, looks like we're still not actually setting `-march` with this, which we probably should do.
