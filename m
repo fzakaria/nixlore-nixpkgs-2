@@ -1,44 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python310Packages.flake8: 5.0.4 -> 6.0.0
-Date: Mon, 28 Nov 2022 00:31:53 +0000
-Message-ID: <203378.patch.9b35a4140893@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python310Packages.pytest-flake8: mark broken
+Date: Mon, 28 Nov 2022 00:31:54 +0000
+Message-ID: <203378.patch.5245f47cdb15@nixpkgs.nixlore.dev>
 In-Reply-To: <203378@nixpkgs.nixlore.dev>
 References: <203378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203378/commits/9b35a4140893585cce07e0dcc1c6e7f2cc242de2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203378/commits/5245f47cdb1512235c001e094a3bf5131db7941d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PyCQA/flake8/blob/main/docs/source/release-notes/6.0.0.rst
+It is incompatible with flake8 6.0.0 and currently unmaintained:
+https://github.com/tholo/pytest-flake8/issues/91
 ---
- pkgs/development/python-modules/flake8/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pytest-flake8/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
-index d2827d7f2194..1ce4b7f310e9 100644
---- a/pkgs/development/python-modules/flake8/default.nix
-+++ b/pkgs/development/python-modules/flake8/default.nix
-@@ -12,9 +12,9 @@
- 
- buildPythonPackage rec {
-   pname = "flake8";
--  version = "5.0.4";
-+  version = "6.0.0";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
- 
-   format = "setuptools";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = "flake8";
-     rev = version;
--    hash = "sha256-Os8HIoM07/iOBMm+0WxdQj32pJJOJ8mkh+yLHpqkLXg=";
-+    hash = "sha256-dN9LlLpQ/ZoVIFrAQ1NxMvsHqWsgdJVLUIAFwkheEL4=";
+diff --git a/pkgs/development/python-modules/pytest-flake8/default.nix b/pkgs/development/python-modules/pytest-flake8/default.nix
+index d6da25139893..241678142865 100644
+--- a/pkgs/development/python-modules/pytest-flake8/default.nix
++++ b/pkgs/development/python-modules/pytest-flake8/default.nix
+@@ -42,5 +42,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/tholo/pytest-flake8";
+     maintainers = with lib.maintainers; [ jluttine ];
+     license = lib.licenses.bsd2;
++    broken = lib.versionAtLeast flake8.version "6.0.0";
    };
- 
-   propagatedBuildInputs = [
+ }
