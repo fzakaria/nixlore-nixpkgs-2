@@ -1,26 +1,27 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Mon, 28 Nov 2022 04:21:08 +0000
-Message-ID: <201859.c1328520336@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Date: Mon, 28 Nov 2022 04:22:49 +0000
+Message-ID: <201859.rc1033115273@nixpkgs.nixlore.dev>
+In-Reply-To: <201859.rc1033045517@nixpkgs.nixlore.dev>
+References: <201859@nixpkgs.nixlore.dev> <201859.rc1033045517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1328520336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#discussion_r1033115273
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made the following changes:
+> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+> @@ -335,8 +335,9 @@ in with passthru; stdenv.mkDerivation ({
+> [...]
+>        maintainers = with lib.maintainers; [ fridh ];
+> -      # Higher priority than Python 3.x so that `/bin/python` points to `/bin/python2`
+> -      # in case both 2 and 3 are installed.
+> -      priority = -100;
+> +      knownVulnerabilities = [
+> +        "CVE-2020-26116" # CVSS 7.2
+> +        "CVE-2020-27619" # CVSS 9.8
+> +      ];
 
-a) Split off gimp conditional removal of python2 dep into #203395
-b) Change the `knownVulnerabilities` text to an EOL reason with more information. (This has been done before; `rg knownVulnerabilities -A 3 | rg -i "(eol|end|life|support)" -C 3` on this repo show several instances) 
-
-So leaving this merge request open as per @vcunat suggestion (https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1324701903):
-
-> Keep creating individual pull requests that free packages of (transitive) python2 dependency, filed against master or staging as appropriate and not waiting for python2 marking. And keep one meta-issue/PR like this one. At some point we should get good enough to really merge marking python2 as insecure (soon, I'd hope).
-
-And @K900 ( https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1328324449 ):
-
-> I think we should deprecate it instead of trying to provide any level of life support. We won't be able to keep up properly anyway. If resholve is the final big blocker, then we can keep it as an implementation detail of resholve.
+Changed the content as per comment on https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1328520336 and other opinions/suggestions that have come up in the thread.
