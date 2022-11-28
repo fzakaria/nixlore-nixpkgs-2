@@ -1,129 +1,37 @@
-From: "Thomas Hugel" <thomas.hugel.enseignement@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/90] morpheus-graphql not broken
-Date: Mon, 28 Nov 2022 19:48:52 +0000
-Message-ID: <203499.patch.ca95f9cdd1fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/90] hpack: work around test suite choking on CRLF
+Date: Mon, 28 Nov 2022 19:48:53 +0000
+Message-ID: <203499.patch.86aa694b5812@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/ca95f9cdd1fb90df6c0076ba524674e67beee647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/86aa694b5812368ac71a3bf43f026696d79b0e05
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-hackage2nix/broken.yaml              |  2 +-
- .../configuration-hackage2nix/transitive-broken.yaml   |  8 --------
- pkgs/development/haskell-modules/hackage-packages.nix  | 10 +---------
- 3 files changed, 2 insertions(+), 18 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 89a0bdf77fa1..9bb106161106 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3356,7 +3356,7 @@ broken-packages:
-   - morfette
-   - morfeusz
-   - morloc
--  - morpheus-graphql-core
-+  - morpheus-graphql-cli
-   - morphisms-functors
-   - morphisms-objects
-   - morte
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index 64bfa3ad8721..7a685213aaa7 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -2715,14 +2715,6 @@ dont-distribute-packages:
-  - morley-client
-  - morley-prelude
-  - morley-upgradeable
-- - morpheus-graphql
-- - morpheus-graphql-app
-- - morpheus-graphql-cli
-- - morpheus-graphql-client
-- - morpheus-graphql-code-gen
-- - morpheus-graphql-code-gen-utils
-- - morpheus-graphql-server
-- - morpheus-graphql-subscriptions
-  - morphisms-functors-inventory
-  - mortred
-  - motor-diagrams
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f222d7c8dc58..bec251a0ba11 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -193160,7 +193160,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 9d8515613029..40ba9a84b6a6 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1050,6 +1050,14 @@ self: super: {
+   # dontCheck: use of non-standard strptime "%s" which musl doesn't support; only used in test
+   unix-time = if pkgs.stdenv.hostPlatform.isMusl then dontCheck super.unix-time else super.unix-time;
  
-   "morpheus-graphql-app" = callPackage
-@@ -193188,7 +193187,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL App";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "morpheus-graphql-cli" = callPackage
-@@ -193211,6 +193209,7 @@ self: {
-        license = lib.licenses.bsd3;
-        hydraPlatforms = lib.platforms.none;
-        mainProgram = "morpheus";
-+       broken = true;
-      }) {};
- 
-   "morpheus-graphql-client" = callPackage
-@@ -193242,7 +193241,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL Client";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "morpheus-graphql-code-gen" = callPackage
-@@ -193273,7 +193271,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL CLI";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "morpheus";
-      }) {};
- 
-@@ -193292,7 +193289,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL CLI";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "morpheus-graphql-core" = callPackage
-@@ -193319,8 +193315,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL Core";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "morpheus-graphql-server" = callPackage
-@@ -193348,7 +193342,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "morpheus-graphql-subscriptions" = callPackage
-@@ -193367,7 +193360,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL Subscriptions";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "morpheus-graphql-tests" = callPackage
++  # Workaround for https://github.com/sol/hpack/issues/528
++  # The hpack test suite can't deal with the CRLF line endings hackage revisions insert
++  hpack = overrideCabal (drv: {
++    postPatch = drv.postPatch or "" + ''
++      "${lib.getBin pkgs.buildPackages.dos2unix}/bin/dos2unix" *.cabal
++    '';
++  }) super.hpack;
++
+   # hslua has tests that appear to break when using musl.
+   # https://github.com/hslua/hslua/issues/106
+   # Note that hslua is currently version 1.3.  However, in the latest version
