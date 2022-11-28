@@ -1,15 +1,27 @@
-From: "jackgerrits" <jackgerrits@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vowpal-wabbit: 9.0.1 -> 9.6.0
-Date: Mon, 28 Nov 2022 03:07:15 +0000
-Message-ID: <200407.c1328471684@nixpkgs.nixlore.dev>
-In-Reply-To: <200407@nixpkgs.nixlore.dev>
-References: <200407@nixpkgs.nixlore.dev>
+Date: Mon, 28 Nov 2022 03:15:54 +0000
+Message-ID: <200407.rc1033086814@nixpkgs.nixlore.dev>
+In-Reply-To: <200407.patch.9f1fff37bf50@nixpkgs.nixlore.dev>
+References: <200407@nixpkgs.nixlore.dev> <200407.patch.9f1fff37bf50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200407#issuecomment-1328471684
-X-GitHub-Login: jackgerrits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200407#discussion_r1033086814
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 Thanks for pointing that out, should be fixed now
+> diff --git a/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix b/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix
+> @@ -1,42 +1,42 @@
+> [...]
+> -    sha256 = "sha256-ZUurY2bmTKKIW4GR4oiIpLxb6DSRUNJI/EyNSOu9D9c=";
+> +    sha256 = "sha256-iSsxpeTRZjIhZaYBeoKLHl9j1aBIXWjONmAInmKvU/I=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/VowpalWabbit/vowpal_wabbit/commit/0cb410dfc885ca1ecafd1f8a962b481574fb3b82.patch";
+> +      sha256 = "798246d976932a6e278d071fdff0bff57ba994a3aef58926bbf4e0bf6fa09690";
+
+How did you get this hash? Ofborg says there is hash mismatch: https://github.com/NixOS/nixpkgs/pull/200407/checks?check_run_id=9735436805
