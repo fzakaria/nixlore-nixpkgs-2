@@ -1,27 +1,29 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocwmma: init at 0.8-5.3.3
-Date: Mon, 28 Nov 2022 11:09:40 +0000
-Message-ID: <202685.rc1033410624@nixpkgs.nixlore.dev>
-In-Reply-To: <202685.rc1033006244@nixpkgs.nixlore.dev>
-References: <202685@nixpkgs.nixlore.dev> <202685.rc1033006244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocsolver: init at (WIP)
+Date: Mon, 28 Nov 2022 11:14:00 +0000
+Message-ID: <202705.rc1033414668@nixpkgs.nixlore.dev>
+In-Reply-To: <202705.rc1033005773@nixpkgs.nixlore.dev>
+References: <202705@nixpkgs.nixlore.dev> <202705.rc1033005773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202685#discussion_r1033410624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202705#discussion_r1033414668
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rocwmma/default.nix b/pkgs/development/libraries/rocwmma/default.nix
-> @@ -0,0 +1,157 @@
+> diff --git a/pkgs/development/libraries/rocsolver/default.nix b/pkgs/development/libraries/rocsolver/default.nix
+> @@ -0,0 +1,104 @@
 > [...]
-> +, texlive ? null
-> +, doxygen ? null
-> +, sphinx ? null
-> +, python3Packages ? null
-> +, buildTests ? false
-> +, buildSamples ? false
-> +, buildDocs ? false
-> +, gpuTargets ? null # gpuTargets = [ "gfx908:xnack-" "gfx90a:xnack-" "gfx90a:xnack+" ... ]
+> +assert buildTests -> gtest != null;
+> +assert buildBenchmarks -> gbenchmark != null;
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "rocsolver";
+> +  repoVersion = "3.19.0";
+> +  rocmVersion = "5.3.3";
+> +  version = "${finalAttrs.repoVersion}-${finalAttrs.rocmVersion}";
 
-There is no discernible difference, so it should be fine.
+I see what you mean, but again, compatibility cannot be guaranteed if we do that.
+``miopen`` may depend on ``2.45.0`` of ``rocblas``, but may not work with ``2.44.0``, despite them both being the same rocm version.
+It's that sort of issue.
