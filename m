@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "JonathanLorimer" <JonathanLorimer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmmp: 1.4.4 -> 2.1.2
-Date: Mon, 28 Nov 2022 12:46:06 +0000
-Message-ID: <200723.c1329023055@nixpkgs.nixlore.dev>
-In-Reply-To: <200723@nixpkgs.nixlore.dev>
-References: <200723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] services.postgresql: Allow configuration of user roles in ensureUser
+Date: Mon, 28 Nov 2022 14:37:52 +0000
+Message-ID: <200724.rc1033624902@nixpkgs.nixlore.dev>
+In-Reply-To: <200724.rc1032917259@nixpkgs.nixlore.dev>
+References: <200724@nixpkgs.nixlore.dev> <200724.rc1032917259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200723#issuecomment-1329023055
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200724#discussion_r1033624902
+X-GitHub-Login: JonathanLorimer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
+> @@ -130,8 +130,95 @@ let
+> [...]
+> +            "rolcreatedb,"
+> +            "rolcanlogin,"
+> +            "rolreplication,"
+> +            "rolbypassrls"
+> +          "FROM pg_roles"
+> +          "WHERE rolname = '${user}'"
+> +          ") row;"
+> +        ];
+
+Because commands passed to psql via the `-c` command need to be on a single line I am pretty sure.
