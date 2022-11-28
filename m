@@ -1,69 +1,31 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <m.baerenz@sonnen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/90] haskellPackages.type-errors: apply upstream patch for 9.2
-Date: Mon, 28 Nov 2022 19:49:24 +0000
-Message-ID: <203499.patch.cf5b20d85615@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/90] haskell: Fix typo
+Date: Mon, 28 Nov 2022 19:49:25 +0000
+Message-ID: <203499.patch.dafc32198bbc@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/cf5b20d8561508920d9cc70da1767bd2f7a848d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/dafc32198bbce87e1a9181ab95053adf67b7012f
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ pkgs/development/haskell-modules/HACKING.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0212fd97e30b..849f88a1e019 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -60,6 +60,46 @@ self: super: {
-   ghc-datasize = disableLibraryProfiling super.ghc-datasize;
-   ghc-vis = disableLibraryProfiling super.ghc-vis;
+diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
+index 752f1ba4943c..12afee84b156 100644
+--- a/pkgs/development/haskell-modules/HACKING.md
++++ b/pkgs/development/haskell-modules/HACKING.md
+@@ -71,7 +71,7 @@ $ ./maintainers/scripts/haskell/hydra-report.hs get-report
+ $ ./maintainers/scripts/haskell/hydra-report.hs ping-maintainers
+ ```
  
-+  # Patch for GHC 9.2 and jailbreak for doctest
-+  # https://github.com/isovector/type-errors/pull/5#issuecomment-1325866252
-+  # https://github.com/isovector/type-errors/issues/6
-+  type-errors = assert super.type-errors.version == "0.2.0.0"; overrideCabal (drv: {
-+    jailbreak = true;
-+
-+    # Allow picking patches from the repository that don't apply on the revisions
-+    revision = null;
-+    editedCabalFile = null;
-+
-+    patches = drv.patches or [] ++ [
-+      # Recreate a bunch of changes that would otherwise be done by revisions
-+      (fetchpatch {
-+        name = "haskell-type-errors-bounds-update-1.patch";
-+        url = "https://github.com/isovector/type-errors/commit/5717d158cf6652364ae1729c06b9a0d4bbb55abb.patch";
-+        sha256 = "040mcyz1bibq682wpanynwfffh923m6g13728v204ygsbvgaqswy";
-+        excludes = [ "**.yaml*" ];
-+      })
-+      (fetchpatch {
-+        name = "haskell-type-errors-bounds-update-2.patch";
-+        url = "https://github.com/isovector/type-errors/commit/f15ed756d85aaa42df73de49eba4b47b877f4d0d.patch";
-+        sha256 = "0mpwpk65agzfnisnwhf818gjxahyhbglhmfkb5cdz5qnqn8x7qqx";
-+        excludes = [ "**.yaml" ];
-+      })
-+      (fetchpatch {
-+        name = "haskell-type-errors-bounds-update-3.patch";
-+        url = "https://github.com/isovector/type-errors/commit/c73bd09eb7d1a7a6b5c61bd640c983496d0a9f83.patch";
-+        sha256 = "0g76ihkgip3f0lkg7pdcd12sb8v48fhrwxg4vxhiq2zaphzk7p65";
-+        excludes = [ "**.yaml" ];
-+      })
-+      # Finally, apply unreleased change adding support for 9.2
-+      (fetchpatch {
-+        name = "haskell-type-errors-ghc-9.2.patch";
-+        url = "https://github.com/isovector/type-errors/commit/ceb6088a1a59d65f72915e8afd534993bb827d96.patch";
-+        sha256 = "0vzwfrh5pl3yz6ng499h7w3ff2xb8qsipl8p3xa2mz38w1brb9gz";
-+      })
-+    ];
-+    # jailbreak = true;
-+  }) super.type-errors;
-+
-   # Patch providing GHC9 compat, can be removed once the following gets released:
-   # > https://github.com/adinapoli/snaplet-purescript/pull/25
-   snaplet-purescript = appendPatch (fetchpatch {
+-The `hyda-report.hs ping-maintainers` command generates a Markdown document
++The `hydra-report.hs ping-maintainers` command generates a Markdown document
+ that you can paste in a GitHub comment on the PR opened above.  This
+ comment describes which Haskell packages are now failing to build.  It also
+ pings the maintainers so that they know to fix up their packages.
