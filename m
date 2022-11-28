@@ -1,63 +1,81 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] python3Packages.backports-entry-points-selectable: 1.1.1 -> 1.2.0
-Date: Mon, 28 Nov 2022 01:42:36 +0000
-Message-ID: <203385.patch.f9d1ea261f27@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] python3Packages.backports_ssl_match_hostname: drop
+Date: Mon, 28 Nov 2022 01:42:37 +0000
+Message-ID: <203385.patch.243defc46a1f@nixpkgs.nixlore.dev>
 In-Reply-To: <203385@nixpkgs.nixlore.dev>
 References: <203385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385/commits/f9d1ea261f276f956003cd29d59c7fe3781086c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385/commits/243defc46a1fa7c5e908867b2e2a6638839a8f2e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jaraco/backports.entry_points_selectable/blob/v1.2.0/CHANGES.rst
+Backport from one EOL release to another.
 ---
- .../default.nix                               | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ .../virtualization/docker/compose_1.nix        |  4 ++--
+ .../backports_ssl_match_hostname/default.nix   | 18 ------------------
+ pkgs/top-level/python-packages.nix             |  2 --
+ 3 files changed, 2 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/backports_ssl_match_hostname/default.nix
 
-diff --git a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
-index 84618e8da1d8..9ff04e0e5038 100644
---- a/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
-+++ b/pkgs/development/python-modules/backports-entry-points-selectable/default.nix
-@@ -1,16 +1,27 @@
--{ lib, buildPythonPackage, fetchPypi, pythonOlder, setuptools-scm, importlib-metadata }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, setuptools-scm
-+, importlib-metadata
-+}:
+diff --git a/pkgs/applications/virtualization/docker/compose_1.nix b/pkgs/applications/virtualization/docker/compose_1.nix
+index 1299d6f69ec7..425363e2b73b 100644
+--- a/pkgs/applications/virtualization/docker/compose_1.nix
++++ b/pkgs/applications/virtualization/docker/compose_1.nix
+@@ -1,7 +1,7 @@
+ { lib, buildPythonApplication, fetchPypi, pythonOlder
+ , installShellFiles
+ , mock, pytest, nose
+-, pyyaml, backports_ssl_match_hostname, colorama, docopt
++, pyyaml, colorama, docopt
+ , dockerpty, docker, jsonschema, requests
+ , six, texttable, websocket-client, cached-property
+ , enum34, functools32, paramiko, distro, python-dotenv
+@@ -24,7 +24,7 @@ buildPythonApplication rec {
+     pyyaml colorama dockerpty docker
+     jsonschema requests six texttable websocket-client
+     docopt cached-property paramiko distro python-dotenv
+-  ] ++ lib.optional (pythonOlder "3.7") backports_ssl_match_hostname
++  ]
+   ++ lib.optional (pythonOlder "3.4") enum34
+   ++ lib.optional (pythonOlder "3.2") functools32;
  
- buildPythonPackage rec {
-   pname = "backports-entry-points-selectable";
--  version = "1.1.1";
-+  version = "1.2.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
+diff --git a/pkgs/development/python-modules/backports_ssl_match_hostname/default.nix b/pkgs/development/python-modules/backports_ssl_match_hostname/default.nix
+deleted file mode 100644
+index a7403e16123a..000000000000
+--- a/pkgs/development/python-modules/backports_ssl_match_hostname/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonAtLeast }:
+-
+-buildPythonPackage rec {
+-  pname = "backports.ssl_match_hostname";
+-  version = "3.7.0.1";
+-  disabled = pythonAtLeast "3.7";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "bb82e60f9fbf4c080eabd957c39f0641f0fc247d9a16e31e26d594d8f42b9fd2";
+-  };
+-
+-  meta = with lib; {
+-    description = "The Secure Sockets layer is only actually *secure*";
+-    homepage = "https://bitbucket.org/brandon/backports.ssl_match_hostname";
+-    license = licenses.psfl;
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c195b70de664..454b83aa1a94 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1110,8 +1110,6 @@ self: super: with self; {
  
-   src = fetchPypi {
-     pname = "backports.entry_points_selectable";
-     inherit version;
--    sha256 = "914b21a479fde881635f7af5adc7f6e38d6b274be32269070c53b698c60d5386";
-+    hash = "sha256-Rwb1kXllfKfB0yWlQ+4TcPj0YzH0MrysYvqyQv3wr6U=";
-   };
+   backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which { };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
+-  backports_ssl_match_hostname = callPackage ../development/python-modules/backports_ssl_match_hostname { };
+-
+   backports_tempfile = callPackage ../development/python-modules/backports_tempfile { };
  
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-     importlib-metadata
-@@ -24,6 +35,7 @@ buildPythonPackage rec {
-   pythonNamespaces = [ "backports" ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/jaraco/backports.entry_points_selectable/blob/v${version}/CHANGES.rst";
-     description = "Compatibility shim providing selectable entry points for older implementations";
-     homepage = "https://github.com/jaraco/backports.entry_points_selectable";
-     license = licenses.mit;
+   backports_unittest-mock = callPackage ../development/python-modules/backports_unittest-mock { };
