@@ -1,85 +1,35 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python310Packages.pylint: 2.14.5 -> 2.15.5
-Date: Mon, 28 Nov 2022 09:28:46 +0000
-Message-ID: <203426.patch.895272669699@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] z3, python310Packages.deal-solver: pass python dependencies
+Date: Mon, 28 Nov 2022 09:28:47 +0000
+Message-ID: <203426.patch.cb56c35264c6@nixpkgs.nixlore.dev>
 In-Reply-To: <203426@nixpkgs.nixlore.dev>
 References: <203426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/89527266969961de64df67d372afbed07a03c816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/cb56c35264c62906b11718b31fa18446e3d2da76
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Z3 Python bindings import pkg_resources, which comes from setuptools.
+deal-solver used to pick this up from astroid, but the latest version of
+astroid removed this. Instead, let's pass this dependency explicitly
+from the Z3 derivation.
 ---
- .../python-modules/pylint/default.nix         | 24 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/deal-solver/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 3bc20493dd64..6c98fdf83a16 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -2,6 +2,7 @@
- , lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , pythonOlder
- , installShellFiles
- , astroid
-@@ -9,6 +10,8 @@
- , isort
- , mccabe
- , platformdirs
-+, requests
-+, setuptools
- , tomli
- , tomlkit
- , typing-extensions
-@@ -20,8 +23,8 @@
- 
- buildPythonPackage rec {
-   pname = "pylint";
--  version = "2.14.5";
--  format = "setuptools";
-+  version = "2.15.5";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7.2";
- 
-@@ -29,11 +32,25 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-JTFGplqIA6WavwzKOkrm1rHBKNRrplBPvAdEkb/fTlI=";
-+    hash = "sha256-dchzwMaUhHB1TqcaMZO9tCZ4KA5I1T+tdkGOxikm5AY=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-dummy-plugin-tests.patch";
-+      url = "https://github.com/PyCQA/pylint/commit/e75089bae209d1b9ca72903c0d65530b02f67fdf.patch";
-+      hash = "sha256-4ErlCMLTI5xIu1dCvcJsvo03dwcgLLbFFQ5M7DFdL3o=";
-+    })
-+    (fetchpatch {
-+      name = "fix-pythonpath-tests.patch";
-+      url = "https://github.com/PyCQA/pylint/commit/6725f761f2ac7a853e315790b496a2eb4d926694.patch";
-+      hash = "sha256-Xaeub7uUaC07BBuusA6+neGiXFWWfVNBkGXmYJe7ot4=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     installShellFiles
-+    setuptools
-   ];
- 
+diff --git a/pkgs/development/python-modules/deal-solver/default.nix b/pkgs/development/python-modules/deal-solver/default.nix
+index f762ec0ca0ec..c7241d50146f 100644
+--- a/pkgs/development/python-modules/deal-solver/default.nix
++++ b/pkgs/development/python-modules/deal-solver/default.nix
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
    propagatedBuildInputs = [
-@@ -61,6 +78,7 @@ buildPythonPackage rec {
-     pytest-timeout
-     pytest-xdist
-     pytestCheckHook
-+    requests
-     typing-extensions
-   ];
+     z3
+     astroid
+-  ];
++  ] ++ z3.requiredPythonModules;
  
+   checkInputs = [
+     pytestCheckHook
