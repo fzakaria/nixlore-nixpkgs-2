@@ -1,58 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python310Packages.desktop-notifier: add changelog to meta
-Date: Mon, 28 Nov 2022 21:50:48 +0000
-Message-ID: <203517.patch.1277893890d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python310Packages.duckdb-engine: 0.6.4 -> 0.6.5
+Date: Mon, 28 Nov 2022 21:50:49 +0000
+Message-ID: <203517.patch.480f2abcccef@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/1277893890d47a394bc0129cfa9cb10d0d1efbef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/480f2abcccefd2ed959bcab8fea2d96a832c5ea8
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update disabled
 ---
- .../python-modules/desktop-notifier/default.nix     | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/duckdb-engine/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
-index ecd204bd1b78..840fbda9231b 100644
---- a/pkgs/development/python-modules/desktop-notifier/default.nix
-+++ b/pkgs/development/python-modules/desktop-notifier/default.nix
-@@ -13,13 +13,14 @@ buildPythonPackage rec {
-   pname = "desktop-notifier";
-   version = "3.4.2";
-   format = "pyproject";
--  disabled = pythonOlder "3.6";
-+
-+  disabled = pythonOlder "3.7";
+diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
+index afe9b98d0745..db38ac4c2978 100644
+--- a/pkgs/development/python-modules/duckdb-engine/default.nix
++++ b/pkgs/development/python-modules/duckdb-engine/default.nix
+@@ -13,7 +13,7 @@
  
+ buildPythonPackage rec {
+   pname = "duckdb-engine";
+-  version = "0.6.4";
++  version = "0.6.5";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -21,8 +21,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "SamSchott";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-OujBpq3SBDKw9Jgb9MD200Rp0fD0OJRw90flxS22I2s=";
-+    hash = "sha256-OujBpq3SBDKw9Jgb9MD200Rp0fD0OJRw90flxS22I2s=";
+     repo = "duckdb_engine";
+     owner = "Mause";
+-    rev = "v${version}";
+-    hash = "sha256-7PfrI4bNz0XtBa/cb8T43j06BJ3B2S5zIyBZsEusyXc=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-DLm/8bye8p2fhs36CW5PQAxm3uhJq1L+DT1Zn2uJhqE=";
    };
  
    nativeBuildInputs = [
-@@ -36,11 +37,15 @@ buildPythonPackage rec {
- 
-   # no tests available, do the imports check instead
-   doCheck = false;
--  pythonImportsCheck = [ "desktop_notifier" ];
-+
-+  pythonImportsCheck = [
-+    "desktop_notifier"
-+  ];
- 
-   meta = with lib; {
-+    description = "Python library for cross-platform desktop notifications";
-     homepage = "https://github.com/samschott/desktop-notifier";
--    description = "A Python library for cross-platform desktop notifications";
-+    changelog = "https://github.com/samschott/desktop-notifier/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ sfrijters ];
-     platforms = platforms.linux;
