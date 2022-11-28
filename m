@@ -1,32 +1,23 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.posix_ipc: update meta
-Date: Mon, 28 Nov 2022 03:44:55 +0000
-Message-ID: <203392.patch.7360fc09038d@nixpkgs.nixlore.dev>
-In-Reply-To: <203392@nixpkgs.nixlore.dev>
-References: <203392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xournalpp: 1.1.2 -> 1.1.3
+Date: Mon, 28 Nov 2022 03:46:04 +0000
+Message-ID: <203336.r1195162316@nixpkgs.nixlore.dev>
+In-Reply-To: <203336@nixpkgs.nixlore.dev>
+References: <203336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203392/commits/7360fc09038d14038b483719e153cb6f846080e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203336#pullrequestreview-1195162316
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/posix_ipc/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/posix_ipc/default.nix b/pkgs/development/python-modules/posix_ipc/default.nix
-index ced7dd8482f4..9506e4fca4fc 100644
---- a/pkgs/development/python-modules/posix_ipc/default.nix
-+++ b/pkgs/development/python-modules/posix_ipc/default.nix
-@@ -20,7 +20,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "POSIX IPC primitives (semaphores, shared memory and message queues)";
-+    homepage = "https://github.com/osvenskan/posix_ipc";
-     license = licenses.bsd3;
--    homepage = "http://semanchuk.com/philip/posix_ipc/";
-+    maintainers = with maintainers; [ ];
-   };
- }
+Result of `nixpkgs-review pr 203336` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- xournalpp
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
