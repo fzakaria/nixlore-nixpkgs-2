@@ -1,156 +1,63 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] media-types: init at 10.1.0
-Date: Mon, 28 Nov 2022 10:12:14 +0000
-Message-ID: <203433.patch.6e954eab88ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests: add nginx-media-types test
+Date: Mon, 28 Nov 2022 10:12:15 +0000
+Message-ID: <203433.patch.402e0aef7046@nixpkgs.nixlore.dev>
 In-Reply-To: <203433@nixpkgs.nixlore.dev>
 References: <203433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433/commits/6e954eab88ff5d74badc12f5b2917b32f5bcff32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433/commits/402e0aef7046a8321f918a15f0674c424edb5969
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/media-types/default.nix | 117 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |   2 +
- 2 files changed, 119 insertions(+)
- create mode 100644 pkgs/data/misc/media-types/default.nix
+ nixos/tests/all-tests.nix         |  1 +
+ nixos/tests/nginx-media-types.nix | 25 +++++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 nixos/tests/nginx-media-types.nix
 
-diff --git a/pkgs/data/misc/media-types/default.nix b/pkgs/data/misc/media-types/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e2d1748454e3..4bcf8a84e2c2 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -572,6 +572,7 @@ in {
+   nginx-etag = handleTest ./nginx-etag.nix {};
+   nginx-globalredirect = handleTest ./nginx-globalredirect.nix {};
+   nginx-http3 = handleTest ./nginx-http3.nix {};
++  nginx-media-types = handleTest ./nginx-media-types.nix {};
+   nginx-modsecurity = handleTest ./nginx-modsecurity.nix {};
+   nginx-njs = handleTest ./nginx-njs.nix {};
+   nginx-proxyprotocol = handleTest ./nginx-proxyprotocol {};
+diff --git a/nixos/tests/nginx-media-types.nix b/nixos/tests/nginx-media-types.nix
 new file mode 100644
-index 000000000000..c0e779e3e788
+index 000000000000..6a693ba2f5b2
 --- /dev/null
-+++ b/pkgs/data/misc/media-types/default.nix
-@@ -0,0 +1,117 @@
-+{ lib, stdenv, fetchFromGitLab, nixosTests }:
++++ b/nixos/tests/nginx-media-types.nix
+@@ -0,0 +1,25 @@
++import ./make-test-python.nix ({lib, pkgs, ...}:
++{
++  name = "nginx-media-types";
++  meta.maintainers = with pkgs.lib.maintainers; [ izorkin ];
 +
-+stdenv.mkDerivation rec {
-+  pname = "media-types";
-+  version = "10.1.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "salsa.debian.org";
-+    owner = "debian";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-vLQHjHrYShEBf4Py0vjpugbfY8HHnIIrmnxIDjHu5g8=";
++  nodes = {
++    machine = { pkgs, ... }: {
++      services.nginx = {
++        enable = true;
++        defaultMimeTypes = "${pkgs.media-types}/etc/nginx/mime.types";
++      };
++    };
 +  };
 +
-+  outputs = [ "out" "doc" ];
++  testScript = ''
++    machine.start()
 +
-+  installPhase = ''
-+    # Replace tabs symbols
-+    substituteInPlace ./mime.types \
-+      --replace "					" "  " \
-+      --replace "				" "  " \
-+      --replace "			" "  " \
-+      --replace "		" "  " \
-+      --replace "	" "  " \
++    machine.wait_for_unit("nginx")
 +
-+    # Compatibility mode
-+    # See here for more information:
-+    # https://trac.nginx.org/nginx/ticket/1407
-+    substituteInPlace mime.types \
-+      --replace "text/javascript  es js mjs" "application/javascript  es js mjs" \
-+      --replace "application/xml  xml" "text/xml  xml"
++    # Checking for duplicate media.types
++    machine.fail("journalctl --unit nginx --grep 'duplicate extension'")
 +
-+    # Replace mime-type with recommended ones.
-+    substituteInPlace mime.types \
-+      --replace "application/x-rss+xml  rss" "application/rss+xml  rss" \
-+      --replace "image/vnd.microsoft.icon  ico" "image/x-icon  ico"
-+
-+    # Add missing mime-types and extensions
-+    # Some of these mime-types are present only in the nginx package
-+    substituteInPlace mime.types \
-+      --replace "application/java-archive  jar" "application/java-archive  jar war ear" \
-+      --replace "application/octet-stream    bin deploy msu msp" "application/octet-stream    bin deploy img msu msp" \
-+      --replace "audio/aac  adts aac ass" "audio/aac  adts aac" \
-+      --replace "text/plain  txt text pot brf srt" "text/plain  txt text pot brf less"
-+    echo "application/x-cocoa  cco" >> ./mime.types
-+    echo "application/x-java-archive-diff  jardiff" >> ./mime.types
-+    echo "application/x-makeself  run" >> ./mime.types
-+    echo "application/x-ssa  ass ssa" >> ./mime.types
-+    echo "application/x-subrip  srt" >> ./mime.types
-+    echo "application/x-web-app-manifest+json  webapp" >> ./mime.types
-+    echo "audio/midi  midi kar" >> ./mime.types
-+    echo "text/vnd.rim.location.xloc  xloc" >> ./mime.types
-+    echo "video/mp2t  bdmv clpi cpi m2t m2ts mpl mpls" >> ./mime.types
-+
-+    # Generate nginx mime-types
-+    echo "types {" > ./nginx-mime.types
-+    cat mime.types | sed -e '/^#.*/d' -e '/^$/d' -e 's/.*/\ \ &;/' -ne '/[^[:space:]][[:space:]]\{1,\}[^[:space:]]/p' >> ./nginx-mime.types
-+    echo "}" >> ./nginx-mime.types
-+
-+    # Remove duplicate mime-types extensions
-+    substituteInPlace ./nginx-mime.types \
-+      --replace "application/x-maker  frm maker frame fm fb book fbdoc;" \
-+                "application/x-maker  maker frame fb book fbdoc;" \
-+      --replace "application/x-qgis  qgs shp shx;" \
-+                "application/x-qgis  qgs;" \
-+      --replace "application/x-scilab  sci sce;" \
-+                "application/x-scilab  sci;" \
-+      --replace "audio/AMR  amr AMR;" \
-+                "audio/AMR  amr;" \
-+      --replace "audio/AMR-WB  awb AWB;" \
-+                "audio/AMR-WB  awb;" \
-+      --replace "audio/EVRC-QCP  qcp QCP;" \
-+                "audio/EVRC-QCP  qcp;" \
-+      --replace "chemical/x-mdl-sdfile  sd sdf;" \
-+                "chemical/x-mdl-sdfile  sd;" \
-+      --replace "chemical/x-mopac-input  mop mopcrt mpc zmt;" \
-+                "chemical/x-mopac-input  mop mopcrt zmt;" \
-+      --replace "chemical/x-ncbi-asn1-binary  val aso;" \
-+                "chemical/x-ncbi-asn1-binary  val;"\
-+      --replace "image/j2c  j2c J2C j2k J2K;" \
-+                "image/j2c  j2c j2k;" \
-+      --replace "image/vnd.globalgraphics.pgb  PGB pgb;" \
-+                "image/vnd.globalgraphics.pgb  pgb;" \
-+      --replace "text/x-tcl  tcl tk;" \
-+                "text/x-tcl  tk;"
-+
-+    sed -i ./nginx-mime.types \
-+      -e '/application\/mac-compactpro  .*/d' \
-+      -e '/audio\/x-gsm  .*/d' \
-+      -e '/chemical\/x-chemdraw  .*/d' \
-+      -e '/chemical\/x-cif  .*/d' \
-+      -e '/chemical\/x-cml  .*/d' \
-+      -e '/chemical\/x-ncbi-asn1-spec  .*/d' \
-+      -e '/chemical\/x-pdb  .*/d' \
-+      -e '/image\/x-jg  .*/d' \
-+      -e '/text\/x-csh  .*/d' \
-+      -e '/text\/x-sh  .*/d'
-+
-+    install -D -m0444 mime.types $out/etc/mime.types
-+    install -D -m0444 nginx-mime.types $out/etc/nginx/mime.types
-+    install -D -m0444 debian/bug-presubj $doc/share/doc/media-types/presubj
-+    install -D -m0444 debian/changelog $doc/share/doc/media-types/changelog
-+    install -D -m0444 debian/copyright $doc/share/doc/media-types/copyright
++    machine.shutdown()
 +  '';
-+
-+  passthru = {
-+    tests.nginx-media-types = nixosTests.nginx-media-types;
-+  };
-+
-+  meta = with lib; {
-+    description = "List of standard media types and their usual file extension";
-+    homepage = "https://salsa.debian.org/debian/media-types";
-+    license = licenses.publicDomain;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ izorkin ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0a4e6728c301..8d1b7d0a2984 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29641,6 +29641,8 @@ with pkgs;
- 
-   media-player-info = callPackage ../data/misc/media-player-info { };
- 
-+  media-types = callPackage ../data/misc/media-types {};
-+
-   medio = callPackage ../data/fonts/medio { };
- 
-   melete = callPackage ../data/fonts/melete { };
++})
