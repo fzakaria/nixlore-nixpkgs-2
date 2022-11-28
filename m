@@ -1,22 +1,22 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312: init at 3.12.0a2
-Date: Mon, 28 Nov 2022 22:40:16 +0000
-Message-ID: <203468.rc1034122914@nixpkgs.nixlore.dev>
-In-Reply-To: <203468.r1196646684@nixpkgs.nixlore.dev>
-References: <203468@nixpkgs.nixlore.dev> <203468.r1196646684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.tensorflow: fix build on aarch64-darwin
+Date: Mon, 28 Nov 2022 22:41:00 +0000
+Message-ID: <203417.rc1034123443@nixpkgs.nixlore.dev>
+In-Reply-To: <203417.patch.6921d24405d4@nixpkgs.nixlore.dev>
+References: <203417@nixpkgs.nixlore.dev> <203417.patch.6921d24405d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203468#discussion_r1034122914
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203417#discussion_r1034123443
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/engineering/strictdoc/default.nix b/pkgs/applications/science/engineering/strictdoc/default.nix
-> @@ -73,8 +72,6 @@ buildPythonApplication rec {
->      textx
->      xlrd
->      XlsxWriter
-> -  ] ++ lib.optionals (pythonOlder "3.7") [
+> diff --git a/pkgs/development/python-modules/tensorflow/prefetcher.sh b/pkgs/development/python-modules/tensorflow/prefetcher.sh
+> @@ -1,6 +1,6 @@
+>  #!/usr/bin/env bash
+>  
+> -version="2.9.1"
+> +version="2.9.3"
 
-Nitpick: `pythonOlder` can be removed now
+I'm surprised this still works. I thought, this version should match the source build one one through mutual dependency on Tensorboard.
