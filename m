@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] safety-cli: 2.3.2 -> 2.3.3
-Date: Mon, 28 Nov 2022 21:49:49 +0000
-Message-ID: <203517.patch.ee4685b45446@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] open-stage-control: 1.20.0 -> 1.21.0
+Date: Mon, 28 Nov 2022 21:49:50 +0000
+Message-ID: <203517.patch.89706eff0c33@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/ee4685b4544619991491188cba4e5d2bf807a124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/89706eff0c33531c93f6557b1d2ff520e85f7bb8
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/safety/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../audio/open-stage-control/default.nix      |    10 +-
+ .../open-stage-control/package-lock.json      | 18244 ----------------
+ .../audio/open-stage-control/update.sh        |    11 +-
+ 3 files changed, 6 insertions(+), 18259 deletions(-)
+ delete mode 100644 pkgs/applications/audio/open-stage-control/package-lock.json
 
-diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
-index b93493e250b3..57f0c708da1c 100644
---- a/pkgs/development/python-modules/safety/default.nix
-+++ b/pkgs/development/python-modules/safety/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "safety";
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ftjXH1unWQ0cmr+iLHKmTeOJri4HxnMrHJCVWhaMVb8=";
-+    hash = "sha256-LhfPEnRyynIM3MZfg0AItVWhD+VmJ2RgCat1Zd0kWc8=";
-   };
- 
-   postPatch = ''
+[nixlore: this patch is 777422 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
+diff --git a/pkgs/applications/audio/open-stage-control/package-lock.json b/pkgs/applications/audio/open-stage-control/package-lock.json
+diff --git a/pkgs/applications/audio/open-stage-control/update.sh b/pkgs/applications/audio/open-stage-control/update.sh
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/89706eff0c33531c93f6557b1d2ff520e85f7bb8.patch
