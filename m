@@ -1,41 +1,39 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] offpunk: 1.6 -> 1.7.1
-Date: Mon, 28 Nov 2022 20:39:01 +0000
-Message-ID: <203508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] offpunk: 1.6 -> 1.7.1
+Date: Mon, 28 Nov 2022 20:39:02 +0000
+Message-ID: <203508.patch.c1d77f6754e6@nixpkgs.nixlore.dev>
+In-Reply-To: <203508@nixpkgs.nixlore.dev>
+References: <203508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203508/commits/c1d77f6754e682c814a6a0544482c09d2ff58d52
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://git.sr.ht/~lioploum/offpunk/refs
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203508
-base-commit: d1b425c83c4df73aa159e45e0899031a63b8c9b8
+ pkgs/applications/networking/browsers/offpunk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/offpunk/default.nix b/pkgs/applications/networking/browsers/offpunk/default.nix
+index 98a5b1cf50f8..82ba0cab8e24 100644
+--- a/pkgs/applications/networking/browsers/offpunk/default.nix
++++ b/pkgs/applications/networking/browsers/offpunk/default.nix
+@@ -31,14 +31,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "offpunk";
+-  version = "1.6";
++  version = "1.7.1";
+ 
+   src = fetchFromGitea {
+     domain = "notabug.org";
+     owner = "ploum";
+     repo = "offpunk";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "1pfafb96xk7vis26zhfq254waz1ic9p0zdkxwpqs84p3vsmny775";
++    sha256 = "1y1xb1ccsprl0xkn4hlh09j8y5xpdn6r860xlrmk12wfk2xrfbfy";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
