@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-discover-runner: remove
-Date: Mon, 28 Nov 2022 21:43:29 +0000
-Message-ID: <202229.c1329796430@nixpkgs.nixlore.dev>
-In-Reply-To: <202229@nixpkgs.nixlore.dev>
-References: <202229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dynamic-wallpaper: init at 0.1.0
+Date: Mon, 28 Nov 2022 21:43:50 +0000
+Message-ID: <202147.merged.1669671830@nixpkgs.nixlore.dev>
+In-Reply-To: <202147@nixpkgs.nixlore.dev>
+References: <202147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202229#issuecomment-1329796430
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202147
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1482
+Merged into master as 9a54ef24b6b15f268da2abc3b017e0d7d17c1aed.
