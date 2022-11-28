@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-output-monitor: 2.0.0.4 -> 2.0.0.5
-Date: Mon, 28 Nov 2022 00:21:47 +0000
-Message-ID: <203368.c1328382068@nixpkgs.nixlore.dev>
-In-Reply-To: <203368@nixpkgs.nixlore.dev>
-References: <203368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.openapi-core: 0.16.1 -> 0.16.2
+Date: Mon, 28 Nov 2022 00:22:16 +0000
+Message-ID: <203356.merged.1669594936@nixpkgs.nixlore.dev>
+In-Reply-To: <203356@nixpkgs.nixlore.dev>
+References: <203356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203368#issuecomment-1328382068
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203356
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you `git merge; git push` from your terminal?
+Merged into master as c1c7bf5690ce65d375ee5465d5e0274c7d3176b1.
