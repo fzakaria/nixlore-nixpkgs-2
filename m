@@ -1,15 +1,17 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "nikhiljha" <nikhiljha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packaging request: readarr
-Date: Sun, 27 Nov 2022 18:43:10 +0000
-Message-ID: <179941.c1328314582@nixpkgs.nixlore.dev>
-In-Reply-To: <179941@nixpkgs.nixlore.dev>
-References: <179941@nixpkgs.nixlore.dev>
+Subject: Re: How do i use iptables legacy
+Date: Mon, 28 Nov 2022 01:14:22 +0000
+Message-ID: <179741.c1328402869@nixpkgs.nixlore.dev>
+In-Reply-To: <179741@nixpkgs.nixlore.dev>
+References: <179741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179941#issuecomment-1328314582
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179741#issuecomment-1328402869
+X-GitHub-Login: nikhiljha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@purcell @edwtjo As you bundled some of the *arr software earlier, I'd be interested in trying out to package readarr, however I have 0 experience with these kind of package and the dotnet environment. Would one of you be willing to help me?
+> level=warning msg="Failed to install iptables rules" error="unable to run 'iptables -t filter -S' iptables command: exit status 1 stderr="iptables v1.8.7 (nf_tables): table `filter' is incompatible, use 'nft' tool.\n\n"" subsys=iptables
+
+@flokli Here's a logline from cilium (a kubernetes component). The nf_tables backend doesn't support everything it needs.
