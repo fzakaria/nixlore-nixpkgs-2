@@ -1,56 +1,77 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] stdenv.tests: Add succeedOnFailure
-Date: Mon, 28 Nov 2022 09:27:23 +0000
-Message-ID: <203426.patch.51518a5fd34c@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] webkitgtk: Bind NixOS directories to sandbox last
+Date: Mon, 28 Nov 2022 09:27:24 +0000
+Message-ID: <203426.patch.f930ba6aba43@nixpkgs.nixlore.dev>
 In-Reply-To: <203426@nixpkgs.nixlore.dev>
 References: <203426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/51518a5fd34ca9eb5e7aa203f89023b91f029028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/f930ba6aba43853d1f1733a9718585c6c80d890d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/default.nix        |  5 +++++
- pkgs/stdenv/tests/succeedOnFailure.nix | 14 ++++++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/stdenv/tests/succeedOnFailure.nix
+Since https://github.com/WebKit/WebKit/commit/31ac354cbeecf866f9a38f7b2f8f59f7975d3f6a,
+bubblewrap gets called the following way on NixOS system,
+when it has `share/fonts` in `environment.pathsToLink`:
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 4fa9ad6de2ee..81255726284b 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -175,6 +175,11 @@ let
-       # without running any commands. Because this will also skip `shopt -s extglob`
-       # commands and extglob affects the Bash parser, we enable extglob always.
-       shellDryRun = "${stdenv.shell} -n -O extglob";
-+
-+      tests = {
-+        succeedOnFailure = import ../tests/succeedOnFailure.nix { inherit stdenv; };
-+      };
-+      passthru.tests = lib.warn "Use `stdenv.tests` instead. `passthru` is a `mkDerivation` detail." stdenv.tests;
-     }
- 
-     # Propagate any extra attributes.  For instance, we use this to
-diff --git a/pkgs/stdenv/tests/succeedOnFailure.nix b/pkgs/stdenv/tests/succeedOnFailure.nix
-new file mode 100644
-index 000000000000..fef7f1786997
---- /dev/null
-+++ b/pkgs/stdenv/tests/succeedOnFailure.nix
-@@ -0,0 +1,14 @@
-+{ stdenv }:
-+
-+stdenv.mkDerivation {
-+  name = "stdenv-test-succeedOnFailure";
-+
-+  succeedOnFailure = true;
-+
-+  passAsFile = [ "buildCommand" ];
-+  buildCommand = ''
-+    mkdir $out
-+    echo foo > $out/foo
-+    exit 1
-+  '';
-+}
+    $ bwrap --ro-bind /nix/store /nix/store --ro-bind /run/current-system /run/current-system --ro-bind-try /run/current-system/sw/share/fonts /run/current-system/sw/share/fonts -- $(realpath $(which true))
+    bwrap: Can't mkdir parents for /run/current-system/sw/share/fonts: No such file or directory
+
+It fails because `/run/current-system/sw` is a symlink
+so bubblewrap is not be able to add another mountpoint inside.
+
+Ideally, we would remove the `/run/current-system/sw` bind mount
+and mount only specific subdirectories we need, like the fonts.
+Unfortunately, it is not clear what else is needed. For example,
+in the past, Pipewire’s Jack module was loaded from `/run/current-system/sw/lib`
+https://github.com/NixOS/nixpkgs/commit/756e60344fd83427148d8acf416c63573404a2e9
+
+So, for now, let’s keep the and mount and move the binding of NixOS directories
+to the end. Adding bindings starting at leaves and moving to root should be fine.
+
+While at it, let’s also make the binding of `/run/current-system` conditional
+since it will not be available outside of NixOS.
+
+Fixes: https://github.com/NixOS/nixpkgs/issues/197085
+---
+ .../webkitgtk/fix-bubblewrap-paths.patch      | 29 ++++++++++---------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/fix-bubblewrap-paths.patch b/pkgs/development/libraries/webkitgtk/fix-bubblewrap-paths.patch
+index d502958f4f1a..9be2d74af1bd 100644
+--- a/pkgs/development/libraries/webkitgtk/fix-bubblewrap-paths.patch
++++ b/pkgs/development/libraries/webkitgtk/fix-bubblewrap-paths.patch
+@@ -1,16 +1,17 @@
+-diff -ru old/webkitgtk-2.26.0/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp webkitgtk-2.26.0/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
+---- old/webkitgtk-2.26.0/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp	2019-09-09 04:47:07.000000000 -0400
+-+++ webkitgtk-2.26.0/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp	2019-09-20 21:14:10.537921173 -0400
+-@@ -724,6 +724,12 @@
+-         "--ro-bind-try", "/usr/local/lib64", "/usr/local/lib64",
++diff --git a/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp b/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
++index 0a201fe176..fa3690c12a 100644
++--- a/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
+++++ b/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
++@@ -819,6 +819,12 @@ GRefPtr<GSubprocess> bubblewrapSpawn(GSubprocessLauncher* launcher, const Proces
++         sandboxArgs.append("--unshare-ipc");
++     }
+  
+-         "--ro-bind-try", PKGLIBEXECDIR, PKGLIBEXECDIR,
+++    // Nix Directories
+++    sandboxArgs.appendVector(Vector<CString>({ "--ro-bind", "@storeDir@", "@storeDir@" }));
+++    sandboxArgs.appendVector(Vector<CString>({ "--ro-bind-try", "/run/current-system", "/run/current-system" }));
+++    sandboxArgs.appendVector(Vector<CString>({ "--ro-bind-try", "@driverLink@/lib", "@driverLink@/lib" }));
+++    sandboxArgs.appendVector(Vector<CString>({ "--ro-bind-try", "@driverLink@/share", "@driverLink@/share" }));
+ +
+-+        // Nix Directories
+-+        "--ro-bind", "@storeDir@", "@storeDir@",
+-+        "--ro-bind", "/run/current-system", "/run/current-system",
+-+        "--ro-bind-try", "@driverLink@/lib", "@driverLink@/lib",
+-+        "--ro-bind-try", "@driverLink@/share", "@driverLink@/share",
+-     };
+-     // We would have to parse ld config files for more info.
+-     bindPathVar(sandboxArgs, "LD_LIBRARY_PATH");
++ #if ENABLE(DEVELOPER_MODE)
++     const char* execDirectory = g_getenv("WEBKIT_EXEC_PATH");
++     if (execDirectory) {
