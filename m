@@ -1,39 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cbqn: 0.pre+date=2022-10-04 -> 0.pre+date=2022-11-27
-Date: Mon, 28 Nov 2022 14:25:33 +0000
-Message-ID: <203460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mbqn: 0.pre+date=2022-10-03 -> 0.pre+date=2022-11-24
+Date: Mon, 28 Nov 2022 14:25:34 +0000
+Message-ID: <203460.patch.848ef66feba6@nixpkgs.nixlore.dev>
+In-Reply-To: <203460@nixpkgs.nixlore.dev>
+References: <203460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203460/commits/848ef66feba6aa04a50f8daaf57f7a8a8145d4b5
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203460
-base-commit: 987ed5b9c9f10ae688429c54b806c9642140ae06
+ pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix b/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix
+index 83d4a08e33dc..1390eebe44ef 100644
+--- a/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix
++++ b/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "bqn";
+-  version = "0.pre+date=2022-10-03";
++  version = "0.pre+date=2022-11-24";
+ 
+   src = fetchFromGitHub {
+     owner = "mlochbaum";
+     repo = "BQN";
+-    rev = "1518205cceeb1fef27c584d24e92b189ffd234f4";
+-    hash = "sha256:1pyk331ymbs2fv9jxmbv28yvk9mr2mcni1dsja6fzkk1jrd767hy";
++    rev = "976bd82fb0e830876cca117c302c8a19048033a4";
++    hash = "sha256:1nhn30ypc2zvq58b3zi66ypc9wv3v8cryn43cqihazc1lq8qxqdw";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
