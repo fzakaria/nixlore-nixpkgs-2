@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: add geospatial team
-Date: Mon, 28 Nov 2022 21:14:56 +0000
-Message-ID: <203513.c1329772123@nixpkgs.nixlore.dev>
-In-Reply-To: <203513@nixpkgs.nixlore.dev>
-References: <203513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add imincik
+Date: Mon, 28 Nov 2022 21:14:57 +0000
+Message-ID: <203512.c1329772143@nixpkgs.nixlore.dev>
+In-Reply-To: <203512@nixpkgs.nixlore.dev>
+References: <203512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203513#issuecomment-1329772123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203512#issuecomment-1329772143
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
