@@ -1,41 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python310Packages.cyclonedx-python-lib: add changelog to meta
-Date: Mon, 28 Nov 2022 21:50:05 +0000
-Message-ID: <203517.patch.33b83995ebb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] appthreat-depscan: 3.2.0 -> 3.2.1
+Date: Mon, 28 Nov 2022 21:50:06 +0000
+Message-ID: <203517.patch.0d1b2a3e43fb@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/33b83995ebb67e0c32928611d0035963a875f7cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/0d1b2a3e43fbbfbf3e6129a3d82cdc06ded145c7
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cyclonedx-python-lib/default.nix          | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/tools/appthreat-depscan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-index 78261d1f005a..4c931d06fc21 100644
---- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-+++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-@@ -64,7 +64,9 @@ buildPythonPackage rec {
-     export PYTHONPATH=tests''${PYTHONPATH+:$PYTHONPATH}
-   '';
+diff --git a/pkgs/development/tools/appthreat-depscan/default.nix b/pkgs/development/tools/appthreat-depscan/default.nix
+index 19b90a8ef992..e6d107b39356 100644
+--- a/pkgs/development/tools/appthreat-depscan/default.nix
++++ b/pkgs/development/tools/appthreat-depscan/default.nix
+@@ -5,13 +5,13 @@
  
--  pytestFlagsArray = [ "tests/" ];
-+  pytestFlagsArray = [
-+    "tests/"
-+  ];
+ python3.pkgs.buildPythonApplication rec {
+   pname = "appthreat-depscan";
+-  version = "3.2.0";
++  version = "3.2.1";
  
-   disabledTests = [
-     # These tests require network access.
-@@ -75,6 +77,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library for generating CycloneDX SBOMs";
-     homepage = "https://github.com/CycloneDX/cyclonedx-python-lib";
-+    changelog = "https://github.com/CycloneDX/cyclonedx-python-lib/releases/tag/v${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
+   src = fetchFromGitHub {
+     owner = "AppThreat";
+     repo = "dep-scan";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-JDc5VNcx/x1X4luPz9RBx4LII3402/CLim68l2QBkw4=";
++    hash = "sha256-tBhsH5ZlEsrboOCSJLcwY9kYv0aK9IrLCU+ZjY0y648=";
    };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
