@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: 1.30.1 -> 1.34.0
-Date: Mon, 28 Nov 2022 04:02:41 +0000
-Message-ID: <200981.c1328506066@nixpkgs.nixlore.dev>
-In-Reply-To: <200981@nixpkgs.nixlore.dev>
-References: <200981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pillow: 9.2.0 -> 9.3.0
+Date: Mon, 28 Nov 2022 04:22:56 +0000
+Message-ID: <200858.c1328521353@nixpkgs.nixlore.dev>
+In-Reply-To: <200858@nixpkgs.nixlore.dev>
+References: <200858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200981#issuecomment-1328506066
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200858#issuecomment-1328521353
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #203393 for `release-22.11`.
+See https://pillow.readthedocs.io/en/stable/releasenotes/9.3.0.html#security and https://nvd.nist.gov/vuln/detail/CVE-2022-45199.
