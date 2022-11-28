@@ -1,19 +1,25 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rlaunch: fix build on aarch64-linux
-Date: Mon, 28 Nov 2022 09:25:05 +0000
-Message-ID: <203423.r1195458448@nixpkgs.nixlore.dev>
-In-Reply-To: <203423@nixpkgs.nixlore.dev>
-References: <203423@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2022-11-28
+Date: Mon, 28 Nov 2022 09:27:21 +0000
+Message-ID: <203426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203423#pullrequestreview-1195458448
-X-GitHub-Login: danc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/200868
 
-Thanks for fixing this!
-
-Reviewed-by: danc86 <danc86@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203426
+base-commit: 4f4073186f4714a6fbca4e649e568fb35ac8811e
