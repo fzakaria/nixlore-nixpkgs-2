@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heisenbridge: Fix double-hash caused by #202060
-Date: Mon, 28 Nov 2022 14:14:02 +0000
-Message-ID: <202520.c1329183325@nixpkgs.nixlore.dev>
-In-Reply-To: <202520@nixpkgs.nixlore.dev>
-References: <202520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mastodon: Automatic db backup service
+Date: Mon, 28 Nov 2022 14:18:41 +0000
+Message-ID: <202180.c1329190928@nixpkgs.nixlore.dev>
+In-Reply-To: <202180@nixpkgs.nixlore.dev>
+References: <202180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202520#issuecomment-1329183325
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202180#issuecomment-1329190928
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #203455 for `release-22.11`.
+Great to have a wiki entry! I think Mastodon only supports PostgreSQL? I made that bit a bit clearer. Otherwise it looks fine to me, thanks.
