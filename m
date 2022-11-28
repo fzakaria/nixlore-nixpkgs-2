@@ -1,31 +1,53 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python-launcher: check with cargo-nextest
-Date: Mon, 28 Nov 2022 22:02:25 +0000
-Message-ID: <203520.patch.52153336fef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] docs/rust: document `cargoNextestHook` and `useNextest`
+Date: Mon, 28 Nov 2022 22:02:26 +0000
+Message-ID: <203520.patch.0f386d18962d@nixpkgs.nixlore.dev>
 In-Reply-To: <203520@nixpkgs.nixlore.dev>
 References: <203520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203520/commits/52153336fef629cf60422c9265e757f5ade160b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203520/commits/0f386d18962d699c2a9d29f5b62fa645ad887d5f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/python-launcher/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/languages-frameworks/rust.section.md | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/python-launcher/default.nix b/pkgs/development/tools/misc/python-launcher/default.nix
-index 13863849caa9..f8023022bcdc 100644
---- a/pkgs/development/tools/misc/python-launcher/default.nix
-+++ b/pkgs/development/tools/misc/python-launcher/default.nix
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index db5d8c699e3a..591014480299 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -331,6 +331,20 @@ rustPlatform.buildRustPackage {
+ }
+ ```
  
-   checkInputs = [ python3 ];
- 
--  dontUseCargoParallelTests = true;
++#### Using `cargo-nextest` {#using-cargo-nextest}
++
++Tests can be run with [cargo-nextest](https://github.com/nextest-rs/nextest)
++by setting `useNextest = true`. The same options still apply, but nextest
++accepts a different set of arguments and the settings might need to be
++adapted to be compatible with cargo-nextest.
++
++```nix
++rustPlatform.buildRustPackage {
++  /* ... */
 +  useNextest = true;
++}
++```
++
+ #### Setting `test-threads` {#setting-test-threads}
  
-   meta = with lib; {
-     description = "An implementation of the `py` command for Unix-based platforms";
+ `buildRustPackage` will use parallel test threads by default,
+@@ -474,6 +488,9 @@ you of the correct hash.
+   flags can be passed to the tests using `checkFlags` and
+   `checkFlagsArray`. By default, tests are run in parallel. This can
+   be disabled by setting `dontUseCargoParallelTests`.
++* `cargoNextestHook`: run tests using
++  [cargo-nextest](https://github.com/nextest-rs/nextest). The same
++  options for `cargoCheckHook` also applies to `cargoNextestHook`.
+ * `cargoInstallHook`: install binaries and static/shared libraries
+   that were built using `cargoBuildHook`.
+ * `bindgenHook`: for crates which use `bindgen` as a build dependency, lets
