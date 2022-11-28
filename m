@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aarmn" <aarmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rgbds: 0.5.2 -> 0.6.0
-Date: Mon, 28 Nov 2022 00:04:21 +0000
-Message-ID: <198397.merged.1669593861@nixpkgs.nixlore.dev>
-In-Reply-To: <198397@nixpkgs.nixlore.dev>
-References: <198397@nixpkgs.nixlore.dev>
+Subject: Re: slidev: Presentation Slides for Developers
+Date: Mon, 28 Nov 2022 01:52:53 +0000
+Message-ID: <198297.c1328424460@nixpkgs.nixlore.dev>
+In-Reply-To: <198297@nixpkgs.nixlore.dev>
+References: <198297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198397
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198297#issuecomment-1328424460
+X-GitHub-Login: aarmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad8e3a283f1ec9f1baddd4f5f9c3c868d0832241.
+> Although @aarmn I think it should be under nodePackages, because there are already plenty of tools in there, like `tailwindcss` and a lot of the JS-based LSP servers
+
+Yup, but it's a non-dev, non-lib utility, so the case is similar to poetry pkg for python (I think it makes more sense to pkg this without namespace, maybe even more than poetry), It's end-user enough to doesn't matter its node and make sense not to be there, but I let the final decision be taken by the people who take the task and do it.
