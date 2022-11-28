@@ -1,81 +1,39 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libportal-qt5: fix build
-Date: Mon, 28 Nov 2022 18:34:13 +0000
-Message-ID: <203488.patch.c2947c8d9c89@nixpkgs.nixlore.dev>
-In-Reply-To: <203488@nixpkgs.nixlore.dev>
-References: <203488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: unbreak selected packages
+Date: Mon, 28 Nov 2022 18:44:14 +0000
+Message-ID: <203489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203488/commits/c2947c8d9c89aa332eecddbec13ed4d84b47af5b
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203489
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- The qt5 variant requires qtx11extras
-- Building the devdocs requires gobject-introspection, so
-  unconditionally add it as a dependency.
----
- pkgs/development/libraries/libportal/default.nix | 11 +++++++----
- pkgs/top-level/all-packages.nix                  |  4 +++-
- 2 files changed, 10 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libportal/default.nix b/pkgs/development/libraries/libportal/default.nix
-index 005bc2126652..5e52976eb5d8 100644
---- a/pkgs/development/libraries/libportal/default.nix
-+++ b/pkgs/development/libraries/libportal/default.nix
-@@ -11,7 +11,8 @@
- , glib
- , gtk3
- , gtk4
--, libsForQt5
-+, qtbase
-+, qtx11extras
- , variant ? null
- }:
- 
-@@ -49,8 +50,8 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     gi-docgen
--  ] ++ lib.optionals (variant != "qt5") [
-     gobject-introspection
-+  ] ++ lib.optionals (variant != "qt5") [
-     vala
-   ];
- 
-@@ -61,15 +62,17 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals (variant == "gtk4") [
-     gtk4
-   ] ++ lib.optionals (variant == "qt5") [
--    libsForQt5.qtbase
-+    qtbase
-+    qtx11extras
-   ];
- 
-   mesonFlags = [
-     "-Dbackends=${lib.optionalString (variant != null) variant}"
-     "-Dvapi=${if variant != "qt5" then "true" else "false"}"
--    "-Dintrospection=${if variant != "qt5" then "true" else "false"}"
-   ];
- 
-+  dontWrapQtApps = true;
-+
-   postFixup = ''
-     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-     moveToOutput "share/doc" "$devdoc"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4c0d5a0bb52..98aae96a9395 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9010,7 +9010,9 @@ with pkgs;
- 
-   libpointmatcher = callPackage ../development/libraries/libpointmatcher { };
- 
--  libportal = callPackage ../development/libraries/libportal { };
-+  libportal = callPackage ../development/libraries/libportal {
-+    inherit (libsForQt5) qtbase qtx11extras;
-+  };
-   libportal-gtk3 = libportal.override { variant = "gtk3"; };
-   libportal-gtk4 = libportal.override { variant = "gtk4"; };
-   libportal-qt5 = libportal.override { variant = "qt5"; };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203489
+base-commit: 4580143b9efa6ec5f4d5f5da08036cbc44b33e08
