@@ -1,15 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] tagainijisho: 1.2.1 -> 1.2.2
-Date: Mon, 28 Nov 2022 10:28:26 +0000
-Message-ID: <203432.merged.1669631306@nixpkgs.nixlore.dev>
-In-Reply-To: <203432@nixpkgs.nixlore.dev>
-References: <203432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nixos/kexec-boot: various improvements
+Date: Mon, 28 Nov 2022 10:30:19 +0000
+Message-ID: <203415.c1328853111@nixpkgs.nixlore.dev>
+In-Reply-To: <203415@nixpkgs.nixlore.dev>
+References: <203415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203432
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415#issuecomment-1328853111
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 525d803f46a52371614990b98c3f815da1453344.
+> Perhaps instead of building authorized_keys injection into this it could be parsed from a kernel command-line parameter
+
+Same problem when I tried to pass authorized_keys as kernel command-line parameter. Finally, base64 encode ssh key and decode it in systemd service.
+https://github.com/mlyxshi/kexec/blob/main/kexec.nix
