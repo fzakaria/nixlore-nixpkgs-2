@@ -1,34 +1,113 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/90] haskellPackages.purenix: adjust override for pure purescript dep
-Date: Mon, 28 Nov 2022 19:49:54 +0000
-Message-ID: <203499.patch.9f3f25cb0898@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/90] haskell.packages.ghc8107.purescript-*st: mark as broken
+Date: Mon, 28 Nov 2022 19:49:55 +0000
+Message-ID: <203499.patch.a344f2c51930@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/9f3f25cb08985ce10af9a0d14dbd4e3c3009dd3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/a344f2c51930b1abbc0d53d1ae9d5d41c3b9d140
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before, purenix relied on purescript-*st which is no longer the case. It
-now depends on the main purescript package and needs to inherit its
-overrides.
+These packages are not really used by anything anymore (except dovetail
+which has not been working (ever?)). As they now choke on the
+base-compat version we ship, we'll mark them as broken.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../haskell-modules/configuration-common.nix  | 19 -------------------
+ .../configuration-hackage2nix/broken.yaml     |  2 ++
+ .../haskell-modules/hackage-packages.nix      |  4 ++++
+ pkgs/top-level/release-haskell.nix            |  6 ------
+ 4 files changed, 6 insertions(+), 25 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index beb4e73d1863..d65abaae75b4 100644
+index d65abaae75b4..5a2c3d9bf338 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2610,7 +2610,7 @@ in {
+@@ -2571,21 +2571,6 @@ self: super: {
+     # https://github.com/erikd/language-javascript/issues/131
+     language-javascript = self.language-javascript_0_7_0_0;
+   };
+-
+-  # Don't support GHC >= 9.0 yet and need aeson 1.5.*
+-  purescriptStOverride = drv:
+-    let
+-      overlayed = drv.overrideScope (
+-        lib.composeExtensions
+-          purescriptOverlay
+-          (self: super: {
+-            aeson = self.aeson_1_5_6_0;
+-          })
+-      );
+-    in
+-    if lib.versionAtLeast self.ghc.version "9.0"
+-    then dontDistribute (markBroken overlayed)
+-    else overlayed;
+ in {
+   purescript =
+     lib.pipe
+@@ -2606,10 +2591,6 @@ in {
+         doDistribute
+       ]);
  
-   purescript-ast = purescriptStOverride super.purescript-ast;
- 
--  purenix = purescriptStOverride super.purenix;
-+  purenix = super.purenix.overrideScope purescriptOverlay;
+-  purescript-cst = purescriptStOverride super.purescript-cst;
+-
+-  purescript-ast = purescriptStOverride super.purescript-ast;
+-
+   purenix = super.purenix.overrideScope purescriptOverlay;
  
    # 2022-11-05: https://github.com/ysangkok/haskell-tzdata/issues/3
-   tzdata = dontCheck super.tzdata;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 59ea7444cc6c..e5cebc742189 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4118,6 +4118,8 @@ broken-packages:
+   - pure-io
+   - pure-priority-queue
+   - purescript
++  - purescript-ast
++  - purescript-cst
+   - purescript-tsd-gen
+   - pure-zlib
+   - pushbullet
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index c5b2400cff3d..7f64e4f037b8 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -230122,6 +230122,8 @@ self: {
+        ];
+        description = "PureScript Programming Language Abstract Syntax Tree";
+        license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
++       broken = true;
+      }) {};
+ 
+   "purescript-bridge" = callPackage
+@@ -230179,6 +230181,8 @@ self: {
+        libraryToolDepends = [ happy ];
+        description = "PureScript Programming Language Concrete Syntax Tree";
+        license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
++       broken = true;
+      }) {};
+ 
+   "purescript-iso" = callPackage
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 5f18d36f29f0..caa64c579d56 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -403,12 +403,6 @@ let
+         compilerNames.ghc924
+         compilerNames.ghc925
+       ];
+-      purescript-cst = [
+-        compilerNames.ghc8107
+-      ];
+-      purescript-ast = [
+-        compilerNames.ghc8107
+-      ];
+     })
+     {
+       mergeable = pkgs.releaseTools.aggregate {
