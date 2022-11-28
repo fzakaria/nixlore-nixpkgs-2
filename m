@@ -1,26 +1,15 @@
-From: "prtzl" <prtzl@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: fix background launch in desktop file
-Date: Mon, 28 Nov 2022 14:01:10 +0000
-Message-ID: <203421.rc1033578154@nixpkgs.nixlore.dev>
-In-Reply-To: <203421.rc1033484777@nixpkgs.nixlore.dev>
-References: <203421@nixpkgs.nixlore.dev> <203421.rc1033484777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] treewide: pkgs/libraries/*: remove unnecessary ? null from inputs
+Date: Mon, 28 Nov 2022 14:04:22 +0000
+Message-ID: <203342.c1329163466@nixpkgs.nixlore.dev>
+In-Reply-To: <203342@nixpkgs.nixlore.dev>
+References: <203342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203421#discussion_r1033578154
-X-GitHub-Login: prtzl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203342#issuecomment-1329163466
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-> @@ -114,7 +114,10 @@ stdenv.mkDerivation rec {
->  
->      # Fix the desktop link
->      substituteInPlace $out/share/applications/signal-desktop.desktop \
-> -      --replace /opt/Signal/signal-desktop $out/bin/signal-desktop
-> +      --replace /opt/Signal/signal-desktop "$out/bin/signal-desktop --start-in-tray"
-> +    # Fix end of command - redirect stdout
-> +    substituteInPlace $out/share/applications/signal-desktop.desktop \
-> +      --replace "%U" "> /tmp/signal-desktop.log %U"
-
-I chose "a log file" for any future debugging. We can just pipe it to `/dev/null` to be safe.
+Result of `nixpkgs-review pr 203342` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
