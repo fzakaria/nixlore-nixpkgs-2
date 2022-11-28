@@ -1,44 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.zopfli: 0.2.1 -> 0.2.2
-Date: Mon, 28 Nov 2022 09:27:41 +0000
-Message-ID: <203426.patch.c865c8c4a8f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] Merge pull request #201442 from tjni/synth-rust-1.65
+Date: Mon, 28 Nov 2022 09:27:42 +0000
+Message-ID: <203426.patch.189cfcdf793a@nixpkgs.nixlore.dev>
 In-Reply-To: <203426@nixpkgs.nixlore.dev>
 References: <203426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/c865c8c4a8f73c31427aab8eca16b675af8efc4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/189cfcdf793a0016c92276365e2ac82aae10a79a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fonttools/py-zopfli/releases/tag/v0.2.2
----
- pkgs/development/python-modules/zopfli/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/zopfli/default.nix b/pkgs/development/python-modules/zopfli/default.nix
-index dc2b14bdc62b..87bb1511e448 100644
---- a/pkgs/development/python-modules/zopfli/default.nix
-+++ b/pkgs/development/python-modules/zopfli/default.nix
-@@ -2,16 +2,18 @@
- 
- buildPythonPackage rec {
-   pname = "zopfli";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1ipjkcgdbplsrhr31ypk48px8cax4cm9gcjj7yrcrhg20ql3s9p5";
-+    sha256 = "1z1akqx3fjnwa75insch9p08hafikqdvqkj6mxv1k6fr81sxnj9d";
-     extension = "zip";
-   };
- 
-+  format = "pyproject";
-+
-   nativeBuildInputs = [ setuptools-scm ];
- 
-   buildInputs = [ zopfli ];
+[nixlore: commit 189cfcdf793a0016c92276365e2ac82aae10a79a is a merge and has no patch of its own.]
