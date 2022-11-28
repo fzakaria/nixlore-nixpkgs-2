@@ -1,18 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 15.4.4 -> 15.6.0
-Date: Mon, 28 Nov 2022 19:47:12 +0000
-Message-ID: <202541.c1329664550@nixpkgs.nixlore.dev>
-In-Reply-To: <202541@nixpkgs.nixlore.dev>
-References: <202541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-pve-exporter: Use LoadCredentials to make configFiles readable to DynamicUser
+Date: Mon, 28 Nov 2022 20:26:43 +0000
+Message-ID: <202087.c1329722436@nixpkgs.nixlore.dev>
+In-Reply-To: <202087@nixpkgs.nixlore.dev>
+References: <202087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202541#issuecomment-1329664550
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202087#issuecomment-1329722436
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's alright, mistakes happen. We should probably revert it then -- I haven't had time to take a look at this, and I'm not sure what state it's in.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@yayayayaka Thoughts?
-@onny Any reason why you didn't immediately revert it, or at least open a PR doing so? (Just curious.)
+https://discourse.nixos.org/t/prs-already-reviewed/2617/692
