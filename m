@@ -1,19 +1,17 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "seanrmurphy" <seanrmurphy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onefetch: 2.13.2 -> 2.14.2
-Date: Mon, 28 Nov 2022 09:35:53 +0000
-Message-ID: <203340.r1195475783@nixpkgs.nixlore.dev>
-In-Reply-To: <203340@nixpkgs.nixlore.dev>
-References: <203340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustracer: remove (deprecated)
+Date: Mon, 28 Nov 2022 09:37:31 +0000
+Message-ID: <203243.c1328787505@nixpkgs.nixlore.dev>
+In-Reply-To: <203243@nixpkgs.nixlore.dev>
+References: <203243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203340#pullrequestreview-1195475783
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203243#issuecomment-1328787505
+X-GitHub-Login: seanrmurphy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Mic92  Is this adequate/appropriate for indicating removal? I'm not sure if it's at the right place in the file; `rustracerd` was there already - seemed sensible to put it next to that.
 
-Builds and works on aarch64-darwin. LGTM
-
-Reviewed-by: kloenk <kloenk@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/c4f0b1dc6774f8b3eccece07894da47a112b5e00/pkgs/top-level/aliases.nix#L1324
