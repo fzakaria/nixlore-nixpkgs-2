@@ -1,47 +1,92 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] nixos/kexec-boot: reformat
-Date: Mon, 28 Nov 2022 07:53:21 +0000
-Message-ID: <203415.patch.ed692120e183@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] nixos/kexec-boot: rename files in `kexecTree`
+Date: Mon, 28 Nov 2022 07:53:22 +0000
+Message-ID: <203415.patch.846556462507@nixpkgs.nixlore.dev>
 In-Reply-To: <203415@nixpkgs.nixlore.dev>
 References: <203415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415/commits/ed692120e18345ca82fec72c320f2cccb9f30cc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415/commits/84655646250771d0f5ef62a6fe18bf51a5e545a0
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This matches the four spaces and camel case variable naming convention
-that seems the most common in separate NixOS shell script files.
+The kernel isn't always a `bzImage` on other architectures, and the
+`initrd.gz` is actually usually zstd-compressed these days. Give
+them more neutral names to avoid confusion and to match the
+{kernel,initrd,kernel-params} file names inside a built NixOS system.
 ---
- nixos/modules/installer/netboot/kexec-boot.sh | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ .../from_md/installation/installing-kexec.section.xml       | 2 +-
+ nixos/doc/manual/installation/installing-kexec.section.md   | 2 +-
+ nixos/modules/installer/netboot/kexec-boot.sh               | 4 ++--
+ nixos/modules/installer/netboot/netboot.nix                 | 6 +++---
+ 4 files changed, 7 insertions(+), 7 deletions(-)
 
+diff --git a/nixos/doc/manual/from_md/installation/installing-kexec.section.xml b/nixos/doc/manual/from_md/installation/installing-kexec.section.xml
+index 5ffe076045a7..c1fdb02885ea 100644
+--- a/nixos/doc/manual/from_md/installation/installing-kexec.section.xml
++++ b/nixos/doc/manual/from_md/installation/installing-kexec.section.xml
+@@ -34,7 +34,7 @@ nix-build -A kexecTarball.x86_64-linux '&lt;nixpkgs/nixos/release.nix&gt;'
+   <itemizedlist spacing="compact">
+     <listitem>
+       <para>
+-        <literal>bzImage</literal> (the Linux kernel)
++        <literal>kernel</literal> (the Linux kernel)
+       </para>
+     </listitem>
+     <listitem>
+diff --git a/nixos/doc/manual/installation/installing-kexec.section.md b/nixos/doc/manual/installation/installing-kexec.section.md
+index 7b0d6d7774ee..0f078eaa2629 100644
+--- a/nixos/doc/manual/installation/installing-kexec.section.md
++++ b/nixos/doc/manual/installation/installing-kexec.section.md
+@@ -23,7 +23,7 @@ nix-build -A kexecTarball.x86_64-linux '<nixpkgs/nixos/release.nix>'
+ ```
+ 
+ This will create a `result` tarball containing the following:
+- - `bzImage` (the Linux kernel)
++ - `kernel` (the Linux kernel)
+  - `initrd` (the initrd file)
+  - `kernel-params` (the kernel command-line parameters)
+  - `kexec-boot` (a shell script invoking `kexec`)
 diff --git a/nixos/modules/installer/netboot/kexec-boot.sh b/nixos/modules/installer/netboot/kexec-boot.sh
-index 6e68e98adb3f..1b911766a3ab 100755
+index 1b911766a3ab..0deec22e33f0 100755
 --- a/nixos/modules/installer/netboot/kexec-boot.sh
 +++ b/nixos/modules/installer/netboot/kexec-boot.sh
-@@ -1,10 +1,15 @@
- #!/usr/bin/env bash
--if ! kexec -v >/dev/null 2>&1; then
--  echo "kexec not found: please install kexec-tools" 2>&1
--  exit 1
-+
-+if ! kexec -v &>/dev/null; then
-+    echo 'kexec not found: please install kexec-tools' 2>&1
-+    exit 1
- fi
--SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
--kexec --load ${SCRIPT_DIR}/bzImage \
--  --initrd=${SCRIPT_DIR}/initrd.gz \
--  --command-line="$(< "${SCRIPT_DIR}/kernel-params")"
-+
-+kexecTree=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
-+
-+kexec --load \
-+    --initrd="$kexecTree/initrd.gz" \
-+    --command-line="$(<"$kexecTree/kernel-params")" \
-+    -- "$kexecTree/bzImage"
-+
+@@ -8,8 +8,8 @@ fi
+ kexecTree=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
+ 
+ kexec --load \
+-    --initrd="$kexecTree/initrd.gz" \
++    --initrd="$kexecTree/initrd" \
+     --command-line="$(<"$kexecTree/kernel-params")" \
+-    -- "$kexecTree/bzImage"
++    -- "$kexecTree/kernel"
+ 
  kexec -e
+diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
+index f5621a55895a..55771766f730 100644
+--- a/nixos/modules/installer/netboot/netboot.nix
++++ b/nixos/modules/installer/netboot/netboot.nix
+@@ -101,18 +101,18 @@ with lib;
+       boot
+     '';
+ 
+-    # A script invoking kexec on ./bzImage and ./initrd.gz.
++    # A script invoking kexec to boot into the kernel and initrd.
+     # Usually used through system.build.kexecTree, but exposed here for composability.
+     system.build.kexecScript = ./kexec-boot.sh;
+ 
+     # A tree containing the kexec-boot script and its dependencies.
+     system.build.kexecTree = pkgs.linkFarm "kexec-tree" [
+       {
+-        name = "initrd.gz";
++        name = "initrd";
+         path = "${config.system.build.netbootRamdisk}/initrd";
+       }
+       {
+-        name = "bzImage";
++        name = "kernel";
+         path = "${config.system.build.kernel}/${config.system.boot.loader.kernelFile}";
+       }
+       {
