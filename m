@@ -1,12 +1,12 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/90] haskellPackages.lens: ship lens 5.1.1 which is from stackage
-Date: Mon, 28 Nov 2022 19:49:10 +0000
-Message-ID: <203499.patch.071a452d1d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/90] haskellPackages.swagger2: dont jailbreak
+Date: Mon, 28 Nov 2022 19:49:11 +0000
+Message-ID: <203499.patch.fbdf91f8aa04@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/071a452d1d02dfcb09c689838d17c20579173e90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/fbdf91f8aa04d1001ea6c5dc25de7a6079be04b8
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 08a87af20e4e..1ceef43ea060 100644
+index 1ceef43ea060..40fb12cde9a6 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -156,9 +156,6 @@ self: super: {
-     ] ++ drv.testFlags or [];
-   }) (doJailbreak super.hpack);
+@@ -133,9 +133,6 @@ self: super: {
+   # 2022-09-02: Too strict bounds on lens
+   # https://github.com/haskell-servant/servant-multipart/pull/64
+   servant-multipart = doJailbreak super.servant-multipart;
+-  # 2022-09-02: Too strict bounds on lens
+-  # https://github.com/GetShopTV/swagger2/pull/242
+-  swagger2 = doJailbreak super.swagger2;
  
--  # lens >= 5.1 supports 9.2.1
--  lens = doDistribute self.lens_5_2;
--
-   # Apply patches from head.hackage.
-   language-haskell-extract = appendPatch (pkgs.fetchpatch {
-     url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/dfd024c9a336c752288ec35879017a43bd7e85a0/patches/language-haskell-extract-0.2.4.patch";
+   shelly = doJailbreak super.shelly;
+   splitmix = doJailbreak super.splitmix;
