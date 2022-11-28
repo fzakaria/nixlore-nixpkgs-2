@@ -1,68 +1,39 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/90] spago: mark broken in ghc92
-Date: Mon, 28 Nov 2022 19:49:44 +0000
-Message-ID: <203499.patch.a19b4f1f6eb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/90] haskellPackages.Unique: allow hashable 1.4.*
+Date: Mon, 28 Nov 2022 19:49:45 +0000
+Message-ID: <203499.patch.e5b17a43c151@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/a19b4f1f6eb2c5fa5cfedefc183893a322d4f8ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/e5b17a43c1514683260813622016d1d3cb2d5214
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-nix.nix     |  4 +++-
- .../tools/purescript/spago/default.nix        | 19 ++++++++++---------
- 2 files changed, 13 insertions(+), 10 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 10222254dbe3..b97eac4ddb57 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -637,7 +637,9 @@ self: super: builtins.intersectAttrs super {
-       # Tests require network access.
-       spagoWithoutChecks = dontCheck spagoOldAeson;
-     in
--    spagoWithoutChecks;
-+    # spago doesn't currently build with ghc92.  Top-level spago is pulled from
-+    # ghc90 and explicitly marked unbroken.
-+    markBroken spagoWithoutChecks;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d7c8f659f008..e0836d2aebe7 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2275,13 +2275,15 @@ self: super: {
+   # Upgrade of unordered-containers in Stackage causes ordering-sensitive test to fail
+   # https://github.com/commercialhaskell/stackage/issues/6366
+   # https://github.com/kapralVV/Unique/issues/9
++  # Too strict bounds on hashable
++   # https://github.com/kapralVV/Unique/pull/10
+   Unique = assert super.Unique.version == "0.4.7.9"; overrideCabal (drv: {
+     testFlags = [
+       "--skip" "/Data.List.UniqueUnsorted.removeDuplicates/removeDuplicates: simple test/"
+       "--skip" "/Data.List.UniqueUnsorted.repeatedBy,repeated,unique/unique: simple test/"
+       "--skip" "/Data.List.UniqueUnsorted.repeatedBy,repeated,unique/repeatedBy: simple test/"
+     ] ++ drv.testFlags or [];
+-  }) super.Unique;
++  }) (doJailbreak super.Unique);
  
-   # checks SQL statements at compile time, and so requires a running PostgreSQL
-   # database to run it's test suite
-diff --git a/pkgs/development/tools/purescript/spago/default.nix b/pkgs/development/tools/purescript/spago/default.nix
-index 70f0735af175..8006147e2dd1 100644
---- a/pkgs/development/tools/purescript/spago/default.nix
-+++ b/pkgs/development/tools/purescript/spago/default.nix
-@@ -11,14 +11,16 @@
- 
- let
-   spago =
--    haskell.lib.compose.justStaticExecutables
--      (haskell.lib.compose.overrideCabal (oldAttrs: {
--        maintainers = (oldAttrs.maintainers or []) ++ [
--          lib.maintainers.cdepillabout
--        ];
--        changelog =
--          "https://github.com/purescript/spago/releases/tag/${oldAttrs.version}";
--      }) haskell.packages.ghc90.spago);
-+    lib.pipe
-+      haskell.packages.ghc90.spago
-+      [ haskell.lib.compose.justStaticExecutables
-+        (haskell.lib.compose.overrideCabal (oldAttrs: {
-+          maintainers = (oldAttrs.maintainers or []) ++ [ lib.maintainers.cdepillabout ];
-+          changelog = "https://github.com/purescript/spago/releases/tag/${oldAttrs.version}";
-+        }))
-+        haskell.lib.compose.unmarkBroken
-+        haskell.lib.compose.doDistribute
-+      ];
- in
- 
- spago.overrideAttrs (oldAttrs: {
-@@ -57,4 +59,3 @@ spago.overrideAttrs (oldAttrs: {
-         '';
-   };
- })
--
+   # https://github.com/AndrewRademacher/aeson-casing/issues/8
+   aeson-casing = assert super.aeson-casing.version == "0.2.0.0"; overrideCabal (drv: {
