@@ -1,15 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.tensorflow: fix build on aarch64-darwin
-Date: Mon, 28 Nov 2022 22:46:02 +0000
-Message-ID: <203417.r1196648528@nixpkgs.nixlore.dev>
-In-Reply-To: <203417@nixpkgs.nixlore.dev>
-References: <203417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312: init at 3.12.0a2
+Date: Mon, 28 Nov 2022 22:46:37 +0000
+Message-ID: <203468.rc1034128600@nixpkgs.nixlore.dev>
+In-Reply-To: <203468.r1196646684@nixpkgs.nixlore.dev>
+References: <203468@nixpkgs.nixlore.dev> <203468.r1196646684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203417#pullrequestreview-1196648528
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203468#discussion_r1034128600
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you ran into abseil-cpp configuration issue yet? That's what I saw on darwin in #192123, but wasn't able to figure out how to correctly patch the vendored dep in bazel.
+> diff --git a/pkgs/development/python-modules/betterproto/default.nix b/pkgs/development/python-modules/betterproto/default.nix
+> @@ -35,8 +34,6 @@ buildPythonPackage rec {
+>    propagatedBuildInputs = [
+>      grpclib
+>      python-dateutil
+> -  ] ++ lib.optionals (pythonOlder "3.7") [
+> -    dataclasses
+
+Nitpick: We can update the `disabled` property now too, since we're dropping support for Python 3.6 in nixpkgs.
