@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] cpython: drop python 3.5/3.6 logic, patches, packages
-Date: Mon, 28 Nov 2022 15:20:09 +0000
-Message-ID: <203385.c1329284998@nixpkgs.nixlore.dev>
-In-Reply-To: <203385@nixpkgs.nixlore.dev>
-References: <203385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] libvirt, perlPackages.SysVirt: 8.8.0 -> 8.9.0
+Date: Mon, 28 Nov 2022 15:20:53 +0000
+Message-ID: <203438.merged.1669648853@nixpkgs.nixlore.dev>
+In-Reply-To: <203438@nixpkgs.nixlore.dev>
+References: <203438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385#issuecomment-1329284998
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203438
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is all for now.
+Merged into release-22.11 as 2fe3b25ff02415a7480d2d1fa9bb541662610764.
