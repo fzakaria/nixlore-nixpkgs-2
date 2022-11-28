@@ -1,38 +1,66 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] python310Packages.crashtest: 0.4.0 -> 0.4.1
-Date: Mon, 28 Nov 2022 04:18:53 +0000
-Message-ID: <203396.patch.f3fdc949d8d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] python310Packages.cleo: 1.0.0a5 -> 2.0.1
+Date: Mon, 28 Nov 2022 04:18:54 +0000
+Message-ID: <203396.patch.e0beea46e2cb@nixpkgs.nixlore.dev>
 In-Reply-To: <203396@nixpkgs.nixlore.dev>
 References: <203396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203396/commits/f3fdc949d8d68f233f11de821f273bcf2ad0163e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203396/commits/e0beea46e2cb26b0cb9de359f6c746ffa5711322
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sdispater/crashtest/releases/tag/0.4.1
+fixes CVE-2022-42966
+https://github.com/python-poetry/cleo/blob/2.0.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/crashtest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cleo/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/crashtest/default.nix b/pkgs/development/python-modules/crashtest/default.nix
-index da01d77cd072..d8bd8c95b8d6 100644
---- a/pkgs/development/python-modules/crashtest/default.nix
-+++ b/pkgs/development/python-modules/crashtest/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/cleo/default.nix b/pkgs/development/python-modules/cleo/default.nix
+index e81ff175d533..f834ef198ca8 100644
+--- a/pkgs/development/python-modules/cleo/default.nix
++++ b/pkgs/development/python-modules/cleo/default.nix
+@@ -3,21 +3,21 @@
+ , fetchFromGitHub
+ , crashtest
+ , poetry-core
+-, pylev
+ , pytest-mock
+ , pytestCheckHook
++, rapidfuzz
+ }:
  
  buildPythonPackage rec {
-   pname = "crashtest";
--  version = "0.4.0";
-+  version = "0.4.1";
-   disabled = !(pythonAtLeast "3.6");
+   pname = "cleo";
+-  version = "1.0.0a5";
++  version = "2.0.1";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-1imwDx1OecMWkJ9Ot2O7yym1ENZfveE2Whzrk6t/pMg=";
-+    sha256 = "sha256-gNex8xbr+9Qp9kgHbWJ1yHe6MLpIl53kGRcUp1Jm8M4=";
+   src = fetchFromGitHub {
+     owner = "python-poetry";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-FtGGIRF/tA2OWEjkCFwa1HHg6VY+5E5mAiJC/zjUC1g=";
++    hash = "sha256-y9PYlGSPLpZl9Ad2AFuDKIopH0LRETLp35aiZtLcXzM=";
    };
  
-   # has tests, but only on GitHub, however the pyproject build fails for me
+   postPatch = ''
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     crashtest
+-    pylev
++    rapidfuzz
+   ];
+ 
+   pythonImportsCheck = [
+@@ -48,6 +48,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/python-poetry/cleo";
++    changelog = "https://github.com/python-poetry/cleo/blob/${src.rev}/CHANGELOG.md";
+     description = "Allows you to create beautiful and testable command-line interfaces";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jakewaksbaum ];
