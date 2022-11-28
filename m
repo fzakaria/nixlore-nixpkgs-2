@@ -1,15 +1,15 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lirc: 0.10.1 -> 0.10.2
-Date: Mon, 28 Nov 2022 19:35:24 +0000
-Message-ID: <200558.merged.1669664124@nixpkgs.nixlore.dev>
-In-Reply-To: <200558@nixpkgs.nixlore.dev>
-References: <200558@nixpkgs.nixlore.dev>
+Subject: Re: lirc: plugin ftdi is missing (pkg-config in depsBuildBuild)
+Date: Mon, 28 Nov 2022 19:35:25 +0000
+Message-ID: <200566.closed.1669664125@nixpkgs.nixlore.dev>
+In-Reply-To: <200566@nixpkgs.nixlore.dev>
+References: <200566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200566
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faa0a85ca35f7dbc15b2f08968d45536017996df.
+Closed.
