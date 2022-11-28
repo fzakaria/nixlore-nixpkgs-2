@@ -1,36 +1,35 @@
-From: "Louis Tim Larsen" <louis@louis.dk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libhdhomerun: 20220303 -> 20221031
-Date: Mon, 28 Nov 2022 19:10:13 +0000
-Message-ID: <203493.patch.4e5a1f19690f@nixpkgs.nixlore.dev>
-In-Reply-To: <203493@nixpkgs.nixlore.dev>
-References: <203493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.pypykatz: 0.6.2 -> 0.6.3
+Date: Mon, 28 Nov 2022 19:11:31 +0000
+Message-ID: <203491.c1329613901@nixpkgs.nixlore.dev>
+In-Reply-To: <203491@nixpkgs.nixlore.dev>
+References: <203491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203493/commits/4e5a1f19690fd51841f3a790032115c8a0b316e3
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203491#issuecomment-1329613901
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libhdhomerun/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 203491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libhdhomerun/default.nix b/pkgs/development/libraries/libhdhomerun/default.nix
-index 0c84cb7e0b18..2d787a6875aa 100644
---- a/pkgs/development/libraries/libhdhomerun/default.nix
-+++ b/pkgs/development/libraries/libhdhomerun/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libhdhomerun";
--  version = "20220303";
-+  version = "20221031";
- 
-   src = fetchurl {
-     url = "https://download.silicondust.com/hdhomerun/libhdhomerun_${version}.tgz";
--    sha256 = "sha256-HlT/78LUiTkRUB2jHmYrnQY+bBiv4stcZlMyUnelSpc=";
-+    sha256 = "0pr3g26hcb9kxg3p6in7w13b0263m1vadl973lsmp94bf4nzr5kx";
-   };
- 
-   patchPhase = lib.optionalString stdenv.isDarwin ''
+  17 packages built:
+
+- crackmapexec
+- python310Packages.aardwolf
+- python310Packages.aiosmb
+- python310Packages.asyauth
+- python310Packages.lsassy
+- python310Packages.minikerberos
+- python310Packages.msldap
+- python310Packages.pypykatz
+- python310Packages.winsspi
+- python39Packages.aardwolf
+- python39Packages.aiosmb
+- python39Packages.asyauth
+- python39Packages.lsassy
+- python39Packages.minikerberos
+- python39Packages.msldap
+- python39Packages.pypykatz
+- python39Packages.winsspi
