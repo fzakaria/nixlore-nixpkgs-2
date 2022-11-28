@@ -1,38 +1,38 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/90] stack: remove overrides
-Date: Mon, 28 Nov 2022 19:49:38 +0000
-Message-ID: <203499.patch.d9f1f9691439@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/90] haskell.packages.ghc90.hashable: add missing dep of base-orphans
+Date: Mon, 28 Nov 2022 19:49:39 +0000
+Message-ID: <203499.patch.96a8ea3166fe@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/d9f1f969143979b8e9f4051828227ba74d087689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/96a8ea3166fee02f8140bda5488847fe1d282486
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/configuration-common.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ .../haskell-modules/configuration-ghc-9.0.x.nix          | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index be8030cf6bd6..d7c8f659f008 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1071,14 +1071,7 @@ self: super: {
-   # https://github.com/haskell-hvr/hgettext/issues/14
-   hgettext = doJailbreak super.hgettext;
- 
--  stack =
--    self.generateOptparseApplicativeCompletions [ "stack" ]
--      # stack has a bunch of constraints in its .cabal file that don't seem to be necessary
--      (doJailbreak
--          (super.stack.overrideScope (self: super: {
--            # Needs Cabal-3.6
--            Cabal = self.Cabal_3_6_3_0;
--          })));
-+  stack = self.generateOptparseApplicativeCompletions [ "stack" ] super.stack;
- 
-   # Too strict version bound on hashable-time.
-   # Tests require newer package version.
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+index 49a97e8b9178..93b7118b8ef0 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+@@ -72,7 +72,14 @@ self: super: {
+   dec = doJailbreak super.dec;
+   ed25519 = doJailbreak super.ed25519;
+   hackage-security = doJailbreak super.hackage-security;
+-  hashable = overrideCabal (drv: { postPatch = "sed -i -e 's,integer-gmp .*<1.1,integer-gmp < 2,' hashable.cabal"; }) (doJailbreak (dontCheck super.hashable));
++  hashable =
++    pkgs.lib.pipe
++      super.hashable
++      [ (overrideCabal (drv: { postPatch = "sed -i -e 's,integer-gmp .*<1.1,integer-gmp < 2,' hashable.cabal"; }))
++        doJailbreak
++        dontCheck
++        (addExtraLibrary self.base-orphans)
++      ];
+   hashable-time = doJailbreak super.hashable-time;
+   HTTP = overrideCabal (drv: { postPatch = "sed -i -e 's,! Socket,!Socket,' Network/TCP.hs"; }) (doJailbreak super.HTTP);
+   integer-logarithms = overrideCabal (drv: { postPatch = "sed -i -e 's,integer-gmp <1.1,integer-gmp < 2,' integer-logarithms.cabal"; }) (doJailbreak super.integer-logarithms);
