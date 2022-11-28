@@ -1,41 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] wayland-protocols: 1.27 -> 1.29
-Date: Mon, 28 Nov 2022 09:27:32 +0000
-Message-ID: <203426.patch.24d02f17a94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] Merge pull request #199844 from vincentbernat/fix/git-clang-format
+Date: Mon, 28 Nov 2022 09:27:33 +0000
+Message-ID: <203426.patch.5559f2b7726c@nixpkgs.nixlore.dev>
 In-Reply-To: <203426@nixpkgs.nixlore.dev>
 References: <203426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/24d02f17a94fefd007afa64f6ab17b5c08a3a444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/5559f2b7726c38e39ec8877a005ae94bfe9ff52f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcements:
-- 1.28: https://lists.freedesktop.org/archives/wayland-devel/2022-November/042490.html
-- 1.29: https://lists.freedesktop.org/archives/wayland-devel/2022-November/042499.html
----
- pkgs/development/libraries/wayland/protocols.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index 34b5d4ff3c6e..1bd4e47e3827 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wayland-protocols";
--  version = "1.27";
-+  version = "1.29";
- 
-   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
- 
-   src = fetchurl {
-     url = "https://gitlab.freedesktop.org/wayland/${pname}/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
--    hash = "sha256-kEbxCkJdTioAlloDrPtrP7V1pWUDrHLCuGghxpZTN1w=";
-+    hash = "sha256-4l6at1rHNnBN3v6S6PmshzC+q29WTbYvetaVu6T/ntg=";
-   };
- 
-   postPatch = lib.optionalString doCheck ''
+[nixlore: commit 5559f2b7726c38e39ec8877a005ae94bfe9ff52f is a merge and has no patch of its own.]
