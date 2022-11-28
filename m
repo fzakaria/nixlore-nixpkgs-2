@@ -1,60 +1,47 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] nixos/kexec-boot: split boot script into file
-Date: Mon, 28 Nov 2022 07:53:20 +0000
-Message-ID: <203415.patch.42bf624c0b57@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] nixos/kexec-boot: reformat
+Date: Mon, 28 Nov 2022 07:53:21 +0000
+Message-ID: <203415.patch.ed692120e183@nixpkgs.nixlore.dev>
 In-Reply-To: <203415@nixpkgs.nixlore.dev>
 References: <203415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415/commits/42bf624c0b57ea1f8e7088ddf2dca0f9accd56ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415/commits/ed692120e18345ca82fec72c320f2cccb9f30cc5
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This matches the four spaces and camel case variable naming convention
+that seems the most common in separate NixOS shell script files.
 ---
- nixos/modules/installer/netboot/kexec-boot.sh | 10 ++++++++++
- nixos/modules/installer/netboot/netboot.nix   | 13 +------------
- 2 files changed, 11 insertions(+), 12 deletions(-)
- create mode 100755 nixos/modules/installer/netboot/kexec-boot.sh
+ nixos/modules/installer/netboot/kexec-boot.sh | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/modules/installer/netboot/kexec-boot.sh b/nixos/modules/installer/netboot/kexec-boot.sh
-new file mode 100755
-index 000000000000..6e68e98adb3f
---- /dev/null
+index 6e68e98adb3f..1b911766a3ab 100755
+--- a/nixos/modules/installer/netboot/kexec-boot.sh
 +++ b/nixos/modules/installer/netboot/kexec-boot.sh
-@@ -0,0 +1,10 @@
-+#!/usr/bin/env bash
-+if ! kexec -v >/dev/null 2>&1; then
-+  echo "kexec not found: please install kexec-tools" 2>&1
-+  exit 1
-+fi
-+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-+kexec --load ${SCRIPT_DIR}/bzImage \
-+  --initrd=${SCRIPT_DIR}/initrd.gz \
-+  --command-line="$(< "${SCRIPT_DIR}/kernel-params")"
-+kexec -e
-diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
-index e1646786755b..f5621a55895a 100644
---- a/nixos/modules/installer/netboot/netboot.nix
-+++ b/nixos/modules/installer/netboot/netboot.nix
-@@ -103,18 +103,7 @@ with lib;
- 
-     # A script invoking kexec on ./bzImage and ./initrd.gz.
-     # Usually used through system.build.kexecTree, but exposed here for composability.
--    system.build.kexecScript = pkgs.writeScript "kexec-boot" ''
--      #!/usr/bin/env bash
--      if ! kexec -v >/dev/null 2>&1; then
--        echo "kexec not found: please install kexec-tools" 2>&1
--        exit 1
--      fi
--      SCRIPT_DIR=$( cd -- "$( dirname -- "''${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
--      kexec --load ''${SCRIPT_DIR}/bzImage \
--        --initrd=''${SCRIPT_DIR}/initrd.gz \
--        --command-line="$(< "''${SCRIPT_DIR}/kernel-params")"
--      kexec -e
--    '';
-+    system.build.kexecScript = ./kexec-boot.sh;
- 
-     # A tree containing the kexec-boot script and its dependencies.
-     system.build.kexecTree = pkgs.linkFarm "kexec-tree" [
+@@ -1,10 +1,15 @@
+ #!/usr/bin/env bash
+-if ! kexec -v >/dev/null 2>&1; then
+-  echo "kexec not found: please install kexec-tools" 2>&1
+-  exit 1
++
++if ! kexec -v &>/dev/null; then
++    echo 'kexec not found: please install kexec-tools' 2>&1
++    exit 1
+ fi
+-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+-kexec --load ${SCRIPT_DIR}/bzImage \
+-  --initrd=${SCRIPT_DIR}/initrd.gz \
+-  --command-line="$(< "${SCRIPT_DIR}/kernel-params")"
++
++kexecTree=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
++
++kexec --load \
++    --initrd="$kexecTree/initrd.gz" \
++    --command-line="$(<"$kexecTree/kernel-params")" \
++    -- "$kexecTree/bzImage"
++
+ kexec -e
