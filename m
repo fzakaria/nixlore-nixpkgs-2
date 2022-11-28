@@ -1,37 +1,58 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/90] hpack: work around test suite choking on CRLF
-Date: Mon, 28 Nov 2022 19:48:53 +0000
-Message-ID: <203499.patch.86aa694b5812@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/90] haskellPackages: bump default GHC to 9.2.x
+Date: Mon, 28 Nov 2022 19:48:54 +0000
+Message-ID: <203499.patch.25bf15deb6c6@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/86aa694b5812368ac71a3bf43f026696d79b0e05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/25bf15deb6c6a1cfec7c342ee0938c61474c3329
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/all-packages.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9d8515613029..40ba9a84b6a6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1050,6 +1050,14 @@ self: super: {
-   # dontCheck: use of non-standard strptime "%s" which musl doesn't support; only used in test
-   unix-time = if pkgs.stdenv.hostPlatform.isMusl then dontCheck super.unix-time else super.unix-time;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e0e798be20b..fbfc01c347f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5054,7 +5054,7 @@ with pkgs;
  
-+  # Workaround for https://github.com/sol/hpack/issues/528
-+  # The hpack test suite can't deal with the CRLF line endings hackage revisions insert
-+  hpack = overrideCabal (drv: {
-+    postPatch = drv.postPatch or "" + ''
-+      "${lib.getBin pkgs.buildPackages.dos2unix}/bin/dos2unix" *.cabal
-+    '';
-+  }) super.hpack;
-+
-   # hslua has tests that appear to break when using musl.
-   # https://github.com/hslua/hslua/issues/106
-   # Note that hslua is currently version 1.3.  However, in the latest version
+   nixel = callPackage ../tools/nix/nixel { };
+ 
+-  nix-output-monitor = callPackage ../tools/nix/nix-output-monitor { haskellPackages = haskell.packages.ghc92; };
++  nix-output-monitor = callPackage ../tools/nix/nix-output-monitor { };
+ 
+   nix-template = callPackage ../tools/package-management/nix-template {
+     inherit (darwin.apple_sdk.frameworks) Security;
+@@ -14393,13 +14393,11 @@ with pkgs;
+ 
+   haskell = callPackage ./haskell-packages.nix { };
+ 
+-  # Please update doc/languages-frameworks/haskell.section.md, “Our
+-  # current default compiler is”, if you bump this:
+   haskellPackages = dontRecurseIntoAttrs
+     # Prefer native-bignum to avoid linking issues with gmp
+     (if stdenv.hostPlatform.isStatic
+-       then haskell.packages.native-bignum.ghc90
+-       else haskell.packages.ghc90);
++       then haskell.packages.native-bignum.ghc92
++       else haskell.packages.ghc92);
+ 
+   # haskellPackages.ghc is build->host (it exposes the compiler used to build the
+   # set, similarly to stdenv.cc), but pkgs.ghc should be host->target to be more
+@@ -14412,8 +14410,8 @@ with pkgs;
+   ghc = targetPackages.haskellPackages.ghc or
+     # Prefer native-bignum to avoid linking issues with gmp
+     (if stdenv.targetPlatform.isStatic
+-       then haskell.compiler.native-bignum.ghc90
+-       else haskell.compiler.ghc90);
++       then haskell.compiler.native-bignum.ghc92
++       else haskell.compiler.ghc92);
+ 
+   cabal-install = haskell.lib.compose.justStaticExecutables haskellPackages.cabal-install;
+ 
