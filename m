@@ -1,17 +1,20 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appgate-sdp: 6.0.2 -> 6.0.3
-Date: Mon, 28 Nov 2022 10:05:02 +0000
-Message-ID: <203409.r1195523534@nixpkgs.nixlore.dev>
-In-Reply-To: <203409@nixpkgs.nixlore.dev>
-References: <203409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] tagainijisho: 1.2.1 -> 1.2.2
+Date: Mon, 28 Nov 2022 10:08:21 +0000
+Message-ID: <203432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203409#pullrequestreview-1195523534
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203432
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #203212.
 
-Reviewed-by: ymatsiuk <ymatsiuk@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203432
+base-commit: 0cd39aed9d70bbd28acc47f00fc7c131d736982d
