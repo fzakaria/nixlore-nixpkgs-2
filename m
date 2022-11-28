@@ -1,50 +1,52 @@
-From: "Chuang Zhu" <git@chuang.cz>
+From: "MidAutumnMoon" <me@418.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] glslang: fix broken paths in output cmake files
-Date: Mon, 28 Nov 2022 09:28:19 +0000
-Message-ID: <203426.patch.406556600328@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] libyuv: fix libyuv.so not linking against libjpeg
+Date: Mon, 28 Nov 2022 09:28:20 +0000
+Message-ID: <203426.patch.ddd1e5661060@nixpkgs.nixlore.dev>
 In-Reply-To: <203426@nixpkgs.nixlore.dev>
 References: <203426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/40655660032852e0ab88ec6164c53e5c6329a9ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/ddd1e56610607ceec26054fee2afb8421678b1c3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/glslang/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/development/libraries/libyuv/default.nix         |  4 +++-
+ .../libyuv/link-library-against-libjpeg.patch         | 11 +++++++++++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/libyuv/link-library-against-libjpeg.patch
 
-diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
-index dddf7a2b63d5..d93f647f8462 100644
---- a/pkgs/development/compilers/glslang/default.nix
-+++ b/pkgs/development/compilers/glslang/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchFromGitHub
-+, fetchpatch
- , bison
- , cmake
- , jq
-@@ -26,6 +27,20 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libyuv/default.nix b/pkgs/development/libraries/libyuv/default.nix
+index d0d692ed9815..f4415b51f810 100644
+--- a/pkgs/development/libraries/libyuv/default.nix
++++ b/pkgs/development/libraries/libyuv/default.nix
+@@ -24,7 +24,9 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ cmake python3 bison jq ];
+   buildInputs = [ libjpeg ];
  
+-  NIX_CFLAGS_LINK = lib.optional stdenv.isDarwin "-ljpeg";
 +  patches = [
-+    # https://github.com/NixOS/nixpkgs/pull/201747
-+    (fetchpatch {
-+      name = "Fix-locations-of-cmake-files-in-side-compat-shims.patch";
-+      url = "https://github.com/KhronosGroup/glslang/commit/88fd417b0bb7d91755961c70e846d274c182f2b0.patch";
-+      hash = "sha256-rjeaPX5Ieem6zkICNvPd2SjvvLzG5wBERZfDLZEJsAk=";
-+    })
-+    (fetchpatch {
-+      name = "Use-CMAKE_INSTALL_FULL_LIBDIR-in-compat-cmake-files.patch";
-+      url = "https://github.com/KhronosGroup/glslang/commit/7627bd89583c5aafb8b38c81c15494019271fabf.patch";
-+      hash = "sha256-1Dwhn78PG4gAGgEwTXpC+mkZRyvy8sTIsEvihXFeNaQ=";
-+    })
++    ./link-library-against-libjpeg.patch
 +  ];
-+
-   postPatch = ''
-     cp --no-preserve=mode -r "${spirv-tools.src}" External/spirv-tools
-     ln -s "${spirv-headers.src}" External/spirv-tools/external/spirv-headers
+ 
+   meta = with lib; {
+     homepage = "https://chromium.googlesource.com/libyuv/libyuv";
+diff --git a/pkgs/development/libraries/libyuv/link-library-against-libjpeg.patch b/pkgs/development/libraries/libyuv/link-library-against-libjpeg.patch
+new file mode 100644
+index 000000000000..d0f3d2968462
+--- /dev/null
++++ b/pkgs/development/libraries/libyuv/link-library-against-libjpeg.patch
+@@ -0,0 +1,11 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 636531ee..af1b0e4e 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -39,6 +39,7 @@ INCLUDE ( FindJPEG )
++ if (JPEG_FOUND)
++   include_directories( ${JPEG_INCLUDE_DIR} )
++   target_link_libraries( yuvconvert ${JPEG_LIBRARY} )
+++  target_link_libraries( ${ly_lib_shared} ${JPEG_LIBRARY} )
++   add_definitions( -DHAVE_JPEG )
++ endif()
