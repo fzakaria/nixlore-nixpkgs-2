@@ -1,26 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LogicalOverflow" <LogicalOverflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: fix background launch in desktop file
-Date: Mon, 28 Nov 2022 12:31:02 +0000
-Message-ID: <203421.rc1033484777@nixpkgs.nixlore.dev>
-In-Reply-To: <203421.patch.ca3bf6506aa4@nixpkgs.nixlore.dev>
-References: <203421@nixpkgs.nixlore.dev> <203421.patch.ca3bf6506aa4@nixpkgs.nixlore.dev>
+Subject: headscale: 0.16.4 -> 0.17.0
+Date: Mon, 28 Nov 2022 12:34:28 +0000
+Message-ID: <203446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203421#discussion_r1033484777
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203446
+X-GitHub-Login: LogicalOverflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-> @@ -114,7 +114,10 @@ stdenv.mkDerivation rec {
->  
->      # Fix the desktop link
->      substituteInPlace $out/share/applications/signal-desktop.desktop \
-> -      --replace /opt/Signal/signal-desktop $out/bin/signal-desktop
-> +      --replace /opt/Signal/signal-desktop "$out/bin/signal-desktop --start-in-tray"
-> +    # Fix end of command - redirect stdout
-> +    substituteInPlace $out/share/applications/signal-desktop.desktop \
-> +      --replace "%U" "> /tmp/signal-desktop.log %U"
+###### Checklist
 
-This looks like a security vulnerability actually. Signal-desktop should not do this as every process can write to `/tmp/` and replace it with a symlink to something else.
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `headscale`
+
+current version: v0.16.4
+desired version: v0.17.0
+
+Link to the new version: https://github.com/juanfont/headscale/releases/tag/v0.17.0
+
+This version upgrade also most likely requires a change to the `headscale` module, as the `log_level` option has been moved.
+
+I am happy to create a PR for this, if desired
+
+###### Notify maintainers
+
+maintainers: @kradalby @06kellyjac @NKJe
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203446
