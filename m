@@ -1,36 +1,40 @@
-From: "ajs124" <git@ajs124.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] clamav: 0.105.1 -> 1.0.0
-Date: Mon, 28 Nov 2022 21:50:03 +0000
-Message-ID: <203517.patch.8968f0695729@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python310Packages.cyclonedx-python-lib: 3.1.0 -> 3.1.1
+Date: Mon, 28 Nov 2022 21:50:04 +0000
+Message-ID: <203517.patch.9aef663e5d76@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/8968f069572959123c18b240daf9fc358a769e03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/9aef663e5d763aeaf3cb2437aa62b47f4899f6a0
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/clamav/default.nix | 4 ++--
+ .../python-modules/cyclonedx-python-lib/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
-index 16cd827b8f3b..e9e6314f2015 100644
---- a/pkgs/tools/security/clamav/default.nix
-+++ b/pkgs/tools/security/clamav/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
+index a2d94a8dbaaa..78261d1f005a 100644
+--- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
++++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
+@@ -21,7 +21,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "clamav";
--  version = "0.105.1";
-+  version = "1.0.0";
+ buildPythonPackage rec {
+   pname = "cyclonedx-python-lib";
+-  version = "3.1.0";
++  version = "3.1.1";
+   format = "pyproject";
  
-   src = fetchurl {
-     url = "https://www.clamav.net/downloads/production/${pname}-${version}.tar.gz";
--    sha256 = "sha256-0rwWN024iablpqxA+MbnACVKA5rKpTaIWgnu6kuFKfY=";
-+    hash = "sha256-vaObuFaQLm3WB36jE6Pri+zNSH4AgqlZF4d/Kymc2G4=";
+   disabled = pythonOlder "3.9";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "CycloneDX";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pbwhjxlEdne426CiUORSM8w6MXpgpjMWoH37TnXxA5s=";
++    hash = "sha256-DajXu8aZAZyr7o0fGH9do9i/z+UqMMkcMXjbETtWa1g=";
    };
  
-   patches = [
+   nativeBuildInputs = [
