@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] bunyan-rs: 0.1.7 -> 0.1.9
-Date: Mon, 28 Nov 2022 21:50:38 +0000
-Message-ID: <203517.patch.f790653c776d@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] blackfire: 2.10.0 -> 2.13.1
+Date: Mon, 28 Nov 2022 21:50:39 +0000
+Message-ID: <203517.patch.6841bab68118@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/f790653c776d398394b436b9cc4dfb13a374e177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/6841bab681185617d68cbff827ff20c19c59129e
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/bunyan-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/blackfire/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/bunyan-rs/default.nix b/pkgs/development/tools/bunyan-rs/default.nix
-index 77191efbe4fa..28f53a148e22 100644
---- a/pkgs/development/tools/bunyan-rs/default.nix
-+++ b/pkgs/development/tools/bunyan-rs/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/tools/misc/blackfire/default.nix b/pkgs/development/tools/misc/blackfire/default.nix
+index bbf01b293c00..3dc581a06a36 100644
+--- a/pkgs/development/tools/misc/blackfire/default.nix
++++ b/pkgs/development/tools/misc/blackfire/default.nix
+@@ -10,7 +10,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "bunyan-rs";
--  version = "0.1.7";
-+  version = "0.1.9";
+ stdenv.mkDerivation rec {
+   pname = "blackfire";
+-  version = "2.10.0";
++  version = "2.13.1";
  
-   src = fetchFromGitHub {
-     owner = "LukeMathWalker";
-     repo = "bunyan";
-     rev = "v${version}";
--    sha256 = "sha256-NGM8ryOy5bxF53Ak2/UDCf47MBlx/t6wcPlt+K8qvkg=";
-+    sha256 = "sha256-dqhZIwxWBMXS2RgE8YynYrESVyAOIJ9ujAKcp2tDhvA=";
-   };
+   src = passthru.sources.${stdenv.hostPlatform.system} or (throw "Unsupported platform for blackfire: ${stdenv.hostPlatform.system}");
  
--  cargoSha256 = "sha256-kzzOEHil7mW+fsstgr4/N4i8c9rzx4TzqGfYDgkzjh0=";
-+  cargoSha256 = "sha256-sQ6f8BHGsPFPchFDjNlZimnu9i99SGYf5bYfM1/2Gac=";
+@@ -57,23 +57,23 @@ stdenv.mkDerivation rec {
+     sources = {
+       "x86_64-linux" = fetchurl {
+         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_amd64.deb";
+-        sha256 = "kyYmPU/y7pR2kx5ymDMuJvinTo5hpKs0Jy3LZPjDJyw=";
++        sha256 = "ErlIjReX6ui3rLeEpZ87HjagRp+RswpOcEk17FFd0Rk=";
+       };
+       "i686-linux" = fetchurl {
+         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_i386.deb";
+-        sha256 = "swaZmlEoKSmH95pqAYW3ygOzQKkedWhc7FOMy3RnJFs=";
++        sha256 = "S/bV7AAsZhGrOZEeAY9E78nYcIykNMNzWobulUE06XE=";
+       };
+       "aarch64-linux" = fetchurl {
+         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_arm64.deb";
+-        sha256 = "QjrLn+gxoJovMlLsIe24BNKVaFK3vgFk9BwRHSl/y3M=";
++        sha256 = "SDIaZ4k5y85cJKrQOEPehj/vhActl49UHNXSqpspaog=";
+       };
+       "aarch64-darwin" = fetchurl {
+         url = "https://packages.blackfire.io/blackfire/${version}/blackfire-darwin_arm64.pkg.tar.gz";
+-        sha256 = "pBzSswicNK8z/asmGhj+IhBSS0mPJSf91XBX75AGAtY=";
++        sha256 = "GAc3ikI8FVT9xFhrTWeX/pJVo147B0luPsS0QDYPv54=";
+       };
+       "x86_64-darwin" = fetchurl {
+         url = "https://packages.blackfire.io/blackfire/${version}/blackfire-darwin_amd64.pkg.tar.gz";
+-        sha256 = "ekeA/+N59mgDtkchEP1p4jz74goaPySmvZ6urCLcUNw=";
++        sha256 = "hy7u0lYI0qBdIDENFWea5aBeZWwwDITAl7WTlXjQuyM=";
+       };
+     };
  
-   meta = with lib; {
-     description = "A CLI to pretty print logs in bunyan format (Rust port of the original JavaScript bunyan CLI)";
