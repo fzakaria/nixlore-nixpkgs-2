@@ -1,27 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nixos/kexec-boot: various improvements
-Date: Mon, 28 Nov 2022 15:52:26 +0000
-Message-ID: <203415.rc1033718203@nixpkgs.nixlore.dev>
-In-Reply-To: <203415.rc1033470921@nixpkgs.nixlore.dev>
-References: <203415@nixpkgs.nixlore.dev> <203415.rc1033470921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.snowflake-connector-python: 2.8.0 -> 2.8.2
+Date: Mon, 28 Nov 2022 15:56:18 +0000
+Message-ID: <203398.rc1033723041@nixpkgs.nixlore.dev>
+In-Reply-To: <203398.rc1033508515@nixpkgs.nixlore.dev>
+References: <203398@nixpkgs.nixlore.dev> <203398.rc1033508515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415#discussion_r1033718203
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203398#discussion_r1033723041
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/netboot/kexec-boot.sh b/nixos/modules/installer/netboot/kexec-boot.sh
-> @@ -0,0 +1,77 @@
-> [...]
-> +    --initrd="$initrd" \
-> +    --append="$kernelParams" \
-> +    -- "$kexecTree/kernel"
-> +
-> +cleanup
-> +
-> +if [[ -d /run/systemd/system ]] && command -v systemctl >/dev/null; then
-> +    systemctl kexec
+> diff --git a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
+> @@ -9,14 +9,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "snowflake-sqlalchemy";
+> -  version = "1.4.3";
+> +  version = "1.4.4";
 
-But the question is if this leaves the machine in an unusable state or if this just fails and one can run different commands?
+Thanks for the confirmation, I was not sure if I missed something or not
