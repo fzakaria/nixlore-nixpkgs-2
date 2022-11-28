@@ -1,33 +1,58 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/90] haskellPackages.multipart: allow bytestring-0.11
-Date: Mon, 28 Nov 2022 19:49:32 +0000
-Message-ID: <203499.patch.17af383f39c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/90] haskellPackages.tasty-discover: disable broken test suite
+Date: Mon, 28 Nov 2022 19:49:33 +0000
+Message-ID: <203499.patch.f89f42b554a2@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/17af383f39c877b60335d19123bf890951f6c630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/f89f42b554a2b909726e486a1027424711fe23fb
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../haskell-modules/configuration-common.nix           | 10 ++++------
+ pkgs/development/haskell-modules/configuration-nix.nix |  7 +++++++
+ 2 files changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8e9053b40397..5579dc006ea7 100644
+index 5579dc006ea7..c70c797249fe 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -132,6 +132,10 @@ self: super: {
-   # is released.
-   map-syntax = doJailbreak super.map-syntax;
+@@ -576,12 +576,10 @@ self: super: {
+   #    else dontCheck super.doctest-discover);
+   doctest-discover = dontCheck super.doctest-discover;
  
-+  # Too strict upper bound on bytestring
-+  # https://github.com/silkapp/multipart/issues/9
-+  multipart = doJailbreak super.multipart;
+-  tasty-discover = overrideCabal (drv: {
+-    # Depends on itself for testing
+-    preBuild = ''
+-      export PATH="$PWD/dist/build/tasty-discover:$PATH"
+-    '' + (drv.preBuild or "");
+-  }) super.tasty-discover;
++  # Test suite is missing an import from hspec
++  # https://github.com/haskell-works/tasty-discover/issues/9
++  # https://github.com/commercialhaskell/stackage/issues/6584#issuecomment-1326522815
++  tasty-discover = assert super.tasty-discover.version == "4.2.2"; dontCheck super.tasty-discover;
+ 
+   # Known issue with nondeterministic test suite failure
+   # https://github.com/nomeata/tasty-expected-failure/issues/21
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 2e703ce91fc5..10222254dbe3 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -359,6 +359,13 @@ self: super: builtins.intersectAttrs super {
+     preCheck = ''export PATH="$PWD/dist/build/ghcide:$PATH"'';
+   }) super.ghcide;
+ 
++  tasty-discover = overrideCabal (drv: {
++    # Depends on itself for testing
++    preBuild = ''
++      export PATH="$PWD/dist/build/tasty-discover:$PATH"
++    '' + (drv.preBuild or "");
++  }) super.tasty-discover;
 +
-   # This test keeps being aborted because it runs too quietly for too long
-   Lazy-Pbkdf2 = if pkgs.stdenv.isi686 then dontCheck super.Lazy-Pbkdf2 else super.Lazy-Pbkdf2;
- 
+   # GLUT uses `dlopen` to link to freeglut, so we need to set the RUNPATH correctly for
+   # it to find `libglut.so` from the nix store. We do this by patching GLUT.cabal to pkg-config
+   # depend on freeglut, which provides GHC to necessary information to generate a correct RPATH.
