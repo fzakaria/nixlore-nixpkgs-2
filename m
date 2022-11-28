@@ -1,33 +1,15 @@
-From: "David Zmick" <david@dpzmick.com>
+From: "urlordjames" <urlordjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mark gdb as unsupported on aarch64-darwin
-Date: Mon, 28 Nov 2022 00:05:04 +0000
-Message-ID: <203373.patch.ad651f02dd28@nixpkgs.nixlore.dev>
-In-Reply-To: <203373@nixpkgs.nixlore.dev>
-References: <203373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] drogon: 1.8.1 -> 1.8.2
+Date: Mon, 28 Nov 2022 00:05:34 +0000
+Message-ID: <203165.c1328376249@nixpkgs.nixlore.dev>
+In-Reply-To: <203165@nixpkgs.nixlore.dev>
+References: <203165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203373/commits/ad651f02dd28c56248fdd1fa837c75a04d63113b
-X-GitHub-Login: dpzmick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203165#issuecomment-1328376249
+X-GitHub-Login: urlordjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of Nov 2022, gdb does not support aarch64-darwin
----
- pkgs/development/tools/misc/gdb/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index 4486636a9f50..7320fe1929e3 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -141,7 +141,8 @@ stdenv.mkDerivation rec {
- 
-     license = lib.licenses.gpl3Plus;
- 
--    platforms = with platforms; linux ++ cygwin ++ darwin;
-+    # GDB upstream does not support ARM darwin
-+    platforms = with platforms; linux ++ cygwin ++ ["x86_64-darwin"];
-     maintainers = with maintainers; [ pierron globin lsix ];
-   };
- }
+I don't have the hardware to test on darwin or ARM, so I don't think I'll be of much help here...  It seems to work fine on x86_64-linux, the build worked on my machine first try (`x86_64 Linux 6.0.9, NixOS, 22.05 (Quokka), 22.05.4270.b68a6a27adb`).  I was also unable to reproduce the crash after rerunning the the tests multiple times on my machine.  Should we remove the platforms which fail from `meta.platforms` and/or open an issue upstream?
