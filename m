@@ -1,24 +1,21 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.snowflake-connector-python: 2.8.0 -> 2.8.2
-Date: Mon, 28 Nov 2022 12:58:34 +0000
-Message-ID: <203398.r1195759714@nixpkgs.nixlore.dev>
-In-Reply-To: <203398@nixpkgs.nixlore.dev>
-References: <203398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python27: switch to ActiveState's fork for Python 2
+Date: Mon, 28 Nov 2022 13:04:03 +0000
+Message-ID: <203428.r1195772351@nixpkgs.nixlore.dev>
+In-Reply-To: <203428@nixpkgs.nixlore.dev>
+References: <203428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203398#pullrequestreview-1195759714
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203428#pullrequestreview-1195772351
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs/release notes seem fine and `nixpkgs-review` is happy.
+Approved.
 
-Result of `nixpkgs-review pr 203398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I think this is a good idea.
 
-  4 packages built:
+I have not tested the build but by reading what it is about and skimming the commits they added I see no reason why there would be any issues.
 
-- python310Packages.snowflake-connector-python
-- python310Packages.snowflake-sqlalchemy
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
