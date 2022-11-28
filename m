@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitter: use nix-update in update script
-Date: Mon, 28 Nov 2022 14:07:50 +0000
-Message-ID: <203372.merged.1669644470@nixpkgs.nixlore.dev>
-In-Reply-To: <203372@nixpkgs.nixlore.dev>
-References: <203372@nixpkgs.nixlore.dev>
+Subject: Re: Ceph is attempting to use the wrong version of Lua
+Date: Mon, 28 Nov 2022 14:08:28 +0000
+Message-ID: <203298.c1329172369@nixpkgs.nixlore.dev>
+In-Reply-To: <203298@nixpkgs.nixlore.dev>
+References: <203298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203372
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203298#issuecomment-1329172369
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8035e172c434869da7df4de6e6c6e863629fb84.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/while-mounting-ceph-filesystem-got-a-modprobe-not-found/23465/7
