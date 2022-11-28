@@ -1,22 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desmume: unbreak on aarch64-linux
+Subject: Re: [PATCH 0/1] inql: 4.0.5 -> 4.0.6
 Date: Mon, 28 Nov 2022 23:03:34 +0000
-Message-ID: <203377.rc1034138742@nixpkgs.nixlore.dev>
-In-Reply-To: <203377.rc1034135745@nixpkgs.nixlore.dev>
-References: <203377@nixpkgs.nixlore.dev> <203377.rc1034135745@nixpkgs.nixlore.dev>
+Message-ID: <203492.r1196670062@nixpkgs.nixlore.dev>
+In-Reply-To: <203492@nixpkgs.nixlore.dev>
+References: <203492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203377#discussion_r1034138742
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203492#pullrequestreview-1196670062
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/desmume/default.nix b/pkgs/applications/emulators/desmume/default.nix
-> @@ -81,7 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
->      license = licenses.gpl2Plus;
->      maintainers = [ maintainers.AndersonTorres ];
->      platforms = platforms.unix;
-> -    broken = stdenv.isAarch64 && stdenv.isLinux; # ofborg failed
+Approved.
 
-Removed.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
