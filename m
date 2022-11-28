@@ -1,41 +1,30 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] smartmontools: remove unneeded inetutils
-Date: Mon, 28 Nov 2022 21:49:55 +0000
-Message-ID: <203517.patch.932d22adfc3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python310Packages.pypykatz: add changelog to meta
+Date: Mon, 28 Nov 2022 21:49:56 +0000
+Message-ID: <203517.patch.1e04fbc67e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/932d22adfc3a2f5e78479b0f409714941012330c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/1e04fbc67e9cc95e863f9ed72a4f23f0ef7a7f08
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was only needed for 'hostname', which is now provided by the
-'hostname' package, which has smaller storage footprint.
 ---
- pkgs/tools/system/smartmontools/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/pypykatz/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/system/smartmontools/default.nix b/pkgs/tools/system/smartmontools/default.nix
-index c1749030d6dd..a54c85bdaf92 100644
---- a/pkgs/tools/system/smartmontools/default.nix
-+++ b/pkgs/tools/system/smartmontools/default.nix
-@@ -6,7 +6,6 @@
- , gnused
- , hostname
- , mailutils
--, inetutils
- , IOKit
- , ApplicationServices
- }:
-@@ -19,7 +18,7 @@ let
-     sha256 = "sha256-0dtLev4JjeHsS259+qOgg19rz4yjkeX4D3ooUgS4RTI=";
-     name = "smartmontools-drivedb.h";
+diff --git a/pkgs/development/python-modules/pypykatz/default.nix b/pkgs/development/python-modules/pypykatz/default.nix
+index b926da1236cc..9641f21b4ae4 100644
+--- a/pkgs/development/python-modules/pypykatz/default.nix
++++ b/pkgs/development/python-modules/pypykatz/default.nix
+@@ -43,6 +43,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Mimikatz implementation in Python";
+     homepage = "https://github.com/skelsec/pypykatz";
++    changelog = "https://github.com/skelsec/pypykatz/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
    };
--  scriptPath = lib.makeBinPath ([ gnused hostname ] ++ lib.optionals enableMail [ inetutils mailutils ]);
-+  scriptPath = lib.makeBinPath ([ gnused hostname ] ++ lib.optionals enableMail [ mailutils ]);
- 
- in
- stdenv.mkDerivation rec {
