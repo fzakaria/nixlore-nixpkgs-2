@@ -1,15 +1,28 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/zfs: Ensure pool has datasets to decrypt
-Date: Mon, 28 Nov 2022 05:08:05 +0000
-Message-ID: <203171.c1328548661@nixpkgs.nixlore.dev>
-In-Reply-To: <203171@nixpkgs.nixlore.dev>
-References: <203171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocm-related: build documentation by default
+Date: Mon, 28 Nov 2022 05:08:31 +0000
+Message-ID: <203301.rc1033131654@nixpkgs.nixlore.dev>
+In-Reply-To: <203301.rc1033010909@nixpkgs.nixlore.dev>
+References: <203301@nixpkgs.nixlore.dev> <203301.rc1033010909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203171#issuecomment-1328548661
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203301#discussion_r1033131654
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test zfs
+> diff --git a/pkgs/development/libraries/miopen/default.nix b/pkgs/development/libraries/miopen/default.nix
+> @@ -92,6 +86,12 @@ in stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      clang
+>      llvm
+> +    latex
+> +    doxygen
+> +    sphinx
+> +    python3Packages.sphinx_rtd_theme
+> +    python3Packages.breathe
+> +    python3Packages.myst-parser
+
+I don't quite understand what you mean.
+What errors?
