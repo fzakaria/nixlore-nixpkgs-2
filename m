@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/doc/rl-2211: cleanup
-Date: Mon, 28 Nov 2022 13:25:39 +0000
-Message-ID: <203391.rc1033539489@nixpkgs.nixlore.dev>
+Date: Mon, 28 Nov 2022 13:26:48 +0000
+Message-ID: <203391.rc1033540756@nixpkgs.nixlore.dev>
 In-Reply-To: <203391.rc1033525659@nixpkgs.nixlore.dev>
 References: <203391@nixpkgs.nixlore.dev> <203391.rc1033525659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203391#discussion_r1033539489
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203391#discussion_r1033540756
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    - https://kde.org/announcements/plasma/5/5.25.0/
 > +    - https://kde.org/announcements/plasma/5/5.26.0/
 
-I think upgrading to both releases it was bothers me a bit. We ended up on 5.26, didn't we?
+Yes, we can say "upgraded from 5.24 to 5.26" and then link both changelogs.
