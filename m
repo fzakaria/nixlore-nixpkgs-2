@@ -1,23 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: drop Qt5 < 5.15
-Date: Mon, 28 Nov 2022 09:51:11 +0000
-Message-ID: <202661.rc1033329981@nixpkgs.nixlore.dev>
-In-Reply-To: <202661.patch.06624cd934e1@nixpkgs.nixlore.dev>
-References: <202661@nixpkgs.nixlore.dev> <202661.patch.06624cd934e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocwmma: init at 0.8-5.3.3
+Date: Mon, 28 Nov 2022 10:25:42 +0000
+Message-ID: <202685.rc1033366715@nixpkgs.nixlore.dev>
+In-Reply-To: <202685.rc1033006244@nixpkgs.nixlore.dev>
+References: <202685@nixpkgs.nixlore.dev> <202685.rc1033006244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202661#discussion_r1033329981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202685#discussion_r1033366715
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1266,6 +1269,9 @@ mapAliases ({
->    qr-filetransfer = throw ''"qr-filetransfer" has been renamed to "qrcp"''; # Added 2020-12-02
->    qshowdiff = throw "'qshowdiff' (Qt4) is unmaintained and not been updated since its addition in 2010"; # Added 2022-06-14
->    qt-3 = throw "qt-3 has been removed from nixpkgs, as it's unmaintained and insecure"; # Added 2021-02-15
-> +  qt512 = throw "Qt 5 versions prior to 5.15 are no longer supported upstream";  # Added 2022-11-24
-> +  qt514 = throw "Qt 5 versions prior to 5.15 are no longer supported upstream";  # Added 2022-11-24
+> diff --git a/pkgs/development/libraries/rocwmma/default.nix b/pkgs/development/libraries/rocwmma/default.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +, texlive ? null
+> +, doxygen ? null
+> +, sphinx ? null
+> +, python3Packages ? null
+> +, buildTests ? false
+> +, buildSamples ? false
+> +, buildDocs ? false
+> +, gpuTargets ? null # gpuTargets = [ "gfx908:xnack-" "gfx90a:xnack-" "gfx90a:xnack+" ... ]
 
-same here
+> I was under the impression it was to not include those packages and make the closure smaller.
+
+It is enough to use lib.optional(s) or if else then for that.
+
+> Would it be better to change it to something like `[ ]`?
+
+That depends on how it should be handled. If only the entries in the list matter than having it by default an empty list is better defined. If there is a difference between null and empty list then it maybe shouldn't be changed.
