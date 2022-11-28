@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] honk: init at 0.9.8
-Date: Mon, 28 Nov 2022 09:15:02 +0000
-Message-ID: <202698.r1195442727@nixpkgs.nixlore.dev>
-In-Reply-To: <202698@nixpkgs.nixlore.dev>
-References: <202698@nixpkgs.nixlore.dev>
+Subject: Re: (Gnome Extension) Arc Menu
+Date: Mon, 28 Nov 2022 09:19:42 +0000
+Message-ID: <203004.c1328767416@nixpkgs.nixlore.dev>
+In-Reply-To: <203004@nixpkgs.nixlore.dev>
+References: <203004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202698#pullrequestreview-1195442727
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203004#issuecomment-1328767416
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would suggest renaming the man pages first (`mv docs/{,honk-}intro.1`) and then installing them with `installManPage`.
+Hoo boi, our "package out of date template" is so bad :/
+
+Anyways, this might be a good opportunity to try and get automatic packaging for that extension.
