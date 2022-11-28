@@ -1,32 +1,38 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/90] haskellPackages.hspec-contrib: dontCheck
-Date: Mon, 28 Nov 2022 19:49:37 +0000
-Message-ID: <203499.patch.8d2634056d82@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/90] stack: remove overrides
+Date: Mon, 28 Nov 2022 19:49:38 +0000
+Message-ID: <203499.patch.d9f1f9691439@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/8d2634056d82769c4223869b55d06567293cc697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/d9f1f969143979b8e9f4051828227ba74d087689
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../development/haskell-modules/configuration-common.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0f220a0fab95..be8030cf6bd6 100644
+index be8030cf6bd6..d7c8f659f008 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1552,6 +1552,9 @@ self: super: {
-   # So let's not go there and just disable the tests altogether.
-   hspec-core = dontCheck super.hspec-core;
+@@ -1071,14 +1071,7 @@ self: super: {
+   # https://github.com/haskell-hvr/hgettext/issues/14
+   hgettext = doJailbreak super.hgettext;
  
-+  # tests seem to require a different version of hspec-core
-+  hspec-contrib = dontCheck super.hspec-contrib;
-+
-   # github.com/ucsd-progsys/liquidhaskell/issues/1729
-   liquidhaskell = super.liquidhaskell.override { Diff = self.Diff_0_3_4; };
-   Diff_0_3_4 = dontCheck super.Diff_0_3_4;
+-  stack =
+-    self.generateOptparseApplicativeCompletions [ "stack" ]
+-      # stack has a bunch of constraints in its .cabal file that don't seem to be necessary
+-      (doJailbreak
+-          (super.stack.overrideScope (self: super: {
+-            # Needs Cabal-3.6
+-            Cabal = self.Cabal_3_6_3_0;
+-          })));
++  stack = self.generateOptparseApplicativeCompletions [ "stack" ] super.stack;
+ 
+   # Too strict version bound on hashable-time.
+   # Tests require newer package version.
