@@ -1,17 +1,27 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msmtp: need ping from inetutils on darwin
-Date: Mon, 28 Nov 2022 23:14:27 +0000
-Message-ID: <202277.c1329873330@nixpkgs.nixlore.dev>
-In-Reply-To: <202277@nixpkgs.nixlore.dev>
-References: <202277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docker: add overrides options back
+Date: Mon, 28 Nov 2022 23:53:21 +0000
+Message-ID: <202437.rc1034166815@nixpkgs.nixlore.dev>
+In-Reply-To: <202437.rc1033953455@nixpkgs.nixlore.dev>
+References: <202437@nixpkgs.nixlore.dev> <202437.rc1033953455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202277#issuecomment-1329873330
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202437#discussion_r1034166815
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned privately, I didn't have a rough weekend! Thanks for the concern.
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -13,11 +11,14 @@ rec {
+> [...]
+> -      , nixosTests
+> +      , sqlite, iproute2, docker-buildx, docker-compose
+> +      , iptables, e2fsprogs, xz, util-linux, xfsprogs, git
+> +      , procps, rootlesskit, slirp4netns, fuse-overlayfs, nixosTests
+>        , clientOnly ? !stdenv.isLinux, symlinkJoin
+> +      , withSystemd ? true, systemd
+> +      , withBtrfs ? true, btrfs-progs
+> +      , withLvm ? true, lvm2
 
-I'm happy to pick up the testing, if necessary, once the update to resholve has been merged.
+#203535
