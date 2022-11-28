@@ -1,34 +1,59 @@
 From: "Gabriella Gonzalez" <gabriella@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 88/90] s/for use for/for use with/
-Date: Mon, 28 Nov 2022 19:50:15 +0000
-Message-ID: <203499.patch.e6bab49e370b@nixpkgs.nixlore.dev>
+Subject: [PATCH 89/90] Move `installDistPhase` to `postPhases`
+Date: Mon, 28 Nov 2022 19:50:16 +0000
+Message-ID: <203499.patch.7230b9c22c66@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/e6bab49e370b7b6f3d41633d821bfb691d760c18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/7230b9c22c668300780e2f72878b5c3d93d587bf
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… based on feedback from @MaxGabriel
----
- pkgs/development/haskell-modules/lib/compose.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There are two reasons for doing this:
 
-diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
-index 63de602d9faf..275aa0cb8b50 100644
---- a/pkgs/development/haskell-modules/lib/compose.nix
-+++ b/pkgs/development/haskell-modules/lib/compose.nix
-@@ -464,8 +464,8 @@ rec {
-     allowInconsistentDependencies = true;
-   });
+- We can get rid of the hack to remove the dist output from the outputs
+
+- We can ensure that any changes that happen in the install phase are
+  correctly reflected in the `dist` export
+---
+ pkgs/development/haskell-modules/generic-builder.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 9af1f1deec9e..4ff3ee896361 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -240,6 +240,8 @@ let
+     "--ghc-options=-haddock"
+   ];
  
--  # The motivation for this utility is for use for CI builds in order to avoid a
--  # full rebuild on every commit to the trunk development branch or every pull
-+  # The motivation for this utility is for use with CI builds in order to avoid
-+  # a full rebuild on every commit to the trunk development branch or every pull
-   # request.  For more details, see:
-   #
-   # https://harry.garrood.me/blog/easy-incremental-haskell-ci-builds-with-ghc-9.4/
++  postPhases = optional doInstallDist [ "installDistPhase" ];
++
+   setupCompileFlags = [
+     (optionalString (!coreSetup) "-${nativePackageDbFlag}=$setupPackageConfDir")
+     (optionalString enableParallelBuilding (parallelBuildingFlags))
+@@ -318,8 +320,7 @@ stdenv.mkDerivation ({
+ 
+   prePhases = ["setupCompilerEnvironmentPhase"];
+   preConfigurePhases = ["compileBuildDriverPhase"];
+-  preInstallPhases =
+-    ["haddockPhase"] ++ optional doInstallDist "installDistPhase";
++  preInstallPhases = ["haddockPhase"];
+ 
+   inherit src;
+ 
+@@ -733,10 +734,7 @@ stdenv.mkDerivation ({
+ // optionalAttrs (args ? preFixup)               { inherit preFixup; }
+ // optionalAttrs (args ? postFixup)              { inherit postFixup; }
+ // optionalAttrs (args ? dontStrip)              { inherit dontStrip; }
+-// optionalAttrs enableSeparateDistOutput {
+-     # Don't strip the dist output
+-     preFixupHooks = [ "outputs=(\${outputs[@]/dist})" ];
+-   }
++// optionalAttrs (postPhases != [])              { inherit postPhases; }
+ // optionalAttrs (stdenv.buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
+ )
+ )
