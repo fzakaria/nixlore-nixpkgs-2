@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retext: 7.2.3 -> 8.0.0
-Date: Mon, 28 Nov 2022 22:07:52 +0000
-Message-ID: <196122.merged.1669673272@nixpkgs.nixlore.dev>
-In-Reply-To: <196122@nixpkgs.nixlore.dev>
-References: <196122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncua: init at 1.0.0
+Date: Mon, 28 Nov 2022 22:17:39 +0000
+Message-ID: <196552.merged.1669673859@nixpkgs.nixlore.dev>
+In-Reply-To: <196552@nixpkgs.nixlore.dev>
+References: <196552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196552
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c67f886da82d33273074e25282b0b991bd2ecb9e.
+Merged into master as dfc8fe37709f969e930351f3a4b779ed840ac86c.
