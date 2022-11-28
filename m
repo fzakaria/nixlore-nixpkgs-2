@@ -1,133 +1,178 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] nixos/kexec-boot: add `--ssh-authorized-keys` option
-Date: Mon, 28 Nov 2022 07:53:29 +0000
-Message-ID: <203415.patch.285d93c7b49a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] nixos/doc/installing-kexec: document new features
+Date: Mon, 28 Nov 2022 07:53:30 +0000
+Message-ID: <203415.patch.a6ce7b774e38@nixpkgs.nixlore.dev>
 In-Reply-To: <203415@nixpkgs.nixlore.dev>
 References: <203415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415/commits/285d93c7b49a12105b9fd26bb0b7f7eec0ed1d43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203415/commits/a6ce7b774e385dcb4d42525c3cae02ef2c7f97d1
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow access to the system via SSH without rebuilding the entire
-kexec tarball.
 ---
- nixos/modules/installer/netboot/kexec-boot.sh | 35 +++++++++++++++++--
- nixos/modules/installer/netboot/netboot.nix   |  7 ++++
- nixos/tests/kexec.nix                         |  4 ++-
- 3 files changed, 43 insertions(+), 3 deletions(-)
+ .../installation/installing-kexec.section.xml | 51 ++++++++++++-------
+ .../installation/installing-kexec.section.md  | 48 +++++++++++------
+ 2 files changed, 67 insertions(+), 32 deletions(-)
 
-diff --git a/nixos/modules/installer/netboot/kexec-boot.sh b/nixos/modules/installer/netboot/kexec-boot.sh
-index d64a63e431d3..774c5fba966c 100755
---- a/nixos/modules/installer/netboot/kexec-boot.sh
-+++ b/nixos/modules/installer/netboot/kexec-boot.sh
-@@ -2,10 +2,12 @@
- set -e
+diff --git a/nixos/doc/manual/from_md/installation/installing-kexec.section.xml b/nixos/doc/manual/from_md/installation/installing-kexec.section.xml
+index c1fdb02885ea..f5c33be5ffb4 100644
+--- a/nixos/doc/manual/from_md/installation/installing-kexec.section.xml
++++ b/nixos/doc/manual/from_md/installation/installing-kexec.section.xml
+@@ -21,15 +21,11 @@
+     however is rarely the case.
+   </para>
+   <para>
+-    To build the necessary files from your current version of nixpkgs,
+-    you can run:
+-  </para>
+-  <programlisting>
+-nix-build -A kexecTarball.x86_64-linux '&lt;nixpkgs/nixos/release.nix&gt;'
+-</programlisting>
+-  <para>
+-    This will create a <literal>result</literal> tarball containing the
+-    following:
++    You can download a <literal>nixos.kexecTarball</literal> build
++    corresponding to your system from the <literal>nixos-YY.MM</literal>
++    jobsets (or <literal>trunk-combined</literal> for unstable) on
++    <link xlink:href="https://hydra.nixos.org/project/nixos">the NixOS
++    Hydra project</link>. This contains the following:
+   </para>
+   <itemizedlist spacing="compact">
+     <listitem>
+@@ -55,6 +51,13 @@ nix-build -A kexecTarball.x86_64-linux '&lt;nixpkgs/nixos/release.nix&gt;'
+       </para>
+     </listitem>
+   </itemizedlist>
++  <para>
++    Alternatively, you can get a tarball corresponding to an existing
++    Nix installation’s current version of nixpkgs:
++  </para>
++  <programlisting>
++nix-build -A kexecTarball.x86_64-linux '&lt;nixpkgs/nixos/release.nix&gt;'
++</programlisting>
+   <para>
+     This file is meant to be copied over to the other already running
+     Linux distribution.
+@@ -66,20 +69,34 @@ nix-build -A kexecTarball.x86_64-linux '&lt;nixpkgs/nixos/release.nix&gt;'
+     be booting into an (ephemeral) NixOS installation medium.
+   </para>
+   <para>
+-    In case you want to describe your own system closure to kexec into,
+-    instead of the default installer image, you can build your own
+-    <literal>configuration.nix</literal>:
++    You can also enable SSH login as the <literal>nixos</literal> user
++    by specifying an authorized keys file, or append additional
++    parameters to the kernel command line:
++  </para>
++  <programlisting>
++./kexec-boot \
++  --ssh-authorized-keys ~/.ssh/authorized_keys \
++  --append 'panic=30 boot.panic_on_fail'
++</programlisting>
++  <para>
++    In case you want to customize things further, you can build your own
++    <literal>configuration.nix</literal> to describe a system closure to
++    kexec into instead of the default installer image:
+   </para>
+   <programlisting language="bash">
+-{ modulesPath, ... }: {
++{ pkgs, modulesPath, ... }: {
+   imports = [
+     (modulesPath + &quot;/installer/netboot/netboot-minimal.nix&quot;)
+   ];
  
- kexecTree=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
-+initrd=$kexecTree/initrd
- kernelParams=$(<"$kexecTree/kernel-params")
- 
- usage() {
--    printf >&2 'usage: %s [%s]\n' "$0" \
-+    printf >&2 'usage: %s [%s] [%s]\n' "$0" \
-+        '--ssh-authorized-keys <file>' \
-         '--append <cmdline>'
-     exit 2
+-  services.openssh.enable = true;
+-  users.users.root.openssh.authorizedKeys.keys = [
+-    &quot;my-ssh-pubkey&quot;
+-  ];
++  environment.systemPackages = [ pkgs.kakoune ];
++
++  users.users.nixos = {
++    shell = pkgs.fish;
++    openssh.authorizedKeys.keys = [
++      &quot;my-ssh-pubkey&quot;
++    ];
++  };
  }
-@@ -13,6 +15,10 @@ usage() {
- while (( $# )); do
-     arg=$1; shift 1
-     case "$arg" in
-+        --ssh-authorized-keys)
-+            (( $# )) || usage
-+            authorizedKeysFile=$1; shift 1
-+            ;;
-         --append)
-             (( $# )) || usage
-             kernelParams="$kernelParams $1"; shift 1
-@@ -33,12 +39,37 @@ if (( EUID != 0 )); then
-     exit 1
- fi
+ </programlisting>
+   <programlisting>
+diff --git a/nixos/doc/manual/installation/installing-kexec.section.md b/nixos/doc/manual/installation/installing-kexec.section.md
+index 0f078eaa2629..c859dd3b0760 100644
+--- a/nixos/doc/manual/installation/installing-kexec.section.md
++++ b/nixos/doc/manual/installation/installing-kexec.section.md
+@@ -15,19 +15,23 @@ Note that kexec may not work correctly on some hardware, as devices are not
+ fully re-initialized in the process. In practice, this however is rarely the
+ case.
  
-+cleanup() {
-+    if [[ -v workDir ]]; then
-+        rm -rf "$workDir"
-+    fi
-+}
+-To build the necessary files from your current version of nixpkgs,
+-you can run:
+-
+-```ShellSession
+-nix-build -A kexecTarball.x86_64-linux '<nixpkgs/nixos/release.nix>'
+-```
+-
+-This will create a `result` tarball containing the following:
++You can download a `nixos.kexecTarball` build corresponding
++to your system from the `nixos-YY.MM` jobsets (or
++`trunk-combined` for unstable) on [the NixOS Hydra
++project](https://hydra.nixos.org/project/nixos). This contains the
++following:
+  - `kernel` (the Linux kernel)
+  - `initrd` (the initrd file)
+  - `kernel-params` (the kernel command-line parameters)
+  - `kexec-boot` (a shell script invoking `kexec`)
+ 
++Alternatively, you can get a tarball corresponding to an existing
++Nix installation's current version of nixpkgs:
 +
-+trap cleanup EXIT
++```ShellSession
++nix-build -A kexecTarball.x86_64-linux '<nixpkgs/nixos/release.nix>'
++```
 +
-+if [[ -v authorizedKeysFile ]]; then
-+    workDir=$(mktemp -d --tmpdir nixos-kexec-initrd.XXXXXXXXXX)
-+    keysDir=$workDir/overlay/etc/ssh/authorized_keys.d
-+    mkdir -p -- "$keysDir"
-+    install --mode=0644 -- "$authorizedKeysFile" "$keysDir/nixos"
-+    {
-+        (
-+            cd -- "$workDir"
-+            find overlay -print0 | cpio -o -H newc --null --quiet
-+        )
-+        cat -- "$initrd"
-+    } >"$workDir/initrd"
-+    initrd="$workDir/initrd"
-+fi
+ This file is meant to be copied over to the other already running
+ Linux distribution.
+ 
+@@ -35,19 +39,33 @@ Once you finish copying and extracting, execute `kexec-boot` *on the
+ destination*, and after some seconds, the machine should be booting into an
+ (ephemeral) NixOS installation medium.
+ 
+-In case you want to describe your own system closure to kexec into, instead of
+-the default installer image, you can build your own `configuration.nix`:
++You can also enable SSH login as the `nixos` user by specifying an authorized
++keys file, or append additional parameters to the kernel command line:
 +
- kexec --load \
-     --kexec-syscall-auto \
--    --initrd="$kexecTree/initrd" \
-+    --initrd="$initrd" \
-     --append="$kernelParams" \
-     -- "$kexecTree/kernel"
- 
-+cleanup
++```ShellSession
++./kexec-boot \
++  --ssh-authorized-keys ~/.ssh/authorized_keys \
++  --append 'panic=30 boot.panic_on_fail'
++```
 +
- if [[ -d /run/systemd/system ]] && command -v systemctl >/dev/null; then
-     systemctl kexec
- else
-diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
-index 55771766f730..6ae1475e1dd9 100644
---- a/nixos/modules/installer/netboot/netboot.nix
-+++ b/nixos/modules/installer/netboot/netboot.nix
-@@ -146,6 +146,13 @@ with lib;
++In case you want to customize things further, you can build your own
++`configuration.nix` to describe a system closure to kexec into instead of
++the default installer image:
  
-     boot.loader.timeout = 10;
+ ```nix
+-{ modulesPath, ... }: {
++{ pkgs, modulesPath, ... }: {
+   imports = [
+     (modulesPath + "/installer/netboot/netboot-minimal.nix")
+   ];
  
-+    boot.initrd.postMountCommands = ''
-+      # Copy any overlays from the kexec script.
-+      if [[ -d /overlay ]]; then
-+        cp -a --target-directory=/mnt-root /overlay/.
-+      fi
-+    '';
+-  services.openssh.enable = true;
+-  users.users.root.openssh.authorizedKeys.keys = [
+-    "my-ssh-pubkey"
+-  ];
++  environment.systemPackages = [ pkgs.kakoune ];
 +
-     boot.postBootCommands =
-       ''
-         # After booting, register the contents of the Nix store
-diff --git a/nixos/tests/kexec.nix b/nixos/tests/kexec.nix
-index 49c600bcf8d3..35b3aac2b3f3 100644
---- a/nixos/tests/kexec.nix
-+++ b/nixos/tests/kexec.nix
-@@ -37,10 +37,11 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-     node2.shutdown()
++  users.users.nixos = {
++    shell = pkgs.fish;
++    openssh.authorizedKeys.keys = [
++      "my-ssh-pubkey"
++    ];
++  };
+ }
+ ```
  
-     # Kexec node1 to the toplevel of node2 via the kexec-boot script
--    node1.succeed('touch /run/foo')
-+    node1.succeed('printf test-key >/run/foo')
-     node1.fail('hello')
-     node1.execute(
-         '${nodes.node2.config.system.build.kexecTree}/kexec-boot'
-+        ' --ssh-authorized-keys /run/foo'
-         ' --append nixos.foo=bar',
-         check_return=False,
-     )
-@@ -51,6 +52,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-     node1.succeed('! test -e /run/foo')
-     node1.succeed('hello')
-     node1.succeed('[ "$(hostname)" = "node2" ]')
-+    node1.succeed('grep test-key /etc/ssh/authorized_keys.d/nixos')
-     node1.succeed('grep nixos.foo=bar /proc/cmdline')
- 
-     node1.shutdown()
