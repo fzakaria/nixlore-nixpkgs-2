@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pari: 2.13.4 -> 2.15.1
-Date: Mon, 28 Nov 2022 13:36:54 +0000
-Message-ID: <192525.c1329103286@nixpkgs.nixlore.dev>
+Date: Mon, 28 Nov 2022 20:20:34 +0000
+Message-ID: <192525.c1329716350@nixpkgs.nixlore.dev>
 In-Reply-To: <192525@nixpkgs.nixlore.dev>
 References: <192525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192525#issuecomment-1329103286
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192525#issuecomment-1329716350
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed random Sage test failure as https://trac.sagemath.org/ticket/34803. Will merge later today if no one objects.
+thank you for the giac related head-up
