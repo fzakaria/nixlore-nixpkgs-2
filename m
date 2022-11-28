@@ -1,48 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python310Packages.snowflake-sqlalchemy: 1.4.3 -> 1.4.4
-Date: Mon, 28 Nov 2022 21:49:52 +0000
-Message-ID: <203517.patch.ec121ba8a657@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] meshcentral: 1.0.18 -> 1.1.0
+Date: Mon, 28 Nov 2022 21:49:53 +0000
+Message-ID: <203517.patch.7373a7248c8c@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/ec121ba8a65703094ed2db81366ac2ad42c1e0d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/7373a7248c8c90f5e082c6ee6e3a2c4fbf273e07
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/snowflakedb/snowflake-sqlalchemy/blob/v1.4.4/DESCRIPTION.md
 ---
- .../python-modules/snowflake-sqlalchemy/default.nix          | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/meshcentral/default.nix      |   14 +-
+ .../meshcentral/fix-js-include-paths.patch    |   31 +
+ pkgs/tools/admin/meshcentral/package.json     |   28 +-
+ pkgs/tools/admin/meshcentral/yarn.lock        | 4318 ++++++++++++-----
+ pkgs/tools/admin/meshcentral/yarn.nix         | 4246 ++++++++++++----
+ 5 files changed, 6549 insertions(+), 2088 deletions(-)
+ create mode 100644 pkgs/tools/admin/meshcentral/fix-js-include-paths.patch
 
-diff --git a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-index ed51eb73eaa7..d66a5128db52 100644
---- a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "snowflake-sqlalchemy";
--  version = "1.4.3";
-+  version = "1.4.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-sBnkztxqTz7MQ0eYvkAvYWPojxBy6ek1qZxMppLTTM4=";
-+    hash = "sha256-p1ryAD/rVvqGXV2Aev+e8A5Jvltgixg81LKcjbQwAic=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -33,6 +33,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/snowflakedb/snowflake-sqlalchemy/blob/v${version}/DESCRIPTION.md";
-     description = "Snowflake SQLAlchemy Dialect";
-     homepage = "https://github.com/snowflakedb/snowflake-sqlalchemy";
-     license = licenses.asl20;
+[nixlore: this patch is 785287 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/admin/meshcentral/default.nix b/pkgs/tools/admin/meshcentral/default.nix
+diff --git a/pkgs/tools/admin/meshcentral/fix-js-include-paths.patch b/pkgs/tools/admin/meshcentral/fix-js-include-paths.patch
+diff --git a/pkgs/tools/admin/meshcentral/package.json b/pkgs/tools/admin/meshcentral/package.json
+diff --git a/pkgs/tools/admin/meshcentral/yarn.lock b/pkgs/tools/admin/meshcentral/yarn.lock
+diff --git a/pkgs/tools/admin/meshcentral/yarn.nix b/pkgs/tools/admin/meshcentral/yarn.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/7373a7248c8c90f5e082c6ee6e3a2c4fbf273e07.patch
