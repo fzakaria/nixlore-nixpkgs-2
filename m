@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocm-related: build documentation by default
-Date: Mon, 28 Nov 2022 10:43:56 +0000
-Message-ID: <203301.rc1033385577@nixpkgs.nixlore.dev>
-In-Reply-To: <203301.rc1033010909@nixpkgs.nixlore.dev>
-References: <203301@nixpkgs.nixlore.dev> <203301.rc1033010909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] swaylock: 1.6 -> 1.7
+Date: Mon, 28 Nov 2022 10:46:42 +0000
+Message-ID: <203437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203301#discussion_r1033385577
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203437
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/miopen/default.nix b/pkgs/development/libraries/miopen/default.nix
-> @@ -92,6 +86,12 @@ in stdenv.mkDerivation (finalAttrs: {
-> [...]
->      clang
->      llvm
-> +    latex
-> +    doxygen
-> +    sphinx
-> +    python3Packages.sphinx_rtd_theme
-> +    python3Packages.breathe
-> +    python3Packages.myst-parser
+Bot-based backport to `release-22.11`, triggered by a label in #203276.
 
-That packages end up in buildInputs which should truly be in nativeBuildInputs
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203437
+base-commit: 525d803f46a52371614990b98c3f815da1453344
