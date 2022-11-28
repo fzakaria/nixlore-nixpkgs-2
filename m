@@ -1,34 +1,15 @@
-From: "prtzl" <matej.blagsic@protonmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Launch signal-desktop in background, pipe stdout to log file to avoid crash
-Date: Mon, 28 Nov 2022 08:38:25 +0000
-Message-ID: <203421.patch.ca3bf6506aa4@nixpkgs.nixlore.dev>
-In-Reply-To: <203421@nixpkgs.nixlore.dev>
-References: <203421@nixpkgs.nixlore.dev>
+Subject: Re: missing desktop actions for firefox
+Date: Mon, 28 Nov 2022 08:45:00 +0000
+Message-ID: <203419.c1328725537@nixpkgs.nixlore.dev>
+In-Reply-To: <203419@nixpkgs.nixlore.dev>
+References: <203419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203421/commits/ca3bf6506aa4915ce2102dc92c0d3474b6434dc9
-X-GitHub-Login: prtzl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203419#issuecomment-1328725537
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 3e0dc4695bb0..ff80249678c5 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -114,7 +114,10 @@ stdenv.mkDerivation rec {
- 
-     # Fix the desktop link
-     substituteInPlace $out/share/applications/signal-desktop.desktop \
--      --replace /opt/Signal/signal-desktop $out/bin/signal-desktop
-+      --replace /opt/Signal/signal-desktop "$out/bin/signal-desktop --start-in-tray"
-+    # Fix end of command - redirect stdout
-+    substituteInPlace $out/share/applications/signal-desktop.desktop \
-+      --replace "%U" "> /tmp/signal-desktop.log %U"
- 
-     autoPatchelf --no-recurse -- $out/lib/Signal/
-     patchelf --add-needed ${libpulseaudio}/lib/libpulse.so $out/lib/Signal/resources/app.asar.unpacked/node_modules/ringrtc/build/linux/libringrtc-x64.node
+We do have them in the 22.11 release and later.  (22.11 stable is planned to be released in two days.)  We just didn't backport those fixes.
