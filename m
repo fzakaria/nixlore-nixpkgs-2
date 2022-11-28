@@ -1,78 +1,103 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/90] haskellPackages.purescript: drop unnecessary overrides
-Date: Mon, 28 Nov 2022 19:49:56 +0000
-Message-ID: <203499.patch.0d91106744aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/90] haskellPackages: move purescript override block into inherit
+Date: Mon, 28 Nov 2022 19:49:57 +0000
+Message-ID: <203499.patch.63ee72e38a88@nixpkgs.nixlore.dev>
 In-Reply-To: <203499@nixpkgs.nixlore.dev>
 References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/0d91106744aae6e164a5e29b0732ad24bc104802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499/commits/63ee72e38a8856042c8f83f99ec0956243f2545a
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We no longer need to fiddle around with the broken flag, as the package
-is in the default set now.
+Since the “purescript block” was at the end of the file before (after a
+set update), a lot of unrelated overrides where added to it
+accidentally, leading to a confusing collection of overrides in there.
+With the inherit method of establishing a shared scope for a handful of
+overrides this should no longer be a problem.
 ---
- pkgs/development/haskell-modules/configuration-common.nix     | 3 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
- pkgs/top-level/release-haskell.nix                            | 4 ----
- 4 files changed, 10 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 65 ++++++++++---------
+ 1 file changed, 35 insertions(+), 30 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5a2c3d9bf338..2ff5da117b82 100644
+index 2ff5da117b82..a284d6bebece 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2586,9 +2586,6 @@ in {
-         doJailbreak
-         # Generate shell completions
-         (self.generateOptparseApplicativeCompletions [ "purs" ])
--      ] ++ lib.optionals (lib.versions.majorMinor self.ghc.version == "9.2") [
--        markUnbroken
--        doDistribute
-       ]);
+@@ -2560,35 +2560,40 @@ self: super: {
+   # Too strict upper bound on HTTP
+   oeis = doJailbreak super.oeis;
  
-   purenix = super.purenix.overrideScope purescriptOverlay;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index e5cebc742189..c008295149df 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4117,7 +4117,6 @@ broken-packages:
-   - Pup-Events-Server
-   - pure-io
-   - pure-priority-queue
--  - purescript
-   - purescript-ast
-   - purescript-cst
-   - purescript-tsd-gen
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 7f64e4f037b8..0dbdfce14681 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -230102,9 +230102,7 @@ self: {
-        doCheck = false;
-        description = "PureScript Programming Language Compiler";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "purs";
--       broken = true;
-      }) {};
+-} // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super // (let
+-  # We need to build purescript with these dependencies and thus also its reverse
+-  # dependencies to avoid version mismatches in their dependency closure.
+-  # TODO(@cdepillabout): maybe unify with the spago overlay in configuration-nix.nix?
+-  purescriptOverlay = self: super: {
+-    # As of 2021-11-08, the latest release of `language-javascript` is 0.7.1.0,
+-    # but it has a problem with parsing the `async` keyword.  It doesn't allow
+-    # `async` to be used as an object key:
+-    # https://github.com/erikd/language-javascript/issues/131
+-    language-javascript = self.language-javascript_0_7_0_0;
+-  };
+-in {
+-  purescript =
+-    lib.pipe
+-      (super.purescript.overrideScope purescriptOverlay)
+-      ([
+-        # PureScript uses nodejs to run tests, so the tests have been disabled
+-        # for now.  If someone is interested in figuring out how to get this
+-        # working, it seems like it might be possible.
+-        dontCheck
+-        # The current version of purescript (0.14.5) has version bounds for LTS-17,
+-        # but it compiles cleanly using deps in LTS-18 as well.  This jailbreak can
+-        # likely be removed when purescript-0.14.6 is released.
+-        doJailbreak
+-        # Generate shell completions
+-        (self.generateOptparseApplicativeCompletions [ "purs" ])
+-      ]);
+-
+-  purenix = super.purenix.overrideScope purescriptOverlay;
++  inherit
++    (let
++      # We need to build purescript with these dependencies and thus also its reverse
++      # dependencies to avoid version mismatches in their dependency closure.
++      # TODO(@cdepillabout): maybe unify with the spago overlay in configuration-nix.nix?
++      purescriptOverlay = self: super: {
++        # As of 2021-11-08, the latest release of `language-javascript` is 0.7.1.0,
++        # but it has a problem with parsing the `async` keyword.  It doesn't allow
++        # `async` to be used as an object key:
++        # https://github.com/erikd/language-javascript/issues/131
++        language-javascript = self.language-javascript_0_7_0_0;
++      };
++    in {
++      purescript =
++        lib.pipe
++          (super.purescript.overrideScope purescriptOverlay)
++          ([
++            # PureScript uses nodejs to run tests, so the tests have been disabled
++            # for now.  If someone is interested in figuring out how to get this
++            # working, it seems like it might be possible.
++            dontCheck
++            # The current version of purescript (0.14.5) has version bounds for LTS-17,
++            # but it compiles cleanly using deps in LTS-18 as well.  This jailbreak can
++            # likely be removed when purescript-0.14.6 is released.
++            doJailbreak
++            # Generate shell completions
++            (self.generateOptparseApplicativeCompletions [ "purs" ])
++          ]);
++
++      purenix = super.purenix.overrideScope purescriptOverlay;
++    })
++    purescript
++    purenix
++    ;
  
-   "purescript-ast" = callPackage
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index caa64c579d56..fd8cfc000493 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -399,10 +399,6 @@ let
-         compilerNames.ghc924
-         compilerNames.ghc925
-       ];
--      purescript = [
--        compilerNames.ghc924
--        compilerNames.ghc925
--      ];
-     })
-     {
-       mergeable = pkgs.releaseTools.aggregate {
+   # 2022-11-05: https://github.com/ysangkok/haskell-tzdata/issues/3
+   tzdata = dontCheck super.tzdata;
+@@ -2603,4 +2608,4 @@ in {
+   swarm = doJailbreak (super.swarm.override {
+     brick = doJailbreak (dontCheck super.brick_1_3);
+   });
+-})
++} // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
