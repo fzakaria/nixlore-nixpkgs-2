@@ -1,13 +1,13 @@
-From: "jackgerrits" <jackgerrits@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vowpal-wabbit: 9.0.1 -> 9.6.0
-Date: Mon, 28 Nov 2022 14:32:29 +0000
-Message-ID: <200407.rc1033618270@nixpkgs.nixlore.dev>
+Date: Mon, 28 Nov 2022 15:32:07 +0000
+Message-ID: <200407.rc1033692379@nixpkgs.nixlore.dev>
 In-Reply-To: <200407.rc1033086814@nixpkgs.nixlore.dev>
 References: <200407@nixpkgs.nixlore.dev> <200407.rc1033086814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200407#discussion_r1033618270
-X-GitHub-Login: jackgerrits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200407#discussion_r1033692379
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      url = "https://github.com/VowpalWabbit/vowpal_wabbit/commit/0cb410dfc885ca1ecafd1f8a962b481574fb3b82.patch";
 > +      sha256 = "798246d976932a6e278d071fdff0bff57ba994a3aef58926bbf4e0bf6fa09690";
 
-I reused the hash that was calculated when we applied the [patch in homebrew](https://github.com/Homebrew/homebrew-core/blob/c79b4baa83c7c0670c31e5f8245a3d71d5ec548c/Formula/vowpal-wabbit.rb#L27). However, I removed the `?full_index=1` url parameter and didn't realize the hash changed which of course makes sense since the file contents changed. I'll update the hash of the patch.
+TBH I know nothing about fetchpatch's internals, but ~~I guess~~ **I actually tested** that `?full_index=1` won't change the sha256 in this case -- fetchpatch should likely strip that part before calculating the hash. I will simply suggest the "trust on first use" way to get the correct hash -- give a wrong hash to fetchpatch, try to build and get the correct hash from the error log.
