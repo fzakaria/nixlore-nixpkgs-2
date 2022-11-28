@@ -1,60 +1,17 @@
-From: "Robert Obryk" <robryk@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/restic: use machine-readable output
-Date: Mon, 28 Nov 2022 13:57:07 +0000
-Message-ID: <203452.patch.ccfc1d24214c@nixpkgs.nixlore.dev>
-In-Reply-To: <203452@nixpkgs.nixlore.dev>
-References: <203452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts.sponsorblock: replace update script with nix-update
+Date: Mon, 28 Nov 2022 13:59:49 +0000
+Message-ID: <203371.r1195860436@nixpkgs.nixlore.dev>
+In-Reply-To: <203371@nixpkgs.nixlore.dev>
+References: <203371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203452/commits/ccfc1d24214c436b192eebac15d2d8b9129b192f
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203371#pullrequestreview-1195860436
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change causes us to stop relying on the way `restic snapshots`
-formats its human-readable output.
----
- nixos/tests/restic.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
-index 68b5ef20d576..3681c4cf190e 100644
---- a/nixos/tests/restic.nix
-+++ b/nixos/tests/restic.nix
-@@ -102,15 +102,15 @@ import ./make-test-python.nix (
-           "timedatectl set-time '2016-12-13 13:45'",
-           "systemctl start restic-backups-remotebackup.service",
-           "rm /opt/backupCleanupCommand",
--          '${pkgs.restic}/bin/restic -r ${remoteRepository} -p ${passwordFile} snapshots -c | grep -e "^1 snapshot"',
-+          '${pkgs.restic}/bin/restic -r ${remoteRepository} -p ${passwordFile} snapshots --json | ${pkgs.jq}/bin/jq "length | . == 1"',
- 
-           # test that remote-from-file-backup produces a snapshot
-           "systemctl start restic-backups-remote-from-file-backup.service",
--          '${pkgs.restic}/bin/restic -r ${remoteFromFileRepository} -p ${passwordFile} snapshots -c | grep -e "^1 snapshot"',
-+          '${pkgs.restic}/bin/restic -r ${remoteFromFileRepository} -p ${passwordFile} snapshots --json | ${pkgs.jq}/bin/jq "length | . == 1"',
- 
-           # test that rclonebackup produces a snapshot
-           "systemctl start restic-backups-rclonebackup.service",
--          '${pkgs.restic}/bin/restic -r ${rcloneRepository} -p ${passwordFile} snapshots -c | grep -e "^1 snapshot"',
-+          '${pkgs.restic}/bin/restic -r ${rcloneRepository} -p ${passwordFile} snapshots --json | ${pkgs.jq}/bin/jq "length | . == 1"',
- 
-           # test that custompackage runs both `restic backup` and `restic check` with reasonable commandlines
-           "systemctl start restic-backups-custompackage.service",
-@@ -143,12 +143,13 @@ import ./make-test-python.nix (
-           "rm /opt/backupCleanupCommand",
-           "systemctl start restic-backups-rclonebackup.service",
- 
--          '${pkgs.restic}/bin/restic -r ${remoteRepository} -p ${passwordFile} snapshots -c | grep -e "^4 snapshot"',
--          '${pkgs.restic}/bin/restic -r ${rcloneRepository} -p ${passwordFile} snapshots -c | grep -e "^4 snapshot"',
-+          '${pkgs.restic}/bin/restic -r ${remoteRepository} -p ${passwordFile} snapshots --json | ${pkgs.jq}/bin/jq "length | . == 4"',
-+          '${pkgs.restic}/bin/restic -r ${rcloneRepository} -p ${passwordFile} snapshots --json | ${pkgs.jq}/bin/jq "length | . == 4"',
- 
-           # test that remoteprune brings us back to 1 snapshot in remotebackup
-           "systemctl start restic-backups-remoteprune.service",
--          '${pkgs.restic}/bin/restic -r ${remoteRepository} -p ${passwordFile} snapshots -c | grep -e "^1 snapshot"',
-+          '${pkgs.restic}/bin/restic -r ${remoteRepository} -p ${passwordFile} snapshots --json | ${pkgs.jq}/bin/jq "length | . == 1"',
-+
-       )
-     '';
-   }
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
