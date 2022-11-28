@@ -1,47 +1,38 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] Revert "python3Packages.scipy: pull an upstream patch"
-Date: Mon, 28 Nov 2022 09:28:11 +0000
-Message-ID: <203426.patch.1b3d8a0dc893@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] libxcrypt: 4.4.31 -> 4.4.33
+Date: Mon, 28 Nov 2022 09:28:12 +0000
+Message-ID: <203426.patch.c0374c59e0bc@nixpkgs.nixlore.dev>
 In-Reply-To: <203426@nixpkgs.nixlore.dev>
 References: <203426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/1b3d8a0dc893d5382f00958bb0f7407b71bb68cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/c0374c59e0bce036b341917b636abb9643da1c66
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a14bb81af78688a3a455db5273400ce13fceb862.
-The patch apparently is included in src since 762e22d0634ae1
-(from PR #200846)
+https://github.com/besser82/libxcrypt/releases/tag/v4.4.32
+https://github.com/besser82/libxcrypt/releases/tag/v4.4.33
 ---
- pkgs/development/python-modules/scipy/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/development/libraries/libxcrypt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index d19e4f471ea4..bec9752bc445 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchPypi
--, fetchpatch
- , python
- , pythonOlder
- , buildPythonPackage
-@@ -29,13 +28,6 @@ buildPythonPackage rec {
-     sha256 = "sha256-+8XAXIXBoCvnex/1kQh8g7xEV5xtK9n7eYu2TqXhoCc=";
+diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+index b0484a2c1c91..0ed76055db21 100644
+--- a/pkgs/development/libraries/libxcrypt/default.nix
++++ b/pkgs/development/libraries/libxcrypt/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libxcrypt";
+-  version = "4.4.31";
++  version = "4.4.33";
+ 
+   src = fetchurl {
+     url = "https://github.com/besser82/libxcrypt/releases/download/v${version}/libxcrypt-${version}.tar.xz";
+-    hash = "sha256-wBgbao7qg4UM/neDEZv3H9295prd3aHRV0e6Qz1cV7o=";
++    hash = "sha256-6HrPnGUsVzpHE9VYIVn5jzBdVu1fdUzmT1fUGU1rOm8=";
    };
  
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/scipy/scipy/commit/318d8c6d16fdf000be8637e9917989729f2c8ce7.diff";
--      sha256 = "sha256-Zfb9GYP0r9MDJ91hSzMN1r4eNilajPThNIvZmDzFEXo=";
--    })
--  ];
--
-   nativeBuildInputs = [ cython gfortran meson-python pythran pkg-config wheel ];
- 
-   buildInputs = [
+   outputs = [
