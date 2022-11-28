@@ -1,17 +1,30 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
-Date: Sun, 27 Nov 2022 18:03:27 +0000
-Message-ID: <185719.c1328306831@nixpkgs.nixlore.dev>
-In-Reply-To: <185719@nixpkgs.nixlore.dev>
-References: <185719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] motrix: init at 1.6.11
+Date: Mon, 28 Nov 2022 13:16:11 +0000
+Message-ID: <185804.rc1033528883@nixpkgs.nixlore.dev>
+In-Reply-To: <185804.patch.7d7bb6351e7f@nixpkgs.nixlore.dev>
+References: <185804@nixpkgs.nixlore.dev> <185804.patch.7d7bb6351e7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1328306831
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185804#discussion_r1033528883
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to pass any URL it gets into `gen_src_from_git_url`: https://github.com/nix-community/luarocks-nix/blob/7b3cc90ebf07813ed511f530cc50d602e9502001/src/luarocks/cmd/nix.lua#L459
+> diff --git a/pkgs/tools/networking/motrix/default.nix b/pkgs/tools/networking/motrix/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+> +    cp -r ${appimageContents}/usr/share/icons $out/share
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A full-featured download manager";
+> +    homepage = "https://motrix.app";
+> +    license = licenses.mit;
 
-Should there be a check around this code to use a different prefetcher if needed?
+```suggestion
+    license = licenses.mit;
+    platforms = [ "x86_64-linux" ];
+```
