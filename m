@@ -1,53 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python310Packages.minikerberos: 0.3.3 -> 0.3.5
-Date: Mon, 28 Nov 2022 21:49:58 +0000
-Message-ID: <203517.patch.d3fb6928a33e@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python310Packages.asyauth: 0.0.7 -> 0.0.9
+Date: Mon, 28 Nov 2022 21:49:59 +0000
+Message-ID: <203517.patch.1f0331974d34@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/d3fb6928a33e82ada12882d663c27124ad6eb32c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/1f0331974d34423c692cb1ea9dedeaa565ad2f7c
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/skelsec/minikerberos/releases/tag/0.3.5
+Changelog: https://github.com/skelsec/asyauth/releases/tag/0.0.9
 ---
- pkgs/development/python-modules/minikerberos/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/asyauth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/minikerberos/default.nix b/pkgs/development/python-modules/minikerberos/default.nix
-index b0a8d8a6f9f0..104b9a9149ae 100644
---- a/pkgs/development/python-modules/minikerberos/default.nix
-+++ b/pkgs/development/python-modules/minikerberos/default.nix
-@@ -5,25 +5,27 @@
- , fetchPypi
- , oscrypto
- , pythonOlder
-+, tqdm
- , unicrypto
- }:
+diff --git a/pkgs/development/python-modules/asyauth/default.nix b/pkgs/development/python-modules/asyauth/default.nix
+index 4ac397875ec9..578a6159e238 100644
+--- a/pkgs/development/python-modules/asyauth/default.nix
++++ b/pkgs/development/python-modules/asyauth/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "minikerberos";
--  version = "0.3.3";
-+  version = "0.3.5";
+   pname = "asyauth";
+-  version = "0.0.7";
++  version = "0.0.9";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-xO7d5GCihEzIH/DZziRR1SRpzAywPe99WJXeRyuh7S8=";
-+    hash = "sha256-FjeMtf09I2EksVUwZ2UCndmmqqnyTvtgh58HSrqVShw=";
+-    hash = "sha256-a4M2I+xIla+S3Hi5F+AZpZRicTp7EycGRWWldVyAV8E=";
++    hash = "sha256-nbZ/tcv9caUtGywn74ekrdq0S1AGB2kY2II8mW0Cc6c=";
    };
  
    propagatedBuildInputs = [
-     asn1crypto
-     asysocks
-     oscrypto
-+    tqdm
-     unicrypto
-   ];
- 
