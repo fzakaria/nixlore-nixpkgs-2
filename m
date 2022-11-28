@@ -1,26 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.tensorflow: fix build on aarch64-darwin
-Date: Mon, 28 Nov 2022 22:43:44 +0000
-Message-ID: <203417.rc1034126024@nixpkgs.nixlore.dev>
-In-Reply-To: <203417.patch.e98bfb0d4eb7@nixpkgs.nixlore.dev>
-References: <203417@nixpkgs.nixlore.dev> <203417.patch.e98bfb0d4eb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312: init at 3.12.0a2
+Date: Mon, 28 Nov 2022 22:44:50 +0000
+Message-ID: <203468.rc1034127482@nixpkgs.nixlore.dev>
+In-Reply-To: <203468.r1196646684@nixpkgs.nixlore.dev>
+References: <203468@nixpkgs.nixlore.dev> <203468.r1196646684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203417#discussion_r1034126024
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203468#discussion_r1034127482
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -236,6 +236,9 @@ let
->      # arbitrarily set to the current latest bazel version, overly careful
->      TF_IGNORE_MAX_BAZEL_VERSION = true;
->  
-> +    # aarch64-darwin needs this env set
-> +    LIBTOOL = "${cctools}/bin/libtool";
+> diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
+> @@ -203,8 +202,6 @@ buildPythonPackage rec {
+>      typing-extensions
+>      unicodecsv
+>      werkzeug
+> -  ] ++ lib.optionals (pythonOlder "3.7") [
+> -    dataclasses
 
-```suggestion
-    LIBTOOL = lib.optionalString stdenv.isDarwin "${cctools}/bin/libtool";
-```
-cctools are mac-specific
+Nitpick: We can update `disabled = pythonOlder "3.6";` to `disabled = pythonOlder "3.7";`
