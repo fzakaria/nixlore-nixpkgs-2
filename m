@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] async-profiler: 2.8.3 -> 2.9
-Date: Mon, 28 Nov 2022 21:50:23 +0000
-Message-ID: <203517.patch.92ef8e37c031@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python310Packages.mathlibtools: 1.1.2 -> 1.3.0
+Date: Mon, 28 Nov 2022 21:50:24 +0000
+Message-ID: <203517.patch.85505200705f@nixpkgs.nixlore.dev>
 In-Reply-To: <203517@nixpkgs.nixlore.dev>
 References: <203517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/92ef8e37c031dcb444965ffbd851cfcc94d8314d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517/commits/85505200705f5a974969be5e6f8f0da1de30d4a8
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/async-profiler/default.nix | 4 ++--
+ pkgs/development/python-modules/mathlibtools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/async-profiler/default.nix b/pkgs/development/tools/async-profiler/default.nix
-index cdb1f86f8c9c..57bb70c1dff1 100644
---- a/pkgs/development/tools/async-profiler/default.nix
-+++ b/pkgs/development/tools/async-profiler/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/mathlibtools/default.nix b/pkgs/development/python-modules/mathlibtools/default.nix
+index 11e4b3207282..a78e77a40e29 100644
+--- a/pkgs/development/python-modules/mathlibtools/default.nix
++++ b/pkgs/development/python-modules/mathlibtools/default.nix
+@@ -15,14 +15,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "async-profiler";
--  version = "2.8.3";
-+  version = "2.9";
+ buildPythonPackage rec {
+   pname = "mathlibtools";
+-  version = "1.1.2";
++  version = "1.3.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "jvm-profiling-tools";
-     repo = "async-profiler";
-     rev = "v${version}";
--    sha256 = "sha256-25C3V3BVQ4YnuccW9o4LeS51V9542Jk3QYfoWNIbiBQ=";
-+    sha256 = "sha256-ngLUg6Fq6Ay06klGa/y8lod8W6rYMqhMhXFn5OBCSpk=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Jbnb3FKyB1NAehB8tZxBV6d7JJCOgWZPMWMaFEAOzkM=";
++    hash = "sha256-iBYSh5Y8MYqzjeNt70eURr40SSKh0x41plemeaaOfy8=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   propagatedBuildInputs = [
