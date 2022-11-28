@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "48cf" <48cf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordbook: init at unstable-2022-11-02
-Date: Mon, 28 Nov 2022 21:48:38 +0000
-Message-ID: <194581.rc1034086375@nixpkgs.nixlore.dev>
-In-Reply-To: <194581.rc1012407143@nixpkgs.nixlore.dev>
-References: <194581@nixpkgs.nixlore.dev> <194581.rc1012407143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] limine: init at 4.20230120.0
+Date: Mon, 28 Nov 2022 23:11:16 +0000
+Message-ID: <194841.c1329871349@nixpkgs.nixlore.dev>
+In-Reply-To: <194841@nixpkgs.nixlore.dev>
+References: <194841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194581#discussion_r1034086375
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194841#issuecomment-1329871349
+X-GitHub-Login: 48cf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/wordbook/default.nix b/pkgs/applications/misc/wordbook/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    glib
-> +    gtk4
-> +    librsvg
-> +    libadwaita
-> +    gobject-introspection
-
-Please add a very short comment why so that it is not accidentally removed
+@mweinelt any chance you could take a look at the Python script? Also @dasJ your "changes requested" review is still there, since you said you were happy with the rest of the package could you please approve the changes? 🙂
