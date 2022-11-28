@@ -1,63 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] python3Packages.aiocontextvars: use pytestCheckHook
-Date: Mon, 28 Nov 2022 01:42:38 +0000
-Message-ID: <203385.patch.df500fa527cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] python3Packages.sniffio: Use pytestCheckHook
+Date: Mon, 28 Nov 2022 01:42:39 +0000
+Message-ID: <203385.patch.19e6e26e8a43@nixpkgs.nixlore.dev>
 In-Reply-To: <203385@nixpkgs.nixlore.dev>
 References: <203385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385/commits/df500fa527cc384f2f1802e700ecee5616e539d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203385/commits/19e6e26e8a43a830e123449f376d1604f163d262
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and specify format.
+and set format. Reformat.
 ---
- .../python-modules/aiocontextvars/default.nix    | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ .../python-modules/sniffio/default.nix        | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocontextvars/default.nix b/pkgs/development/python-modules/aiocontextvars/default.nix
-index 0ae4349afb4f..f673e86bbacc 100644
---- a/pkgs/development/python-modules/aiocontextvars/default.nix
-+++ b/pkgs/development/python-modules/aiocontextvars/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pytest-runner
--, pytest
+diff --git a/pkgs/development/python-modules/sniffio/default.nix b/pkgs/development/python-modules/sniffio/default.nix
+index bc2cd66b0a33..0a8dc4aef4e5 100644
+--- a/pkgs/development/python-modules/sniffio/default.nix
++++ b/pkgs/development/python-modules/sniffio/default.nix
+@@ -1,25 +1,33 @@
+-{ buildPythonPackage, lib, fetchPypi, glibcLocales, isPy3k
+-, pythonOlder, pytest, curio
++{ buildPythonPackage
++, lib
++, fetchPypi
++, glibcLocales
++, isPy3k
++, pythonOlder
 +, pytestCheckHook
- , pytest-asyncio
- , sqlalchemy
- , isPy27
-@@ -11,6 +11,7 @@
++, curio
+ }:
+ 
  buildPythonPackage rec {
-   pname = "aiocontextvars";
-   version = "0.2.2";
+   pname = "sniffio";
+   version = "1.3.0";
 +  format = "setuptools";
-   disabled = isPy27;
  
-   src = fetchFromGitHub {
-@@ -24,17 +25,14 @@ buildPythonPackage rec {
-     pytest-runner
-   ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-5gMFxeXTFPU4klm38iqqM9j33uSXYxGSNK83VcVbkQE=";
++    hash = "sha256-5gMFxeXTFPU4klm38iqqM9j33uSXYxGSNK83VcVbkQE=";
+   };
  
--  checkInputs = [
--    pytest
--    pytest-asyncio
--  ];
--
-   propagatedBuildInputs = [
-     sqlalchemy
+   disabled = !isPy3k;
+ 
+-  buildInputs = [ glibcLocales ];
++  buildInputs = [
++    glibcLocales
 +  ];
  
+-  checkInputs = [ pytest curio ];
+-
 -  checkPhase = ''
 -    pytest
 -  '';
 +  checkInputs = [
++    curio
 +    pytestCheckHook
-+    pytest-asyncio
 +  ];
  
    meta = with lib; {
-     description = "Asyncio support for PEP-567 contextvars backport";
+     homepage = "https://github.com/python-trio/sniffio";
