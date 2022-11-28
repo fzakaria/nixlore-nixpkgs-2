@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sapling: fix on macOS
-Date: Mon, 28 Nov 2022 01:05:21 +0000
-Message-ID: <202754.c1328398999@nixpkgs.nixlore.dev>
-In-Reply-To: <202754@nixpkgs.nixlore.dev>
-References: <202754@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_intel-media-driver:_use_upstream_patch_for_32bi?= =?utf-8?q?t,_remove_inactive_mai=E2=80=A6?=
+Date: Mon, 28 Nov 2022 01:12:47 +0000
+Message-ID: <202949.merged.1669597967@nixpkgs.nixlore.dev>
+In-Reply-To: <202949@nixpkgs.nixlore.dev>
+References: <202949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202754#issuecomment-1328398999
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202949
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found that the daemon was implicated, but in a more interesting way: it was masking a segfault. Thanks to upstream help, I found out about `CHGDISABLE=1` which disables the daemon, and also reveals the segfault.
+Merged into master as be9e3762e719211368d186f547f847737baad720.
