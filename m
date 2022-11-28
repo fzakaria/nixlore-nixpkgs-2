@@ -1,55 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] streamdeck-ui: use poetry-core
-Date: Mon, 28 Nov 2022 04:18:56 +0000
-Message-ID: <203396.patch.214619707808@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] python310Packages.aioeafm: use poetry-core
+Date: Mon, 28 Nov 2022 04:18:57 +0000
+Message-ID: <203396.patch.7550631156c1@nixpkgs.nixlore.dev>
 In-Reply-To: <203396@nixpkgs.nixlore.dev>
 References: <203396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203396/commits/214619707808a95ce9a0d07daa023c7bce4981cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203396/commits/7550631156c1afa195fa5f83ecc1736fa9d07532
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/streamdeck-ui/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aioeafm/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
-index be98b3713867..a1179417719b 100644
---- a/pkgs/applications/misc/streamdeck-ui/default.nix
-+++ b/pkgs/applications/misc/streamdeck-ui/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , python3Packages
+diff --git a/pkgs/development/python-modules/aioeafm/default.nix b/pkgs/development/python-modules/aioeafm/default.nix
+index d8b8c11cef99..6200c60d4665 100644
+--- a/pkgs/development/python-modules/aioeafm/default.nix
++++ b/pkgs/development/python-modules/aioeafm/default.nix
+@@ -2,7 +2,8 @@
+ , aiohttp
+ , buildPythonPackage
  , fetchFromGitHub
 -, poetry
 +, fetchpatch
- , copyDesktopItems
- , wrapQtAppsHook
- , writeText
-@@ -20,6 +20,14 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "sha256-5dk+5oefg5R68kv038gsZ2p5ixmpj/vBLBp/V7Sdos8=";
++, poetry-core
+ , pytest-aiohttp
+ , pytest-asyncio
+ , pytest-cov
+@@ -21,7 +22,15 @@ buildPythonPackage rec {
+     sha256 = "048cxn3fw2hynp27zlizq7k8ps67qq9sib1ddgirnxy5zc87vgkc";
    };
  
+-  nativeBuildInputs = [ poetry ];
 +  patches = [
 +    (fetchpatch {
 +      name = "use-poetry-core.patch";
-+      url = "https://github.com/timothycrosley/streamdeck-ui/commit/e271656c1f47b1619d1b942e2ebb01ab2d6a68a9.patch";
-+      hash = "sha256-wqYwX6eSqMnW6OG7wSprD62Dz818ayFduVrqW9E/ays=";
++      url = "https://github.com/Jc2k/aioeafm/commit/549590e2ed465be40e2406416d89b8a8cd8c6185.patch";
++      hash = "sha256-cG/vQI1XQO8LVvWsHrAj8KlPGRulvO7Ny+k0CKUpPqQ=";
 +    })
 +  ];
 +
-   desktopItems = [ (makeDesktopItem {
-     name = "streamdeck-ui";
-     desktopName = "Stream Deck UI";
-@@ -50,7 +58,7 @@ python3Packages.buildPythonApplication rec {
-   format = "pyproject";
++  nativeBuildInputs = [ poetry-core ];
  
-   nativeBuildInputs = [
--    poetry
-+    python3Packages.poetry-core
-     copyDesktopItems
-     wrapQtAppsHook
-   ];
+   propagatedBuildInputs = [ aiohttp ];
+ 
