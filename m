@@ -1,23 +1,20 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.snowflake-connector-python: 2.8.0 -> 2.8.2
-Date: Mon, 28 Nov 2022 12:55:25 +0000
-Message-ID: <203398.rc1033508515@nixpkgs.nixlore.dev>
-In-Reply-To: <203398.patch.c3a00241700d@nixpkgs.nixlore.dev>
-References: <203398@nixpkgs.nixlore.dev> <203398.patch.c3a00241700d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] signal-desktop: fix background launch in desktop file
+Date: Mon, 28 Nov 2022 12:55:40 +0000
+Message-ID: <203448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203398#discussion_r1033508515
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203448
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-> @@ -9,14 +9,14 @@
->  
->  buildPythonPackage rec {
->    pname = "snowflake-sqlalchemy";
-> -  version = "1.4.3";
-> +  version = "1.4.4";
+Bot-based backport to `release-22.11`, triggered by a label in #203421.
 
-Is this upgrade needed for the upgrade of `snowflake-connector-python`? The release notes of the two libs did not make that obvious.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203448
+base-commit: 525d803f46a52371614990b98c3f815da1453344
