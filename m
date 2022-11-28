@@ -1,51 +1,41 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_010/100]_openjdk17:_17.0.4+8_=E2=86=92_17.0.5+8?=
-Date: Mon, 28 Nov 2022 09:27:31 +0000
-Message-ID: <203426.patch.6bd5e60a4072@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] wayland-protocols: 1.27 -> 1.29
+Date: Mon, 28 Nov 2022 09:27:32 +0000
+Message-ID: <203426.patch.24d02f17a94f@nixpkgs.nixlore.dev>
 In-Reply-To: <203426@nixpkgs.nixlore.dev>
 References: <203426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/6bd5e60a4072a06621f722c724375cd8e2b54d26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426/commits/24d02f17a94fefd007afa64f6ab17b5c08a3a444
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release announcements:
+- 1.28: https://lists.freedesktop.org/archives/wayland-devel/2022-November/042490.html
+- 1.29: https://lists.freedesktop.org/archives/wayland-devel/2022-November/042499.html
 ---
- pkgs/development/compilers/openjdk/17.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/wayland/protocols.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
-index f49ef7bf553d..bc92b1393fdb 100644
---- a/pkgs/development/compilers/openjdk/17.nix
-+++ b/pkgs/development/compilers/openjdk/17.nix
-@@ -11,7 +11,7 @@
- let
-   version = {
-     feature = "17";
--    interim = ".0.4";
-+    interim = ".0.5";
-     build = "8";
+diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
+index 34b5d4ff3c6e..1bd4e47e3827 100644
+--- a/pkgs/development/libraries/wayland/protocols.nix
++++ b/pkgs/development/libraries/wayland/protocols.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wayland-protocols";
+-  version = "1.27";
++  version = "1.29";
+ 
+   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
+ 
+   src = fetchurl {
+     url = "https://gitlab.freedesktop.org/wayland/${pname}/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
+-    hash = "sha256-kEbxCkJdTioAlloDrPtrP7V1pWUDrHLCuGghxpZTN1w=";
++    hash = "sha256-4l6at1rHNnBN3v6S6PmshzC+q29WTbYvetaVu6T/ntg=";
    };
  
-@@ -23,7 +23,7 @@ let
-       owner = "openjdk";
-       repo = "jdk${version.feature}u";
-       rev = "jdk-${version.feature}${version.interim}+${version.build}";
--      sha256 = "drbljLz82ZyK29lIDLPqCkwqpBdgU/7zCTZ0ceeb1SI=";
-+      sha256 = "sha256-2k1Mm36ds6MZheZVsLvXkoqQG4zYeIRWzbP1aZ72Vqs=";
-     };
- 
-     nativeBuildInputs = [ pkg-config autoconf unzip ];
-@@ -55,8 +55,8 @@ let
-       # Patch borrowed from Alpine to fix build errors with musl libc and recent gcc.
-       # This is applied anywhere to prevent patchrot.
-       (fetchurl {
--        url = "https://git.alpinelinux.org/aports/plain/community/openjdk17/FixNullPtrCast.patch?id=6f97cb0ae4dff6588dae5868c2522aea96c99d2c";
--        sha256 = "sha256-giOmMInwLH0Ei9H7ETsrrzQU09I6+dn8KpPrKb7zn8I=";
-+        url = "https://git.alpinelinux.org/aports/plain/community/openjdk17/FixNullPtrCast.patch?id=41e78a067953e0b13d062d632bae6c4f8028d91c";
-+        sha256 = "sha256-LzmSew51+DyqqGyyMw2fbXeBluCiCYsS1nCjt9hX6zo=";
-       })
-     ] ++ lib.optionals (!headless && enableGnome2) [
-       ./swing-use-gtk-jdk13.patch
+   postPatch = lib.optionalString doCheck ''
