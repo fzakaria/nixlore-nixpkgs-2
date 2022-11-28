@@ -1,59 +1,64 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] resholve: 0.8.1 -> 0.8.3
-Date: Mon, 28 Nov 2022 06:02:12 +0000
-Message-ID: <203406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] resholve: 0.8.1 -> 0.8.3
+Date: Mon, 28 Nov 2022 06:02:13 +0000
+Message-ID: <203406.patch.362b22325577@nixpkgs.nixlore.dev>
+In-Reply-To: <203406@nixpkgs.nixlore.dev>
+References: <203406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203406/commits/362b22325577969aa095f9ef331720343a7019b3
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update should help unblock #202277
-
-###### Things done
-
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  13 packages built:
-
-- bash-preexec
-- bashup-events32
-- bashup-events44
-- bats
-- git-ftp
-- ix
-- mons
-- msmtp
-- packcc
-- pdf2odt
-- resholve
-- shunit2
-- yadm
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203406
-base-commit: f2f39a2aff7a458d05f205a63d805029ae8f5be5
+ pkgs/development/misc/resholve/README.md  | 6 ++++--
+ pkgs/development/misc/resholve/source.nix | 4 ++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/misc/resholve/README.md b/pkgs/development/misc/resholve/README.md
+index 28fbfbb707ef..c1e3b64afc8e 100644
+--- a/pkgs/development/misc/resholve/README.md
++++ b/pkgs/development/misc/resholve/README.md
+@@ -94,8 +94,9 @@ resholve.mkDerivation rec {
+ 
+ ## Basic `resholve.writeScript` and `resholve.writeScriptBin` examples
+ 
+-Both of these functions have the same basic API. This example is a little
+-trivial for now. If you have a real usage that you find helpful, please PR it.
++Both of these functions have the same basic API. The examples are a little
++trivial, so I'll also link to some real-world examples:
++- [shell.nix from abathur/tdverpy](https://github.com/abathur/tdverpy/blob/e1f956df3ed1c7097a5164e0c85b178772e277f5/shell.nix#L6-L13)
+ 
+ ```nix
+ resholvedScript = resholve.writeScript "name" {
+@@ -183,6 +184,7 @@ handle any potential problems it encounters with directives. There are currently
+      scripts from using the latest current-system symlinks.)
+    - resolve commands in a variable definition
+    - resolve an absolute command path from inputs as if it were a bare reference
++   - force resholve to resolve known security wrappers
+ 3. `keep` directives tell resholve not to raise an error (i.e., ignore)
+    something it would usually object to. Common examples:
+    - variables used as/within the first word of a command
+diff --git a/pkgs/development/misc/resholve/source.nix b/pkgs/development/misc/resholve/source.nix
+index fa3b9c80e31d..fc23352d5d67 100644
+--- a/pkgs/development/misc/resholve/source.nix
++++ b/pkgs/development/misc/resholve/source.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ rec {
+-  version = "0.8.1";
++  version = "0.8.3";
+   rSrc =
+     # local build -> `make ci`; `make clean` to restore
+     # return to remote source
+@@ -14,6 +14,6 @@ rec {
+         owner = "abathur";
+         repo = "resholve";
+         rev = "v${version}";
+-        hash = "sha256-EVrv4Lj9GQa3g18BRQjC0wCxzsfsn4Ka1iq5Ouu1cII=";
++        hash = "sha256-HilYaHSMASYXNGoX9/QSP9mpspszksdUrxlkUB1yGHQ=";
+       };
+ }
