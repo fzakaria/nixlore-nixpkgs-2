@@ -1,21 +1,24 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312: init at 3.12.0a2
-Date: Mon, 28 Nov 2022 23:18:44 +0000
-Message-ID: <203468.r1196646684@nixpkgs.nixlore.dev>
-In-Reply-To: <203468@nixpkgs.nixlore.dev>
-References: <203468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustPlatform.buildRustPackage: add cargo-nextest support
+Date: Mon, 28 Nov 2022 23:21:25 +0000
+Message-ID: <203520.rc1034148557@nixpkgs.nixlore.dev>
+In-Reply-To: <203520.patch.0f386d18962d@nixpkgs.nixlore.dev>
+References: <203520@nixpkgs.nixlore.dev> <203520.patch.0f386d18962d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203468#pullrequestreview-1196646684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203520#discussion_r1034148557
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -331,6 +331,20 @@ rustPlatform.buildRustPackage {
+>  }
+>  ```
+>  
+> +#### Using `cargo-nextest` {#using-cargo-nextest}
+> +
+> +Tests can be ran with [cargo-nextest](https://github.com/nextest-rs/nextest)
 
-Thank you so much for making this effort.
-
-Left a lot of nitpick comments that you can address optionally. They're not that important but easier for me to notice as a reviewer.
-
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+Nit: `ran` => `run`
