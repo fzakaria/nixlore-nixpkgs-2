@@ -1,15 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_14: Fix build on aarch64-linux
-Date: Mon, 28 Nov 2022 08:14:38 +0000
-Message-ID: <201485.c1328695908@nixpkgs.nixlore.dev>
-In-Reply-To: <201485@nixpkgs.nixlore.dev>
-References: <201485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libcxx: link correct libcxxabi version
+Date: Mon, 28 Nov 2022 09:18:46 +0000
+Message-ID: <201268.merged.1669627126@nixpkgs.nixlore.dev>
+In-Reply-To: <201268@nixpkgs.nixlore.dev>
+References: <201268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201485#issuecomment-1328695908
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201268
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos  I have rebased onto master and refined the commit history.
+Merged into staging as 9ab35fe3ad34cc6a427c5e9d1619e461726d72ae.
