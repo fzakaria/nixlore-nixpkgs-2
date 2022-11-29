@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sienna: 1.0c -> 1.0d
-Date: Sun, 27 Nov 2022 23:13:36 +0000
-Message-ID: <194469.merged.1669590816@nixpkgs.nixlore.dev>
-In-Reply-To: <194469@nixpkgs.nixlore.dev>
-References: <194469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: enable AOT native-comp for emacs lisp
+Date: Tue, 29 Nov 2022 14:36:42 +0000
+Message-ID: <194281.c1330745330@nixpkgs.nixlore.dev>
+In-Reply-To: <194281@nixpkgs.nixlore.dev>
+References: <194281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194469
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194281#issuecomment-1330745330
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ffc4c4255fe7419bba403c930d7682552fb2ef5.
+It seems this pr does not reach the bar for maintainers to merge it and there is also nothing more I can do. Closing.
