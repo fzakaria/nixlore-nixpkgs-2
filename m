@@ -1,43 +1,38 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.nbclient: 0.6.8 -> 0.8.0
-Date: Tue, 29 Nov 2022 16:34:12 +0000
-Message-ID: <203626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.nbclient: 0.6.8 -> 0.7.2
+Date: Tue, 29 Nov 2022 16:34:13 +0000
+Message-ID: <203626.patch.96c0bdf1a737@nixpkgs.nixlore.dev>
+In-Reply-To: <203626@nixpkgs.nixlore.dev>
+References: <203626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203626/commits/96c0bdf1a73708d9992ef6a6ae4c5c4ebede56f7
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog](https://github.com/jupyter/nbclient/releases/tag/v0.7.3)
-
-~~Had to bump jupyter_core, but kept it below 5.0 for compatability.~~
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203626
-base-commit: 4627ee741d12abbe3c401677d330f2e89cfa5d4a
+ pkgs/development/python-modules/nbclient/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
+index 6f0d85ff9203..e5e19c0a42a1 100644
+--- a/pkgs/development/python-modules/nbclient/default.nix
++++ b/pkgs/development/python-modules/nbclient/default.nix
+@@ -5,6 +5,7 @@
+ , ipykernel
+ , ipywidgets
+ , jupyter-client
++, jupyter_core
+ , lib
+ , nbconvert
+ , nbformat
+@@ -41,6 +42,7 @@ let nbclient = buildPythonPackage rec {
+     nbformat
+     nest-asyncio
+     jupyter-client
++    jupyter_core
+   ];
+ 
+   # circular dependencies if enabled by default
