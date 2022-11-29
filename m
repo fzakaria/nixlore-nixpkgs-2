@@ -1,17 +1,27 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: remove -march=native
-Date: Tue, 29 Nov 2022 22:30:18 +0000
-Message-ID: <202687.c1331402908@nixpkgs.nixlore.dev>
-In-Reply-To: <202687@nixpkgs.nixlore.dev>
-References: <202687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] terraform-providers: various
+Date: Tue, 29 Nov 2022 22:39:02 +0000
+Message-ID: <203000.c1331409923@nixpkgs.nixlore.dev>
+In-Reply-To: <203000@nixpkgs.nixlore.dev>
+References: <203000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202687#issuecomment-1331402908
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203000#issuecomment-1331409923
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> These impure flags should have been handled by the cc-wrapper
+https://github.com/logicmonitor/terraform-provider-logicmonitor
+https://github.com/ondrejsika/terraform-provider-vercel
+These two don't have a license but it's a simple fix.
 
-I wasn't aware of this behavior until it was mentioned [on Matrix](https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org/$kwZ2n5u0XL_rXBO8AknNSjv75jCmHoAhXw3GKshz794?via=nixos.org&via=matrix.org&via=nixos.dev) today. It affects usage in an impure `mkShell` environment as well, which can be surprising/undesirable. I opened #203675 so we can discuss about this.
+`ondrejsika/vercel` hasn't been updated for two years and it prominently links to the official `vercel` provider so we'd probably want to switch to it anyway but let's see it anyone actually needs it first.
+
+https://github.com/vmware/terraform-provider-nsxt
+License but no `spdx_id`, the other vmware terraform repos do have a `spdx_id` so upstream should be fine with fixing it.
+
+https://github.com/checkly/terraform-provider-checkly
+Actually seems like the github api is broken for this one, it has a license but it's ignored? The repo is fork but it's doesn't actually point to the original repo. It was also added to nixpkgs this year so it's likely still being used, I've added an override for it as I doubt it can be fixed in the repo. Guess I'll open a ticket with github.
+
+I'm planning to merge this in ~24hrs.
