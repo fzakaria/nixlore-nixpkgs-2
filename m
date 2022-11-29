@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Tue, 29 Nov 2022 00:14:17 +0000
-Message-ID: <202015.rc1034176551@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1034122231@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1034122231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
+Date: Tue, 29 Nov 2022 00:15:04 +0000
+Message-ID: <201859.c1329910089@nixpkgs.nixlore.dev>
+In-Reply-To: <201859@nixpkgs.nixlore.dev>
+References: <201859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1034176551
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1329910089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qtpbfimageplugin/default.nix b/pkgs/development/libraries/qtpbfimageplugin/default.nix
-> @@ -23,9 +23,15 @@ stdenv.mkDerivation rec {
-> [...]
->      substituteInPlace pbfplugin.pro \
-> +      --replace '$$PROTOBUF/include' '${protobuf}/include' \
->        --replace '$$PROTOBUF/lib/libprotobuf-lite.a' '${protobuf}/lib/libprotobuf-lite.dylib'
->    '';
->  
-> +  qmakeFlags = lib.optionals stdenv.isDarwin [
-> +    "CONFIG+=c++17"
-> +    "QMAKE_MACOSX_DEPLOYMENT_TARGET=10.15"
+Oh, noooo! Darwin requires python 2.7 to bootstrap/!?!? 
 
-I don't think so, it's just to avoid an error (in the comment) mentioning macOS 10.15. Also, this package seems to rely on Xcode Command Line Tools. Should we mark this as broken for now?
+---
+
+Also nodePackages is not fully evaluated and node2nix uses python2 in generated files.
