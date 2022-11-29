@@ -1,30 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nx: init at 1.0.0
-Date: Tue, 29 Nov 2022 23:52:42 +0000
-Message-ID: <203635.c1331468104@nixpkgs.nixlore.dev>
-In-Reply-To: <203635@nixpkgs.nixlore.dev>
-References: <203635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: 11.7.0 -> 11.8.0
+Date: Tue, 29 Nov 2022 23:52:49 +0000
+Message-ID: <203658.c1331468174@nixpkgs.nixlore.dev>
+In-Reply-To: <203658@nixpkgs.nixlore.dev>
+References: <203658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203635#issuecomment-1331468104
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203658#issuecomment-1331468174
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: builder for '/nix/store/zj2hwwzdlm4wgdqy169f71ss7ldkwbqx-python3.10-randomname-0.1.5.drv' failed with exit code 2;
-       last 10 log lines:
-       >   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
-       >   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
-       >   File "<frozen importlib._bootstrap>", line 992, in _find_and_load_unlocked
-       >   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-       >   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
-       >   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
-       >   File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
-       > ModuleNotFoundError: No module named 'setuptools'
-       > 
-       > 
-       For full logs, run 'nix log /nix/store/zj2hwwzdlm4wgdqy169f71ss7ldkwbqx-python3.10-randomname-0.1.5.drv'.
-error: 1 dependencies of derivation '/nix/store/q92k9gh82vk303wcikw6vcjsd8yb63lp-python3.10-nx-1.0.0.drv' failed to build
-```
+See also https://github.com/NixOS/nixpkgs/pull/200435. (I was not aware that this was previously attempted.)
