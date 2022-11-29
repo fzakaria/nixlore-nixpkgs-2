@@ -1,22 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: add wait-online.enable option
-Date: Tue, 29 Nov 2022 09:10:43 +0000
-Message-ID: <202956.rc1034479656@nixpkgs.nixlore.dev>
-In-Reply-To: <202956.patch.51b5602b458f@nixpkgs.nixlore.dev>
-References: <202956@nixpkgs.nixlore.dev> <202956.patch.51b5602b458f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMozillaMach: use enableFeature instead of "inlining" it
+Date: Tue, 29 Nov 2022 09:43:09 +0000
+Message-ID: <202629.rc1034516168@nixpkgs.nixlore.dev>
+In-Reply-To: <202629.rc1034404074@nixpkgs.nixlore.dev>
+References: <202629@nixpkgs.nixlore.dev> <202629.rc1034404074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202956#discussion_r1034479656
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202629#discussion_r1034516168
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -1900,6 +1900,9 @@ in
->      };
->  
->      systemd.network.wait-online = {
-> +      enable = mkEnableOption (lib.mdDoc "systemd-networkd-wait-online") // {
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -370,25 +370,23 @@ buildStdenv.mkDerivation ({
+> [...]
+> -  ++ lib.optional (lib.versionAtLeast version "100") (flag sndioSupport "sndio")
+> -  ++ flag ffmpegSupport "ffmpeg"
+> -  ++ flag jemallocSupport "jemalloc"
+> -  ++ flag geolocationSupport "necko-wifi"
+> -  ++ flag gssSupport "negotiateauth"
+> -  ++ flag webrtcSupport "webrtc"
+> -  ++ flag crashreporterSupport "crashreporter"
+> -  ++ lib.optional (!drmSupport) "--disable-eme"
 
-Can you add some description here, describing when one wants to set this option, similar to how it's in the PR description?
+Seems to be the only missing line.
