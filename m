@@ -1,56 +1,45 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Colin Arnott" <colin@urandom.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_29/47]_ocamlPackages.fileutils:_0.6.3_=E2=86=92_0.6.4?=
-Date: Tue, 29 Nov 2022 20:44:25 +0000
-Message-ID: <203659.patch.aa371581dd11@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/47] wordpressPackages.plugins.wpforms-lite: init at 1.7.8
+Date: Tue, 29 Nov 2022 20:44:26 +0000
+Message-ID: <203659.patch.9e8e0ef31a98@nixpkgs.nixlore.dev>
 In-Reply-To: <203659@nixpkgs.nixlore.dev>
 References: <203659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/aa371581dd110352b217e214867dd2a83660fa3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/9e8e0ef31a98958821ba22d52c0401c588c1e7c5
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/fileutils/default.nix          | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/servers/web-apps/wordpress/packages/plugins.json       | 6 ++++++
+ .../web-apps/wordpress/packages/wordpress-plugins.json      | 1 +
+ 2 files changed, 7 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/fileutils/default.nix b/pkgs/development/ocaml-modules/fileutils/default.nix
-index 819298ac8cf1..0431c733cb90 100644
---- a/pkgs/development/ocaml-modules/fileutils/default.nix
-+++ b/pkgs/development/ocaml-modules/fileutils/default.nix
-@@ -1,25 +1,25 @@
--{ lib, fetchurl, buildDunePackage, stdlib-shims, ounit }:
-+{ lib, fetchurl, ocaml, buildDunePackage, seq, stdlib-shims, ounit2 }:
- 
- buildDunePackage rec {
-   pname = "fileutils";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchurl {
--    url = "https://github.com/gildor478/ocaml-fileutils/releases/download/v${version}/fileutils-v${version}.tbz";
--    sha256 = "0qhlhc7fzcq0yfg1wyszsi0gyc4w9hyzmfv84aq9wc79i3283xgg";
-+    url = "https://github.com/gildor478/ocaml-fileutils/releases/download/v${version}/fileutils-${version}.tbz";
-+    hash = "sha256-enu2vGo2tuvawrTkap6bENNmxaLUQXpfHWih+7oKRF8=";
-   };
- 
--  minimumOCamlVersion = "4.03";
--  useDune2 = true;
-+  minimalOCamlVersion = "4.03";
- 
-   propagatedBuildInputs = [
-+    seq
-     stdlib-shims
-   ];
- 
-   checkInputs = [
--    ounit
-+    ounit2
-   ];
--  doCheck = true;
-+  doCheck = lib.versionAtLeast ocaml.version "4.04";
- 
-   meta = with lib; {
-     description = "OCaml API to manipulate real files (POSIX like) and filenames";
+diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+index 6746d21c6ee8..7ca5cbe40a60 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+@@ -160,5 +160,11 @@
+     "rev": "2540784",
+     "sha256": "1g21nl6xs9zyq0ainjwa06wl90975l8f9rj0fa20zkmw17w2mdgl",
+     "version": "1.4.1"
++  },
++  "wpforms-lite": {
++    "path": "wpforms-lite/tags/1.7.8",
++    "rev": "2815943",
++    "sha256": "0xqnjxlj2m6zpcasj3gksg9qzjm8pynjr8sar8xbgfz8ichs5m6m",
++    "version": "1.7.8"
+   }
+ }
+diff --git a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+index 4e4e84ab8ccc..193c0ae4f2ae 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+@@ -26,4 +26,5 @@
+ , "wp-mail-smtp"
+ , "wp-statistics"
+ , "wp-user-avatars"
++, "wpforms-lite"
+ ]
