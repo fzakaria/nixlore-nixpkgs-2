@@ -1,41 +1,72 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Cinnamon updates 2022-11-29
-Date: Tue, 29 Nov 2022 12:11:44 +0000
-Message-ID: <203589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] cinnamon.mint-cursor-themes: init at unstable-2022-11-29
+Date: Tue, 29 Nov 2022 12:11:45 +0000
+Message-ID: <203589.patch.2d2f2738f10b@nixpkgs.nixlore.dev>
+In-Reply-To: <203589@nixpkgs.nixlore.dev>
+References: <203589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203589/commits/2d2f2738f10b8d066dc1280de8fa1dd7fb9f348d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Previous one: https://github.com/NixOS/nixpkgs/pull/201328
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The cursors are moved from mint-artwork to this new package.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203589
-base-commit: ba7d93890613daca5f8220a4667e0c3134718823
+ pkgs/desktops/cinnamon/default.nix            |  1 +
+ .../cinnamon/mint-cursor-themes/default.nix   | 33 +++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/desktops/cinnamon/mint-cursor-themes/default.nix
+
+diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
+index 5a803c6d487c..fbff8c60fa3f 100644
+--- a/pkgs/desktops/cinnamon/default.nix
++++ b/pkgs/desktops/cinnamon/default.nix
+@@ -26,6 +26,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   cjs = callPackage ./cjs { };
+   nemo = callPackage ./nemo { };
+   mint-artwork = callPackage ./mint-artwork { };
++  mint-cursor-themes = callPackage ./mint-cursor-themes { };
+   mint-themes = callPackage ./mint-themes { };
+   mint-x-icons = callPackage ./mint-x-icons { };
+   mint-y-icons = callPackage ./mint-y-icons { };
+diff --git a/pkgs/desktops/cinnamon/mint-cursor-themes/default.nix b/pkgs/desktops/cinnamon/mint-cursor-themes/default.nix
+new file mode 100644
+index 000000000000..c2190a65308d
+--- /dev/null
++++ b/pkgs/desktops/cinnamon/mint-cursor-themes/default.nix
+@@ -0,0 +1,33 @@
++{ stdenvNoCC
++, fetchFromGitHub
++, lib
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "mint-cursor-themes";
++  version = "unstable-2022-11-29";
++
++  src = fetchFromGitHub {
++    owner = "linuxmint";
++    repo = pname;
++    rev = "aa6bb767831ac43d1768c2e639de713a4a1eba8d";
++    hash = "sha256-UQnRrylUo9zuDiAwQ1COtXMtq4XTbxtMle41p+pzxJc=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    mv usr/share $out
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/linuxmint/mint-cursor-themes/";
++    description = "Linux Mint cursor themes";
++    license = licenses.gpl3Plus;
++    maintainers = teams.cinnamon.members;
++    platforms = platforms.linux;
++  };
++}
