@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: bufferize-vim (init at 2022-06-25), vim-openscad (init at 2022-07-26)
-Date: Tue, 29 Nov 2022 16:31:08 +0000
-Message-ID: <203537.merged.1669739468@nixpkgs.nixlore.dev>
-In-Reply-To: <203537@nixpkgs.nixlore.dev>
-References: <203537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.atomman: relax dependency
+Date: Tue, 29 Nov 2022 16:31:24 +0000
+Message-ID: <203257.merged.1669739484@nixpkgs.nixlore.dev>
+In-Reply-To: <203257@nixpkgs.nixlore.dev>
+References: <203257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203537
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203257
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccf3617c0cb5d4845aa45617b6accfda74a8d211.
+Merged into master as 099543b12b8d8bb2077387d1a50c48e309b6779c.
