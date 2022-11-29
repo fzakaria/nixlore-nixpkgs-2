@@ -1,31 +1,24 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racket-minimal: fix build on aarch64-darwin
-Date: Tue, 29 Nov 2022 11:33:14 +0000
-Message-ID: <203587.patch.8b868b5616c3@nixpkgs.nixlore.dev>
-In-Reply-To: <203587@nixpkgs.nixlore.dev>
-References: <203587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-{,bin-}unwrapped: 107.0 -> 107.0.1
+Date: Tue, 29 Nov 2022 11:48:25 +0000
+Message-ID: <203579.c1330505296@nixpkgs.nixlore.dev>
+In-Reply-To: <203579@nixpkgs.nixlore.dev>
+References: <203579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203587/commits/8b868b5616c3406c8737c4dba50f394528475732
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203579#issuecomment-1330505296
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit fixed a previous patch so that signatures are effectively removed and then added.
----
- .../interpreters/racket/force-remove-codesign-then-add.patch    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 203579` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/racket/force-remove-codesign-then-add.patch b/pkgs/development/interpreters/racket/force-remove-codesign-then-add.patch
-index 38cd7f52e237..98e2cb102db9 100644
---- a/pkgs/development/interpreters/racket/force-remove-codesign-then-add.patch
-+++ b/pkgs/development/interpreters/racket/force-remove-codesign-then-add.patch
-@@ -5,6 +5,6 @@
-  
-  (void
- - (if remove?
--+ (if #t
-++ (begin
-       (remove-signature file)
-       (add-ad-hoc-signature file)))
+  6 packages built:
+
+- adoptopenjdk-icedtea-web
+- dropbox
+- dropbox-cli
+- xulrunner (firefox-unwrapped)
+- mate.caja-dropbox
+- slimerjs
