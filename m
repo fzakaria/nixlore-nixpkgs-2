@@ -1,39 +1,38 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swaynotificationcenter: 0.7.2 -> 0.7.3
-Date: Tue, 29 Nov 2022 14:10:41 +0000
-Message-ID: <203605.patch.72e914631e1d@nixpkgs.nixlore.dev>
-In-Reply-To: <203605@nixpkgs.nixlore.dev>
-References: <203605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.trustme: Fix tests on aarch64
+Date: Tue, 29 Nov 2022 14:11:36 +0000
+Message-ID: <203584.c1330709669@nixpkgs.nixlore.dev>
+In-Reply-To: <203584@nixpkgs.nixlore.dev>
+References: <203584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203605/commits/72e914631e1d0a11762b6f034d563f36a920a3a1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203584#issuecomment-1330709669
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50e6f4b7c1d8de89c594c6915415b4c1fc42ee96)
----
- pkgs/applications/misc/swaynotificationcenter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/swaynotificationcenter/default.nix b/pkgs/applications/misc/swaynotificationcenter/default.nix
-index 15d187b1e968..a3d64a25565b 100644
---- a/pkgs/applications/misc/swaynotificationcenter/default.nix
-+++ b/pkgs/applications/misc/swaynotificationcenter/default.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: rec {
-   pname = "SwayNotificationCenter";
--  version = "0.7.2";
-+  version = "0.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "ErikReider";
-     repo = "SwayNotificationCenter";
-     rev = "v${version}";
--    hash = "sha256-Z8CFSaH4RsZ/Qgj+l+36p7smbiGV5RRQhZBBcA3iyK8=";
-+    hash = "sha256-RU6zzhRu7YK+zcazxj2wZ5vSwLwlilBaG9l+rEstefc=";
-   };
- 
-   nativeBuildInputs = [
+> Now x86_64-darwin fails:
+>
+> ```
+> ============================= test session starts ==============================
+> platform darwin -- Python 3.10.8, pytest-7.1.3, pluggy-1.0.0
+> rootdir: /private/tmp/nix-build-python3.10-trustme-0.9.0.drv-0/trustme-0.9.0
+> collected 10 items / 1 error                                                   
+> ==================================== ERRORS ====================================
+> ____________________ ERROR collecting tests/test_trustme.py ____________________
+> ImportError while importing test module '/private/tmp/nix-build-python3.10-trustme-0.9.0.drv-0/trustme-0.9.0/tests/test_trustme.py'.
+> Hint: make sure your test modules/packages have valid Python names.
+> Traceback:
+> /nix/store/xm2lnwsm2mmnn2ijszybcbqikqlj3hlp-python3-3.10.8/lib/python3.10/importlib/__init__.py:126: in import_module
+>     return _bootstrap._gcd_import(name[level:], package, level)
+> tests/test_trustme.py:20: in <module>
+>     import OpenSSL.SSL
+> E   ModuleNotFoundError: No module named 'OpenSSL'
+> =========================== short test summary info ============================
+> ERROR tests/test_trustme.py
+> !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+> =============================== 1 error in 0.18s ===============================
+> error: builder for '/nix/store/h27dgww1wnp1dnp4ap5fd15zaad7j2zl-python3.10-trustme-0.9.0.drv' failed with exit code 2;
+> ```
+Hmm, this is the same error I got on my Linux machine :thinking: Maybe it was already broken before?
