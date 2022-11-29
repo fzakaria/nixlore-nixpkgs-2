@@ -1,70 +1,91 @@
 From: "Colin Arnott" <colin@urandom.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gotrue: init at 1.0.1
-Date: Tue, 29 Nov 2022 22:09:52 +0000
-Message-ID: <203676.patch.84b56a85593e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gotrue-supabase: init at 2.35.0
+Date: Tue, 29 Nov 2022 22:09:53 +0000
+Message-ID: <203676.patch.d28784e5d3db@nixpkgs.nixlore.dev>
 In-Reply-To: <203676@nixpkgs.nixlore.dev>
 References: <203676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203676/commits/84b56a85593e2d5153dcf3694634f7353a8505c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203676/commits/d28784e5d3dbb17a9013c59039c186bd8f417acb
 X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #170203
 ---
- pkgs/tools/security/gotrue/default.nix | 32 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/security/gotrue/default.nix
+ pkgs/tools/security/gotrue/default.nix  |  4 ++--
+ pkgs/tools/security/gotrue/supabase.nix | 32 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 3 files changed, 36 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/tools/security/gotrue/supabase.nix
 
 diff --git a/pkgs/tools/security/gotrue/default.nix b/pkgs/tools/security/gotrue/default.nix
-new file mode 100644
-index 000000000000..9ef896789177
---- /dev/null
+index 9ef896789177..112e0c4ddc6d 100644
+--- a/pkgs/tools/security/gotrue/default.nix
 +++ b/pkgs/tools/security/gotrue/default.nix
+@@ -1,4 +1,4 @@
+-{ buildGoModule, fetchFromGitHub, lib }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+ buildGoModule rec {
+   pname = "gotrue";
+@@ -16,7 +16,7 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/netlify/gotrue/cmd.Version=${version}"
++    "-X=github.com/netlify/gotrue/cmd.Version=${version}"
+   ];
+ 
+   # integration tests require network access
+diff --git a/pkgs/tools/security/gotrue/supabase.nix b/pkgs/tools/security/gotrue/supabase.nix
+new file mode 100644
+index 000000000000..5cdbe402501c
+--- /dev/null
++++ b/pkgs/tools/security/gotrue/supabase.nix
 @@ -0,0 +1,32 @@
-+{ buildGoModule, fetchFromGitHub, lib }:
++{ lib, buildGoModule, fetchFromGitHub }:
 +
 +buildGoModule rec {
 +  pname = "gotrue";
-+  version = "1.0.1";
++  version = "2.35.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "netlify";
++    owner = "supabase";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-9h6CyCY7741tJR+qWDLwgPkAtE/kmaoTqlXEY+mOW58=";
++    hash = "sha256-uFE2pcEpGhrl8LcZLvYEMlq8sgRmFkltf3H8huZzXpM=";
 +  };
 +
-+  vendorHash = "sha256-x96+l9EBzYplGRFHsfQazSjqZs35bdXQEJv3pBuaJVo=";
++  vendorHash = "sha256-uchgHxUczb4IIUkUdHWyeXWr2LXda6eWwjQxUBcPDoA=";
 +
 +  ldflags = [
 +    "-s"
 +    "-w"
-+    "-X github.com/netlify/gotrue/cmd.Version=${version}"
++    "-X=github.com/netlify/gotrue/utilities.Version=${version}"
 +  ];
 +
-+  # integration tests require network access
++  # integration tests require network to connect to postgres database
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/netlify/gotrue";
-+    description = "An SWT based API for managing users and issuing SWT tokens";
-+    changelog = "https://github.com/netlify/gotrue/releases/tag/v${version}";
++    homepage = "https://github.com/supabase/gotrue";
++    description = "A JWT based API for managing users and issuing JWT tokens";
++    changelog = "https://github.com/supabase/gotrue/releases/tag/v${version}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ urandom ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f7a1949c7b5f..4cf9bbec32fd 100644
+index 4cf9bbec32fd..9f155e93e50c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -36645,6 +36645,8 @@ with pkgs;
+@@ -36647,6 +36647,8 @@ with pkgs;
  
-   gotestwaf = callPackage ../tools/security/gotestwaf { };
+   gotrue = callPackage ../tools/security/gotrue {};
  
-+  gotrue = callPackage ../tools/security/gotrue {};
++  gotrue-supabase = callPackage ../tools/security/gotrue/supabase.nix {};
 +
    gowitness = callPackage ../tools/security/gowitness { };
  
