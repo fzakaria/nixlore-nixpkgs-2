@@ -1,23 +1,22 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 2.0-1148 -> 2.0-1169
-Date: Tue, 29 Nov 2022 16:51:59 +0000
-Message-ID: <203540.rc1035011322@nixpkgs.nixlore.dev>
-In-Reply-To: <203540.rc1034199098@nixpkgs.nixlore.dev>
-References: <203540@nixpkgs.nixlore.dev> <203540.rc1034199098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.tensorflow: fix build on aarch64-darwin
+Date: Tue, 29 Nov 2022 17:08:04 +0000
+Message-ID: <203417.rc1035032699@nixpkgs.nixlore.dev>
+In-Reply-To: <203417.rc1034996904@nixpkgs.nixlore.dev>
+References: <203417@nixpkgs.nixlore.dev> <203417.rc1034996904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203540#discussion_r1035011322
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203417#discussion_r1035032699
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
-> @@ -24,7 +24,7 @@ stdenv.mkDerivation {
->  
->    src = fetchurl {
->      url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
-> -    hash = "sha256-TTewFN2VsBcoGwBwZ4wWRQd68nF0sfNHAcAOiyK/bd8=";
-> +    hash = "sha256:1v8w7nlma233xlagzawvrk5kmb50mw8g05cyz8xa2a1qsv7a8hsv";
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -308,6 +310,7 @@ let
+>      postPatch = ''
+>        # bazel 3.3 should work just as well as bazel 3.1
+>        rm -f .bazelversion
+> +      patchShebangs .
 
-That's a bit weird, what version of Nix are you using?
+Lots. Around 30 or more if I remember correctly.
