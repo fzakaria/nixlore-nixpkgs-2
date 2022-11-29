@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbcl: cleanup old versions
-Date: Tue, 29 Nov 2022 20:27:15 +0000
-Message-ID: <203657.c1331257032@nixpkgs.nixlore.dev>
-In-Reply-To: <203657@nixpkgs.nixlore.dev>
-References: <203657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.cyclonedx-python-lib: 3.1.0 -> 3.1.1
+Date: Tue, 29 Nov 2022 20:31:24 +0000
+Message-ID: <203601.merged.1669753884@nixpkgs.nixlore.dev>
+In-Reply-To: <203601@nixpkgs.nixlore.dev>
+References: <203601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203657#issuecomment-1331257032
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203601
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn sorry for adding y'all as reviewers I accidentally left the merge base as master when creating the PR! My bad.
+Merged into master as 627851fa6fbe75ae192d443e774b8d4410499c55.
