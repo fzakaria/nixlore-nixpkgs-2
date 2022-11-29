@@ -1,17 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "voidzero" <voidzero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] cling: update to 0.9
-Date: Tue, 29 Nov 2022 10:32:40 +0000
-Message-ID: <202114.c1330418310@nixpkgs.nixlore.dev>
-In-Reply-To: <202114@nixpkgs.nixlore.dev>
-References: <202114@nixpkgs.nixlore.dev>
+Subject: Re: Hosts: force adding hostname to ::1 causes issues with dnsmasq
+Date: Tue, 29 Nov 2022 11:29:53 +0000
+Message-ID: <202097.c1330484949@nixpkgs.nixlore.dev>
+In-Reply-To: <202097@nixpkgs.nixlore.dev>
+References: <202097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202114#issuecomment-1330418310
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202097#issuecomment-1330484949
+X-GitHub-Login: voidzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I work through this I have one question about the LLVM 9 patches: do we need the patched LLVM9 at *runtime* or only at compile time? I ask because when we packaged Cling 0.7, we were able to use the vanilla LLVM 5. 
+Hi @primeos thanks. There is an option to not respond to such queries (`rebind-localhost-ok`), but these hostnames are also used for, as it says in the man page, "black hole servers", and as such blocking it might disable such services.
 
-I saw in [this change](https://github.com/root-project/root/commit/0cddef5d3562a89fe254e0036bb7d5ca8a5d34d2#diff-e181029772a3e9aeffcda7614c4b0b4af48d409768e3c48b8077f245a78f38c9R348-R372) that we need to point Cling to some modified LLVM header files. Seems like it's just because a certain class member needs to be changed from private to protected. So is that all we need to do, or do we also need to compile the patched LLVM?
+I already tried to redefine 127.0.0.1 and ::1 in the way you suggested, but without the `lib.mkForce`. Using that, it seems to does the trick. Thank you. : )
