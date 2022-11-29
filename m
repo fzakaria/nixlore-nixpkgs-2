@@ -1,29 +1,34 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "nakato" <nakato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: Packaging the Flutter engine
-Date: Tue, 29 Nov 2022 02:27:12 +0000
-Message-ID: <201574.c1329993078@nixpkgs.nixlore.dev>
-In-Reply-To: <201574@nixpkgs.nixlore.dev>
-References: <201574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/iwd: add networks option
+Date: Tue, 29 Nov 2022 05:56:10 +0000
+Message-ID: <201625.rc1034327947@nixpkgs.nixlore.dev>
+In-Reply-To: <201625.patch.66a919e5135e@nixpkgs.nixlore.dev>
+References: <201625@nixpkgs.nixlore.dev> <201625.patch.66a919e5135e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201574#issuecomment-1329993078
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201625#discussion_r1034327947
+X-GitHub-Login: nakato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what exactly is the benefit of a source build?
-flutter is a giant project and takes forever to build
+> diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
+> @@ -74,7 +175,27 @@ in
+> [...]
+> +
+> +    systemd.services.iwd.preStart = mkIf (cfg.networks != {}) (let
+> +      ssids = lib.flip lib.mapAttrsToList predefinedNetworks (file: content: {
+> +        inherit (content) file;
+> +        local = encodeIfNeeded file content.extension;
+> +      });
+> +    in ''
+> +      # Remove all network-configs from `/var/lib/iwd` that are symlinks to a store-path,
 
-The Flutter SDK fetches many executable components from Google's servers at runtime. These all have FHS dependencies.
+It looks like *iwd* will most likely replace these network symlinks during runtime, as *iwd* expects to be able to update these files at runtime.
 
-By building the Flutter SDK manually, we can make sure everything is linked to Nix store libraries and is available offline.
+For WPA2 if `passphrase` is defined while `PreSharedKey` is not, *iwd* recreates the file, adding the `PreSharedKey` field in the security section.
 
-Other alternatives would be to do one of the following:
+WPA3 is similar, with it adding `SAE-PT-Group19` and `SAE-PT-Group20` fields.
 
-- Patch the Flutter SDK to patch executables with `patchelf` after downloading them (this can be patched without building as this is done entirely in JIT-compiled Dart part of the SDK)
-- Download every runtime component and patch it when building the derivation
 
-The former seems tricky to implement, and the latter requires somehow curating a list of all external components. I don't think these are enumerated in any one place.
-
-A FHS user environment is sub-optimal, because parts of the Flutter engine are copied into apps built with Flutter. This would mean that all packaged Flutter apps would have to be patched with `patchelf`, even if they're built from source, which really should not be necessary.
+Maybe the directory should be wiped on service restart?
