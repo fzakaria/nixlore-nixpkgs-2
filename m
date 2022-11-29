@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/doc/rl-2211: cleanup
-Date: Tue, 29 Nov 2022 14:43:17 +0000
-Message-ID: <203391.rc1034847100@nixpkgs.nixlore.dev>
+Date: Tue, 29 Nov 2022 14:48:31 +0000
+Message-ID: <203391.rc1034854128@nixpkgs.nixlore.dev>
 In-Reply-To: <203391.rc1033547157@nixpkgs.nixlore.dev>
 References: <203391@nixpkgs.nixlore.dev> <203391.rc1033547157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203391#discussion_r1034847100
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203391#discussion_r1034854128
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +- `protonup` has been aliased to and replaced by `protonup-ng` due to upstream not maintaining it.
 
-It's not something that is likely to affect you but it should be noted that this happened.
+Not a highlight though.
