@@ -1,17 +1,24 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "WryOpussum" <WryOpussum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use bindgenhook where possible
-Date: Tue, 29 Nov 2022 21:58:28 +0000
-Message-ID: <203671.r1198412619@nixpkgs.nixlore.dev>
-In-Reply-To: <203671@nixpkgs.nixlore.dev>
-References: <203671@nixpkgs.nixlore.dev>
+Subject: KDE Material You Colors
+Date: Tue, 29 Nov 2022 22:01:02 +0000
+Message-ID: <203672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203671#pullrequestreview-1198412619
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203672
+X-GitHub-Login: WryOpussum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Automatic Material You Colors Generator from your wallpaper for the Plasma Desktop
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://github.com/luisbocanegra/kde-material-you-colors
+* source URL: https://github.com/luisbocanegra/kde-material-you-colors
+* license: GNU General Public License v3.0
+* platforms: unix, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203672
