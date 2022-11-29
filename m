@@ -1,31 +1,36 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <info@kchr.de>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.trustme: Fix tests on aarch64
-Date: Tue, 29 Nov 2022 10:28:50 +0000
-Message-ID: <203584.patch.42740da241e6@nixpkgs.nixlore.dev>
-In-Reply-To: <203584@nixpkgs.nixlore.dev>
-References: <203584@nixpkgs.nixlore.dev>
+Subject: TeXLive 2022 update
+Date: Tue, 29 Nov 2022 10:52:16 +0000
+Message-ID: <203585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203584/commits/42740da241e6cdf251cadf3fa44ad6b284f13600
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203585
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trustme/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+TeXLive 2022 was released on 3 April 2022, Nix has only 2021 version at the moment.
 
-diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
-index d49f52fde3a6..fb145ac9a99a 100644
---- a/pkgs/development/python-modules/trustme/default.nix
-+++ b/pkgs/development/python-modules/trustme/default.nix
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   checkInputs = [
-     service-identity
-     pytestCheckHook
--  ] ++ lib.optionals (!stdenv.isDarwin && !stdenv.isAarch64) [
-+  ] ++ lib.optionals (!stdenv.isDarwin || !stdenv.isAarch64) [
-     pyopenssl
-   ];
- 
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `nix search nixpkgs#texlive`
+
+current version: 2021-final
+desired version: 2022
+
+###### Notify maintainers
+
+maintainers: @veprbl
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203585
