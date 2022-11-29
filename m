@@ -1,48 +1,39 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-zsh-completions: remove broken _nix completion function
-Date: Tue, 29 Nov 2022 21:47:42 +0000
-Message-ID: <203669.patch.952c9fae27d6@nixpkgs.nixlore.dev>
-In-Reply-To: <203669@nixpkgs.nixlore.dev>
-References: <203669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python310Packages.angr: 9.2.26 -> 9.2.27
+Date: Tue, 29 Nov 2022 21:54:23 +0000
+Message-ID: <203670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203669/commits/952c9fae27d64d3a775f40b7ebb4131f3392d4ea
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203670
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That completion function works only with nix 2.3 (and older). The
-newer versions use ANSI escape sequences in the --help output, and
-this seems to confuse the function.
+###### Description of changes
 
-Nix 2.4+ has zsh completion built in so removing it from
-nix-zsh-completions should not harm most users.
+###### Things done
 
-(cherry picked from commit c35e1f6c26b643598a0726fc0b9fcdb00962de36)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/shells/zsh/nix-zsh-completions/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/shells/zsh/nix-zsh-completions/default.nix b/pkgs/shells/zsh/nix-zsh-completions/default.nix
-index dab73419ab55..59e9fa8d8d48 100644
---- a/pkgs/shells/zsh/nix-zsh-completions/default.nix
-+++ b/pkgs/shells/zsh/nix-zsh-completions/default.nix
-@@ -11,6 +11,17 @@ stdenv.mkDerivation rec {
-     sha256 = "1n9whlys95k4wc57cnz3n07p7zpkv796qkmn68a50ygkx6h3afqf";
-   };
- 
-+  # https://github.com/spwhitt/nix-zsh-completions/issues/42
-+  #
-+  # _nix completion is broken. Remove it; _nix provided by the nix
-+  # package will be used instead. It is not sufficient to set low
-+  # meta.priority below if nix is installed in the system profile and
-+  # nix-zsh-completions in an user profile. In that case, the broken
-+  # version takes precedence over the good one.
-+  postPatch = ''
-+    rm _nix
-+  '';
-+
-   strictDeps = true;
-   installPhase = ''
-     mkdir -p $out/share/zsh/{site-functions,plugins/nix}
+GitHub: https://github.com/NixOS/nixpkgs/pull/203670
+base-commit: f79febbc8c92d45a2df8a31e39e52c6be625a078
