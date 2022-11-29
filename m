@@ -1,36 +1,44 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Delan Azabani" <delan@azabani.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/47] wordpress: 6.0.3 -> 6.1.1
-Date: Tue, 29 Nov 2022 20:44:02 +0000
-Message-ID: <203659.patch.fe98aa753058@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/47] mitmproxy: fix fetchFromGitHub rev
+Date: Tue, 29 Nov 2022 20:44:03 +0000
+Message-ID: <203659.patch.4572ff0cb21b@nixpkgs.nixlore.dev>
 In-Reply-To: <203659@nixpkgs.nixlore.dev>
 References: <203659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/fe98aa75305892d36860881a88853243bbacb256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/4572ff0cb21bb8798443f6104efc0dce05777681
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mitmproxy/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index d14a1559e468..0ef9fbfc924e 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wordpress";
--  version = "6.0.3";
-+  version = "6.1.1";
- 
-   src = fetchurl {
-     url = "https://wordpress.org/${pname}-${version}.tar.gz";
--    sha256 = "sha256-eSi0qwzXoJ1wYUzi34s7QbBbwRm2hfXoyGFivhPBq5o=";
-+    sha256 = "sha256-IR6FSmm3Pd8cCHNQTH1oIaLYsEP1obVjr0bDJkD7H60=";
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index b85000fe05c5..688065712c81 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -47,8 +47,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "mitmproxy";
+     repo = "mitmproxy";
+-    rev = "refs/tags/v${version}";
+-    sha256 = "sha256-nW/WfiY6uF67qNa95tvNvSv/alP2WmzTk34LEBma/04=";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-CINKvRnBspciS+wefJB8gzBE13L8CjbYCkmLmTTeYlA=";
    };
  
-   installPhase = ''
+   propagatedBuildInputs = [
+@@ -110,6 +110,10 @@ buildPythonPackage rec {
+     "test_flowview"
+     # ValueError: Exceeds the limit (4300) for integer string conversion
+     "test_roundtrip_big_integer"
++
++    "test_wireguard"
++    "test_commands_exist"
++    "test_statusbar"
+   ];
+ 
+   disabledTestPaths = [
