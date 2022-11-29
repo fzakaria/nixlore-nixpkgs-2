@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: disable systemd-oomd when enableUnifiedCgroupHierarchy is false
-Date: Tue, 29 Nov 2022 19:45:02 +0000
-Message-ID: <203596.c1331202079@nixpkgs.nixlore.dev>
-In-Reply-To: <203596@nixpkgs.nixlore.dev>
-References: <203596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: update readline to 8.1
+Date: Tue, 29 Nov 2022 19:45:20 +0000
+Message-ID: <203651.c1331202332@nixpkgs.nixlore.dev>
+In-Reply-To: <203651@nixpkgs.nixlore.dev>
+References: <203651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203596#issuecomment-1331202079
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203651#issuecomment-1331202332
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #203652 for `release-22.11`.
+@ofborg build python27, python37, python38, python39, python310, python311
