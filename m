@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-desktop-portal-validate-icon re-runs itself in sandbox using unwrapped binary
-Date: Tue, 29 Nov 2022 19:35:20 +0000
-Message-ID: <203506.c1331192839@nixpkgs.nixlore.dev>
-In-Reply-To: <203506@nixpkgs.nixlore.dev>
-References: <203506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.pypykatz: 0.6.2 -> 0.6.3
+Date: Tue, 29 Nov 2022 19:36:19 +0000
+Message-ID: <203491.merged.1669750579@nixpkgs.nixlore.dev>
+In-Reply-To: <203491@nixpkgs.nixlore.dev>
+References: <203491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203506#issuecomment-1331192839
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203491
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be hermetic, and there have been no recent changes: https://github.com/NixOS/nixpkgs/commits/5fe4c60e49e10afd624fd0b022f92da4511f671e/pkgs/development/libraries/xdg-desktop-portal/default.nix
+Merged into master as 6f7e53444a62bf9a7ce76e7eceb2c6d261c2e131.
