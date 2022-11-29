@@ -1,57 +1,46 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "snpschaaf" <snpschaaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lxd: disable systemd-oomd to avoid degraded system state
-Date: Tue, 29 Nov 2022 12:37:37 +0000
-Message-ID: <203591.patch.f8698d565515@nixpkgs.nixlore.dev>
-In-Reply-To: <203591@nixpkgs.nixlore.dev>
-References: <203591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Bump mkdocs material
+Date: Tue, 29 Nov 2022 12:49:06 +0000
+Message-ID: <203592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203591/commits/f8698d565515f2783467d22ec886d0354d1ba933
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203592
+X-GitHub-Login: snpschaaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"virtualisation.lxd.enable = true" sets
-"systemd.enableUnifiedCgroupHierarchy = false", and that breaks
-systemd-oomd:
+###### Description of changes
 
-  $ systemctl status systemd-oomd
-  ○ systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer
-       Loaded: loaded (/etc/systemd/system/systemd-oomd.service; enabled; preset: enabled)
-      Drop-In: /nix/store/f2sd4r00203m8qli3pb3dr7hh4l7a30i-system-units/systemd-oomd.service.d
-               └─overrides.conf
-       Active: inactive (dead)
-  TriggeredBy: × systemd-oomd.socket
-    Condition: start condition failed at Tue 2022-11-29 12:28:21 UTC; 3s ago
-               └─ ConditionControlGroupController=v2 was not met
-         Docs: man:systemd-oomd.service(8)
+Added new pkg [python3Packages.hatch-requirements-txt: init at 0.2.0](https://github.com/NixOS/nixpkgs/commit/5273b911213a7f042d0be30a0b11ac521686d3b9)
 
-  Nov 29 12:28:21 machine systemd[1]: Userspace Out-Of-Memory (OOM) Killer was skipped because of a failed condition check (ConditionControlGroupController=v2).
-  Nov 29 12:28:21 machine systemd[1]: Userspace Out-Of-Memory (OOM) Killer was skipped because of a failed condition check (ConditionControlGroupController=v2).
-  Nov 29 12:28:21 machine systemd[1]: Userspace Out-Of-Memory (OOM) Killer was skipped because of a failed condition check (ConditionControlGroupController=v2).
-  [...snip repeated lines...]
+Version bumps:
+* [python3Packages.mkdocs: 1.3.0 -> 1.4.2](https://github.com/NixOS/nixpkgs/commit/30832a35e45ef584145ecd812e1aef1e602b2ba2)
+* [python3Packages.mkdocs-material-extensions: 1.0.3 -> 1.1.1](https://github.com/NixOS/nixpkgs/commit/ea4c6ba64eb17456c14f1bca707726b6745102e3)
+* [python3Packages.mkdocs-material: 8.4.3 -> 8.5.10](https://github.com/NixOS/nixpkgs/commit/d3f0aa1b0a807d267313d3b9422f499230b22da0)
 
-This leaves the system in a degraded state and `systemd is-system-running`
-fails. Better disable systemd-oomd to begin with.
+###### Things done
 
-Ref https://github.com/NixOS/nixpkgs/issues/195085
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/virtualisation/lxd.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
-index e3eb519b7ddd..e07b6119a4bf 100644
---- a/nixos/modules/virtualisation/lxd.nix
-+++ b/nixos/modules/virtualisation/lxd.nix
-@@ -112,6 +112,10 @@ in {
-     # TODO: remove once LXD gets proper support for cgroupsv2
-     # (currently most of the e.g. CPU accounting stuff doesn't work)
-     systemd.enableUnifiedCgroupHierarchy = false;
-+    # systemd-oomd is marked as failed unless we have cgroupsv2
-+    # ("Userspace Out-Of-Memory (OOM) Killer was skipped because of a failed condition check (ConditionControlGroupController=v2)"),
-+    # so disable.
-+    systemd.services.systemd-oomd.enable = false;
- 
-     systemd.sockets.lxd = {
-       description = "LXD UNIX socket";
+GitHub: https://github.com/NixOS/nixpkgs/pull/203592
+base-commit: 343ea4052c014657981f19b267e16122de4264e6
