@@ -1,56 +1,48 @@
-From: "Colin Arnott" <colin@urandom.co.uk>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/47] wordpressPackages.plugins.civicrm: init at 5.56.0
+Subject: =?utf-8?q?[PATCH_0/1]_build-support:_Quote_expansions_inside_`${=E2=80=A6?= =?utf-8?q?}`?=
 Date: Tue, 29 Nov 2022 20:44:31 +0000
-Message-ID: <203659.patch.b2266ed09bad@nixpkgs.nixlore.dev>
-In-Reply-To: <203659@nixpkgs.nixlore.dev>
-References: <203659@nixpkgs.nixlore.dev>
+Message-ID: <203661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/b2266ed09bad9c8688615be3f580b991629f7400
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203661
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a number of third party wordpress components that cannot be
-trivially fetched via wp4nix. As such, we have broken out a file that
-contains these derivations and merges them back into wordpressPackages.
----
- pkgs/servers/web-apps/wordpress/packages/default.nix    | 4 ++--
- pkgs/servers/web-apps/wordpress/packages/thirdparty.nix | 8 ++++++++
- 2 files changed, 10 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
+###### Description of changes
 
-diff --git a/pkgs/servers/web-apps/wordpress/packages/default.nix b/pkgs/servers/web-apps/wordpress/packages/default.nix
-index d8968de20c39..715e9556bc7f 100644
---- a/pkgs/servers/web-apps/wordpress/packages/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/packages/default.nix
-@@ -2,7 +2,7 @@
- # Licensed under: MIT
- # Slightly modified
- 
--{ lib, newScope, plugins, themes, languages }:
-+{ lib, newScope, plugins, themes, languages, callPackage }:
- 
- let packages = self:
-   let
-@@ -82,4 +82,4 @@ let packages = self:
-   } // lib.mapAttrs (type: pkgs: lib.makeExtensible (_: lib.mapAttrs (pname: data: self.mkOfficialWordpressDerivation { type = lib.removeSuffix "s" type; inherit pname data; }) pkgs)) generatedJson;
- 
- # This creates an extensible scope.
--in (lib.makeExtensible (_: (lib.makeScope newScope packages))).extend (selfWP: superWP: {})
-+in lib.recursiveUpdate ((lib.makeExtensible (_: (lib.makeScope newScope packages))).extend (selfWP: superWP: {})) (callPackage ./thirdparty.nix {})
-diff --git a/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix b/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
-new file mode 100644
-index 000000000000..19d23531f6b0
---- /dev/null
-+++ b/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
-@@ -0,0 +1,8 @@
-+{fetchzip}: {
-+  plugins.civicrm = fetchzip rec {
-+    name = "civicrm";
-+    version = "5.56.0";
-+    url = "https://storage.googleapis.com/${name}/${name}-stable/${version}/${name}-${version}-wordpress.zip";
-+    hash = "sha256-XsNFxVL0LF+OHlsqjjTV41x9ERLwMDq9BnKKP3Px2aI=";
-+  };
-+}
+As per ShellCheck:
+
+> SC2295 (info): Expansions inside ${..} need to be quoted separately,
+> otherwise they match as patterns.
+
+Motivation: https://github.com/NixOS/nixpkgs/issues/133088
+
+@happysalada @Ericson2314
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203661
+base-commit: 01e997df07a1fc622f87264b89526c2fb30afcc7
