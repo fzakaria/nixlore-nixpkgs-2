@@ -1,8 +1,8 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] qemu-vm: remove bootDisk, refactor using make-disk-image with better EFI support
-Date: Tue, 29 Nov 2022 18:22:38 +0000
-Message-ID: <191665.closed.1669746158@nixpkgs.nixlore.dev>
+Date: Tue, 29 Nov 2022 18:23:08 +0000
+Message-ID: <191665.reopened.1669746188@nixpkgs.nixlore.dev>
 In-Reply-To: <191665@nixpkgs.nixlore.dev>
 References: <191665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
