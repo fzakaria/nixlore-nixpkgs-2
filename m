@@ -1,23 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.tensorflow: fix build on aarch64-darwin
-Date: Tue, 29 Nov 2022 09:49:55 +0000
-Message-ID: <203417.rc1034524129@nixpkgs.nixlore.dev>
-In-Reply-To: <203417.rc1034126024@nixpkgs.nixlore.dev>
-References: <203417@nixpkgs.nixlore.dev> <203417.rc1034126024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioesphomeapi: 12.0.0 -> 12.1.0
+Date: Tue, 29 Nov 2022 09:49:58 +0000
+Message-ID: <203549.merged.1669715398@nixpkgs.nixlore.dev>
+In-Reply-To: <203549@nixpkgs.nixlore.dev>
+References: <203549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203417#discussion_r1034524129
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203549
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -236,6 +236,9 @@ let
->      # arbitrarily set to the current latest bazel version, overly careful
->      TF_IGNORE_MAX_BAZEL_VERSION = true;
->  
-> +    # aarch64-darwin needs this env set
-> +    LIBTOOL = "${cctools}/bin/libtool";
-
-Done
+Merged into master as 0561d389aec181254c75bbf0d11edf1a213006d3.
