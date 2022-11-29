@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-zsh-completions: remove broken _nix completion function
-Date: Tue, 29 Nov 2022 21:47:43 +0000
-Message-ID: <202750.c1331364762@nixpkgs.nixlore.dev>
-In-Reply-To: <202750@nixpkgs.nixlore.dev>
-References: <202750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: 11.27 -> 11.28
+Date: Tue, 29 Nov 2022 22:16:19 +0000
+Message-ID: <202763.c1331391306@nixpkgs.nixlore.dev>
+In-Reply-To: <202763@nixpkgs.nixlore.dev>
+References: <202763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202750#issuecomment-1331364762
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202763#issuecomment-1331391306
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #203669 for `release-22.11`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1489
