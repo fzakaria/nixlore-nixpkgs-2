@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.cyclonedx-python-lib: 3.1.0 -> 3.1.1
-Date: Tue, 29 Nov 2022 20:31:24 +0000
-Message-ID: <203601.merged.1669753884@nixpkgs.nixlore.dev>
-In-Reply-To: <203601@nixpkgs.nixlore.dev>
-References: <203601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbcl: cleanup old versions
+Date: Tue, 29 Nov 2022 20:38:38 +0000
+Message-ID: <203657.c1331269699@nixpkgs.nixlore.dev>
+In-Reply-To: <203657@nixpkgs.nixlore.dev>
+References: <203657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203601
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203657#issuecomment-1331269699
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 627851fa6fbe75ae192d443e774b8d4410499c55.
+This mass-highlighted a bunch of people. Please open a new PR.
