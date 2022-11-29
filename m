@@ -1,41 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/47] python310Packages.pyatmo: 7.4.0 -> 7.5.0
-Date: Tue, 29 Nov 2022 20:44:06 +0000
-Message-ID: <203659.patch.b0b4748217f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/47] python310Packages.archinfo: 9.2.31 -> 9.2.32
+Date: Tue, 29 Nov 2022 20:44:07 +0000
+Message-ID: <203659.patch.5a35fcd787ef@nixpkgs.nixlore.dev>
 In-Reply-To: <203659@nixpkgs.nixlore.dev>
 References: <203659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/b0b4748217f24bd3fd0133e69713bdb558e1d919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/5a35fcd787efc1cf34f6adddf42edeec2df4806d
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jabesq/pyatmo/blob/v7.5.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/pyatmo/default.nix | 4 ++--
+ pkgs/development/python-modules/archinfo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
-index 56813f98d9b9..0abcd60dcb84 100644
---- a/pkgs/development/python-modules/pyatmo/default.nix
-+++ b/pkgs/development/python-modules/pyatmo/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 4bdc1c5585c9..bc1b290a1f26 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "pyatmo";
--  version = "7.4.0";
-+  version = "7.5.0";
+   pname = "archinfo";
+-  version = "9.2.31";
++  version = "9.2.32";
    format = "pyproject";
  
    disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "jabesq";
-     repo = "pyatmo";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0AgmH0cxXPUBzC30HyX68WsSyYsDcPaVQHLOIsZbHzI=";
-+    hash = "sha256-GucatimZTg0Fggrz4bG1x6YSa3wE/uLGB4ufil/km3w=";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-mrsEdVUp13XqVwrbLYbR8vAsu5wPHQcIOBBSmSPJQYY=";
++    hash = "sha256-LChk65iM238jB1jwgEis5Wfz8YGmb9UCOdmQcU+3bFA=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   nativeBuildInputs = [
