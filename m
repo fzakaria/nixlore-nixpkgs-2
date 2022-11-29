@@ -1,37 +1,43 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] include-what-you-use: fix shebangs
-Date: Tue, 29 Nov 2022 17:34:30 +0000
-Message-ID: <203632.patch.b2de2b8d5b34@nixpkgs.nixlore.dev>
-In-Reply-To: <203632@nixpkgs.nixlore.dev>
-References: <203632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-stage-control: 1.20.0 -> 1.21.0
+Date: Tue, 29 Nov 2022 17:42:12 +0000
+Message-ID: <203633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203632/commits/b2de2b8d5b3406277bc903d60129a30fa4f409a7
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203633
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/analysis/include-what-you-use/default.nix       | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/analysis/include-what-you-use/default.nix b/pkgs/development/tools/analysis/include-what-you-use/default.nix
-index ccda1b7baba5..3eae91e939d3 100644
---- a/pkgs/development/tools/analysis/include-what-you-use/default.nix
-+++ b/pkgs/development/tools/analysis/include-what-you-use/default.nix
-@@ -10,8 +10,12 @@ stdenv.mkDerivation rec {
-     url = "${meta.homepage}/downloads/${pname}-${version}.src.tar.gz";
-   };
- 
--  nativeBuildInputs = with llvmPackages; [ cmake llvm.dev llvm python3];
--  buildInputs = with llvmPackages; [ libclang clang-unwrapped ];
-+  postPatch = ''
-+    patchShebangs .
-+  '';
-+
-+  nativeBuildInputs = with llvmPackages; [ cmake llvm.dev llvm python3 ];
-+  buildInputs = with llvmPackages; [ libclang clang-unwrapped python3 ];
- 
-   cmakeFlags = [ "-DIWYU_LLVM_ROOT_PATH=${llvmPackages.clang-unwrapped}" ];
- 
+Open Stage Control [1.21.0](https://github.com/jean-emmanuel/open-stage-control/releases/tag/v1.21.0) version bump that I did some basic functionality testing on
+
+Upstream now includes their own package-lock.json so this adjusts the update script and build definition to use the upstream one and removes the one in the nixpkgs tree
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203633
+base-commit: 81bb2ba47253185483792c642f43bf83404f7749
