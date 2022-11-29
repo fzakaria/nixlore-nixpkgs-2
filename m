@@ -1,38 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: disable systemd-oomd when enableUnifiedCgroupHierarchy is false
-Date: Tue, 29 Nov 2022 13:23:55 +0000
-Message-ID: <203596.patch.43ee81aa254b@nixpkgs.nixlore.dev>
-In-Reply-To: <203596@nixpkgs.nixlore.dev>
-References: <203596@nixpkgs.nixlore.dev>
+Subject: Re: makeInitrdNG: malformed squashfs images when filesize exceeds 2GB
+Date: Tue, 29 Nov 2022 13:24:09 +0000
+Message-ID: <203593.c1330648742@nixpkgs.nixlore.dev>
+In-Reply-To: <203593@nixpkgs.nixlore.dev>
+References: <203593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203596/commits/43ee81aa254ba9cf858643c607735051b8c42a38
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203593#issuecomment-1330648742
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or else systemd-oomd gets marked as failed due to
-"Userspace Out-Of-Memory (OOM) Killer was skipped because of a failed condition check (ConditionControlGroupController=v2)."
-and cause the system to enter degraded state.
-
-Ref https://github.com/NixOS/nixpkgs/issues/195085
----
- nixos/modules/system/boot/systemd.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 8f1086c9c539..e37ed8531810 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -612,6 +612,10 @@ in
- 
-     boot.kernelParams = optional (!cfg.enableUnifiedCgroupHierarchy) "systemd.unified_cgroup_hierarchy=0";
- 
-+    # Avoid potentially degraded system state due to
-+    # "Userspace Out-Of-Memory (OOM) Killer was skipped because of a failed condition check (ConditionControlGroupController=v2)."
-+    systemd.services.systemd-oomd.enable = mkIf (!cfg.enableUnifiedCgroupHierarchy) false;
-+
-     services.logrotate.settings = {
-       "/var/log/btmp" = mapAttrs (_: mkDefault) {
-         frequency = "monthly";
+I think we should at least look into this and maybe fix our cpio build to make it work.
