@@ -1,52 +1,54 @@
-From: "Keshav Kini" <keshav.kini@gmail.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 5.12.{3.11845,2.4816} -> 5.12.9.{13190,367}
-Date: Tue, 29 Nov 2022 22:06:28 +0000
-Message-ID: <203674.patch.fe75709cbf85@nixpkgs.nixlore.dev>
-In-Reply-To: <203674@nixpkgs.nixlore.dev>
-References: <203674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper: Unconditionally warn about skipped native flags
+Date: Tue, 29 Nov 2022 22:09:15 +0000
+Message-ID: <203675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203674/commits/fe75709cbf85eb44dce82ad97a56d3073a2401bc
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203675
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/zoom-us/default.nix           | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 8f78f0d9add8..10f06393bfc5 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -47,23 +47,23 @@ let
-   # and often with different versions.  We write them on three lines
-   # like this (rather than using {}) so that the updater script can
-   # find where to edit them.
--  versions.aarch64-darwin = "5.12.3.11845";
--  versions.x86_64-darwin = "5.12.3.11845";
--  versions.x86_64-linux = "5.12.2.4816";
-+  versions.aarch64-darwin = "5.12.9.13190";
-+  versions.x86_64-darwin = "5.12.9.13190";
-+  versions.x86_64-linux = "5.12.9.367";
- 
-   srcs = {
-     aarch64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
-       name = "zoomusInstallerFull.pkg";
--      hash = "sha256-iDLxqG7/cdo60V0mFE3tX/Msi0rRUjoM8X9yq2rlvf0=";
-+      hash = "sha256-Htug/hmp0OjysUY4q8RO1oqjSsa2sgpqiAERr6ahBuw=";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
--      hash = "sha256-+YOtdoh8S50+GHRLb6TPYCqDtry7SnnNqo7USzkDc7c=";
-+      hash = "sha256-nl+hrAZECaC5uceK8OZ/em3rY9pK4VrtezT6qCNmbCA=";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
--      hash = "sha256-kgjooMqeZurzqIn3ADcgFjlqaC58dQNuIAHLx4M0S9I=";
-+      hash = "sha256-7B9wS0myf6QkDq4ooqWen03s/36BeF7cSsOzjDdIw8g=";
-     };
-   };
- 
+This PR makes `cc-wrapper` warn about skipped `native` flags (e.g., `-march=native`) unconditionally, so the behavior is more visible for users using the wrapped compilers in a Nix shell environment where they would expect such flags to work.
+
+Currently, `cc-wrapper` [strips out such flags silently](https://github.com/NixOS/nixpkgs/blob/211ab6181a5825b5805c8e8570aee19fb28d481e/pkgs/build-support/cc-wrapper/cc-wrapper.sh#L108-L121) when `NIX_ENFORCE_NO_NATIVE` is enabled (the default in `stdenv`). A message is only emitted if `NIX_DEBUG` is set. This makes sense for reproduciblility, but the behavior can be surprising/undesirable to users using it interactively. The compiler shouldn't silently not do what is specified without informing the user.
+
+The downside of adding such an unconditional warning is log spam during builds that specify any `native` flag. However, we should fix the affected packages to not use such flags in the first place. Currently, a full build of `stdenv` with this PR applied does not emit such warnings.
+
+###### Alternative solutions
+
+1. Make `cc-wrapper` simply exit with a non-zero code when such flags are passed and `NIX_ENFORCE_NO_NATIVE` is enabled. This will probably break some packages, but is a cleaner solution.
+2. Make the default `mkShell` environment not have `NIX_ENFORCE_NO_NATIVE`.
+
+###### Workarounds
+
+1. `NIX_CFLAGS_COMPILE=-march=native` produces the expected result since the flags are appended after filtering, but the effect pollutes the entire shell/build environment.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (built `stdenv` on [master](https://github.com/zhaofengli/nixpkgs/tree/warn-enforce-no-native-master))
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203675
+base-commit: 01e997df07a1fc622f87264b89526c2fb30afcc7
