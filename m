@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlprop: init at 2022-08-18
-Date: Tue, 29 Nov 2022 13:17:49 +0000
-Message-ID: <202931.c1330641022@nixpkgs.nixlore.dev>
-In-Reply-To: <202931@nixpkgs.nixlore.dev>
-References: <202931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam: 1.5.0 -> 1.6.1
+Date: Tue, 29 Nov 2022 13:39:21 +0000
+Message-ID: <202941.r1197574208@nixpkgs.nixlore.dev>
+In-Reply-To: <202941@nixpkgs.nixlore.dev>
+References: <202941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202931#issuecomment-1330641022
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202941#pullrequestreview-1197574208
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/693
+LGTM. There were no changes (other than version bumps) since 1.5.0: https://github.com/matrix-org/mjolnir/commits/main/synapse_antispam
+
+Reviewed-by: jojosch <jojosch@users.noreply.github.com>
