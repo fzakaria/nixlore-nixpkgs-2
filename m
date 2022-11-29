@@ -1,47 +1,41 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/47] sbcl: cleanup old versions
-Date: Tue, 29 Nov 2022 20:43:56 +0000
-Message-ID: <203659@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/47] debian-devscripts: Fix up a /bin/bash reference
+Date: Tue, 29 Nov 2022 20:43:57 +0000
+Message-ID: <203659.patch.1a0329fa5b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <203659@nixpkgs.nixlore.dev>
+References: <203659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/1a0329fa5b5d6f5be74e6ba9767b3085aee91a18
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+https://github.com/Debian/devscripts/blob/v2.22.1/lib/Devscripts/Config.pm#L234
 
-Trying to get the ball rolling on cleaning up SBCL versions. This is just an initial RFC, please if anyone has good ideas / comments / critique, by all means share :)
-
-~I kept the last SBCL version of every minor version. Also totally up for debate of course.~ as suggested in a previous discussion, I only kept the last two versions.
-
-Last discussion on this: #200994 . Mentioned package : StumpWM. I can't test that here--is one of the current SBCLs compatible with it?
-
-Depends on #208876
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203659
-base-commit: 47507cf77a26d73af8e8bf892b41b07402a7ed10
+ pkgs/tools/misc/debian-devscripts/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/debian-devscripts/default.nix b/pkgs/tools/misc/debian-devscripts/default.nix
+index 343713c02255..22f091e0c3ea 100644
+--- a/pkgs/tools/misc/debian-devscripts/default.nix
++++ b/pkgs/tools/misc/debian-devscripts/default.nix
+@@ -34,13 +34,14 @@ in stdenv.mkDerivation rec {
+     tgtpy="$out/lib/${python.libPrefix}/site-packages"
+     mkdir -p "$tgtpy"
+     export PYTHONPATH="$PYTHONPATH''${PYTHONPATH:+:}$tgtpy"
+-    find po4a scripts -type f -exec sed -r \
++    find lib po4a scripts -type f -exec sed -r \
+       -e "s@/usr/bin/gpg(2|)@${gnupg}/bin/gpg@g" \
+       -e "s@/usr/(s|)bin/sendmail@${sendmailPath}@g" \
+       -e "s@/usr/bin/diff@${diffutils}/bin/diff@g" \
+       -e "s@/usr/bin/gpgv(2|)@${gnupg}/bin/gpgv@g" \
+       -e "s@(command -v|/usr/bin/)curl@${curl.bin}/bin/curl@g" \
+       -e "s@sensible-editor@${sensible-editor}@g" \
++      -e "s@(^|\W)/bin/bash@\1${stdenv.shell}@g" \
+       -i {} +
+     sed -e "s@/usr/share/sgml/[^ ]*/manpages/docbook.xsl@${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl@" -i scripts/Makefile
+     sed -r \
