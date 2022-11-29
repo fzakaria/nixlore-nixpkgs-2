@@ -1,15 +1,19 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-desktop-portal-validate-icon re-runs itself in sandbox using unwrapped binary
-Date: Tue, 29 Nov 2022 19:57:40 +0000
-Message-ID: <203506.c1331223869@nixpkgs.nixlore.dev>
-In-Reply-To: <203506@nixpkgs.nixlore.dev>
-References: <203506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appthreat-depscan: 3.2.0 -> 3.2.1
+Date: Tue, 29 Nov 2022 20:34:32 +0000
+Message-ID: <203514.r1198315874@nixpkgs.nixlore.dev>
+In-Reply-To: <203514@nixpkgs.nixlore.dev>
+References: <203514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203506#issuecomment-1331223869
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203514#pullrequestreview-1198315874
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, last time I tried to run it manually check a png file, it returned it can't read it, now it returns me an INI output (even though I haven't updated my system yet). But it still doesn't work when started by the service telling only that child process exited with exit code 1...
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
