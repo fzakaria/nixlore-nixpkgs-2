@@ -1,27 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: use enableFeature instead of "inlining" it
-Date: Tue, 29 Nov 2022 09:43:09 +0000
-Message-ID: <202629.rc1034516168@nixpkgs.nixlore.dev>
-In-Reply-To: <202629.rc1034404074@nixpkgs.nixlore.dev>
-References: <202629@nixpkgs.nixlore.dev> <202629.rc1034404074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btcpayserver: 1.6.12 -> 1.7.1
+Date: Tue, 29 Nov 2022 09:44:42 +0000
+Message-ID: <202893.r1197202174@nixpkgs.nixlore.dev>
+In-Reply-To: <202893@nixpkgs.nixlore.dev>
+References: <202893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202629#discussion_r1034516168
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202893#pullrequestreview-1197202174
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -370,25 +370,23 @@ buildStdenv.mkDerivation ({
-> [...]
-> -  ++ lib.optional (lib.versionAtLeast version "100") (flag sndioSupport "sndio")
-> -  ++ flag ffmpegSupport "ffmpeg"
-> -  ++ flag jemallocSupport "jemalloc"
-> -  ++ flag geolocationSupport "necko-wifi"
-> -  ++ flag gssSupport "negotiateauth"
-> -  ++ flag webrtcSupport "webrtc"
-> -  ++ flag crashreporterSupport "crashreporter"
-> -  ++ lib.optional (!drmSupport) "--disable-eme"
+Approved.
 
-Seems to be the only missing line.
+- [x] `refetch=1 pkgs/applications/blockchains/btcpayserver/update.sh` produces the same content as this PR.
+- [x] The [nix-bitcoin VM test](https://gist.github.com/729a1e3837b0d03f7de5c7b54bc22c7c) succeeds on `x86_64-linux`.
+
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
