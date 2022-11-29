@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeInitrdNG: malformed squashfs images when filesize exceeds 2GB
-Date: Tue, 29 Nov 2022 13:14:11 +0000
-Message-ID: <203593.c1330636309@nixpkgs.nixlore.dev>
-In-Reply-To: <203593@nixpkgs.nixlore.dev>
-References: <203593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nix-daemon: allow registry paths to be... paths
+Date: Tue, 29 Nov 2022 13:18:34 +0000
+Message-ID: <203595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203593#issuecomment-1330636309
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203595
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Rust bits don't touch the contents of the initrd at all, they're just copied and then fed to cpio. I wonder if you're hitting some cpio bug.
+Currently paths are handled by [`types.package`](https://github.com/NixOS/nixpkgs/blob/343ea4052c014657981f19b267e16122de4264e6/lib/types.nix#L457-L473), whose semantics are a bit of a mess. In particular, it converts path values to derivations using `toDerivation`, which will lead to problems when flake `outPath`s become paths in https://github.com/NixOS/nix/pull/6530.
+
+This change makes the "incompatible changes" section in the above PR obsolete: `nix.registry.nixpkgs.flake = nixpkgs;` works as expected (the flake is copied to the store).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203595
+base-commit: 343ea4052c014657981f19b267e16122de4264e6
