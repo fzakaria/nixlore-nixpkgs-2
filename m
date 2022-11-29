@@ -1,48 +1,37 @@
 From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/47] sbcl: 2.2.11 -> 2.3.0
-Date: Tue, 29 Nov 2022 20:44:41 +0000
-Message-ID: <203659.patch.2ad09632e7b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/47] pgloader: use latest SBCL, not pinned to 2.2.6
+Date: Tue, 29 Nov 2022 20:44:42 +0000
+Message-ID: <203659.patch.4e9dc6e20db3@nixpkgs.nixlore.dev>
 In-Reply-To: <203659@nixpkgs.nixlore.dev>
 References: <203659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/2ad09632e7b1f70fddcfaed06426b7b6f43e592f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/4e9dc6e20db32921bb262cc38f851e91495194e2
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/sbcl/2.x.nix | 4 ++++
- pkgs/top-level/all-packages.nix         | 3 ++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/tools/pgloader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/sbcl/2.x.nix b/pkgs/development/compilers/sbcl/2.x.nix
-index 2d79117b1663..c9aa4a962ffa 100644
---- a/pkgs/development/compilers/sbcl/2.x.nix
-+++ b/pkgs/development/compilers/sbcl/2.x.nix
-@@ -61,6 +61,10 @@ let
-     "2.2.11" = {
-       sha256 = "sha256-NgfWgBZzGICEXO1dXVXGBUzEnxkSGhUCfmxWB66Elt8=";
-     };
-+
-+    "2.3.0" = {
-+      sha256 = "sha256-v3Q5SXEq4Cy3ST87i1fOJBlIv2ETHjaGDdszTaFDnJc=";
-+    };
+diff --git a/pkgs/development/tools/pgloader/default.nix b/pkgs/development/tools/pgloader/default.nix
+index f12cf2a07c96..af5a0b336e3b 100644
+--- a/pkgs/development/tools/pgloader/default.nix
++++ b/pkgs/development/tools/pgloader/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, makeWrapper, sbcl_2_2_6, sqlite, freetds, libzip, curl, git, cacert, openssl }:
++{ lib, stdenv, fetchurl, makeWrapper, sbcl, sqlite, freetds, libzip, curl, git, cacert, openssl }:
+ stdenv.mkDerivation rec {
+   pname = "pgloader";
+   version = "3.6.9";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
    };
  
- in with versionMap.${version};
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 231ed9283875..3ed2fb01458e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15580,7 +15580,8 @@ with pkgs;
-   sbcl_2_2_9 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.2.9"; };
-   sbcl_2_2_10 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.2.10"; };
-   sbcl_2_2_11 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.2.11"; };
--  sbcl = sbcl_2_2_11;
-+  sbcl_2_3_0 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.0"; };
-+  sbcl = sbcl_2_3_0;
+   nativeBuildInputs = [ git makeWrapper ];
+-  buildInputs = [ sbcl_2_2_6 cacert sqlite freetds libzip curl openssl ];
++  buildInputs = [ sbcl cacert sqlite freetds libzip curl openssl ];
  
-   roswell = callPackage ../development/tools/roswell { };
+   LD_LIBRARY_PATH = lib.makeLibraryPath [ sqlite libzip curl git openssl freetds ];
  
