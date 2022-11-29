@@ -1,31 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome.ghex: restrict platforms
-Date: Tue, 29 Nov 2022 08:48:40 +0000
-Message-ID: <203571.patch.4eb17f3a3758@nixpkgs.nixlore.dev>
-In-Reply-To: <203571@nixpkgs.nixlore.dev>
-References: <203571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] Fix filelight
+Date: Tue, 29 Nov 2022 08:49:15 +0000
+Message-ID: <203572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203571/commits/4eb17f3a37582b8059eabdd148673f0a9442867d
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203572
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/apps/ghex/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #202990.
 
-diff --git a/pkgs/desktops/gnome/apps/ghex/default.nix b/pkgs/desktops/gnome/apps/ghex/default.nix
-index f1072dde8db3..154e3db33b56 100644
---- a/pkgs/desktops/gnome/apps/ghex/default.nix
-+++ b/pkgs/desktops/gnome/apps/ghex/default.nix
-@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://wiki.gnome.org/Apps/Ghex";
-     description = "Hex editor for GNOME desktop environment";
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-     license = licenses.gpl2Plus;
-     maintainers = teams.gnome.members;
-   };
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203572
+base-commit: 8d4a486cba5535f49c7d7cdf344d0e8c8d930e83
