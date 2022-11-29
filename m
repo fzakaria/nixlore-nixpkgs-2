@@ -1,27 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] terraform-providers: various
-Date: Tue, 29 Nov 2022 22:39:02 +0000
-Message-ID: <203000.c1331409923@nixpkgs.nixlore.dev>
-In-Reply-To: <203000@nixpkgs.nixlore.dev>
-References: <203000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sapling: fix on macOS
+Date: Tue, 29 Nov 2022 23:18:40 +0000
+Message-ID: <202754.rc1035378116@nixpkgs.nixlore.dev>
+In-Reply-To: <202754.rc1035063048@nixpkgs.nixlore.dev>
+References: <202754@nixpkgs.nixlore.dev> <202754.rc1035063048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203000#issuecomment-1331409923
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202754#discussion_r1035378116
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/logicmonitor/terraform-provider-logicmonitor
-https://github.com/ondrejsika/terraform-provider-vercel
-These two don't have a license but it's a simple fix.
+> diff --git a/pkgs/applications/version-management/sapling/default.nix b/pkgs/applications/version-management/sapling/default.nix
+> @@ -1,7 +1,41 @@
+> [...]
+> +  # unstable.host-config and unstable.target-applies-to-host which seems to
+> +  # result in the link arguments above being ignored and thus link failures.
+> +  # All it is there to do anyway is just to do stuff with musl and cross
+> +  # compilation, which doesn't work on macOS anyway so we can just stub it
+> +  # on macOS.
+> +  #
+> +  # See https://github.com/NixOS/nixpkgs/pull/198311#issuecomment-1326894295
+> +  myCargoSetupHook = rustPlatform.cargoSetupHook.overrideAttrs (old: {
 
-`ondrejsika/vercel` hasn't been updated for two years and it prominently links to the official `vercel` provider so we'd probably want to switch to it anyway but let's see it anyone actually needs it first.
-
-https://github.com/vmware/terraform-provider-nsxt
-License but no `spdx_id`, the other vmware terraform repos do have a `spdx_id` so upstream should be fine with fixing it.
-
-https://github.com/checkly/terraform-provider-checkly
-Actually seems like the github api is broken for this one, it has a license but it's ignored? The repo is fork but it's doesn't actually point to the original repo. It was also added to nixpkgs this year so it's likely still being used, I've added an override for it as I doubt it can be fixed in the repo. Guess I'll open a ticket with github.
-
-I'm planning to merge this in ~24hrs.
+TBF, the `myX` prefix is often used in a lot of Nix code when "it's the same as `X`, with a local-only modification for this use case"; it is rather "informal" I agree, but does have some precedent (e.g. something like `rg '\smy[A-Z]'` will show some examples.)
