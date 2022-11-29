@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-support:_Quote_expansions_inside_`${?= =?utf-8?q?=E2=80=A6}`?=
-Date: Tue, 29 Nov 2022 19:45:54 +0000
-Message-ID: <203560.c1331202849@nixpkgs.nixlore.dev>
-In-Reply-To: <203560@nixpkgs.nixlore.dev>
-References: <203560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.11.1 -> 0.11.2
+Date: Tue, 29 Nov 2022 19:46:26 +0000
+Message-ID: <203580.closed.1669751186@nixpkgs.nixlore.dev>
+In-Reply-To: <203580@nixpkgs.nixlore.dev>
+References: <203580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203560#issuecomment-1331202849
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203580
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The change looks good, however you have to target staging rather than master since it triggers too many rebuilds
-
-Thanks, done!
+Closed without merging.
