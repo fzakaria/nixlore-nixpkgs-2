@@ -1,41 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geant4: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Tue, 29 Nov 2022 08:40:51 +0000
-Message-ID: <203570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geant4: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Tue, 29 Nov 2022 08:40:52 +0000
+Message-ID: <203570.patch.438329d1add3@nixpkgs.nixlore.dev>
+In-Reply-To: <203570@nixpkgs.nixlore.dev>
+References: <203570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203570/commits/438329d1add359c69368c4457ce03da2bd83cc5e
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Validated as no change in `out` output with `diffoscope`.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203570
-base-commit: 2a2f3246bfee8aacdeb9535ad7ca1e9d52a509e5
+ pkgs/development/libraries/physics/geant4/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
+index ccc96a1aed3d..58fc0c07cd5b 100644
+--- a/pkgs/development/libraries/physics/geant4/default.nix
++++ b/pkgs/development/libraries/physics/geant4/default.nix
+@@ -29,7 +29,7 @@
+ 
+ # For enableQt, enableXM, enableOpenGLX11, enableRaytracerX11.
+ , libGLU, libGL
+-, xlibsWrapper
++, libXext
+ , libXmu
+ 
+ # For enablePython
+@@ -88,7 +88,7 @@ stdenv.mkDerivation rec {
+   ];
+   dontWrapQtApps = true; # no binaries
+ 
+-  buildInputs = [ libGLU xlibsWrapper libXmu ]
++  buildInputs = [ libGLU libXext libXmu ]
+     ++ lib.optionals enableInventor [ libXpm coin3d soxt motif ]
+     ++ lib.optionals enablePython [ boost_python python3 ];
+ 
