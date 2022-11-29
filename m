@@ -1,53 +1,58 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "Peter Becich" <peterbecich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Haskell package `steeloverseer`: 2.1.0.0 -> 2.1.0.1
-Date: Tue, 29 Nov 2022 07:42:35 +0000
-Message-ID: <203566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steeloverseer: 2.1.0.0 -> 2.1.0.1
+Date: Tue, 29 Nov 2022 07:42:36 +0000
+Message-ID: <203566.patch.a1d12f91d62f@nixpkgs.nixlore.dev>
+In-Reply-To: <203566@nixpkgs.nixlore.dev>
+References: <203566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203566/commits/a1d12f91d62f18c061fdab885742af3ad5997466
 X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Hackage package `steeloverseer`
-
-Dependency bounds are fixed in version `2.1.0.1`: https://hackage.haskell.org/package/steeloverseer-2.1.0.1
-
-I expect this will un-break the package here.
-
-###### Things done
-```
- nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
-```
-succeeds, but says `Nothing to be built`.
-
-**How do I test this further?** Thanks
-
---------------------------------------
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203566
-base-commit: 4ea4a36a0046b30eb7fb74ea89c7d7111153fc3f
+ .../configuration-hackage2nix/broken.yaml                | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix    | 9 ++++-----
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 89a0bdf77fa1..96262b20f411 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4867,7 +4867,6 @@ broken-packages:
+   - stdf
+   - stdio
+   - steambrowser
+-  - steeloverseer
+   - stego-uuid
+   - stemmer
+   - stemmer-german
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index b32900944af0..15995074f9da 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -270921,10 +270921,9 @@ self: {
+      }:
+      mkDerivation {
+        pname = "steeloverseer";
+-       version = "2.1.0.0";
+-       sha256 = "1l2pfk6fdnc2ssmcjmwj8w5wfk6ra4n880nbxr670kzrlnr2vqg1";
+-       revision = "1";
+-       editedCabalFile = "0vb2k7c02gmnn03zq84pb9ycsl8nkahkddwzn3nh0jsgb2jc9pln";
++       version = "2.1.0.1";
++       sha256 = "1h5srmsv9145iqpnb6r71xg19gwmycgqmvpd8rp4hz3i7knnk1h2";
++       revision = "0";
+        isLibrary = true;
+        isExecutable = true;
+        libraryHaskellDepends = [
+@@ -270945,7 +270944,7 @@ self: {
+        license = lib.licenses.bsd3;
+        hydraPlatforms = lib.platforms.none;
+        mainProgram = "sos";
+-       broken = true;
++       broken = false;
+      }) {};
+ 
+   "stego-uuid" = callPackage
