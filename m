@@ -1,81 +1,116 @@
 From: "Rvfg" <i@rvf6.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/nftables: add option to not drop the whole ruleset
-Date: Tue, 29 Nov 2022 14:15:34 +0000
-Message-ID: <203606.patch.76f62205161c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nftables: add a test
+Date: Tue, 29 Nov 2022 14:15:35 +0000
+Message-ID: <203606.patch.1ebc5851e2b2@nixpkgs.nixlore.dev>
 In-Reply-To: <203606@nixpkgs.nixlore.dev>
 References: <203606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203606/commits/76f62205161cc539a096f40f53009c9e732d9637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203606/commits/1ebc5851e2b2df782f913cbbea1b1297bd4c2cde
 X-GitHub-Login: duament
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/nftables.nix  | 31 +++++++++++++------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/nftables.nix  | 78 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 79 insertions(+)
+ create mode 100644 nixos/tests/nftables.nix
 
-diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-index d2d7543e8cf3..2c3abbb28640 100644
---- a/nixos/modules/services/networking/nftables.nix
-+++ b/nixos/modules/services/networking/nftables.nix
-@@ -82,18 +82,27 @@ in
-         '';
-     };
-     networking.nftables.rulesetFile = mkOption {
--      type = types.path;
--      default = pkgs.writeTextFile {
--        name = "nftables-rules";
--        text = cfg.ruleset;
--      };
--      defaultText = literalMD ''a file with the contents of {option}`networking.nftables.ruleset`'';
-+      type = types.nullOr types.path;
-+      default = null;
-       description =
-         lib.mdDoc ''
-           The ruleset file to be used with nftables.  Should be in a format that
-           can be loaded using "nft -f".  The ruleset is updated atomically.
-         '';
-     };
-+    networking.nftables.stopRuleset = mkOption {
-+      type = types.lines;
-+      default = "flush ruleset";
-+      example = ''
-+        table inet nixos_fw
-+        delete table inet nixos_fw
-+      '';
-+      description =
-+        lib.mdDoc ''
-+          The ruleset to clear ruleset/tables/chains on stop and reload.
-+          Should be in a format that can be loaded using "/bin/nft -f".
-+        '';
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 726884d7cd9c..dcdd45be9051 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -427,6 +427,7 @@ in {
+   # TODO: Test nfsv3 + Kerberos
+   nfs3 = handleTest ./nfs { version = 3; };
+   nfs4 = handleTest ./nfs { version = 4; };
++  nftables = handleTest ./nftables.nix {};
+   nghttpx = handleTest ./nghttpx.nix {};
+   nginx = handleTest ./nginx.nix {};
+   nginx-auth = handleTest ./nginx-auth.nix {};
+diff --git a/nixos/tests/nftables.nix b/nixos/tests/nftables.nix
+new file mode 100644
+index 000000000000..c86b73443efd
+--- /dev/null
++++ b/nixos/tests/nftables.nix
+@@ -0,0 +1,78 @@
++# Test the nftables module.
++
++import ./make-test-python.nix ( { pkgs, ... } : {
++  name = "nftables";
++
++  nodes =
++    {
++      walled = { ... }:
++        {
++          networking.firewall.enable = false;
++          networking.nftables = {
++            enable = true;
++            ruleset = ''
++              table inet nixos_fw {
++                chain input {
++                  type filter hook input priority filter; policy drop;
++                  ct state vmap { invalid : drop, established : accept, related : accept }
++                  tcp dport 80 accept
++                }
++              }
++            '';
++            stopRuleset = ''
++              table inet nixos_fw
++              delete table inet nixos_fw
++            '';
++          };
++          services.httpd.enable = true;
++          services.httpd.adminAddr = "foo@example.org";
++        };
++
++      attacker = { ... }:
++        {
++          networking.firewall.enable = false;
++          networking.nftables.enable = false;
++        };
 +    };
-   };
- 
-   ###### implementation
-@@ -113,17 +122,21 @@ in
-       wantedBy = [ "multi-user.target" ];
-       reloadIfChanged = true;
-       serviceConfig = let
-+        stopRulesScript = pkgs.writeScript "nftables-stopRules" ''
-+          #! ${pkgs.nftables}/bin/nft -f
-+          ${cfg.stopRuleset}
-+        '';
-         rulesScript = pkgs.writeScript "nftables-rules" ''
-           #! ${pkgs.nftables}/bin/nft -f
--          flush ruleset
--          include "${cfg.rulesetFile}"
-+          include "${stopRulesScript}"
-+          ${if cfg.rulesetFile != null then ''include "${cfg.rulesetFile}"'' else cfg.ruleset}
-         '';
-       in {
-         Type = "oneshot";
-         RemainAfterExit = true;
-         ExecStart = rulesScript;
-         ExecReload = rulesScript;
--        ExecStop = "${pkgs.nftables}/bin/nft flush ruleset";
-+        ExecStop = stopRulesScript;
-       };
-     };
-   };
++
++  testScript = { nodes, ... }:
++  let
++    customRuleset = pkgs.writeText "custom-ruleset" ''
++      table inet custom {
++        chain custom_input {
++          type filter hook input priority filter; policy accept;
++          tcp dport 80 drop
++        }
++      }
++    '';
++  in ''
++    start_all()
++
++    walled.wait_for_unit("nftables")
++    walled.wait_for_unit("httpd")
++    attacker.wait_for_unit("network.target")
++
++    # Connections should succeed.
++    attacker.succeed("curl -v http://walled/ >&2")
++
++    # Insert a rule. Connections should fail.
++    walled.succeed("nft insert rule inet nixos_fw input tcp dport 80 drop")
++    attacker.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
++
++    # Reload nftables. Connections should succeed.
++    walled.succeed("systemctl reload nftables.service")
++    attacker.succeed("curl -v http://walled/ >&2")
++
++    # Load a custom ruleset. Connections should fail.
++    walled.succeed("nft -f ${customRuleset}")
++    attacker.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
++
++    # Reload nftables. Custom ruleset should exist.
++    walled.succeed("systemctl reload nftables.service")
++    attacker.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
++
++    # Stop nftables. Custom ruleset should still exist.
++    walled.stop_job("nftables")
++    attacker.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
++  '';
++})
