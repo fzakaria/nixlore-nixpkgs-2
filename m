@@ -1,48 +1,36 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_build-support:_Quote_expansions_inside_`${=E2=80=A6?= =?utf-8?q?}`?=
-Date: Tue, 29 Nov 2022 20:44:31 +0000
-Message-ID: <203661@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_36/47]_terraform-providers.baiducloud:_1.19.1_=E2=86=92_?= =?utf-8?q?1.19.2?=
+Date: Tue, 29 Nov 2022 20:44:32 +0000
+Message-ID: <203659.patch.d0783970df75@nixpkgs.nixlore.dev>
+In-Reply-To: <203659@nixpkgs.nixlore.dev>
+References: <203659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203661
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/d0783970df75d231f2f46a67d1ad180e40e45307
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As per ShellCheck:
-
-> SC2295 (info): Expansions inside ${..} need to be quoted separately,
-> otherwise they match as patterns.
-
-Motivation: https://github.com/NixOS/nixpkgs/issues/133088
-
-@happysalada @Ericson2314
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203661
-base-commit: 01e997df07a1fc622f87264b89526c2fb30afcc7
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 76e9f34dbeba..317c813cba27 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -149,11 +149,11 @@
+   },
+   "baiducloud": {
+     "deleteVendor": true,
+-    "hash": "sha256-MwpFSUhAZ6TjqWfsy7qazBtd1CrLbsAIDyRLonsDXiM=",
++    "hash": "sha256-g3+n0Q0Hl4yRaYK0snl4um5B5FS54Y6aMM7LeluPik4=",
+     "homepage": "https://registry.terraform.io/providers/baidubce/baiducloud",
+     "owner": "baidubce",
+     "repo": "terraform-provider-baiducloud",
+-    "rev": "v1.19.1",
++    "rev": "v1.19.2",
+     "spdx": "MPL-2.0",
+     "vendorHash": "sha256-3PLBs8LSE5JPtrhmdx+jQsnCrfZQQEUGA7wnf9M72yY="
+   },
