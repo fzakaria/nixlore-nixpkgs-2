@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pari: 2.13.4 -> 2.15.1
-Date: Tue, 29 Nov 2022 00:05:32 +0000
-Message-ID: <192525.c1329903836@nixpkgs.nixlore.dev>
-In-Reply-To: <192525@nixpkgs.nixlore.dev>
-References: <192525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
+Date: Tue, 29 Nov 2022 09:36:08 +0000
+Message-ID: <192285.rc1034508170@nixpkgs.nixlore.dev>
+In-Reply-To: <192285.rc1031898169@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev> <192285.rc1031898169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192525#issuecomment-1329903836
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1034508170
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #203536 for `release-22.11`.
+> diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
+> @@ -0,0 +1,1012 @@
+> [...]
+> +            };
+> +            admin = {
+> +              package = pkgs.akkoma-frontends.admin-fe;
+> +              name = "admin-fe";
+> +              ref = "stable";
+> +            };
+> +            mastodon = {
+> +              package = pkgs.akkoma-frontends.mastodon-fe;
+
+Removed the reference.
