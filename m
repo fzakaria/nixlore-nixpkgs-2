@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rosetta: init module
-Date: Tue, 29 Nov 2022 10:58:01 +0000
-Message-ID: <202847.c1330447667@nixpkgs.nixlore.dev>
-In-Reply-To: <202847@nixpkgs.nixlore.dev>
-References: <202847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMozillaMach: use enableFeature instead of "inlining" it
+Date: Tue, 29 Nov 2022 11:20:52 +0000
+Message-ID: <202629.c1330474777@nixpkgs.nixlore.dev>
+In-Reply-To: <202629@nixpkgs.nixlore.dev>
+References: <202629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202847#issuecomment-1330447667
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202629#issuecomment-1330474777
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+> You say that now after reformatting it once more 😉
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-202847-to-release-22.11 origin/release-22.11
-cd .worktree/backport-202847-to-release-22.11
-git checkout -b backport-202847-to-release-22.11
-ancref=$(git merge-base 8001336320fba24158a0474e574e5ede1543a6ba 11fbf96e2b08d563c9166a958c3372e93a55257c)
-git cherry-pick -x $ancref..11fbf96e2b08d563c9166a958c3372e93a55257c
-```
+I was still referring to the previous commit before force-pushing.
+
+Now I am improving readability, in order to be more convincing :P
