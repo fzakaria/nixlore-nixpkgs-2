@@ -1,22 +1,17 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.kaldi-active-grammar: fix build
-Date: Tue, 29 Nov 2022 18:12:23 +0000
-Message-ID: <203485.rc1035103100@nixpkgs.nixlore.dev>
-In-Reply-To: <203485.rc1035102241@nixpkgs.nixlore.dev>
-References: <203485@nixpkgs.nixlore.dev> <203485.rc1035102241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.modeled: fix build
+Date: Tue, 29 Nov 2022 18:16:49 +0000
+Message-ID: <203260.c1331098165@nixpkgs.nixlore.dev>
+In-Reply-To: <203260@nixpkgs.nixlore.dev>
+References: <203260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203485#discussion_r1035103100
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203260#issuecomment-1331098165
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/backports-zoneinfo/default.nix b/pkgs/development/python-modules/backports-zoneinfo/default.nix
-> @@ -69,6 +69,9 @@ buildPythonPackage rec {
->      "test_folds_from_utc"
->      # backports.zoneinfo._common.ZoneInfoNotFoundError: 'No time zone found with key Eurasia/Badzone'
->      "test_bad_keys"
-> +    # (on python38) AssertionError: datetime.timedelta(days=-1, seconds=84879) != datetime.timedelta(days=-1, seconds=84900) : 1880-07-31 00:00:00-00:25:21
+After applying the suggestion, I could not get to build. I was too happy to pass `nixpkgs-review wip` (no packages were built) and create this PR. I was investigating a little further
 
-Mhm (not on current `python3`)
+after disabling tests, it _builds_. However, `zetup` is required at runtime and its version check occurs when module `medeled` is imported. The check needs `__version__` variable in `__init__.py` of path package which fails.
