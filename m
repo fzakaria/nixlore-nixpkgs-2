@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.diff-cover: 7.1.0 -> 7.1.1
-Date: Tue, 29 Nov 2022 15:07:23 +0000
-Message-ID: <203620.patch.1c1f4b763507@nixpkgs.nixlore.dev>
-In-Reply-To: <203620@nixpkgs.nixlore.dev>
-References: <203620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nftables: add option to not drop the whole ruleset
+Date: Tue, 29 Nov 2022 15:07:26 +0000
+Message-ID: <203606.rc1034878998@nixpkgs.nixlore.dev>
+In-Reply-To: <203606.patch.76f62205161c@nixpkgs.nixlore.dev>
+References: <203606@nixpkgs.nixlore.dev> <203606.patch.76f62205161c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203620/commits/1c1f4b76350702be20074588bea6f1bf087f1efe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203606#discussion_r1034878998
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/diff-cover/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+> @@ -82,18 +82,27 @@ in
+> [...]
+>            can be loaded using "nft -f".  The ruleset is updated atomically.
+>          '';
+>      };
+> +    networking.nftables.stopRuleset = mkOption {
+> +      type = types.lines;
+> +      default = "flush ruleset";
+> +      example = ''
+> +        table inet nixos_fw
 
-diff --git a/pkgs/development/python-modules/diff-cover/default.nix b/pkgs/development/python-modules/diff-cover/default.nix
-index c1afa7098009..6d5395f7eb00 100644
---- a/pkgs/development/python-modules/diff-cover/default.nix
-+++ b/pkgs/development/python-modules/diff-cover/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "diff-cover";
--  version = "7.1.0";
-+  version = "7.1.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "diff_cover";
-     inherit version;
--    hash = "sha256-7RqhNSIUD3ofYoB7x1UoGdJDQ+6TmLenTpShjHji6GQ=";
-+    hash = "sha256-1PXKCGunPas98XCVAAV7n7ihi6UWkjq/Qv5ltmgee6Y=";
-   };
- 
-   propagatedBuildInputs = [
+For reasons which I sadly don't remember, I decided not to do it like this in my downstream firewall module, but instead check in a shell script if these tables exist and only run `delete`.
+
+Maybe… there was/is an issue with having a table definition twice in the same `nft -f` script?
+
+Could you maybe add a simple nixos test for this or add it to an existing one?
