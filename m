@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-llvm-cov: 0.5.0 -> 0.5.2
-Date: Tue, 29 Nov 2022 23:44:47 +0000
-Message-ID: <203470.merged.1669765487@nixpkgs.nixlore.dev>
-In-Reply-To: <203470@nixpkgs.nixlore.dev>
-References: <203470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-mqtt: 0.7.13 -> 0.8.0
+Date: Tue, 29 Nov 2022 23:45:55 +0000
+Message-ID: <203407.merged.1669765555@nixpkgs.nixlore.dev>
+In-Reply-To: <203407@nixpkgs.nixlore.dev>
+References: <203407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203407
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae8f631a1944ef055dc08e74ba15e94d6951dedd.
+Merged into master as a5ea1383662ee7ff4e68d058a7604422240e23a2.
