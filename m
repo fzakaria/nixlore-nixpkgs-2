@@ -1,19 +1,23 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.torch: 1.12.1 -> 1.13.0
-Date: Tue, 29 Nov 2022 05:55:41 +0000
-Message-ID: <202769.c1330118665@nixpkgs.nixlore.dev>
-In-Reply-To: <202769@nixpkgs.nixlore.dev>
-References: <202769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: drop Qt5 < 5.15
+Date: Tue, 29 Nov 2022 06:35:48 +0000
+Message-ID: <202661.rc1034349436@nixpkgs.nixlore.dev>
+In-Reply-To: <202661.rc1033329568@nixpkgs.nixlore.dev>
+References: <202661@nixpkgs.nixlore.dev> <202661.rc1033329568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202769#issuecomment-1330118665
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202661#discussion_r1034349436
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently running a full `nixpkgs-review` including CUDA stuff which will take a bit.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -792,6 +792,9 @@ mapAliases ({
+>    librsync_0_9 = throw "librsync_0_9 has been removed"; # Added 2021-07-24
+>    librewolf-wayland = librewolf; # Added 2022-11-15
+>    libseat = seatd; # Added 2021-06-24
+> +  libsForQt512 = throw "Qt 5 versions prior to 5.15 are no longer supported upstream";  # Added 2022-11-24
+> +  libsForQt514 = throw "Qt 5 versions prior to 5.15 are no longer supported upstream";  # Added 2022-11-24
 
-It has noticed that `functorch` is now subsumed into the main `pytorch` package and no longer builds: https://github.com/pytorch/functorch/releases/tag/v1.13.0 . I have tested that I can build an environment with just `pytorch` and that `import functorch` succeeds. But I haven't tested any functionality.
-
-I propose simply removing it from nixpkgs and adding a throw to the [aliases file](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python-aliases.nix) to say that it is no longer needed. Maybe functorch's maintainer @samuela can weigh in.
+Thanks, applied.
