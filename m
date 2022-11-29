@@ -1,17 +1,25 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vortex: init at 1.6.14
-Date: Tue, 29 Nov 2022 05:27:32 +0000
-Message-ID: <203404.c1330096840@nixpkgs.nixlore.dev>
-In-Reply-To: <203404@nixpkgs.nixlore.dev>
-References: <203404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: kernel: enable DRM_HYPERV
+Date: Tue, 29 Nov 2022 05:53:05 +0000
+Message-ID: <203142.rc1034326479@nixpkgs.nixlore.dev>
+In-Reply-To: <203142.rc1032887127@nixpkgs.nixlore.dev>
+References: <203142@nixpkgs.nixlore.dev> <203142.rc1032887127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203404#issuecomment-1330096840
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203142#discussion_r1034326479
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[This doesn't build on my machine](https://gist.github.com/l0b0/f1aeb61f4526b085354ccaba80bc2cf1), but seems to build just fine on GitHub. Does anyone know enough about node-gyp/yarn to tell whether it's just an issue with my setup? If so I could just set this to ready for review.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -303,6 +303,8 @@ let
+>        # Intel GVT-g graphics virtualization supports 64-bit only
+>        DRM_I915_GVT = whenAtLeast "4.16" yes;
+>        DRM_I915_GVT_KVMGT = whenAtLeast "4.16" module;
+> +      # Enable Hyper-V Synthetic DRM Driver
+> +      DRM_HYPERV = whenAtLeast "5.14" yes;
 
-@lilyinstarlight @jwong101 @malob
+That's originally what I had and then I switched it before I sent. I think a module is probably appropriate, though I was somewhat following some other video drivers in here that are set to "yes".
+
+I switched it back to being a module, that's probably appropriate. Someone could add this to the hyperv-image modules.
