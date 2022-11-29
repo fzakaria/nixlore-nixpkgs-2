@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: fix path to libcxx includes for cross compilers
-Date: Tue, 29 Nov 2022 19:17:02 +0000
-Message-ID: <202189.c1331175560@nixpkgs.nixlore.dev>
-In-Reply-To: <202189@nixpkgs.nixlore.dev>
-References: <202189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
+Date: Tue, 29 Nov 2022 19:25:03 +0000
+Message-ID: <202526.r1198217250@nixpkgs.nixlore.dev>
+In-Reply-To: <202526@nixpkgs.nixlore.dev>
+References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202189#issuecomment-1331175560
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#pullrequestreview-1198217250
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have a cross-trunk jobset that could maybe be used for this, however, I'm not sure anyone is really watching it anyway.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
