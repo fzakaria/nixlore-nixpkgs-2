@@ -1,17 +1,25 @@
-From: "aarmn" <aarmn@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slidev: Presentation Slides for Developers
-Date: Mon, 28 Nov 2022 01:52:53 +0000
-Message-ID: <198297.c1328424460@nixpkgs.nixlore.dev>
-In-Reply-To: <198297@nixpkgs.nixlore.dev>
-References: <198297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protoc-gen-twirp_typescript: updated to latest (last) version
+Date: Tue, 29 Nov 2022 13:57:51 +0000
+Message-ID: <198269.rc1034787071@nixpkgs.nixlore.dev>
+In-Reply-To: <198269.patch.37c12cbd33fb@nixpkgs.nixlore.dev>
+References: <198269@nixpkgs.nixlore.dev> <198269.patch.37c12cbd33fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198297#issuecomment-1328424460
-X-GitHub-Login: aarmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198269#discussion_r1034787071
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Although @aarmn I think it should be under nodePackages, because there are already plenty of tools in there, like `tailwindcss` and a lot of the JS-based LSP servers
+> diff --git a/pkgs/development/tools/protoc-gen-twirp_typescript/default.nix b/pkgs/development/tools/protoc-gen-twirp_typescript/default.nix
+> @@ -1,24 +1,24 @@
+>  { lib, buildGoModule, fetchFromGitHub }:
+>  
+> -buildGoModule {
+> +buildGoModule rec {
+>    pname = "protoc-gen-twirp_typescript";
+> -  version = "unstable-2021-03-29";
+> +  version = "535986b31881a214db3c04f122bcc96a2823a155"; # last released version before archive by repo owner
 
-Yup, but it's a non-dev, non-lib utility, so the case is similar to poetry pkg for python (I think it makes more sense to pkg this without namespace, maybe even more than poetry), It's end-user enough to doesn't matter its node and make sense not to be there, but I let the final decision be taken by the people who take the task and do it.
+Please keep the `unstable-YYYY-MM-DD` format for the version and just update `src.rev` to the latest commit. See https://nixos.org/manual/nixpkgs/stable/#sec-package-naming. The `rec` can then also be removed.
