@@ -1,15 +1,26 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-desktop-portal-validate-icon re-runs itself in sandbox using unwrapped binary
-Date: Tue, 29 Nov 2022 21:14:37 +0000
-Message-ID: <203506.c1331317948@nixpkgs.nixlore.dev>
-In-Reply-To: <203506@nixpkgs.nixlore.dev>
-References: <203506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] swtpm: 0.7.3 -> 0.8.0
+Date: Tue, 29 Nov 2022 21:22:22 +0000
+Message-ID: <203167.r1198372873@nixpkgs.nixlore.dev>
+In-Reply-To: <203167@nixpkgs.nixlore.dev>
+References: <203167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203506#issuecomment-1331317948
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203167#pullrequestreview-1198372873
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I ran it with ptrace and found it tries to run itself in a bwrap container, but uses the .wrapped binary. Then I found in source code it has a `--sandbox` argument that is probably used by portal, I tried to run it with `--sandbox` and it indeed complains it can't find itself in .wrapped variant...
+Approved.
+
+`nixpkgs-review` is happy and changelog seems reasonable.
+
+Result of `nixpkgs-review pr 203167` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- quickemu
+- swtpm
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
