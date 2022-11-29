@@ -1,12 +1,12 @@
 From: "Philippe Schaaf" <philippe.schaaf@secunet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.hatch-requirements-txt: init at 0.2.0
-Date: Tue, 29 Nov 2022 12:49:07 +0000
-Message-ID: <203592.patch.5273b911213a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.mkdocs: 1.3.0 -> 1.4.2
+Date: Tue, 29 Nov 2022 12:49:08 +0000
+Message-ID: <203592.patch.30832a35e45e@nixpkgs.nixlore.dev>
 In-Reply-To: <203592@nixpkgs.nixlore.dev>
 References: <203592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203592/commits/5273b911213a7f042d0be30a0b11ac521686d3b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203592/commits/30832a35e45ef584145ecd812e1aef1e602b2ba2
 X-GitHub-Login: snpschaaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Philippe Schaaf <philippe.schaaf@secunet.com>
 ---
- .../hatch-requirements-txt/default.nix        | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/hatch-requirements-txt/default.nix
+ pkgs/development/python-modules/mkdocs/default.nix | 14 ++++++++++++--
+ .../mkdocs/mkdocs-markdown-bump.patch              | 13 +++++++++++++
+ 2 files changed, 25 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mkdocs/mkdocs-markdown-bump.patch
 
-diff --git a/pkgs/development/python-modules/hatch-requirements-txt/default.nix b/pkgs/development/python-modules/hatch-requirements-txt/default.nix
-new file mode 100644
-index 000000000000..22d6c0e56692
---- /dev/null
-+++ b/pkgs/development/python-modules/hatch-requirements-txt/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
+index 0fb61bd8a599..f33551e6ba3b 100644
+--- a/pkgs/development/python-modules/mkdocs/default.nix
++++ b/pkgs/development/python-modules/mkdocs/default.nix
+@@ -4,6 +4,8 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pythonOlder
 +, hatchling
-+}:
-+
-+let 
-+  pname = "hatch-requirements-txt";
-+  version = "0.2.0";
-+in 
-+buildPythonPackage {
-+  inherit pname version;
++, setuptools
+   # runtime deps
+ , click
+ , ghp-import
+@@ -23,16 +25,24 @@
+ 
+ buildPythonPackage rec {
+   pname = "mkdocs";
+-  version = "1.3.0";
++  version = "1.4.2";
+   disabled = pythonOlder "3.6";
 +  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "repo-helper";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-YaLWWSZDAdCj3zoAJ6Fc2meH8l6bKd/+1NNlliKgzFo=";
-+  };
-+
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-S4xkr3jS5GvkMu8JnEGfqhmkxy3FtZZb7Rbuniltudg=";
++    sha256 = "sha256-/NxiKbCd2acYcNe5ww3voM9SGVE2IDqknngqApkDbNs=";
+   };
+ 
 +  nativeBuildInputs = [
 +    hatchling
++    setuptools
 +  ];
 +
-+  pythonImportsCheck = [ "hatch_requirements_txt" ];
++  patches = [ ./mkdocs-markdown-bump.patch ];
 +
-+  meta = with lib; {
-+    description = "Hatchling plugin to read project dependencies from requirements.txt";
-+    homepage = "https://github.com/repo-helper/hatch-requirements-txt";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ snpschaaf ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5136e0a8a103..cedef2fb0302 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4147,6 +4147,8 @@ self: super: with self; {
- 
-   hatch-nodejs-version = callPackage ../development/python-modules/hatch-nodejs-version { };
- 
-+  hatch-requirements-txt = callPackage ../development/python-modules/hatch-requirements-txt { };
-+
-   haversine = callPackage ../development/python-modules/haversine { };
- 
-   hawkauthlib = callPackage ../development/python-modules/hawkauthlib { };
+   propagatedBuildInputs = [
+     click
+     jinja2
+diff --git a/pkgs/development/python-modules/mkdocs/mkdocs-markdown-bump.patch b/pkgs/development/python-modules/mkdocs/mkdocs-markdown-bump.patch
+new file mode 100644
+index 000000000000..b03ddab0bf60
+--- /dev/null
++++ b/pkgs/development/python-modules/mkdocs/mkdocs-markdown-bump.patch
+@@ -0,0 +1,13 @@
++diff --git a/pyproject.toml b/pyproject.toml
++index 9c32c94..4209fe8 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -35,7 +35,7 @@ requires-python = ">=3.7"
++ dependencies = [
++     "click >=7.0",
++     "Jinja2 >=2.11.1",
++-    "Markdown >=3.2.1, <3.4",
+++    "Markdown >=3.2.1, <=3.4.1",
++     "PyYAML >=5.1",
++     "watchdog >=2.0",
++     "ghp-import >=1.0",
