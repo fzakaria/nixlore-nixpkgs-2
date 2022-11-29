@@ -1,29 +1,27 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: Packaging the Flutter engine
-Date: Tue, 29 Nov 2022 08:03:25 +0000
-Message-ID: <201574.c1330231936@nixpkgs.nixlore.dev>
-In-Reply-To: <201574@nixpkgs.nixlore.dev>
-References: <201574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steamos-devkit: init at 0.20221101
+Date: Tue, 29 Nov 2022 09:09:41 +0000
+Message-ID: <201671.rc1034478549@nixpkgs.nixlore.dev>
+In-Reply-To: <201671.rc1034180166@nixpkgs.nixlore.dev>
+References: <201671@nixpkgs.nixlore.dev> <201671.rc1034180166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201574#issuecomment-1330231936
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201671#discussion_r1034478549
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The Flutter SDK fetches many executable components from Google's servers at runtime.
+> diff --git a/pkgs/development/tools/steamos-devkit/default.nix b/pkgs/development/tools/steamos-devkit/default.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +    cp -R ./devkit-utils $out/${python3.sitePackages}/devkit-utils
+> +
+> +    ln -s ${steamos-devkit-bin} $out/bin/steamos-devkit
+> +
+> +    wrapProgram $out/bin/steamos-devkit \
+> +      --set PYTHONPATH $PYTHONPATH \
+> +      --set PYTHONNOUSERSITE true
+> +  '';
 
-thats bad, but does not justify a source build.
-we can prefetch all these binaries on build time
-
-> By building the Flutter SDK manually, we can make sure everything is linked to Nix store libraries
-
-gclient spends ONE HOUR just to fetch all the sources ...
-so ideally, you will do a split build (one nix derivation per node in the build graph)
-maybe overriding some packages with cached versions from nixpkgs (to save build time)
-
-i collected some links in https://nixos.wiki/wiki/Gn
-
-im not saying that source build is a bad idea
-im just warning you that it could be a lot of work (developer time + cpu time)
+It ignores symlinks, already tried. Which all comes back to the reason I was copying the script in the first place
