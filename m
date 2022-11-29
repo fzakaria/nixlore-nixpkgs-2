@@ -1,23 +1,27 @@
-From: "mikepii" <mikepii@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 2.0-1148 -> 2.0-1169
-Date: Tue, 29 Nov 2022 01:02:40 +0000
-Message-ID: <203540.rc1034199098@nixpkgs.nixlore.dev>
-In-Reply-To: <203540.patch.0f17b394ab4d@nixpkgs.nixlore.dev>
-References: <203540@nixpkgs.nixlore.dev> <203540.patch.0f17b394ab4d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.kaldi-active-grammar: fix build
+Date: Tue, 29 Nov 2022 01:03:57 +0000
+Message-ID: <203485.rc1034199768@nixpkgs.nixlore.dev>
+In-Reply-To: <203485.rc1034006837@nixpkgs.nixlore.dev>
+References: <203485@nixpkgs.nixlore.dev> <203485.rc1034006837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203540#discussion_r1034199098
-X-GitHub-Login: mikepii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203485#discussion_r1034199768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
-> @@ -24,7 +24,7 @@ stdenv.mkDerivation {
->  
->    src = fetchurl {
->      url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
-> -    hash = "sha256-TTewFN2VsBcoGwBwZ4wWRQd68nF0sfNHAcAOiyK/bd8=";
-> +    hash = "sha256:1v8w7nlma233xlagzawvrk5kmb50mw8g05cyz8xa2a1qsv7a8hsv";
+> diff --git a/pkgs/development/python-modules/kaldi-active-grammar/fork.nix b/pkgs/development/python-modules/kaldi-active-grammar/fork.nix
+> @@ -13,15 +13,33 @@
+> [...]
+>      };
+>      buildInputs = [ zlib ];
+> -  }); in
+> +  });
+> +
+> +  # commit f07a0615ea82351bbddc0799364774cb350ff759 "openblas: 0.3.20 -> 0.3.21"
+> +  # ... breaks header compatibility with the outdated kaldi-active-grammar tree.
+> +  old-openblas = openblas.overrideAttrs (prev: rec {
 
-Is this digest format okay? It previously started with `sha256-` and looked like base64, and I copied this from the error output when building with the previous value, but the error output showed both the previous value and the new value in this other format.
+Same with openfst. We should not merge this in the current state.
