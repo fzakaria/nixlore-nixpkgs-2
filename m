@@ -1,15 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Tue, 29 Nov 2022 10:13:12 +0000
-Message-ID: <203570.merged.1669716792@nixpkgs.nixlore.dev>
-In-Reply-To: <203570@nixpkgs.nixlore.dev>
-References: <203570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] btcpayserver: 1.6.12 -> 1.7.1
+Date: Tue, 29 Nov 2022 10:17:22 +0000
+Message-ID: <203581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203570
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203581
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8001336320fba24158a0474e574e5ede1543a6ba.
+Bot-based backport to `release-22.11`, triggered by a label in #202893.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203581
+base-commit: 8d4a486cba5535f49c7d7cdf344d0e8c8d930e83
