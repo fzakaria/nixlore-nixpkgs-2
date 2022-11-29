@@ -1,15 +1,22 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.gen:_0.5_=E2=86=92_1.0?=
-Date: Tue, 29 Nov 2022 18:11:01 +0000
-Message-ID: <203453.c1331091881@nixpkgs.nixlore.dev>
-In-Reply-To: <203453@nixpkgs.nixlore.dev>
-References: <203453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.kaldi-active-grammar: fix build
+Date: Tue, 29 Nov 2022 18:11:39 +0000
+Message-ID: <203485.rc1035102241@nixpkgs.nixlore.dev>
+In-Reply-To: <203485@nixpkgs.nixlore.dev>
+References: <203485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203453#issuecomment-1331091881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203485#discussion_r1035102241
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, aarch64-linux
+> diff --git a/pkgs/development/python-modules/backports-zoneinfo/default.nix b/pkgs/development/python-modules/backports-zoneinfo/default.nix
+> @@ -69,6 +69,9 @@ buildPythonPackage rec {
+>      "test_folds_from_utc"
+>      # backports.zoneinfo._common.ZoneInfoNotFoundError: 'No time zone found with key Eurasia/Badzone'
+>      "test_bad_keys"
+> +    # (on python38) AssertionError: datetime.timedelta(days=-1, seconds=84879) != datetime.timedelta(days=-1, seconds=84900) : 1880-07-31 00:00:00-00:25:21
+
+Do these only fail on python 3.8?
