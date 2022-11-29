@@ -1,77 +1,41 @@
-From: "Kirens" <dev@erik.work>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] neovim.tests: add another test for tags genertaion
-Date: Tue, 29 Nov 2022 21:30:53 +0000
-Message-ID: <203666.patch.1d99cddc1ec8@nixpkgs.nixlore.dev>
-In-Reply-To: <203666@nixpkgs.nixlore.dev>
-References: <203666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/openrgb: fix linking in release notes
+Date: Tue, 29 Nov 2022 21:31:51 +0000
+Message-ID: <203667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203666/commits/1d99cddc1ec8f29d6d8e94d84af10279f7fbdf8d
-X-GitHub-Login: Kirens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203667
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensure that `buildLuarocksPackage` won't interfere with tags generation
----
- .../editors/neovim/tests/default.nix          | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
-index 3fed7fda38ac..80087b495acf 100644
---- a/pkgs/applications/editors/neovim/tests/default.nix
-+++ b/pkgs/applications/editors/neovim/tests/default.nix
-@@ -75,6 +75,32 @@ let
-     echo '\documentclass{article}' > $out/main.tex
-   '') // { pname = "test-ftplugin"; };
- 
-+  extendedLua = neovim-unwrapped.lua.override {
-+    packageOverrides = lua: _: lib.mapAttrs (n: f: lua.callPackage f { }) {
-+      # This is an empty luarocks plugin with with a help file.
-+      # When overriden by buildNeovimPluginFrom2Nix a doc/tags should be built.
-+      nvim-doc-test = { buildLuarocksPackage }: buildLuarocksPackage rec {
-+        pname = "nvim-doc-test";
-+        version = "scm-1";
-+        src = runCommandLocal "${pname}-src" {} ''
-+          mkdir -p "$out/doc"
-+          cat << EOF > "$out/doc/test.txt"
-+            *test.txt*  Just a documentation file with some tags
-+          EOF
-+          cat << EOF > "$out/${pname}-${version}.rockspec"
-+            rockspec_format = "3.0"
-+            package = '${pname}'
-+            version = '${version}'
-+            source = { url = "" }
-+            build = { type = 'builtin' }
-+          EOF
-+        '';
-+      };
-+    };
-+  };
-+  buildNeovimPluginFrom2Nix =
-+    neovimUtils.buildNeovimPluginFrom2Nix.override { lua = extendedLua; };
-+
-   # neovim-drv must be a wrapped neovim
-   runTest = neovim-drv: buildCommand:
-     runCommandLocal "test-${neovim-drv.name}" ({
-@@ -166,6 +192,20 @@ rec {
-     '';
-   });
- 
-+  luaPluginWithDoc = buildNeovimPluginFrom2Nix {
-+    pname = "nvim-doc-test";
-+    version = "scm-1";
-+  };
-+  # check that the vim-doc hook works for luarocks packages as well
-+  # we know for a fact packer has a doc folder
-+  checkForTagsLua =  pkgs.runCommandLocal "checkLuaDoc" { } ''
-+    source ${nmt}/bash-lib/assertions.sh
-+    plugin="${luaPluginWithDoc}"
-+    assertDirectoryNotEmpty "$plugin/doc"
-+    assertFileExists "$plugin/doc/tags"
-+    touch "$out"
-+  '';
-+
- 
-   # nixpkgs should detect that no wrapping is necessary
-   nvimShouldntWrap = wrapNeovim2 "-should-not-wrap" nvimAutoDisableWrap;
+This PR makes it so clicking on the `openrgb` link in the manual points to the correct option in `options.html`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203667
+base-commit: fb9b50242dc8edbf358a3de25c7e060c456c4ba2
