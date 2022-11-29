@@ -1,31 +1,39 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nvidia-x11: remove unused binding
-Date: Tue, 29 Nov 2022 06:56:57 +0000
-Message-ID: <203564.patch.c95d486e4265@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.nvidia_x11_production: 515.86.01 -> 525.60.11
+Date: Tue, 29 Nov 2022 06:56:58 +0000
+Message-ID: <203564.patch.750165051faa@nixpkgs.nixlore.dev>
 In-Reply-To: <203564@nixpkgs.nixlore.dev>
 References: <203564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203564/commits/c95d486e4265064e1d6fc5381ac2d69cace4e95c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203564/commits/750165051faa47faeca536059348733d6176cd85
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 19ddbf47bc92..cfacc9903d79 100644
+index cfacc9903d79..692705281569 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -13,8 +13,6 @@ let
-   kernel = callPackage # a hacky way of extracting parameters from callPackage
-     ({ kernel, libsOnly ? false }: if libsOnly then { } else kernel) { };
+@@ -25,11 +25,11 @@ rec {
+   stable = if stdenv.hostPlatform.system == "i686-linux" then legacy_390 else latest;
  
--  kernelModVersion = lib.versions.majorMinor kernel.modDirVersion;
--
-   selectHighestVersion = a: b: if lib.versionOlder a.version b.version
-     then b
-     else a;
+   production = generic {
+-    version = "515.86.01";
+-    sha256_64bit = "sha256-FBd34covEel9jTMmAhPxvjJ+tzkiriL03atAS7LvRmQ=";
+-    openSha256 = "sha256-9QVq6eN+usbzMb0hYvAFPlyr6MDYHvgWPz2orm+5QFc=";
+-    settingsSha256 = "sha256-I8CE4EywZrsqzEy7plEG3bNfzTiT+vZJ1sqEQBrtLUQ=";
+-    persistencedSha256 = "sha256-vjn315k7i16U1NjY3EB0pw6sLddEcnKaT9CrHOCY268=";
++    version = "525.60.11";
++    sha256_64bit = "sha256-gW7mwuCBPMw9SnlY9x/EmjfGDv4dUdYUbBznJAOYPV0=";
++    openSha256 = "sha256-33ATZuYu+SOOxM6UKXp6J+f1+zbmHvaK4v13X3UZTTM=";
++    settingsSha256 = "sha256-gA1x6oEpnkr/OPP4eR1L5gC5srvEKtDrSpnv2QEaEpE=";
++    persistencedSha256 = "sha256-AFMy3agoJ6yVsGgUvTfOzHlz30iApBpAReckq9iS7AA=";
+   };
+ 
+   latest = selectHighestVersion production (generic {
