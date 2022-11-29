@@ -1,18 +1,18 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vimPlugins: bufferize-vim (init at 2022-06-25), vim-openscad (init at 2022-07-26)
-Date: Tue, 29 Nov 2022 00:25:14 +0000
-Message-ID: <203537.c1329916540@nixpkgs.nixlore.dev>
+Date: Tue, 29 Nov 2022 00:27:40 +0000
+Message-ID: <203537.c1329918174@nixpkgs.nixlore.dev>
 In-Reply-To: <203537@nixpkgs.nixlore.dev>
 References: <203537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203537#issuecomment-1329916540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203537#issuecomment-1329918174
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 203537` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 203537` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 
