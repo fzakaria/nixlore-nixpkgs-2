@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] python310Packages.cleo: fix CVE-2022-42966
-Date: Tue, 29 Nov 2022 00:40:50 +0000
-Message-ID: <203477.c1329927065@nixpkgs.nixlore.dev>
-In-Reply-To: <203477@nixpkgs.nixlore.dev>
-References: <203477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.11] pari: 2.13.4 -> 2.15.1
+Date: Tue, 29 Nov 2022 00:41:32 +0000
+Message-ID: <203536.merged.1669682492@nixpkgs.nixlore.dev>
+In-Reply-To: <203536@nixpkgs.nixlore.dev>
+References: <203536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203477#issuecomment-1329927065
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203536
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` reveals no new failures, aarch64-linux
+Merged into release-22.11 as a3af0a0e681199d917137a874115ec0bf5496298.
