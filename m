@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.nbclient: 0.6.8 -> 0.8.0
-Date: Tue, 29 Nov 2022 22:54:43 +0000
-Message-ID: <203626.c1331422422@nixpkgs.nixlore.dev>
-In-Reply-To: <203626@nixpkgs.nixlore.dev>
-References: <203626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openrgb: fix linking in release notes
+Date: Tue, 29 Nov 2022 23:20:58 +0000
+Message-ID: <203667.merged.1669764058@nixpkgs.nixlore.dev>
+In-Reply-To: <203667@nixpkgs.nixlore.dev>
+References: <203667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203626#issuecomment-1331422422
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203667
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python39Packages.nbclient.tests
-
-Fails for me.
+Merged into master as f0f44a30c48b43877fe4a911aa691d70c2a9b478.
