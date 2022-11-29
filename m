@@ -1,15 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanboard: 1.2.24 -> 1.2.25
-Date: Tue, 29 Nov 2022 11:27:09 +0000
-Message-ID: <201284.merged.1669721229@nixpkgs.nixlore.dev>
-In-Reply-To: <201284@nixpkgs.nixlore.dev>
-References: <201284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/strings.nix: add meson-related utilities
+Date: Tue, 29 Nov 2022 11:38:44 +0000
+Message-ID: <201413.rc1034641294@nixpkgs.nixlore.dev>
+In-Reply-To: <201413.patch.762f0a599e0e@nixpkgs.nixlore.dev>
+References: <201413@nixpkgs.nixlore.dev> <201413.patch.762f0a599e0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201284
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201413#discussion_r1034641294
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46eabb1198af88c73036edecdf6950c19be33308.
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -661,6 +661,61 @@ rec {
+> [...]
+> +
+> +    Type: mesonBool :: string -> bool -> string
+> +
+> +     @param condition The condition to be made true or false
+> +     @param flag The controlling flag of the condition
+> +
+> +     Example:
+> +       mesonBool hardened true
+
+This `hardened` should be `"hardened"`
