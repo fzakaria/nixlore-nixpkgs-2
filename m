@@ -1,25 +1,17 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gradience: init at 0.4.1
-Date: Tue, 29 Nov 2022 01:50:37 +0000
-Message-ID: <189542.c1329970248@nixpkgs.nixlore.dev>
+Date: Tue, 29 Nov 2022 06:05:05 +0000
+Message-ID: <189542.c1330130401@nixpkgs.nixlore.dev>
 In-Reply-To: <189542@nixpkgs.nixlore.dev>
 References: <189542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189542#issuecomment-1329970248
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189542#issuecomment-1330130401
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package is building for me, but running fails.
-```
-Traceback (most recent call last):
-  File "/nix/store/s9irp4sl0jw8plhf2x1x276qzhhnh7wj-gradience-0.3.2/lib/python3.10/site-packages/gradience/main.py", line 101, in do_activate
-    self.win = GradienceMainWindow(
-  File "/nix/store/s9irp4sl0jw8plhf2x1x276qzhhnh7wj-gradience-0.3.2/lib/python3.10/site-packages/gradience/ui/window.py", line 72, in __init__
-    self.get_default_wallpaper()
-  File "/nix/store/s9irp4sl0jw8plhf2x1x276qzhhnh7wj-gradience-0.3.2/lib/python3.10/site-packages/gradience/ui/window.py", line 90, in get_default_wallpaper
-    self.monet_file_chooser_button.set_label(image_basename)
-TypeError: Argument 1 does not allow None as a value
-```
+I haven't encountered an error when running. Just to be sure, I rebuilt the package and still didn't encountered one. Just to be **extra** sure, I also rebased it to master and still no error.
+
+Judging from the traceback, I'm guessing you don't have a background wallpaper set? (I don't know if that's possible with GNOME.) The [`get_default_wallpaper`](https://github.com/GradienceTeam/Gradience/blob/866398fe8408a6c62c0081b176162f433c999756/gradience/ui/window.py#L74-L94) function seems to be where the main source of that error.
