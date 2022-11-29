@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docker: add overrides options back
-Date: Mon, 28 Nov 2022 23:53:21 +0000
-Message-ID: <202437.rc1034166815@nixpkgs.nixlore.dev>
-In-Reply-To: <202437.rc1033953455@nixpkgs.nixlore.dev>
-References: <202437@nixpkgs.nixlore.dev> <202437.rc1033953455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enpass: 6.6.1.809 -> 6.8.5.1173
+Date: Tue, 29 Nov 2022 00:05:48 +0000
+Message-ID: <202274.merged.1669680348@nixpkgs.nixlore.dev>
+In-Reply-To: <202274@nixpkgs.nixlore.dev>
+References: <202274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202437#discussion_r1034166815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202274
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -13,11 +11,14 @@ rec {
-> [...]
-> -      , nixosTests
-> +      , sqlite, iproute2, docker-buildx, docker-compose
-> +      , iptables, e2fsprogs, xz, util-linux, xfsprogs, git
-> +      , procps, rootlesskit, slirp4netns, fuse-overlayfs, nixosTests
->        , clientOnly ? !stdenv.isLinux, symlinkJoin
-> +      , withSystemd ? true, systemd
-> +      , withBtrfs ? true, btrfs-progs
-> +      , withLvm ? true, lvm2
-
-#203535
+Merged into master as 2cc2b13cace2c6bdaa2f52e393b3722384670cd6.
