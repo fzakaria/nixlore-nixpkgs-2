@@ -1,62 +1,43 @@
-From: "Anund" <anundm@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] filelight: fmt with nixpkgs-fmt
-Date: Tue, 29 Nov 2022 08:49:17 +0000
-Message-ID: <203572.patch.f89db94a585f@nixpkgs.nixlore.dev>
-In-Reply-To: <203572@nixpkgs.nixlore.dev>
-References: <203572@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_tightvnc:_use_xorg.*_packages_directly_instead_of_x?= =?utf-8?q?libsWrapper_indire=E2=80=A6?=
+Date: Tue, 29 Nov 2022 08:50:27 +0000
+Message-ID: <203573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203572/commits/f89db94a585fabda952cb3753d6c97a414853068
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203573
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f19d19557f54ebb65957963ba654fe5098878d64)
----
- pkgs/applications/kde/filelight.nix | 28 +++++++++++++++++++++++-----
- 1 file changed, 23 insertions(+), 5 deletions(-)
+…ction
 
-diff --git a/pkgs/applications/kde/filelight.nix b/pkgs/applications/kde/filelight.nix
-index 239432a54d38..2a6e349f2f23 100644
---- a/pkgs/applications/kde/filelight.nix
-+++ b/pkgs/applications/kde/filelight.nix
-@@ -1,7 +1,17 @@
--{
--  mkDerivation, lib,
--  extra-cmake-modules, kdoctools,
--  kio, kparts, kxmlgui, qtbase, qtscript, solid, qtquickcontrols2, kdeclarative, kirigami2, kquickcharts
-+{ mkDerivation
-+, lib
-+, extra-cmake-modules
-+, kdoctools
-+, kio
-+, kparts
-+, kxmlgui
-+, qtbase
-+, qtscript
-+, solid
-+, qtquickcontrols2
-+, kdeclarative
-+, kirigami2
-+, kquickcharts
- }:
- 
- mkDerivation {
-@@ -15,7 +25,15 @@ mkDerivation {
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
--    kio kparts kxmlgui qtscript solid qtquickcontrols2 kdeclarative kirigami2 kquickcharts
-+    kio
-+    kparts
-+    kxmlgui
-+    qtscript
-+    solid
-+    qtquickcontrols2
-+    kdeclarative
-+    kirigami2
-+    kquickcharts
-   ];
-   outputs = [ "out" "dev" ];
- }
+Validated as no change in `out` output with `diffoscope`.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203573
+base-commit: 2a2f3246bfee8aacdeb9535ad7ca1e9d52a509e5
