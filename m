@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd: Check if `lxcfs` is enabled before adding it as service dependency
-Date: Tue, 29 Nov 2022 06:45:25 +0000
-Message-ID: <203484.merged.1669704325@nixpkgs.nixlore.dev>
-In-Reply-To: <203484@nixpkgs.nixlore.dev>
-References: <203484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.5.5 -> 3.5.6
+Date: Tue, 29 Nov 2022 06:46:18 +0000
+Message-ID: <203466.merged.1669704378@nixpkgs.nixlore.dev>
+In-Reply-To: <203466@nixpkgs.nixlore.dev>
+References: <203466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203466
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22c4865309cda8df340f81d24e9e7750f37fb61c.
+Merged into master as 1bab0e366bf3baab3765cd992672c5263bdf1bc3.
