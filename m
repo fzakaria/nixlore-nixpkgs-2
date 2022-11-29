@@ -1,13 +1,13 @@
-From: "YisuiDenghua" <YisuiDenghua@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hmcl-bin: init at 3.5.3.227
-Date: Tue, 29 Nov 2022 15:40:48 +0000
-Message-ID: <193920.rc1034922682@nixpkgs.nixlore.dev>
+Date: Tue, 29 Nov 2022 15:47:31 +0000
+Message-ID: <193920.rc1034931151@nixpkgs.nixlore.dev>
 In-Reply-To: <193920.rc1013501506@nixpkgs.nixlore.dev>
 References: <193920@nixpkgs.nixlore.dev> <193920.rc1013501506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193920#discussion_r1034922682
-X-GitHub-Login: YisuiDenghua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193920#discussion_r1034931151
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [ glib ];
 > +  nativeBuildInputs = [ jdk wrapGAppsHook makeWrapper file copyDesktopItems ];
 
-Sorry, but the build failed after I removed jdk.
+Then that was to much. I was just guessing.
