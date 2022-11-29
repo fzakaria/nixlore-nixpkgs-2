@@ -1,12 +1,12 @@
 From: "Philippe Schaaf" <philippe.schaaf@secunet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] rm code comment
-Date: Tue, 29 Nov 2022 12:49:12 +0000
-Message-ID: <203592.patch.c3c12777b155@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] add comment for patch
+Date: Tue, 29 Nov 2022 12:49:13 +0000
+Message-ID: <203592.patch.fee569558b24@nixpkgs.nixlore.dev>
 In-Reply-To: <203592@nixpkgs.nixlore.dev>
 References: <203592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203592/commits/c3c12777b155337effeaa40832fccdbad690b956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203592/commits/fee569558b24d20b99c5c6c72a039f4f717d448b
 X-GitHub-Login: snpschaaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Philippe Schaaf <philippe.schaaf@secunet.com>
 ---
- pkgs/development/python-modules/mkdocs-material/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/mkdocs/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mkdocs-material/default.nix b/pkgs/development/python-modules/mkdocs-material/default.nix
-index 37d1c52050fc..b6796a88dc3d 100644
---- a/pkgs/development/python-modules/mkdocs-material/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-material/default.nix
-@@ -22,7 +22,6 @@ in
- buildPythonPackage {
-   inherit pname version;
-   format = "pyproject";
--  # format = "setuptools";
+diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
+index f33551e6ba3b..fd627ca7baab 100644
+--- a/pkgs/development/python-modules/mkdocs/default.nix
++++ b/pkgs/development/python-modules/mkdocs/default.nix
+@@ -41,6 +41,12 @@ buildPythonPackage rec {
+     setuptools
+   ];
  
-   disabled = pythonOlder "3.7";
++  # upstream mkdocs could currently not update
++  # it's markdown dependency (breaking changes in minor version update).
++  # see: https://github.com/mkdocs/mkdocs/pull/3052
++  #
++  # Once mkdocs allows the version provided by nixpkgs this patch can be
++  # removed.
+   patches = [ ./mkdocs-markdown-bump.patch ];
  
+   propagatedBuildInputs = [
