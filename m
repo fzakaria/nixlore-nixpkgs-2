@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeInitrdNG: malformed squashfs images when filesize exceeds 2GB
-Date: Tue, 29 Nov 2022 13:24:09 +0000
-Message-ID: <203593.c1330648742@nixpkgs.nixlore.dev>
-In-Reply-To: <203593@nixpkgs.nixlore.dev>
-References: <203593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lxd: disable systemd-oomd to avoid degraded system state
+Date: Tue, 29 Nov 2022 13:24:28 +0000
+Message-ID: <203591.c1330649139@nixpkgs.nixlore.dev>
+In-Reply-To: <203591@nixpkgs.nixlore.dev>
+References: <203591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203593#issuecomment-1330648742
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203591#issuecomment-1330649139
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should at least look into this and maybe fix our cpio build to make it work.
+Superseded by https://github.com/NixOS/nixpkgs/pull/203596.
