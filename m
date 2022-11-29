@@ -1,40 +1,41 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bundlerUpdateScript: use Nix 2.3
-Date: Tue, 29 Nov 2022 22:27:11 +0000
-Message-ID: <203680.patch.38ffd641e0da@nixpkgs.nixlore.dev>
-In-Reply-To: <203680@nixpkgs.nixlore.dev>
-References: <203680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chromiumBeta: 108.0.5359.48 -> 108.0.5359.71
+Date: Tue, 29 Nov 2022 22:31:19 +0000
+Message-ID: <203681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203680/commits/38ffd641e0da8f37b82858ebd7cd679fa4716b66
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203681
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The script assumes that nix(1) can be used without any flags which
-is no longer the case. We can easily use Nix 2.3 as a workaround
-until someone else musters the willpower to adjust this script for
-Nix 2.11.
----
- .../ruby-modules/bundler-update-script/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/ruby-modules/bundler-update-script/default.nix b/pkgs/development/ruby-modules/bundler-update-script/default.nix
-index 50d0364aa067..cf4942f6e58c 100644
---- a/pkgs/development/ruby-modules/bundler-update-script/default.nix
-+++ b/pkgs/development/ruby-modules/bundler-update-script/default.nix
-@@ -1,11 +1,11 @@
--{ runtimeShell, lib, writeScript, bundix, bundler, bundler-audit, coreutils, git, nix }:
-+{ runtimeShell, lib, writeScript, bundix, bundler, bundler-audit, coreutils, git, nix_2_3 }:
- 
- attrPath:
- 
- let
-   updateScript = writeScript "bundler-update-script" ''
-     #!${runtimeShell}
--    PATH=${lib.makeBinPath [ bundler bundler-audit bundix coreutils git nix ]}
-+    PATH=${lib.makeBinPath [ bundler bundler-audit bundix coreutils git nix_2_3 ]}
-     set -o errexit
-     set -o nounset
-     set -o pipefail
+-> Squash and merge
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203681
+base-commit: 250c00dbc9fd64428c1bb2c85c2f3374f986f102
