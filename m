@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stratisd: 3.4.0 -> 3.4.1
-Date: Tue, 29 Nov 2022 16:29:42 +0000
-Message-ID: <203613.merged.1669739382@nixpkgs.nixlore.dev>
-In-Reply-To: <203613@nixpkgs.nixlore.dev>
-References: <203613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.trustme: Fix tests on aarch64
+Date: Tue, 29 Nov 2022 16:29:43 +0000
+Message-ID: <203584.merged.1669739383@nixpkgs.nixlore.dev>
+In-Reply-To: <203584@nixpkgs.nixlore.dev>
+References: <203584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203613
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203584
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c394764e7464fefa9a0d743f51a0a6cc2e6c4f9.
+Merged into staging-next as 56607bc47475eebbb42c9ade7aa91f8b5d8e45ee.
