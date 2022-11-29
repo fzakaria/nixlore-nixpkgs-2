@@ -1,37 +1,40 @@
-From: "Colin Arnott" <colin@urandom.co.uk>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/47] wordpressPackages.plugins.wp-statistics: 13.2.10 -> 13.2.11
-Date: Tue, 29 Nov 2022 20:44:28 +0000
-Message-ID: <203659.patch.81ba6e9905a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/47] passExtensions.pass-checkup: 0.2.1 -> 0.2.2
+Date: Tue, 29 Nov 2022 20:44:29 +0000
+Message-ID: <203659.patch.d0cbd3214ab7@nixpkgs.nixlore.dev>
 In-Reply-To: <203659@nixpkgs.nixlore.dev>
 References: <203659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/81ba6e9905a9a7aae003f0f06b44fb63b0a2bcba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659/commits/d0cbd3214ab719a73e8a80edc59f4bba5f046456
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/wordpress/packages/plugins.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/security/pass/extensions/checkup.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
-index 6662a861d1ab..aea032d3c435 100644
---- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
-+++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
-@@ -150,10 +150,10 @@
-     "version": "3.7.0"
-   },
-   "wp-statistics": {
--    "path": "wp-statistics/tags/13.2.10",
--    "rev": "2838980",
--    "sha256": "02wg8y4zfx0h87k38dy21gfys1g99r4dswwv6g308vflcml68ma1",
--    "version": "13.2.10"
-+    "path": "wp-statistics/tags/13.2.11",
-+    "rev": "2841966",
-+    "sha256": "0bdg63q9wq82rpj7lxiwsvbpxa03r2v1pngs2pxifd4632b7ikni",
-+    "version": "13.2.11"
-   },
-   "wp-user-avatars": {
-     "path": "wp-user-avatars/trunk",
+diff --git a/pkgs/tools/security/pass/extensions/checkup.nix b/pkgs/tools/security/pass/extensions/checkup.nix
+index 5ae846d4a4b3..b1cff6a20724 100644
+--- a/pkgs/tools/security/pass/extensions/checkup.nix
++++ b/pkgs/tools/security/pass/extensions/checkup.nix
+@@ -3,7 +3,7 @@
+ 
+ let
+   pname = "pass-checkup";
+-  version = "0.2.1";
++  version = "0.2.2";
+ in stdenv.mkDerivation {
+   inherit pname version;
+ 
+@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
+     owner = "etu";
+     repo = pname;
+     rev = version;
+-    sha256 = "18b6rx59r7g0hvqs2affvw0g0jyifyzhanwgz2q2b8nhjgqgnar2";
++    sha256 = "1p65yxr00k35g4bnagszp8i03pmhnrcmipgrdsawps2ba8faqp6r";
+   };
+ 
+   nativeBuildInputs = [ shellcheck ];
