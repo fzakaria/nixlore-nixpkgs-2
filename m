@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomhoule" <tomhoule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-unwrapped: build with meson
-Date: Tue, 29 Nov 2022 16:38:49 +0000
-Message-ID: <201379.c1330933645@nixpkgs.nixlore.dev>
-In-Reply-To: <201379@nixpkgs.nixlore.dev>
-References: <201379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.prisma: 4.6.0 -> 4.6.1
+Date: Tue, 29 Nov 2022 17:02:23 +0000
+Message-ID: <201285.rc1035026266@nixpkgs.nixlore.dev>
+In-Reply-To: <201285.rc1027179957@nixpkgs.nixlore.dev>
+References: <201285@nixpkgs.nixlore.dev> <201285.rc1027179957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201379#issuecomment-1330933645
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201285#discussion_r1035026266
+X-GitHub-Login: tomhoule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pulled, squashed, edited message and Co-Author, try to test but I need a real X11 for that and force pushed.
+> diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
+> @@ -13,7 +13,7 @@
+>  # function correctly.
+>  rustPlatform.buildRustPackage rec {
+>    pname = "prisma-engines";
+> -  version = "4.6.0";
+> +  version = "4.6.1";
+>  
+>    src = fetchFromGitHub {
+
+Hmm that's interesting and confusing :/ 4.7.0 was just released today, let's explore that hash issue there.
