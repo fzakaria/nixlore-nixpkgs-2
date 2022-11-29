@@ -1,12 +1,12 @@
 From: "Philippe Schaaf" <philippe.schaaf@secunet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.mkdocs-material-extensions: 1.0.3 -> 1.1.1
-Date: Tue, 29 Nov 2022 12:49:09 +0000
-Message-ID: <203592.patch.ea4c6ba64eb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.mkdocs-material: 8.4.3 -> 8.5.10
+Date: Tue, 29 Nov 2022 12:49:10 +0000
+Message-ID: <203592.patch.d3f0aa1b0a80@nixpkgs.nixlore.dev>
 In-Reply-To: <203592@nixpkgs.nixlore.dev>
 References: <203592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203592/commits/ea4c6ba64eb17456c14f1bca707726b6745102e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203592/commits/d3f0aa1b0a807d267313d3b9422f499230b22da0
 X-GitHub-Login: snpschaaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Philippe Schaaf <philippe.schaaf@secunet.com>
 ---
- .../mkdocs-material-extensions.nix            | 20 ++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ .../mkdocs-material/default.nix               | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mkdocs-material/mkdocs-material-extensions.nix b/pkgs/development/python-modules/mkdocs-material/mkdocs-material-extensions.nix
-index 2d03c8fa8c5d..494de43e9b8c 100644
---- a/pkgs/development/python-modules/mkdocs-material/mkdocs-material-extensions.nix
-+++ b/pkgs/development/python-modules/mkdocs-material/mkdocs-material-extensions.nix
-@@ -1,17 +1,27 @@
--{ lib, fetchFromGitHub, buildPythonPackage }:
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/mkdocs-material/default.nix b/pkgs/development/python-modules/mkdocs-material/default.nix
+index d82c1a654362..f668d33a0a10 100644
+--- a/pkgs/development/python-modules/mkdocs-material/default.nix
++++ b/pkgs/development/python-modules/mkdocs-material/default.nix
+@@ -2,6 +2,9 @@
+ , callPackage
+ , buildPythonPackage
+ , fetchFromGitHub
 +, hatchling
-+}:
++, hatch-nodejs-version
++, hatch-requirements-txt
+ , jinja2
+ , markdown
+ , mkdocs
+@@ -9,12 +12,17 @@
+ , pygments
+ , pymdown-extensions
+ , pythonOlder
++, requests
+ }:
  
 -buildPythonPackage rec {
 +let 
-   pname = "mkdocs-material-extensions";
--  version = "1.0.3";
-+  version = "1.1.1";
-+in 
+   pname = "mkdocs-material";
+-  version = "8.4.3";
+-  format = "setuptools";
++  version = "8.5.10";
++in
 +buildPythonPackage {
 +  inherit pname version;
 +  format = "pyproject";
++  # format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "facelessuser";
+   disabled = pythonOlder "3.7";
+ 
+@@ -22,9 +30,15 @@ buildPythonPackage rec {
+     owner = "squidfunk";
      repo = pname;
-     rev = version;
--    sha256 = "1mvc13lz16apnli2qcqf0dvlm8mshy47jmz2vp72lja6x8jfq2p3";
-+    sha256 = "sha256-FHI6WEQRd/Ff6pmU13f8f0zPSeFhhbmDdk4/0rdIl4I=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ntArFD/wnoFC2vMS9WjiFP5/I1XklgSPGKGxFXxdNxs=";
++    hash = "sha256-2F82yHUBeFNibViWrqkirMaaE24p87Sf2AFRC/41R1s=";
    };
  
--  doCheck = false; # Circular dependency
 +  nativeBuildInputs = [
 +    hatchling
++    hatch-nodejs-version
++    hatch-requirements-txt
 +  ];
++
+   propagatedBuildInputs = [
+     jinja2
+     markdown
+@@ -32,6 +46,7 @@ buildPythonPackage rec {
+     mkdocs-material-extensions
+     pygments
+     pymdown-extensions
++    requests
+   ];
  
-   pythonImportsCheck = [ "materialx" ];
- 
+   # No tests for python
