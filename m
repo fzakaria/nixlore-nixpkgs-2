@@ -1,15 +1,27 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d2-lang: init at 0.0.13
-Date: Tue, 29 Nov 2022 17:34:09 +0000
-Message-ID: <203061.c1331026165@nixpkgs.nixlore.dev>
-In-Reply-To: <203061@nixpkgs.nixlore.dev>
-References: <203061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.kaldi-active-grammar: fix build
+Date: Tue, 29 Nov 2022 18:02:10 +0000
+Message-ID: <203485.rc1035091425@nixpkgs.nixlore.dev>
+In-Reply-To: <203485.rc1034006837@nixpkgs.nixlore.dev>
+References: <203485@nixpkgs.nixlore.dev> <203485.rc1034006837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203061#issuecomment-1331026165
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203485#discussion_r1035091425
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to be a duplicate of https://github.com/NixOS/nixpkgs/pull/202355
+> diff --git a/pkgs/development/python-modules/kaldi-active-grammar/fork.nix b/pkgs/development/python-modules/kaldi-active-grammar/fork.nix
+> @@ -13,15 +13,33 @@
+> [...]
+>      };
+>      buildInputs = [ zlib ];
+> -  }); in
+> +  });
+> +
+> +  # commit f07a0615ea82351bbddc0799364774cb350ff759 "openblas: 0.3.20 -> 0.3.21"
+> +  # ... breaks header compatibility with the outdated kaldi-active-grammar tree.
+> +  old-openblas = openblas.overrideAttrs (prev: rec {
+
+The openfst one isn't new and I think it's much less likely to produce a collision - numpy is everywhere on the other hand.
