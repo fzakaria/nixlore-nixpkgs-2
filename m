@@ -1,25 +1,25 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: 2.1.2 -> 2.2.0
-Date: Tue, 29 Nov 2022 06:03:33 +0000
-Message-ID: <203547.c1330129051@nixpkgs.nixlore.dev>
-In-Reply-To: <203547@nixpkgs.nixlore.dev>
-References: <203547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: fix build on aarch64-linux
+Date: Tue, 29 Nov 2022 06:04:53 +0000
+Message-ID: <203267.rc1034332563@nixpkgs.nixlore.dev>
+In-Reply-To: <203267.patch.8a9251cf5c82@nixpkgs.nixlore.dev>
+References: <203267@nixpkgs.nixlore.dev> <203267.patch.8a9251cf5c82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203547#issuecomment-1330129051
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203267#discussion_r1034332563
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm assuming that v2.1.2 compiles alright on aarch64-linux?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36275,6 +36275,8 @@ with pkgs;
+>    root = callPackage ../applications/science/misc/root {
+>      python = python3;
+>      inherit (darwin.apple_sdk.frameworks) Cocoa CoreSymbolication OpenGL;
+> +    # https://github.com/NixOS/nixpkgs/issues/201254
+> +    stdenv = if (stdenv.isLinux && stdenv.isAarch64) then gcc11Stdenv else stdenv;
 
-My assumption is that it doesn't. I can test this too
-
-EDIT: I did test building the current version (tip of current nixpkgs, so v2.1.2) on aarch64-linux, failed with the same error:
-
+```suggestion
+    stdenv = if stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU then gcc11Stdenv else stdenv;
 ```
-arch.mk:10: *** Could not determine CPU architecture of aarch64-unknown-linux-gnu. Try hacking around in arch.mk. Stop.
-```
-
-I'm expecting the build of VCV of simply not supporting aarch64.
