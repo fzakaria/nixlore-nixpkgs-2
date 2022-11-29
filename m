@@ -1,19 +1,38 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix-daemon: allow registry paths to be... paths
-Date: Tue, 29 Nov 2022 13:18:34 +0000
-Message-ID: <203595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix-daemon: allow registry paths to be... paths
+Date: Tue, 29 Nov 2022 13:18:35 +0000
+Message-ID: <203595.patch.bcb5f0decca1@nixpkgs.nixlore.dev>
+In-Reply-To: <203595@nixpkgs.nixlore.dev>
+References: <203595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203595/commits/bcb5f0decca13c2bd666ee0a2b306b162117bd71
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently paths are handled by [`types.package`](https://github.com/NixOS/nixpkgs/blob/343ea4052c014657981f19b267e16122de4264e6/lib/types.nix#L457-L473), whose semantics are a bit of a mess. In particular, it converts path values to derivations using `toDerivation`, which will lead to problems when flake `outPath`s become paths in https://github.com/NixOS/nix/pull/6530.
+Currently paths are handled by `types.package`, whose semantics are a
+bit of a mess. In particular, it converts path values to derivations
+using `toDerivation`, which will lead to problems when flake `outPath`s
+become paths in https://github.com/NixOS/nix/pull/6530.
 
-This change makes the "incompatible changes" section in the above PR obsolete: `nix.registry.nixpkgs.flake = nixpkgs;` works as expected (the flake is copied to the store).
-
+This change makes the "incompatible changes" section in the above PR
+obsolete: `nix.registry.nixpkgs.flake = nixpkgs;` works as expected (the
+flake is copied to the store).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203595
-base-commit: 343ea4052c014657981f19b267e16122de4264e6
+ nixos/modules/services/misc/nix-daemon.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 26e7cbfca733..8eb1ed53d0c7 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -414,6 +414,7 @@ in
+               str
+               int
+               bool
++              path
+               package
+             ]);
+           in
