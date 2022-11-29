@@ -1,41 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weston: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Tue, 29 Nov 2022 09:13:06 +0000
-Message-ID: <203576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weston: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Tue, 29 Nov 2022 09:13:07 +0000
+Message-ID: <203576.patch.affff597fd35@nixpkgs.nixlore.dev>
+In-Reply-To: <203576@nixpkgs.nixlore.dev>
+References: <203576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203576/commits/affff597fd3564ae5457492dcd0435e30f63c941
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Validated as no change in `out` output with `diffoscope`.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203576
-base-commit: 10f32aad0c94019aafd1a6f4d452af4b7809c219
+ pkgs/applications/window-managers/weston/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+index 177e185d8273..fb57c0a73c2a 100644
+--- a/pkgs/applications/window-managers/weston/default.nix
++++ b/pkgs/applications/window-managers/weston/default.nix
+@@ -2,7 +2,7 @@
+ , meson, ninja, pkg-config, python3, wayland-scanner
+ , cairo, colord, dbus, lcms2, libGL, libXcursor, libdrm, libevdev, libinput
+ , libjpeg, seatd, libxcb, libxkbcommon, mesa, mtdev, pam, udev, wayland
+-, wayland-protocols, xlibsWrapper
++, wayland-protocols
+ , pipewire ? null, pango ? null, libunwind ? null, freerdp ? null, vaapi ? null
+ , libva ? null, libwebp ? null, xwayland ? null
+ # beware of null defaults, as the parameters *are* supplied by callPackage by default
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     cairo colord dbus freerdp lcms2 libGL libXcursor libdrm libevdev libinput
+     libjpeg seatd libunwind libva libwebp libxcb libxkbcommon mesa mtdev pam
+-    pango pipewire udev vaapi wayland wayland-protocols xlibsWrapper
++    pango pipewire udev vaapi wayland wayland-protocols
+   ];
+ 
+   mesonFlags= [
