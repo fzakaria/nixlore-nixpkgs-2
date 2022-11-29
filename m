@@ -1,23 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Tue, 29 Nov 2022 00:18:34 +0000
-Message-ID: <202015.rc1034178529@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1034120622@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1034120622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steamos-devkit: init at 0.20221101
+Date: Tue, 29 Nov 2022 00:22:09 +0000
+Message-ID: <201671.rc1034180166@nixpkgs.nixlore.dev>
+In-Reply-To: <201671.patch.c4e46d958cff@nixpkgs.nixlore.dev>
+References: <201671@nixpkgs.nixlore.dev> <201671.patch.c4e46d958cff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1034178529
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201671#discussion_r1034180166
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-> @@ -90,7 +98,9 @@ let
->        qt3d = callPackage ./modules/qt3d.nix { };
->        qt5compat = callPackage ./modules/qt5compat.nix { };
->        qtcharts = callPackage ./modules/qtcharts.nix { };
-> -      qtconnectivity = callPackage ./modules/qtconnectivity.nix { };
-> +      qtconnectivity = callPackage ./modules/qtconnectivity.nix {
+> diff --git a/pkgs/development/tools/steamos-devkit/default.nix b/pkgs/development/tools/steamos-devkit/default.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +    cp -R ./devkit-utils $out/${python3.sitePackages}/devkit-utils
+> +
+> +    ln -s ${steamos-devkit-bin} $out/bin/steamos-devkit
+> +
+> +    wrapProgram $out/bin/steamos-devkit \
+> +      --set PYTHONPATH $PYTHONPATH \
+> +      --set PYTHONNOUSERSITE true
+> +  '';
 
-It actually uses the same callPackage wrapper as in qtbase.
+Why not use wrapPythonPrograms?
