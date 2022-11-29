@@ -1,43 +1,96 @@
-From: "ddelabru" <ddelabru@users.noreply.github.com>
+From: "Dominic Delabruere" <ddelabru@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] butt: init at 0.1.36
-Date: Tue, 29 Nov 2022 01:21:24 +0000
-Message-ID: <203543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] butt: init at 0.1.36
+Date: Tue, 29 Nov 2022 01:21:25 +0000
+Message-ID: <203543.patch.fbd363f6394e@nixpkgs.nixlore.dev>
+In-Reply-To: <203543@nixpkgs.nixlore.dev>
+References: <203543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203543/commits/fbd363f6394e27ad2d7951561bdbd72aa78bec7f
 X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-butt (broadcast using this tool) is a graphical source client application for Icecast. This should techincally compile for darwin as well, but I haven't tested compilation on darwin and the application author provides Mac OS binaries, so for now I've marked the platforms as Linux only.
-
-Tested by compiling on NixOS 22.05 and running the binary.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203543
-base-commit: 26f8c54eda302949b6e6f986ca3b89bada68978a
+ pkgs/applications/audio/butt/default.nix | 57 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/applications/audio/butt/default.nix
+
+diff --git a/pkgs/applications/audio/butt/default.nix b/pkgs/applications/audio/butt/default.nix
+new file mode 100644
+index 000000000000..5580976117b5
+--- /dev/null
++++ b/pkgs/applications/audio/butt/default.nix
+@@ -0,0 +1,57 @@
++{ curl
++, dbus
++, fdk_aac
++, fetchurl
++, flac
++, fltk
++, lame
++, lib
++, libopus
++, libsamplerate
++, libshout
++, pkg-config
++, portaudio
++, stdenv
++}:
++
++stdenv.mkDerivation rec {
++  pname = "butt";
++  version = "0.1.36";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/butt/${pname}-${version}.tar.gz";
++    sha256 = "1jg7662v88k432cb5dsn0hmbrn517whqw4dv113zp24q1c2kksmm";
++  };
++
++  buildInputs = [
++    curl
++    dbus
++    fdk_aac
++    flac
++    fltk
++    lame
++    libopus
++    libsamplerate
++    libshout
++    portaudio
++  ];
++  nativeBuildInputs = [ pkg-config ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Source client for icecast";
++    longDescription = ''
++      butt (broadcast using this tool) is an easy to use, multi OS streaming
++      tool. It supports ShoutCast and IceCast and runs on Linux, MacOS and
++      Windows. The main purpose of butt is to stream live audio data from your
++      computer's mic or line input to a Shoutcast or Icecast server. Recording
++      is also possible. It is NOT intended to be a server by itself or
++      automatically stream a set of audio files.
++    '';
++    homepage = "https://danielnoethen.de/butt/";
++    license = licenses.gpl2;
++    maintainers = [ maintainers.ddelabru ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a286d86b7c23..dcfd5b19f7e5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2436,6 +2436,8 @@ with pkgs;
+ 
+   bunyan-rs = callPackage ../development/tools/bunyan-rs { };
+ 
++  butt = callPackage ../applications/audio/butt { };
++
+   callaudiod = callPackage ../applications/audio/callaudiod { };
+ 
+   calls = callPackage ../applications/networking/calls { };
