@@ -1,41 +1,93 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Colin Arnott" <colin@urandom.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] olaris-server: init at 0.4.0
-Date: Wed, 30 Nov 2022 04:10:55 +0000
-Message-ID: <203710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] olaris-server: init at 0.4.0
+Date: Wed, 30 Nov 2022 04:10:56 +0000
+Message-ID: <203710.patch.370593baf8cc@nixpkgs.nixlore.dev>
+In-Reply-To: <203710@nixpkgs.nixlore.dev>
+References: <203710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203710/commits/370593baf8cc557bb2126e8bead1a7ca5b40bd9e
 X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fixes #114305
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203710
-base-commit: acbdea4b15e6895854beb293cb9f6660a243f5e9
+ pkgs/servers/olaris/default.nix | 53 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/servers/olaris/default.nix
+
+diff --git a/pkgs/servers/olaris/default.nix b/pkgs/servers/olaris/default.nix
+new file mode 100644
+index 000000000000..2561fed1dc60
+--- /dev/null
++++ b/pkgs/servers/olaris/default.nix
+@@ -0,0 +1,53 @@
++{ buildGoModule, fetchFromGitLab, fetchzip, installShellFiles, lib }:
++
++buildGoModule rec {
++  pname = "olaris-server";
++  version = "0.4.0";
++
++  src = fetchFromGitLab {
++  owner = "olaris";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-iworyQqyTabTI0NpZHTdUBGZSCaiC5Dhr69mRtsHLOs=";
++  };
++
++  preBuild = let
++    olaris-react = fetchzip {
++      url = "https://gitlab.com/api/v4/projects/olaris%2Folaris-react/jobs/artifacts/v${version}/download?job=build";
++      extension = "zip";
++      hash = "sha256-MkxBf/mGvtiOu0e79bMpd9Z/D0eOxhzPE+bKic//viM=";
++    };
++  in ''
++    # cannot build olaris-react https://github.com/NixOS/nixpkgs/issues/203708
++    cp -r ${olaris-react} react/build
++    make generate
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X gitlab.com/olaris/olaris-server/helpers.Version=${version}"
++  ];
++
++  vendorHash = "sha256-xWywDgw0LzJhPtVK0aGgT0TTanejJ39ZmGc50A3d68U=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  # integration tests require network access
++  doCheck = false;
++
++  postInstall = ''
++    installShellCompletion --cmd olaris-server \
++      --bash <($out/bin/olaris-server completion bash) \
++      --fish <($out/bin/olaris-server completion fish) \
++      --zsh <($out/bin/olaris-server completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "A media manager and transcoding server.";
++    homepage = "https://gitlab.com/olaris/olaris-server";
++    changelog = "https://gitlab.com/olaris/olaris-server/-/releases/v${version}";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ urandom ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f7a1949c7b5f..03d461503323 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24030,6 +24030,8 @@ with pkgs;
+ 
+   oauth2-proxy = callPackage ../servers/oauth2-proxy { };
+ 
++  olaris-server = callPackage ../servers/olaris {};
++
+   onlyoffice-documentserver = callPackage ../servers/onlyoffice-documentserver { };
+ 
+   outline = callPackage ../servers/web-apps/outline (lib.fix (super: {
