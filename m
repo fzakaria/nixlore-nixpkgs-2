@@ -1,12 +1,12 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: change `substituteInPlace` invocation to an aligning patch
-Date: Wed, 30 Nov 2022 19:23:22 +0000
-Message-ID: <203787.rc1036361348@nixpkgs.nixlore.dev>
-In-Reply-To: <203787.patch.8ede52a7c166@nixpkgs.nixlore.dev>
-References: <203787@nixpkgs.nixlore.dev> <203787.patch.8ede52a7c166@nixpkgs.nixlore.dev>
+Date: Wed, 30 Nov 2022 19:23:44 +0000
+Message-ID: <203787.rc1036361706@nixpkgs.nixlore.dev>
+In-Reply-To: <203787.rc1036361348@nixpkgs.nixlore.dev>
+References: <203787@nixpkgs.nixlore.dev> <203787.rc1036361348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203787#discussion_r1036361348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203787#discussion_r1036361706
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +            lib.optionals nativeComp
 > +              [
 
-```suggestion
-  patches = patches fetchpatch ++ lib.optionals nativeComp [
-```
+Don't unnecessarily make this file even taller.
