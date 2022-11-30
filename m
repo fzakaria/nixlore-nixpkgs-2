@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ck3mp3r" <ck3mp3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noto-fonts-lgc-plus: init at 20201206-phase3
-Date: Wed, 30 Nov 2022 13:46:00 +0000
-Message-ID: <201951.c1332174832@nixpkgs.nixlore.dev>
-In-Reply-To: <201951@nixpkgs.nixlore.dev>
-References: <201951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Adding ability to set image architecture when creating OCI images using DockerTools
+Date: Wed, 30 Nov 2022 14:54:38 +0000
+Message-ID: <201902.rc1036073369@nixpkgs.nixlore.dev>
+In-Reply-To: <201902.rc1027093346@nixpkgs.nixlore.dev>
+References: <201902@nixpkgs.nixlore.dev> <201902.rc1027093346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201951#issuecomment-1332174832
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201902#discussion_r1036073369
+X-GitHub-Login: ck3mp3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At best you could do a switch for plasma, which defaults to some logic based on `i18n.defaultLocale` / `i18n.supportedLocales`, and use that to decide if -uncommon should be installed. I think doing per-locale packages would be overkill.
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -513,6 +513,8 @@ rec {
+>        keepContentsDirlinks ? false
+>      , # Docker config; e.g. what command to run on the container.
+>        config ? null
+> +    , # Image architecture, defaultArch will be used if null
+> +      arch ? defaultArch
 
-i18n has nothing to do with different languages the browser could display and selecting fonts based on that does not make much sense.
+@roberth any way to expedite this?
