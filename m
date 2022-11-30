@@ -1,25 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-notes: fix link formatting
-Date: Wed, 30 Nov 2022 18:39:50 +0000
-Message-ID: <203781.c1332581794@nixpkgs.nixlore.dev>
-In-Reply-To: <203781@nixpkgs.nixlore.dev>
-References: <203781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] vimpc: Support more platforms
+Date: Wed, 30 Nov 2022 18:41:24 +0000
+Message-ID: <203786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203781#issuecomment-1332581794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203786
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-22.11`, triggered by a label in #203764.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-203781-to-release-22.11 origin/release-22.11
-cd .worktree/backport-203781-to-release-22.11
-git checkout -b backport-203781-to-release-22.11
-ancref=$(git merge-base ce698e3f0b0c6c8a08c30f07984337bf325c4bd1 29450f5d80c775d7f8b7a41b8f3e5edda5c97c18)
-git cherry-pick -x $ancref..29450f5d80c775d7f8b7a41b8f3e5edda5c97c18
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203786
+base-commit: 28e89bd29de9dd01373153385ede74cec7a3f111
