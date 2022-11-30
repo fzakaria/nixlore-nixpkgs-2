@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq-go: 4.30.4 -> 4.30.5
-Date: Wed, 30 Nov 2022 15:14:30 +0000
-Message-ID: <203755.merged.1669821270@nixpkgs.nixlore.dev>
-In-Reply-To: <203755@nixpkgs.nixlore.dev>
-References: <203755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: rename wrapper
+Date: Wed, 30 Nov 2022 15:16:16 +0000
+Message-ID: <203638.c1332329445@nixpkgs.nixlore.dev>
+In-Reply-To: <203638@nixpkgs.nixlore.dev>
+References: <203638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203755
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203638#issuecomment-1332329445
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 477e6a41967b9bce5e211535e3256c42b5f03730.
+I am not sure but I believe the reason to show that it is wrapped is to prevent bug reports going to upstream neovim when these are indeed nix issues. Would  'Neovim wrapper' suit you instead ?
