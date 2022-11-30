@@ -1,15 +1,30 @@
-From: "YisuiDenghua" <YisuiDenghua@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hmcl-bin: init at 3.5.3.227
-Date: Wed, 30 Nov 2022 02:30:21 +0000
-Message-ID: <193920.c1331567098@nixpkgs.nixlore.dev>
-In-Reply-To: <193920@nixpkgs.nixlore.dev>
-References: <193920@nixpkgs.nixlore.dev>
+Date: Wed, 30 Nov 2022 15:31:36 +0000
+Message-ID: <193920.rc1036120908@nixpkgs.nixlore.dev>
+In-Reply-To: <193920.rc993160265@nixpkgs.nixlore.dev>
+References: <193920@nixpkgs.nixlore.dev> <193920.rc993160265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193920#issuecomment-1331567098
-X-GitHub-Login: YisuiDenghua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193920#discussion_r1036120908
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just updated it to 3.5.3.227 from 3.5.3.223.
+> diff --git a/pkgs/games/hmcl-bin/default.nix b/pkgs/games/hmcl-bin/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +      wayland
+> +    ]);
+> +  in ''
+> +    runHook preInstall
+> +    mkdir -p $out/{bin,lib/hmcl-bin}
+> +    cp $src $out/lib/hmcl-bin/hmcl-bin.jar
+> +    install -Dm644 $icon $out/share/icons/hicolor/48x48/apps/hmcl.png
+> +    makeWrapper  ${jdk}/bin/java $out/bin/hmcl-bin \
+
+```suggestion
+    makeWrapper ${jdk}/bin/java $out/bin/hmcl-bin \
+```
+We are not using the gapps wrapper args anywhere?
