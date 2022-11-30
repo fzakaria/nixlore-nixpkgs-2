@@ -1,41 +1,20 @@
-From: "alaviss" <alaviss@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak can't access system fonts and icons
-Date: Fri, 25 Nov 2022 02:25:20 +0000
-Message-ID: <119433.c1326957279@nixpkgs.nixlore.dev>
-In-Reply-To: <119433@nixpkgs.nixlore.dev>
-References: <119433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Init Mobilizon
+Date: Wed, 30 Nov 2022 17:08:29 +0000
+Message-ID: <119132.c1332480156@nixpkgs.nixlore.dev>
+In-Reply-To: <119132@nixpkgs.nixlore.dev>
+References: <119132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119433#issuecomment-1326957279
-X-GitHub-Login: alaviss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#issuecomment-1332480156
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just in case it can be of use to anyone, I made a workaround for this issue using `bindfs`:
+Small update: I managed to fix a nasty build problem described in https://framagit.org/framasoft/mobilizon/-/issues/1175.
 
-```nix
-{ config, pkgs, ... }:
+Now the current blocker for 3.0.* is https://framagit.org/framasoft/mobilizon/-/issues/1169 .
 
-{
-  system.fsPackages = [ pkgs.bindfs ];
-  fileSystems = let
-    mkRoSymBind = path: {
-      device = path;
-      fsType = "fuse.bindfs";
-      options = [ "ro" "resolve-symlinks" "x-gvfs-hide" ];
-    };
-    aggregatedFonts = pkgs.buildEnv {
-      name = "system-fonts";
-      paths = config.fonts.fonts;
-      pathsToLink = [ "/share/fonts" ];
-    };
-  in {
-    # Create an FHS mount to support flatpak host icons/fonts
-    "/usr/share/icons" = mkRoSymBind (config.system.path + "/share/icons");
-    "/usr/share/fonts" = mkRoSymBind (aggregatedFonts + "/share/fonts");
-  };
-}
-```
-
-The main trick here is that `bindfs` resolves all symlink, allowing them to be accessed without letting `/nix` into the sandbox.
+I keep this branch clean, but if you want to have a look at my work in progress, you can look here:
+https://github.com/erictapen/nixpkgs/tree/init-mobilizon
