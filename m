@@ -1,12 +1,12 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/doc/rl-2211: cleanup
-Date: Wed, 30 Nov 2022 16:49:10 +0000
-Message-ID: <203391.rc1036214570@nixpkgs.nixlore.dev>
+Date: Wed, 30 Nov 2022 16:50:07 +0000
+Message-ID: <203391.rc1036215693@nixpkgs.nixlore.dev>
 In-Reply-To: <203391.patch.07fe1b987bb6@nixpkgs.nixlore.dev>
 References: <203391@nixpkgs.nixlore.dev> <203391.patch.07fe1b987bb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203391#discussion_r1036214570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203391#discussion_r1036215693
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,7 @@ Content-Transfer-Encoding: 8bit
 >  
 > -- The `fetchgit` fetcher supports sparse checkouts via the `sparseCheckout` option. This used to accept a multi-line string with directories/patterns to check out, but now requires a list of strings.
 > +- The `fetchgit` fetcher supports sparse checkouts via the `sparseCheckout` option. This used to accept a multi-line string with directories/patterns to check out, but now requires a list of strings
+>  
+>  - `openssh` was updated to version 9.1, disabling the generation of DSA keys when using `ssh-keygen -A` as they are insecure. Also, `SetEnv` directives in `ssh_config` and `sshd_config` are now first-match-wins
 
-Why remove the period? We (hopefully) are using periods at the end of every entry.
+Speaking of periods, this doesn't (seem to) have one. Do you mind making sure every entry does? (I didn't think many were missing them when I looked, FWIW.)
