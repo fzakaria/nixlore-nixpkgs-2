@@ -1,22 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.kaldi-active-grammar: fix build
-Date: Wed, 30 Nov 2022 21:42:23 +0000
-Message-ID: <203485.rc1036469670@nixpkgs.nixlore.dev>
-In-Reply-To: <203485.rc1035102241@nixpkgs.nixlore.dev>
-References: <203485@nixpkgs.nixlore.dev> <203485.rc1035102241@nixpkgs.nixlore.dev>
+Subject: Re: qtwebkit marked as insecure causes nixos-unstable to fail evaluation for dbus
+Date: Wed, 30 Nov 2022 21:53:14 +0000
+Message-ID: <203111.c1332779440@nixpkgs.nixlore.dev>
+In-Reply-To: <203111@nixpkgs.nixlore.dev>
+References: <203111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203485#discussion_r1036469670
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203111#issuecomment-1332779440
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/backports-zoneinfo/default.nix b/pkgs/development/python-modules/backports-zoneinfo/default.nix
-> @@ -69,6 +69,9 @@ buildPythonPackage rec {
->      "test_folds_from_utc"
->      # backports.zoneinfo._common.ZoneInfoNotFoundError: 'No time zone found with key Eurasia/Badzone'
->      "test_bad_keys"
-> +    # (on python38) AssertionError: datetime.timedelta(days=-1, seconds=84879) != datetime.timedelta(days=-1, seconds=84900) : 1880-07-31 00:00:00-00:25:21
-
-My point was just to only disable these packages conditionally for python<=3.8
+Fixed my case by checking for references to the package using `rg -l qtwebkit-5.212.0-alpha4 /nix/store` and then [uninstalling the only package which used it](https://gitlab.com/engmark/root/-/merge_requests/286/diffs).
