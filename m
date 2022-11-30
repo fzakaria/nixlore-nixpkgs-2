@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lxc: apply recommendations from distrobuilder
-Date: Wed, 30 Nov 2022 15:10:21 +0000
-Message-ID: <203609.rc1036093310@nixpkgs.nixlore.dev>
-In-Reply-To: <203609.rc1034886705@nixpkgs.nixlore.dev>
-References: <203609@nixpkgs.nixlore.dev> <203609.rc1034886705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: 4.30.4 -> 4.30.5
+Date: Wed, 30 Nov 2022 15:14:30 +0000
+Message-ID: <203755.merged.1669821270@nixpkgs.nixlore.dev>
+In-Reply-To: <203755@nixpkgs.nixlore.dev>
+References: <203755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203609#discussion_r1036093310
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203755
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/lxc-container.nix b/nixos/modules/virtualisation/lxc-container.nix
-> @@ -146,12 +146,31 @@ in
-> [...]
-> +          # Additional settings for privileged containers
-> +          ProtectHome=no
-> +          ProtectSystem=no
-> +          PrivateDevices=no
-> +          PrivateTmp=no
-> +          ProtectKernelLogs=no
-> +          ProtectKernelModules=no
-> +          ReadWritePaths=
-
-Sounds great :+1:
+Merged into master as 477e6a41967b9bce5e211535e3256c42b5f03730.
