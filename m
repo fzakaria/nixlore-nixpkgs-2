@@ -1,71 +1,41 @@
-From: "Gerd Flaig" <gefla@pond.sub.org>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Delete unreferenced files
-Date: Wed, 30 Nov 2022 22:12:43 +0000
-Message-ID: <203814.patch.b5366760d818@nixpkgs.nixlore.dev>
-In-Reply-To: <203814@nixpkgs.nixlore.dev>
-References: <203814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsStatic.redis: make checkPhase pass
+Date: Wed, 30 Nov 2022 22:20:08 +0000
+Message-ID: <203815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203814/commits/b5366760d818bf8a819bbb96db205d30d6f60ad3
-X-GitHub-Login: gefla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203815
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/mongodb/v3_4.nix | 16 ----------------
- pkgs/servers/nosql/mongodb/v3_6.nix | 22 ----------------------
- 2 files changed, 38 deletions(-)
- delete mode 100644 pkgs/servers/nosql/mongodb/v3_4.nix
- delete mode 100644 pkgs/servers/nosql/mongodb/v3_6.nix
+###### Description of changes
 
-diff --git a/pkgs/servers/nosql/mongodb/v3_4.nix b/pkgs/servers/nosql/mongodb/v3_4.nix
-deleted file mode 100644
-index 666a92004b44..000000000000
---- a/pkgs/servers/nosql/mongodb/v3_4.nix
-+++ /dev/null
-@@ -1,16 +0,0 @@
--{ callPackage, lib, sasl, boost, Security, CoreFoundation, cctools }:
--
--let
--  buildMongoDB = callPackage ./mongodb.nix {
--    inherit sasl;
--    inherit boost;
--    inherit Security;
--    inherit CoreFoundation;
--    inherit cctools;
--  };
--in buildMongoDB {
--  version = "3.4.24";
--  sha256 = "0j6mvgv0jnsnvgkl8505bl88kbxkba66qijlpi1la0dd5pd1imfr";
--  patches = [ ./forget-build-dependencies-3-4.patch ];
--  license = lib.licenses.agpl3;
--}
-diff --git a/pkgs/servers/nosql/mongodb/v3_6.nix b/pkgs/servers/nosql/mongodb/v3_6.nix
-deleted file mode 100644
-index 9a6379fac440..000000000000
---- a/pkgs/servers/nosql/mongodb/v3_6.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{ stdenv, callPackage, fetchpatch, lib, sasl, boost, Security, CoreFoundation, cctools }:
--
--let
--  buildMongoDB = callPackage ./mongodb.nix {
--    inherit sasl;
--    inherit boost;
--    inherit Security;
--    inherit CoreFoundation;
--    inherit cctools;
--  };
--in buildMongoDB {
--  version = "3.6.23";
--  sha256 = "sha256-EJpIerW4zcGJvHfqJ65fG8yNsLRlUnRkvYfC+jkoFJ4=";
--  patches = [ ./forget-build-dependencies.patch ]
--    ++ lib.optionals stdenv.isDarwin [
--      (fetchpatch {
--        name = "fix double link of isNamedError.";
--        url = "https://github.com/mongodb/mongo/commit/9c6751b9765d269b667324bb2efe1ca76a916d20.patch";
--        sha256 = "sha256-4mcafqhBh7039ocEI9d/gXWck51X68PqtWtz4dapwwI=";
--       })
--      ];
--}
+`getconf` is needed otherwise some tests fail.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203815
+base-commit: 8c88a47ad978a34959ddc01e25ff552756580aeb
