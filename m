@@ -1,62 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.camlzip:_1.10_=E2=86=92_1.11?=
-Date: Wed, 30 Nov 2022 11:48:25 +0000
-Message-ID: <203738.patch.206578fe3723@nixpkgs.nixlore.dev>
-In-Reply-To: <203738@nixpkgs.nixlore.dev>
-References: <203738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11_production: 515.86.01 -> 525.60.11
+Date: Wed, 30 Nov 2022 11:49:00 +0000
+Message-ID: <203564.c1332028582@nixpkgs.nixlore.dev>
+In-Reply-To: <203564@nixpkgs.nixlore.dev>
+References: <203564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203738/commits/206578fe3723968c4eb735318d59e21e82e9da3c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203564#issuecomment-1332028582
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/camlzip/default.nix         | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/camlzip/default.nix b/pkgs/development/ocaml-modules/camlzip/default.nix
-index caf3e7a63f0d..761453739e29 100644
---- a/pkgs/development/ocaml-modules/camlzip/default.nix
-+++ b/pkgs/development/ocaml-modules/camlzip/default.nix
-@@ -1,17 +1,24 @@
- {lib, stdenv, fetchurl, zlib, ocaml, findlib}:
- 
- let
--  param =
--    if lib.versionAtLeast ocaml.version "4.02"
--    then {
--      version = "1.10";
--      url = "https://github.com/xavierleroy/camlzip/archive/rel110.tar.gz";
--      sha256 = "X0YcczaQ3lFeJEiTIgjSSZ1zi32KFMtmZsP0FFpyfbI=";
-+  common = {
-       patches = [];
-       postPatchInit = ''
-         cp META-zip META-camlzip
-         echo 'directory="../zip"' >> META-camlzip
-       '';
-+  };
-+  param =
-+    if lib.versionAtLeast ocaml.version "4.07"
-+    then common // {
-+      version = "1.11";
-+      url = "https://github.com/xavierleroy/camlzip/archive/rel111.tar.gz";
-+      sha256 = "sha256-/7vF3j4cE9wOWScjdtIy0u3pGzJ1UQY9R/3bdPHV7Tc=";
-+    } else if lib.versionAtLeast ocaml.version "4.02"
-+    then common // {
-+      version = "1.10";
-+      url = "https://github.com/xavierleroy/camlzip/archive/rel110.tar.gz";
-+      sha256 = "X0YcczaQ3lFeJEiTIgjSSZ1zi32KFMtmZsP0FFpyfbI=";
-     } else {
-       version = "1.05";
-       download_id = "1037";
-@@ -25,7 +32,7 @@ let
- in
- 
- stdenv.mkDerivation {
--  pname = "camlzip";
-+  pname = "ocaml${ocaml.version}-camlzip";
-   version = param.version;
- 
-   src = fetchurl {
+Seems #203522 happened in parallel, should be close one of them?
