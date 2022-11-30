@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syft: 0.62.1 -> 0.62.2
-Date: Wed, 30 Nov 2022 02:04:05 +0000
-Message-ID: <203697.patch.ed78ff51a627@nixpkgs.nixlore.dev>
-In-Reply-To: <203697@nixpkgs.nixlore.dev>
-References: <203697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] tdlib: 1.8.7 -> 1.8.8
+Date: Wed, 30 Nov 2022 02:04:57 +0000
+Message-ID: <203688.merged.1669773897@nixpkgs.nixlore.dev>
+In-Reply-To: <203688@nixpkgs.nixlore.dev>
+References: <203688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203697/commits/ed78ff51a627dfa7a757239cfc87201a97ac0a49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203688
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/syft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/syft/default.nix b/pkgs/tools/admin/syft/default.nix
-index 8e198d1eceff..855061ef3e2d 100644
---- a/pkgs/tools/admin/syft/default.nix
-+++ b/pkgs/tools/admin/syft/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "syft";
--  version = "0.62.1";
-+  version = "0.62.2";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-mzDowDWnIxQCbCxqPun6oCqMeke4KE+kaVDH/V5TFC4=";
-+    sha256 = "sha256-n3ZkSsyaNreIohCrGYQUnRAnher1VqbV8vQKA20bnPs=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
+Merged into release-22.11 as a30e315f82b1749e46a9eca056c9d7bf2a3f88aa.
