@@ -1,19 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factorio: better mod support
-Date: Tue, 29 Nov 2022 23:08:53 +0000
-Message-ID: <198835.r1198476044@nixpkgs.nixlore.dev>
-In-Reply-To: <198835@nixpkgs.nixlore.dev>
-References: <198835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnumake: 4.3 -> 4.4
+Date: Wed, 30 Nov 2022 14:54:34 +0000
+Message-ID: <198755.merged.1669820074@nixpkgs.nixlore.dev>
+In-Reply-To: <198755@nixpkgs.nixlore.dev>
+References: <198755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198835#pullrequestreview-1198476044
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198755
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Sorry it's taken a while: I find it very difficult in the GitHub UI to find reviews that are still pending my attention.
-
-A few nits but nothing major - take a look at them and I'll merge.
+Merged into staging as 85335162c5b422d679a7a5514f3b48e0ee19210e.
