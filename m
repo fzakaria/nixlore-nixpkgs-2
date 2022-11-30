@@ -1,15 +1,21 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: enable AOT native-comp for emacs lisp
-Date: Tue, 29 Nov 2022 14:36:43 +0000
-Message-ID: <194281.closed.1669732603@nixpkgs.nixlore.dev>
-In-Reply-To: <194281@nixpkgs.nixlore.dev>
-References: <194281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/swap: fix creation on BTRFS and refactor assertions
+Date: Wed, 30 Nov 2022 00:36:03 +0000
+Message-ID: <194343.c1331496879@nixpkgs.nixlore.dev>
+In-Reply-To: <194343@nixpkgs.nixlore.dev>
+References: <194343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194281
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194343#issuecomment-1331496879
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+```
+Filename				Type		Size		Used		Priority
+/swapfile                               file		8388604		0		-2
+
+.rw------- 8.6G root 30 Nov 08:23 /swapfile
+```
+Works on my machine, Thank you.
