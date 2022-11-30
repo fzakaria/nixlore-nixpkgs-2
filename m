@@ -1,27 +1,17 @@
 From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kitty: 0.26.2 -> 0.26.5
-Date: Wed, 30 Nov 2022 08:26:26 +0000
-Message-ID: <194543.rc1035661587@nixpkgs.nixlore.dev>
-In-Reply-To: <194543.patch.71b2fdc8dcc6@nixpkgs.nixlore.dev>
-References: <194543@nixpkgs.nixlore.dev> <194543.patch.71b2fdc8dcc6@nixpkgs.nixlore.dev>
+Date: Wed, 30 Nov 2022 08:27:06 +0000
+Message-ID: <194543.c1331798204@nixpkgs.nixlore.dev>
+In-Reply-To: <194543@nixpkgs.nixlore.dev>
+References: <194543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194543#discussion_r1035661587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194543#issuecomment-1331798204
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-> @@ -28,14 +28,14 @@
-> [...]
->    format = "other";
->  
->    src = fetchFromGitHub {
->      owner = "kovidgoyal";
->      repo = "kitty";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-IqXRkKzOfqWolH/534nmM2R/69olhFOk6wbbF4ifRd0=";
-> +    rev = "refs/tags/v${version}";
+> This breaks compilation on macOS. Fixing it on aarch64-darwin should be easy because of the newer SDK but on x86_64 it's going to be difficult. I'll file an issue upstream to hopefully restore compatibility.
 
-Why this change? :thinking: @r-ryantm @ryantm
+@Luflosi has that been done? Could add a reference?
