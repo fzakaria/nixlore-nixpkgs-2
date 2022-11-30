@@ -1,78 +1,41 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nc4nix: unstable-2022-11-30 -> unstable-2022-12-07
-Date: Wed, 30 Nov 2022 10:39:19 +0000
-Message-ID: <203732.patch.90ee4765247b@nixpkgs.nixlore.dev>
-In-Reply-To: <203732@nixpkgs.nixlore.dev>
-References: <203732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.freenet: init
+Date: Wed, 30 Nov 2022 10:41:25 +0000
+Message-ID: <203733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203732/commits/90ee4765247baf177eff6d735cc83d5af3d98b31
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203733
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/nc4nix/default.nix | 33 ++++++++++++++++-------
- 1 file changed, 24 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/nc4nix/default.nix b/pkgs/development/tools/nc4nix/default.nix
-index ae91e40d5860..dcec26ab5fc3 100644
---- a/pkgs/development/tools/nc4nix/default.nix
-+++ b/pkgs/development/tools/nc4nix/default.nix
-@@ -1,22 +1,37 @@
- { lib
- , buildGoModule
--, fetchFromGitLab
-+, fetchFromGitHub
- , nix
- , makeWrapper
-+, fetchpatch
- }:
- 
- buildGoModule rec {
-   pname = "nc4nix";
--  version = "unstable-2022-11-13";
-+  version = "unstable-2022-12-07";
- 
--  src = fetchFromGitLab {
--    domain = "git.project-insanity.org";
--    owner = "onny";
-+  src = fetchFromGitHub {
-+    owner = "helsinki-systems";
-     repo = "nc4nix";
--    rev = "857e789287692e42f3fcaae039d6f323b383543b";
--    sha256 = "sha256-ekuvqTyoaYiNju4yiQLPmxaXaGD4T3Wv9A8CHY1MZOI=";
-+    rev = "c556a596b1d40ff69b71adab257ec5ae51ba4df1";
-+    sha256 = "sha256-EIPCMiVTf0ryXRMRGhepORaOlimt3/funvUdORRbVa8=";
-   };
- 
-+  patches = [
-+    # Switch hash calculation method
-+    (fetchpatch {
-+      url = "https://github.com/helsinki-systems/nc4nix/commit/88c182fbdddef148e086fa86438dcd72208efd75.patch";
-+      sha256 = "sha256-zAF0+t9wHrKhhyD0+/d58BiaavLHfxO8X5J6vNlEWx0=";
-+      name = "switch_hash_calculation_method.patch";
-+    })
-+     # Add package selection command line argument
-+    (fetchpatch {
-+      url = "https://github.com/helsinki-systems/nc4nix/pull/2/commits/449eec89538df4e92106d06046831202eb84a1db.patch";
-+      sha256 = "sha256-qAAbR1G748+2vwwfAhpe8luVEIKNGifqXqTV9QqaUFc=";
-+      name = "add_package_selection_command_line_arg.patch";
-+    })
-+  ];
-+
-   vendorSha256 = "sha256-uhINWxFny/OY7M2vV3ehFzP90J6Z8cn5IZHWOuEg91M=";
- 
-  nativeBuildInputs = [
-@@ -31,8 +46,8 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     description = "Packaging helper for Nextcloud apps";
--    homepage = "https://git.project-insanity.org/onny/nc4nix";
--    license = licenses.unfree;
-+    homepage = "https://github.com/helsinki-systems/nc4nix";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ onny ];
-     platforms = platforms.linux;
-   };
+This is supposed to test basic functionality of freenet. I want to enhance this so that two nodes connect to each other and exchange files, but for this, I need to finish the building from source of freenet, which I dont want to work on without a basic test. So lets start with this simple test for now.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203733
+base-commit: 9ea672feb9e26a2cc9407e752c0dcb0e6c8c1d02
