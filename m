@@ -1,15 +1,25 @@
-From: "avanc" <avanc@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pip broken with strict version check
-Date: Wed, 30 Nov 2022 20:56:20 +0000
-Message-ID: <198059.c1332725587@nixpkgs.nixlore.dev>
-In-Reply-To: <198059@nixpkgs.nixlore.dev>
-References: <198059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protoc-gen-twirp_typescript: updated to latest (last) version
+Date: Wed, 30 Nov 2022 21:54:39 +0000
+Message-ID: <198269.r1200065274@nixpkgs.nixlore.dev>
+In-Reply-To: <198269@nixpkgs.nixlore.dev>
+References: <198269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198059#issuecomment-1332725587
-X-GitHub-Login: avanc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198269#pullrequestreview-1200065274
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@senges Thanks for the hints. But I have to admit that I even don't know why the above expression with nix-shell calls pip at all.
+Approved.
+
+LGTM.
+
+Result of `nixpkgs-review pr 198269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- protoc-gen-twirp_typescript
+
+Reviewed-by: jojosch <jojosch@users.noreply.github.com>
