@@ -1,17 +1,27 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udp2raw: init at 20200818.0
-Date: Wed, 30 Nov 2022 16:57:37 +0000
-Message-ID: <203424.r1199699308@nixpkgs.nixlore.dev>
-In-Reply-To: <203424@nixpkgs.nixlore.dev>
-References: <203424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/doc/rl-2211: cleanup
+Date: Wed, 30 Nov 2022 17:00:23 +0000
+Message-ID: <203391.rc1036227031@nixpkgs.nixlore.dev>
+In-Reply-To: <203391.rc1036210841@nixpkgs.nixlore.dev>
+References: <203391@nixpkgs.nixlore.dev> <203391.rc1036210841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203424#pullrequestreview-1199699308
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203391#discussion_r1036227031
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -1,27 +1,53 @@
+> [...]
+> +
+> +  More context in this [issue](https://github.com/NixOS/nixpkgs/issues/135888).
+> +
+> +  Help us test the new implementation by setting `services.nscd.enableNsncd` to `true`.
+> +
+> +  We plan to use `nsncd` by default in NixOS 23.05.
+> +
+> +- Linode cloud images are now supported by importing `${modulesPath}/virtualisation/linode-image.nix` and accessing `system.build.linodeImage` on the output.
 
-Reviewed-by: muscaln <muscaln@users.noreply.github.com>
+`nixos-generate -o linode` would be an easier example: https://github.com/nix-community/nixos-generators
