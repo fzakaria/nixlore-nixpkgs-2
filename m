@@ -1,15 +1,15 @@
-From: "CnTeng" <CnTeng@users.noreply.github.com>
+From: "arulagrawal" <arulagrawal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-fhs: Cannot open links from vscode-fhs under KDE Plasma 5
-Date: Wed, 19 Oct 2022 15:17:13 +0000
-Message-ID: <145354.c1284179917@nixpkgs.nixlore.dev>
-In-Reply-To: <145354@nixpkgs.nixlore.dev>
-References: <145354@nixpkgs.nixlore.dev>
+Subject: Re: A call for Darwin maintainers
+Date: Wed, 30 Nov 2022 22:38:16 +0000
+Message-ID: <145230.c1332826808@nixpkgs.nixlore.dev>
+In-Reply-To: <145230@nixpkgs.nixlore.dev>
+References: <145230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145354#issuecomment-1284179917
-X-GitHub-Login: CnTeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/145230#issuecomment-1332826808
+X-GitHub-Login: arulagrawal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I add pkgs.xdg-utils, and then it works. I find the method form #137871
+I'm using an M1 macbook pro, would love to help out.
