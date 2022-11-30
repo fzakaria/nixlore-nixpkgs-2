@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-notes: fix link formatting
-Date: Wed, 30 Nov 2022 18:35:52 +0000
-Message-ID: <203781.c1332577912@nixpkgs.nixlore.dev>
-In-Reply-To: <203781@nixpkgs.nixlore.dev>
-References: <203781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] nixos/release-notes: fix link formatting
+Date: Wed, 30 Nov 2022 18:37:08 +0000
+Message-ID: <203785.closed.1669833428@nixpkgs.nixlore.dev>
+In-Reply-To: <203785@nixpkgs.nixlore.dev>
+References: <203785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203781#issuecomment-1332577912
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203785
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #203785 for `release-22.11`.
+Closed without merging.
