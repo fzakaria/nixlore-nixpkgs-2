@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.cmocka: fix build on aarch64
-Date: Wed, 30 Nov 2022 08:17:29 +0000
-Message-ID: <203307.merged.1669796249@nixpkgs.nixlore.dev>
-In-Reply-To: <203307@nixpkgs.nixlore.dev>
-References: <203307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aesmd: allow to customize quote provider library, init sgx-azure-dcap-client at 1.11.2
+Date: Wed, 30 Nov 2022 08:31:44 +0000
+Message-ID: <203449.rc1035667253@nixpkgs.nixlore.dev>
+In-Reply-To: <203449.patch.4e937f0d6b8f@nixpkgs.nixlore.dev>
+References: <203449@nixpkgs.nixlore.dev> <203449.patch.4e937f0d6b8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203307
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203449#discussion_r1035667253
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bc946d95e2c39e1b6fd5a2d4361d8a1e812c1d87.
+> diff --git a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +      hash = "sha256-NCDH3uhSlRRx0DDA/MKhWlUnA1rJ94O4DLuzqmnfr0I=";
+> +    })
+> +    (fetchurl {
+> +      url = "https://raw.githubusercontent.com/intel/linux-sgx/1ccf25b64abd1c2eff05ead9d14b410b3c9ae7be/common/inc/sgx_key.h";
+> +      hash = "sha256-3ApIE2QevE8MeU0y5UGvwaKD9OOJ3H9c5ibxsBSr49g=";
+> +    })
+> +    (fetchurl {
+> +      url = "https://raw.githubusercontent.com/intel/linux-sgx/1ccf25b64abd1c2eff05ead9d14b410b3c9ae7be/common/inc/sgx_attributes.h";
+
+since these 3 come from the same repo/HEAD, how about introducing a variable for the commit hash to simplify maintenance?
