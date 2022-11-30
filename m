@@ -1,64 +1,31 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "notmysegv" <notmysegv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 107.0.5304.121 -> 108.0.5359.71
-Date: Wed, 30 Nov 2022 09:28:44 +0000
-Message-ID: <203729.patch.3609aedb1ef1@nixpkgs.nixlore.dev>
-In-Reply-To: <203729@nixpkgs.nixlore.dev>
-References: <203729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nx: init at 1.0.0
+Date: Wed, 30 Nov 2022 09:41:47 +0000
+Message-ID: <203635.c1331882749@nixpkgs.nixlore.dev>
+In-Reply-To: <203635@nixpkgs.nixlore.dev>
+References: <203635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203729/commits/3609aedb1ef16db438ddd3e73febc4805a03314d
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203635#issuecomment-1331882749
+X-GitHub-Login: notmysegv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2022/11/stable-channel-update-for-desktop_29.html
-
-This update includes 28 security fixes.
-
-CVEs:
-CVE-2022-4174 CVE-2022-4175 CVE-2022-4176 CVE-2022-4177 CVE-2022-4178
-CVE-2022-4179 CVE-2022-4180 CVE-2022-4181 CVE-2022-4182 CVE-2022-4183
-CVE-2022-4184 CVE-2022-4185 CVE-2022-4186 CVE-2022-4187 CVE-2022-4188
-CVE-2022-4189 CVE-2022-4190 CVE-2022-4191 CVE-2022-4192 CVE-2022-4193
-CVE-2022-4194 CVE-2022-4195
----
- .../browsers/chromium/upstream-info.json      | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 0dcd4c96c219..c8877bc48035 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,21 +1,21 @@
- {
-   "stable": {
--    "version": "107.0.5304.121",
--    "sha256": "12z0fhgxcsdkf6shnsg9maj3v901226cjcy8y2x8m88maw2apc0j",
--    "sha256bin64": "0dxcf0h5ngrfrdnygwvbxfjbwgaxp9dk3r4x0iin34m3b85mzzim",
-+    "version": "108.0.5359.71",
-+    "sha256": "0pgzf6xrd71is1dld1arhq366vjp8p54x75zyx6y7vcjqj0a0v6b",
-+    "sha256bin64": "0917rpkjs3aybgnv03b47qd8if226cdhv5fwhsv8hlka9wl4kv62",
-     "deps": {
-       "gn": {
--        "version": "2022-09-14",
-+        "version": "2022-10-05",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "fff29c1b3f9703ea449f720fe70fa73575ef24e5",
--        "sha256": "1c0dvpp4im1hf277bs5w7rgqxz3g2bax266i2g6smi3pl7a8jpnp"
-+        "rev": "b9c6c19be95a3863e02f00f1fe403b2502e345b6",
-+        "sha256": "1rhadb6qk867jafr85x2m3asis3jv7x06blhmad2d296p26d5w6x"
-       }
-     },
-     "chromedriver": {
--      "version": "107.0.5304.62",
--      "sha256_linux": "13s0kl0k8c6q6h548ay2qssv8j4bmm5b4p3h8bgby30nj9014bsh",
--      "sha256_darwin": "0awd59xz4cllkbd9r5hhk6sinf291ii81chi361nw67aj5vmj7is",
--      "sha256_darwin_aarch64": "01fr6518qycwsn6js64k7727jmp3hxmj70jcghmw1cgxam59nh7w"
-+      "version": "108.0.5359.71",
-+      "sha256_linux": "12ljm3gnmgqv57p0qnva1zfdvy6cwfvdfjmyk82ziny0i2ylbhsg",
-+      "sha256_darwin": "0c3f7yjmqr2111g87scy138vqxhim36zqgwqwnk22dlrpm92zydm",
-+      "sha256_darwin_aarch64": "1gr0ascnnz3w8nrv2jqb7p7k97577ab9jwb4wdqiliwsjzmbqwbc"
-     }
-   },
-   "beta": {
+> ```
+> error: builder for '/nix/store/zj2hwwzdlm4wgdqy169f71ss7ldkwbqx-python3.10-randomname-0.1.5.drv' failed with exit code 2;
+>        last 10 log lines:
+>        >   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+>        >   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+>        >   File "<frozen importlib._bootstrap>", line 992, in _find_and_load_unlocked
+>        >   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+>        >   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+>        >   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+>        >   File "<frozen importlib._bootstrap>", line 1004, in _find_and_load_unlocked
+>        > ModuleNotFoundError: No module named 'setuptools'
+>        > 
+>        > 
+>        For full logs, run 'nix log /nix/store/zj2hwwzdlm4wgdqy169f71ss7ldkwbqx-python3.10-randomname-0.1.5.drv'.
+> error: 1 dependencies of derivation '/nix/store/q92k9gh82vk303wcikw6vcjsd8yb63lp-python3.10-nx-1.0.0.drv' failed to build
+> ```
+That's... strange? That's the behaviour I've seen with Wheels disabled, which is why I've set preferWheels in the derivation. It's built fine on my PC and OfBorg seems to be happy too... 🤔
