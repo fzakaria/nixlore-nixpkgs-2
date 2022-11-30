@@ -1,19 +1,29 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] headscale: 0.16.4 -> 0.17.0
-Date: Wed, 30 Nov 2022 11:26:47 +0000
-Message-ID: <203694.c1332006176@nixpkgs.nixlore.dev>
-In-Reply-To: <203694@nixpkgs.nixlore.dev>
-References: <203694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visidata: 2.9.1 -> 2.10.2
+Date: Wed, 30 Nov 2022 11:27:29 +0000
+Message-ID: <203731.rc1035852735@nixpkgs.nixlore.dev>
+In-Reply-To: <203731.rc1035848912@nixpkgs.nixlore.dev>
+References: <203731@nixpkgs.nixlore.dev> <203731.rc1035848912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203694#issuecomment-1332006176
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203731#discussion_r1035852735
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/juanfont/headscale/blob/eb072a1a74f0bb605d23c31fbe6f26acab99bd3d/integration_cli_test.go#LL32C3-L32C57
+> diff --git a/pkgs/applications/misc/visidata/default.nix b/pkgs/applications/misc/visidata/default.nix
+> @@ -20,19 +20,22 @@
+> [...]
+>  , zstandard
+>  , setuptools
+> +, importlib-metadata
+>  , git
+>  , withPcap ? true, dpkt, dnslib
+>  , withXclip ? stdenv.isLinux, xclip
+> +, testers
+> +, visidata
 
-Adding `checkFlags = [ "-short" ];` works fine
+I was following https://nixos.org/manual/nixpkgs/unstable/#tester-testVersion . Looking at other instances of `testers.testVersion` , I do not see that `let self` construct.
 
-if you could put it under `ldflags` or `nativeBuildInputs` that'd be good
+Also, if you want to override this package, you would probably not care about this simplistic test, which just checks for the version output. This is mostly ( i think ) intended to aid automatic updates.
