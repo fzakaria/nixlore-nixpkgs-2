@@ -1,20 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua: change phase of luarocks-move-data hook
-Date: Wed, 30 Nov 2022 12:41:15 +0000
-Message-ID: <203666.c1332085520@nixpkgs.nixlore.dev>
-In-Reply-To: <203666@nixpkgs.nixlore.dev>
-References: <203666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanata: 1.0.8 -> 1.1.0
+Date: Wed, 30 Nov 2022 12:43:26 +0000
+Message-ID: <203739.merged.1669812206@nixpkgs.nixlore.dev>
+In-Reply-To: <203739@nixpkgs.nixlore.dev>
+References: <203739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203666#issuecomment-1332085520
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203739
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For which plugin do you see this ? what nixpkgs version ? 
-on master:
-`ls $(nix-build -A vimPlugins.orgmode)/doc` contains the tags file on master even though the repo doesn't https://github.com/nvim-orgmode/orgmode/tree/master/doc 
-so seems like it works.
-
-Not opposed to the PR, just trying to understand. Also would be nice to have a way to test this, maybe in pkgs/applications/editors/neovim/tests/default.nix ? even though it's not directly related to neovim, would be useful to check that
+Merged into master as 3f36f52efd6176ac8cc5efa71c6c91802ee552d3.
