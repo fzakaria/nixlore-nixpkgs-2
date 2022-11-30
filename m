@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: reinit at 6.1.0-beta.1
-Date: Tue, 29 Nov 2022 10:24:36 +0000
-Message-ID: <199592.c1330408038@nixpkgs.nixlore.dev>
-In-Reply-To: <199592@nixpkgs.nixlore.dev>
-References: <199592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NetBox avoid usage of base dir for dynamic content, fix LDAP configuration
+Date: Wed, 30 Nov 2022 09:10:29 +0000
+Message-ID: <200023.merged.1669799429@nixpkgs.nixlore.dev>
+In-Reply-To: <200023@nixpkgs.nixlore.dev>
+References: <200023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199592#issuecomment-1330408038
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200023
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1483
+Merged into master as 31f1a9a2a99570dcea1f459e6ddda7f66e861519.
