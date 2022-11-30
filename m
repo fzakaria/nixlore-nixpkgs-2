@@ -1,19 +1,20 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cagebreak: 1.8.1 -> 1.9.1
-Date: Wed, 30 Nov 2022 18:22:38 +0000
-Message-ID: <203747.r1199819846@nixpkgs.nixlore.dev>
-In-Reply-To: <203747@nixpkgs.nixlore.dev>
-References: <203747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] Release NixOS 22.11
+Date: Wed, 30 Nov 2022 18:26:44 +0000
+Message-ID: <203782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203747#pullrequestreview-1199819846
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203782
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #203735.
 
-If the VM test succeeds then Cagebreak most likely works correctly
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: berbiche <berbiche@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203782
+base-commit: f0b3de143d3c0e03c4ef5e3eddb464ff1b8fd079
