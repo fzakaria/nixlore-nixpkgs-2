@@ -1,38 +1,18 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin: 10.8.7 -> 10.8.8
-Date: Wed, 30 Nov 2022 18:32:51 +0000
-Message-ID: <203784.patch.1f507b8797f3@nixpkgs.nixlore.dev>
-In-Reply-To: <203784@nixpkgs.nixlore.dev>
-References: <203784@nixpkgs.nixlore.dev>
+Subject: Re: Build of extra-utils (in stage-1) fails
+Date: Wed, 30 Nov 2022 18:33:07 +0000
+Message-ID: <203780.c1332575234@nixpkgs.nixlore.dev>
+In-Reply-To: <203780@nixpkgs.nixlore.dev>
+References: <203780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203784/commits/1f507b8797f3fe384c3e1c6c6aacf6629825650e
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203780#issuecomment-1332575234
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jellyfin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> patching /nix/store/g13rzqqimgclvzb1414l8877k4qa7c9d-extra-utils/lib/libext2fs.so.2...
+> patchelf: missing ELF header
 
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index 7b7ebc9bee62..4848dcba9f06 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -29,13 +29,13 @@ let
- in
- buildDotnetModule rec {
-   pname = "jellyfin";
--  version = "10.8.7"; # ensure that jellyfin-web has matching version
-+  version = "10.8.8"; # ensure that jellyfin-web has matching version
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin";
-     rev = "v${version}";
--    sha256 = "GQPnQybDnWnqkA8mIBj3x69nfUkngJOJscjdZ/N08V4=";
-+    sha256 = "3+JwcHZGENX9PgHdtRmzffi6p2p68Ngs3WOiEwAY8zU=";
-   };
- 
-   patches = [
+That looks odd. Can you extract that file and check if it's an `ELF` by running `file` on it? `--keep-failed` is probably the simplest way to get to it.
