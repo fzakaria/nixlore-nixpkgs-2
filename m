@@ -1,30 +1,30 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "avanc" <avanc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add proxyCache options
-Date: Tue, 29 Nov 2022 20:48:25 +0000
-Message-ID: <198314.c1331284006@nixpkgs.nixlore.dev>
-In-Reply-To: <198314@nixpkgs.nixlore.dev>
-References: <198314@nixpkgs.nixlore.dev>
+Subject: Re: pip broken with strict version check
+Date: Wed, 30 Nov 2022 14:28:54 +0000
+Message-ID: <198059.c1332233581@nixpkgs.nixlore.dev>
+In-Reply-To: <198059@nixpkgs.nixlore.dev>
+References: <198059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198314#issuecomment-1331284006
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198059#issuecomment-1332233581
+X-GitHub-Login: avanc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Needed completely remove nginx directories from `/tmp`?
-> 
-> Yes.
+Is there a workaround until the pull request is merged?
+As buildPythonApplication somehow depends on pip, I have the same problem with my derivation:
+```
+{ lib, python3Packages }:
+with python3Packages;
+buildPythonApplication {
+  pname = "mqtt-tools-timestamp";
+  version = "0.1";
 
-Any possible variants?
-These directories are already in use:
- - `/run/nginx` - located is PID file;
- - `/var/cache/nginx` - located cached files;
- - `/var/log/nginx` - located log files;
-Directory locations in `proxy_temp_path` and `proxy_cache_path` must be different.
+  propagatedBuildInputs = [ asyncio-mqtt ];
 
-> > Needed create a directory `run/nginx` in `pkgs/build-support/docker/examples.nix`?
-> 
-> Yes.
+  src = ./.;
+}
+```
 
-In `pkgs/build-support/docker/examples.nix` there is no need to create directory `/run/nginx`, because location of PID file in configuration is set in `/dev/null` - `pid /dev/null;`
+nix-shell returns the same error regarding pip.
