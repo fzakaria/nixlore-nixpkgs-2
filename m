@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pferd: 3.4.2 -> 3.4.3
-Date: Wed, 30 Nov 2022 15:19:15 +0000
-Message-ID: <203637.merged.1669821555@nixpkgs.nixlore.dev>
-In-Reply-To: <203637@nixpkgs.nixlore.dev>
-References: <203637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] php8*: disable PCRE2 JIT SEAlloc to avoid crashes when forking
+Date: Wed, 30 Nov 2022 15:20:46 +0000
+Message-ID: <203760.c1332337024@nixpkgs.nixlore.dev>
+In-Reply-To: <203760@nixpkgs.nixlore.dev>
+References: <203760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203637
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203760#issuecomment-1332337024
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a77af9dfbf8b2ad78c7cb4f7c9eb491f6401b6da.
+@ofborg build php80 php81 php82
+
+Just to be safe
