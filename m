@@ -1,15 +1,15 @@
 From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.skein: fix broken
-Date: Wed, 30 Nov 2022 09:03:28 +0000
-Message-ID: <203726.c1331837129@nixpkgs.nixlore.dev>
+Date: Wed, 30 Nov 2022 09:05:57 +0000
+Message-ID: <203726.c1331840144@nixpkgs.nixlore.dev>
 In-Reply-To: <203726@nixpkgs.nixlore.dev>
 References: <203726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203726#issuecomment-1331837129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203726#issuecomment-1331840144
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.skein
+@ofborg build python3Packages.skein.passthru.tests.smokeTest
