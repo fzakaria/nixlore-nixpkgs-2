@@ -1,15 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket-minimal: fix build on aarch64-darwin
-Date: Wed, 30 Nov 2022 11:37:00 +0000
-Message-ID: <203587.c1332016733@nixpkgs.nixlore.dev>
-In-Reply-To: <203587@nixpkgs.nixlore.dev>
-References: <203587@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia Vaapi video decode not working on nvidia beta drivers 525.53 works on 520 stable
+Date: Wed, 30 Nov 2022 11:44:34 +0000
+Message-ID: <203705.c1332024174@nixpkgs.nixlore.dev>
+In-Reply-To: <203705@nixpkgs.nixlore.dev>
+References: <203705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203587#issuecomment-1332016733
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203705#issuecomment-1332024174
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Just to confirm did you restart your system after changing drivers?
+Because nvidia really doesn't like mismatched kernel and userspace components communicating and I am getting the same behavior when trying to use the `520` branch with my `515` branch kernel modules.
+
+For context performing `ltrace` while overriding the driver with `LD_LIBRARY_PATH` shows that it just quits during initialization, resulting in the lack of output you're observing:
+> [pid 4045714] vaInitialize(0x432fc0, 0x7ffd7398a508, 0x7ffd7398a510, 0x433320libva info: VA-API version 1.16.0
+libva info: Trying to open /run/opengl-driver/lib/dri/nvidia_drv_video.so
+ <no return ...>
