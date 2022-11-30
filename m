@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] teams-for-linux: init at 1.0.45
-Date: Wed, 30 Nov 2022 20:14:00 +0000
-Message-ID: <203796.c1332687095@nixpkgs.nixlore.dev>
-In-Reply-To: <203796@nixpkgs.nixlore.dev>
-References: <203796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.fakeredis: 2.0.0 -> 2.1.0
+Date: Wed, 30 Nov 2022 20:14:45 +0000
+Message-ID: <203683.r1199957466@nixpkgs.nixlore.dev>
+In-Reply-To: <203683@nixpkgs.nixlore.dev>
+References: <203683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203796#issuecomment-1332687095
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203683#pullrequestreview-1199957466
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/698
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
