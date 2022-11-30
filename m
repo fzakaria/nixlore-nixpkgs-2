@@ -1,40 +1,38 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] nixos/user-groups: remove unnecessary parentheses
-Date: Wed, 30 Nov 2022 23:15:52 +0000
-Message-ID: <203826.patch.7dfc2a1369e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] nixos/keepalived: remove unnecessary parentheses
+Date: Wed, 30 Nov 2022 23:15:53 +0000
+Message-ID: <203826.patch.d1c73c25435d@nixpkgs.nixlore.dev>
 In-Reply-To: <203826@nixpkgs.nixlore.dev>
 References: <203826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203826/commits/7dfc2a1369e115e565dc7fa1e18d847bd6c286f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203826/commits/d1c73c25435d17a2221968ff138b63cda50b2eb3
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/users-groups.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/keepalived/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 2660b0e6c938..61d70ccc19b2 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -618,7 +618,7 @@ in {
-     # Install all the user shells
-     environment.systemPackages = systemShells;
+diff --git a/nixos/modules/services/networking/keepalived/default.nix b/nixos/modules/services/networking/keepalived/default.nix
+index e9df08f00c37..29fbea5545c3 100644
+--- a/nixos/modules/services/networking/keepalived/default.nix
++++ b/nixos/modules/services/networking/keepalived/default.nix
+@@ -84,13 +84,11 @@ let
+     ''
+   ) vrrpInstances);
  
--    environment.etc = (mapAttrs' (_: { packages, name, ... }: {
-+    environment.etc = mapAttrs' (_: { packages, name, ... }: {
-       name = "profiles/per-user/${name}";
-       value.source = pkgs.buildEnv {
-         name = "user-environment";
-@@ -626,7 +626,7 @@ in {
-         inherit (config.environment) pathsToLink extraOutputsToInstall;
-         inherit (config.system.path) ignoreCollisions postBuild;
-       };
--    }) (filterAttrs (_: u: u.packages != []) cfg.users));
-+    }) (filterAttrs (_: u: u.packages != []) cfg.users);
+-  virtualIpLine = (ip:
+-    ip.addr
++  virtualIpLine = ip: ip.addr
+     + optionalString (notNullOrEmpty ip.brd) " brd ${ip.brd}"
+     + optionalString (notNullOrEmpty ip.dev) " dev ${ip.dev}"
+     + optionalString (notNullOrEmpty ip.scope) " scope ${ip.scope}"
+-    + optionalString (notNullOrEmpty ip.label) " label ${ip.label}"
+-  );
++    + optionalString (notNullOrEmpty ip.label) " label ${ip.label}";
  
-     environment.profiles = [
-       "$HOME/.nix-profile"
+   notNullOrEmpty = s: !(s == null || s == "");
+ 
