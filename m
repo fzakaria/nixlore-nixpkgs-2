@@ -1,20 +1,29 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Trivial Builders for Gtk Icon Cursor (and maybe Qt but idk how Qt works) Themes
-Date: Wed, 30 Nov 2022 02:07:40 +0000
-Message-ID: <203698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: change substituteInPlace invocation to an aligning patch
+Date: Wed, 30 Nov 2022 02:09:00 +0000
+Message-ID: <203642.rc1035459328@nixpkgs.nixlore.dev>
+In-Reply-To: <203642.patch.51bf7a7adba9@nixpkgs.nixlore.dev>
+References: <203642@nixpkgs.nixlore.dev> <203642.patch.51bf7a7adba9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203698
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203642#discussion_r1035459328
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you guys think of creating trivial builders for fetching Gtk Icon and Cursor Themes and adding them to the store.
+> diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+> @@ -67,7 +67,29 @@ let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation
+> [...]
+> -  patches = patches fetchpatch;
+> +  patches = patches fetchpatch ++
+> +            lib.optionals nativeComp
+> +              [
+> +                (substituteAll {
+> +                  src = let majorVersionStr = lib.versions.major version;
+> +                        in
+> +                          if lib.versionOlder version "29" || (lib.stringLength majorVersionStr == 8 && lib.versionOlder version < "20221003")
 
-This would also make it easy to add huge amounts of Themes into NixPkgs, maybe even automated from gnome-look.org pling.com and related sites.
-
-I can try to implement them if i get some approval.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/203698
+```suggestion
+                          if lib.versionOlder version "29" || (srcRepo && lib.versionOlder version "20221003")
+```
