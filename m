@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia Drivers disables Wayland on GNOME-43
-Date: Wed, 30 Nov 2022 04:29:20 +0000
-Message-ID: <203355.c1331630351@nixpkgs.nixlore.dev>
-In-Reply-To: <203355@nixpkgs.nixlore.dev>
-References: <203355@nixpkgs.nixlore.dev>
+Subject: Re: cabal2nix gets "infinite recursion encountered" on typo in cabal name
+Date: Wed, 30 Nov 2022 04:33:00 +0000
+Message-ID: <203555.c1331632273@nixpkgs.nixlore.dev>
+In-Reply-To: <203555@nixpkgs.nixlore.dev>
+References: <203555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203355#issuecomment-1331630351
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203555#issuecomment-1331632273
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried the `NVreg_PreserveVideoMemoryAllocations` setting mentioned in the redhat bugzilla? My system is also affected by this so I can try it eventually, just haven't yet.
+@yaitskov Could you come up with more of a full minimal reproducer, ideally packaged as a repo on github?  It is hard to see exactly what is causing the problem here.
