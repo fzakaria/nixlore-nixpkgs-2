@@ -1,48 +1,45 @@
-From: "Juuso Haavisto" <juuso@mail.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/initrd-network: support for in-kernel DHCP
-Date: Wed, 30 Nov 2022 13:31:46 +0000
-Message-ID: <203750.patch.b0da67c90b68@nixpkgs.nixlore.dev>
-In-Reply-To: <203750@nixpkgs.nixlore.dev>
-References: <203750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] gatling: fix undefined reference to 'crypt'
+Date: Wed, 30 Nov 2022 13:36:39 +0000
+Message-ID: <203751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203750/commits/b0da67c90b68d613826581e76a99d6ca8734a879
-X-GitHub-Login: jhvst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203751
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/initrd-network.nix    | 2 ++
- pkgs/os-specific/linux/kernel/common-config.nix | 5 ++++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ff30c899d8b made libcrypt support optional (and off-by-default) in glibc, which requires all packages still using it to depend on libxcrypt.
 
-diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
-index 86a0b204e694..99af8be43fd8 100644
---- a/nixos/modules/system/boot/initrd-network.nix
-+++ b/nixos/modules/system/boot/initrd-network.nix
-@@ -73,6 +73,8 @@ in
- 
-     boot.initrd.kernelModules = [ "af_packet" ];
- 
-+    boot.kernelParams = mkIf config.networking.useDHCP [ "ip=dhcp" ];
-+
-   };
- 
- }
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index cdd73b3b85ca..5c5ce7146b92 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -284,7 +284,10 @@ let
-     networking = {
-       NET = yes;
-       IP_ADVANCED_ROUTER = yes;
--      IP_PNP = no;
-+      IP_PNP = yes;
-+      IP_PNP_BOOTP = yes;
-+      IP_PNP_DHCP = yes;
-+      IP_PNP_RARP = yes;
-       IP_ROUTE_MULTIPATH = yes;
-       IP_VS_PROTO_TCP = yes;
-       IP_VS_PROTO_UDP = yes;
+See also https://github.com/NixOS/nixpkgs/pull/181764
+
+(cherry picked from commit 49ec58bd1caca87891e5e10ec267ff44bf5138f9)
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203751
+base-commit: 2564c288d5cab3e4f06629ed6736fa0eb281694c
