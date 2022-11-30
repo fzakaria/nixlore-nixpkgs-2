@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.xstow: fix undefined reference error
-Date: Wed, 30 Nov 2022 02:18:41 +0000
-Message-ID: <202748.merged.1669774721@nixpkgs.nixlore.dev>
-In-Reply-To: <202748@nixpkgs.nixlore.dev>
-References: <202748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.torch: 1.12.1 -> 1.13.0
+Date: Wed, 30 Nov 2022 08:40:26 +0000
+Message-ID: <202769.r1198895785@nixpkgs.nixlore.dev>
+In-Reply-To: <202769@nixpkgs.nixlore.dev>
+References: <202769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202748
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202769#pullrequestreview-1198895785
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b919fc1da188797f9785f73f3c6b191acf700de2.
+Approved.
+
+LGTM!
+
+Reviewed-by: junjihashimoto <junjihashimoto@users.noreply.github.com>
