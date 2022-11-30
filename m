@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.moderngl: 5.7.2 -> 5.7.3
-Date: Wed, 30 Nov 2022 18:30:24 +0000
-Message-ID: <203783.patch.93e09a1ff4ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.moderngl: add changelog to meta
+Date: Wed, 30 Nov 2022 18:30:25 +0000
+Message-ID: <203783.patch.95b21e5eeaba@nixpkgs.nixlore.dev>
 In-Reply-To: <203783@nixpkgs.nixlore.dev>
 References: <203783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203783/commits/93e09a1ff4ce922e1abcb62b418657f22ac69cde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203783/commits/95b21e5eeabac42449675b806df7af73645637c4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/moderngl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/moderngl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/moderngl/default.nix b/pkgs/development/python-modules/moderngl/default.nix
-index 10d230fdf018..68cf1d3b4347 100644
+index 68cf1d3b4347..d877db512122 100644
 --- a/pkgs/development/python-modules/moderngl/default.nix
 +++ b/pkgs/development/python-modules/moderngl/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "moderngl";
--  version = "5.7.2";
-+  version = "5.7.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-sfmCY5Yny1HgZfEN10AE1Ev1EVQ6JE51646DXjoQxyA=";
-+    hash = "sha256-fi7pauMSUSGkSI2ifPg/q1MiApyUg1j2OERcuq20ncQ=";
-   };
- 
-   buildInputs = [
+@@ -38,6 +38,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "High performance rendering for Python";
+     homepage = "https://github.com/moderngl/moderngl";
++    changelog = "https://github.com/moderngl/moderngl/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ c0deaddict ];
+     # should be mesaPlatforms, darwin build breaks.
