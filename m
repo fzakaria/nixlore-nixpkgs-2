@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wesher: init at 0.2.6
-Date: Wed, 30 Nov 2022 15:29:39 +0000
-Message-ID: <194169.rc1036118337@nixpkgs.nixlore.dev>
+Date: Wed, 30 Nov 2022 16:45:33 +0000
+Message-ID: <194169.rc1036210220@nixpkgs.nixlore.dev>
 In-Reply-To: <194169.rc1023510425@nixpkgs.nixlore.dev>
 References: <194169@nixpkgs.nixlore.dev> <194169.rc1023510425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194169#discussion_r1036118337
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194169#discussion_r1036210220
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.gpl3Only;
 > +    maintainers = with maintainers; [ tylerjl ];
 
-Yeah, we can do that but I am pretty sure that bumping x/sys fixes the current error. Did you try that and there where others?
+@balsoft thanks, it seems like the right approach to me :+1: 
+
+@SuperSandro2000 I bumped the dependencies but ended up chasing more errors - I may head to the upstream repo and ask for a new release to get newer deps/updated changes which may help here.
