@@ -1,41 +1,25 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_jetbrains.jdk:_17.0.3-b469.37_=E2=86=92_17.0.5-b653?= =?utf-8?q?.14?=
-Date: Wed, 30 Nov 2022 21:36:02 +0000
-Message-ID: <203804.patch.5b3321b4e829@nixpkgs.nixlore.dev>
-In-Reply-To: <203804@nixpkgs.nixlore.dev>
-References: <203804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzdata: 2022f -> 2022g
+Date: Wed, 30 Nov 2022 21:37:46 +0000
+Message-ID: <203679.c1332764047@nixpkgs.nixlore.dev>
+In-Reply-To: <203679@nixpkgs.nixlore.dev>
+References: <203679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203804/commits/5b3321b4e829887e08c5c49dd1e4fc1b38d6b588
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203679#issuecomment-1332764047
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/jetbrains-jdk/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+Backport failed for `staging-22.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
-index 8f7896aa6bfa..2a436dda06af 100644
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
-@@ -7,16 +7,13 @@
- 
- openjdk17.overrideAttrs (oldAttrs: rec {
-   pname = "jetbrains-jdk";
--  version = "17.0.3-b469.37";
-+  version = "17.0.5-b653.14";
- 
-   src = fetchFromGitHub {
-     owner = "JetBrains";
-     repo = "JetBrainsRuntime";
-     rev = "jb${version}";
--    hash =
--     # Upstream issue: https://github.com/JetBrains/JetBrainsRuntime/issues/163
--     if stdenv.isDarwin then "sha256-ExRvjs53rIuhUx4oCgAqu1Av3CNAgmE1ZlN0srEh3XM="
--     else "sha256-O+OIDRJcIsb/vhO2+SYuYdUYWYTGkBcQ9cHTExLIFDE=";
-+    hash = "sha256-7Nx7Y12oMfs4zeQMSfnUaDCW1xJYMEkcoTapSpmVCfU=";
-   };
- 
-   meta = with lib; {
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-22.05
+git worktree add -d .worktree/backport-203679-to-staging-22.05 origin/staging-22.05
+cd .worktree/backport-203679-to-staging-22.05
+git checkout -b backport-203679-to-staging-22.05
+ancref=$(git merge-base 01e997df07a1fc622f87264b89526c2fb30afcc7 9472190421345df29e79b45c55b9bc5abb39f7bb)
+git cherry-pick -x $ancref..9472190421345df29e79b45c55b9bc5abb39f7bb
+```
