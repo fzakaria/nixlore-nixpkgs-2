@@ -1,42 +1,43 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bundlerUpdateScript: use Nix 2.3
-Date: Wed, 30 Nov 2022 13:45:15 +0000
-Message-ID: <203753.patch.76e1155823a8@nixpkgs.nixlore.dev>
-In-Reply-To: <203753@nixpkgs.nixlore.dev>
-References: <203753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wayfire: 0.7.2 -> 0.7.4
+Date: Wed, 30 Nov 2022 13:48:20 +0000
+Message-ID: <203754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203753/commits/76e1155823a8e6e937fc4240783204e5744787ee
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203754
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The script assumes that nix(1) can be used without any flags which
-is no longer the case. We can easily use Nix 2.3 as a workaround
-until someone else musters the willpower to adjust this script for
-Nix 2.11.
+###### Description of changes
 
-(cherry picked from commit 38ffd641e0da8f37b82858ebd7cd679fa4716b66)
+Changelog: https://github.com/WayfireWM/wayfire/releases/tag/v0.7.4
+
+Relates to #151311 .
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../ruby-modules/bundler-update-script/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ruby-modules/bundler-update-script/default.nix b/pkgs/development/ruby-modules/bundler-update-script/default.nix
-index 50d0364aa067..cf4942f6e58c 100644
---- a/pkgs/development/ruby-modules/bundler-update-script/default.nix
-+++ b/pkgs/development/ruby-modules/bundler-update-script/default.nix
-@@ -1,11 +1,11 @@
--{ runtimeShell, lib, writeScript, bundix, bundler, bundler-audit, coreutils, git, nix }:
-+{ runtimeShell, lib, writeScript, bundix, bundler, bundler-audit, coreutils, git, nix_2_3 }:
- 
- attrPath:
- 
- let
-   updateScript = writeScript "bundler-update-script" ''
-     #!${runtimeShell}
--    PATH=${lib.makeBinPath [ bundler bundler-audit bundix coreutils git nix ]}
-+    PATH=${lib.makeBinPath [ bundler bundler-audit bundix coreutils git nix_2_3 ]}
-     set -o errexit
-     set -o nounset
-     set -o pipefail
+GitHub: https://github.com/NixOS/nixpkgs/pull/203754
+base-commit: 0fbd19f3d9125184212f0f3a7cdb34214a5be48d
