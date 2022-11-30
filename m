@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docker: fix darwin build
-Date: Wed, 30 Nov 2022 23:18:33 +0000
-Message-ID: <203535.rc1036543929@nixpkgs.nixlore.dev>
+Date: Wed, 30 Nov 2022 23:36:39 +0000
+Message-ID: <203535.rc1036552823@nixpkgs.nixlore.dev>
 In-Reply-To: <203535.rc1034178588@nixpkgs.nixlore.dev>
 References: <203535@nixpkgs.nixlore.dev> <203535.rc1034178588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203535#discussion_r1036543929
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203535#discussion_r1036552823
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      , withBtrfs ? stdenv.isLinux, btrfs-progs
 >        , withLvm ? true, lvm2
 
-How is ofborg green when refusing to evaluate!?!?
+That's how it skips tests when `passthru.tests` doesn't exist
