@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lightningcss:_1.16.1_=E2=86=92_1.17.0?=
-Date: Wed, 30 Nov 2022 11:21:32 +0000
-Message-ID: <203714.merged.1669807292@nixpkgs.nixlore.dev>
-In-Reply-To: <203714@nixpkgs.nixlore.dev>
-References: <203714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.freenet: init
+Date: Wed, 30 Nov 2022 11:21:50 +0000
+Message-ID: <203733.r1199145575@nixpkgs.nixlore.dev>
+In-Reply-To: <203733@nixpkgs.nixlore.dev>
+References: <203733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203714
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203733#pullrequestreview-1199145575
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26ac78beac37f52142e6bbfea489db8b30ddc3e9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
