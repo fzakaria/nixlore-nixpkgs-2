@@ -1,31 +1,28 @@
-From: "Shadaj Laddad" <shadaj@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racket: mark as unbroken on darwin
-Date: Wed, 30 Nov 2022 20:58:46 +0000
-Message-ID: <203799.patch.3b1c417a3f49@nixpkgs.nixlore.dev>
-In-Reply-To: <203799@nixpkgs.nixlore.dev>
-References: <203799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] python310Packages.snowflake-connector-python: 2.8.0 -> 2.8.2
+Date: Wed, 30 Nov 2022 20:59:00 +0000
+Message-ID: <203645.r1200004436@nixpkgs.nixlore.dev>
+In-Reply-To: <203645@nixpkgs.nixlore.dev>
+References: <203645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203799/commits/3b1c417a3f493850b0a6d08cdf87aa0d205050f0
-X-GitHub-Login: shadaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203645#pullrequestreview-1200004436
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#203587 fixed failures on darwin, so the package now builds fine
----
- pkgs/development/interpreters/racket/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 41e196d00fb5..577f4c0fcf2c 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -136,7 +136,6 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = false;
- 
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-     description = "A programmable programming language";
-     longDescription = ''
-       Racket is a full-spectrum programming language. It goes beyond
+Looks fine to me, `nixpkgs-review` happy on x86_64.
+
+Result of `nixpkgs-review pr 203645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.snowflake-connector-python
+- python310Packages.snowflake-sqlalchemy
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
