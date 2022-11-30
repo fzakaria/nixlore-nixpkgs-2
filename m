@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hachoir: 3.1.3 -> 3.2.0
-Date: Wed, 30 Nov 2022 20:05:56 +0000
-Message-ID: <203795.patch.263371e1689e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.hachoir: add changelog to meta
+Date: Wed, 30 Nov 2022 20:05:57 +0000
+Message-ID: <203795.patch.3b5b92f388db@nixpkgs.nixlore.dev>
 In-Reply-To: <203795@nixpkgs.nixlore.dev>
 References: <203795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203795/commits/263371e1689e5634c2fdeb5f7d8e6d9190ba1dba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203795/commits/3b5b92f388db665ea113c211e5fb92cad8a43c18
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hachoir/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hachoir/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/hachoir/default.nix b/pkgs/development/python-modules/hachoir/default.nix
-index c7d4178e3bf9..07d02454faeb 100644
+index 07d02454faeb..3a1a34f8340b 100644
 --- a/pkgs/development/python-modules/hachoir/default.nix
 +++ b/pkgs/development/python-modules/hachoir/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "hachoir";
--  version = "3.1.3";
-+  version = "3.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "vstinner";
      repo = pname;
-     rev = version;
--    hash = "sha256-HlxDwkU0GccO+IUzbtVpLbsAo+Mcacm4/WrXWCsmpBg=";
-+    hash = "sha256-BRrb6bnPSDVjZF1cOA9NlUYd2HrtqZEAVhHgkjmE0Xg=";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-BRrb6bnPSDVjZF1cOA9NlUYd2HrtqZEAVhHgkjmE0Xg=";
    };
  
-   propagatedBuildInputs = [
+@@ -35,6 +35,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library to view and edit a binary stream";
+     homepage = "https://hachoir.readthedocs.io/";
++    changelog = "https://github.com/vstinner/hachoir/blob/${version}/doc/changelog.rst";
+     license = with licenses; [ gpl2Only ];
+     maintainers = with maintainers; [ fab ];
+   };
