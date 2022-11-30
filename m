@@ -1,17 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.26.2 -> 0.26.5
-Date: Wed, 30 Nov 2022 08:27:06 +0000
-Message-ID: <194543.c1331798204@nixpkgs.nixlore.dev>
-In-Reply-To: <194543@nixpkgs.nixlore.dev>
-References: <194543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: enable AOT native-comp for emacs lisp
+Date: Wed, 30 Nov 2022 11:46:04 +0000
+Message-ID: <194281.c1332025677@nixpkgs.nixlore.dev>
+In-Reply-To: <194281@nixpkgs.nixlore.dev>
+References: <194281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194543#issuecomment-1331798204
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194281#issuecomment-1332025677
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This breaks compilation on macOS. Fixing it on aarch64-darwin should be easy because of the newer SDK but on x86_64 it's going to be difficult. I'll file an issue upstream to hopefully restore compatibility.
-
-@Luflosi has that been done? Could add a reference?
+Oh, I misunderstood. Let's reopen it and give it some more time.
