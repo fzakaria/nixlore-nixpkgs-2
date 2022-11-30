@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/release-notes: fix link formatting
-Date: Wed, 30 Nov 2022 18:38:19 +0000
-Message-ID: <203781.c1332580349@nixpkgs.nixlore.dev>
+Date: Wed, 30 Nov 2022 18:39:50 +0000
+Message-ID: <203781.c1332581794@nixpkgs.nixlore.dev>
 In-Reply-To: <203781@nixpkgs.nixlore.dev>
 References: <203781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203781#issuecomment-1332580349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203781#issuecomment-1332581794
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
