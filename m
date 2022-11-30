@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lxc: apply recommendations from distrobuilder
-Date: Wed, 30 Nov 2022 15:22:44 +0000
-Message-ID: <203609.c1332339700@nixpkgs.nixlore.dev>
-In-Reply-To: <203609@nixpkgs.nixlore.dev>
-References: <203609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: 3.0.1 -> 3.0.2
+Date: Wed, 30 Nov 2022 15:29:03 +0000
+Message-ID: <203746.r1199543448@nixpkgs.nixlore.dev>
+In-Reply-To: <203746@nixpkgs.nixlore.dev>
+References: <203746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203609#issuecomment-1332339700
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203746#pullrequestreview-1199543448
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test lxd
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
