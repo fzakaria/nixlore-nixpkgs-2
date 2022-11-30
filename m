@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-logging: 3.2.5 -> 3.3.0
-Date: Wed, 30 Nov 2022 05:36:37 +0000
-Message-ID: <203716.patch.dd9b80642def@nixpkgs.nixlore.dev>
-In-Reply-To: <203716@nixpkgs.nixlore.dev>
-References: <203716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rke: init at 1.4.1
+Date: Wed, 30 Nov 2022 05:36:51 +0000
+Message-ID: <203712.rc1035547096@nixpkgs.nixlore.dev>
+In-Reply-To: <203712.patch.1beb3948ae2b@nixpkgs.nixlore.dev>
+References: <203712@nixpkgs.nixlore.dev> <203712.patch.1beb3948ae2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203716/commits/dd9b80642defac17503b816351795d6ada483567
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203712#discussion_r1035547096
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-logging/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/rke/default.nix b/pkgs/applications/networking/cluster/rke/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    owner = "rancher";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-0tHTndcHemmh7XS3Wg943s0MsAzFHfnyBEMO3h/79K0=";
+> +  };
+> +
+> +  vendorHash = "sha256-zV1lrJhzrUAcEk6jYLCFrHcYw3CZart46qXErCTjZyQ=";
+> +
 
-diff --git a/pkgs/development/python-modules/google-cloud-logging/default.nix b/pkgs/development/python-modules/google-cloud-logging/default.nix
-index 81f032a095d9..7fbc6ad0bb51 100644
---- a/pkgs/development/python-modules/google-cloud-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-logging/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-logging";
--  version = "3.2.5";
-+  version = "3.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-wbB4AD+PwsCGSvBGUeK+EhPltzjqgykeX/VlJSm8Xlg=";
-+    hash = "sha256-qr2RiIFl1njOOhoblub93foMQ63xpgp9Wj5p0SoLoHw=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+
+  subPackages = [ "." ];
+
+  ldflags = [ "-s" "-w" "-X=main.VERSION=v${version}" ];
+
+```
