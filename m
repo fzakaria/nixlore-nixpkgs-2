@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river: install session file
-Date: Wed, 30 Nov 2022 21:05:35 +0000
-Message-ID: <203482.merged.1669842335@nixpkgs.nixlore.dev>
-In-Reply-To: <203482@nixpkgs.nixlore.dev>
-References: <203482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkSSLCert: Add missing runtime dependencies
+Date: Wed, 30 Nov 2022 21:30:35 +0000
+Message-ID: <203118.c1332757660@nixpkgs.nixlore.dev>
+In-Reply-To: <203118@nixpkgs.nixlore.dev>
+References: <203118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203482
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203118#issuecomment-1332757660
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 150a2d9feeaf0084d0d3de843e1350d42d253ed4.
+Result of `nixpkgs-review pr 203118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- checkSSLCert
