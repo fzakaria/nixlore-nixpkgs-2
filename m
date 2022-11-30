@@ -1,30 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.growattserver: add changelog to meta
-Date: Wed, 30 Nov 2022 06:20:27 +0000
-Message-ID: <203719.patch.bb1819d7396a@nixpkgs.nixlore.dev>
-In-Reply-To: <203719@nixpkgs.nixlore.dev>
-References: <203719@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_ocamlPackages.calendar:_2.?= =?utf-8?q?5_=E2=86=92_3.0?=
+Date: Wed, 30 Nov 2022 06:53:07 +0000
+Message-ID: <203720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203719/commits/bb1819d7396a3def129aeacf00c9f288c2850361
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203720
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/growattserver/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-22.11`, triggered by a label in #202486.
 
-diff --git a/pkgs/development/python-modules/growattserver/default.nix b/pkgs/development/python-modules/growattserver/default.nix
-index 35994bff2f3c..f8fb0996e29f 100644
---- a/pkgs/development/python-modules/growattserver/default.nix
-+++ b/pkgs/development/python-modules/growattserver/default.nix
-@@ -33,6 +33,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python package to retrieve information from Growatt units";
-     homepage = "https://github.com/indykoning/PyPi_GrowattServer";
-+    changelog = "https://github.com/indykoning/PyPi_GrowattServer/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203720
+base-commit: f652ec583db9299e7e068155ce3f7a39497b9df4
