@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.tasklib: 2.4.3 -> 2.5.1
-Date: Wed, 30 Nov 2022 23:40:00 +0000
-Message-ID: <203830.patch.8959cce865b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.tasklib: add changelog to meta
+Date: Wed, 30 Nov 2022 23:40:01 +0000
+Message-ID: <203830.patch.ea8ce63366e5@nixpkgs.nixlore.dev>
 In-Reply-To: <203830@nixpkgs.nixlore.dev>
 References: <203830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203830/commits/8959cce865b38399b105a5c8fc951701f9532f3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203830/commits/ea8ce63366e5aa49767c55c40204207ce2f33547
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tasklib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tasklib/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/tasklib/default.nix b/pkgs/development/python-modules/tasklib/default.nix
-index ebc2d46fd989..940668694581 100644
+index 940668694581..8324f26e76e3 100644
 --- a/pkgs/development/python-modules/tasklib/default.nix
 +++ b/pkgs/development/python-modules/tasklib/default.nix
-@@ -8,11 +8,11 @@ wsl_stub = writeShellScriptBin "wsl" "true";
+@@ -1,4 +1,8 @@
+-{ lib, pythonPackages, taskwarrior, writeShellScriptBin }:
++{ lib
++, pythonPackages
++, taskwarrior
++, writeShellScriptBin
++}:
  
- in buildPythonPackage rec {
-   pname = "tasklib";
--  version = "2.4.3";
-+  version = "2.5.1";
+ with pythonPackages;
+ 
+@@ -12,7 +16,7 @@ in buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b523bc12893d26c8173a6b8d84b16259c9a9c5acaaf8932bc018117f907b3bc5";
-+    sha256 = "sha256-XM1zG1JjbdEEV6i42FjLDQJv+qsePnUbr3kb+APjfXs=";
+-    sha256 = "sha256-XM1zG1JjbdEEV6i42FjLDQJv+qsePnUbr3kb+APjfXs=";
++    hash = "sha256-XM1zG1JjbdEEV6i42FjLDQJv+qsePnUbr3kb+APjfXs=";
    };
  
    propagatedBuildInputs = [
+@@ -28,7 +32,8 @@ in buildPythonPackage rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/robgolding/tasklib";
+-    description = "A library for interacting with taskwarrior databases";
++    description = "Library for interacting with taskwarrior databases";
++    changelog = "https://github.com/GothenburgBitFactory/tasklib/releases/tag/${version}";
+     maintainers = with maintainers; [ arcnmx ];
+     platforms = platforms.all;
+     license = licenses.bsd3;
