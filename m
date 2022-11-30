@@ -1,22 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotrue{,-supabase}: init
-Date: Wed, 30 Nov 2022 10:43:11 +0000
-Message-ID: <203676.c1331955725@nixpkgs.nixlore.dev>
-In-Reply-To: <203676@nixpkgs.nixlore.dev>
-References: <203676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] smartmontools: add hostname to runtime closure
+Date: Wed, 30 Nov 2022 10:44:09 +0000
+Message-ID: <203650.merged.1669805049@nixpkgs.nixlore.dev>
+In-Reply-To: <203650@nixpkgs.nixlore.dev>
+References: <203650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203676#issuecomment-1331955725
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203650
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-
-Result of `nixpkgs-review pr 203676` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- gotrue
-- gotrue-supabase
+Merged into release-22.11 as 574d400589569e0390be8bf6083cd30952c24eb7.
