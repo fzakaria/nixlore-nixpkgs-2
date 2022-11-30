@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.34.0 -> 0.35.0
-Date: Wed, 30 Nov 2022 11:23:04 +0000
-Message-ID: <203706.merged.1669807384@nixpkgs.nixlore.dev>
-In-Reply-To: <203706@nixpkgs.nixlore.dev>
-References: <203706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visidata: 2.9.1 -> 2.10.2
+Date: Wed, 30 Nov 2022 11:23:13 +0000
+Message-ID: <203731.rc1035848912@nixpkgs.nixlore.dev>
+In-Reply-To: <203731.patch.fb8aaadfd7d9@nixpkgs.nixlore.dev>
+References: <203731@nixpkgs.nixlore.dev> <203731.patch.fb8aaadfd7d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203706
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203731#discussion_r1035848912
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb00bf8d937dd8e490784876db70d677e7dadb5e.
+> diff --git a/pkgs/applications/misc/visidata/default.nix b/pkgs/applications/misc/visidata/default.nix
+> @@ -20,19 +20,22 @@
+> [...]
+>  , zstandard
+>  , setuptools
+> +, importlib-metadata
+>  , git
+>  , withPcap ? true, dpkt, dnslib
+>  , withXclip ? stdenv.isLinux, xclip
+> +, testers
+> +, visidata
+
+Is it better to do something with `let self = … ; in self`? This approach seems fragile w.r.t. overrides.
