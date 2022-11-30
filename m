@@ -1,69 +1,19 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "gp2112" <gp2112@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-bindgen: 0.61.0 -> 0.63.0
-Date: Wed, 30 Nov 2022 06:06:06 +0000
-Message-ID: <203718.patch.4888f60568b8@nixpkgs.nixlore.dev>
-In-Reply-To: <203718@nixpkgs.nixlore.dev>
-References: <203718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pw-viz: init at 0.1.0
+Date: Wed, 30 Nov 2022 06:12:33 +0000
+Message-ID: <203715.r1198733234@nixpkgs.nixlore.dev>
+In-Reply-To: <203715@nixpkgs.nixlore.dev>
+References: <203715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203718/commits/4888f60568b8a992523077d19be6f68723679a3a
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203715#pullrequestreview-1198733234
+X-GitHub-Login: gp2112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/bindgen/default.nix   | 6 +++---
- pkgs/development/tools/rust/bindgen/unwrapped.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
-index 444db1173225..cc2cb444a5d7 100644
---- a/pkgs/development/tools/rust/bindgen/default.nix
-+++ b/pkgs/development/tools/rust/bindgen/default.nix
-@@ -17,19 +17,19 @@ let
-       passthru.tests = {
-         simple-c = runCommandCC "simple-c-bindgen-tests" { } ''
-           echo '#include <stdlib.h>' > a.c
--          ${self}/bin/bindgen a.c --whitelist-function atoi | tee output
-+          ${self}/bin/bindgen a.c --allowlist-function atoi | tee output
-           grep atoi output
-           touch $out
-         '';
-         simple-cpp = runCommandCC "simple-cpp-bindgen-tests" { } ''
-           echo '#include <cmath>' > a.cpp
--          ${self}/bin/bindgen a.cpp --whitelist-function erf -- -xc++ | tee output
-+          ${self}/bin/bindgen a.cpp --allowlist-function erf -- -xc++ | tee output
-           grep erf output
-           touch $out
-         '';
-         with-lib = runCommandCC "zlib-bindgen-tests" { buildInputs = [ zlib ]; } ''
-           echo '#include <zlib.h>' > a.c
--          ${self}/bin/bindgen a.c --whitelist-function compress | tee output
-+          ${self}/bin/bindgen a.c --allowlist-function compress | tee output
-           grep compress output
-           touch $out
-         '';
-diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-index 95754d16502a..f9e8038b6b32 100644
---- a/pkgs/development/tools/rust/bindgen/unwrapped.nix
-+++ b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-@@ -7,15 +7,15 @@ let
-   rustfmt-nightly = rustfmt.override { asNightly = true; };
- in rustPlatform.buildRustPackage rec {
-   pname = "rust-bindgen-unwrapped";
--  version = "0.61.0";
-+  version = "0.63.0";
- 
-   src = fetchCrate {
-     pname = "bindgen-cli";
-     inherit version;
--    sha256 = "sha256-sKcKIAkUC2GfAZ4tJBNweXhoFzqO95iCpHgekpOyHzc=";
-+    sha256 = "sha256-qynsHbcljbJyi4wq9AxEE7KIclnDqNTMFAW366JhBSo=";
-   };
- 
--  cargoSha256 = "sha256-P246tw5Kznpxav0LashIkLlmQGVB+aKbFUQQdmcASPw=";
-+  cargoSha256 = "sha256-nOPJo6vWMAcG9VG03uceYyLiJfomFERViDCZ0vFnenY=";
- 
-   buildInputs = [ clang.cc.lib ];
- 
+Working perfect at wayland
+
+Reviewed-by: gp2112 <gp2112@users.noreply.github.com>
