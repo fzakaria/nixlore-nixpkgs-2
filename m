@@ -1,45 +1,38 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-workspace: 5.26.4 -> 5.26.4.1
-Date: Wed, 30 Nov 2022 04:00:51 +0000
-Message-ID: <203709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-workspace: 5.26.4 -> 5.26.4.1
+Date: Wed, 30 Nov 2022 04:00:52 +0000
+Message-ID: <203709.patch.16f1d25e44ba@nixpkgs.nixlore.dev>
+In-Reply-To: <203709@nixpkgs.nixlore.dev>
+References: <203709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203709/commits/16f1d25e44baa62cb16f74ad9515122d293d25ea
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upstream reverted a commit and created a new workspace package to deal with it.
-
-Further to https://github.com/NixOS/nixpkgs/pull/203604
-
-Cc: @K900
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203709
-base-commit: 747ac32922fa1ed665641b6214965f8a454704f7
+ pkgs/desktops/plasma-5/srcs.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/plasma-5/srcs.nix b/pkgs/desktops/plasma-5/srcs.nix
+index f0b263ae4cf4..ae1dd2433625 100644
+--- a/pkgs/desktops/plasma-5/srcs.nix
++++ b/pkgs/desktops/plasma-5/srcs.nix
+@@ -396,11 +396,11 @@
+     };
+   };
+   plasma-workspace = {
+-    version = "5.26.4";
++    version = "5.26.4.1";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.26.4/plasma-workspace-5.26.4.tar.xz";
+-      sha256 = "06pbghl8gpq63gg9jj29jsizgfq7bcqj9kx48gkqcwvd9gd1q1f9";
+-      name = "plasma-workspace-5.26.4.tar.xz";
++      url = "${mirror}/stable/plasma/5.26.4/plasma-workspace-5.26.4.1.tar.xz";
++      sha256 = "7fcca23ff8de6f4aa2261f0180be54422f25047002b7ca6c648e7216459b80fc";
++      name = "plasma-workspace-5.26.4.1.tar.xz";
+     };
+   };
+   plasma-workspace-wallpapers = {
