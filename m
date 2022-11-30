@@ -1,62 +1,41 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_dbeaver:_fix_build_(jdk_=E2=86=92_jdk17)?=
-Date: Wed, 30 Nov 2022 21:50:32 +0000
-Message-ID: <203808.patch.fe39068e043e@nixpkgs.nixlore.dev>
-In-Reply-To: <203808@nixpkgs.nixlore.dev>
-References: <203808@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] [22.05] Prepare for backporting Chromium M108
+Date: Wed, 30 Nov 2022 21:50:41 +0000
+Message-ID: <203809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203808/commits/fe39068e043e78fba7db43cb352609553c7a131a
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203809
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is currently a build issue with jdk19 (the new default from 17
-after 2022-11-30; https://github.com/NixOS/nixpkgs/pull/199802)
----
- pkgs/applications/misc/dbeaver/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index e003787efc46..07d0534f0734 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -8,7 +8,7 @@
- , freetype
- , glib
- , gtk3
--, jdk
-+, jdk17
- , libX11
- , libXrender
- , libXtst
-@@ -46,7 +46,7 @@
-     freetype
-     glib
-     gtk3
--    jdk
-+    jdk17
-     libX11
-     libXrender
-     libXtst
-@@ -92,8 +92,8 @@
-       ln -s $out/Applications/DBeaver.app/Contents/MacOS/dbeaver $out/bin/dbeaver
- 
-       wrapProgram $out/Applications/DBeaver.app/Contents/MacOS/dbeaver \
--        --prefix JAVA_HOME : ${jdk.home} \
--        --prefix PATH : ${jdk}/bin
-+        --prefix JAVA_HOME : ${jdk17.home} \
-+        --prefix PATH : ${jdk17}/bin
- 
-       runHook postInstall
-     '' else ''
-@@ -107,7 +107,7 @@
-       patchelf --set-interpreter $interpreter $out/dbeaver/dbeaver
- 
-       makeWrapper $out/dbeaver/dbeaver $out/bin/dbeaver \
--        --prefix PATH : ${jdk}/bin \
-+        --prefix PATH : ${jdk17}/bin \
-         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath ([ glib gtk3 libXtst webkitgtk_4_1 glib-networking ])} \
-         --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules" \
-         --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
+#203729
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203809
+base-commit: 0244e143dc943bcf661fdaf581f01eb0f5000fcf
