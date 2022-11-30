@@ -1,19 +1,17 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-node-exporter 1.4.0 -> 1.5.0
-Date: Wed, 30 Nov 2022 16:47:27 +0000
-Message-ID: <203758.c1332453363@nixpkgs.nixlore.dev>
-In-Reply-To: <203758@nixpkgs.nixlore.dev>
-References: <203758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] git-credential-keepassxc: 0.10.1 -> 0.11.0
+Date: Wed, 30 Nov 2022 16:49:10 +0000
+Message-ID: <203762.r1199685702@nixpkgs.nixlore.dev>
+In-Reply-To: <203762@nixpkgs.nixlore.dev>
+References: <203762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203758#issuecomment-1332453363
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203762#pullrequestreview-1199685702
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 203758` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- prometheus-node-exporter
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
