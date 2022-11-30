@@ -1,17 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimp: remove ? null from inputs
-Date: Wed, 30 Nov 2022 13:41:34 +0000
-Message-ID: <203752.r1199346712@nixpkgs.nixlore.dev>
-In-Reply-To: <203752@nixpkgs.nixlore.dev>
-References: <203752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] licensee: 9.15.1 -> 9.15.3
+Date: Wed, 30 Nov 2022 13:45:13 +0000
+Message-ID: <203753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203752#pullrequestreview-1199346712
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203753
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #203680.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203753
+base-commit: 2564c288d5cab3e4f06629ed6736fa0eb281694c
