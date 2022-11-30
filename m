@@ -1,15 +1,25 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] NetBox avoid usage of base dir for dynamic content, fix LDAP configuration
-Date: Wed, 30 Nov 2022 09:10:29 +0000
-Message-ID: <200023.merged.1669799429@nixpkgs.nixlore.dev>
+Date: Wed, 30 Nov 2022 09:16:14 +0000
+Message-ID: <200023.c1331852711@nixpkgs.nixlore.dev>
 In-Reply-To: <200023@nixpkgs.nixlore.dev>
 References: <200023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200023
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200023#issuecomment-1331852711
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31f1a9a2a99570dcea1f459e6ddda7f66e861519.
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-200023-to-release-22.05 origin/release-22.05
+cd .worktree/backport-200023-to-release-22.05
+git checkout -b backport-200023-to-release-22.05
+ancref=$(git merge-base 25528d7ae1d576b25b066be30c2ebcfa8bb28c59 5a040c1991ae4e669369c73d39abe7528b5c4253)
+git cherry-pick -x $ancref..5a040c1991ae4e669369c73d39abe7528b5c4253
+```
