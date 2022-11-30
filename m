@@ -1,32 +1,20 @@
-From: "Bryn Edwards" <brynedwards@mailbox.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logseq: add NIXOS_OZONE_WL check
-Date: Wed, 30 Nov 2022 23:26:21 +0000
-Message-ID: <203828.patch.ffbea7a3d963@nixpkgs.nixlore.dev>
-In-Reply-To: <203828@nixpkgs.nixlore.dev>
-References: <203828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] mongoc: 1.8.0 -> 1.23.1
+Date: Wed, 30 Nov 2022 23:28:25 +0000
+Message-ID: <203829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203828/commits/ffbea7a3d96351e7af4f3fa6e0896659b3de5c46
-X-GitHub-Login: brynedwards
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203829
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/logseq/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #202609.
 
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index bb879bce1572..d9b0ccc9c34e 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -44,7 +44,8 @@ stdenv.mkDerivation rec {
-     # set the env "LOCAL_GIT_DIRECTORY" for dugite so that we can use the git in nixpkgs
-     makeWrapper ${electron}/bin/electron $out/bin/${pname} \
-       --set "LOCAL_GIT_DIRECTORY" ${git} \
--      --add-flags $out/share/${pname}/resources/app
-+      --add-flags $out/share/${pname}/resources/app \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-   '';
- 
-   passthru.updateScript = ./update.sh;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203829
+base-commit: 66f98cb43bc8e0df805c1c1f1d0e6b2cac815751
