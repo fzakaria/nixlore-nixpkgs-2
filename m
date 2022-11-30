@@ -1,514 +1,719 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/doc/rl-2211: cleanup
-Date: Wed, 30 Nov 2022 17:47:47 +0000
-Message-ID: <203777.patch.100793ae97f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/doc/rl-2211: more cleanup
+Date: Wed, 30 Nov 2022 17:47:48 +0000
+Message-ID: <203777.patch.32b91e1ed1b3@nixpkgs.nixlore.dev>
 In-Reply-To: <203777@nixpkgs.nixlore.dev>
 References: <203777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203777/commits/100793ae97f8e90796ce506b44b3d5cbe6c612c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203777/commits/32b91e1ed1b3f41389c27932d74c20e4834e74e8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 07fe1b987bb6c47dd43fb03c61cc0dea648145b7)
+(cherry picked from commit 068f7348db86a08b108bcce5cb8320685534de17)
 ---
- .../from_md/release-notes/rl-2211.section.xml | 267 +++++++++---------
- .../manual/release-notes/rl-2211.section.md   |  96 +++----
- 2 files changed, 178 insertions(+), 185 deletions(-)
+ .../from_md/release-notes/rl-2211.section.xml | 292 +++++++++---------
+ .../manual/release-notes/rl-2211.section.md   | 103 +++---
+ 2 files changed, 197 insertions(+), 198 deletions(-)
 
 diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 54e40a8fba78..6689d2389eb2 100644
+index 6689d2389eb2..2c64ea535c7e 100644
 --- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
 +++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -1,9 +1,18 @@
- <section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-release-22.11">
+@@ -2,7 +2,7 @@
    <title>Release 22.11 (“Raccoon”, 2022.11/??)</title>
-+  <para>
-+    The NixOS release team is happy to announce a new version of NixOS
-+    22.11. NixOS is both a linux distribution, and a set of packages
-+    usable on other Linux systems and macOS.
-+  </para>
    <para>
-     This release is supported until the end of June 2023, handing over
-     to NixOS 23.05.
+     The NixOS release team is happy to announce a new version of NixOS
+-    22.11. NixOS is both a linux distribution, and a set of packages
++    22.11. NixOS is both a Linux distribution, and a set of packages
+     usable on other Linux systems and macOS.
    </para>
-+  <para>
-+    To upgrade to the latest release follow the
-+    <link linkend="sec-upgrading">upgrade chapter</link>.
-+  </para>
-   <section xml:id="sec-release-22.11-highlights">
-     <title>Highlights</title>
-     <para>
-@@ -69,85 +78,70 @@
+   <para>
+@@ -190,9 +190,10 @@
+       <listitem>
+         <para>
+           For cross-compilation targets that can also run on the
+-          building machine, we also enabled running tests now. This is
+-          for example the case for the pkgsStatic and pkgsLLVm package
+-          sets or i686 packages on <literal>x86_64</literal> machine.
++          building machine, we now run tests. This, for example, is the
++          case for the <literal>pkgsStatic</literal> and
++          <literal>pkgsLLVM</literal> package sets or i686 packages on
++          <literal>x86_64</literal> machines.
+         </para>
+       </listitem>
+       <listitem>
+@@ -242,9 +243,12 @@
+     <itemizedlist>
+       <listitem>
+         <para>
+-          Nix has been upgraded from
+-          <link xlink:href="https://github.com/NixOS/nix/compare/2.8.1...2.11.0">v2.8.1
+-          to v2.11.0</link>
++          Nix has been upgraded from v2.8.1 to v2.11.0. For more
++          information, please see the release notes for
++          <link xlink:href="https://nixos.org/manual/nix/stable/release-notes/rl-2.9.html">2.9</link>,
++          <link xlink:href="https://nixos.org/manual/nix/stable/release-notes/rl-2.10.html">2.10</link>
++          and
++          <link xlink:href="https://nixos.org/manual/nix/stable/release-notes/rl-2.11.html">2.11</link>.
+         </para>
+       </listitem>
+       <listitem>
+@@ -254,9 +258,9 @@
        </listitem>
        <listitem>
          <para>
 -          GNOME has been upgraded to version 43. Please take a look at
 -          their <link xlink:href="https://release.gnome.org/43/">Release
 -          Notes</link> for details.
-+          The NixOS documentation is now generated from markdown. While
-+          docbook is still part of the documentation build process, it’s
-+          a big step towards the full migration.
++          GNOME has been upgraded to version 43. Please see the
++          <link xlink:href="https://release.gnome.org/43/">release
++          notes</link> for details.
          </para>
        </listitem>
        <listitem>
-         <para>
--          KDE Plasma has been upgraded from v5.24 to v5.26. Please see
--          the release notes for
--          <link xlink:href="https://kde.org/announcements/plasma/5/5.25.0/">v5.25</link>
--          and
--          <link xlink:href="https://kde.org/announcements/plasma/5/5.26.0/">v5.26</link>
--          for more details on the included changes.
-+          <literal>aarch64-linux</literal> is now included in the
-+          <literal>nixos-22.11</literal> and
-+          <literal>nixos-22.11-small</literal> channels. This means that
-+          when those channel update, both
-+          <literal>x86_64-linux</literal> and
-+          <literal>aarch64-linux</literal> will be available in the
-+          binary cache.
-         </para>
+@@ -290,7 +294,7 @@
        </listitem>
        <listitem>
          <para>
--          Cinnamon has been updated to 5.4, and the Cinnamon module now
--          defaults to Blueman as the Bluetooth manager and slick-greeter
--          as the LightDM greeter, to match upstream.
-+          <literal>aarch64-linux</literal> ISOs are now available on the
-+          <link xlink:href="https://nixos.org/download.html">downloads
-+          page</link>.
+-          Python now defalts to 3.10, updated from 3.9.
++          Python now defaults to 3.10, updated from 3.9.
          </para>
-       </listitem>
-       <listitem>
-         <para>
--          OpenSSL now defaults to OpenSSL 3, updated from 1.1.1.
-+          <literal>nsncd</literal> is now available as a replacement of
-+          <literal>nscd</literal>.
-         </para>
--      </listitem>
--      <listitem>
-         <para>
--          PHP now defaults to PHP 8.1, updated from 8.0.
-+          <literal>nscd</literal> is responsible for resolving
-+          hostnames, users and more in NixOS and has been a long
-+          standing source of bugs, such as sporadic network freezes.
-         </para>
--      </listitem>
--      <listitem>
-         <para>
--          PHP is now built in <literal>NTS</literal> (Non-Thread Safe)
--          mode by default.
-+          More context in this
-+          <link xlink:href="https://github.com/NixOS/nixpkgs/issues/135888">issue</link>.
-         </para>
--        <itemizedlist spacing="compact">
--          <listitem>
--            <para>
--              For Apache and <literal>mod_php</literal> usage, we enable
--              <literal>ZTS</literal> (Zend Thread Safe) mode. This has
--              been a common practice for a long time in other
--              distributions.
--            </para>
--          </listitem>
--        </itemizedlist>
--      </listitem>
--      <listitem>
-         <para>
--          Perl has been updated to 5.36, and its core module
--          <literal>HTTP::Tiny</literal> was patched to verify SSL/TLS
--          certificates by default.
--        </para>
--      </listitem>
--      <listitem>
--        <para>
--          <literal>nscd</literal> functionality, necessary to provide
--          non-glibc-builtin NSS modules (such as
--          <literal>nss_systemd</literal> or <literal>nss_ldap</literal>)
--          can now be provided by <literal>nsncd</literal>, by setting
-+          Help us test the new implementation by setting
-           <literal>services.nscd.enableNsncd</literal> to
-           <literal>true</literal>.
-         </para>
-         <para>
--          The <literal>nscd</literal> daemon provided by glibc, which is
--          currently used by NixOS isn’t very reliable. For example, it’s
--          <link xlink:href="https://github.com/NixOS/nixpkgs/issues/135888">not
--          fully possible to disable caching functionality</link>,
--          causing various issues and failed lookups.
-+          We plan to use <literal>nsncd</literal> by default in NixOS
-+          23.05.
-         </para>
-+      </listitem>
-+      <listitem>
-         <para>
--          In contrast to nscd’s behavior of caching module responses on
--          its own, nsncd merely forwards requests to NSS modules, which
--          might cache or not.
-+          Linode cloud images are now supported by importing
-+          <literal>${modulesPath}/virtualisation/linode-image.nix</literal>
-+          and accessing <literal>system.build.linodeImage</literal> on
-+          the output.
-         </para>
-+      </listitem>
-+      <listitem>
-         <para>
--          We plan to use <literal>nsncd</literal> by default in NixOS
--          23.05.
-+          <literal>hardware.nvidia</literal> has a new option,
-+          <literal>hardware.nvidia.open</literal>, that can be used to
-+          enable the usage of NVIDIA’s open-source kernel driver. Note
-+          that the driver’s support for GeForce and Workstation GPUs is
-+          still alpha quality, see
-+          <link xlink:href="https://developer.nvidia.com/blog/nvidia-releases-open-source-gpu-kernel-modules/">the
-+          release announcement</link> for more information.
-         </para>
-       </listitem>
-       <listitem>
-@@ -178,61 +172,6 @@
-           </listitem>
-         </itemizedlist>
-       </listitem>
--      <listitem>
--        <para>
--          <literal>nixos-generate-config</literal> now generates
--          configurations that can be built in pure mode. This is
--          achieved by setting the new
--          <literal>nixpkgs.hostPlatform</literal> option.
--        </para>
--        <para>
--          You may have to unset the <literal>system</literal> parameter
--          in <literal>lib.nixosSystem</literal>, or similarly remove
--          definitions of the
--          <literal>nixpkgs.{system,localSystem,crossSystem}</literal>
--          options.
--        </para>
--        <para>
--          Alternatively, you can remove the
--          <literal>hostPlatform</literal> line and use NixOS like you
--          would in NixOS 22.05 and earlier.
--        </para>
--      </listitem>
--      <listitem>
--        <para>
--          It is now possible to generate NixOS images for the Linode
--          cloud provider, via
--          <literal>system.build.linodeImage</literal>.
--        </para>
--      </listitem>
--      <listitem>
--        <para>
--          <literal>hardware.nvidia</literal> has a new option,
--          <literal>hardware.nvidia.open</literal>, that can be used to
--          enable the usage of NVIDIA’s open-source kernel driver. Note
--          that the driver’s support for GeForce and Workstation GPUs is
--          still alpha quality, see
--          <link xlink:href="https://developer.nvidia.com/blog/nvidia-releases-open-source-gpu-kernel-modules/">the
--          release announcement</link> for more information.
--        </para>
--      </listitem>
--      <listitem>
--        <para>
--          <literal>aarch64-linux</literal> is now included in the
--          <literal>nixos-22.11</literal> and
--          <literal>nixos-22.11-small</literal> channels. This means that
--          <literal>x86_64-linux</literal> and
--          <literal>aarch64-linux</literal> will recieve updates at the
--          same time.
--        </para>
--      </listitem>
--      <listitem>
--        <para>
--          <literal>aarch64-linux</literal> ISOs are now available on the
--          <link xlink:href="https://nixos.org/download.html">downloads
--          page</link>.
--        </para>
--      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-22.11-internal">
-@@ -240,38 +179,28 @@
-     <itemizedlist>
-       <listitem>
-         <para>
--          Improved performances of
--          <literal>lib.closePropagation</literal> which was previously
--          quadratic. This is used in e.g.
--          <literal>ghcWithPackages</literal>. Please see backward
--          incompatibilities notes below.
-+          Haskell <literal>ghcWithPackages</literal> is now up to 15
-+          times faster to evaluate, thanks to changing
-+          <literal>lib.closePropagation</literal> from a quadratic to
-+          linear complexity. Please see backward incompatibilities notes
-+          below.
-+          <link xlink:href="https://github.com/NixOS/nixpkgs/pull/194391">https://github.com/NixOS/nixpkgs/pull/194391</link>
-         </para>
-       </listitem>
-       <listitem>
-         <para>
--          During cross-compilation, tests are now executed if the test
--          suite can be executed by the build platform. This is the case
--          when doing “native” cross-compilation where the build and host
--          platforms are largely the same, but the nixpkgs’ cross
--          compilation infrastructure is used, e.g.
--          <literal>pkgsStatic</literal> and <literal>pkgsLLVM</literal>.
--          Another possibility is that the build platform is a superset
--          of the host platform, e.g. when cross-compiling from
--          <literal>x86_64-unknown-linux</literal> to
--          <literal>i686-unknown-linux</literal>. The predicate gating
--          test suite execution is the newly added
--          <literal>canExecute</literal> predicate: You can e.g. check if
--          <literal>stdenv.buildPlatform</literal> can execute binaries
--          built for <literal>stdenv.hostPlatform</literal> (i.e.
--          produced by <literal>stdenv.cc</literal>) by evaluating
--          <literal>stdenv.buildPlatform.canExecute stdenv.hostPlatform</literal>.
-+          For cross-compilation targets that can also run on the
-+          building machine, we also enabled running tests now. This is
-+          for example the case for the pkgsStatic and pkgsLLVm package
-+          sets or i686 packages on <literal>x86_64</literal> machine.
-         </para>
-       </listitem>
-       <listitem>
-         <para>
--          The <literal>nixpkgs.hostPlatform</literal> and
--          <literal>nixpkgs.buildPlatform</literal> options have been
--          added. These cover and override the
-+          To simplify cross-compilation in NixOS, this release
-+          introduces the <literal>nixpkgs.hostPlatform</literal> and
-+          <literal>nixpkgs.buildPlatform</literal> options. These cover
-+          and override the
-           <literal>nixpkgs.{system,localSystem,crossSystem}</literal>
-           options.
-         </para>
-@@ -308,6 +237,64 @@
        </listitem>
      </itemizedlist>
-   </section>
-+  <section xml:id="sec-release-22.11-version-updates">
-+    <title>Notable version updates</title>
-+    <itemizedlist>
-+      <listitem>
-+        <para>
-+          Nix has been upgraded from
-+          <link xlink:href="https://github.com/NixOS/nix/compare/2.8.1...2.11.0">v2.8.1
-+          to v2.11.0</link>
-+        </para>
-+      </listitem>
-+      <listitem>
-+        <para>
-+          OpenSSL now defaults to OpenSSL 3, updated from 1.1.1.
-+        </para>
-+      </listitem>
-+      <listitem>
-+        <para>
-+          GNOME has been upgraded to version 43. Please take a look at
-+          their <link xlink:href="https://release.gnome.org/43/">Release
-+          Notes</link> for details.
-+        </para>
-+      </listitem>
-+      <listitem>
-+        <para>
-+          KDE Plasma has been upgraded from v5.24 to v5.26. Please see
-+          the release notes for
-+          <link xlink:href="https://kde.org/announcements/plasma/5/5.25.0/">v5.25</link>
-+          and
-+          <link xlink:href="https://kde.org/announcements/plasma/5/5.26.0/">v5.26</link>
-+          for more details on the included changes.
-+        </para>
-+      </listitem>
-+      <listitem>
-+        <para>
-+          Cinnamon has been updated to 5.4, and the Cinnamon module now
-+          defaults to Blueman as the Bluetooth manager and slick-greeter
-+          as the LightDM greeter, to match upstream.
-+        </para>
-+      </listitem>
-+      <listitem>
-+        <para>
-+          PHP now defaults to PHP 8.1, updated from 8.0.
-+        </para>
-+      </listitem>
-+      <listitem>
-+        <para>
-+          Perl has been updated to 5.36, and its core module
-+          <literal>HTTP::Tiny</literal> was patched to verify SSL/TLS
-+          certificates by default.
-+        </para>
-+      </listitem>
-+      <listitem>
-+        <para>
-+          Python now defalts to 3.10, updated from 3.9.
-+        </para>
-+      </listitem>
-+    </itemizedlist>
-+  </section>
-   <section xml:id="sec-release-22.11-incompatibilities">
-     <title>Backward Incompatibilities</title>
-     <itemizedlist>
-@@ -908,6 +895,22 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
-   <section xml:id="sec-release-22.11-notable-changes">
-     <title>Other Notable Changes</title>
+@@ -393,7 +397,7 @@
+           checkouts via the <literal>sparseCheckout</literal> option.
+           This used to accept a multi-line string with
+           directories/patterns to check out, but now requires a list of
+-          strings
++          strings.
+         </para>
+       </listitem>
+       <listitem>
+@@ -403,7 +407,7 @@
+           <literal>ssh-keygen -A</literal> as they are insecure. Also,
+           <literal>SetEnv</literal> directives in
+           <literal>ssh_config</literal> and
+-          <literal>sshd_config</literal> are now first-match-wins
++          <literal>sshd_config</literal> are now first-match-wins.
+         </para>
+       </listitem>
+       <listitem>
+@@ -511,7 +515,7 @@
+           <literal>kanidm</literal> has been updated to 1.1.0-alpha.10
+           and now requires a TLS certificate and key. It will always
+           start <literal>https</literal> and-–-if enabled-–-an LDAPS
+-          server and no HTTP and LDAP server anymore
++          server and no HTTP and LDAP server anymore.
+         </para>
+       </listitem>
+       <listitem>
+@@ -1527,6 +1531,13 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
+   <section xml:id="sec-release-22.11-new-services">
+     <title>New Services</title>
      <itemizedlist>
 +      <listitem>
 +        <para>
-+          PHP is now built in <literal>NTS</literal> (Non-Thread Safe)
-+          mode by default.
++          <link xlink:href="https://git.sr.ht/~migadu/alps">alps</link>,
++          a simple and extensible webmail. Available as
++          <link linkend="opt-services.alps.enable">services.alps</link>.
 +        </para>
-+        <itemizedlist spacing="compact">
-+          <listitem>
-+            <para>
-+              For Apache and <literal>mod_php</literal> usage, we enable
-+              <literal>ZTS</literal> (Zend Thread Safe) mode. This has
-+              been a common practice for a long time in other
-+              distributions.
-+            </para>
-+          </listitem>
-+        </itemizedlist>
 +      </listitem>
        <listitem>
          <para>
-           <literal>firefox</literal>, <literal>thunderbird</literal> and
+           <link xlink:href="https://github.com/jollheef/appvm">appvm</link>,
+@@ -1536,26 +1547,26 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://github.com/maxbrunet/automatic-timezoned">automatic-timezoned</link>.
+-          a Linux daemon to automatically update the system timezone
+-          based on location. Available as
+-          <link linkend="opt-services.automatic-timezoned.enable">services.automatic-timezoned</link>.
++          <link xlink:href="https://www.ausweisapp.bund.de/">AusweisApp2</link>,
++          the authentication software for the German ID card. Available
++          as
++          <link linkend="opt-programs.ausweisapp.enable">programs.ausweisapp</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          [xray] (https://github.com/XTLS/Xray-core), a fully compatible
+-          v2ray-core replacement. Features XTLS, which when enabled on
+-          server and client, brings UDP FullCone NAT to proxy setups.
+-          Available as
+-          <link xlink:href="options.html#opt-services.xray.enable">services.xray</link>.
++          <link xlink:href="https://github.com/maxbrunet/automatic-timezoned">automatic-timezoned</link>.
++          a Linux daemon to automatically update the system timezone
++          based on location. Available as
++          <link linkend="opt-services.automatic-timezoned.enable">services.automatic-timezoned</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://github.com/mozilla-services/syncstorage-rs">syncstorage-rs</link>,
+-          a self-hostable sync server for Firefox. Available as
+-          <link xlink:href="options.html#opt-services.firefox-syncserver.enable">services.firefox-syncserver</link>.
++          <link xlink:href="https://www.dolibarr.org/">Dolibarr</link>,
++          an enterprise resource planning and customer relationship
++          manager. Enable using
++          <link linkend="opt-services.dolibarr.enable">services.dolibarr</link>.
+         </para>
+       </listitem>
+       <listitem>
+@@ -1567,64 +1578,77 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://komga.org/">Komga</link>, a free and
+-          open source comics/mangas media server. Available as
+-          <link linkend="opt-services.komga.enable">services.komga</link>.
++          <link xlink:href="https://github.com/shizunge/endlessh-go">endlessh-go</link>,
++          an SSH tarpit that exposes Prometheus metrics. Available as
++          <link linkend="opt-services.endlessh-go.enable">services.endlessh-go</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://tandoor.dev">Tandoor Recipes</link>,
+-          a self-hosted multi-tenant recipe collection. Available as
+-          <link xlink:href="options.html#opt-services.tandoor-recipes.enable">services.tandoor-recipes</link>.
++          <link xlink:href="https://github.com/skeeto/endlessh">endlessh</link>,
++          an SSH tarpit. Available as
++          <link linkend="opt-services.endlessh.enable">services.endlessh</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://hbase.apache.org/">HBase
+-          cluster</link>, a distributed, scalable, big data store.
++          <link xlink:href="https://evcc.io">EVCC</link> is an EV charge
++          controller with PV integration. It supports a multitude of
++          chargers, meters, vehicle APIs and more and ties that together
++          with a well-tested backend and a lightweight web frontend.
+           Available as
+-          <link xlink:href="options.html#opt-services.hadoop.hbase.enable">services.hadoop.hbase</link>.
++          <link linkend="opt-services.evcc.enable">services.evcc</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://github.com/edneville/please">Please</link>,
+-          a Sudo clone written in Rust. Available as
+-          <link linkend="opt-security.please.enable">security.please</link>
++          <link xlink:href="https://www.expressvpn.com">expressvpn</link>,
++          the CLI client for ExpressVPN. Available as
++          <link linkend="opt-services.expressvpn.enable">services.expressvpn</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://github.com/messagebird/sachet/">Sachet</link>,
+-          an SMS alerting tool for the Prometheus Alertmanager.
+-          Available as
+-          <link linkend="opt-services.prometheus.sachet.enable">services.prometheus.sachet</link>.
++          <link xlink:href="https://freshrss.org/">FreshRSS</link>, a
++          free, self-hostable RSS feed aggregator. Available as
++          <link linkend="opt-services.freshrss.enable">services.freshrss</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://evcc.io">EVCC</link> is an EV charge
+-          controller with PV integration. It supports a multitude of
+-          chargers, meters, vehicle APIs and more and ties that together
+-          with a well-tested backend and a lightweight web frontend.
+-          Available as
+-          <link linkend="opt-services.evcc.enable">services.evcc</link>.
++          <link xlink:href="https://garagehq.deuxfleurs.fr/">Garage</link>,
++          a simple object storage server for geodistributed deployments,
++          alternative to MinIO. Available as
++          <link linkend="opt-services.garage.enable">services.garage</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://github.com/leetronics/infnoise">infnoise</link>,
+-          a hardware True Random Number Generator dongle. Available as
+-          <link xlink:href="options.html#opt-services.infnoise.enable">services.infnoise</link>.
++          <link xlink:href="https://github.com/L11R/go-autoconfig">go-autoconfig</link>,
++          IMAP/SMTP autodiscover server. Available as
++          <link linkend="opt-services.go-autoconfig.enable">services.go-autoconfig</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://github.com/prymitive/kthxbye">kthxbye</link>,
+-          an alert acknowledgement management daemon for Prometheus
+-          Alertmanager. Available as
+-          <link xlink:href="options.html#opt-services.kthxbye.enable">services.kthxbye</link>
++          <link xlink:href="https://www.grafana.com/oss/tempo/">Grafana
++          Tempo</link>, a distributed tracing store. Available as
++          <link linkend="opt-services.tempo.enable">services.tempo</link>.
++        </para>
++      </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://hbase.apache.org/">HBase
++          cluster</link>, a distributed, scalable, big data store.
++          Available as
++          <link xlink:href="options.html#opt-services.hadoop.hbase.enable">services.hadoop.hbase</link>.
++        </para>
++      </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://github.com/leetronics/infnoise">infnoise</link>,
++          a hardware True Random Number Generator dongle. Available as
++          <link xlink:href="options.html#opt-services.infnoise.enable">services.infnoise</link>.
+         </para>
+       </listitem>
+       <listitem>
+@@ -1642,6 +1666,21 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
+           <link xlink:href="options.html#opt-services.karma.enable">services.karma</link>
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://komga.org/">Komga</link>, a free and
++          open source comics/mangas media server. Available as
++          <link linkend="opt-services.komga.enable">services.komga</link>.
++        </para>
++      </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://github.com/prymitive/kthxbye">kthxbye</link>,
++          an alert acknowledgement management daemon for Prometheus
++          Alertmanager. Available as
++          <link xlink:href="options.html#opt-services.kthxbye.enable">services.kthxbye</link>
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://languagetool.org/">languagetool</link>,
+@@ -1651,59 +1690,60 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://gitlab.com/CalcProgrammer1/OpenRGB/-/tree/master">OpenRGB</link>,
+-          a FOSS tool for controlling RGB lighting. Available as
+-          <link xlink:href="options.html#opt-services.hardware.openrgb.enable">services.hardware.openrgb.enable</link>.
++          <link xlink:href="https://listmonk.app">Listmonk</link>, a
++          self-hosted newsletter manager. Enable using
++          <link xlink:href="options.html#opt-services.listmonk.enable">services.listmonk</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://www.getoutline.com/">Outline</link>,
+-          a wiki and knowledge base similar to Notion. Available as
+-          <link linkend="opt-services.outline.enable">services.outline</link>.
++          <link xlink:href="https://mepo.milesalan.com">Mepo</link>, a
++          fast, simple, hackable OSM map viewer for mobile and desktop
++          Linux. Available as
++          <link linkend="opt-programs.mepo.enable">programs.mepo.enable</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://ntfy.sh">ntfy.sh</link>, a push
+-          notification service. Available as
+-          <link linkend="opt-services.ntfy-sh.enable">services.ntfy-sh</link>
++          <link xlink:href="https://troglobit.com/projects/merecat/">merecat</link>,
++          a small and easy HTTP server based on thttpd. Available as
++          <link linkend="opt-services.merecat.enable">services.merecat</link>
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://git.sr.ht/~migadu/alps">alps</link>,
+-          a simple and extensible webmail. Available as
+-          <link linkend="opt-services.alps.enable">services.alps</link>.
++          <link xlink:href="https://netbird.io">netbird</link>, a zero
++          configuration VPN. Available as
++          <link xlink:href="options.html#opt-services.netbird.enable">services.netbird</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://github.com/skeeto/endlessh">endlessh</link>,
+-          an SSH tarpit. Available as
+-          <link linkend="opt-services.endlessh.enable">services.endlessh</link>.
++          <link xlink:href="https://ntfy.sh">ntfy.sh</link>, a push
++          notification service. Available as
++          <link linkend="opt-services.ntfy-sh.enable">services.ntfy-sh</link>
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://github.com/shizunge/endlessh-go">endlessh-go</link>,
+-          an SSH tarpit that exposes Prometheus metrics. Available as
+-          <link linkend="opt-services.endlessh-go.enable">services.endlessh-go</link>.
++          <link xlink:href="https://gitlab.com/CalcProgrammer1/OpenRGB/-/tree/master">OpenRGB</link>,
++          a FOSS tool for controlling RGB lighting. Available as
++          <link xlink:href="options.html#opt-services.hardware.openrgb.enable">services.hardware.openrgb.enable</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://garagehq.deuxfleurs.fr/">Garage</link>,
+-          a simple object storage server for geodistributed deployments,
+-          alternative to MinIO. Available as
+-          <link linkend="opt-services.garage.enable">services.garage</link>.
++          <link xlink:href="https://www.getoutline.com/">Outline</link>,
++          a wiki and knowledge base similar to Notion. Available as
++          <link linkend="opt-services.outline.enable">services.outline</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://netbird.io">netbird</link>, a zero
+-          configuration VPN. Available as
+-          <link xlink:href="options.html#opt-services.netbird.enable">services.netbird</link>.
++          <link xlink:href="https://github.com/zalando/patroni">Patroni</link>,
++          a template for PostgreSQL HA with ZooKeeper, etcd or Consul.
++          Available as
++          <link xlink:href="options.html#opt-services.patroni.enable">services.patroni</link>.
+         </para>
+       </listitem>
+       <listitem>
+@@ -1717,45 +1757,46 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://schleuder.org/">schleuder</link>, a
+-          mailing list manager with PGP support. Enable using
+-          <link linkend="opt-services.schleuder.enable">services.schleuder</link>.
++          <link xlink:href="https://github.com/edneville/please">Please</link>,
++          a Sudo clone written in Rust. Available as
++          <link linkend="opt-security.please.enable">security.please</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://www.dolibarr.org/">Dolibarr</link>,
+-          an enterprise resource planning and customer relationship
+-          manager. Enable using
+-          <link linkend="opt-services.dolibarr.enable">services.dolibarr</link>.
++          <link xlink:href="https://github.com/prometheus-community/ipmi_exporter">Prometheus
++          IPMI exporter</link>, an IPMI exporter for Prometheus.
++          Available as
++          <link linkend="opt-services.prometheus.exporters.ipmi.enable">services.prometheus.exporters.ipmi</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://freshrss.org/">FreshRSS</link>, a
+-          free, self-hostable RSS feed aggregator. Available as
+-          <link linkend="opt-services.freshrss.enable">services.freshrss</link>.
++          <link xlink:href="https://github.com/messagebird/sachet/">Sachet</link>,
++          an SMS alerting tool for the Prometheus Alertmanager.
++          Available as
++          <link linkend="opt-services.prometheus.sachet.enable">services.prometheus.sachet</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://www.expressvpn.com">expressvpn</link>,
+-          the CLI client for ExpressVPN. Available as
+-          <link linkend="opt-services.expressvpn.enable">services.expressvpn</link>.
++          <link xlink:href="https://schleuder.org/">schleuder</link>, a
++          mailing list manager with PGP support. Enable using
++          <link linkend="opt-services.schleuder.enable">services.schleuder</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://troglobit.com/projects/merecat/">merecat</link>,
+-          a small and easy HTTP server based on thttpd. Available as
+-          <link linkend="opt-services.merecat.enable">services.merecat</link>
++          <link xlink:href="https://github.com/mozilla-services/syncstorage-rs">syncstorage-rs</link>,
++          a self-hostable sync server for Firefox. Available as
++          <link xlink:href="options.html#opt-services.firefox-syncserver.enable">services.firefox-syncserver</link>.
+         </para>
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://github.com/L11R/go-autoconfig">go-autoconfig</link>,
+-          IMAP/SMTP autodiscover server. Available as
+-          <link linkend="opt-services.go-autoconfig.enable">services.go-autoconfig</link>.
++          <link xlink:href="https://tandoor.dev">Tandoor Recipes</link>,
++          a self-hosted multi-tenant recipe collection. Available as
++          <link xlink:href="options.html#opt-services.tandoor-recipes.enable">services.tandoor-recipes</link>.
+         </para>
+       </listitem>
+       <listitem>
+@@ -1769,33 +1810,9 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://www.grafana.com/oss/tempo/">Grafana
+-          Tempo</link>, a distributed tracing store. Available as
+-          <link linkend="opt-services.tempo.enable">services.tempo</link>.
+-        </para>
+-      </listitem>
+-      <listitem>
+-        <para>
+-          <link xlink:href="https://www.ausweisapp.bund.de/">AusweisApp2</link>,
+-          the authentication software for the German ID card. Available
+-          as
+-          <link linkend="opt-programs.ausweisapp.enable">programs.ausweisapp</link>.
+-        </para>
+-      </listitem>
+-      <listitem>
+-        <para>
+-          <link xlink:href="https://github.com/zalando/patroni">Patroni</link>,
+-          a template for PostgreSQL HA with ZooKeeper, etcd or Consul.
+-          Available as
+-          <link xlink:href="options.html#opt-services.patroni.enable">services.patroni</link>.
+-        </para>
+-      </listitem>
+-      <listitem>
+-        <para>
+-          <link xlink:href="https://github.com/prometheus-community/ipmi_exporter">Prometheus
+-          IPMI exporter</link>, an IPMI exporter for Prometheus.
+-          Available as
+-          <link linkend="opt-services.prometheus.exporters.ipmi.enable">services.prometheus.exporters.ipmi</link>.
++          <link xlink:href="https://uptime.kuma.pet/">Uptime
++          Kuma</link>, a fancy self-hosted monitoring tool. Available as
++          <link linkend="opt-services.uptime-kuma.enable">services.uptime-kuma</link>.
+         </para>
+       </listitem>
+       <listitem>
+@@ -1808,24 +1825,11 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
+       </listitem>
+       <listitem>
+         <para>
+-          <link xlink:href="https://listmonk.app">Listmonk</link>, a
+-          self-hosted newsletter manager. Enable using
+-          <link xlink:href="options.html#opt-services.listmonk.enable">services.listmonk</link>.
+-        </para>
+-      </listitem>
+-      <listitem>
+-        <para>
+-          <link xlink:href="https://uptime.kuma.pet/">Uptime
+-          Kuma</link>, a fancy self-hosted monitoring tool. Available as
+-          <link linkend="opt-services.uptime-kuma.enable">services.uptime-kuma</link>.
+-        </para>
+-      </listitem>
+-      <listitem>
+-        <para>
+-          <link xlink:href="https://mepo.milesalan.com">Mepo</link>, a
+-          fast, simple, hackable OSM map viewer for mobile and desktop
+-          Linux. Available as
+-          <link linkend="opt-programs.mepo.enable">programs.mepo.enable</link>.
++          [xray] (https://github.com/XTLS/Xray-core), a fully compatible
++          v2ray-core replacement. Features XTLS, which when enabled on
++          server and client, brings UDP FullCone NAT to proxy setups.
++          Available as
++          <link xlink:href="options.html#opt-services.xray.enable">services.xray</link>.
+         </para>
+       </listitem>
+     </itemizedlist>
 diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index 941bd0521eaf..00e815fa66ac 100644
+index 00e815fa66ac..b93235dd4dec 100644
 --- a/nixos/doc/manual/release-notes/rl-2211.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -1,7 +1,11 @@
+@@ -1,6 +1,6 @@
  # Release 22.11 (“Raccoon”, 2022.11/??) {#sec-release-22.11}
  
-+The NixOS release team is happy to announce a new version of NixOS 22.11. NixOS is both a linux distribution, and a set of packages usable on other Linux systems and macOS.
-+
+-The NixOS release team is happy to announce a new version of NixOS 22.11. NixOS is both a linux distribution, and a set of packages usable on other Linux systems and macOS.
++The NixOS release team is happy to announce a new version of NixOS 22.11. NixOS is both a Linux distribution, and a set of packages usable on other Linux systems and macOS.
+ 
  This release is supported until the end of June 2023, handing over to NixOS 23.05.
  
-+To upgrade to the latest release follow the [upgrade chapter](#sec-upgrading).
-+
- ## Highlights {#sec-release-22.11-highlights}
+@@ -26,9 +26,9 @@ In addition to numerous new and upgraded packages, this release includes the fol
+ - `nsncd` is now available as a replacement of `nscd`.
  
- In addition to numerous new and upgraded packages, this release includes the following highlights:
-@@ -13,74 +17,37 @@ In addition to numerous new and upgraded packages, this release includes the fol
-     - On the other hand, for interactively configured user passwords, simply re-set the passwords for all users with `passwd`.
-     - This release introduces warnings for the use of deprecated hash algorithms for both methods of configuring passwords. To make sure you migrated correctly, run `nixos-rebuild switch`.
+   `nscd` is responsible for resolving hostnames, users and more in NixOS and has been a long standing source of bugs, such as sporadic network freezes.
+-  
++
+   More context in this [issue](https://github.com/NixOS/nixpkgs/issues/135888).
+-  
++
+   Help us test the new implementation by setting `services.nscd.enableNsncd` to `true`.
+ 
+   We plan to use `nsncd` by default in NixOS 23.05.
+@@ -45,7 +45,7 @@ In addition to numerous new and upgraded packages, this release includes the fol
+ 
+ - Haskell `ghcWithPackages` is now up to 15 times faster to evaluate, thanks to changing `lib.closePropagation` from a quadratic to linear complexity. Please see backward incompatibilities notes below. <https://github.com/NixOS/nixpkgs/pull/194391>
+ 
+-- For cross-compilation targets that can also run on the building machine, we also enabled running tests now. This is for example the case for the pkgsStatic and pkgsLLVm package sets or i686 packages on `x86_64` machine.
++- For cross-compilation targets that can also run on the building machine, we now run tests. This, for example, is the case for the `pkgsStatic` and `pkgsLLVM` package sets or i686 packages on `x86_64` machines.
+ 
+ - To simplify cross-compilation in NixOS, this release introduces the `nixpkgs.hostPlatform` and `nixpkgs.buildPlatform` options. These cover and override the `nixpkgs.{system,localSystem,crossSystem}` options.
+ 
+@@ -66,11 +66,11 @@ In addition to numerous new and upgraded packages, this release includes the fol
+ 
+ ## Notable version updates {#sec-release-22.11-version-updates}
+ 
+-- Nix has been upgraded from [v2.8.1 to v2.11.0](https://github.com/NixOS/nix/compare/2.8.1...2.11.0)
++- Nix has been upgraded from v2.8.1 to v2.11.0. For more information, please see the release notes for [2.9](https://nixos.org/manual/nix/stable/release-notes/rl-2.9.html), [2.10](https://nixos.org/manual/nix/stable/release-notes/rl-2.10.html) and [2.11](https://nixos.org/manual/nix/stable/release-notes/rl-2.11.html).
+ 
+ - OpenSSL now defaults to OpenSSL 3, updated from 1.1.1.
  
 -- GNOME has been upgraded to version 43. Please take a look at their [Release Notes](https://release.gnome.org/43/) for details.
--
--- KDE Plasma has been upgraded from v5.24 to v5.26. Please see the release notes for [v5.25](https://kde.org/announcements/plasma/5/5.25.0/) and [v5.26](https://kde.org/announcements/plasma/5/5.26.0/) for more details on the included changes.
--
--- Cinnamon has been updated to 5.4, and the Cinnamon module now defaults to
--  Blueman as the Bluetooth manager and slick-greeter as the LightDM greeter, to match upstream.
--
--- OpenSSL now defaults to OpenSSL 3, updated from 1.1.1.
-+- The NixOS documentation is now generated from markdown. While docbook is still part of the documentation build process, it's a big step towards the full migration.
++- GNOME has been upgraded to version 43. Please see the [release notes](https://release.gnome.org/43/) for details.
  
--- PHP now defaults to PHP 8.1, updated from 8.0.
-+- `aarch64-linux` is now included in the `nixos-22.11` and `nixos-22.11-small` channels. This means that when those channel update, both `x86_64-linux` and `aarch64-linux` will be available in the binary cache.
+ - KDE Plasma has been upgraded from v5.24 to v5.26. Please see the release notes for [v5.25](https://kde.org/announcements/plasma/5/5.25.0/) and [v5.26](https://kde.org/announcements/plasma/5/5.26.0/) for more details on the included changes.
  
--- PHP is now built in `NTS` (Non-Thread Safe) mode by default.
--  - For Apache and `mod_php` usage, we enable `ZTS` (Zend Thread Safe) mode. This has been a
--  common practice for a long time in other distributions.
-+- `aarch64-linux` ISOs are now available on the [downloads page](https://nixos.org/download.html).
+@@ -81,7 +81,7 @@ In addition to numerous new and upgraded packages, this release includes the fol
  
--- Perl has been updated to 5.36, and its core module `HTTP::Tiny` was patched to verify SSL/TLS certificates by default.
-+- `nsncd` is now available as a replacement of `nscd`.
+ - Perl has been updated to 5.36, and its core module `HTTP::Tiny` was patched to verify SSL/TLS certificates by default.
  
--- `nscd` functionality, necessary to provide non-glibc-builtin NSS
--   modules (such as `nss_systemd` or `nss_ldap`) can now be provided by
--   `nsncd`, by setting `services.nscd.enableNsncd` to `true`.
-+  `nscd` is responsible for resolving hostnames, users and more in NixOS and has been a long standing source of bugs, such as sporadic network freezes.
-+  
-+  More context in this [issue](https://github.com/NixOS/nixpkgs/issues/135888).
-+  
-+  Help us test the new implementation by setting `services.nscd.enableNsncd` to `true`.
+-- Python now defalts to 3.10, updated from 3.9.
++- Python now defaults to 3.10, updated from 3.9.
  
--   The `nscd` daemon provided by glibc, which is currently used by NixOS isn't
--   very reliable. For example, it's [not fully possible to disable caching
--   functionality](https://github.com/NixOS/nixpkgs/issues/135888), causing
--   various issues and failed lookups.
-+  We plan to use `nsncd` by default in NixOS 23.05.
- 
--   In contrast to nscd's behavior of caching module responses on its own,
--   nsncd merely forwards requests to NSS modules, which might cache or not.
-+- Linode cloud images are now supported by importing `${modulesPath}/virtualisation/linode-image.nix` and accessing `system.build.linodeImage` on the output.
- 
--   We plan to use `nsncd` by default in NixOS 23.05.
-+- `hardware.nvidia` has a new option, `hardware.nvidia.open`, that can be used to enable the usage of NVIDIA's open-source kernel driver. Note that the driver's support for GeForce and Workstation GPUs is still alpha quality, see [the release announcement](https://developer.nvidia.com/blog/nvidia-releases-open-source-gpu-kernel-modules/) for more information.
- 
- - The `emacs` package now makes use of native compilation which means:
-   - Emacs packages from Nixpkgs, builtin or not, will do native compilation ahead of time so you can enjoy the benefit of native compilation without compiling them on you machine;
-   - Emacs packages from somewhere else, e.g. `package-install`, will perform asynchronously deferred native compilation. If you do not want this, maybe to avoid CPU consumption for compilation, you can use `(setq native-comp-deferred-compilation nil)` to disable it while still benefiting from native compilation for packages from Nixpkgs.
- 
--- `nixos-generate-config` now generates configurations that can be built in pure
--  mode. This is achieved by setting the new `nixpkgs.hostPlatform` option.
--
--  You may have to unset the `system` parameter in `lib.nixosSystem`, or similarly
--  remove definitions of the `nixpkgs.{system,localSystem,crossSystem}` options.
--
--  Alternatively, you can remove the `hostPlatform` line and use NixOS like you
--  would in NixOS 22.05 and earlier.
--
--- It is now possible to generate NixOS images for the Linode cloud provider, via `system.build.linodeImage`.
--
--- `hardware.nvidia` has a new option, `hardware.nvidia.open`, that can be used to enable the usage of NVIDIA's open-source kernel driver. Note that the driver's support for GeForce and Workstation GPUs is still alpha quality, see [the release announcement](https://developer.nvidia.com/blog/nvidia-releases-open-source-gpu-kernel-modules/) for more information.
--
--- `aarch64-linux` is now included in the `nixos-22.11` and `nixos-22.11-small` channels. This means that `x86_64-linux` and `aarch64-linux` will recieve updates at the same time.
-+## Internal changes {#sec-release-22.11-internal}
- 
--- `aarch64-linux` ISOs are now available on the [downloads page](https://nixos.org/download.html).
-+- Haskell `ghcWithPackages` is now up to 15 times faster to evaluate, thanks to changing `lib.closePropagation` from a quadratic to linear complexity. Please see backward incompatibilities notes below. <https://github.com/NixOS/nixpkgs/pull/194391>
- 
--## Internal changes {#sec-release-22.11-internal}
-+- For cross-compilation targets that can also run on the building machine, we also enabled running tests now. This is for example the case for the pkgsStatic and pkgsLLVm package sets or i686 packages on `x86_64` machine.
- 
--- Improved performances of `lib.closePropagation` which was previously quadratic. This is used in e.g. `ghcWithPackages`. Please see backward incompatibilities notes below.
--- During cross-compilation, tests are now executed if the test suite can be executed
--  by the build platform. This is the case when doing “native” cross-compilation
--  where the build and host platforms are largely the same, but the nixpkgs' cross
--  compilation infrastructure is used, e.g. `pkgsStatic` and `pkgsLLVM`. Another
--  possibility is that the build platform is a superset of the host platform, e.g. when
--  cross-compiling from `x86_64-unknown-linux` to `i686-unknown-linux`.
--  The predicate gating test suite execution is the newly added `canExecute`
--  predicate: You can e.g. check if `stdenv.buildPlatform` can execute binaries
--  built for `stdenv.hostPlatform` (i.e. produced by `stdenv.cc`) by evaluating
--  `stdenv.buildPlatform.canExecute stdenv.hostPlatform`.
--
--- The `nixpkgs.hostPlatform` and `nixpkgs.buildPlatform` options have been added.
--  These cover and override the `nixpkgs.{system,localSystem,crossSystem}` options.
-+- To simplify cross-compilation in NixOS, this release introduces the `nixpkgs.hostPlatform` and `nixpkgs.buildPlatform` options. These cover and override the `nixpkgs.{system,localSystem,crossSystem}` options.
- 
-    - `hostPlatform` is the platform or "`system`" string of the NixOS system
-      described by the configuration.
-@@ -97,6 +64,25 @@ In addition to numerous new and upgraded packages, this release includes the fol
-   for a transition period so that in time the ecosystem can switch without
-   breaking compatibility with any supported NixOS release.
- 
-+## Notable version updates {#sec-release-22.11-version-updates}
-+
-+- Nix has been upgraded from [v2.8.1 to v2.11.0](https://github.com/NixOS/nix/compare/2.8.1...2.11.0)
-+
-+- OpenSSL now defaults to OpenSSL 3, updated from 1.1.1.
-+
-+- GNOME has been upgraded to version 43. Please take a look at their [Release Notes](https://release.gnome.org/43/) for details.
-+
-+- KDE Plasma has been upgraded from v5.24 to v5.26. Please see the release notes for [v5.25](https://kde.org/announcements/plasma/5/5.25.0/) and [v5.26](https://kde.org/announcements/plasma/5/5.26.0/) for more details on the included changes.
-+
-+- Cinnamon has been updated to 5.4, and the Cinnamon module now defaults to
-+  Blueman as the Bluetooth manager and slick-greeter as the LightDM greeter, to match upstream.
-+
-+- PHP now defaults to PHP 8.1, updated from 8.0.
-+
-+- Perl has been updated to 5.36, and its core module `HTTP::Tiny` was patched to verify SSL/TLS certificates by default.
-+
-+- Python now defalts to 3.10, updated from 3.9.
-+
  ## Backward Incompatibilities {#sec-release-22.11-incompatibilities}
  
- - Nixpkgs now requires Nix 2.3 or newer.
-@@ -279,6 +265,10 @@ In addition to numerous new and upgraded packages, this release includes the fol
+@@ -111,9 +111,9 @@ In addition to numerous new and upgraded packages, this release includes the fol
  
- ## Other Notable Changes {#sec-release-22.11-notable-changes}
+ - The `fetchgit` fetcher now uses [cone mode](https://www.git-scm.com/docs/git-sparse-checkout/2.37.0#_internalscone_mode_handling) by default for sparse checkouts. [Non-cone mode](https://www.git-scm.com/docs/git-sparse-checkout/2.37.0#_internalsnon_cone_problems) can be enabled by passing `nonConeMode = true`, but note that non-cone mode is deprecated and this option may be removed alongside a future Git update without notice.
  
-+- PHP is now built in `NTS` (Non-Thread Safe) mode by default.
-+  - For Apache and `mod_php` usage, we enable `ZTS` (Zend Thread Safe) mode. This has been a
-+  common practice for a long time in other distributions.
+-- The `fetchgit` fetcher supports sparse checkouts via the `sparseCheckout` option. This used to accept a multi-line string with directories/patterns to check out, but now requires a list of strings
++- The `fetchgit` fetcher supports sparse checkouts via the `sparseCheckout` option. This used to accept a multi-line string with directories/patterns to check out, but now requires a list of strings.
+ 
+-- `openssh` was updated to version 9.1, disabling the generation of DSA keys when using `ssh-keygen -A` as they are insecure. Also, `SetEnv` directives in `ssh_config` and `sshd_config` are now first-match-wins
++- `openssh` was updated to version 9.1, disabling the generation of DSA keys when using `ssh-keygen -A` as they are insecure. Also, `SetEnv` directives in `ssh_config` and `sshd_config` are now first-match-wins.
+ 
+ - `bsp-layout` no longer uses the command `cycle` to switch to other window layouts, as it got replaced by the commands `previous` and `next`.
+ 
+@@ -149,7 +149,7 @@ In addition to numerous new and upgraded packages, this release includes the fol
+ - Emacs now uses the Lucid toolkit by default instead of GTK because of stability and compatibility issues.
+   Users who still wish to remain using GTK can do so by using `emacs-gtk`.
+ 
+-- `kanidm` has been updated to 1.1.0-alpha.10 and now requires a TLS certificate and key. It will always start `https` and-–-if enabled-–-an LDAPS server and no HTTP and LDAP server anymore
++- `kanidm` has been updated to 1.1.0-alpha.10 and now requires a TLS certificate and key. It will always start `https` and-–-if enabled-–-an LDAPS server and no HTTP and LDAP server anymore.
+ 
+ - riak package removed along with `services.riak` module, due to lack of maintainer to update the package.
+ 
+@@ -452,89 +452,84 @@ In addition to numerous new and upgraded packages, this release includes the fol
+ 
+ ## New Services {#sec-release-22.11-new-services}
+ 
++- [alps](https://git.sr.ht/~migadu/alps), a simple and extensible webmail. Available as [services.alps](#opt-services.alps.enable).
 +
- - `firefox`, `thunderbird` and `librewolf` now come with Wayland support by default. The `firefox-wayland`, `firefox-esr-wayland`, `thunderbird-wayland` and `librewolf-wayland` attributes are obsolete and have been aliased to their generic attribute.
+ - [appvm](https://github.com/jollheef/appvm), Nix based app VMs. Available as [virtualisation.appvm](options.html#opt-virtualisation.appvm.enable).
  
- - The `xplr` package has been updated from 0.18.0 to 0.19.0, which brings some breaking changes. See the [upstream release notes](https://github.com/sayanarijit/xplr/releases/tag/v0.19.0) for more details.
+-- [automatic-timezoned](https://github.com/maxbrunet/automatic-timezoned). a Linux daemon to automatically update the system timezone based on location. Available as [services.automatic-timezoned](#opt-services.automatic-timezoned.enable).
++- [AusweisApp2](https://www.ausweisapp.bund.de/), the authentication software for the German ID card. Available as [programs.ausweisapp](#opt-programs.ausweisapp.enable).
+ 
+-- [xray] (https://github.com/XTLS/Xray-core), a fully compatible v2ray-core replacement. Features XTLS, which when enabled on server and client, brings UDP FullCone NAT to proxy setups. Available as [services.xray](options.html#opt-services.xray.enable).
++- [automatic-timezoned](https://github.com/maxbrunet/automatic-timezoned). a Linux daemon to automatically update the system timezone based on location. Available as [services.automatic-timezoned](#opt-services.automatic-timezoned.enable).
+ 
+-- [syncstorage-rs](https://github.com/mozilla-services/syncstorage-rs), a self-hostable sync server for Firefox. Available as [services.firefox-syncserver](options.html#opt-services.firefox-syncserver.enable).
++- [Dolibarr](https://www.dolibarr.org/), an enterprise resource planning and customer relationship manager. Enable using [services.dolibarr](#opt-services.dolibarr.enable).
+ 
+ - [dragonflydb](https://dragonflydb.io/), a modern replacement for Redis and Memcached. Available as [services.dragonflydb](#opt-services.dragonflydb.enable).
+ 
+-- [Komga](https://komga.org/), a free and open source comics/mangas media server. Available as [services.komga](#opt-services.komga.enable).
+-
+-- [Tandoor Recipes](https://tandoor.dev), a self-hosted multi-tenant recipe collection. Available as [services.tandoor-recipes](options.html#opt-services.tandoor-recipes.enable).
+-
+-- [HBase cluster](https://hbase.apache.org/), a distributed, scalable, big data store. Available as [services.hadoop.hbase](options.html#opt-services.hadoop.hbase.enable).
+-
+-- [Please](https://github.com/edneville/please), a Sudo clone written in Rust. Available as [security.please](#opt-security.please.enable)
++- [endlessh-go](https://github.com/shizunge/endlessh-go), an SSH tarpit that exposes Prometheus metrics. Available as [services.endlessh-go](#opt-services.endlessh-go.enable).
+ 
+-- [Sachet](https://github.com/messagebird/sachet/), an SMS alerting tool for the Prometheus Alertmanager. Available as [services.prometheus.sachet](#opt-services.prometheus.sachet.enable).
++- [endlessh](https://github.com/skeeto/endlessh), an SSH tarpit. Available as [services.endlessh](#opt-services.endlessh.enable).
+ 
+ - [EVCC](https://evcc.io) is an EV charge controller with PV integration. It supports a multitude of chargers, meters, vehicle APIs and more and ties that together with a well-tested backend and a lightweight web frontend. Available as [services.evcc](#opt-services.evcc.enable).
+ 
+-- [infnoise](https://github.com/leetronics/infnoise), a hardware True Random Number Generator dongle.
+-  Available as [services.infnoise](options.html#opt-services.infnoise.enable).
++- [expressvpn](https://www.expressvpn.com), the CLI client for ExpressVPN. Available as [services.expressvpn](#opt-services.expressvpn.enable).
+ 
+-- [kthxbye](https://github.com/prymitive/kthxbye), an alert acknowledgement management daemon for Prometheus Alertmanager. Available as [services.kthxbye](options.html#opt-services.kthxbye.enable)
++- [FreshRSS](https://freshrss.org/), a free, self-hostable RSS feed aggregator. Available as [services.freshrss](#opt-services.freshrss.enable).
+ 
+-- [kanata](https://github.com/jtroo/kanata), a tool to improve keyboard comfort and usability with advanced customization.
+-  Available as [services.kanata](options.html#opt-services.kanata.enable).
++- [Garage](https://garagehq.deuxfleurs.fr/), a simple object storage server for geodistributed deployments, alternative to MinIO. Available as [services.garage](#opt-services.garage.enable).
+ 
+-- [karma](https://github.com/prymitive/karma), an alert dashboard for Prometheus Alertmanager. Available as [services.karma](options.html#opt-services.karma.enable)
++- [go-autoconfig](https://github.com/L11R/go-autoconfig), IMAP/SMTP autodiscover server. Available as [services.go-autoconfig](#opt-services.go-autoconfig.enable).
+ 
+-- [languagetool](https://languagetool.org/), a multilingual grammar, style, and spell checker.
+-  Available as [services.languagetool](options.html#opt-services.languagetool.enable).
++- [Grafana Tempo](https://www.grafana.com/oss/tempo/), a distributed tracing store. Available as [services.tempo](#opt-services.tempo.enable).
+ 
+-- [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB/-/tree/master), a FOSS tool for controlling RGB lighting. Available as [services.hardware.openrgb.enable](options.html#opt-services.hardware.openrgb.enable).
++- [HBase cluster](https://hbase.apache.org/), a distributed, scalable, big data store. Available as [services.hadoop.hbase](options.html#opt-services.hadoop.hbase.enable).
+ 
+-- [Outline](https://www.getoutline.com/), a wiki and knowledge base similar to Notion. Available as [services.outline](#opt-services.outline.enable).
++- [infnoise](https://github.com/leetronics/infnoise), a hardware True Random Number Generator dongle. Available as [services.infnoise](options.html#opt-services.infnoise.enable).
+ 
+-- [ntfy.sh](https://ntfy.sh), a push notification service. Available as [services.ntfy-sh](#opt-services.ntfy-sh.enable)
++- [kanata](https://github.com/jtroo/kanata), a tool to improve keyboard comfort and usability with advanced customization. Available as [services.kanata](options.html#opt-services.kanata.enable).
+ 
+-- [alps](https://git.sr.ht/~migadu/alps), a simple and extensible webmail. Available as [services.alps](#opt-services.alps.enable).
++- [karma](https://github.com/prymitive/karma), an alert dashboard for Prometheus Alertmanager. Available as [services.karma](options.html#opt-services.karma.enable)
+ 
+-- [endlessh](https://github.com/skeeto/endlessh), an SSH tarpit. Available as [services.endlessh](#opt-services.endlessh.enable).
++- [Komga](https://komga.org/), a free and open source comics/mangas media server. Available as [services.komga](#opt-services.komga.enable).
+ 
+-- [endlessh-go](https://github.com/shizunge/endlessh-go), an SSH tarpit that exposes Prometheus metrics. Available as [services.endlessh-go](#opt-services.endlessh-go.enable).
++- [kthxbye](https://github.com/prymitive/kthxbye), an alert acknowledgement management daemon for Prometheus Alertmanager. Available as [services.kthxbye](options.html#opt-services.kthxbye.enable)
+ 
+-- [Garage](https://garagehq.deuxfleurs.fr/), a simple object storage server for geodistributed deployments, alternative to MinIO. Available as [services.garage](#opt-services.garage.enable).
++- [languagetool](https://languagetool.org/), a multilingual grammar, style, and spell checker. Available as [services.languagetool](options.html#opt-services.languagetool.enable).
+ 
+-- [netbird](https://netbird.io), a zero configuration VPN.
+-  Available as [services.netbird](options.html#opt-services.netbird.enable).
++- [Listmonk](https://listmonk.app), a self-hosted newsletter manager. Enable using [services.listmonk](options.html#opt-services.listmonk.enable).
+ 
+-- [persistent-evdev](https://github.com/aiberia/persistent-evdev), a daemon to add virtual proxy devices that mirror a physical input device but persist even if the underlying hardware is hot-plugged. Available as [services.persistent-evdev](#opt-services.persistent-evdev.enable).
++- [Mepo](https://mepo.milesalan.com), a fast, simple, hackable OSM map viewer for mobile and desktop Linux. Available as [programs.mepo.enable](#opt-programs.mepo.enable).
+ 
+-- [schleuder](https://schleuder.org/), a mailing list manager with PGP support. Enable using [services.schleuder](#opt-services.schleuder.enable).
++- [merecat](https://troglobit.com/projects/merecat/), a small and easy HTTP server based on thttpd. Available as [services.merecat](#opt-services.merecat.enable)
+ 
+-- [Dolibarr](https://www.dolibarr.org/), an enterprise resource planning and customer relationship manager. Enable using [services.dolibarr](#opt-services.dolibarr.enable).
++- [netbird](https://netbird.io), a zero configuration VPN. Available as [services.netbird](options.html#opt-services.netbird.enable).
+ 
+-- [FreshRSS](https://freshrss.org/), a free, self-hostable RSS feed aggregator. Available as [services.freshrss](#opt-services.freshrss.enable).
++- [ntfy.sh](https://ntfy.sh), a push notification service. Available as [services.ntfy-sh](#opt-services.ntfy-sh.enable)
+ 
+-- [expressvpn](https://www.expressvpn.com), the CLI client for ExpressVPN. Available as [services.expressvpn](#opt-services.expressvpn.enable).
++- [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB/-/tree/master), a FOSS tool for controlling RGB lighting. Available as [services.hardware.openrgb.enable](options.html#opt-services.hardware.openrgb.enable).
+ 
+-- [merecat](https://troglobit.com/projects/merecat/), a small and easy HTTP server based on thttpd. Available as [services.merecat](#opt-services.merecat.enable)
++- [Outline](https://www.getoutline.com/), a wiki and knowledge base similar to Notion. Available as [services.outline](#opt-services.outline.enable).
+ 
+-- [go-autoconfig](https://github.com/L11R/go-autoconfig), IMAP/SMTP autodiscover server. Available as [services.go-autoconfig](#opt-services.go-autoconfig.enable).
++- [Patroni](https://github.com/zalando/patroni), a template for PostgreSQL HA with ZooKeeper, etcd or Consul. Available as [services.patroni](options.html#opt-services.patroni.enable).
+ 
+-- [tmate-ssh-server](https://github.com/tmate-io/tmate-ssh-server), server side part of [tmate](https://tmate.io/). Available as [services.tmate-ssh-server](#opt-services.tmate-ssh-server.enable).
++- [persistent-evdev](https://github.com/aiberia/persistent-evdev), a daemon to add virtual proxy devices that mirror a physical input device but persist even if the underlying hardware is hot-plugged. Available as [services.persistent-evdev](#opt-services.persistent-evdev.enable).
+ 
+-- [Grafana Tempo](https://www.grafana.com/oss/tempo/), a distributed tracing store. Available as [services.tempo](#opt-services.tempo.enable).
++- [Please](https://github.com/edneville/please), a Sudo clone written in Rust. Available as [security.please](#opt-security.please.enable).
+ 
+-- [AusweisApp2](https://www.ausweisapp.bund.de/), the authentication software for the German ID card. Available as [programs.ausweisapp](#opt-programs.ausweisapp.enable).
++- [Prometheus IPMI exporter](https://github.com/prometheus-community/ipmi_exporter), an IPMI exporter for Prometheus. Available as [services.prometheus.exporters.ipmi](#opt-services.prometheus.exporters.ipmi.enable).
+ 
+-- [Patroni](https://github.com/zalando/patroni), a template for PostgreSQL HA with ZooKeeper, etcd or Consul.
+-Available as [services.patroni](options.html#opt-services.patroni.enable).
++- [Sachet](https://github.com/messagebird/sachet/), an SMS alerting tool for the Prometheus Alertmanager. Available as [services.prometheus.sachet](#opt-services.prometheus.sachet.enable).
+ 
+-- [Prometheus IPMI exporter](https://github.com/prometheus-community/ipmi_exporter), an IPMI exporter for Prometheus. Available as [services.prometheus.exporters.ipmi](#opt-services.prometheus.exporters.ipmi.enable).
++- [schleuder](https://schleuder.org/), a mailing list manager with PGP support. Enable using [services.schleuder](#opt-services.schleuder.enable).
+ 
+-- [WriteFreely](https://writefreely.org), a simple blogging platform with ActivityPub support. Available as [services.writefreely](options.html#opt-services.writefreely.enable).
++- [syncstorage-rs](https://github.com/mozilla-services/syncstorage-rs), a self-hostable sync server for Firefox. Available as [services.firefox-syncserver](options.html#opt-services.firefox-syncserver.enable).
+ 
+-- [Listmonk](https://listmonk.app), a self-hosted newsletter manager. Enable using [services.listmonk](options.html#opt-services.listmonk.enable).
++- [Tandoor Recipes](https://tandoor.dev), a self-hosted multi-tenant recipe collection. Available as [services.tandoor-recipes](options.html#opt-services.tandoor-recipes.enable).
++
++- [tmate-ssh-server](https://github.com/tmate-io/tmate-ssh-server), server side part of [tmate](https://tmate.io/). Available as [services.tmate-ssh-server](#opt-services.tmate-ssh-server.enable).
+ 
+ - [Uptime Kuma](https://uptime.kuma.pet/), a fancy self-hosted monitoring tool. Available as [services.uptime-kuma](#opt-services.uptime-kuma.enable).
+ 
+-- [Mepo](https://mepo.milesalan.com), a fast, simple, hackable OSM map viewer for mobile and desktop Linux. Available as [programs.mepo.enable](#opt-programs.mepo.enable).
++- [WriteFreely](https://writefreely.org), a simple blogging platform with ActivityPub support. Available as [services.writefreely](options.html#opt-services.writefreely.enable).
++
++- [xray] (https://github.com/XTLS/Xray-core), a fully compatible v2ray-core replacement. Features XTLS, which when enabled on server and client, brings UDP FullCone NAT to proxy setups. Available as [services.xray](options.html#opt-services.xray.enable).
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
