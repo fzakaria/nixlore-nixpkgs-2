@@ -1,40 +1,77 @@
-From: "figsoda" <figsoda@pm.me>
+From: "jrgiacone" <jrgiacone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faketty: 1.0.10 -> 1.0.11
-Date: Wed, 30 Nov 2022 03:03:29 +0000
-Message-ID: <203704.patch.a07717429f5b@nixpkgs.nixlore.dev>
-In-Reply-To: <203704@nixpkgs.nixlore.dev>
-References: <203704@nixpkgs.nixlore.dev>
+Subject: Nvidia Vaapi video decode not working on nvidia beta drivers 525.53 works on 520 stable
+Date: Wed, 30 Nov 2022 03:09:01 +0000
+Message-ID: <203705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203704/commits/a07717429f5b7a6ca4bfabff269ae2834562a5df
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203705
+X-GitHub-Login: jrgiacone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/faketty/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+nvidia video decode is not working on the beta drivers. It works on stable
 
-diff --git a/pkgs/tools/misc/faketty/default.nix b/pkgs/tools/misc/faketty/default.nix
-index 288286aa9b30..197bddd09559 100644
---- a/pkgs/tools/misc/faketty/default.nix
-+++ b/pkgs/tools/misc/faketty/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "faketty";
--  version = "1.0.10";
-+  version = "1.0.11";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-Jljq22xbXakwKdf5TXBXzuKuKJOBjf6lzCy8aHrVC3U=";
-+    sha256 = "sha256-HMeJNUF4VT2WdGwAW21GvCp33Bg2HB8NCHv0+3cf74U=";
-   };
- 
--  cargoSha256 = "sha256-K0hNnqw178b7noHW76DMR0BoYhkrQpPQeHaH6Azt3Xo=";
-+  cargoSha256 = "sha256-jhSleyhBquU0PxmVPGo1CkuwrzLG7WG5ANPmZ14/ui0=";
- 
-   postPatch = ''
-     patchShebangs tests/test.sh
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install latest nvidia and run vainfo note codecs show up
+2. install beta nvidia and run vainfo note no codecs show up
+3. ...
+
+### Expected behavior
+Expected behavior is for the video codecs to show and vaapi to work with the nvidia vaapi driver
+
+### Screenshots
+``` console for vainfo:
+[jrgiacone@nixos:~]$ nix-shell -p libva-utils --run vainfo
+libva info: VA-API version 1.15.0
+libva info: User environment variable requested driver 'nvidia'
+libva info: Trying to open /run/opengl-driver/lib/dri/nvidia_drv_video.so
+libva info: Found init function __vaDriverInit_1_0
+```
+When on the 520 drivers all codecs are shown and video decode is working
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@Kiskae 
+
+### Metadata
+Please run `` and paste the result.
+
+```console
+jrgiacone@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/m142rmlj114xwgwgf6k2gvvm33zxkbia-nix-info
+copying path '/nix/store/m142rmlj114xwgwgf6k2gvvm33zxkbia-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.9, NixOS, 23.05 (Stoat), 23.05.20221127.a115bb9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(jrgiacone): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Here is my nvidia module:
+```
+{ config, pkgs, ... }:
+  {
+      services.xserver.videoDrivers = [ "nvidia" ];
+      hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.beta;
+      hardware.opengl.enable = true;
+      hardware.nvidia.modesetting.enable = true;
+      #hardware.nvidia.open = true;
+      #hardware.nvidia.powerManagement.enable = true;
+      boot.kernelModules = ["nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm"];
+      environment.systemPackages = [
+        pkgs.nvidia-vaapi-driver
+      ];
+  }
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203705
