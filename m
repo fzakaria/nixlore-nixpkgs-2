@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.mode-indicator: init at 2021-10-01
-Date: Wed, 30 Nov 2022 19:10:21 +0000
-Message-ID: <203790.c1332613754@nixpkgs.nixlore.dev>
-In-Reply-To: <203790@nixpkgs.nixlore.dev>
-References: <203790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20221128 -> 20221130
+Date: Wed, 30 Nov 2022 19:12:07 +0000
+Message-ID: <203788.c1332615683@nixpkgs.nixlore.dev>
+In-Reply-To: <203788@nixpkgs.nixlore.dev>
+References: <203788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203790#issuecomment-1332613754
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203788#issuecomment-1332615683
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 203788` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/697
+  1 package built:
+
+- signalbackup-tools
