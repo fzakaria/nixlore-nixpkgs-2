@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Make mongodb-6.0 the default
-Date: Wed, 30 Nov 2022 20:56:06 +0000
-Message-ID: <203517.closed.1669841766@nixpkgs.nixlore.dev>
-In-Reply-To: <203517@nixpkgs.nixlore.dev>
-References: <203517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: install session file
+Date: Wed, 30 Nov 2022 21:05:35 +0000
+Message-ID: <203482.merged.1669842335@nixpkgs.nixlore.dev>
+In-Reply-To: <203482@nixpkgs.nixlore.dev>
+References: <203482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203517
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203482
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 150a2d9feeaf0084d0d3de843e1350d42d253ed4.
