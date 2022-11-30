@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.growattserver: 1.2.4 -> 1.3.0
-Date: Wed, 30 Nov 2022 06:20:26 +0000
-Message-ID: <203719.patch.232ffa264c68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.growattserver: add changelog to meta
+Date: Wed, 30 Nov 2022 06:20:27 +0000
+Message-ID: <203719.patch.bb1819d7396a@nixpkgs.nixlore.dev>
 In-Reply-To: <203719@nixpkgs.nixlore.dev>
 References: <203719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203719/commits/232ffa264c688806d9bc25349f3bf11d3fcb3fbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203719/commits/bb1819d7396a3def129aeacf00c9f288c2850361
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/growattserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/growattserver/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/growattserver/default.nix b/pkgs/development/python-modules/growattserver/default.nix
-index 03a43a92eecf..35994bff2f3c 100644
+index 35994bff2f3c..f8fb0996e29f 100644
 --- a/pkgs/development/python-modules/growattserver/default.nix
 +++ b/pkgs/development/python-modules/growattserver/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "growattserver";
--  version = "1.2.4";
-+  version = "1.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "indykoning";
-     repo = "PyPi_GrowattServer";
-     rev = "refs/tags/${version}";
--    hash = "sha256-HZsgha7CAjJYDDBlh2Ib24glUiMAXpNR8KsSdm78BA8=";
-+    hash = "sha256-xriI4VFLTTeYkfIu7kb/k1OcgnHhCdvl5Ic/JF4Pf6s=";
+@@ -33,6 +33,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python package to retrieve information from Growatt units";
+     homepage = "https://github.com/indykoning/PyPi_GrowattServer";
++    changelog = "https://github.com/indykoning/PyPi_GrowattServer/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   propagatedBuildInputs = [
