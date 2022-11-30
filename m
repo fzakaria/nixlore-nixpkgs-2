@@ -1,25 +1,25 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: change `substituteInPlace` invocation to an aligning patch
-Date: Wed, 30 Nov 2022 19:23:44 +0000
-Message-ID: <203787.rc1036361706@nixpkgs.nixlore.dev>
-In-Reply-To: <203787.rc1036361348@nixpkgs.nixlore.dev>
-References: <203787@nixpkgs.nixlore.dev> <203787.rc1036361348@nixpkgs.nixlore.dev>
+Subject: Re: Build of extra-utils (in stage-1) fails
+Date: Wed, 30 Nov 2022 19:24:59 +0000
+Message-ID: <203780.c1332628246@nixpkgs.nixlore.dev>
+In-Reply-To: <203780@nixpkgs.nixlore.dev>
+References: <203780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203787#discussion_r1036361706
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203780#issuecomment-1332628246
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-> @@ -67,7 +67,35 @@ let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation
->    pname = pname + lib.optionalString ( !withX && !withNS && !withMacport && !withGTK2 && !withGTK3 ) "-nox";
->    inherit version;
->  
-> -  patches = patches fetchpatch;
-> +  patches = patches fetchpatch ++
-> +            lib.optionals nativeComp
-> +              [
+Hmmm... the file is empty!
 
-Don't unnecessarily make this file even taller.
+```
+nixos-config on  main [!?] via ❄️  impure (shell) 
+❯ file /nix/store/g13rzqqimgclvzb1414l8877k4qa7c9d-extra-utils/lib/libext2fs.so.2
+/nix/store/g13rzqqimgclvzb1414l8877k4qa7c9d-extra-utils/lib/libext2fs.so.2: empty
+
+nixos-config on  main [!?] via ❄️  impure (shell) 
+❯ ls -l /nix/store/g13rzqqimgclvzb1414l8877k4qa7c9d-extra-utils/lib/libext2fs.so.2
+-rwxr-xr-x 1 nixbld10 nixbld 0 Nov 30 19:23 /nix/store/g13rzqqimgclvzb1414l8877k4qa7c9d-extra-utils/lib/libext2fs.so.2
+```
