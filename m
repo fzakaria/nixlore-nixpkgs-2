@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] brave: fix commandLineArgs option also requiring vulkanSupport
-Date: Wed, 30 Nov 2022 11:19:12 +0000
-Message-ID: <203728.merged.1669807152@nixpkgs.nixlore.dev>
-In-Reply-To: <203728@nixpkgs.nixlore.dev>
-References: <203728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.14.1 -> 0.14.2
+Date: Wed, 30 Nov 2022 11:19:47 +0000
+Message-ID: <203717.merged.1669807187@nixpkgs.nixlore.dev>
+In-Reply-To: <203717@nixpkgs.nixlore.dev>
+References: <203717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203717
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 540ac2bbae53c5132acaaf55876233b05aa6b52b.
+Merged into master as 9ea672feb9e26a2cc9407e752c0dcb0e6c8c1d02.
