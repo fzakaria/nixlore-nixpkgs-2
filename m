@@ -1,25 +1,27 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepassxc 2.6.6 doesn't build on darwin
-Date: Wed, 16 Nov 2022 13:50:15 +0000
-Message-ID: <172165.c1317054457@nixpkgs.nixlore.dev>
-In-Reply-To: <172165@nixpkgs.nixlore.dev>
-References: <172165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
+Date: Wed, 30 Nov 2022 10:05:52 +0000
+Message-ID: <172237.rc1035769828@nixpkgs.nixlore.dev>
+In-Reply-To: <172237.rc880864883@nixpkgs.nixlore.dev>
+References: <172237@nixpkgs.nixlore.dev> <172237.rc880864883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172165#issuecomment-1317054457
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r1035769828
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@viraptor I came across this issue because I was investigating something else, this is because of the wrap qt apps hook which wraps all the executable files, even if it's a dynamic library. This can be fixed by removing the executable flag from the library.
+> diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +              initrdSecrets = "${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets";
+> +              label = "NixOS ${config.system.nixos.codeName} ${config.system.nixos.label} (Linux ${config.boot.kernelPackages.kernel.modDirVersion})";
+> +            });
+> +
+> +      generator =
+> +        let
+> +          specialisationLoader = (lib.mapAttrsToList
+> +            (childName: childToplevel: lib.escapeShellArgs [ "--slurpfile" childName "${childToplevel}/${filename}" ])
 
-You might be able to resolve it with something like:
-
-```
-preFixup = ''
-  chmod -x $out/Applications/KeePassXC.app/Contents/PlugIns/*.so
-''
-```
-
-In the derivation. This should be fixed in the fixup script however
+I think this was not solved? (hit that in SecureBoot)
