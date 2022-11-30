@@ -1,19 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.9.0 -> 2.9.1
-Date: Wed, 30 Nov 2022 09:46:22 +0000
-Message-ID: <202777.r1199000730@nixpkgs.nixlore.dev>
-In-Reply-To: <202777@nixpkgs.nixlore.dev>
-References: <202777@nixpkgs.nixlore.dev>
+Subject: Re: KDE, unable to read dark/light color scheme preference
+Date: Wed, 30 Nov 2022 09:59:00 +0000
+Message-ID: <202810.c1331902707@nixpkgs.nixlore.dev>
+In-Reply-To: <202810@nixpkgs.nixlore.dev>
+References: <202810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202777#pullrequestreview-1199000730
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202810#issuecomment-1331902707
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+And today it's working as normal again.
 
-LGTM
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+I have *no* idea what caused this. I saw it on multiple machines with a couple of reboots but as of today, it's all good. :shrug:
