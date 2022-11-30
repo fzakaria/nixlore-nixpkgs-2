@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix-cli: 2.3.0 -> 2.3.1
-Date: Wed, 30 Nov 2022 01:29:03 +0000
-Message-ID: <202052.merged.1669771743@nixpkgs.nixlore.dev>
-In-Reply-To: <202052@nixpkgs.nixlore.dev>
-References: <202052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
+Date: Wed, 30 Nov 2022 01:29:27 +0000
+Message-ID: <201859.c1331530508@nixpkgs.nixlore.dev>
+In-Reply-To: <201859@nixpkgs.nixlore.dev>
+References: <201859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202052
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1331530508
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba7d93890613daca5f8220a4667e0c3134718823.
+> Also nodePackages is not fully evaluated and node2nix uses python2 in generated files.
+
+No, `nodejs-14_x.python` refers to `python3` and so do the others. This is from `node-env.nix`:
+```
+python = if nodejs ? python then nodejs.python else python2;
+```
