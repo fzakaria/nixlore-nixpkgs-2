@@ -1,41 +1,73 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-ytmusic: 0.3.7 -> 0.3.8
-Date: Wed, 30 Nov 2022 01:06:34 +0000
-Message-ID: <203692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-ytmusic: 0.3.7 -> 0.3.8
+Date: Wed, 30 Nov 2022 01:06:35 +0000
+Message-ID: <203692.patch.2735f88b2f81@nixpkgs.nixlore.dev>
+In-Reply-To: <203692@nixpkgs.nixlore.dev>
+References: <203692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203692/commits/2735f88b2f814d9b64b210875f100bc229d9f9fd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://github.com/OzymandiasTheGreat/mopidy-ytmusic/releases/tag/v0.3.8
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203692
-base-commit: f5d81d9613c8f97526689028c864f5424895867f
+ pkgs/applications/audio/mopidy/ytmusic.nix | 30 +++++++---------------
+ 1 file changed, 9 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/applications/audio/mopidy/ytmusic.nix b/pkgs/applications/audio/mopidy/ytmusic.nix
+index a66620294dde..70c7942f3d76 100644
+--- a/pkgs/applications/audio/mopidy/ytmusic.nix
++++ b/pkgs/applications/audio/mopidy/ytmusic.nix
+@@ -3,33 +3,20 @@
+ , mopidy
+ }:
+ 
+-let
+-  python = python3.override {
+-    packageOverrides = self: super: {
+-      ytmusicapi = super.ytmusicapi.overridePythonAttrs (old: rec {
+-        version = "0.22.0";
+-        format = "setuptools";
+-        src = old.src.override {
+-          inherit version;
+-          hash = "sha256-CZ4uoW4UHn5C+MckQXysTdydaApn99b0UCnF5RPb7DI=";
+-        };
+-      });
+-    };
+-  };
+-in python.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "mopidy-ytmusic";
+-  version = "0.3.7";
++  version = "0.3.8";
+ 
+-  src = python.pkgs.fetchPypi {
++  src = python3.pkgs.fetchPypi {
+     inherit version;
+-    pname = "Mopidy-YTMusic";
+-    sha256 = "0gqjvi3nfzkqvbdhihzai241p1h5p037bj2475cc93xwzyyqxcrq";
++    pname = "mopidy_ytmusic";
++    sha256 = "6b4d8ff9c477dbdd30d0259a009494ebe104cad3f8b37241ae503e5bce4ec2e8";
+   };
+ 
+   propagatedBuildInputs = [
+-    (mopidy.override { pythonPackages = python.pkgs; })
+-    python.pkgs.ytmusicapi
+-    python.pkgs.pytube
++    (mopidy.override { pythonPackages = python3.pkgs; })
++    python3.pkgs.ytmusicapi
++    python3.pkgs.pytube
+   ];
+ 
+   pythonImportsCheck = [ "mopidy_ytmusic" ];
+@@ -38,6 +25,7 @@ in python.pkgs.buildPythonApplication rec {
+   doCheck = false;
+ 
+   meta = with lib; {
++    changelog = "https://github.com/OzymandiasTheGreat/mopidy-ytmusic/blob/v${version}/CHANGELOG.rst";
+     description = "Mopidy extension for playing music from YouTube Music";
+     homepage = "https://github.com/OzymandiasTheGreat/mopidy-ytmusic";
+     license = licenses.asl20;
