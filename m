@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apsw: 3.39.4.0 -> 3.40.0.0
-Date: Wed, 30 Nov 2022 10:03:53 +0000
-Message-ID: <203509.c1331908708@nixpkgs.nixlore.dev>
-In-Reply-To: <203509@nixpkgs.nixlore.dev>
-References: <203509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix link to firefox policy list
+Date: Wed, 30 Nov 2022 10:08:25 +0000
+Message-ID: <203527.c1331914427@nixpkgs.nixlore.dev>
+In-Reply-To: <203527@nixpkgs.nixlore.dev>
+References: <203527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203509#issuecomment-1331908708
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203527#issuecomment-1331914427
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hi, we need to makes changes to `master` first and later backport them to 22.11.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1491
+To change merge base, please mark the PR as draft and [follow this guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) when changing the merge base to avoid pinging CODEOWNERS. Or you can just open a new PR.
