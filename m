@@ -1,21 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "dguenther" <dguenther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdpUnstable: 2.8.1 -> 2.9.0
-Date: Wed, 30 Nov 2022 21:50:43 +0000
-Message-ID: <201720.c1332777066@nixpkgs.nixlore.dev>
-In-Reply-To: <201720@nixpkgs.nixlore.dev>
-References: <201720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvscode-server: 1.69.2 -> 1.73.1
+Date: Wed, 30 Nov 2022 23:08:29 +0000
+Message-ID: <201715.r1200152078@nixpkgs.nixlore.dev>
+In-Reply-To: <201715@nixpkgs.nixlore.dev>
+References: <201715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201720#issuecomment-1332777066
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201715#pullrequestreview-1200152078
+X-GitHub-Login: dguenther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This part from the release notes seems relevant:
+Approved.
 
-  > Backported https://github.com/FreeRDP/FreeRDP/pull/8324: Internal replacements for md4, md5 and hmac-md5
-For the time being the RDP protocol requires these outdated hash
-algorithms. So any distribution that wants to ship a working
-FreeRDP should check the options WITH_INTERNAL_MD4 (and depending
-on OpenSSL deprecation status WITH_INTERNAL_MD5)
+Nice, thanks!
+
+Reviewed-by: dguenther <dguenther@users.noreply.github.com>
