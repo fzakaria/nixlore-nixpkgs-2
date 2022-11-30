@@ -1,22 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: fix nginx test
-Date: Wed, 30 Nov 2022 04:47:49 +0000
-Message-ID: <203629.rc1035525079@nixpkgs.nixlore.dev>
-In-Reply-To: <203629.rc1035314907@nixpkgs.nixlore.dev>
-References: <203629@nixpkgs.nixlore.dev> <203629.rc1035314907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] sbcl: cleanup old versions
+Date: Wed, 30 Nov 2022 04:52:58 +0000
+Message-ID: <203659.c1331641502@nixpkgs.nixlore.dev>
+In-Reply-To: <203659@nixpkgs.nixlore.dev>
+References: <203659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203629#discussion_r1035525079
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659#issuecomment-1331641502
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
-> @@ -94,8 +94,8 @@ rec {
->      extraCommands = ''
->        # nginx still tries to read this directory even if error_log
->        # directive is specifying another file :/
-> +      mkdir -p tmp
-
-Fixed!
+I saw your comment in the other thread about only keeping the last two versions, and I've updated the PR to reflect it.
