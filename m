@@ -1,15 +1,22 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network-interfaces: set hostname from sysctl if defined
-Date: Thu, 01 Dec 2022 15:03:04 +0000
-Message-ID: <117371.merged.1669906984@nixpkgs.nixlore.dev>
-In-Reply-To: <117371@nixpkgs.nixlore.dev>
-References: <117371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mastodon: fix init db on remote postgresql
+Date: Thu, 01 Dec 2022 21:19:02 +0000
+Message-ID: <117126.rc1037569417@nixpkgs.nixlore.dev>
+In-Reply-To: <117126.rc1032512924@nixpkgs.nixlore.dev>
+References: <117126@nixpkgs.nixlore.dev> <117126.rc1032512924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117371
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#discussion_r1037569417
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc7c15825b6e7c58b5d91a8f5aaa1f600dc667bb.
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -340,6 +340,7 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+>      "docker"
+>    ];
+>    ```
+> +- In `mastodon` it is now necessary to specify location of file with `PostgreSQL` database password. In `services.mastodon.database.passwordFile` parameter default value `/var/lib/mastodon/secrets/db-password` has been changed to `null`.
+
+Moved release notes.
