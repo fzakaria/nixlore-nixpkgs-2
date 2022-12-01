@@ -1,15 +1,22 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] mastodon: seperate localDomain from hosting and add webDomain cfg
-Date: Thu, 01 Dec 2022 09:53:33 +0000
-Message-ID: <200682.c1333502301@nixpkgs.nixlore.dev>
-In-Reply-To: <200682@nixpkgs.nixlore.dev>
-References: <200682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/octoprint: add openFirewall option
+Date: Thu, 01 Dec 2022 13:43:43 +0000
+Message-ID: <201052.rc1037124354@nixpkgs.nixlore.dev>
+In-Reply-To: <201052.patch.6de9ec5969ca@nixpkgs.nixlore.dev>
+References: <201052@nixpkgs.nixlore.dev> <201052.patch.6de9ec5969ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200682#issuecomment-1333502301
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201052#discussion_r1037124354
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably take care of setting up the 301 redirection ourselves if `configureNginx` is enabled and `localDomain != webDomain`. This assumes the web domain and local domain are on the same machine, which is probably a common enough setup? We could also make it conditional on an additional `configureNginxRedirections` option.
+> diff --git a/nixos/modules/services/misc/octoprint.nix b/nixos/modules/services/misc/octoprint.nix
+> @@ -128,6 +134,8 @@ in
+>        };
+>      };
+>  
+> +    networking.firewall = mkIf cfg.openFirewall {
+
+`networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];` looks better to me
