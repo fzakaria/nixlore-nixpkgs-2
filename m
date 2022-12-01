@@ -1,21 +1,30 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Path library design
-Date: Wed, 30 Nov 2022 20:20:08 +0000
-Message-ID: <200718.c1332693263@nixpkgs.nixlore.dev>
-In-Reply-To: <200718@nixpkgs.nixlore.dev>
-References: <200718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] mastodon: seperate localDomain from hosting and add webDomain cfg
+Date: Thu, 01 Dec 2022 00:31:52 +0000
+Message-ID: <200682.rc1036579540@nixpkgs.nixlore.dev>
+In-Reply-To: <200682.patch.bdcf58a50277@nixpkgs.nixlore.dev>
+References: <200682@nixpkgs.nixlore.dev> <200682.patch.bdcf58a50277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200718#issuecomment-1332693263
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200682#discussion_r1036579540
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great! I will take over the documentation in the Nix manual.
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -212,7 +213,13 @@ in {
+> [...]
+> +        example = "example.org";
+> +        type = lib.types.str;
+> +      };
+> +
+> +      webDomain = lib.mkOption {
+> +        description = lib.mdDoc "The web domain serving your Mastodon instance. If different to localDomain then a manual web-finger 301 redirect must be configured. See https://docs.joinmastodon.org/admin/config/";
+>          example = "social.example.org";
+>          type = lib.types.str;
 
-Suggestions for the contentious function name: `getSubpathBetween` and its friend `existsSubpathBetween` (or `hasSubpathBetween`, which doesn't really english).
-
-The names are a bit long, but the `FromTo` bit in your proposal really throws me off even if I understand what you mean and why you did it.
-
-Another shorter form that I thought of, which leaves more information implicit and lends itself for currying: `subpathFrom` and `existsSubpathFrom`
+```suggestion
+        type = lib.types.str;
+        default = cfg.localDomain;
+```
