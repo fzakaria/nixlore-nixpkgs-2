@@ -1,17 +1,27 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_production: 515.86.01 -> 525.60.11
-Date: Thu, 01 Dec 2022 15:30:25 +0000
-Message-ID: <203522.c1333942293@nixpkgs.nixlore.dev>
-In-Reply-To: <203522@nixpkgs.nixlore.dev>
-References: <203522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readarr: init at 0.1.4.1596
+Date: Thu, 01 Dec 2022 15:47:12 +0000
+Message-ID: <203487.rc1037280241@nixpkgs.nixlore.dev>
+In-Reply-To: <203487.rc1036998818@nixpkgs.nixlore.dev>
+References: <203487@nixpkgs.nixlore.dev> <203487.rc1036998818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203522#issuecomment-1333942293
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203487#discussion_r1037280241
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears the `525` branch currently breaks the `nvidia-vaapi-driver`, see #203705
+> diff --git a/pkgs/servers/readarr/default.nix b/pkgs/servers/readarr/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    x64-osx_hash = "sha256-zLwfAOXIjr3YCs7aVdC1spBhEkPld0ndBPueOTSgkN0=";
+> +  }."${arch}-${os}_hash";
+> +in stdenv.mkDerivation rec {
+> +  pname = "readarr";
+> +  version = "0.1.1.1320";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/Readarr/Readarr/releases/download/v${version}/Readarr.develop.${version}.${os}-core-${arch}.tar.gz";
 
-If we don't backport this update, then the driver should continue to work for the `production` and `latest` driver releases on the stable channel.
+I'm unaware of the background to building these from the archives. I remember that Jellyfin was also built like this at one point too, and in a7ccfa062cc it was updated to build from source. The current machinery for jellyfin might be a good example to copy for all the `*arr` servers in future, though I haven't tried it myself. If you felt like trying it for `readarr`, I could help switch the others over too. (I'm personally fine with the current approach in this PR in practice, so not trying to block it.)
