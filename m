@@ -1,43 +1,57 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtorrent-rasterbar-1_2_x: use python3 by default
-Date: Thu, 01 Dec 2022 22:47:54 +0000
-Message-ID: <204017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtorrent-rasterbar-1_2_x: use python3 by default
+Date: Thu, 01 Dec 2022 22:47:55 +0000
+Message-ID: <204017.patch.9f05b9d63451@nixpkgs.nixlore.dev>
+In-Reply-To: <204017@nixpkgs.nixlore.dev>
+References: <204017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204017/commits/9f05b9d63451d37130d9958f26a3655bc8b274da
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-All packages that depend on it are already overriding the default python to python3 in all-packages.nix. Let's just make it the default instead.
-
-See https://github.com/NixOS/nixpkgs/pull/201859.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+All packages that depend on it are already overriding the default python
+to python3 in all-packages.nix. Let's just make it the default instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204017
-base-commit: 2abf40d9b5bfaa49898af7b18b69a86247c29f2c
+ pkgs/applications/networking/p2p/tribler/default.nix | 3 +--
+ pkgs/top-level/all-packages.nix                      | 4 ++--
+ 2 files changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/tribler/default.nix b/pkgs/applications/networking/p2p/tribler/default.nix
+index e74db03b5332..5bc1cb726443 100644
+--- a/pkgs/applications/networking/p2p/tribler/default.nix
++++ b/pkgs/applications/networking/p2p/tribler/default.nix
+@@ -8,8 +8,7 @@
+ }:
+ 
+ let
+-  libtorrent = (python3.pkgs.toPythonModule (
+-    libtorrent-rasterbar-1_2_x.override { python = python3; })).python;
++  libtorrent = (python3.pkgs.toPythonModule (libtorrent-rasterbar-1_2_x)).python;
+ in
+ stdenv.mkDerivation rec {
+   pname = "tribler";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dd2356a81471..b7282a05c0f2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6249,7 +6249,7 @@ with pkgs;
+   ddrutility = callPackage ../tools/system/ddrutility { };
+ 
+   inherit (callPackages ../applications/networking/p2p/deluge {
+-    libtorrent-rasterbar = libtorrent-rasterbar-1_2_x.override { python = python3; };
++    libtorrent-rasterbar = libtorrent-rasterbar-1_2_x;
+   })
+     deluge-gtk
+     deluged
+@@ -21113,7 +21113,7 @@ with pkgs;
+ 
+   libtorrent-rasterbar-1_2_x = callPackage ../development/libraries/libtorrent-rasterbar/1.2.nix {
+     inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
+-    python = python2;
++    python = python3;
+   };
+ 
+   libtorrent-rasterbar = libtorrent-rasterbar-2_0_x;
