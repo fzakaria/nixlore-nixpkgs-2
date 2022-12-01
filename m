@@ -1,81 +1,41 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.weakrefmethod: remove
-Date: Thu, 01 Dec 2022 18:27:02 +0000
-Message-ID: <203980.patch.c35afb9aeb29@nixpkgs.nixlore.dev>
-In-Reply-To: <203980@nixpkgs.nixlore.dev>
-References: <203980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastddsgen: upgrade to openjdk17
+Date: Thu, 01 Dec 2022 18:28:55 +0000
+Message-ID: <203981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203980/commits/c35afb9aeb2952b443ccd352d27ab2d47c755162
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203981
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is only needed by Python 2. Due to its low usage within
-nixpkgs, I feel that it can be maintained out of tree if necessary.
+This prevents build dependency on Python 2.7 (see #201859).
 
-As a benefit, this remove one more dependency on unittest2, which is
-unmaintained by upstream, and which we would like to remove.
+Upstream recommends using openjdk8 or 11, but my tests show that using openjdk17 works well.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/weakrefmethod/default.nix  | 24 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 26 deletions(-)
- delete mode 100644 pkgs/development/python-modules/weakrefmethod/default.nix
-
-diff --git a/pkgs/development/python-modules/weakrefmethod/default.nix b/pkgs/development/python-modules/weakrefmethod/default.nix
-deleted file mode 100644
-index 66c0aef2eb9f..000000000000
---- a/pkgs/development/python-modules/weakrefmethod/default.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{ stdenv, lib, buildPythonPackage, fetchPypi, unittest2 }:
--
--buildPythonPackage rec {
--  pname = "weakrefmethod";
--  version = "1.0.3";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-N7wfu1V1rPghctTre2/EQS131aHXDf8sH4pFdDAc2mY=";
--  };
--
--  checkInputs = [
--    unittest2
--  ];
--
--  pythonImportsCheck = [ "weakrefmethod" ];
--
--  meta = with lib; {
--    description = "A WeakMethod class for storing bound methods using weak references";
--    homepage = "https://github.com/twang817/weakrefmethod";
--    license = licenses.psfl;
--    maintainers = with maintainers; [ myaats ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 922692ef1ef8..d1dce8ee80a4 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -216,6 +216,7 @@ mapAliases ({
-   types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
-   Wand = wand; # added 2022-11-13
-   WazeRouteCalculator = wazeroutecalculator; # added 2021-09-29
-+  weakrefmethod = throw "weakrefmethod was removed since it's not needed in Python >= 3.4"; # added 2022-12-01
-   webapp2 = throw "webapp2 is unmaintained since 2012"; # added 2022-05-29
-   websocket_client = websocket-client; # added 2021-06-15
-   xenomapper = throw "xenomapper was moved to pkgs.xenomapper"; # added 2021-12-31
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a3f626314490..6867cab1cbf5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11893,8 +11893,6 @@ self: super: with self; {
- 
-   wcwidth = callPackage ../development/python-modules/wcwidth { };
- 
--  weakrefmethod = callPackage ../development/python-modules/weakrefmethod { };
--
-   weasyprint = callPackage ../development/python-modules/weasyprint { };
- 
-   web3 = callPackage ../development/python-modules/web3 { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/203981
+base-commit: 6edf855c1a38185c028c5eb1fe555c5533823c0a
