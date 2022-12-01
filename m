@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Thu, 01 Dec 2022 15:35:28 +0000
-Message-ID: <201859.c1333949727@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sony-headphones-client: fix build for aarch64
+Date: Thu, 01 Dec 2022 15:36:42 +0000
+Message-ID: <201971.rc1037265576@nixpkgs.nixlore.dev>
+In-Reply-To: <201971.rc1033630273@nixpkgs.nixlore.dev>
+References: <201971@nixpkgs.nixlore.dev> <201971.rc1033630273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1333949727
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201971#discussion_r1037265576
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I still would like to see us to have a better deprecation plan than just breaking all packages in `unstable` right now. Specially considering they seem to be popular packages.
+> diff --git a/pkgs/applications/audio/sony-headphones-client/default.nix b/pkgs/applications/audio/sony-headphones-client/default.nix
+> @@ -7,8 +7,9 @@ stdenv.mkDerivation rec {
+> [...]
+>      owner = "Plutoberth";
+>      repo = "SonyHeadphonesClient";
+> -    rev = "v${version}";
+> -    hash = "sha256-0DQanrglJiGsN8qQ5KxkL8I+Fpt1abeeuKiM8v9GclM=";
+> +    #rev = "v${version}";
+> +    rev = "c8f60c030bfe1987415d05241a6839648d40b358";
+> +    hash = "sha256-xRbPFaPlO5hyDQJyM4Pf56icRcJAL9H46Ep+hcl3DUg=";
+>      fetchSubmodules = true;
 
-We'd be breaking about 150 packages. How much longer do you want to wait?
-
-
-
-> Can we have an issue with a proper timeline marking all maintainers of the broken packages first and give a reasonable time for the maintainers to fix them?
-
-All maintainers were pinged in https://github.com/NixOS/nixpkgs/issues/148779. If people still haven't fixed their packages about a year later there's no reason to wait even longer.
-The only people whining here are those who use resholve which, btw, was added to Nixpkgs a year after Python 2's EOL date.
-
-The only thing this PR does is make users take the extra step of accepting insecure packages to install python2 and thereby relieve us of the burden to maintain an EOL piece of software.
-While a timeline for the actual removal would be nice, that can be discussed in a follow-up issue. This PR is just a first step and it's honestly overdue.
+seems more work, but sure. For anybody else this is easier to understand.
