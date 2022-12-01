@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: set PHP_INI_SCAN_DIR only when not provided
-Date: Mon, 14 Nov 2022 19:47:47 +0000
-Message-ID: <157287.c1314287490@nixpkgs.nixlore.dev>
-In-Reply-To: <157287@nixpkgs.nixlore.dev>
-References: <157287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/thelounge: add users option
+Date: Thu, 01 Dec 2022 14:45:04 +0000
+Message-ID: <157477.c1333872939@nixpkgs.nixlore.dev>
+In-Reply-To: <157477@nixpkgs.nixlore.dev>
+References: <157477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157287#issuecomment-1314287490
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157477#issuecomment-1333872939
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree as well.
+Thank you for the amazing PR <3 ; can I safely migrate from a master thelounge to this PR's thelounge?
