@@ -1,60 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] esphome: 2022.10.2 -> 2022.11.3
-Date: Thu, 01 Dec 2022 12:09:13 +0000
-Message-ID: <203913.patch.7a1dc0f921eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] esphome: 2022.11.3 -> 2022.11.4
+Date: Thu, 01 Dec 2022 12:09:14 +0000
+Message-ID: <203913.patch.b4b5ff237d14@nixpkgs.nixlore.dev>
 In-Reply-To: <203913@nixpkgs.nixlore.dev>
 References: <203913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203913/commits/7a1dc0f921ebdd61935b809c8e45c9a39675a241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203913/commits/b4b5ff237d149c617748030bcecedf7b7cc43d27
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0763a648371bb9084e6900a9ac324d455f4a8c05)
+https://github.com/esphome/esphome/releases/tag/2022.11.4
+(cherry picked from commit 4e42a0ba0f59b4e00b6be3c12395f3453bf87a2c)
 ---
- pkgs/tools/misc/esphome/dashboard.nix | 4 ++--
- pkgs/tools/misc/esphome/default.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/esphome/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/esphome/dashboard.nix b/pkgs/tools/misc/esphome/dashboard.nix
-index fe7cafad10c4..a68ca895ec14 100644
---- a/pkgs/tools/misc/esphome/dashboard.nix
-+++ b/pkgs/tools/misc/esphome/dashboard.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "esphome-dashboard";
--  version = "20221020.0";
-+  version = "20221109.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-K65eeiGchdzxx5MIR+QhUd0PzQTQBwNX4P8dqTOM1MY=";
-+    hash = "sha256-9LL/tO40Mr4PGojj50m4UIPoqImnDRNoVPqr8xXs6KU=";
-   };
- 
-   # no tests
 diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 4a81fc510dfc..a214a210d78f 100644
+index a214a210d78f..2766af817e4f 100644
 --- a/pkgs/tools/misc/esphome/default.nix
 +++ b/pkgs/tools/misc/esphome/default.nix
 @@ -15,14 +15,14 @@ let
  in
  with python.pkgs; buildPythonApplication rec {
    pname = "esphome";
--  version = "2022.10.2";
-+  version = "2022.11.3";
+-  version = "2022.11.3";
++  version = "2022.11.4";
    format = "setuptools";
  
    src = fetchFromGitHub {
      owner = pname;
      repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-f6t5Q9jK6ovcIFVw1hYyhtiy/iDaq7cmfn5ywAeEaT8=";
-+    hash = "sha256-Qu8QjItfFzB5uCdvmyYrsq9FRmI0S7/xH2LX1dKM28c=";
+-    hash = "sha256-Qu8QjItfFzB5uCdvmyYrsq9FRmI0S7/xH2LX1dKM28c=";
++    hash = "sha256-sQ6uKAsXNQ1mZYvrJpUcS4bYAGg1pzqp0KB2ceePbqY=";
    };
  
    postPatch = ''
