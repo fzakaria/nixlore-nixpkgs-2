@@ -1,27 +1,15 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readarr: init at 0.1.4.1596
-Date: Thu, 01 Dec 2022 16:35:10 +0000
-Message-ID: <203487.rc1037333986@nixpkgs.nixlore.dev>
-In-Reply-To: <203487.rc1037000001@nixpkgs.nixlore.dev>
-References: <203487@nixpkgs.nixlore.dev> <203487.rc1037000001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/90] Add `haskell.lib.incremental` utility
+Date: Thu, 01 Dec 2022 17:22:00 +0000
+Message-ID: <203499.c1334104078@nixpkgs.nixlore.dev>
+In-Reply-To: <203499@nixpkgs.nixlore.dev>
+References: <203499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203487#discussion_r1037333986
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203499#issuecomment-1334104078
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/readarr.nix b/nixos/modules/services/misc/readarr.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +{
-> +  options = {
-> +    services.readarr = {
-> +      enable = mkEnableOption (lib.mdDoc "Readarr");
-> +
-> +      dataDir = mkOption {
-> +        type = types.str;
-> +        default = "/var/lib/readarr/.config/Readarr";
-
-I switched to @SuperSandro2000 suggestion as this is a new module. Let's go with good practices.
+I rebased this on top of #203963 because the `.dylib` workaround interferes with the incremental build on macOS.  Specifically, the `package.conf` surgery entailed by the `.dylib` workaround causes downstream modules to be rebuilt due to `Cabal`'s change detection
