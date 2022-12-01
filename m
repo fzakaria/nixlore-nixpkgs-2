@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cc-wrapper-test: support cross compilers
-Date: Thu, 01 Dec 2022 04:48:05 +0000
-Message-ID: <163117.c1333166148@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2022 22:13:51 +0000
+Message-ID: <163117.c1334515958@nixpkgs.nixlore.dev>
 In-Reply-To: <163117@nixpkgs.nixlore.dev>
 References: <163117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163117#issuecomment-1333166148
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163117#issuecomment-1334515958
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed the platform restrictions and did a rebase, however `cc-wrapper-gcc` is now failing on `aarch64-linux`, complaining `error while loading shared libraries: libstdc++.so.6: cannot open shared object file: No such file or directory`, which, is in the rpath of the binary in question.
+I also found that the sanitizer tests are broken on Darwin. A comment in the file says that too, but they seem to be enabled anyway... https://hydra.nixos.org/build/199311100/nixlog/2
+
+Maybe just explicitly disable darwin support while you're at it
