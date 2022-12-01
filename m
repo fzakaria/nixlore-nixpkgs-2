@@ -1,41 +1,65 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs-19_x: 19.1.0 -> 19.2.0
-Date: Thu, 01 Dec 2022 02:50:16 +0000
-Message-ID: <203859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs-19_x: 19.1.0 -> 19.2.0
+Date: Thu, 01 Dec 2022 02:50:17 +0000
+Message-ID: <203859.patch.a454ae19af65@nixpkgs.nixlore.dev>
+In-Reply-To: <203859@nixpkgs.nixlore.dev>
+References: <203859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203859/commits/a454ae19af65464c76587584205582cccdb7a7a0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://github.com/nodejs/node/releases/tag/v19.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203859
-base-commit: 27a7f95fc819d965f14b826a0bf451a35cf5f049
+ .../web/nodejs/revert-arm64-pointer-auth.patch      | 13 +++++++++++++
+ pkgs/development/web/nodejs/v19.nix                 | 13 +++----------
+ 2 files changed, 16 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/development/web/nodejs/revert-arm64-pointer-auth.patch
+
+diff --git a/pkgs/development/web/nodejs/revert-arm64-pointer-auth.patch b/pkgs/development/web/nodejs/revert-arm64-pointer-auth.patch
+new file mode 100644
+index 000000000000..f5827983d7f2
+--- /dev/null
++++ b/pkgs/development/web/nodejs/revert-arm64-pointer-auth.patch
+@@ -0,0 +1,13 @@
++Fixes cross compilation to aarch64-linux by reverting
++https://github.com/nodejs/node/pull/43200
++
++--- old/configure.py
+++++ new/configure.py
++@@ -1236,7 +1236,6 @@
++ 
++   # Enable branch protection for arm64
++   if target_arch == 'arm64':
++-    o['cflags']+=['-msign-return-address=all']
++     o['variables']['arm_fpu'] = options.arm_fpu or 'neon'
++ 
++   if options.node_snapshot_main is not None:
+diff --git a/pkgs/development/web/nodejs/v19.nix b/pkgs/development/web/nodejs/v19.nix
+index 0e30ec899bd0..cbed3bbef9aa 100644
+--- a/pkgs/development/web/nodejs/v19.nix
++++ b/pkgs/development/web/nodejs/v19.nix
+@@ -8,17 +8,10 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "19.1.0";
+-  sha256 = "sha256-Tqm6H5koFfuCOwIqYrYfU2Eh+XD+iMY5XH469OnPRqA=";
++  version = "19.2.0";
++  sha256 = "sha256-CVaw/wHy9jg4J+kWpgSBWc4r2wUhf2VKj/9U6BFtwX4=";
+   patches = [
+-    (fetchpatch {
+-      # Fixes cross compilation to aarch64-linux by reverting https://github.com/nodejs/node/pull/43200
+-      name = "revert-arm64-pointer-auth.patch";
+-      url = "https://github.com/nodejs/node/pull/43200/commits/d42c42cc8ac652ab387aa93205aed6ece8a5040a.patch";
+-      sha256 = "sha256-ipGzg4lEoftTJbt6sW+0QJO/AZqHvUkFKe0qlum+iLY=";
+-      revert = true;
+-    })
+-
++    ./revert-arm64-pointer-auth.patch
+     ./disable-darwin-v8-system-instrumentation-node19.patch
+     ./bypass-darwin-xcrun-node16.patch
+   ];
