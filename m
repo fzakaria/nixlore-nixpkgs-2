@@ -1,15 +1,15 @@
-From: "tim-tx" <tim-tx@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib/formats: support top level INI keys
-Date: Thu, 17 Nov 2022 00:33:04 +0000
-Message-ID: <118925.c1317875159@nixpkgs.nixlore.dev>
-In-Reply-To: <118925@nixpkgs.nixlore.dev>
-References: <118925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add OverlayFs Multiple lower layers support
+Date: Thu, 01 Dec 2022 15:00:42 +0000
+Message-ID: <118573.c1333896125@nixpkgs.nixlore.dev>
+In-Reply-To: <118573@nixpkgs.nixlore.dev>
+References: <118573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118925#issuecomment-1317875159
-X-GitHub-Login: tim-tx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118573#issuecomment-1333896125
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann I attempted a `pkgs.formats.ini` wrapper in https://github.com/NixOS/nixpkgs/pull/201569
+Can a NixOS test be added to this so we can merge it?
