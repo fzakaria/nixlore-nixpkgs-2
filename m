@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "calavera" <calavera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dbeaver:_fix_build_(jdk_=E2=86=92_jdk17)?=
-Date: Thu, 01 Dec 2022 01:21:35 +0000
-Message-ID: <203808.merged.1669857695@nixpkgs.nixlore.dev>
-In-Reply-To: <203808@nixpkgs.nixlore.dev>
-References: <203808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-lambda: avoid impurity
+Date: Thu, 01 Dec 2022 01:22:07 +0000
+Message-ID: <203841.r1200242707@nixpkgs.nixlore.dev>
+In-Reply-To: <203841@nixpkgs.nixlore.dev>
+References: <203841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203808
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203841#pullrequestreview-1200242707
+X-GitHub-Login: calavera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6810ef7adaabbad0a2fde83982e85a1d01d36892.
+Approved.
+
+Reviewed-by: calavera <calavera@users.noreply.github.com>
