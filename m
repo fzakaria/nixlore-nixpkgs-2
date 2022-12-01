@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-22.11] python3Packages.tensorflow: fix build on aarch64-darwin
-Date: Thu, 01 Dec 2022 09:38:05 +0000
-Message-ID: <203845.merged.1669887485@nixpkgs.nixlore.dev>
-In-Reply-To: <203845@nixpkgs.nixlore.dev>
-References: <203845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eget: 1.3.0 -> 1.3.1
+Date: Thu, 01 Dec 2022 09:38:31 +0000
+Message-ID: <203875.merged.1669887511@nixpkgs.nixlore.dev>
+In-Reply-To: <203875@nixpkgs.nixlore.dev>
+References: <203875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203875
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 155dcdbf0f78a20eb18c616fc768d6f907a70c10.
+Merged into master as f363619a371d3a36eec06768bf41aa6768d065da.
