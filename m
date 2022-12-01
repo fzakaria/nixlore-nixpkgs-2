@@ -1,19 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] clamav: 0.105.1 -> 1.0.0
-Date: Thu, 01 Dec 2022 11:08:09 +0000
-Message-ID: <203656.c1333596282@nixpkgs.nixlore.dev>
-In-Reply-To: <203656@nixpkgs.nixlore.dev>
-References: <203656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server-hibernation: init at 2.4.10
+Date: Thu, 01 Dec 2022 11:09:54 +0000
+Message-ID: <203701.rc1036982115@nixpkgs.nixlore.dev>
+In-Reply-To: <203701.patch.0f362f6cc058@nixpkgs.nixlore.dev>
+References: <203701@nixpkgs.nixlore.dev> <203701.patch.0f362f6cc058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203656#issuecomment-1333596282
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203701#discussion_r1036982115
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 203656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/games/minecraft/minecraft-server-hibernation/default.nix b/pkgs/tools/games/minecraft/minecraft-server-hibernation/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule rec {
+> +  pname = "minecraft-server-hibernation";
+> +  version = "2.4.0";
 
-  1 package built:
-
-- clamav
+Latest tagged version on github repo is [2.4.9](https://github.com/gekware/minecraft-server-hibernation/tree/v2.4.9)
