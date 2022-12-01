@@ -1,21 +1,19 @@
-From: "Vladimir Pouzanov" <farcaller@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Allow rpfilter spoofing on the trusted interfaces
-Date: Thu, 01 Dec 2022 11:04:38 +0000
-Message-ID: <203906.patch.3012994ac234@nixpkgs.nixlore.dev>
-In-Reply-To: <203906@nixpkgs.nixlore.dev>
-References: <203906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] clamav: 0.105.1 -> 1.0.0
+Date: Thu, 01 Dec 2022 11:08:09 +0000
+Message-ID: <203656.c1333596282@nixpkgs.nixlore.dev>
+In-Reply-To: <203656@nixpkgs.nixlore.dev>
+References: <203656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203906/commits/3012994ac234bf0ded383f890a9562319b3b48cd
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203656#issuecomment-1333596282
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If an interface is trusted, we should allow it to spoof reverse path too, if needed.
+Result of `nixpkgs-review pr 203656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Signed-off-by: Vladimir Pouzanov <farcaller@gmail.com>
----
-[nixlore: this commit changes 32857 files, too many to show as a patch.]
+  1 package built:
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3012994ac234bf0ded383f890a9562319b3b48cd.patch
+- clamav
