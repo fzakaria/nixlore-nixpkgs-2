@@ -1,15 +1,15 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refurb: init at 1.7.0
-Date: Thu, 24 Nov 2022 10:59:39 +0000
-Message-ID: <193309.c1326288477@nixpkgs.nixlore.dev>
-In-Reply-To: <193309@nixpkgs.nixlore.dev>
-References: <193309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stage-1: follow mount options
+Date: Thu, 01 Dec 2022 14:13:07 +0000
+Message-ID: <193469.c1333829789@nixpkgs.nixlore.dev>
+In-Reply-To: <193469@nixpkgs.nixlore.dev>
+References: <193469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193309#issuecomment-1326288477
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193469#issuecomment-1333829789
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Could you please take a look? I updated the version to 1.7.0
+Can you add a NixOS test for this scenario?
