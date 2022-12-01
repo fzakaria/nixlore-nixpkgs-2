@@ -1,12 +1,12 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcehut.dispatchsrht: move removal notice to 23.05 release notes
-Date: Thu, 01 Dec 2022 16:42:46 +0000
-Message-ID: <203939.c1334049294@nixpkgs.nixlore.dev>
-In-Reply-To: <203939@nixpkgs.nixlore.dev>
-References: <203939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rl-2211: remove reference to nowhere
+Date: Thu, 01 Dec 2022 16:43:16 +0000
+Message-ID: <203953.c1334050007@nixpkgs.nixlore.dev>
+In-Reply-To: <203953@nixpkgs.nixlore.dev>
+References: <203953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203939#issuecomment-1334049294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203953#issuecomment-1334050007
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
