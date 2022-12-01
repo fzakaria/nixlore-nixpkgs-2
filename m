@@ -1,27 +1,24 @@
 From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] headscale: make module conform with rfc42 and upstream (0.17.1) config.
-Date: Thu, 01 Dec 2022 15:59:46 +0000
-Message-ID: <203938.rc1037294801@nixpkgs.nixlore.dev>
-In-Reply-To: <203938.rc1037284793@nixpkgs.nixlore.dev>
-References: <203938@nixpkgs.nixlore.dev> <203938.rc1037284793@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2022 15:59:52 +0000
+Message-ID: <203938.rc1037294935@nixpkgs.nixlore.dev>
+In-Reply-To: <203938.rc1037287719@nixpkgs.nixlore.dev>
+References: <203938@nixpkgs.nixlore.dev> <203938.rc1037287719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203938#discussion_r1037294801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203938#discussion_r1037294935
 X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-> @@ -427,70 +412,68 @@ in
-> [...]
-> +        SystemCallArchitectures = "native";
-> +        RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX";
-> +      };
->      };
->    };
-> 
-> -  meta.maintainers = with maintainers; [ kradalby ];
-> +  meta.maintainers = with maintainers; [kradalby];
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -38,3 +38,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  - The module for the application firewall `opensnitch` got the ability to configure rules. Available as [services.opensnitch.rules](#opt-services.opensnitch.rules)
+>  
+>  - A new `virtualisation.rosetta` module was added to allow running `x86_64` binaries through [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) inside virtualised NixOS guests on Apple silicon. This feature works by default with the [UTM](https://docs.getutm.app/) virtualisation [package](https://search.nixos.org/packages?channel=unstable&show=utm&from=0&size=1&sort=relevance&type=packages&query=utm).
+> +
+> +- The module `services.headscale` was refactored to be compliant with [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md). To be precise, this means that the following things have changed:
+> +  - Most settings has been migrated under [](#opt-services.grafana.settings) which is an attribute-set that
 
-Addressed.
+Addressed
