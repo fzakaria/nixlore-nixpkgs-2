@@ -1,41 +1,18 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.teslajsonpy: 3.2.2 -> 3.3.0
-Date: Thu, 01 Dec 2022 17:05:57 +0000
-Message-ID: <203961.patch.cd73eb0b88d2@nixpkgs.nixlore.dev>
-In-Reply-To: <203961@nixpkgs.nixlore.dev>
-References: <203961@nixpkgs.nixlore.dev>
+Subject: big closure size of gdb due to multitarget
+Date: Thu, 01 Dec 2022 17:06:51 +0000
+Message-ID: <203962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203961/commits/cd73eb0b88d2e82311ff3f4249b22cc8d45e7f91
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203962
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zabuldon/teslajsonpy/releases/tag/v3.3.0
----
- pkgs/development/python-modules/teslajsonpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since f8741c38cd546e3ff18ce9d708de14ff2aae68ab gdb is always built with `--enable-targets=all`, which makes its out store path almost a gigabyte big.
 
-diff --git a/pkgs/development/python-modules/teslajsonpy/default.nix b/pkgs/development/python-modules/teslajsonpy/default.nix
-index 5d5a2c901390..a7af8b2a905b 100644
---- a/pkgs/development/python-modules/teslajsonpy/default.nix
-+++ b/pkgs/development/python-modules/teslajsonpy/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "teslajsonpy";
--  version = "3.2.2";
-+  version = "3.3.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "zabuldon";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-o3MTmMLSdpOprV6wridKF0SxPfKfIvla00/Z9Y2EePE=";
-+    hash = "sha256-hjeMGqCoCC1CYvBPVkSsvU+Us+dtPwNFAFa0y+WNCLg=";
-   };
- 
-   nativeBuildInputs = [
+It would be nice if one could have a version of gdb that is built without that flag, which would reduce its size by 90%,
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203962
