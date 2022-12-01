@@ -1,17 +1,17 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: citrix_workspace requires a tgz archive that is unavailable to download
-Date: Thu, 01 Dec 2022 12:27:44 +0000
-Message-ID: <199320.c1333694507@nixpkgs.nixlore.dev>
-In-Reply-To: <199320@nixpkgs.nixlore.dev>
-References: <199320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sane: add openFirewall option
+Date: Thu, 01 Dec 2022 13:50:03 +0000
+Message-ID: <199520.r1201022386@nixpkgs.nixlore.dev>
+In-Reply-To: <199520@nixpkgs.nixlore.dev>
+References: <199520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199320#issuecomment-1333694507
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199520#pullrequestreview-1201022386
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR should be what you're looking for: https://github.com/NixOS/nixpkgs/pull/196585
+Approved.
 
-I have added a backport tag, so once it's merged it should also reach NixOS 22.11. Maybe try pinging someone with merge permissions on Matrix :)
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
