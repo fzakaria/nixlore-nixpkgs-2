@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gotrue{,-supabase}: init
-Date: Thu, 01 Dec 2022 12:02:32 +0000
-Message-ID: <203676.rc1037027568@nixpkgs.nixlore.dev>
-In-Reply-To: <203676.patch.d28784e5d3db@nixpkgs.nixlore.dev>
-References: <203676@nixpkgs.nixlore.dev> <203676.patch.d28784e5d3db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olaris-server: init at 0.4.0
+Date: Thu, 01 Dec 2022 12:03:15 +0000
+Message-ID: <203710.rc1037028150@nixpkgs.nixlore.dev>
+In-Reply-To: <203710.patch.370593baf8cc@nixpkgs.nixlore.dev>
+References: <203710@nixpkgs.nixlore.dev> <203710.patch.370593baf8cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203676#discussion_r1037027568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203710#discussion_r1037028150
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/gotrue/default.nix b/pkgs/tools/security/gotrue/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/servers/olaris/default.nix b/pkgs/servers/olaris/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +  ];
 > +
-> +  # integration tests require network access
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/netlify/gotrue";
-> +    description = "An SWT based API for managing users and issuing SWT tokens";
+> +  preBuild = ''
+> +    # cannot build olaris-react https://github.com/NixOS/nixpkgs/issues/203708
+> +    cp -r ${fetchzip {
+> +      url = "https://gitlab.com/api/v4/projects/olaris%2Folaris-react/jobs/artifacts/v${version}/download?job=build";
+> +      extension = "zip";
+> +      hash = "sha256-MkxBf/mGvtiOu0e79bMpd9Z/D0eOxhzPE+bKic//viM=";
+> +    }} react/build
 
-Normally we would swap those two
+Please don't inline this and move it into a let in
