@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lispPackages_new.sbclPackages.{png,cl-devil,zmq}: Fix build
-Date: Thu, 01 Dec 2022 01:29:56 +0000
-Message-ID: <202904.c1333018694@nixpkgs.nixlore.dev>
-In-Reply-To: <202904@nixpkgs.nixlore.dev>
-References: <202904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sapling: fix on macOS
+Date: Thu, 01 Dec 2022 03:16:36 +0000
+Message-ID: <202754.c1333108003@nixpkgs.nixlore.dev>
+In-Reply-To: <202754@nixpkgs.nixlore.dev>
+References: <202754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202904#issuecomment-1333018694
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202754#issuecomment-1333108003
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+I've been testing this commit on `aarch64-darwin` and it seems to work well so far -- thanks for sharing it!
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-202904-to-release-22.11 origin/release-22.11
-cd .worktree/backport-202904-to-release-22.11
-git checkout -b backport-202904-to-release-22.11
-ancref=$(git merge-base 352c671335311caee42d70b0416531e837179f25 a4baa55d41605886ed54f3391e76189d687cff95)
-git cherry-pick -x $ancref..a4baa55d41605886ed54f3391e76189d687cff95
-```
+One tangential piece of feedback in the meantime (which IMO it's totally fine to address via a future PR if you'd rather keep this one narrowly scoped): I've noticed in casually poking around that there are some `sl` subcommands like `sl web` that have additional dependencies on things like `nodejs` and `github-cli` -- do you think these should be automatically provided to the sapling binaries to use, perhaps via `makeWrapper` (if not in some other way), so that things "just work" out of the box?
