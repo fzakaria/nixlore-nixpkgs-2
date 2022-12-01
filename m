@@ -1,15 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: generate flake.nix alongside configuration.nix
-Date: Thu, 01 Dec 2022 16:11:26 +0000
-Message-ID: <189048.c1334007963@nixpkgs.nixlore.dev>
-In-Reply-To: <189048@nixpkgs.nixlore.dev>
-References: <189048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] installation-cd: Build Graphical ISOs for aarch64
+Date: Thu, 01 Dec 2022 19:35:24 +0000
+Message-ID: <188619.c1334266211@nixpkgs.nixlore.dev>
+In-Reply-To: <188619@nixpkgs.nixlore.dev>
+References: <188619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189048#issuecomment-1334007963
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188619#issuecomment-1334266211
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius At some point, there are going to be too many CLI flags, such that the program becomes more flags than program. I'm not opposed to adding a new flag, I just don't know how to do it in Perl, as I've encountered too many syntax errors and bugs when trying to introduce it. I am not great at Perl. Feel free to submit a PR to this PR and I will merge it.
+Haven't had time to test it yet, but it looks like @mweinelt's  [commit](https://github.com/NixOS/nixpkgs/commit/9328b7eebf6afbd345f20f5d76b6357f85037506) which is causing the conflicts basically does the same thing as this PR, so we can probably abandon this one now?
