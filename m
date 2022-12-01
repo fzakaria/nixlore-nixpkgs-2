@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hmcl-bin: init at 3.5.3.227
-Date: Wed, 30 Nov 2022 15:31:36 +0000
-Message-ID: <193920.rc1036120908@nixpkgs.nixlore.dev>
-In-Reply-To: <193920.rc993160265@nixpkgs.nixlore.dev>
-References: <193920@nixpkgs.nixlore.dev> <193920.rc993160265@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Release_schedule?=
+Date: Thu, 01 Dec 2022 11:46:54 +0000
+Message-ID: <193585.c1333643792@nixpkgs.nixlore.dev>
+In-Reply-To: <193585@nixpkgs.nixlore.dev>
+References: <193585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193920#discussion_r1036120908
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193585#issuecomment-1333643792
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/hmcl-bin/default.nix b/pkgs/games/hmcl-bin/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +      wayland
-> +    ]);
-> +  in ''
-> +    runHook preInstall
-> +    mkdir -p $out/{bin,lib/hmcl-bin}
-> +    cp $src $out/lib/hmcl-bin/hmcl-bin.jar
-> +    install -Dm644 $icon $out/share/icons/hicolor/48x48/apps/hmcl.png
-> +    makeWrapper  ${jdk}/bin/java $out/bin/hmcl-bin \
-
-```suggestion
-    makeWrapper ${jdk}/bin/java $out/bin/hmcl-bin \
-```
-We are not using the gapps wrapper args anywhere?
+The retrospective has been scheduled for 2022-12-09, 18:00 UTC and will likely happen on a Jitsi Meet call announced in the release management room on Matrix. Feel free to join!
