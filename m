@@ -1,25 +1,15 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protoc-gen-twirp_typescript: updated to latest (last) version
-Date: Wed, 30 Nov 2022 21:54:39 +0000
-Message-ID: <198269.r1200065274@nixpkgs.nixlore.dev>
-In-Reply-To: <198269@nixpkgs.nixlore.dev>
-References: <198269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelf_0_14: 0.15.0 -> 0.17.0
+Date: Thu, 01 Dec 2022 01:39:58 +0000
+Message-ID: <198375.closed.1669858798@nixpkgs.nixlore.dev>
+In-Reply-To: <198375@nixpkgs.nixlore.dev>
+References: <198375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198269#pullrequestreview-1200065274
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198375
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Result of `nixpkgs-review pr 198269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- protoc-gen-twirp_typescript
-
-Reviewed-by: jojosch <jojosch@users.noreply.github.com>
+Closed without merging.
