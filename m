@@ -1,15 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zydis: 3.2.1 -> 4.0.0
-Date: Thu, 01 Dec 2022 10:12:40 +0000
-Message-ID: <202531.merged.1669889560@nixpkgs.nixlore.dev>
-In-Reply-To: <202531@nixpkgs.nixlore.dev>
-References: <202531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
+Date: Thu, 01 Dec 2022 12:10:36 +0000
+Message-ID: <202526.c1333674070@nixpkgs.nixlore.dev>
+In-Reply-To: <202526@nixpkgs.nixlore.dev>
+References: <202526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202531
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#issuecomment-1333674070
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f22668233be0698b1de1256a5b6642602fc428b6.
+> We should use nehalem instead of westmere, it's one instruction closer to x86-64-v2:
+
+Good catch!
+
+> Maybe we should update the bootstrap GCC instead?
+
+Lets do that in a follow step. So far we do not know if this even work completely and bumping the bootstrap things is always a bit more involved.
