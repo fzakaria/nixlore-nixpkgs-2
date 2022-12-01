@@ -1,19 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fwupd: Make daemon.conf structured
-Date: Thu, 01 Dec 2022 17:19:36 +0000
-Message-ID: <195341.r1201394962@nixpkgs.nixlore.dev>
-In-Reply-To: <195341@nixpkgs.nixlore.dev>
-References: <195341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.callCabal2nix: allow setting source filter
+Date: Thu, 01 Dec 2022 19:44:47 +0000
+Message-ID: <195285.c1334297397@nixpkgs.nixlore.dev>
+In-Reply-To: <195285@nixpkgs.nixlore.dev>
+References: <195285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195341#pullrequestreview-1201394962
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195285#issuecomment-1334297397
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> have a named-argument version of callCabal2nixWithOptions
 
-Looks good, can we have a release note on this?
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+I agree, but I'll have to think what a good name is and what the right point to insert this is – we have a lot of interrelated and layered stuff in `make-package-set.nix`.
