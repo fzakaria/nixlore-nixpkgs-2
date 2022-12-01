@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99.3
-Date: Thu, 01 Dec 2022 14:17:14 +0000
-Message-ID: <203904.c1333835556@nixpkgs.nixlore.dev>
-In-Reply-To: <203904@nixpkgs.nixlore.dev>
-References: <203904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vitess: init at 15.0.0
+Date: Thu, 01 Dec 2022 14:17:15 +0000
+Message-ID: <203905.c1333835573@nixpkgs.nixlore.dev>
+In-Reply-To: <203905@nixpkgs.nixlore.dev>
+References: <203905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203904#issuecomment-1333835556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203905#issuecomment-1333835573
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
