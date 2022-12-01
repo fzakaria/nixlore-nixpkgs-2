@@ -1,40 +1,45 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongosh: 1.6.0 -> 1.6.1
-Date: Thu, 01 Dec 2022 13:08:14 +0000
-Message-ID: <203918.patch.e3bc501e9529@nixpkgs.nixlore.dev>
-In-Reply-To: <203918@nixpkgs.nixlore.dev>
-References: <203918@nixpkgs.nixlore.dev>
+Subject: [nixos-22.11] pulseaudio bluetooth broken: Could not create aptX capsfilter element
+Date: Thu, 01 Dec 2022 13:08:29 +0000
+Message-ID: <203919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203918/commits/e3bc501e95296a47c98aaf82d22f04509a4df4c5
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203919
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+I can't use my bluetooth headsets with  pulseaudio in nixos-22.11 -- there's no audio.
+
+Normally, like on nixos-22.05, the OS auto-selects bluetooth audio devices for sound output and it mostly just works. But on nixos-22.11 it tries to connect, but then fails and I see this in the log:
+```
+Dec 01 13:45:34 bf-laptop pulseaudio[4156]: Could not create aptX capsfilter element
+Dec 01 13:45:34 bf-laptop pulseaudio[4156]: aptX initialisation failed
+Dec 01 13:45:34 bf-laptop wireplumber[4690]: Properties changed in unknown transport /org/bluez/hci0/dev_<REDACTED_BT_MAC_ADDR>/sep3/fd0
+Dec 01 13:45:34 bf-laptop wireplumber[4690]: Properties changed in unknown transport /org/bluez/hci0/dev_<REDACTED_BT_MAC_ADDR>/sep3/fd0
+```
+(I included the `wireplumber` output too, because I figured it could be relevant -- is NixOS 22.11 using a *mix* of pipewire and pulseaudio stack?)
+
+In `pavucontrol`, I can go to "Configuration" and try to select a profile for the headset.  If I select the `A2DP` one it quickly goes back to `Off`, and another `Could not create aptX capsfilter element` is shown in the log. Selecting the `HFP` profile works (poor sound quality).
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have working bluetooth headsets in NixOS 22.05
+2. Upgrade to NixOS 22.11
+3. Try to use headsets -- no audio and `Could not create aptX capsfilter element` in the log.
+
+### Expected behavior
+I expect pulseaudio to keep working, as the NixOS module for the GNOME desktop pulls it in by default.
+
+### Additional context
+Possible workarounds:
+* Use the HFP profile instead (poor audio quality).
+* Switch to pipewire.
+
+### Notify maintainers
+@NixOS/gnome @lovek323
+
 ---
- pkgs/development/tools/mongosh/default.nix    |   28 +-
- .../tools/mongosh/gen/composition.nix         |   17 -
- .../tools/mongosh/gen/packages.nix            | 2210 -----
- pkgs/development/tools/mongosh/generate.sh    |   21 -
- pkgs/development/tools/mongosh/packages.json  |    3 -
- .../mongosh/remove-mongodb-js-precommit.patch | 8366 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |    6 +-
- 7 files changed, 8392 insertions(+), 2259 deletions(-)
- delete mode 100644 pkgs/development/tools/mongosh/gen/composition.nix
- delete mode 100644 pkgs/development/tools/mongosh/gen/packages.nix
- delete mode 100755 pkgs/development/tools/mongosh/generate.sh
- delete mode 100644 pkgs/development/tools/mongosh/packages.json
- create mode 100644 pkgs/development/tools/mongosh/remove-mongodb-js-precommit.patch
-
-[nixlore: this patch is 439516 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/tools/mongosh/default.nix b/pkgs/development/tools/mongosh/default.nix
-diff --git a/pkgs/development/tools/mongosh/gen/composition.nix b/pkgs/development/tools/mongosh/gen/composition.nix
-diff --git a/pkgs/development/tools/mongosh/gen/packages.nix b/pkgs/development/tools/mongosh/gen/packages.nix
-diff --git a/pkgs/development/tools/mongosh/generate.sh b/pkgs/development/tools/mongosh/generate.sh
-diff --git a/pkgs/development/tools/mongosh/packages.json b/pkgs/development/tools/mongosh/packages.json
-diff --git a/pkgs/development/tools/mongosh/remove-mongodb-js-precommit.patch b/pkgs/development/tools/mongosh/remove-mongodb-js-precommit.patch
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/e3bc501e95296a47c98aaf82d22f04509a4df4c5.patch
+GitHub: https://github.com/NixOS/nixpkgs/issues/203919
