@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Thu, 01 Dec 2022 21:18:33 +0000
-Message-ID: <201859.c1334457518@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.tensorflow: 2.10.0 -> 2.10.1, tensorflow-bin: 2.9.1 -> 2.9.3
+Date: Thu, 01 Dec 2022 21:18:52 +0000
+Message-ID: <201997.c1334457844@nixpkgs.nixlore.dev>
+In-Reply-To: <201997@nixpkgs.nixlore.dev>
+References: <201997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1334457518
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201997#issuecomment-1334457844
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into the haskellPackages, will remove them from the table.
+Included in #203417
