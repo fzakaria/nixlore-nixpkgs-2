@@ -1,30 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.django-postgresql-netfields: add missing input
-Date: Thu, 01 Dec 2022 17:51:48 +0000
-Message-ID: <203970.patch.9b0ce02247af@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.django-postgresql-netfields: disable pythonImportsCheck
+Date: Thu, 01 Dec 2022 17:51:49 +0000
+Message-ID: <203970.patch.3f12b7e27287@nixpkgs.nixlore.dev>
 In-Reply-To: <203970@nixpkgs.nixlore.dev>
 References: <203970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203970/commits/9b0ce02247af67139374e07de60b10658f3625ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203970/commits/3f12b7e27287d65d2242d12e21adb861be41ad6c
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-postgresql-netfields/default.nix       | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/django-postgresql-netfields/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django-postgresql-netfields/default.nix b/pkgs/development/python-modules/django-postgresql-netfields/default.nix
-index a78d45a236d1..657d68c1195e 100644
+index 657d68c1195e..5564e0f6de22 100644
 --- a/pkgs/development/python-modules/django-postgresql-netfields/default.nix
 +++ b/pkgs/development/python-modules/django-postgresql-netfields/default.nix
-@@ -4,6 +4,7 @@
- , netaddr
- , six
- , fetchFromGitHub
-+, pythonOlder
- # required for tests
- #, djangorestframework
- #, psycopg2
+@@ -43,9 +43,10 @@ buildPythonPackage rec {
+     # psycopg2
+   # ];
+ 
+-  pythonImportsCheck = [
+-    "netfields"
+-  ];
++  # Requires psycopg2
++  # pythonImportsCheck = [
++  #   "netfields"
++  # ];
+ 
+   meta = with lib; {
+     description = "Django PostgreSQL netfields implementation";
