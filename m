@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "benjaminedwardwebb" <benjaminedwardwebb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] mastodon: seperate localDomain from hosting and add webDomain cfg
-Date: Thu, 01 Dec 2022 00:31:52 +0000
-Message-ID: <200682.rc1036579540@nixpkgs.nixlore.dev>
-In-Reply-To: <200682.patch.bdcf58a50277@nixpkgs.nixlore.dev>
-References: <200682@nixpkgs.nixlore.dev> <200682.patch.bdcf58a50277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmenu-rs: add package
+Date: Thu, 01 Dec 2022 00:51:01 +0000
+Message-ID: <200977.rc1036588486@nixpkgs.nixlore.dev>
+In-Reply-To: <200977.rc1029757708@nixpkgs.nixlore.dev>
+References: <200977@nixpkgs.nixlore.dev> <200977.rc1029757708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200682#discussion_r1036579540
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200977#discussion_r1036588486
+X-GitHub-Login: benjaminedwardwebb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -212,7 +213,13 @@ in {
+> diff --git a/pkgs/applications/misc/dmenu-rs/default.nix b/pkgs/applications/misc/dmenu-rs/default.nix
+> @@ -0,0 +1,113 @@
 > [...]
-> +        example = "example.org";
-> +        type = lib.types.str;
-> +      };
+> +    owner = "Shizcow";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-WpDqBjIZ5ESnoRtWZmvm+gNTLKqxL4IibRVCj0yRIFM=";
+> +  };
 > +
-> +      webDomain = lib.mkOption {
-> +        description = lib.mdDoc "The web domain serving your Mastodon instance. If different to localDomain then a manual web-finger 301 redirect must be configured. See https://docs.joinmastodon.org/admin/config/";
->          example = "social.example.org";
->          type = lib.types.str;
+> +  nativeBuildInputs = [
+> +    clang
 
-```suggestion
-        type = lib.types.str;
-        default = cfg.localDomain;
-```
+Are you suggesting I modify this upstream at `Shizcow/dmenu-rs` or through a patch in the nix derivation?
