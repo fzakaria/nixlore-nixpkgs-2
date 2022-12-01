@@ -1,21 +1,19 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/30] llvmPackages_15: init at `15.0.7`
-Date: Wed, 30 Nov 2022 20:54:44 +0000
-Message-ID: <194634.c1332724194@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2022 08:20:43 +0000
+Message-ID: <194634.c1333385053@nixpkgs.nixlore.dev>
 In-Reply-To: <194634@nixpkgs.nixlore.dev>
 References: <194634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1332724194
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1333385053
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for the delay, again.
+You should drop bumping the default from this PR.  That means much easier merge, directly to master, without needing to care for all possible regressions.  EDIT: adding 15 also seems worth backporting to nixpkgs 22.11, but certainly not the default.
 
-@lblasc I do want to try to incorporate the changes that have landed in `llvmPackages_14`/`git` in the interim before this PR is merged but I agree that adding regression tests and some of the other checklist items can be done in follow up PRs.
+And bump the default separately later.  I'd even say that bumping llvm default is worth a separate jobset; ping me to create that when you want it.
 
-I've got `llvmPackages_15` bumped to 15.0.6 and building, locally, on `x86_64-linux`; I'm still waiting on Darwin/`aarch64-linux` before I push (I was running into unrelated issues in dependencies on those platforms yesterday — hopefully pulling in new changes from staging will fix).
-
-I think we've got a little bit of time before the next `staging-next` cycle starts anyways: #203426
+Also note that there were multiple changes to llvm 14 expressions (some even in `staging-next..staging` right now) and they probably should be included in 15 as well.  It feels like the copying workflow might be more trouble than worth in the past few years, but...
