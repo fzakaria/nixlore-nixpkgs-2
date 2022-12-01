@@ -1,41 +1,15 @@
-From: "=" <jslight90@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] remove attr_encrypted gem
-Date: Thu, 01 Dec 2022 04:09:51 +0000
-Message-ID: <203868.patch.4ac49afb5bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <203868@nixpkgs.nixlore.dev>
-References: <203868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsForQt5.plasmaMobileGear: 22.09 -> 22.11
+Date: Thu, 01 Dec 2022 04:36:20 +0000
+Message-ID: <203866.closed.1669869380@nixpkgs.nixlore.dev>
+In-Reply-To: <203866@nixpkgs.nixlore.dev>
+References: <203866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203868/commits/4ac49afb5bbdf7f46df83a4cc775df68cc903ca6
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203866
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/gitlab/rubyEnv/gemset.nix             | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-index 7512104eef8c..54d4cfb85aab 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-@@ -290,9 +290,6 @@
-     };
-     version = "0.2.0";
-   };
--  attr_encrypted = {
--    dependencies = ["encryptor"];
--  };
-   attr_required = {
-     groups = ["default"];
-     platforms = [];
-@@ -1096,7 +1093,7 @@
-     version = "4.8.1";
-   };
-   devise-two-factor = {
--    dependencies = ["activesupport" "attr_encrypted" "devise" "railties" "rotp"];
-+    dependencies = ["activesupport" "devise" "railties" "rotp"];
-     groups = ["default"];
-     platforms = [];
-     source = {
+Closed without merging.
