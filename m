@@ -1,65 +1,108 @@
-From: "Gabriella Gonzalez" <gabriella@mercury.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.mkDerivation: Remove Darwin dynamic libraries workaround
-Date: Thu, 01 Dec 2022 17:16:54 +0000
-Message-ID: <203963.patch.8ef469ae756a@nixpkgs.nixlore.dev>
-In-Reply-To: <203963@nixpkgs.nixlore.dev>
-References: <203963@nixpkgs.nixlore.dev>
+Subject: docker: does not build on macOs aarch64 anymore
+Date: Thu, 01 Dec 2022 17:17:26 +0000
+Message-ID: <203964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203963/commits/8ef469ae756aedce5f5686ca2a03c3e922c74009
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203964
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The workaround that this change deletes was initially
-contributed in #25537 to mitigate #22810 until a more
-permanent solution could be devised.  That more permanent
-solution was eventually contributed in #27536, which
-now obviates the initial workaround, so this change removes it.
----
- .../haskell-modules/generic-builder.nix       | 31 -------------------
- 1 file changed, 31 deletions(-)
+### Describe the bug
+The docker package cannot be built as it now requires lvm2 in buildInputs which cannot be built on macos
+```
+error: Package ‘lvm2-2.03.16’ in /nix/store/8c75f43ms4brvphrgdy1a8vy5dy1j0si-source/pkgs/os-specific/linux/lvm2/common.nix:167 is not supported on ‘aarch64-darwin’, refusing to evaluate.
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index bf1f2c387ad9..cf042b0c5348 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -375,37 +375,6 @@ stdenv.mkDerivation ({
-       fi
-   '' + ''
-     done
--  ''
--  # only use the links hack if we're actually building dylibs. otherwise, the
--  # "dynamic-library-dirs" point to nonexistent paths, and the ln command becomes
--  # "ln -s $out/lib/links", which tries to recreate the links dir and fails
--  + (optionalString (stdenv.isDarwin && (enableSharedLibraries || enableSharedExecutables)) ''
--    # Work around a limit in the macOS Sierra linker on the number of paths
--    # referenced by any one dynamic library:
--    #
--    # Create a local directory with symlinks of the *.dylib (macOS shared
--    # libraries) from all the dependencies.
--    local dynamicLinksDir="$out/lib/links"
--    mkdir -p $dynamicLinksDir
--
--    # Unprettify all package conf files before reading/writing them
--    for d in "$packageConfDir/"*; do
--      # gawk -i inplace seems to strip the last newline
--      gawk -f ${unprettyConf} "$d" > tmp
--      mv tmp "$d"
--    done
--
--    for d in $(grep '^dynamic-library-dirs:' "$packageConfDir"/* | cut -d' ' -f2- | tr ' ' '\n' | sort -u); do
--      for lib in "$d/"*.{dylib,so}; do
--        # Allow overwriting because C libs can be pulled in multiple times.
--        ln -sf "$lib" "$dynamicLinksDir"
--      done
--    done
--    # Edit the local package DB to reference the links directory.
--    for f in "$packageConfDir/"*.conf; do
--      sed -i "s,dynamic-library-dirs: .*,dynamic-library-dirs: $dynamicLinksDir," "$f"
--    done
--  '') + ''
-     ${ghcCommand}-pkg --${packageDbFlag}="$packageConfDir" recache
- 
-     runHook postSetupCompilerEnvironment
+       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+
+        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
+        (Flake) command, `--impure` must be passed in order to read this
+        environment variable.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnsupportedSystem = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnsupportedSystem = true; }
+       to ~/.config/nixpkgs/config.nix.
+
+
+       … while evaluating 'handleEvalIssue'
+
+       at /nix/store/8c75f43ms4brvphrgdy1a8vy5dy1j0si-source/pkgs/stdenv/generic/check-meta.nix:227:38:
+
+          226|
+          227|   handleEvalIssue = { meta, attrs }: { reason , errormsg ? "" }:
+             |                                      ^
+          228|     let
+
+       … from call site
+
+       at /nix/store/8c75f43ms4brvphrgdy1a8vy5dy1j0si-source/pkgs/stdenv/generic/check-meta.nix:385:16:
+
+          384|         {
+          385|           no = handleEvalIssue { inherit meta attrs; } { inherit (validity) reason errormsg; };
+             |                ^
+          386|           warn = handleEvalWarning { inherit meta attrs; } { inherit (validity) reason errormsg; };
+
+       … while evaluating the attribute 'no'
+
+       at /nix/store/8c75f43ms4brvphrgdy1a8vy5dy1j0si-source/pkgs/stdenv/generic/check-meta.nix:385:11:
+
+          384|         {
+          385|           no = handleEvalIssue { inherit meta attrs; } { inherit (validity) reason errormsg; };
+             |           ^
+          386|           warn = handleEvalWarning { inherit meta attrs; } { inherit (validity) reason errormsg; };
+
+       … while evaluating the attribute 'handled'
+
+       at /nix/store/8c75f43ms4brvphrgdy1a8vy5dy1j0si-source/pkgs/stdenv/generic/check-meta.nix:383:7:
+
+          382|       # or, alternatively, just output a warning message.
+          383|       handled =
+             |       ^
+          384|         {
+
+       … while evaluating the attribute 'buildInputs' of the derivation 'docker-20.10.21'
+
+       at /nix/store/8c75f43ms4brvphrgdy1a8vy5dy1j0si-source/pkgs/stdenv/generic/make-derivation.nix:270:7:
+
+          269|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          270|       name =
+             |       ^
+          271|         let
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Installl docker package on macOs
+
+### Expected behavior
+lvm2 is ignored on macOs
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.2.0, macOS 13.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixpkgs"`
+ - channels(shyim): `"darwin, home-manager, nix-darwin-modules"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs````
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203964
