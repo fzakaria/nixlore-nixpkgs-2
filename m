@@ -1,58 +1,43 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blobby: repair
-Date: Thu, 01 Dec 2022 15:36:52 +0000
-Message-ID: <203941.patch.b2996de2a7af@nixpkgs.nixlore.dev>
-In-Reply-To: <203941@nixpkgs.nixlore.dev>
-References: <203941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailcatcher: 0.7.1 -> 1.0.0.beta1
+Date: Thu, 01 Dec 2022 15:37:49 +0000
+Message-ID: <203942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203941/commits/b2996de2a7af35ed8e263acc3f5ef4f3e48f75a7
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203942
+X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/blobby/blobby.sh   | 2 +-
- pkgs/games/blobby/default.nix | 7 +++++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+Fixes #96908
 
-diff --git a/pkgs/games/blobby/blobby.sh b/pkgs/games/blobby/blobby.sh
-index 4c4b32b12433..3171c5a80b1b 100644
---- a/pkgs/games/blobby/blobby.sh
-+++ b/pkgs/games/blobby/blobby.sh
-@@ -7,4 +7,4 @@ test -d ~/.blobby || {
-   ( cd ~/.blobby; for i in *.zip; do @unzip@/bin/unzip "$i"; done )
- }
- 
--@out@/bin/blobby.bin
-+exec @out@/bin/blobby.bin "$@"
-diff --git a/pkgs/games/blobby/default.nix b/pkgs/games/blobby/default.nix
-index 9dad0b84d1e3..68e18dfe26dd 100644
---- a/pkgs/games/blobby/default.nix
-+++ b/pkgs/games/blobby/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, SDL2, SDL2_image, libGLU, libGL, cmake, physfs, boost, zip, zlib, pkg-config }:
-+{ lib, stdenv, fetchurl, SDL2, SDL2_image, libGLU, libGL, cmake, physfs, boost, zip, zlib, unzip, pkg-config }:
- 
- stdenv.mkDerivation rec {
-   pname = "blobby-volley";
-@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
-     sed -e '1i#include <iostream>' -i src/NetworkMessage.cpp
-   '';
- 
-+  inherit unzip;
-+
-   postInstall = ''
-     cp ../data/Icon.bmp "$out/share/blobby/"
-     mv "$out/bin"/blobby{,.bin}
-@@ -28,7 +30,8 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ raskin ];
--    homepage = "http://blobby.sourceforge.net/";
-+    homepage = "https://blobbyvolley.de/";
-     downloadPage = "https://sourceforge.net/projects/blobby/files/Blobby%20Volley%202%20%28Linux%29/";
-+    mainProgram = "blobby";
-   };
- }
+Switching to fork that uses async library, this fixes darwin builds. https://github.com/sj26/mailcatcher/pull/467
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203942
+base-commit: 3dc19ce82d5a435ff63a2d8771aaf4a8243f0c0f
