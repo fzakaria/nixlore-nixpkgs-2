@@ -1,19 +1,17 @@
-From: "Myaats" <Myaats@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.weakrefmethod: remove
-Date: Thu, 01 Dec 2022 19:49:19 +0000
-Message-ID: <203980.r1201579966@nixpkgs.nixlore.dev>
-In-Reply-To: <203980@nixpkgs.nixlore.dev>
-References: <203980@nixpkgs.nixlore.dev>
+Subject: Add Apache Kafka KRaft support
+Date: Thu, 01 Dec 2022 19:49:25 +0000
+Message-ID: <203987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203980#pullrequestreview-1201579966
-X-GitHub-Login: Myaats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203987
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
+Apache Kafka now seems to also support an alternative coordination backend besides Zookeeper, dubbed "[KRaft](https://kafka.apache.org/documentation/#kraft)", and NixOS doesn't appear to support that yet, at least I was unable to any reference in nixpkgs, besides an indirect mention in an issue comment https://github.com/NixOS/nixpkgs/issues/127226#issuecomment-1085914763
 
-My bad for not checking if the module was imported when packaging signalslot. LGTM
-
-Reviewed-by: Myaats <Myaats@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/203987
