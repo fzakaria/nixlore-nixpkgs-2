@@ -1,15 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/bind: add support for dynamic zone updates
-Date: Thu, 01 Dec 2022 14:58:50 +0000
-Message-ID: <125733.c1333893273@nixpkgs.nixlore.dev>
-In-Reply-To: <125733@nixpkgs.nixlore.dev>
-References: <125733@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2022 16:31:41 +0000
+Message-ID: <125733.rc1037330322@nixpkgs.nixlore.dev>
+In-Reply-To: <125733.patch.a5867939a29c@nixpkgs.nixlore.dev>
+References: <125733@nixpkgs.nixlore.dev> <125733.patch.a5867939a29c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125733#issuecomment-1333893273
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125733#discussion_r1037330322
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Could we get a review of this if possible?
+> diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+> @@ -86,12 +92,19 @@ let
+> [...]
+>                  ${extraConfig}
+>                };
+>              '')
+>            (attrValues cfg.zones) }
+>      '';
+>  
+> +    copyUpdateableZones = optionalString ((length updateableZones) > 0) ''
+> +      mkdir -m 0755 -p /var/db/bind
+
+/var/db/bind feels inconsistent with /run/named. I'd prefer /var/db/named here.
