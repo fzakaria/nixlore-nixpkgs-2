@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pymunk: 6.3.0 -> 6.4.0
-Date: Thu, 01 Dec 2022 18:02:01 +0000
-Message-ID: <203965.c1334147658@nixpkgs.nixlore.dev>
-In-Reply-To: <203965@nixpkgs.nixlore.dev>
-References: <203965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] gitlab: 15.4.4 -> 15.6.0
+Date: Thu, 01 Dec 2022 18:04:04 +0000
+Message-ID: <203971.merged.1669917844@nixpkgs.nixlore.dev>
+In-Reply-To: <203971@nixpkgs.nixlore.dev>
+References: <203971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203965#issuecomment-1334147658
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203971
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into release-22.11 as 6ca9e5a066a200d530d2a9b54c7997b4b0fd5e5f.
