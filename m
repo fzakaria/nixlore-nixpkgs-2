@@ -1,13 +1,13 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixVersions.nix_2_11: 2.11.0 -> 2.11.1
-Date: Thu, 01 Dec 2022 18:49:29 +0000
-Message-ID: <203818.rc1037457749@nixpkgs.nixlore.dev>
-In-Reply-To: <203818.patch.b0cf855f9fb4@nixpkgs.nixlore.dev>
-References: <203818@nixpkgs.nixlore.dev> <203818.patch.b0cf855f9fb4@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2022 18:51:16 +0000
+Message-ID: <203818.rc1037459155@nixpkgs.nixlore.dev>
+In-Reply-To: <203818.rc1037457749@nixpkgs.nixlore.dev>
+References: <203818@nixpkgs.nixlore.dev> <203818.rc1037457749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203818#discussion_r1037457749
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203818#discussion_r1037459155
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        ./patches/flaky-tests.patch
 >        (fetchpatch {
 
-Do we still need this patch or did it get included in 2.11.1?
+The patch still applies.   EDIT: and even time-wise it seems significantly newer than the release.
