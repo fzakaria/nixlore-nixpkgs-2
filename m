@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rl-2211: remove reference to nowhere
-Date: Thu, 01 Dec 2022 16:43:16 +0000
-Message-ID: <203953.c1334050007@nixpkgs.nixlore.dev>
-In-Reply-To: <203953@nixpkgs.nixlore.dev>
-References: <203953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql_jdbc: 5.1.59 -> 8.0.31
+Date: Thu, 01 Dec 2022 16:44:11 +0000
+Message-ID: <203662.c1334051205@nixpkgs.nixlore.dev>
+In-Reply-To: <203662@nixpkgs.nixlore.dev>
+References: <203662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203953#issuecomment-1334050007
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203662#issuecomment-1334051205
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase.
+Alternatively for 22.11 we tag `mysql_jdbc` with `knownVulnerabilities` and we add a `mysql_jdbc8` package that we can use for the dependents. It will see what I can do tomorrow or this week end.
