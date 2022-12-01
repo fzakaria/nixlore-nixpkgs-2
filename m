@@ -1,13 +1,13 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python3Packages.torch: 1.12.1 -> 1.13.0
-Date: Thu, 01 Dec 2022 21:50:37 +0000
-Message-ID: <202769.rc1037592544@nixpkgs.nixlore.dev>
-In-Reply-To: <202769.patch.4c1de1fcbe8f@nixpkgs.nixlore.dev>
-References: <202769@nixpkgs.nixlore.dev> <202769.patch.4c1de1fcbe8f@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2022 23:05:15 +0000
+Message-ID: <202769.rc1037640525@nixpkgs.nixlore.dev>
+In-Reply-To: <202769.rc1037592544@nixpkgs.nixlore.dev>
+References: <202769@nixpkgs.nixlore.dev> <202769.rc1037592544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202769#discussion_r1037592544
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202769#discussion_r1037640525
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    flask_wtf = flask-wtf; # added 2022-05-24
 > +  functorch = throw "functorch is now part of the torch package and has therefore been removed."; # added 2022-12-01
 
-```suggestion
-  functorch = throw "functorch is now part of the torch package and has therefore been removed. See https://github.com/pytorch/functorch/releases/tag/v1.13.0 for more info."; # added 2022-12-01
-```
+Applied
