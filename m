@@ -1,49 +1,41 @@
-From: "Dines97" <Dines97@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?"bash:_export:_`RANL=C4=B0B=3Dranlib':_not_a_valid_identifier"_?= =?utf-8?q?error_on_any_nix-shell_operation?=
-Date: Thu, 01 Dec 2022 12:11:41 +0000
-Message-ID: <203914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clusterctl: 1.2.7 -> 1.3.0
+Date: Thu, 01 Dec 2022 12:12:42 +0000
+Message-ID: <203915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203914
-X-GitHub-Login: Dines97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203915
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Pretty much all information in the title. Any nix-shell operation produce this error "bash: export: `RANLİB=ranlib': not a valid identifier"
+https://github.com/kubernetes-sigs/cluster-api/releases/tag/v1.3.0
 
-### Steps To Reproduce
-1. nix-shell -p neofetch
-2. See error in console
+###### Description of changes
 
-### Expected behavior
-Nix shell with with given package
+###### Things done
 
-### Screenshots
-![image](https://user-images.githubusercontent.com/19364873/205049430-055d76cc-8ced-4804-834f-82d8bd99eb96.png)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Funny thing i can't run this command this way :D. It also didn't work
-
-```console
-➜  ~ nix-shell -p nix-info --run "nix-info -m"
-/nix/store/1d6ian3r8kdzspw8hacjhl3xkp40g1lj-binutils-wrapper-2.39/nix-support/setup-hook: line 134: export: `RANLİB=ranlib': not a valid identifier
-➜  ~ nix-shell -p nix-info
-bash: export: `RANLİB=ranlib': not a valid identifier
-# Added nix-info to list of packages
-➜  ~ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.80, NixOS, 22.11 (Raccoon), 22.11.20221130.596a8e8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(denis): `""`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/203914
+GitHub: https://github.com/NixOS/nixpkgs/pull/203915
+base-commit: 3ea714e5e725fff23fec03b3e6ddb3953a53d692
