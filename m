@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: Always symlink nginx configuration to /etc/nginx/nginx.conf
-Date: Thu, 01 Dec 2022 14:42:47 +0000
-Message-ID: <164100.c1333869905@nixpkgs.nixlore.dev>
-In-Reply-To: <164100@nixpkgs.nixlore.dev>
-References: <164100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minio: declarative creation of buckets/groups/policies/users (#89559)
+Date: Thu, 01 Dec 2022 15:48:05 +0000
+Message-ID: <164235.c1333971594@nixpkgs.nixlore.dev>
+In-Reply-To: <164235@nixpkgs.nixlore.dev>
+References: <164235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164100#issuecomment-1333869905
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164235#issuecomment-1333971594
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A long time has passed since this PR was touched, @grahamc @aanderse @Lassulus @chuangzhu ; do you want to oppose to this PR?
-
-I feel like, we can always rollback this one if we have an increasing amount of problems regarding the appearance of this symlink, otherwise it would be a shame not to merge it.
+@RaitoBezarius it sounds like you're looking for a solution more like [terraform](https://registry.terraform.io/providers/refaktory/minio/latest/docs), not NixOS... The two can go well together. Let's not mix them up.
