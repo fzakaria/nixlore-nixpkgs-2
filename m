@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mantainers: update portothree email
-Date: Thu, 01 Dec 2022 15:39:24 +0000
-Message-ID: <203940.c1333954852@nixpkgs.nixlore.dev>
-In-Reply-To: <203940@nixpkgs.nixlore.dev>
-References: <203940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] headscale: 0.16.4 -> 0.17.0
+Date: Thu, 01 Dec 2022 15:43:10 +0000
+Message-ID: <203694.c1333962335@nixpkgs.nixlore.dev>
+In-Reply-To: <203694@nixpkgs.nixlore.dev>
+References: <203694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203940#issuecomment-1333954852
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203694#issuecomment-1333962335
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1493
+CI failure seems unrelated
