@@ -1,44 +1,19 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 109.0.5414.10 -> 110.0.5449.0
-Date: Thu, 01 Dec 2022 20:58:06 +0000
-Message-ID: <203996.patch.e4864d2966ab@nixpkgs.nixlore.dev>
-In-Reply-To: <203996@nixpkgs.nixlore.dev>
-References: <203996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: make module conform with rfc42 and upstream (0.17.1) config.
+Date: Thu, 01 Dec 2022 21:03:15 +0000
+Message-ID: <203938.c1334441099@nixpkgs.nixlore.dev>
+In-Reply-To: <203938@nixpkgs.nixlore.dev>
+References: <203938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203996/commits/e4864d2966abc2d8c4c105f0ce6c9bdb9ce3743b
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203938#issuecomment-1334441099
+X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+I picked @Misterio77's commits from #203694 onto this PR so we have a consistent change with since the new module and the new version depend on each other. 
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index c8877bc48035..1d9726425ee3 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,15 +32,15 @@
-     }
-   },
-   "dev": {
--    "version": "109.0.5414.10",
--    "sha256": "05yhfb5gznllh9rm6jhzaakj5kvdlxa8c4zqml10h297dbyr44bf",
--    "sha256bin64": "01fzjxrgzhccj75gvqj5w2xhqrphwzycdfqbsd6nc5p08jizpvy0",
-+    "version": "110.0.5449.0",
-+    "sha256": "1zims8jw7k53qpv4kml3n15hy587jgg0sai7j4zrv3i3lk8jr6g7",
-+    "sha256bin64": "1ykgxr3jxbqdgrq6g6vzbxnig05vljzdx800j6hn3kxwr9cdqwxn",
-     "deps": {
-       "gn": {
--        "version": "2022-11-10",
-+        "version": "2022-11-29",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "1c4151ff5c1d6fbf7fa800b8d4bb34d3abc03a41",
--        "sha256": "02621c9nqpr4pwcapy31x36l5kbyd0vdgd0wdaxj5p8hrxk67d6b"
-+        "rev": "70d6c60823c0233a0f35eccc25b2b640d2980bdc",
-+        "sha256": "04md36i6l07c1bq8mqghrnbf308j9avmqkwqjqm8gciclnrnlsii"
-       }
-     }
-   },
+I also added @Misterio77 as a headscale maintainer.
+
+I believe this is good for review now, and I can squash it all up when someone has approved it.
