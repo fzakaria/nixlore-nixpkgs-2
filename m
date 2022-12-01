@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
-Date: Thu, 01 Dec 2022 09:18:08 +0000
-Message-ID: <202526.c1333462201@nixpkgs.nixlore.dev>
-In-Reply-To: <202526@nixpkgs.nixlore.dev>
-References: <202526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zydis: 3.2.1 -> 4.0.0
+Date: Thu, 01 Dec 2022 10:12:40 +0000
+Message-ID: <202531.merged.1669889560@nixpkgs.nixlore.dev>
+In-Reply-To: <202531@nixpkgs.nixlore.dev>
+References: <202531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#issuecomment-1333462201
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202531
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should update the bootstrap GCC instead? This should allow us to get GCC 11 on aarch64 too (though the underlying issue is still not resolved).
+Merged into master as f22668233be0698b1de1256a5b6642602fc428b6.
