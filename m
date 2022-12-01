@@ -1,64 +1,40 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] audiotube: Add gst wrapping to fix playback
-Date: Thu, 01 Dec 2022 03:32:34 +0000
-Message-ID: <203865.patch.832b15fcd617@nixpkgs.nixlore.dev>
-In-Reply-To: <203865@nixpkgs.nixlore.dev>
-References: <203865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libsForQt5.plasmaMobileGear: 22.09 -> 22.11
+Date: Thu, 01 Dec 2022 03:37:29 +0000
+Message-ID: <203866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203865/commits/832b15fcd6170d554f05069fce3678566c2d72c2
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203866
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/plasma-mobile/audiotube.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Description of changes
+https://plasma-mobile.org/2022/11/30/plasma-mobile-gear-22-11/
 
-diff --git a/pkgs/applications/plasma-mobile/audiotube.nix b/pkgs/applications/plasma-mobile/audiotube.nix
-index 81323148da1c..cb87fe0ed24d 100644
---- a/pkgs/applications/plasma-mobile/audiotube.nix
-+++ b/pkgs/applications/plasma-mobile/audiotube.nix
-@@ -3,7 +3,9 @@
- 
- , extra-cmake-modules
- , gcc11
-+, wrapGAppsHook
- 
-+, gst_all_1
- , kcoreaddons
- , kcrash
- , ki18n
-@@ -19,6 +21,7 @@ mkDerivation rec {
- 
-   nativeBuildInputs = [
-     extra-cmake-modules
-+    wrapGAppsHook
-     gcc11 # doesn't build with GCC 9 from stdenv on aarch64
-     python3Packages.wrapPython
-     python3Packages.pybind11
-@@ -32,7 +35,12 @@ mkDerivation rec {
-     qtimageformats
-     qtmultimedia
-     qtquickcontrols2
--  ] ++ pythonPath;
-+  ] ++ (with gst_all_1; [
-+    gst-plugins-bad
-+    gst-plugins-base
-+    gst-plugins-good
-+    gstreamer
-+  ]) ++ pythonPath;
- 
-   pythonPath = with python3Packages; [
-     yt-dlp
-@@ -42,7 +50,9 @@ mkDerivation rec {
-   preFixup = ''
-     buildPythonPath "$pythonPath"
-     qtWrapperArgs+=(--prefix PYTHONPATH : "$program_PYTHONPATH")
-+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
-+  dontWrapGApps = true;
- 
-   meta = with lib; {
-     description = "Client for YouTube Music";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203866
+base-commit: 0b23f22d473831279b74a52aced1cbed712c18c3
