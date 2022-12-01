@@ -1,22 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] springLobby: 0.270 -> 0.273
-Date: Thu, 01 Dec 2022 11:45:29 +0000
-Message-ID: <202776.rc1037012720@nixpkgs.nixlore.dev>
-In-Reply-To: <202776.rc1036997561@nixpkgs.nixlore.dev>
-References: <202776@nixpkgs.nixlore.dev> <202776.rc1036997561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolibarr: 16.0.1 -> 16.0.3
+Date: Thu, 01 Dec 2022 15:30:36 +0000
+Message-ID: <202830.merged.1669908636@nixpkgs.nixlore.dev>
+In-Reply-To: <202830@nixpkgs.nixlore.dev>
+References: <202830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202776#discussion_r1037012720
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202830
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/spring/springlobby.nix b/pkgs/games/spring/springlobby.nix
-> @@ -54,10 +54,6 @@ stdenv.mkDerivation rec {
->    patches = [
->      ./revert_58b423e.patch # Allows springLobby to continue using system installed spring until #707 is fixed
->      ./fix-certs.patch
-> -    (fetchpatch {
-
-Done.
+Merged into master as 3dc19ce82d5a435ff63a2d8771aaf4a8243f0c0f.
