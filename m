@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redmine: add missing lib.mdDoc
-Date: Thu, 01 Dec 2022 16:37:16 +0000
-Message-ID: <203952.merged.1669912636@nixpkgs.nixlore.dev>
-In-Reply-To: <203952@nixpkgs.nixlore.dev>
-References: <203952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: make module conform with rfc42 and upstream (0.17.1) config.
+Date: Thu, 01 Dec 2022 16:37:22 +0000
+Message-ID: <203938.rc1037336283@nixpkgs.nixlore.dev>
+In-Reply-To: <203938.rc1037320821@nixpkgs.nixlore.dev>
+References: <203938@nixpkgs.nixlore.dev> <203938.rc1037320821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203952
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203938#discussion_r1037336283
+X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40b71c3e937620ae8dcfad69d5dfa343a8918d6d.
+> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+> @@ -78,337 +72,328 @@ in
+> [...]
+> +            db_user = mkOption {
+> +              type = types.nullOr types.str;
+> +              default = null;
+> +              example = "headscale";
+> +              description = lib.mdDoc "Database user.";
+> +            };
+> +
+> +            db_passwordFile = mkOption {
+
+fixed
