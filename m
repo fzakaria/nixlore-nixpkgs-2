@@ -1,15 +1,16 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "jooooscha" <jooooscha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: make module conform with rfc42 and upstream (0.17.1) config.
-Date: Thu, 01 Dec 2022 17:10:45 +0000
-Message-ID: <203938.c1334088805@nixpkgs.nixlore.dev>
-In-Reply-To: <203938@nixpkgs.nixlore.dev>
-References: <203938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gollum: add options for user and group of gollum process
+Date: Thu, 01 Dec 2022 17:11:41 +0000
+Message-ID: <203621.c1334090091@nixpkgs.nixlore.dev>
+In-Reply-To: <203621@nixpkgs.nixlore.dev>
+References: <203621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203938#issuecomment-1334088805
-X-GitHub-Login: Misterio77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203621#issuecomment-1334090091
+X-GitHub-Login: jooooscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I'd love to help maintain the package and/or module. Feel free to add me as a maintainer if you folks could use some help.
+That does not sound like the gollum service would have the same uid as me (the user).
+The whole point of this PR is to be able to give the gollum service the same uid/user than the user itself, so I can have the wiki folder in my home directy with me as the owner.
