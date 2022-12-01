@@ -1,40 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] home-assistant: use headless ffmpeg variant
-Date: Thu, 01 Dec 2022 11:19:18 +0000
-Message-ID: <203909.patch.028bf68df177@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] python3Packages.pytibber: 0.25.6 -> 0.26.1
+Date: Thu, 01 Dec 2022 11:19:19 +0000
+Message-ID: <203909.patch.267c1835862c@nixpkgs.nixlore.dev>
 In-Reply-To: <203909@nixpkgs.nixlore.dev>
 References: <203909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203909/commits/028bf68df177ee0d06a2152613d9b82cdda8f51f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203909/commits/267c1835862c54189c2820fc88e05023f39cf6d6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Danielhiversen/pyTibber/releases/tag/0.26.1
+https://github.com/Danielhiversen/pyTibber/releases/tag/0.26.0
 ---
- pkgs/servers/home-assistant/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pytibber/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index a2308d0998e6..f37145b51ca7 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -5,7 +5,7 @@
- , fetchpatch
- , python3
- , substituteAll
--, ffmpeg
-+, ffmpeg-headless
- , inetutils
- , nixosTests
+diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
+index 4583c883904c..f237c2bc4bc3 100644
+--- a/pkgs/development/python-modules/pytibber/default.nix
++++ b/pkgs/development/python-modules/pytibber/default.nix
+@@ -4,7 +4,7 @@
+ , fetchFromGitHub
+ , aiohttp
+ , async-timeout
+-, graphql-subscription-manager
++, gql
+ , python-dateutil
+ , pytest-asyncio
+ , pytestCheckHook
+@@ -12,7 +12,7 @@
  
-@@ -309,7 +309,7 @@ in python.pkgs.buildPythonApplication rec {
-   patches = [
-     (substituteAll {
-       src = ./patches/ffmpeg-path.patch;
--      ffmpeg = "${lib.getBin ffmpeg}/bin/ffmpeg";
-+      ffmpeg = "${lib.getBin ffmpeg-headless}/bin/ffmpeg";
-     })
+ buildPythonPackage rec {
+   pname = "pytibber";
+-  version = "0.25.6";
++  version = "0.26.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.9";
+@@ -21,15 +21,16 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pyTibber";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-aGl43gxrnKwo3ZhN+EpSBMZw0wKWf5aIPFx3goo8Nog=";
++    hash = "sha256-Bok5dtEpteo20vnQa0myxFHiu2BViqlvKZ5TxAkfFUM=";
+   };
+ 
+   propagatedBuildInputs = [
+     aiohttp
+     async-timeout
+-    graphql-subscription-manager
++    gql
+     python-dateutil
+-  ];
++  ]
++  ++ gql.optional-dependencies.websockets;
+ 
+   checkInputs = [
+     pytest-asyncio
+@@ -48,6 +49,7 @@ buildPythonPackage rec {
    ];
  
+   meta = with lib; {
++    changelog = "https://github.com/Danielhiversen/pyTibber/releases/tag/${version}";
+     description = "Python library to communicate with Tibber";
+     homepage = "https://github.com/Danielhiversen/pyTibber";
+     license = licenses.mit;
