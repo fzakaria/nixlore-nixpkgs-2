@@ -1,74 +1,41 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openjdk{11,12,13,14}: disable JavaFX by default
-Date: Thu, 01 Dec 2022 22:34:08 +0000
-Message-ID: <203958.c1334532852@nixpkgs.nixlore.dev>
-In-Reply-To: <203958@nixpkgs.nixlore.dev>
-References: <203958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _1password-gui: don't fixup on darwin
+Date: Thu, 01 Dec 2022 22:36:28 +0000
+Message-ID: <204015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203958#issuecomment-1334532852
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204015
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 203958` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  1 package marked as broken and skipped:
+Same reason as #186549. Closes #201757.
 
-- frostwire
+###### Things done
 
-  7 packages failed to build:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- eclipse-mat
-- mathematica
-- mathematica-cuda
-- mathematica10
-- mathematica11
-- mathematica9
-- portfolio
-
-  37 packages built:
-
-- apache-directory-server
-- charles (charles4)
-- codeql
-- conduktor
-- cytoscape
-- eclair
-- erlang_javac
-- erlang_odbc_javac
-- fastddsgen
-- fiji
-- freeplane
-- gradle_5
-- gradle_6
-- gremlin-console
-- gremlin-server
-- igv
-- irpf
-- janusgraph
-- jd-gui
-- jdk11 (openjdk11)
-- jprofiler
-- keystore-explorer
-- ma1sd
-- neo4j
-- nzbhydra2
-- pdfsam-basic
-- pdfstudio2021
-- pdfstudioviewer
-- python310Packages.adb-enhanced
-- python39Packages.adb-enhanced
-- scenebuilder
-- scenic-view
-- shattered-pixel-dungeon
-- smartgithg
-- soapui
-- stm32cubemx
-- weka
-
-- `mathematica*` uses `requireFile` to build and I don't want to bother to download the binary
-- `eclipse-mat` and `portfolio` are failing because of `webkitgtk`, but my machine doesn't have enough memory to build it successfully
-
-So I think it is ready to merge.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204015
+base-commit: 2cf6e71cd7491b6d927281a43703241c40c28fb8
