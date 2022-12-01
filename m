@@ -1,53 +1,41 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] snowflake: 2.3.1 -> 2.4.0
-Date: Thu, 01 Dec 2022 13:23:43 +0000
-Message-ID: <203923.patch.9f97f4640350@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] snowflake: 2.4.0 -> 2.4.1
+Date: Thu, 01 Dec 2022 13:23:44 +0000
+Message-ID: <203923.patch.7b19557a8db8@nixpkgs.nixlore.dev>
 In-Reply-To: <203923@nixpkgs.nixlore.dev>
 References: <203923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203923/commits/9f97f46403500b3a5fc1efeaac14ccbf55793319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203923/commits/7b19557a8db8d5ae0ba4fa793495c9202c2a9c9e
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/raw/v2.4.1/ChangeLog
 ---
- pkgs/tools/networking/snowflake/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/snowflake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/snowflake/default.nix b/pkgs/tools/networking/snowflake/default.nix
-index 5118186c4de2..1ff98c7d8253 100644
+index 1ff98c7d8253..b88eea42e83c 100644
 --- a/pkgs/tools/networking/snowflake/default.nix
 +++ b/pkgs/tools/networking/snowflake/default.nix
-@@ -1,20 +1,24 @@
--{ lib, buildGoModule, fetchgit }:
-+{ lib, buildGoModule, fetchFromGitLab }:
+@@ -2,7 +2,7 @@
  
  buildGoModule rec {
    pname = "snowflake";
--  version = "2.3.1";
-+  version = "2.4.0";
+-  version = "2.4.0";
++  version = "2.4.1";
  
--  src = fetchgit {
--    url = "https://git.torproject.org/pluggable-transports/${pname}";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.torproject.org";
-+    group = "tpo";
-+    owner = "anti-censorship/pluggable-transports";
-+    repo = "snowflake";
+   src = fetchFromGitLab {
+     domain = "gitlab.torproject.org";
+@@ -10,7 +10,7 @@ buildGoModule rec {
+     owner = "anti-censorship/pluggable-transports";
+     repo = "snowflake";
      rev = "v${version}";
--    sha256 = "sha256-4/ZTLyST73krOL87am28TM+1mktchpoCSaASMqQl5e8=";
-+    sha256 = "sha256-Jr9ihExw++cRZpunP43DbDx0RTaGpgil0avs4mTW8tA=";
+-    sha256 = "sha256-Jr9ihExw++cRZpunP43DbDx0RTaGpgil0avs4mTW8tA=";
++    sha256 = "sha256-DR1H5ncFPHZWQAwOZKkfRrjwfzhirSzwtvKesaRmqcA=";
    };
  
--  vendorSha256 = "sha256-a2Ng+D1I0v5odChM6XVVnNwea/0SOTOmdm2dqKaSU3s=";
-+  vendorHash = "sha256-66GqvwHPkMii5oXZV36ayYYkW1oaq5qTjkEA5BeS/5U=";
- 
-   meta = with lib; {
-     description = "System to defeat internet censorship";
-     homepage = "https://snowflake.torproject.org/";
-+    changelog = "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/raw/v${version}/ChangeLog";
-     maintainers = with maintainers; [ lourkeur ];
-     license = licenses.bsd3;
-   };
+   vendorHash = "sha256-66GqvwHPkMii5oXZV36ayYYkW1oaq5qTjkEA5BeS/5U=";
