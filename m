@@ -1,17 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: 0.23.9 -> 0.23.11
-Date: Thu, 01 Dec 2022 17:14:22 +0000
-Message-ID: <203945.r1201387345@nixpkgs.nixlore.dev>
-In-Reply-To: <203945@nixpkgs.nixlore.dev>
-References: <203945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gollum: add options for user and group of gollum process
+Date: Thu, 01 Dec 2022 17:14:28 +0000
+Message-ID: <203621.c1334093847@nixpkgs.nixlore.dev>
+In-Reply-To: <203621@nixpkgs.nixlore.dev>
+References: <203621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203945#pullrequestreview-1201387345
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203621#issuecomment-1334093847
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> That does not sound like the gollum service would have the same uid as me (the user). The whole point of this PR is to be able to give the gollum service the same uid/user than the user itself, so I can have the wiki folder in my home directy with me as the owner.
 
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Hm, in that case, I don't think this PR is right. You are still creating a `gollum` account.
+
+I suggest to have a `mkIf (cfg.user == "gollum")` and create conditionally the account if needed.
