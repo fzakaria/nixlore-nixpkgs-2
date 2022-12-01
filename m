@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_11: 2.11.0 -> 2.11.1
-Date: Thu, 01 Dec 2022 08:57:46 +0000
-Message-ID: <203818.c1333434043@nixpkgs.nixlore.dev>
-In-Reply-To: <203818@nixpkgs.nixlore.dev>
-References: <203818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse-overlayfs: 1.9 -> 1.10
+Date: Thu, 01 Dec 2022 09:00:48 +0000
+Message-ID: <203813.merged.1669885248@nixpkgs.nixlore.dev>
+In-Reply-To: <203813@nixpkgs.nixlore.dev>
+References: <203813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203818#issuecomment-1333434043
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203813
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm yes, apparently it directly creates the file at
-https://github.com/NixOS/nix/blob/master/maintainers/upload-release.pl#L217
+Merged into master as d45a8a0586fddec8eecb8cd2ecfa017269e505a0.
