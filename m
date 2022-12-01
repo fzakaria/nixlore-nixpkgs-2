@@ -1,39 +1,62 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-apk: init at 0.9.6
-Date: Thu, 01 Dec 2022 09:52:07 +0000
-Message-ID: <203898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-apk: init at 0.9.6
+Date: Thu, 01 Dec 2022 09:52:08 +0000
+Message-ID: <203898.patch.d6e589c0235e@nixpkgs.nixlore.dev>
+In-Reply-To: <203898@nixpkgs.nixlore.dev>
+References: <203898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203898/commits/d6e589c0235eb681d0b9626467b7d0a28f31bcf6
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203898
-base-commit: 91b3acaa4d054a59c5a449f67f4a595f15d8a0a2
+ .../tools/rust/cargo-apk/default.nix          | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/cargo-apk/default.nix
+
+diff --git a/pkgs/development/tools/rust/cargo-apk/default.nix b/pkgs/development/tools/rust/cargo-apk/default.nix
+new file mode 100644
+index 000000000000..6bb05552e079
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-apk/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchCrate
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-apk";
++  version = "0.9.6";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-1vCrM+0SNefd7FrRXnSjLhM3/MSVJfcL4k1qAstX+/A=";
++  };
++
++  cargoSha256 = "sha256-rGn3MKbqIRWayarsgedIOhuTTl8lyRsRxn7BN5Id97w=";
++
++  meta = with lib; {
++    description = "Tool for creating Android packages";
++    homepage = "https://github.com/rust-windowing/android-ndk-rs";
++    license = with licenses;[ mit asl20 ];
++    maintainers = with maintainers; [ nickcao ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index be3c2791aafb..3e7a37f0ff3a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15181,6 +15181,7 @@ with pkgs;
+ 
+   cargo-about = callPackage ../development/tools/rust/cargo-about { };
+   cargo-all-features = callPackage ../development/tools/rust/cargo-all-features { };
++  cargo-apk = callPackage ../development/tools/rust/cargo-apk { };
+   cargo-audit = callPackage ../development/tools/rust/cargo-audit {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
