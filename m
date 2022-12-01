@@ -1,62 +1,41 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fractal: fix build on darwin
-Date: Thu, 01 Dec 2022 21:48:56 +0000
-Message-ID: <204003.patch.7363bec14af0@nixpkgs.nixlore.dev>
-In-Reply-To: <204003@nixpkgs.nixlore.dev>
-References: <204003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclair: 0.7.0-patch-disconnect -> 0.8.0
+Date: Thu, 01 Dec 2022 21:49:11 +0000
+Message-ID: <204004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204003/commits/7363bec14af03c2bab758c121bb1177cce04942e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204004
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/fractal/default.nix        | 5 +++++
- pkgs/development/libraries/libhandy/0.x.nix                  | 4 ++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-index bfc322fea6cf..67762c63f72f 100644
---- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
-@@ -92,6 +92,10 @@ stdenv.mkDerivation rec {
-     patchShebangs scripts/meson_post_install.py scripts/test.sh
-   '';
- 
-+  preConfigure = ''
-+    export GETTEXT_DIR="${gettext}"
-+  '';
-+
-   passthru = {
-     updateScript = nix-update-script {
-       attrPath = pname;
-@@ -103,5 +107,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://gitlab.gnome.org/GNOME/fractal";
-     license = licenses.gpl3;
-     maintainers = teams.gnome.members ++ (with maintainers; [ dtzWill ]);
-+    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/libraries/libhandy/0.x.nix b/pkgs/development/libraries/libhandy/0.x.nix
-index 0109b4335e4e..5aa3f8520ea5 100644
---- a/pkgs/development/libraries/libhandy/0.x.nix
-+++ b/pkgs/development/libraries/libhandy/0.x.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-     "-Dintrospection=enabled"
-   ];
- 
--  doCheck = true;
-+  doCheck = !stdenv.isDarwin;
- 
-   checkPhase = ''
-     NO_AT_BRIDGE=1 \
-@@ -48,6 +48,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://source.puri.sm/Librem5/libhandy";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ jtojnar ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+- new version - https://github.com/ACINQ/eclair/releases/tag/v0.8.0
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204004
+base-commit: 9063accddd2e68dcc71032459a58399e977374c9
