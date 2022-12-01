@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "TheEvilSkeleton" <TheEvilSkeleton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: reorder git-and-tools expressions
-Date: Thu, 01 Dec 2022 03:20:03 +0000
-Message-ID: <202465.merged.1669864803@nixpkgs.nixlore.dev>
-In-Reply-To: <202465@nixpkgs.nixlore.dev>
-References: <202465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: 2022.10.14.1 -> 2022.11.14
+Date: Thu, 01 Dec 2022 04:27:43 +0000
+Message-ID: <202265.c1333153495@nixpkgs.nixlore.dev>
+In-Reply-To: <202265@nixpkgs.nixlore.dev>
+References: <202265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202465
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202265#issuecomment-1333153495
+X-GitHub-Login: TheEvilSkeleton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b23f22d473831279b74a52aced1cbed712c18c3.
+@QuantMint unfortunately, I do not. I'm still relatively new to Python and programming. I was trying to figure it out how to do it, but got sick recently, so I'm on a break right now. :sweat_smile:
