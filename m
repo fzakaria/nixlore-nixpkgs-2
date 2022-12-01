@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyoverkiz: 1.7.0 -> 1.7.1
-Date: Thu, 01 Dec 2022 18:36:01 +0000
-Message-ID: <203982.patch.8bbfbdc480fa@nixpkgs.nixlore.dev>
-In-Reply-To: <203982@nixpkgs.nixlore.dev>
-References: <203982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] gitlab: 15.4.4 -> 15.4.6
+Date: Thu, 01 Dec 2022 18:42:44 +0000
+Message-ID: <203978.merged.1669920164@nixpkgs.nixlore.dev>
+In-Reply-To: <203978@nixpkgs.nixlore.dev>
+References: <203978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203982/commits/8bbfbdc480fac4725a93f52393f37737bedad623
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203978
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
-index 27dfe940d827..a0f1745b447a 100644
---- a/pkgs/development/python-modules/pyoverkiz/default.nix
-+++ b/pkgs/development/python-modules/pyoverkiz/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyoverkiz";
--  version = "1.7.0";
-+  version = "1.7.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "iMicknl";
-     repo = "python-overkiz-api";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pmWYg9tWnSTdtiinKw0AaPVwKi1rCZp/xap5gfEzm44=";
-+    hash = "sha256-PGictIBXrUIorAU9Ic41LzEQPJliCpwGoOlkteHUuEw=";
-   };
- 
-   postPatch = ''
+Merged into release-22.05 as 97e88a936cf18bc8a2c6cf65e4ec8d423e4cb743.
