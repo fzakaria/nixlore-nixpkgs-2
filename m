@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nil: 2022-11-15 -> 2022-12-01
-Date: Thu, 01 Dec 2022 14:39:10 +0000
-Message-ID: <203849.merged.1669905550@nixpkgs.nixlore.dev>
-In-Reply-To: <203849@nixpkgs.nixlore.dev>
-References: <203849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nixos/sane: add openFirewall option
+Date: Thu, 01 Dec 2022 14:39:58 +0000
+Message-ID: <203935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203849
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203935
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6e8712f99f2677646af535331d98bb51e262d6e.
+Bot-based backport to `release-22.11`, triggered by a label in #199520.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203935
+base-commit: 074059ab30f261bf91d3717bd9337bc0871871fc
