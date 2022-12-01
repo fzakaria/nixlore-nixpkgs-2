@@ -1,27 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
-Date: Thu, 01 Dec 2022 13:10:50 +0000
-Message-ID: <187032.rc1037089471@nixpkgs.nixlore.dev>
-In-Reply-To: <187032.rc1036233630@nixpkgs.nixlore.dev>
-References: <187032@nixpkgs.nixlore.dev> <187032.rc1036233630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add Vosk offline speech recognition service
+Date: Thu, 01 Dec 2022 14:24:39 +0000
+Message-ID: <186917.rc1037171185@nixpkgs.nixlore.dev>
+In-Reply-To: <186917.rc946774153@nixpkgs.nixlore.dev>
+References: <186917@nixpkgs.nixlore.dev> <186917.rc946774153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187032#discussion_r1037089471
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917#discussion_r1037171185
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hatch-requirements-txt/default.nix b/pkgs/development/python-modules/hatch-requirements-txt/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/nixos/modules/services/audio/vosk.nix b/nixos/modules/services/audio/vosk.nix
+> @@ -0,0 +1,89 @@
 > [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    hatchling
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    (builtins.replaceStrings ["-"] ["_"] pname)
+> +      type = types.package;
+> +      default = pkgs.vosk-server;
+> +      defaultText = literalExpression "pkgs.vosk-server";
+> +      description = "The package to use for the Vosk server.";
+> +    };
+> +    interface = mkOption {
+> +      type = types.str;
+> +      default = "0.0.0.0";
 
-For sake of consistency I'd rather pick one of the two suggested fixes than to do two different things. Which one do you prefer?
+This is more of a secure default even if firewall is disabled. Otherwise, if we really want this: `if config.networking.firewall.enable then "0.0.0.0" else "127.0.0.1"` should be the good option.
