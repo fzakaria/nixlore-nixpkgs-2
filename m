@@ -1,43 +1,51 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python310Packages.django-postgresql-netfields: 1.2.2 -> 1.3.0
-Date: Thu, 01 Dec 2022 17:51:45 +0000
-Message-ID: <203970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310Packages.django-postgresql-netfields: 1.2.2 -> 1.3.0
+Date: Thu, 01 Dec 2022 17:51:46 +0000
+Message-ID: <203970.patch.cad27dd109f4@nixpkgs.nixlore.dev>
+In-Reply-To: <203970@nixpkgs.nixlore.dev>
+References: <203970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203970/commits/cad27dd109f40ea474ea3acdda9d5fd8faedd0ea
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/jimfunk/django-postgresql-netfields/blob/master/CHANGELOG
-
-I've kept the commented out test code in case it helps someone in the future, but the commented out `unittest2` reference can be removed wholesale because v1.3.0 only includes it for Python 2.7, for which we are phasing out support in nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203970
-base-commit: 291315ced95b9ccbbc901a1fa2dcdd8cb81f7929
+ .../python-modules/django-postgresql-netfields/default.nix  | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-postgresql-netfields/default.nix b/pkgs/development/python-modules/django-postgresql-netfields/default.nix
+index 141a46f53154..2e440ed4f063 100644
+--- a/pkgs/development/python-modules/django-postgresql-netfields/default.nix
++++ b/pkgs/development/python-modules/django-postgresql-netfields/default.nix
+@@ -7,18 +7,17 @@
+ # required for tests
+ #, djangorestframework
+ #, psycopg2
+-#, unittest2
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.2.2";
++  version = "1.3.0";
+   pname = "django-postgresql-netfields";
+ 
+   src = fetchFromGitHub {
+     owner = "jimfunk";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1rrh38f3zl3jk5ijs6g75dxxvxygf4lczbgc7ahrgzf58g4a48lm";
++    hash = "sha256-I+X4yfadtiiZlW7QhfwVbK1qyWn/khH9fWXszCo9uro=";
+   };
+ 
+   # tests need a postgres database
+@@ -32,7 +31,6 @@ buildPythonPackage rec {
+   # buildInputs = [
+     # djangorestframework
+     # psycopg2
+-    # unittest2
+   # ];
+ 
+   propagatedBuildInputs = [
