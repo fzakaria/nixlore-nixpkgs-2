@@ -1,48 +1,78 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] open-watcom-v2-unwrapped: unstable-2022-10-03 -> unstable-2023-01-30, more platforms
-Date: Thu, 01 Dec 2022 15:43:58 +0000
-Message-ID: <203943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] open-watcom-v2-unwrapped: unstable-2022-10-03 -> unstable-2023-01-30
+Date: Thu, 01 Dec 2022 15:43:59 +0000
+Message-ID: <203943.patch.d32b1cbc6cfd@nixpkgs.nixlore.dev>
+In-Reply-To: <203943@nixpkgs.nixlore.dev>
+References: <203943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203943/commits/d32b1cbc6cfd1a6947901cfd3a680a33e40d1863
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- bump
-- adjust patching to some changes to the date embedding
-- enable on more platforms
-  - [Aarch64](https://github.com/open-watcom/open-watcom-v2/blob/6609ddae017214cf702b8ed541a0d378abcb16ca/build/makeinit#L111) (new, tested on aarch64-linux, aarch64-darwin untested)
-  - [32-bit ARM](https://github.com/open-watcom/open-watcom-v2/blob/6609ddae017214cf702b8ed541a0d378abcb16ca/build/makeinit#L107) (already existed but I can't test it)
-  - [MIPS](https://github.com/open-watcom/open-watcom-v2/blob/6609ddae017214cf702b8ed541a0d378abcb16ca/build/makeinit#L101) (32-bit support should be there but the wrapper won't know where the binaries are placed, feedback from anyone on this would be appreciated!)
-
-(PPC should be supported too but there's no convenient entry for that in doubles.nix, wrapper also won't know where the binaries are)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Enable on more platforms
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203943
-base-commit: 0ee931c4a91dce8fa6077b904aeed2501573f95b
+ pkgs/development/compilers/open-watcom/v2.nix | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/open-watcom/v2.nix b/pkgs/development/compilers/open-watcom/v2.nix
+index 9d8a2367b934..a61a66ada934 100644
+--- a/pkgs/development/compilers/open-watcom/v2.nix
++++ b/pkgs/development/compilers/open-watcom/v2.nix
+@@ -13,19 +13,19 @@
+ stdenv.mkDerivation rec {
+   pname = "${passthru.prettyName}-unwrapped";
+   # nixpkgs-update: no auto update
+-  version = "unstable-2022-10-03";
++  version = "unstable-2023-01-30";
+ 
+   src = fetchFromGitHub {
+     owner = "open-watcom";
+     repo = "open-watcom-v2";
+-    rev = "61538429a501a09f369366d832799f2e3b196a02";
+-    sha256 = "sha256-YvqRw0klSqOxIuO5QFKjcUp6aRWlO2j3L+T1ekx8SfA=";
++    rev = "996740acdbb173499ec1bf2ba6c8942f2a374220";
++    sha256 = "sha256-9m+0e2v1Hk8jYZHqJwb1mN02WgGDArsWbF7Ut3Z5OIg=";
+   };
+ 
+   postPatch = ''
+     patchShebangs *.sh
+ 
+-    for dateSource in cmnvars.sh bld/wipfc/configure; do
++    for dateSource in bld/wipfc/configure; do
+       substituteInPlace $dateSource \
+         --replace '`date ' '`date -ud "@$SOURCE_DATE_EPOCH" '
+     done
+@@ -35,14 +35,17 @@ stdenv.mkDerivation rec {
+       --replace '__TIME__' "\"$(date -ud "@$SOURCE_DATE_EPOCH" +'%T')\""
+ 
+     substituteInPlace build/makeinit \
+-      --replace '%__CYEAR__' '%OWCYEAR'
++      --replace '$+$(%__CYEAR__)$-' "$(date -ud "@$SOURCE_DATE_EPOCH" +'%Y')"
+   '' + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+     substituteInPlace build/mif/local.mif \
+       --replace '-static' ""
+   '';
+ 
+-  nativeBuildInputs = [ dosbox ]
+-    ++ lib.optional withDocs ghostscript;
++  nativeBuildInputs = [
++    dosbox
++  ] ++ lib.optionals withDocs [
++    ghostscript
++  ];
+ 
+   configurePhase = ''
+     runHook preConfigure
+@@ -120,7 +123,8 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://open-watcom.github.io";
+     license = licenses.watcom;
+-    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "x86_64-windows" "i686-windows" ];
++    platforms = with platforms; windows ++ unix;
++    badPlatforms = platforms.riscv ++ [ "powerpc64-linux" "powerpc64le-linux" "mips64el-linux" ];
+     maintainers = with maintainers; [ OPNA2608 ];
+   };
+ }
