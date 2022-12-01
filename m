@@ -1,15 +1,15 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] installation-cd: Build Graphical ISOs for aarch64
-Date: Thu, 01 Dec 2022 19:35:24 +0000
-Message-ID: <188619.c1334266211@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2022 19:39:42 +0000
+Message-ID: <188619.c1334282996@nixpkgs.nixlore.dev>
 In-Reply-To: <188619@nixpkgs.nixlore.dev>
 References: <188619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188619#issuecomment-1334266211
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188619#issuecomment-1334282996
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't had time to test it yet, but it looks like @mweinelt's  [commit](https://github.com/NixOS/nixpkgs/commit/9328b7eebf6afbd345f20f5d76b6357f85037506) which is causing the conflicts basically does the same thing as this PR, so we can probably abandon this one now?
+Oh, sorry. Apparently I reviewed this, forgot this and then did it again myself. :facepalm:
