@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/octoprint: add openFirewall option
-Date: Thu, 01 Dec 2022 16:14:28 +0000
-Message-ID: <201052.rc1037310864@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2022 16:38:39 +0000
+Message-ID: <201052.rc1037337598@nixpkgs.nixlore.dev>
 In-Reply-To: <201052.rc1037124354@nixpkgs.nixlore.dev>
 References: <201052@nixpkgs.nixlore.dev> <201052.rc1037124354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201052#discussion_r1037310864
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201052#discussion_r1037337598
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    networking.firewall = mkIf cfg.openFirewall {
 
-this is my bad: see #203952 for the fix.
+so i guess this is fixed now. lets try again.
