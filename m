@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pyoctoprintapi: 0.1.9 -> 0.1.10
-Date: Thu, 01 Dec 2022 17:46:22 +0000
-Message-ID: <203967.patch.094532b61941@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pyoctoprintapi: add changelog to meta
+Date: Thu, 01 Dec 2022 17:46:23 +0000
+Message-ID: <203967.patch.abc0cf6076f6@nixpkgs.nixlore.dev>
 In-Reply-To: <203967@nixpkgs.nixlore.dev>
 References: <203967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203967/commits/094532b6194179364e6f5d1493ddcaa910e79eaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203967/commits/abc0cf6076f6da364b7a0cbd7e578cee72384608
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyoctoprintapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyoctoprintapi/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/pyoctoprintapi/default.nix b/pkgs/development/python-modules/pyoctoprintapi/default.nix
-index da3ebac2c1e2..87a5627bb9e8 100644
+index 87a5627bb9e8..af9a437e4c2a 100644
 --- a/pkgs/development/python-modules/pyoctoprintapi/default.nix
 +++ b/pkgs/development/python-modules/pyoctoprintapi/default.nix
-@@ -12,7 +12,7 @@
- 
- let
-   pname = "pyoctoprintapi";
--  version = "0.1.9";
-+  version = "0.1.10";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -22,7 +22,7 @@ buildPythonPackage {
-     owner = "rfleming71";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-kZMTHw0S12aUn/DYQuyjQa48QtiwLGYyY4gYKA5063A=";
-+    hash = "sha256-aXT8BY7D7Tx3UG7Brfpk8yQv1opXQUsgJteNkBwHeYY=";
+@@ -41,6 +41,7 @@ buildPythonPackage {
+   meta = with lib; {
+     description = "Simple async wrapper around the Octoprint API";
+     homepage = "https://github.com/rfleming71/pyoctoprintapi";
++    changelog = "https://github.com/rfleming71/pyoctoprintapi/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers= with maintainers; [ hexa ];
    };
- 
-   propagatedBuildInputs = [
