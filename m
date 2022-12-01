@@ -1,17 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: citrix_workspace requires a tgz archive that is unavailable to download
-Date: Wed, 30 Nov 2022 20:47:18 +0000
-Message-ID: <199320.c1332717710@nixpkgs.nixlore.dev>
-In-Reply-To: <199320@nixpkgs.nixlore.dev>
-References: <199320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mesa: 0.8.7 -> 1.1.1
+Date: Thu, 01 Dec 2022 08:49:33 +0000
+Message-ID: <199113.rc1036837872@nixpkgs.nixlore.dev>
+In-Reply-To: <199113.patch.89867128a7b5@nixpkgs.nixlore.dev>
+References: <199113@nixpkgs.nixlore.dev> <199113.patch.89867128a7b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199320#issuecomment-1332717710
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199113#discussion_r1036837872
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Came here to report the same. [The page for 22.7](https://www.citrix.com/downloads/workspace-app/legacy-workspace-app-for-linux/workspace-app-for-linux-latest-OLD1.html) has only 22.7.0.14 available for download.
+> diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
+> @@ -13,9 +23,40 @@ buildPythonPackage rec {
+> [...]
+> +        url = "https://cdnjs.cloudflare.com/ajax/libs/d3/${d3_version}/d3.min.js";
+> +        hash = "sha256-+MpQAOeqA18DtHk7JETZadE17KoMl0jCS89tlo6OWGM=";
+> +      };
+> +      chartjs_version = "3.6.1";
+> +      chartjs = fetchurl {
+> +        url = "https://cdn.jsdelivr.net/npm/chart.js@${chartjs_version}/dist/chart.min.js";
+> +        hash = "sha256-bj8JMRF/ShthPyTNKaHVG4LwnGL/KNnJ5CAASgZE99I=";
+> +      };
 
-I can't tell how to use [`supportedVersions`](https://github.com/NixOS/nixpkgs/blob/350fd0044447ae8712392c6b212a18bdf2433e71/pkgs/applications/networking/remote/citrix-workspace/sources.nix) to use a different version (tried `pkgs.citrix_workspace.override.version = "22.05.0";` to no avail), maybe @azahi or @Ma27 can help with that?
+What nicer options do we have?
