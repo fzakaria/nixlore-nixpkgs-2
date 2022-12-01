@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: Add option for inhibiting sleep
-Date: Thu, 01 Dec 2022 16:11:19 +0000
-Message-ID: <198239.c1334007777@nixpkgs.nixlore.dev>
-In-Reply-To: <198239@nixpkgs.nixlore.dev>
-References: <198239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cffi: patch failing test
+Date: Thu, 01 Dec 2022 22:13:19 +0000
+Message-ID: <198077.merged.1669932799@nixpkgs.nixlore.dev>
+In-Reply-To: <198077@nixpkgs.nixlore.dev>
+References: <198077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198239#issuecomment-1334007777
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198077
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could I bother you with a message in release notes as this is a notable change? @jacobgreenleaf
+Merged into master as 80996a67b5a1cd5bb4352bdca749e33ff6226bbc.
