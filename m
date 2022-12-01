@@ -1,15 +1,17 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openjdk{11,12,13,14}: disable JavaFX by default
-Date: Thu, 01 Dec 2022 23:49:20 +0000
-Message-ID: <203958.c1334588982@nixpkgs.nixlore.dev>
-In-Reply-To: <203958@nixpkgs.nixlore.dev>
-References: <203958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] resholve: add usable (overridden) python27
+Date: Thu, 01 Dec 2022 23:49:58 +0000
+Message-ID: <204023.r1201810781@nixpkgs.nixlore.dev>
+In-Reply-To: <204023@nixpkgs.nixlore.dev>
+References: <204023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203958#issuecomment-1334588982
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204023#pullrequestreview-1201810781
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's my understanding that Python 2 is used to build the JavaFX web component, which is based on WebKit. If it's true that the rest of JavaFX doesn't depend on Python 2, then perhaps it's better to disable the web component by default.
+Should this be a draft / otherwise noted as "not suitable for merging" (yet) because it includes https://github.com/NixOS/nixpkgs/pull/201859? (It would be a shame if this merged and bypassed whatever conversation / review may be happening in that PR.)
+
+EDIT: "requested changes" just so that it's not assumed to be good-for-merging until I get some clarification on my suggestion :P
