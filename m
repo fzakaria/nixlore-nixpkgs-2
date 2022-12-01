@@ -1,15 +1,23 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: fix 22.11 release notes
-Date: Thu, 01 Dec 2022 12:05:45 +0000
-Message-ID: <203665.c1333667206@nixpkgs.nixlore.dev>
-In-Reply-To: <203665@nixpkgs.nixlore.dev>
-References: <203665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: init at 1.4.2
+Date: Thu, 01 Dec 2022 12:07:57 +0000
+Message-ID: <203794.c1333670656@nixpkgs.nixlore.dev>
+In-Reply-To: <203794@nixpkgs.nixlore.dev>
+References: <203794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203665#issuecomment-1333667206
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203794#issuecomment-1333670656
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, the rendered version of the docs on NixOS website displays option names just fine. That's a relief. I still think this PR is worth merging, though; better be explicit when we can afford it.
+> this change attempts to only package the binaries, there is no effort made to create nixos modules. that can be completed as a later change.
+> 
+> can you clarify what if anything is not working, preferably in a way that I can reproduce it locally? alternatively, can you clarify what you mean by bouncers?
+
+https://docs.crowdsec.net/docs/bouncers/intro
+
+AFAIK the `crowdsec` binary is not useful without bouncers
+
+`cscli` can interact with existing `crowdsec` deployments so I guess that can be immediately useful
