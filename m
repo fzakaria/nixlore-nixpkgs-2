@@ -1,30 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pyomo: add changelog to meta
-Date: Thu, 01 Dec 2022 18:01:39 +0000
-Message-ID: <203973.patch.aacfe97e55d8@nixpkgs.nixlore.dev>
-In-Reply-To: <203973@nixpkgs.nixlore.dev>
-References: <203973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pymunk: 6.3.0 -> 6.4.0
+Date: Thu, 01 Dec 2022 18:02:01 +0000
+Message-ID: <203965.c1334147658@nixpkgs.nixlore.dev>
+In-Reply-To: <203965@nixpkgs.nixlore.dev>
+References: <203965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203973/commits/aacfe97e55d81a1f658bfd915a37ed62e1502b9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203965#issuecomment-1334147658
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyomo/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/pyomo/default.nix b/pkgs/development/python-modules/pyomo/default.nix
-index e968a0d840c5..a068b4a14072 100644
---- a/pkgs/development/python-modules/pyomo/default.nix
-+++ b/pkgs/development/python-modules/pyomo/default.nix
-@@ -54,6 +54,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python Optimization Modeling Objects";
-     homepage = "http://pyomo.org";
-+    changelog = "https://github.com/Pyomo/pyomo/releases/tag/${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ costrouc ];
-   };
+@ofborg eval
