@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vitess: init at 15.0.0
-Date: Thu, 01 Dec 2022 14:17:15 +0000
-Message-ID: <203905.c1333835573@nixpkgs.nixlore.dev>
-In-Reply-To: <203905@nixpkgs.nixlore.dev>
-References: <203905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-code-generator: init at 0.25.4
+Date: Thu, 01 Dec 2022 14:17:16 +0000
+Message-ID: <203926.c1333835588@nixpkgs.nixlore.dev>
+In-Reply-To: <203926@nixpkgs.nixlore.dev>
+References: <203926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203905#issuecomment-1333835573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203926#issuecomment-1333835588
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
