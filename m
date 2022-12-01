@@ -1,17 +1,27 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noto-fonts-lgc-plus: init at 20201206-phase3
-Date: Thu, 01 Dec 2022 22:04:07 +0000
-Message-ID: <201951.c1334505418@nixpkgs.nixlore.dev>
-In-Reply-To: <201951@nixpkgs.nixlore.dev>
-References: <201951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine, winetricks: add updateScript
+Date: Thu, 01 Dec 2022 22:13:01 +0000
+Message-ID: <201917.rc1037608516@nixpkgs.nixlore.dev>
+In-Reply-To: <201917.rc1033036753@nixpkgs.nixlore.dev>
+References: <201917@nixpkgs.nixlore.dev> <201917.rc1033036753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201951#issuecomment-1334505418
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201917#discussion_r1037608516
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't really see a value in adding a -uncommon package. If you want all Noto fonts, you can just install the regular noto-fonts package, and I don't see a use case where users want to install all fonts except these in -common.
+> diff --git a/pkgs/applications/emulators/wine/update-lib.sh b/pkgs/applications/emulators/wine/update-lib.sh
+> @@ -0,0 +1,50 @@
+> [...]
+> +get_latest_lib_version() {
+> +    curl -s "$wine_url_base/$1/" | rg -o 'href="[0-9.]*/"' | sed 's_^href="\(.*\)/"_\1_' | sort --reverse --version-sort -u | head -n 1
+> +}
+> +
+> +to_sri() {
+> +    nix --extra-experimental-features nix-command hash to-sri --type sha256 "$1"
+> +}
+> +
 
-The advantage of -uncommon is that the packages form a partition. So you either install common alone or common+uncommon and there are no duplicated fonts. With noto-fonts and noto-fonts-common packages there would be [around](https://freebsd.pkgs.org/13/freebsd-amd64/noto-basic-2.0_1.pkg.html) 1.26 MB compressed / 4.40 MB uncompressed of duplicated fonts. It's similar to how -extra does not include the main package, avoiding 62 megabytes of duplication.
+Haven't done anything with this because I don't know what direction to go in.
