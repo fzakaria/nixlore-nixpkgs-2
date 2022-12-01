@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jhvst" <jhvst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.28.2 -> 1.28.3
-Date: Thu, 01 Dec 2022 14:27:43 +0000
-Message-ID: <203927.merged.1669904863@nixpkgs.nixlore.dev>
-In-Reply-To: <203927@nixpkgs.nixlore.dev>
-References: <203927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] initrd-network RFC: use kernel DHCP
+Date: Thu, 01 Dec 2022 14:29:27 +0000
+Message-ID: <203750.c1333851702@nixpkgs.nixlore.dev>
+In-Reply-To: <203750@nixpkgs.nixlore.dev>
+References: <203750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203927
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203750#issuecomment-1333851702
+X-GitHub-Login: jhvst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a43c817f458b167fecd47f6ed6f723cc577f518d.
+Sounds good, I can get along with it. I'll update the changes once I have it working.
