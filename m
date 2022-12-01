@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wg-quick: use nftables if enabled
-Date: Thu, 01 Dec 2022 14:05:52 +0000
-Message-ID: <195945.c1333819532@nixpkgs.nixlore.dev>
-In-Reply-To: <195945@nixpkgs.nixlore.dev>
-References: <195945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: nix.readOnlyStore -> boot.readOnlyNixStore
+Date: Thu, 01 Dec 2022 14:06:17 +0000
+Message-ID: <195671.r1201049328@nixpkgs.nixlore.dev>
+In-Reply-To: <195671@nixpkgs.nixlore.dev>
+References: <195671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195945#issuecomment-1333819532
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195671#pullrequestreview-1201049328
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to wait for https://github.com/NixOS/nixpkgs/pull/203011 since it overlaps this PR and looks promising.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
