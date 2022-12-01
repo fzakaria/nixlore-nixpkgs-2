@@ -1,17 +1,20 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dbeaver:_fix_build_(jdk_=E2=86=92_jdk17)?=
-Date: Thu, 01 Dec 2022 00:56:48 +0000
-Message-ID: <203808.r1200227250@nixpkgs.nixlore.dev>
-In-Reply-To: <203808@nixpkgs.nixlore.dev>
-References: <203808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] racket: mark as unbroken on darwin
+Date: Thu, 01 Dec 2022 00:57:36 +0000
+Message-ID: <203842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203808#pullrequestreview-1200227250
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203842
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #203799.
 
-Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203842
+base-commit: 73deccfeb28b125bb5ca6afa1eb7393e473468d2
