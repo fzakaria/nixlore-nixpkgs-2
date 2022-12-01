@@ -1,42 +1,20 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plasma-mobile: Add kirigami-addons dependency
-Date: Thu, 01 Dec 2022 03:27:46 +0000
-Message-ID: <203863.patch.04568a04cebd@nixpkgs.nixlore.dev>
-In-Reply-To: <203863@nixpkgs.nixlore.dev>
-References: <203863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] python310Packages.chat-downloader: 0.2.0 -> 0.2.1
+Date: Thu, 01 Dec 2022 03:28:50 +0000
+Message-ID: <203864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203863/commits/04568a04cebd20cdad199cc6f96c0762e677e3cb
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203864
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This dependency is not verified at build time.
+Bot-based backport to `release-22.11`, triggered by a label in #203843.
 
-With it missing, the shell seemed to work, except the KCM and the
-desktop configuration panels were empty.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/desktops/plasma-5/plasma-mobile/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/desktops/plasma-5/plasma-mobile/default.nix b/pkgs/desktops/plasma-5/plasma-mobile/default.nix
-index ce0da404bb59..22ea8bf78252 100644
---- a/pkgs/desktops/plasma-5/plasma-mobile/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-mobile/default.nix
-@@ -16,6 +16,7 @@
- , kconfig
- , krunner
- , kinit
-+, kirigami-addons
- , kwayland
- , kwin
- , plasma-framework
-@@ -50,6 +51,7 @@ mkDerivation {
-     kconfig
-     krunner
-     kinit
-+    kirigami-addons
-     kwayland
-     kwin
-     plasma-framework
+GitHub: https://github.com/NixOS/nixpkgs/pull/203864
+base-commit: 83a705f789faf113ba345693e0437f681878b8be
