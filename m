@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.neo4j: 5.2.1 -> 5.3.0
-Date: Thu, 01 Dec 2022 16:36:12 +0000
-Message-ID: <203955.c1334041125@nixpkgs.nixlore.dev>
-In-Reply-To: <203955@nixpkgs.nixlore.dev>
-References: <203955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql_jdbc: 5.1.59 -> 8.0.31
+Date: Thu, 01 Dec 2022 16:37:10 +0000
+Message-ID: <203662.c1334042298@nixpkgs.nixlore.dev>
+In-Reply-To: <203662@nixpkgs.nixlore.dev>
+References: <203662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203955#issuecomment-1334041125
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203662#issuecomment-1334042298
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 203955` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- crackmapexec
-- python310Packages.neo4j
-- python39Packages.neo4j
+Fine by me but TBH it means that basically all the dependents are kinda broken already when they connect to a MySQL DB (especially since MySQL 5.7 was dropped).
