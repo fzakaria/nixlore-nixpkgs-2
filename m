@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbar1" <pbar1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: use enableFeature instead of "inlining" it
-Date: Thu, 01 Dec 2022 03:30:50 +0000
-Message-ID: <202629.rc1036657468@nixpkgs.nixlore.dev>
-In-Reply-To: <202629.rc1034404074@nixpkgs.nixlore.dev>
-References: <202629@nixpkgs.nixlore.dev> <202629.rc1034404074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sapling: fix on macOS
+Date: Thu, 01 Dec 2022 03:36:41 +0000
+Message-ID: <202754.r1200319944@nixpkgs.nixlore.dev>
+In-Reply-To: <202754@nixpkgs.nixlore.dev>
+References: <202754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202629#discussion_r1036657468
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202754#pullrequestreview-1200319944
+X-GitHub-Login: pbar1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -370,25 +370,23 @@ buildStdenv.mkDerivation ({
-> [...]
-> -  ++ lib.optional (lib.versionAtLeast version "100") (flag sndioSupport "sndio")
-> -  ++ flag ffmpegSupport "ffmpeg"
-> -  ++ flag jemallocSupport "jemalloc"
-> -  ++ flag geolocationSupport "necko-wifi"
-> -  ++ flag gssSupport "negotiateauth"
-> -  ++ flag webrtcSupport "webrtc"
-> -  ++ flag crashreporterSupport "crashreporter"
-> -  ++ lib.optional (!drmSupport) "--disable-eme"
+Approved.
 
-Done!
+Reviewed-by: pbar1 <pbar1@users.noreply.github.com>
