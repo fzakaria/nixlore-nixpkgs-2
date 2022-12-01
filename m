@@ -1,19 +1,22 @@
-From: "wildsebastian" <wildsebastian@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.patiencediff: 0.2.8 -> 0.2.9
-Date: Thu, 01 Dec 2022 08:39:03 +0000
-Message-ID: <203881.r1200566487@nixpkgs.nixlore.dev>
-In-Reply-To: <203881@nixpkgs.nixlore.dev>
-References: <203881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyunifiprotect: 4.4.2 -> 4.5.1
+Date: Thu, 01 Dec 2022 08:44:27 +0000
+Message-ID: <203886.c1333408787@nixpkgs.nixlore.dev>
+In-Reply-To: <203886@nixpkgs.nixlore.dev>
+References: <203886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203881#pullrequestreview-1200566487
-X-GitHub-Login: wildsebastian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203886#issuecomment-1333408787
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 203886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested on aarch64-darwin
+  4 packages built:
 
-Reviewed-by: wildsebastian <wildsebastian@users.noreply.github.com>
+- home-assistant-component-tests.unifiprotect
+- python310Packages.pyunifiprotect
+- python39Packages.pyunifiprotect
+- unifi-protect-backup
