@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
-Date: Thu, 01 Dec 2022 08:08:27 +0000
-Message-ID: <203433.rc1036801293@nixpkgs.nixlore.dev>
-In-Reply-To: <203433.rc1034195379@nixpkgs.nixlore.dev>
-References: <203433@nixpkgs.nixlore.dev> <203433.rc1034195379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz: 5.2.7 -> 5.2.8
+Date: Thu, 01 Dec 2022 08:39:55 +0000
+Message-ID: <203202.merged.1669883995@nixpkgs.nixlore.dev>
+In-Reply-To: <203202@nixpkgs.nixlore.dev>
+References: <203202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#discussion_r1036801293
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203202
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/media-types/default.nix b/pkgs/data/misc/media-types/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +    mkdir -p  $out/etc/nginx
-> +    echo "types {" > $out/etc/nginx/nginx-mime.types
-> +    cat $out/etc/mime.types | sed -e '/^#.*/d' -e '/^$/d' -e 's/.*/\ \ &;/' -ne '/[^[:space:]][[:space:]]\{1,\}[^[:space:]]/p' >> $out/etc/nginx/nginx-mime.types
-> +    echo "}" >> $out/etc/nginx/nginx-mime.types
-> +
-> +    # Remove duplicate mime-types extensions
-> +    sed -i $out/etc/nginx/nginx-mime.types \
-> +      -e 's/application\/x-maker\t\t\t\tfrm maker frame fm fb book fbdoc/application\/x-maker\t\t\t\tmaker frame fb book fbdoc/g' \
-
-@SuperSandro2000 replaced to patch file.
+Merged into staging as cf1488222195e00562c2ac4d7c825f1abd83d700.
