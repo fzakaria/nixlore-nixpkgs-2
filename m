@@ -1,16 +1,15 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu: suddenly no image output
-Date: Tue, 29 Nov 2022 14:08:58 +0000
-Message-ID: <176915.c1330706012@nixpkgs.nixlore.dev>
-In-Reply-To: <176915@nixpkgs.nixlore.dev>
-References: <176915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: add tryEmptyPassphrase option
+Date: Thu, 01 Dec 2022 14:34:42 +0000
+Message-ID: <176828.c1333859561@nixpkgs.nixlore.dev>
+In-Reply-To: <176828@nixpkgs.nixlore.dev>
+References: <176828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176915#issuecomment-1330706012
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#issuecomment-1333859561
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that I have the same or similar issue with Linux Kernel `6.0.x.` Using Kernel `5.19.x` works without problems but that's not available any more (EOL).
-My hardware is AMD Ryzen 7 PRO 6850U with Radeon Graphics.
+Can you fix the conflicts and we can merge this?
