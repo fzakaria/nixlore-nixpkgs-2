@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Thu, 01 Dec 2022 16:18:24 +0000
-Message-ID: <201859.c1334017646@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
+Date: Thu, 01 Dec 2022 16:23:11 +0000
+Message-ID: <202022.c1334024063@nixpkgs.nixlore.dev>
+In-Reply-To: <202022@nixpkgs.nixlore.dev>
+References: <202022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1334017646
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1334024063
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Someone also commented about OpenJDK 11 early in thread, and I find zero references about it in that list.
-
-It was mentioned in the form of openjfx11.
+Weird, it also works for me now.  Thank you for checking
