@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmdstan: unbreak on aarch64-linux
-Date: Thu, 01 Dec 2022 01:24:45 +0000
-Message-ID: <203381.rc1036603582@nixpkgs.nixlore.dev>
-In-Reply-To: <203381.rc1034976030@nixpkgs.nixlore.dev>
-References: <203381@nixpkgs.nixlore.dev> <203381.rc1034976030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
+Date: Thu, 01 Dec 2022 01:27:19 +0000
+Message-ID: <203433.rc1036604879@nixpkgs.nixlore.dev>
+In-Reply-To: <203433.rc1034195379@nixpkgs.nixlore.dev>
+References: <203433@nixpkgs.nixlore.dev> <203433.rc1034195379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203381#discussion_r1036603582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#discussion_r1036604879
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cmdstan/default.nix b/pkgs/development/compilers/cmdstan/default.nix
-> @@ -1,14 +1,25 @@
+> diff --git a/pkgs/data/misc/media-types/default.nix b/pkgs/data/misc/media-types/default.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +      url = "https://github.com/stan-dev/cmdstan/releases/download/v${version}/cmdstan-${version}-linux-arm64.tar.gz";
-> +      sha256 = "sha256-oj/7JHT4LZcRAHiA2KbM6pZbOe6C98Ff//cNsG9DIm8=";
-> +    };
-> +    x86_64-darwin = fetchurl {
-> +      url = "https://github.com/stan-dev/cmdstan/releases/download/v${version}/cmdstan-${version}.tar.gz";
-> +      sha256 = "sha256-BMqRRWIC/Z7It2qkESJd9L3ycyxvA6NHiWbAvzVMzIQ=";
-> +    };
-> +    x86_64-linux = x86_64-darwin;
+> +    mkdir -p  $out/etc/nginx
+> +    echo "types {" > $out/etc/nginx/nginx-mime.types
+> +    cat $out/etc/mime.types | sed -e '/^#.*/d' -e '/^$/d' -e 's/.*/\ \ &;/' -ne '/[^[:space:]][[:space:]]\{1,\}[^[:space:]]/p' >> $out/etc/nginx/nginx-mime.types
+> +    echo "}" >> $out/etc/nginx/nginx-mime.types
+> +
+> +    # Remove duplicate mime-types extensions
+> +    sed -i $out/etc/nginx/nginx-mime.types \
+> +      -e 's/application\/x-maker\t\t\t\tfrm maker frame fm fb book fbdoc/application\/x-maker\t\t\t\tmaker frame fb book fbdoc/g' \
 
-Okay thats strange but then we leave it as is
+It should be done in a way that we do not need to manually check this list on every update.
