@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.faraday-agent-parameters-types: 1.1.0 -> 1.2.0, python310Packages.faraday-plugins: 1.8.0 -> 1.8.1
-Date: Thu, 01 Dec 2022 09:45:30 +0000
-Message-ID: <203879.merged.1669887930@nixpkgs.nixlore.dev>
-In-Reply-To: <203879@nixpkgs.nixlore.dev>
-References: <203879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] jellyfin{,-web}: 10.8.7 -> 10.8.8
+Date: Thu, 01 Dec 2022 09:45:34 +0000
+Message-ID: <203896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203879
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203896
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdbf503d731f12aee63a7802ee717bdd291646f1.
+Bot-based backport to `release-22.11`, triggered by a label in #203784.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/203896
+base-commit: 155dcdbf0f78a20eb18c616fc768d6f907a70c10
