@@ -1,104 +1,115 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] lib/trivial: add `manualRevision`
-Date: Thu, 01 Dec 2022 20:43:16 +0000
-Message-ID: <203994.patch.e9fe624505cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] lib/strings: add `lookupPrefix`
+Date: Thu, 01 Dec 2022 20:43:17 +0000
+Message-ID: <203994.patch.5fa06d9f8821@nixpkgs.nixlore.dev>
 In-Reply-To: <203994@nixpkgs.nixlore.dev>
 References: <203994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203994/commits/e9fe624505cb6525be18852c7c53aa3542ce18f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203994/commits/5fa06d9f88210008b59645c7942ad2d320f4a113
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This variable is set to "master" on master and "release-YY.DD" on the
-release branches so that the manual can link to the correct revision.
+A generic function to convert a path into a documentation-friendly
+{path, source, url} triple based on a list of file sources.
 ---
- doc/default.nix                            | 4 ++--
- doc/doc-support/default.nix                | 4 ++--
- doc/doc-support/lib-function-locations.nix | 6 ++----
- lib/trivial.nix                            | 4 ++++
- pkgs/top-level/release.nix                 | 2 +-
- 5 files changed, 11 insertions(+), 9 deletions(-)
+ lib/default.nix    |  2 +-
+ lib/sources.nix    |  2 +-
+ lib/strings.nix    | 34 ++++++++++++++++++++++++++++++++++
+ lib/tests/misc.nix | 10 ++++++++++
+ 4 files changed, 46 insertions(+), 2 deletions(-)
 
-diff --git a/doc/default.nix b/doc/default.nix
-index ac382ec8519c..c6000c052676 100644
---- a/doc/default.nix
-+++ b/doc/default.nix
-@@ -1,7 +1,7 @@
--{ pkgs ? (import ./.. { }), nixpkgs ? { }}:
-+{ pkgs ? import ./.. { } }:
- let
-   lib = pkgs.lib;
--  doc-support = import ./doc-support { inherit pkgs nixpkgs; };
-+  doc-support = import ./doc-support { inherit pkgs; };
- in pkgs.stdenv.mkDerivation {
-   name = "nixpkgs-manual";
+diff --git a/lib/default.nix b/lib/default.nix
+index cc4bedc5869b..c567873aa0f5 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -100,7 +100,7 @@ let
+       escapeRegex escapeXML replaceChars lowerChars
+       upperChars toLower toUpper addContextFrom splitString
+       removePrefix removeSuffix versionOlder versionAtLeast
+-      getName getVersion
++      nixpkgsSource getName getVersion
+       nameFromURL enableFeature enableFeatureAs withFeature
+       withFeatureAs fixedWidthString fixedWidthNumber isStorePath
+       toInt toIntBase10 readPathsFromFile fileContents;
+diff --git a/lib/sources.nix b/lib/sources.nix
+index 3ad7dc633554..2daae8353f2b 100644
+--- a/lib/sources.nix
++++ b/lib/sources.nix
+@@ -132,7 +132,7 @@ let
+   /*
+     Filter sources by a list of regular expressions.
  
-diff --git a/doc/doc-support/default.nix b/doc/doc-support/default.nix
-index 429c7a5fbe80..b52e3e9e355d 100644
---- a/doc/doc-support/default.nix
-+++ b/doc/doc-support/default.nix
-@@ -1,9 +1,9 @@
--{ pkgs ? (import ../.. {}), nixpkgs ? { }}:
-+{ pkgs ? import ../.. {} }:
- let
-   inherit (pkgs) lib;
-   inherit (lib) hasPrefix removePrefix;
+-    Example: src = sourceByRegex ./my-subproject [".*\.py$" "^database.sql$"]
++    Example: src = sourceByRegex ./my-subproject [".*\\.py" "database.sql"]
+   */
+   sourceByRegex = src: regexes:
+     let
+diff --git a/lib/strings.nix b/lib/strings.nix
+index b5f5a4d9060b..07bf17f56c6f 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -589,6 +589,40 @@ rec {
+       else
+         str;
  
--  locationsXml = import ./lib-function-locations.nix { inherit pkgs nixpkgs; };
-+  locationsXml = import ./lib-function-locations.nix { inherit pkgs; };
-   functionDocs = import ./lib-function-docs.nix { inherit locationsXml pkgs; };
-   version = pkgs.lib.version;
- 
-diff --git a/doc/doc-support/lib-function-locations.nix b/doc/doc-support/lib-function-locations.nix
-index 68edd2709854..a431b7aacdce 100644
---- a/doc/doc-support/lib-function-locations.nix
-+++ b/doc/doc-support/lib-function-locations.nix
-@@ -1,7 +1,5 @@
--{ pkgs ? (import ./.. { }), nixpkgs ? { }}:
-+{ pkgs ? import ./.. { } }:
- let
--  revision = pkgs.lib.trivial.revisionWithDefault (nixpkgs.revision or "master");
--
-   libDefPos = set:
-     builtins.map
-       (name: {
-@@ -57,7 +55,7 @@ let
-     [ "'"      ]
-     [ "-prime" ];
- 
--  urlPrefix = "https://github.com/NixOS/nixpkgs/blob/${revision}";
-+  urlPrefix = "https://github.com/NixOS/nixpkgs/blob/${nixpkgsLib.trivial.manualRevision}";
-   xmlstrings = (nixpkgsLib.strings.concatMapStrings
-       ({ name, value }:
-       ''
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index 881974a15e05..8a10f0bb64f9 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -222,6 +222,10 @@ rec {
- 
-   nixpkgsVersion = builtins.trace "`lib.nixpkgsVersion` is deprecated, use `lib.version` instead!" version;
- 
-+  /* The revision to which the manual should link.
-+     Set this to "release-YY.MM" after branch-off. */
-+  manualRevision = "master";
++  /* Looks up a path's prefix in a list of sources. Each source is an attribute set of the type
 +
-   /* Determine whether the function is being called from inside a Nix
-      shell.
++         { name : string; root : string or path; mkUrl : optional (string -> string); }
++
++     If the path is found under one of the sources' `root`, then the returned attrset has `source`
++     set to the source's `name`, `path` set to the subpath under `root` (with a leading slash trimmed),
++     and `url` optionally set by calling `mkUrl path`. The first matching source is used.
++
++     If no source matches, the returned attrset only contains the original path.
++
++     Type: (list of {name, root, extraAttrs?}) -> (string or path) -> {path, source?, ...}
++
++     Example:
++       lookupPrefix [ nixpkgsSource ] ./strings.nix
++       => { path = "lib/strings.nix"; source = "nixpkgs"; url = "https://github.com/NixOS/nixpkgs/blob/master/lib/strings.nix"; }
++       lookupPrefix [ nixpkgsSource ] "/foo/bar"
++       => { path = "/foo/bar"; }
++  */
++  lookupPrefix = sources: path:
++    let p = toString path; in
++    lib.foldr ({ root, name, mkUrl ? null }: default:
++      let r = toString root; in
++      if hasPrefix (r + "/") p || p == r then
++        let subpath = removePrefix "/" (removePrefix r p); in
++        { source = name; path = subpath; }
++        // lib.optionalAttrs (mkUrl != null) { url = mkUrl subpath; }
++      else default
++    ) { path = p; } sources;
++  nixpkgsSource = {
++    name = "nixpkgs";
++    root = ../.;
++    mkUrl = path: "https://github.com/NixOS/nixpkgs/blob/${lib.trivial.manualRevision}/${path}";
++  };
++
+   /* Return true if string v1 denotes a version older than v2.
  
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 61116328b29f..2a5aaaf3387b 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -35,7 +35,7 @@ let
+      Example:
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 91078e37bc21..4c18ad10d5ec 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -312,6 +312,16 @@ runTests {
+     expected = true;
+   };
  
-       metrics = import ./metrics.nix { inherit pkgs nixpkgs; };
- 
--      manual = import ../../doc { inherit pkgs nixpkgs; };
-+      manual = import ../../doc { inherit pkgs; };
-       lib-tests = import ../../lib/tests/release.nix { inherit pkgs; };
-       pkgs-lib-tests = import ../pkgs-lib/tests { inherit pkgs; };
- 
++  testLookupPrefixMatch = {
++    expr = strings.lookupPrefix [ nixpkgsSource (nixpkgsSource // { name = "ignored"; }) ] ../strings.nix;
++    expected = { path = "lib/strings.nix"; source = "nixpkgs"; url = "https://github.com/NixOS/nixpkgs/blob/${trivial.manualRevision}/lib/strings.nix"; };
++  };
++
++  testLookupPrefixNoMatch = {
++    expr = strings.lookupPrefix [ nixpkgsSource ] "/foo/bar";
++    expected = { path = "/foo/bar"; };
++  };
++
+   testNormalizePath = {
+     expr = strings.normalizePath "//a/b//c////d/";
+     expected = "/a/b/c/d/";
