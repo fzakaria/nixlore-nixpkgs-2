@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: needs gnupg in its path to sign commits
-Date: Thu, 01 Dec 2022 13:29:35 +0000
-Message-ID: <203183.merged.1669901375@nixpkgs.nixlore.dev>
-In-Reply-To: <203183@nixpkgs.nixlore.dev>
-References: <203183@nixpkgs.nixlore.dev>
+Subject: Re: headscale: 0.16.4 -> 0.17.0
+Date: Thu, 01 Dec 2022 13:36:24 +0000
+Message-ID: <203446.c1333781168@nixpkgs.nixlore.dev>
+In-Reply-To: <203446@nixpkgs.nixlore.dev>
+References: <203446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203183
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203446#issuecomment-1333781168
+X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c5443f6cdce419174f198141bd76a3fd9502950.
+Posted on #203694
