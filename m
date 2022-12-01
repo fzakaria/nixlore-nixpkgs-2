@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] olaris-server: init at 0.4.0
-Date: Thu, 01 Dec 2022 12:03:15 +0000
-Message-ID: <203710.rc1037028150@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2022 12:03:31 +0000
+Message-ID: <203710.rc1037028398@nixpkgs.nixlore.dev>
 In-Reply-To: <203710.patch.370593baf8cc@nixpkgs.nixlore.dev>
 References: <203710@nixpkgs.nixlore.dev> <203710.patch.370593baf8cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203710#discussion_r1037028150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203710#discussion_r1037028398
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/olaris/default.nix b/pkgs/servers/olaris/default.nix
 > @@ -0,0 +1,53 @@
 > [...]
+> +      --fish <($out/bin/olaris-server completion fish) \
+> +      --zsh <($out/bin/olaris-server completion zsh)
+> +  '';
 > +
-> +  preBuild = ''
-> +    # cannot build olaris-react https://github.com/NixOS/nixpkgs/issues/203708
-> +    cp -r ${fetchzip {
-> +      url = "https://gitlab.com/api/v4/projects/olaris%2Folaris-react/jobs/artifacts/v${version}/download?job=build";
-> +      extension = "zip";
-> +      hash = "sha256-MkxBf/mGvtiOu0e79bMpd9Z/D0eOxhzPE+bKic//viM=";
-> +    }} react/build
+> +
+> +  meta = with lib; {
+> +    homepage = "https://gitlab.com/olaris/olaris-server";
+> +    description = "A media manager and transcoding server.";
 
-Please don't inline this and move it into a let in
+normally we would swap homepage and description
