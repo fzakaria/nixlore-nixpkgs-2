@@ -1,22 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/octoprint: add openFirewall option
-Date: Thu, 01 Dec 2022 16:38:39 +0000
-Message-ID: <201052.rc1037337598@nixpkgs.nixlore.dev>
-In-Reply-To: <201052.rc1037124354@nixpkgs.nixlore.dev>
-References: <201052@nixpkgs.nixlore.dev> <201052.rc1037124354@nixpkgs.nixlore.dev>
+Date: Thu, 01 Dec 2022 16:57:58 +0000
+Message-ID: <201052.r1201362637@nixpkgs.nixlore.dev>
+In-Reply-To: <201052@nixpkgs.nixlore.dev>
+References: <201052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201052#discussion_r1037337598
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201052#pullrequestreview-1201362637
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/octoprint.nix b/nixos/modules/services/misc/octoprint.nix
-> @@ -128,6 +134,8 @@ in
->        };
->      };
->  
-> +    networking.firewall = mkIf cfg.openFirewall {
+Approved.
 
-so i guess this is fixed now. lets try again.
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
