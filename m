@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: make codegen-units configurable
-Date: Thu, 03 Nov 2022 04:53:47 +0000
-Message-ID: <132721.closed.1667451227@nixpkgs.nixlore.dev>
-In-Reply-To: <132721@nixpkgs.nixlore.dev>
-References: <132721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/binfmt: add interpreter path to sandbox
+Date: Thu, 01 Dec 2022 14:54:28 +0000
+Message-ID: <132694.c1333887427@nixpkgs.nixlore.dev>
+In-Reply-To: <132694@nixpkgs.nixlore.dev>
+References: <132694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132721
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132694#issuecomment-1333887427
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there something I can do to help on this PR?
