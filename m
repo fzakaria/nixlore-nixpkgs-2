@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] module-list: include AMD SEV module
-Date: Thu, 01 Dec 2022 13:28:13 +0000
-Message-ID: <203925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] module-list: include AMD SEV module
+Date: Thu, 01 Dec 2022 13:28:14 +0000
+Message-ID: <203925.patch.b87731874aca@nixpkgs.nixlore.dev>
+In-Reply-To: <203925@nixpkgs.nixlore.dev>
+References: <203925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203925/commits/b87731874aca0d138a1e4996693dcf29e117b2f0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #203723.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+Signed-off-by: Roman Volosatovs <rvolosatovs@riseup.net>
+(cherry picked from commit a2251e2225bceec4928bdb9fff90daa365695b58)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/203925
-base-commit: 074059ab30f261bf91d3717bd9337bc0871871fc
+ nixos/modules/module-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bc5f6f1d76cd..0f3f6d8376c2 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -46,6 +46,7 @@
+   ./hardware/brillo.nix
+   ./hardware/ckb-next.nix
+   ./hardware/cpu/amd-microcode.nix
++  ./hardware/cpu/amd-sev.nix
+   ./hardware/cpu/intel-microcode.nix
+   ./hardware/cpu/intel-sgx.nix
+   ./hardware/corectrl.nix
