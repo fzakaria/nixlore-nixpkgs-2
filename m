@@ -1,56 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] telepathy-haze: 0.8.0 -> 0.8.1
-Date: Fri, 02 Dec 2022 15:17:29 +0000
-Message-ID: <204126.patch.a21bca63d4b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] telepathy-gabble: build using python3
+Date: Fri, 02 Dec 2022 15:17:30 +0000
+Message-ID: <204126.patch.9e363efd0b4e@nixpkgs.nixlore.dev>
 In-Reply-To: <204126@nixpkgs.nixlore.dev>
 References: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/a21bca63d4b031d33de0ed490a3045e7432b194a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/9e363efd0b4eb085c6a641b96d3602e2d32eb64d
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5f9c6e591c9e0a375d8586fca54d1ab2dd20400)
+(cherry picked from commit 041f282dbf953cbb207ea18939f47488b6c702a1)
 ---
- .../telepathy/haze/default.nix                | 21 ++++++-------------
- 1 file changed, 6 insertions(+), 15 deletions(-)
+ .../telepathy/gabble/default.nix                | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telepathy/haze/default.nix b/pkgs/applications/networking/instant-messengers/telepathy/haze/default.nix
-index 27df1273c083..4b8d2f6104ab 100644
---- a/pkgs/applications/networking/instant-messengers/telepathy/haze/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telepathy/haze/default.nix
-@@ -1,26 +1,17 @@
--{ lib, stdenv, fetchurl, fetchpatch, pidgin, telepathy-glib, python2, glib, dbus-glib, pkg-config, libxslt }:
-+{ lib, stdenv, fetchurl, fetchpatch, pidgin, telepathy-glib, python3, glib, dbus-glib, pkg-config, libxslt }:
+diff --git a/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix b/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
+index 3b1775a7ba8c..b3fe15fcaac6 100644
+--- a/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telepathy/gabble/default.nix
+@@ -1,5 +1,7 @@
+-{ lib, stdenv, fetchurl, pkg-config, libxslt, telepathy-glib, python2, libxml2, dbus-glib, dbus
+-, sqlite, libsoup, libnice, gnutls}:
++{ lib, stdenv, fetchurl, pkg-config, libxslt, telepathy-glib, python3, libxml2, dbus-glib, dbus
++, sqlite, libsoup, libnice, gnutls
++, fetchpatch
++}:
  
  stdenv.mkDerivation rec {
-   pname = "telepathy-haze";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchurl {
--    url = "https://telepathy.freedesktop.org/releases/telepathy-haze/telepathy-haze${version}.tar.gz";
--    sha256 = "1jgrp32p6rllj089ynbsk3n9xrvsvzmwzhf0ql05kkgj0nf08xiy";
-+    url = "https://telepathy.freedesktop.org/releases/telepathy-haze/telepathy-haze-${version}.tar.gz";
-+    hash = "sha256-cEvvpC7sIXPspLrAH/0AQBRmXyutRtyJSOVCM2TN4wo=";
+   pname = "telepathy-gabble";
+@@ -10,8 +12,15 @@ stdenv.mkDerivation rec {
+     sha256 = "174nlkqm055vrhv11gy73m20jbsggcb0ddi51c7s9m3j5ibr2p0i";
    };
  
--  buildInputs = [ glib telepathy-glib dbus-glib pidgin python2 ];
-+  buildInputs = [ glib telepathy-glib dbus-glib pidgin ];
- 
 -  nativeBuildInputs = [ pkg-config libxslt ];
--
--  patches = [
--    # Patch from Gentoo that helps telepathy-haze build with more
--    # recent versions of pidgin.
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/gentoo/gentoo/master/net-voip/telepathy-haze/files/telepathy-haze-0.8.0-pidgin-2.10.12-compat.patch";
--      sha256 = "0fa1p4n1559qd096w7ya4kvfnc1c98ykarkxzlpkwvzbczwzng3c";
--    })
--  ];
+-  buildInputs = [ libxml2 dbus-glib sqlite libsoup libnice telepathy-glib gnutls python2 ];
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/archlinux/svntogit-packages/raw/edcf78c831894000f2fbfd3e5818e363911c746a/trunk/telepathy-gabble-0.18.4-python3.patch";
++      hash = "sha256-bvcZW6gbCNogqwPDaXHTbohe7c2GAYjXeHGyBEDVsB4=";
++    })
++  ];
++
 +  nativeBuildInputs = [ pkg-config libxslt python3 ];
++  buildInputs = [ libxml2 dbus-glib sqlite libsoup libnice telepathy-glib gnutls ];
  
-   meta = {
-     description = "A Telepathy connection manager based on libpurple";
+   checkInputs = [ dbus.daemon ];
+ 
