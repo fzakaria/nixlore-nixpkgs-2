@@ -1,43 +1,68 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <alyssa.ross@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire: 0.3.60 -> 0.3.61
-Date: Fri, 02 Dec 2022 10:43:15 +0000
-Message-ID: <204081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: 0.3.60 -> 0.3.61
+Date: Fri, 02 Dec 2022 10:43:16 +0000
+Message-ID: <204081.patch.67bd0d2b2d5e@nixpkgs.nixlore.dev>
+In-Reply-To: <204081@nixpkgs.nixlore.dev>
+References: <204081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204081/commits/67bd0d2b2d5e7afe8fd8a3a54a7b4ac3961ae04b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes musl build, among other things.
-
-https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/0.3.61
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes musl build.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204081
-base-commit: b06dbde24c852b6ea18552e134defbf5a5dfddbb
+ .../libraries/pipewire/default.nix            | 24 ++-----------------
+ 1 file changed, 2 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 3f0baf2a24d0..5b6573cb4313 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -68,7 +68,7 @@ let
+ 
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.60";
++    version = "0.3.61";
+ 
+     outputs = [
+       "out"
+@@ -86,7 +86,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-HDE2QAV2jnEJCqgiGx4TVP4ceeKAqwd4P3OYw6auNAM=";
++      sha256 = "H1212aCsMENSmxhJiKF/RnpWK1bEz4HX2a1PJW6CC2U=";
+     };
+ 
+     patches = [
+@@ -102,26 +102,6 @@ let
+       ./0090-pipewire-config-template-paths.patch
+       # Place SPA data files in lib output to avoid dependency cycles
+       ./0095-spa-data-dir.patch
+-
+-      # Following are backported patches as recommended by upstream.
+-      # FIXME: remove in 0.3.61
+-      # fix tdesktop with pw-pulse
+-      (fetchpatch {
+-        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/b720da771efa950cf380101bed42d5d5ee177908.diff";
+-        hash = "sha256-p/BvatnbEJAMLQUUOECKAK7FppaNp9ei3FHjAw2spM8=";
+-      })
+-
+-      # fix a crash when quickly switching Bluetooth profiles
+-      (fetchpatch {
+-        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/bf3516ba0496b644b3944b114253f23964178897.diff";
+-        hash = "sha256-LqasplS/azCPekslJQPTd9MZkUcRqA0ks94FtwyY3GA=";
+-      })
+-
+-      # fix no sound in VMs (Pipewire on the guest)
+-      (fetchpatch {
+-        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/b46d8a8c921a8da6883610ad4b68da95bf59b59e.diff";
+-        hash = "sha256-2VHBwXbzUAGP/fG4xxoFLHSb9oXQK1BPuNv3zAV8cEg=";
+-      })
+     ];
+ 
+     nativeBuildInputs = [
