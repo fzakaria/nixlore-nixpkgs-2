@@ -1,39 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abuild: 3.9.0 -> 3.10.0
-Date: Fri, 02 Dec 2022 05:30:11 +0000
-Message-ID: <204050.patch.03f705f12b0e@nixpkgs.nixlore.dev>
-In-Reply-To: <204050@nixpkgs.nixlore.dev>
-References: <204050@nixpkgs.nixlore.dev>
+Subject: `cargo test` and `buildRustCrate` disagree on test module names
+Date: Fri, 02 Dec 2022 05:33:35 +0000
+Message-ID: <204051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204050/commits/03f705f12b0eea06f32ebc001f22d58653e445ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204051
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/abuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+There's a `module_path!` macro in Rust standard library that I think takes a value from `--crate-name` passed to `rustc` at compile time.
 
-diff --git a/pkgs/development/tools/abuild/default.nix b/pkgs/development/tools/abuild/default.nix
-index a597213b866c..c0839f622dba 100644
---- a/pkgs/development/tools/abuild/default.nix
-+++ b/pkgs/development/tools/abuild/default.nix
-@@ -14,14 +14,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abuild";
--  version = "3.9.0";
-+  version = "3.10.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.alpinelinux.org";
-     owner = "alpine";
-     repo = pname;
-     rev = version;
--    sha256 = "1zs8slaqiv8q8bim8mwfy08ymar78rqpkgqksw8y1lsjrj49fqy4";
-+    sha256 = "sha256-pCimOI3pxlpd+yqKIRq6frbaX0s9bjZZf/eaDA4fd2M=";
-   };
- 
-   buildInputs = [
+If I have a crate with integration tests, the value of this ends up being different when I invoke `cargo test` and when I use nix via `buildRustCrate`.
+
+### Steps To Reproduce
+
+I've made a repro at https://github.com/Fuuzetsu/nixpkgs-rust-integration-test-repro , please take a look. Set your preferred `nixpkgs` with `-I` or `NIX_PATH` or whatever.
+
+You can see the output in there.
+
+### Expected behavior
+I would expect the behaviour to match that of `cargo`.
+
+### Additional context
+
+I believe this is a problem with the below
+
+```bash
+build_bin_test_file() {
+    local file="$1"
+    local derived_crate_name="${file//\//_}"
+    derived_crate_name="${derived_crate_name%.rs}"
+    build_bin_test "$derived_crate_name" "$file"
+}
+```
+It's invoked as follows in `build-crate.nix`:
+
+```bash
+      find tests -maxdepth 1 \( -type f -o -type l \) -a -name '*.rs' -print0 | while IFS= read -r -d ''' file; do
+        mkdir -p target/bin
+        build_bin_test_file "$file"
+      done
+
+      # find all the subdirectories of tests/ that contain a main.rs file as
+      # that is also a test according to cargo
+      find tests/ -mindepth 1 -maxdepth 2 \( -type f -o -type l \) -a -name 'main.rs' -print0 | while IFS= read -r -d ''' file; do
+        mkdir -p target/bin
+        build_bin_test_file "$file"
+      done
+```
+
+I think the solution is to always strip the leading `tests` directory for `derived_crate_name` and then it will just work.
+
+
+### Notify maintainers
+Not sure who's in charge. @Ericson2314 ? @aanderse ?
+
+### Metadata
+Testing on nixpkgs `975b5083923b915d33dd57670e03553de1e5a3d6`, rest seems irrelevant...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/204051
