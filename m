@@ -1,17 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: fix cross-compilation on riscv
-Date: Fri, 02 Dec 2022 15:48:46 +0000
-Message-ID: <204118.c1335449896@nixpkgs.nixlore.dev>
-In-Reply-To: <204118@nixpkgs.nixlore.dev>
-References: <204118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.postgrest: 9.0.1 -> 10.1.1
+Date: Fri, 02 Dec 2022 15:49:19 +0000
+Message-ID: <204112.rc1038278666@nixpkgs.nixlore.dev>
+In-Reply-To: <204112.rc1038217341@nixpkgs.nixlore.dev>
+References: <204112@nixpkgs.nixlore.dev> <204112.rc1038217341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204118#issuecomment-1335449896
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204112#discussion_r1038278666
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This hack would unblock all packages depending on x265 as well as ffmpeg, thus I would consider it a better fix.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2313,4 +2312,15 @@ self: super: {
+>    # multiple bounds too strict
+>    co-log-polysemy = doJailbreak super.co-log-polysemy;
+>    co-log-polysemy-formatting = doJailbreak super.co-log-polysemy-formatting;
+> +
+> +  # 2022-12-02: Needs newer postgrest package
 
-Do you know if this is only needed for cross-compilation?
+Done.
