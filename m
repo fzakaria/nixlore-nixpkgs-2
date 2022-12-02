@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `openjdk17` FTBFS on WSL2 specifically
-Date: Fri, 02 Dec 2022 19:53:59 +0000
-Message-ID: <204152.c1335765061@nixpkgs.nixlore.dev>
-In-Reply-To: <204152@nixpkgs.nixlore.dev>
-References: <204152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: clean up configure script decision
+Date: Fri, 02 Dec 2022 19:59:05 +0000
+Message-ID: <204165.rc1038483093@nixpkgs.nixlore.dev>
+In-Reply-To: <204165.patch.b7d5205f1af9@nixpkgs.nixlore.dev>
+References: <204165@nixpkgs.nixlore.dev> <204165.patch.b7d5205f1af9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204152#issuecomment-1335765061
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204165#discussion_r1038483093
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The thing here is that they see WSL and automatically assume we're cross-compiling to a Windows target, which we're not. We can patch this out, or maybe we can force it to not cross-compile somehow, or maybe we can make `uname` lie.
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -85,28 +85,24 @@ let
+> [...]
+>            then "./config"
+> -        else if stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isx86_64
+> -          then "./Configure BSD-x86_64"
+> -        else if stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isx86_32
+> -          then "./Configure BSD-x86" + lib.optionalString (stdenv.hostPlatform.parsed.kernel.execFormat.name == "elf") "-elf"
+>          else if stdenv.hostPlatform.isBSD
+> -          then "./Configure BSD-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
+> +          then if stdenv.hostPlatform.isx86_64 then"./Configure BSD-x86_64"
+
+```suggestion
+          then if stdenv.hostPlatform.isx86_64 then "./Configure BSD-x86_64"
+```
