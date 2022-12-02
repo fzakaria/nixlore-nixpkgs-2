@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aacgain: 1.9.0 -> 2.0.0
-Date: Fri, 02 Dec 2022 23:21:32 +0000
-Message-ID: <203130.rc1038620577@nixpkgs.nixlore.dev>
-In-Reply-To: <203130.rc1038511261@nixpkgs.nixlore.dev>
-References: <203130@nixpkgs.nixlore.dev> <203130.rc1038511261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: add dlltool, dllwrap, windmc, and windres
+Date: Fri, 02 Dec 2022 23:29:00 +0000
+Message-ID: <203550.merged.1670023740@nixpkgs.nixlore.dev>
+In-Reply-To: <203550@nixpkgs.nixlore.dev>
+References: <203550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203130#discussion_r1038620577
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203550
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/aacgain/default.nix b/pkgs/applications/audio/aacgain/default.nix
-> @@ -1,68 +1,36 @@
-> [...]
-> -    sha256 = "07hl432vsscqg01b6wr99qmsj4gbx0i02x4k565432y6zpfmaxm0";
-> +  version = "2.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "dgilman";
-> +    repo = pname;
-> +    rev = version;
-> +    fetchSubmodules = true;
-
-Than I would suggest to at least symlink our versions to receive patches and updates.
+Merged into staging as 1d0b9702fccd3cad33384c73f5dc8a37608c54e1.
