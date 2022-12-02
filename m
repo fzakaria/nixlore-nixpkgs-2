@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_16/19]_terraform-providers.spotinst:_1.87.0_=E2=86=92_1.?= =?utf-8?q?87.1?=
-Date: Fri, 02 Dec 2022 03:48:38 +0000
-Message-ID: <204042.patch.5b74423a735f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_17/19]_terraform-providers.ucloud:_1.32.5_=E2=86=92_1.33?= =?utf-8?q?.0?=
+Date: Fri, 02 Dec 2022 03:48:39 +0000
+Message-ID: <204042.patch.d1bd6e82c204@nixpkgs.nixlore.dev>
 In-Reply-To: <204042@nixpkgs.nixlore.dev>
 References: <204042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204042/commits/5b74423a735f9621455762fb813a0489fa1dd0ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204042/commits/d1bd6e82c20465eb21e50b46016fbdbe4c803229
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 556dfa9c8dc5..59b08a479140 100644
+index 59b08a479140..8eca44259be7 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1050,13 +1050,13 @@
-     "vendorHash": "sha256-NO1r/EWLgH1Gogru+qPeZ4sW7FuDENxzNnpLSKstnE8="
+@@ -1159,11 +1159,11 @@
+     "vendorHash": null
    },
-   "spotinst": {
--    "hash": "sha256-9i8mHWn9+ey0tHPXOjZyNixcrdgAl2Y8sJq/q4WlZzo=",
-+    "hash": "sha256-yzFbSTSxvnTu3v6A3DRTh5Le79dHaYFcqBu2xZ9pSXM=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.87.0",
-+    "rev": "v1.87.1",
+   "ucloud": {
+-    "hash": "sha256-x3+OuRzZdS429v0JNyZkM3v1etUgURSyi9qkt7RhqlI=",
++    "hash": "sha256-x1YQYan1W2AVg/L6BP8HfORpR2neoljZkQP3tDBM+MI=",
+     "homepage": "https://registry.terraform.io/providers/ucloud/ucloud",
+     "owner": "ucloud",
+     "repo": "terraform-provider-ucloud",
+-    "rev": "v1.32.5",
++    "rev": "v1.33.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-INJLhHiMs/bk3Y8/shtQaW10bUnuhCXdTa8wCNZf0+U="
-+    "vendorHash": "sha256-dMqXpKHnIjJEq84Bxoio+jxQMwQ2Yt41/grU6LRSo/A="
+     "vendorHash": null
    },
-   "stackpath": {
-     "hash": "sha256-nTR9HgSmuNCt7wxE4qqIH2+HA2igzqVx0lLRx6FoKrE=",
