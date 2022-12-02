@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-auditable: 0.5.4 -> 0.5.5
-Date: Fri, 02 Dec 2022 22:15:10 +0000
-Message-ID: <204048.merged.1670019310@nixpkgs.nixlore.dev>
-In-Reply-To: <204048@nixpkgs.nixlore.dev>
-References: <204048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjxl: 0.6.1 -> 0.7.0
+Date: Fri, 02 Dec 2022 22:16:38 +0000
+Message-ID: <203977.c1335917855@nixpkgs.nixlore.dev>
+In-Reply-To: <203977@nixpkgs.nixlore.dev>
+References: <203977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204048
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203977#issuecomment-1335917855
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daca655b8633401d6fd865af1c21d8c078fd00a7.
+(~`nixpkgs-review` shows no new failures~ this branch successfully builds `gimp`, `vips`, `imagemagick` and `imlib2Full` on nixos x86_64 & aarch64-linux though)
