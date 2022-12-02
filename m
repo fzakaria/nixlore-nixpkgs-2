@@ -1,15 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nix-serve-ng
-Date: Sun, 27 Nov 2022 15:44:31 +0000
-Message-ID: <190161.closed.1669563871@nixpkgs.nixlore.dev>
-In-Reply-To: <190161@nixpkgs.nixlore.dev>
-References: <190161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squeezelite: add gpio support
+Date: Fri, 02 Dec 2022 14:16:47 +0000
+Message-ID: <190378.c1335298085@nixpkgs.nixlore.dev>
+In-Reply-To: <190378@nixpkgs.nixlore.dev>
+References: <190378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190161
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190378#issuecomment-1335298085
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 190378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- squeezelite
+- squeezelite-pulse
+
+Result of `nixpkgs-review pr 190378` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- squeezelite
+- squeezelite-pulse
