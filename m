@@ -1,15 +1,15 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] headscale: 0.16.4 -> 0.17.0
-Date: Fri, 02 Dec 2022 23:40:19 +0000
-Message-ID: <204191.closed.1670024419@nixpkgs.nixlore.dev>
-In-Reply-To: <204191@nixpkgs.nixlore.dev>
-References: <204191@nixpkgs.nixlore.dev>
+Subject: Re: tmux term info isn't defined on mac, so default tmux package has unexpected behavior
+Date: Fri, 02 Dec 2022 23:41:57 +0000
+Message-ID: <204144.c1335963127@nixpkgs.nixlore.dev>
+In-Reply-To: <204144@nixpkgs.nixlore.dev>
+References: <204144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204191
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204144#issuecomment-1335963127
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thats only a problem with tools linking against a very old ncurses but macos is using that. Just point ``TERMINFO_DIRS`` to the ncurses terminfo dir by nixpkgs. Unfortunately we cannot solve this on a package level. We could compile tmux on macos with the older term.
