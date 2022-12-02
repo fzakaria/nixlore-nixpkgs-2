@@ -1,27 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: Add context to the "option does not exist" error
-Date: Fri, 02 Dec 2022 13:19:53 +0000
-Message-ID: <204086.rc1038136315@nixpkgs.nixlore.dev>
-In-Reply-To: <204086.patch.6110a6009fc7@nixpkgs.nixlore.dev>
-References: <204086@nixpkgs.nixlore.dev> <204086.patch.6110a6009fc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-vaapi-driver: 0.0.7 > unstable-2022-12-01
+Date: Fri, 02 Dec 2022 13:22:18 +0000
+Message-ID: <204104.c1335230999@nixpkgs.nixlore.dev>
+In-Reply-To: <204104@nixpkgs.nixlore.dev>
+References: <204104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204086#discussion_r1038136315
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204104#issuecomment-1335230999
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -284,7 +284,18 @@ rec {
-> [...]
->              firstDef = head merged.unmatchedDefns;
-> -            baseMsg = "The option `${showOption (prefix ++ firstDef.prefix)}' does not exist. Definition values:${showDefs [ firstDef ]}";
-> +            baseMsg =
-> +              let
-> +                optText = showOption (prefix ++ firstDef.prefix);
-> +                defText =
-> +                  builtins.addErrorContext
-> +                    "while evaluating the error message for definitions for `${optText}', which is an option that does not exist"
-
-What does this add? The `optText` is already in the final error message.
+This should also be backported to `22.11`, since crashes can happen if the `nvidia_x11_beta` driver is used.
