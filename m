@@ -1,44 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] moodle: 4.0.4 -> 4.0.5
-Date: Fri, 02 Dec 2022 15:17:52 +0000
-Message-ID: <204126.patch.4f697385d476@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] Merge pull request #203156 from NixOS/backport-203091-to-release-22.11
+Date: Fri, 02 Dec 2022 15:17:53 +0000
+Message-ID: <204126.patch.19778f6689b0@nixpkgs.nixlore.dev>
 In-Reply-To: <204126@nixpkgs.nixlore.dev>
 References: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/4f697385d476c6158b678e0450b3d381c1ab6d3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/19778f6689b02a450db2b5f9f789c772291b7c36
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-45149, CVE-2022-45150 and CVE-2022-45151.
-
-https://moodledev.io/general/releases/4.0/4.0.5
-(cherry picked from commit ee382fe49f25e3913483769bd05ea54dbd8b4a40)
----
- pkgs/servers/web-apps/moodle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
-index 8dbf9a385a8a..efaf274c0947 100644
---- a/pkgs/servers/web-apps/moodle/default.nix
-+++ b/pkgs/servers/web-apps/moodle/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, writeText, plugins ? [ ] }:
- 
- let
--  version = "4.0.4";
-+  version = "4.0.5";
- 
-   versionParts = lib.take 2 (lib.splitVersion version);
-   # 4.2 -> 402, 3.11 -> 311
-@@ -15,7 +15,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://download.moodle.org/stable${stableVersion}/${pname}-${version}.tgz";
--    sha256 = "sha256-mwfUTMjNj9BKqIFezaekUtR9lwAMmsHaAUt6rkqfW8k=";
-+    sha256 = "sha256-m4LyAg/C/ZV3nBD4gNFNjwI6glg7ZAH2nSGg0mU2DsI=";
-   };
- 
-   phpConfig = writeText "config.php" ''
+[nixlore: commit 19778f6689b02a450db2b5f9f789c772291b7c36 is a merge and has no patch of its own.]
