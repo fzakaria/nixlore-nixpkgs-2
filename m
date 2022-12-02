@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkcord4: init at 0.0.6
-Date: Fri, 02 Dec 2022 19:19:38 +0000
-Message-ID: <200179.c1335704667@nixpkgs.nixlore.dev>
-In-Reply-To: <200179@nixpkgs.nixlore.dev>
-References: <200179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.63.1 -> 0.64.1
+Date: Fri, 02 Dec 2022 19:20:04 +0000
+Message-ID: <200240.merged.1670008804@nixpkgs.nixlore.dev>
+In-Reply-To: <200240@nixpkgs.nixlore.dev>
+References: <200240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200179#issuecomment-1335704667
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But the build cannot be parallelized. That's a limitation of cgo: https://github.com/diamondburned/gtkcord4/issues/78
+Merged into staging as a5a833468f8cb1e59fef715b7760b486430a18ce.
