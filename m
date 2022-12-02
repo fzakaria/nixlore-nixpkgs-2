@@ -1,27 +1,22 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.26.2 -> 0.26.5
-Date: Fri, 02 Dec 2022 13:24:39 +0000
-Message-ID: <194543.rc1038140301@nixpkgs.nixlore.dev>
-In-Reply-To: <194543.rc1035661587@nixpkgs.nixlore.dev>
-References: <194543@nixpkgs.nixlore.dev> <194543.rc1035661587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/swap: fix creation on BTRFS and refactor assertions
+Date: Fri, 02 Dec 2022 21:23:06 +0000
+Message-ID: <194343.c1335857028@nixpkgs.nixlore.dev>
+In-Reply-To: <194343@nixpkgs.nixlore.dev>
+References: <194343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194543#discussion_r1038140301
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194343#issuecomment-1335857028
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-> @@ -28,14 +28,14 @@
-> [...]
->    format = "other";
->  
->    src = fetchFromGitHub {
->      owner = "kovidgoyal";
->      repo = "kitty";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-IqXRkKzOfqWolH/534nmM2R/69olhFOk6wbbF4ifRd0=";
-> +    rev = "refs/tags/v${version}";
+@RaitoBezarius
+> It seems like it's in a good shape, anything left over before merging? Maybe having a backward compat release note in 23.05 ?
 
-https://github.com/NixOS/nixpkgs/commit/7f5915b04801f383a3504a011601e2fb09dfedf8
+The related code would only be triggered when the swapfile size is different than the size specified in the config.
+- If user uses BTRFS, the service fails on master, but succeeds after this PR.
+- If user uses non-COW filesystems like EXT4, the service succeeds on master, and still succeeds after this PR, just with an extra `chattr`, whose result is ignored.
+
+I consider this a fix rather than a breaking change.
