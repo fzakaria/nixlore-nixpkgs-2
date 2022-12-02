@@ -1,27 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mesa 22.3.1
-Date: Fri, 02 Dec 2022 15:52:53 +0000
-Message-ID: <204125.rc1038282296@nixpkgs.nixlore.dev>
-In-Reply-To: <204125.rc1038255383@nixpkgs.nixlore.dev>
-References: <204125@nixpkgs.nixlore.dev> <204125.rc1038255383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] wireguard: non-invasive fix for permanent disconnects on unstable network (e.g. laptops) from dyndns endpoints
+Date: Fri, 02 Dec 2022 15:55:16 +0000
+Message-ID: <204134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#discussion_r1038282296
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204134
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -37,9 +41,15 @@ with lib;
-> [...]
-> +  version = "22.3.0";
->    branch  = versions.major version;
->  
-> +  rust-bindgen' = rust-bindgen.override {
-> +    rust-bindgen-unwrapped = rust-bindgen.unwrapped.override {
-> +      clang = llvmPackages.clang;
-> +    };
-> +  };
+Bot-based backport to `release-22.11`, triggered by a label in #140890.
 
-Unfortunately the proper solution here is probably to version bindgen (if not rust), as different packages will want a different LLVM in the closure.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204134
+base-commit: 4e5a989550f68a82a9429deeab0414ab598e0994
