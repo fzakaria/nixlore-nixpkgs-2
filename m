@@ -1,15 +1,17 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 107.0.5304.122 -> 108.0.5359.72
-Date: Fri, 02 Dec 2022 15:01:13 +0000
-Message-ID: <204093.c1335376305@nixpkgs.nixlore.dev>
-In-Reply-To: <204093@nixpkgs.nixlore.dev>
-References: <204093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: fix cross-compilation on riscv
+Date: Fri, 02 Dec 2022 15:04:45 +0000
+Message-ID: <204118.c1335382735@nixpkgs.nixlore.dev>
+In-Reply-To: <204118@nixpkgs.nixlore.dev>
+References: <204118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204093#issuecomment-1335376305
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204118#issuecomment-1335382735
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Yeah, I hit enter and got myself a cup of coffee... guess I missed the first two lines of the output. Next time I'll save the output and grep for warning instead :)
+> `x265` is broken due to its building system poorly detecting the target platform. I do have a hack fixing its compilation on riscv: [NickCao@50afa39](https://github.com/NickCao/nixpkgs/commit/50afa39483307c321eb3778a7bdd169e78e736b2)
+
+Do you prefer to have this hack instead in nixpkgs? ffmpeg is blocking quite a few of other packages.
