@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pymc: 4.3.0 -> 4.4.0
-Date: Fri, 02 Dec 2022 09:45:56 +0000
-Message-ID: <203959.merged.1669974356@nixpkgs.nixlore.dev>
-In-Reply-To: <203959@nixpkgs.nixlore.dev>
-References: <203959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 1.61 -> 1.62
+Date: Fri, 02 Dec 2022 09:53:52 +0000
+Message-ID: <204024.r1202243259@nixpkgs.nixlore.dev>
+In-Reply-To: <204024@nixpkgs.nixlore.dev>
+References: <204024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203959
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204024#pullrequestreview-1202243259
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18400b0f66b092eeeb63f38f0e3a1c00a2002376.
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
