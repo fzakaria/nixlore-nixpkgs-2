@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] babashka: 1.0.166 -> 1.0.167
-Date: Fri, 02 Dec 2022 04:43:35 +0000
-Message-ID: <204045.patch.6242ca0d36de@nixpkgs.nixlore.dev>
-In-Reply-To: <204045@nixpkgs.nixlore.dev>
-References: <204045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: fix build on darwin
+Date: Fri, 02 Dec 2022 04:49:38 +0000
+Message-ID: <204003.rc1037783690@nixpkgs.nixlore.dev>
+In-Reply-To: <204003.patch.7363bec14af0@nixpkgs.nixlore.dev>
+References: <204003@nixpkgs.nixlore.dev> <204003.patch.7363bec14af0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204045/commits/6242ca0d36deda3d36326df6c68dc516ea9fe453
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204003#discussion_r1037783690
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/babashka.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+> @@ -92,6 +92,10 @@ stdenv.mkDerivation rec {
+>      patchShebangs scripts/meson_post_install.py scripts/test.sh
+>    '';
+>  
+> +  preConfigure = ''
+> +    export GETTEXT_DIR="${gettext}/lib"
 
-diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
-index c44628401a80..3cc287c50352 100644
---- a/pkgs/development/interpreters/clojure/babashka.nix
-+++ b/pkgs/development/interpreters/clojure/babashka.nix
-@@ -2,11 +2,11 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "babashka";
--  version = "1.0.166";
-+  version = "1.0.167";
- 
-   src = fetchurl {
-     url = "https://github.com/babashka/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
--    sha256 = "sha256-MrUs6pXu/+QodQl7eatXwmMMsgarxMy2q4o51cxugBA=";
-+    sha256 = "sha256-tqhl2d0HZJNVP3EX2y5YiOmCgJsXegUUO91+f9MxQyU=";
-   };
- 
-   executable = "bb";
+Looking at https://github.com/danigm/gettext-rs/blob/61938b9f5f1d3bdc31f9839f53fabe5ccf136a78/gettext-sys/build.rs#L89-L115, this will produce incorrect directories.
+
+Possibly it works by accident?
