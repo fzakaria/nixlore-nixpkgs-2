@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 1.6.0 -> 1.6.1
-Date: Fri, 02 Dec 2022 12:34:31 +0000
-Message-ID: <203918.c1335169110@nixpkgs.nixlore.dev>
-In-Reply-To: <203918@nixpkgs.nixlore.dev>
-References: <203918@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_coq:_8.16.0_=E2=86=92_8.16.1?=
+Date: Fri, 02 Dec 2022 12:37:58 +0000
+Message-ID: <203797.c1335171951@nixpkgs.nixlore.dev>
+In-Reply-To: <203797@nixpkgs.nixlore.dev>
+References: <203797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203918#issuecomment-1335169110
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203797#issuecomment-1335171951
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the help. I tried, but not working.
+I’ve just fixed `VST` (which had a similar issue) and tested that all libraries in `coqPackages` do build.
