@@ -1,27 +1,56 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
-Date: Fri, 02 Dec 2022 21:23:23 +0000
-Message-ID: <172237.rc1038553603@nixpkgs.nixlore.dev>
-In-Reply-To: <172237.rc882123493@nixpkgs.nixlore.dev>
-References: <172237@nixpkgs.nixlore.dev> <172237.rc882123493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mold: wrap with ld-wrapper
+Date: Fri, 02 Dec 2022 21:34:51 +0000
+Message-ID: <172452.c1335864863@nixpkgs.nixlore.dev>
+In-Reply-To: <172452@nixpkgs.nixlore.dev>
+References: <172452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r1038553603
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172452#issuecomment-1335864863
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +          ${pkgs.jq}/bin/jq '
-> +            .toplevel = $toplevel |
-> +            .init = $init
-> +            ' \
-> +            --sort-keys \
-> +            --arg toplevel "$out" \
-> +            --arg init "$out/init" \
+@RaitoBezarius I've poked at using wrapBintools for this for a proof of concept for work. One big issue with it is that it's less than helpful on macOS without some patching. Further, it's hard to test since changing the original file will be a world rebuild. We should possibly introduce a new parameter to it or use a postInstall hook or something to work around this issue.
 
-[`bbada7c` (#172237)](https://github.com/NixOS/nixpkgs/pull/172237/commits/bbada7cb097e2986e2233b295f2dacae82b44350)
+```nix
+{ mold
+, stdenv
+, libcCross
+, callPackage
+, darwin
+}:
+let wrapBintoolsWith2 =
+  { bintools
+  , libc ? if stdenv.targetPlatform != stdenv.hostPlatform then libcCross else stdenv.cc.libc
+  , ...
+  } @ extraArgs:
+  callPackage ./pkgs/build-support/bintools-wrapper2 (
+    let self = {
+      nativeTools = stdenv.targetPlatform == stdenv.hostPlatform && stdenv.cc.nativeTools or false;
+      nativeLibc = stdenv.targetPlatform == stdenv.hostPlatform && stdenv.cc.nativeLibc or false;
+      nativePrefix = stdenv.cc.nativePrefix or "";
+
+      noLibc = (self.libc == null);
+
+      inherit bintools libc;
+      inherit (darwin) postLinkSignHook signingUtils;
+    } // extraArgs; in self
+  );
+in
+wrapBintoolsWith2 {
+  bintools = mold;
+}
+```
+
+I've patched binutils-wrapper2/default.nix like so:
+
+```
+      # added ld.mold ld64.mold
+      for variant in ld.gold ld.bfd ld.lld ld.mold ld64.mold; do
+        local underlying=$ldPath/${targetPrefix}$variant
+        [[ -e "$underlying" ]] || continue
+        wrap ${targetPrefix}$variant ${./ld-wrapper.sh} $underlying
+      done
+```
