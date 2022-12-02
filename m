@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alyssa Ross" <alyssa.ross@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] pkgsMusl.cdrkit: fix build
-Date: Fri, 02 Dec 2022 23:11:26 +0000
-Message-ID: <204195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.cdrkit: fix build
+Date: Fri, 02 Dec 2022 23:11:27 +0000
+Message-ID: <204195.patch.2c25878d0a4d@nixpkgs.nixlore.dev>
+In-Reply-To: <204195@nixpkgs.nixlore.dev>
+References: <204195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204195/commits/2c25878d0a4d677d6b9ec0bbb275158ab4d923b0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #204084.
+These are the same tricks that Alpine uses.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 697d46e631fcb0e72bd06255dd91eaa5b671d27e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204195
-base-commit: 5d7d1d5f742e6bb57dd2e3d7b433fb4010c7af22
+ pkgs/tools/cd-dvd/cdrkit/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/cd-dvd/cdrkit/default.nix b/pkgs/tools/cd-dvd/cdrkit/default.nix
+index e28d4f8b9c7e..6f9c7a656d1b 100644
+--- a/pkgs/tools/cd-dvd/cdrkit/default.nix
++++ b/pkgs/tools/cd-dvd/cdrkit/default.nix
+@@ -13,10 +13,16 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libcap zlib bzip2 perl ];
+ 
+   hardeningDisable = [ "format" ];
++  NIX_CFLAGS_COMPILE = lib.optional stdenv.hostPlatform.isMusl "-D__THROW=";
+ 
+   # efi-boot-patch extracted from http://arm.koji.fedoraproject.org/koji/rpminfo?rpmID=174244
+   patches = [ ./include-path.patch ./cdrkit-1.1.9-efi-boot.patch ./cdrkit-1.1.11-fno-common.patch ];
+ 
++  preConfigure = lib.optionalString stdenv.hostPlatform.isMusl ''
++    substituteInPlace include/xconfig.h.in \
++        --replace "#define HAVE_RCMD 1" "#undef HAVE_RCMD"
++  '';
++
+   postInstall = ''
+     # file name compatibility with the old cdrecord (growisofs wants this name)
+     ln -s $out/bin/genisoimage $out/bin/mkisofs
