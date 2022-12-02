@@ -1,57 +1,28 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] citrix_workspace: 22.07.0 -> 22.12.0
-Date: Fri, 02 Dec 2022 14:44:00 +0000
-Message-ID: <204115.patch.095a038877da@nixpkgs.nixlore.dev>
-In-Reply-To: <204115@nixpkgs.nixlore.dev>
-References: <204115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.postgrest: 9.0.1 -> 10.1.1
+Date: Fri, 02 Dec 2022 14:46:08 +0000
+Message-ID: <204112.rc1038215047@nixpkgs.nixlore.dev>
+In-Reply-To: <204112.patch.70b7557578ae@nixpkgs.nixlore.dev>
+References: <204112@nixpkgs.nixlore.dev> <204112.patch.70b7557578ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204115/commits/095a038877dabfa8cf1ef9f63142e712af9207a0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204112#discussion_r1038215047
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 215ff79ae891c33638d0fc6996733713ec4ba5cb)
----
- .../networking/remote/citrix-workspace/sources.nix    | 11 +++++++++++
- pkgs/top-level/all-packages.nix                       |  3 ++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2313,4 +2312,15 @@ self: super: {
+>    # multiple bounds too strict
+>    co-log-polysemy = doJailbreak super.co-log-polysemy;
+>    co-log-polysemy-formatting = doJailbreak super.co-log-polysemy-formatting;
+> +
+> +  # 2022-12-02: Needs newer postgrest package
+> +  postgrest = dontCheck (doJailbreak (overrideCabal (drv: rec {
 
-diff --git a/pkgs/applications/networking/remote/citrix-workspace/sources.nix b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-index 3950ce6be367..c84f157ba5e8 100644
---- a/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-+++ b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-@@ -100,6 +100,17 @@ let
-       x86suffix = "14";
-       homepage  = "https://www.citrix.com/downloads/workspace-app/legacy-workspace-app-for-linux/workspace-app-for-linux-latest-OLD1.html";
-     };
-+
-+    "22.12.0" = {
-+      major     = "22";
-+      minor     = "12";
-+      patch     = "0";
-+      x64hash   = "3ec5a3d5526a6bac17bb977b173542f5bdd535a53baa6dca80c83a0d61229d74";
-+      x86hash   = "b73f90fe51bbb7391c188a394ea614b67f128ed0d9481bd7824cbcadc0338dae";
-+      x64suffix = "12";
-+      x86suffix = "12";
-+      homepage  = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
-+    };
-   };
- 
-   # Retain attribute-names for abandoned versions of Citrix workspace to
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5c1aa5ec025c..d18c5b5ad917 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5351,8 +5351,9 @@ with pkgs;
-     citrix_workspace_21_12_0
-     citrix_workspace_22_05_0
-     citrix_workspace_22_07_0
-+    citrix_workspace_22_12_0
-   ;
--  citrix_workspace = citrix_workspace_22_07_0;
-+  citrix_workspace = citrix_workspace_22_12_0;
- 
-   cmigemo = callPackage ../tools/text/cmigemo { };
- 
+This ensures the build can't be broken by hackage revisions.
+
+```suggestion
+  postgrest = dontCheck (doJailbreak (overrideSrc (drv: rec {
+```
