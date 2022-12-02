@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orthorobot: repair and cleanup
-Date: Fri, 02 Dec 2022 07:38:10 +0000
-Message-ID: <203954.c1334862031@nixpkgs.nixlore.dev>
-In-Reply-To: <203954@nixpkgs.nixlore.dev>
-References: <203954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcsfuse: 0.41.8 -> 0.41.9
+Date: Fri, 02 Dec 2022 07:38:26 +0000
+Message-ID: <204025.r1202078017@nixpkgs.nixlore.dev>
+In-Reply-To: <204025@nixpkgs.nixlore.dev>
+References: <204025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203954#issuecomment-1334862031
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204025#pullrequestreview-1202078017
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see. I read it the wrong way around. We are zipping up the source files and install that.
+Approved.
+
+Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>
