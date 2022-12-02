@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] igraph: 0.10.2 -> 0.10.3
-Date: Fri, 02 Dec 2022 23:33:16 +0000
-Message-ID: <204198.patch.d57ec2ef092b@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python310Packages.igraph: 0.10.2 -> 0.10.3
+Date: Fri, 02 Dec 2022 23:33:17 +0000
+Message-ID: <204198.patch.a462421d5088@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/d57ec2ef092bd5e3dade2923a03a5fa12c2a7a3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/a462421d5088b8c5e3039cd7248b4bffd9b1791a
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/igraph/python-igraph/releases/tag/0.10.3
 ---
- pkgs/development/libraries/igraph/default.nix | 4 ++--
+ pkgs/development/python-modules/igraph/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
-index 4220922567db..9aea9e545395 100644
---- a/pkgs/development/libraries/igraph/default.nix
-+++ b/pkgs/development/libraries/igraph/default.nix
-@@ -26,13 +26,13 @@ assert (blas.isILP64 == lapack.isILP64 &&
+diff --git a/pkgs/development/python-modules/igraph/default.nix b/pkgs/development/python-modules/igraph/default.nix
+index cc995746f297..109e67fd5b1b 100644
+--- a/pkgs/development/python-modules/igraph/default.nix
++++ b/pkgs/development/python-modules/igraph/default.nix
+@@ -10,7 +10,7 @@
  
- stdenv.mkDerivation rec {
+ buildPythonPackage rec {
    pname = "igraph";
 -  version = "0.10.2";
 +  version = "0.10.3";
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.7";
+ 
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
      owner = "igraph";
-     repo = pname;
+     repo = "python-igraph";
      rev = version;
--    hash = "sha256-6zX9hyz/8H7r+wzpVwz8jDMfd3nqit3pT+wlP0C40Rg=";
-+    hash = "sha256-+U8bo68Q6XX3p2sZiIChjidcRwA10gv9eWccRt4MoYM=";
+-    hash = "sha256-ro2EkJQxW8aHejAvkaXI9mJC5XgFt31akhzFDAPZ4ow=";
++    hash = "sha256-j7c1CtZ796EYMsS11kd8YED7pPolskgT+611uvePTsA=";
    };
  
    postPatch = ''
