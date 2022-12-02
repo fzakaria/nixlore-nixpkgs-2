@@ -1,17 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] kodi: addon updates
-Date: Fri, 02 Dec 2022 09:09:33 +0000
-Message-ID: <201836.r1202182615@nixpkgs.nixlore.dev>
-In-Reply-To: <201836@nixpkgs.nixlore.dev>
-References: <201836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
+Date: Fri, 02 Dec 2022 09:55:19 +0000
+Message-ID: <201859.c1335006706@nixpkgs.nixlore.dev>
+In-Reply-To: <201859@nixpkgs.nixlore.dev>
+References: <201859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201836#pullrequestreview-1202182615
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1335006706
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that `vfs-sftp` and the `jellyfin` addons work as expected with my setup. Thanks a lot for taking care of the updates!
-
-Funny thing, the jellyfin addon reports version `0.7.8+py3` instead of `0.7.9` because of a mishap upstream. It was fixed in version `0.7.10`
+Migrated the remaining Vim plugins that still used `python2`: https://github.com/NixOS/nixpkgs/pull/204075
