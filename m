@@ -1,15 +1,40 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] Merge pull request #203255 from NixOS/backport-201611-to-release-22.11
-Date: Fri, 02 Dec 2022 15:18:20 +0000
-Message-ID: <204126.patch.89612a901f23@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] linux: 4.14.299 -> 4.14.300
+Date: Fri, 02 Dec 2022 15:18:21 +0000
+Message-ID: <204126.patch.679083324e01@nixpkgs.nixlore.dev>
 In-Reply-To: <204126@nixpkgs.nixlore.dev>
 References: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/89612a901f23d57f4eb8a1bf865b7b9dfb960a0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/679083324e010322ff6701425ace11d3a47ca484
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 89612a901f23d57f4eb8a1bf865b7b9dfb960a0f is a merge and has no patch of its own.]
+(cherry picked from commit 2d7d63b45279e0b3e3b980ec6922bc1fc4b53abc)
+---
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 7c2fc0ee9fdf..676302eb1e05 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.14.299";
++  version = "4.14.300";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0p5ic2mrb9vl3qkzvqxhia3kygjv8xa6s1kqkwgd6b4rmq1kc8r6";
++    sha256 = "047vmh09icm45g7mnmdvyj9cam7747bcpah1s7n9dm5i2j2f906y";
+   };
+ } // (args.argsOverride or {}))
