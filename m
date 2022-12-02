@@ -1,107 +1,201 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] git-sizer: move to git-and-tools
-Date: Fri, 02 Dec 2022 02:32:25 +0000
-Message-ID: <204038.patch.18df6097bd2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] git-town: move to git-and-tools
+Date: Fri, 02 Dec 2022 02:32:26 +0000
+Message-ID: <204038.patch.16aa4709eb3a@nixpkgs.nixlore.dev>
 In-Reply-To: <204038@nixpkgs.nixlore.dev>
 References: <204038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204038/commits/18df6097bd2f7ef59f71fd5e92f68f116ca4e9bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204038/commits/16aa4709eb3a5463f5f1e7033e66bf0c67accb63
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/git-sizer/default.nix       | 30 +++++++++++++++++++
- .../version-management/git-sizer/default.nix  | 30 -------------------
+ .../git-and-tools/git-town/default.nix        | 77 +++++++++++++++++++
+ pkgs/tools/misc/git-town/default.nix          | 77 -------------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 31 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/applications/version-management/git-and-tools/git-sizer/default.nix
- delete mode 100644 pkgs/applications/version-management/git-sizer/default.nix
+ 3 files changed, 78 insertions(+), 78 deletions(-)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-town/default.nix
+ delete mode 100644 pkgs/tools/misc/git-town/default.nix
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-sizer/default.nix b/pkgs/applications/version-management/git-and-tools/git-sizer/default.nix
+diff --git a/pkgs/applications/version-management/git-and-tools/git-town/default.nix b/pkgs/applications/version-management/git-and-tools/git-town/default.nix
 new file mode 100644
-index 000000000000..ed7239b80cb3
+index 000000000000..abca61358d99
 --- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/git-sizer/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildGoModule, fetchFromGitHub, testers, git-sizer }:
++++ b/pkgs/applications/version-management/git-and-tools/git-town/default.nix
+@@ -0,0 +1,77 @@
++{ lib, buildGoModule, fetchFromGitHub, fetchpatch, installShellFiles, git, testers, git-town, makeWrapper }:
 +
 +buildGoModule rec {
-+  pname = "git-sizer";
-+  version = "1.5.0";
++  pname = "git-town";
++  version = "7.8.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "github";
-+    repo = pname;
++    owner = "git-town";
++    repo = "git-town";
 +    rev = "v${version}";
-+    sha256 = "sha256-On7QBTzKfnuuzwMQ8m1odxGqfIKL+EDg5V05Kxuhmqw=";
++    sha256 = "sha256-g9ooMIMN8DN2FcWYkDC1hICCleQYdHf30PYMCit/NMI=";
 +  };
 +
-+  vendorSha256 = "sha256-oRlsD99XiI/0ZWibjyRcycmGab+vMbXrV5hIdIyUDYg=";
++  patches = [
++    # Fix "go vet" when building using Go 1.18.
++    (fetchpatch {
++      name = "fix-go-vet-in-go-1.18.patch";
++      url = "https://github.com/git-town/git-town/commit/23eb0aca7b28c6a0afc21db553aa0e35d35891aa.patch";
++      sha256 = "sha256-EyfhKVrQxRJNrYqaZI04dJogaXs1J+bbOIu7p8g2Clc=";
++    })
++  ];
 +
-+  ldflags = [ "-s" "-w" "-X main.BuildVersion=${version}" ];
++  vendorSha256 = null;
 +
-+  doCheck = false;
++  nativeBuildInputs = [ installShellFiles makeWrapper ];
 +
-+  passthru.tests.vesion = testers.testVersion {
-+    package = git-sizer;
++  buildInputs = [ git ];
++
++  ldflags =
++    let
++      modulePath = "github.com/git-town/git-town/v${lib.versions.major version}"; in
++    [
++      "-s"
++      "-w"
++      "-X ${modulePath}/src/cmd.version=v${version}"
++      "-X ${modulePath}/src/cmd.buildDate=nix"
++    ];
++
++  checkInputs = [ git ];
++  preCheck =
++    let
++      skippedTests = [
++        "TestGodog"
++        "TestRunner_CreateChildFeatureBranch"
++        "TestShellRunner_RunStringWith_Dir"
++        "TestMockingShell_MockCommand"
++        "TestShellRunner_RunStringWith_Input"
++      ];
++    in
++    ''
++      HOME=$(mktemp -d)
++      # Disable tests requiring local operations
++      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
++    '';
++
++  postInstall = ''
++    installShellCompletion --cmd git-town \
++      --bash <($out/bin/git-town completion bash) \
++      --fish <($out/bin/git-town completion fish) \
++      --zsh <($out/bin/git-town completion zsh)
++
++    wrapProgram $out/bin/git-town --prefix PATH : ${lib.makeBinPath [ git ]}
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = git-town;
++    command = "git-town version";
++    version = "v${version}";
 +  };
 +
 +  meta = with lib; {
-+    description = "Compute various size metrics for a Git repository";
-+    homepage = "https://github.com/github/git-sizer";
++    description = "Generic, high-level git support for git-flow workflows";
++    homepage = "https://www.git-town.com/";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ matthewbauer ];
++    maintainers = with maintainers; [ allonsy blaggacao ];
 +  };
 +}
-diff --git a/pkgs/applications/version-management/git-sizer/default.nix b/pkgs/applications/version-management/git-sizer/default.nix
+diff --git a/pkgs/tools/misc/git-town/default.nix b/pkgs/tools/misc/git-town/default.nix
 deleted file mode 100644
-index ed7239b80cb3..000000000000
---- a/pkgs/applications/version-management/git-sizer/default.nix
+index abca61358d99..000000000000
+--- a/pkgs/tools/misc/git-town/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub, testers, git-sizer }:
+@@ -1,77 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub, fetchpatch, installShellFiles, git, testers, git-town, makeWrapper }:
 -
 -buildGoModule rec {
--  pname = "git-sizer";
--  version = "1.5.0";
+-  pname = "git-town";
+-  version = "7.8.0";
 -
 -  src = fetchFromGitHub {
--    owner = "github";
--    repo = pname;
+-    owner = "git-town";
+-    repo = "git-town";
 -    rev = "v${version}";
--    sha256 = "sha256-On7QBTzKfnuuzwMQ8m1odxGqfIKL+EDg5V05Kxuhmqw=";
+-    sha256 = "sha256-g9ooMIMN8DN2FcWYkDC1hICCleQYdHf30PYMCit/NMI=";
 -  };
 -
--  vendorSha256 = "sha256-oRlsD99XiI/0ZWibjyRcycmGab+vMbXrV5hIdIyUDYg=";
+-  patches = [
+-    # Fix "go vet" when building using Go 1.18.
+-    (fetchpatch {
+-      name = "fix-go-vet-in-go-1.18.patch";
+-      url = "https://github.com/git-town/git-town/commit/23eb0aca7b28c6a0afc21db553aa0e35d35891aa.patch";
+-      sha256 = "sha256-EyfhKVrQxRJNrYqaZI04dJogaXs1J+bbOIu7p8g2Clc=";
+-    })
+-  ];
 -
--  ldflags = [ "-s" "-w" "-X main.BuildVersion=${version}" ];
+-  vendorSha256 = null;
 -
--  doCheck = false;
+-  nativeBuildInputs = [ installShellFiles makeWrapper ];
 -
--  passthru.tests.vesion = testers.testVersion {
--    package = git-sizer;
+-  buildInputs = [ git ];
+-
+-  ldflags =
+-    let
+-      modulePath = "github.com/git-town/git-town/v${lib.versions.major version}"; in
+-    [
+-      "-s"
+-      "-w"
+-      "-X ${modulePath}/src/cmd.version=v${version}"
+-      "-X ${modulePath}/src/cmd.buildDate=nix"
+-    ];
+-
+-  checkInputs = [ git ];
+-  preCheck =
+-    let
+-      skippedTests = [
+-        "TestGodog"
+-        "TestRunner_CreateChildFeatureBranch"
+-        "TestShellRunner_RunStringWith_Dir"
+-        "TestMockingShell_MockCommand"
+-        "TestShellRunner_RunStringWith_Input"
+-      ];
+-    in
+-    ''
+-      HOME=$(mktemp -d)
+-      # Disable tests requiring local operations
+-      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
+-    '';
+-
+-  postInstall = ''
+-    installShellCompletion --cmd git-town \
+-      --bash <($out/bin/git-town completion bash) \
+-      --fish <($out/bin/git-town completion fish) \
+-      --zsh <($out/bin/git-town completion zsh)
+-
+-    wrapProgram $out/bin/git-town --prefix PATH : ${lib.makeBinPath [ git ]}
+-  '';
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = git-town;
+-    command = "git-town version";
+-    version = "v${version}";
 -  };
 -
 -  meta = with lib; {
--    description = "Compute various size metrics for a Git repository";
--    homepage = "https://github.com/github/git-sizer";
+-    description = "Generic, high-level git support for git-flow workflows";
+-    homepage = "https://www.git-town.com/";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ matthewbauer ];
+-    maintainers = with maintainers; [ allonsy blaggacao ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5268a5548611..cd40d36ef530 100644
+index cd40d36ef530..90d483ef8da5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1771,7 +1771,7 @@ with pkgs;
+@@ -1792,7 +1792,7 @@ with pkgs;
+ 
+   git-test = callPackage ../applications/version-management/git-and-tools/git-test { };
+ 
+-  git-town = callPackage ../tools/misc/git-town { };
++  git-town = callPackage ../applications/version-management/git-and-tools/git-town { };
+ 
+   git-trim = callPackage ../applications/version-management/git-and-tools/git-trim {
      openssl = openssl_1_1;
-   };
- 
--  git-sizer = callPackage ../applications/version-management/git-sizer { };
-+  git-sizer = callPackage ../applications/version-management/git-and-tools/git-sizer { };
- 
-   git-standup = callPackage ../applications/version-management/git-and-tools/git-standup { };
- 
