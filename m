@@ -1,106 +1,41 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fox: 1.7.9 -> 1.7.81
-Date: Fri, 02 Dec 2022 16:41:19 +0000
-Message-ID: <204142.patch.22f749ebacd6@nixpkgs.nixlore.dev>
-In-Reply-To: <204142@nixpkgs.nixlore.dev>
-References: <204142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] topiary: init at unstable-2022-12-02
+Date: Fri, 02 Dec 2022 16:42:11 +0000
+Message-ID: <204143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204142/commits/22f749ebacd6f0b5af7c2078a5e8feb49ffab41e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204143
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fox/clang.patch | 13 -------------
- pkgs/development/libraries/fox/default.nix | 18 +++++++++---------
- pkgs/top-level/all-packages.nix            |  1 -
- 3 files changed, 9 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/development/libraries/fox/clang.patch
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/fox/clang.patch b/pkgs/development/libraries/fox/clang.patch
-deleted file mode 100644
-index 0ca2ebf0d8da..000000000000
---- a/pkgs/development/libraries/fox/clang.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/FXReactor.cpp b/src/FXReactor.cpp
--index 1ecdb45..9058a30 100644
----- a/src/FXReactor.cpp
--+++ b/src/FXReactor.cpp
--@@ -452,7 +452,7 @@ FXint FXReactor::processActiveHandles(FXTime block,FXuint flags){
--     }
-- 
--   // Normal case
---  if(0<=hand){
--+  if(0==hand){
-- 
--     // Any handles active?
--     if(0<nhand){
-diff --git a/pkgs/development/libraries/fox/default.nix b/pkgs/development/libraries/fox/default.nix
-index 2eda944048ab..49526b99c53b 100644
---- a/pkgs/development/libraries/fox/default.nix
-+++ b/pkgs/development/libraries/fox/default.nix
-@@ -1,30 +1,31 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch
- , libpng
- , libjpeg
- , libtiff
- , zlib
- , bzip2
-+, libGL
-+, libGLU
- , libXcursor
- , libXext
- , libXrandr
- , libXft
--, CoreServices ? null
-+, CoreServices
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "fox";
--  version = "1.7.9";
-+  version = "1.7.81";
- 
-   src = fetchurl {
--    url = "ftp://ftp.fox-toolkit.org/pub/${pname}-${version}.tar.gz";
--    sha256 = "1jb9368xsin3ppdf6979n5s7in3s9klbxqbwcp0z8misjixl7nzg";
-+    url = "http://fox-toolkit.org/ftp/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-bu+IEqNkv9OAf96dPYre3CP759pjalVIbYyc3QSQW2w=";
-   };
- 
--  patches = [ ./clang.patch ];
--
--  buildInputs = [ libpng libjpeg libtiff zlib bzip2 libXcursor libXext libXrandr libXft ]
-+  buildInputs = [ libpng libjpeg libtiff zlib bzip2 libGL libGLU libXcursor libXext libXrandr libXft ]
-     ++ lib.optional stdenv.isDarwin CoreServices;
- 
-   doCheck = true;
-@@ -42,9 +43,8 @@ stdenv.mkDerivation rec {
-       Current aims are to make FOX completely platform independent, and thus programs written against the FOX library will be only a compile away from running on a variety of platforms.
-     '';
-     homepage = "http://fox-toolkit.org";
--    license = licenses.lgpl3;
-+    license = licenses.lgpl3Plus;
-     maintainers = [];
--    broken = stdenv.isDarwin && stdenv.isAarch64;
-     platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 612613a9e0b3..d79ace2fa922 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7161,7 +7161,6 @@ with pkgs;
-   fortune = callPackage ../tools/misc/fortune { };
- 
-   fox = callPackage ../development/libraries/fox {
--    libpng = libpng12;
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
- 
+https://github.com/tweag/topiary
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204143
+base-commit: 00ea450a513ed34e199321c644771f444b2e63fd
