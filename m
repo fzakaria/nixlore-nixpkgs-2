@@ -1,82 +1,70 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python310Packages.pylibjpeg-libjpeg: init at 1.3.3
-Date: Fri, 02 Dec 2022 23:33:25 +0000
-Message-ID: <204198.patch.a12fd9257712@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python310Packages.dcmstack: 0.8 -> 0.9; unbreak
+Date: Fri, 02 Dec 2022 23:33:26 +0000
+Message-ID: <204198.patch.94ce6278f994@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/a12fd9257712d19ddcc2dd5cf7b7aebd8e0e13dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/94ce6278f9947e81ba1e918abba2be1121fe1448
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pylibjpeg-libjpeg/default.nix             | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix
+ .../python-modules/dcmstack/default.nix       | 28 +++++++++----------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix b/pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix
-new file mode 100644
-index 000000000000..245cb35aba84
---- /dev/null
-+++ b/pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
+diff --git a/pkgs/development/python-modules/dcmstack/default.nix b/pkgs/development/python-modules/dcmstack/default.nix
+index ee554a6e2bd7..45b7fa0f5599 100644
+--- a/pkgs/development/python-modules/dcmstack/default.nix
++++ b/pkgs/development/python-modules/dcmstack/default.nix
+@@ -1,34 +1,32 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pythonAtLeast
+-, nose
 +, pythonOlder
 +, pytestCheckHook
-+, cython
-+, numpy
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pylibjpeg-libjpeg";
-+  version = "1.3.3";
+ , nibabel
+ , pydicom
++, pylibjpeg-libjpeg
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dcmstack";
+-  version = "0.8";
+-
+-  disabled = pythonAtLeast "3.8";
+-  # https://github.com/moloney/dcmstack/issues/67
++  version = "0.9";
 +  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "pydicom";
-+    repo = pname;
-+    rev = "refs/tags/v.${version}";
-+    hash = "sha256-fv3zX+P2DWMdxPKsvSPhPCV8cDX3tAMO/h5coMHBHN8=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [ cython];
-+
-+  propagatedBuildInputs = [ numpy ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+  doCheck = false;  # tests try to import 'libjpeg.data', which errors
-+
-+  pythonImportsCheck = [
-+    "libjpeg"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A JPEG, JPEG-LS and JPEG XT plugin for pylibjpeg";
-+    homepage = "https://github.com/pydicom/pylibjpeg-libjpeg";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ bcdarwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 982236532ca8..97d9073bda11 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8199,6 +8199,8 @@ self: super: with self; {
-     inherit (pkgs) libusb1;
+ 
+   src = fetchFromGitHub {
+     owner = "moloney";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1n24pp3rqz7ss1z6276fxynnppraxadbl3b9p8ijrcqnpzbzih7p";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-GVzih9H2m2ZGSuZMRuaDG78b95PI3j0WQw5M3l4KNCs=";
    };
  
-+  pylibjpeg-libjpeg = callPackage ../development/python-modules/pylibjpeg-libjpeg { };
-+
-   pyliblo = callPackage ../development/python-modules/pyliblo { };
+-  propagatedBuildInputs = [ nibabel pydicom ];
++  propagatedBuildInputs = [
++    nibabel
++    pydicom
++    pylibjpeg-libjpeg
++  ];
  
-   pylibmc = callPackage ../development/python-modules/pylibmc { };
+-  checkInputs = [ nose ];
+-  checkPhase = ''
+-    runHook preCheck
+-    nosetests
+-    runHook postCheck
+-  '';
++  checkInputs = [ pytestCheckHook ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/moloney/dcmstack";
