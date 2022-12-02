@@ -1,39 +1,77 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Producer Matt" <58014742+ProducerMatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] linuxPackages.nvidia_x11_production: 525.78.01 -> 525.85.05
-Date: Fri, 02 Dec 2022 23:32:09 +0000
-Message-ID: <204198.patch.1557cc41603d@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] rsbkb: init at 1.1
+Date: Fri, 02 Dec 2022 23:32:10 +0000
+Message-ID: <204198.patch.e3fb7c3314da@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/1557cc41603d550e934016a54af0ebcb62a741fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/e3fb7c3314dacd9927b889daed5deed31e61ca98
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Plus Anderson's suggestions
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index f1f15c6eecca..02111abb4d04 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -25,11 +25,11 @@ rec {
-   stable = if stdenv.hostPlatform.system == "i686-linux" then legacy_390 else latest;
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+---
+ pkgs/tools/text/rsbkb/default.nix | 35 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/text/rsbkb/default.nix
+
+diff --git a/pkgs/tools/text/rsbkb/default.nix b/pkgs/tools/text/rsbkb/default.nix
+new file mode 100644
+index 000000000000..19ec2bcf7b14
+--- /dev/null
++++ b/pkgs/tools/text/rsbkb/default.nix
+@@ -0,0 +1,35 @@
++{ lib,
++  fetchFromGitHub,
++  rustPlatform,
++  enableAppletSymlinks ? true,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rsbkb";
++  version = "1.1";
++
++  src = fetchFromGitHub {
++    owner = "trou";
++    repo = "rsbkb";
++    rev = "release-${version}";
++    hash = "sha256-SqjeH0eOo+upSfPWh2IW75p1VHMqmzAbCchDrXhvMxs=";
++  };
++  cargoSha256 = "N3Xlw2JzTjqWLiVNCZaomsWQl330kGVlwdz4Gf05TGU=";
++
++  # Setup symlinks for all the utilities,
++  # busybox style
++  postInstall = lib.optionalString enableAppletSymlinks
++    ''
++    cd $out/bin || exit 1
++    path="$(realpath --canonicalize-missing ./rsbkb)"
++    for i in $(./rsbkb list) ; do ln -s $path $i ; done
++    '';
++
++  meta = with lib; {
++    description = "Command line tools to encode/decode things";
++    homepage = "https://github.com/trou/rsbkb";
++    changelog = "https://github.com/trou/rsbkb/releases/tag/release-${version}";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ ProducerMatt ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc604ffd5989..1c0d8541029d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5475,6 +5475,8 @@ with pkgs;
  
-   production = generic {
--    version = "525.78.01";
--    sha256_64bit = "sha256-Q9pC0r9pvDfqnHwPoC9S2w3MSDwnL1LtrK2JpctJWpM=";
--    openSha256 = "sha256-fxpyXVl735ZJ3NnK7jN95gPstu7YopYH/K7UK0iAC7k=";
--    settingsSha256 = "sha256-1d3Cn+7Gm1ORQxmTKr18GFmYHVb8t050XVLler1dCtw=";
--    persistencedSha256 = "sha256-t6dViuvA2fw28w4kh4koIoxh9pQ8f7KI1PIUFJcGlYA=";
-+    version = "525.85.05";
-+    sha256_64bit = "sha256-6mO0JTQDsiS7cxOol3qSDf6dID1mHdX2/CZYWnAXkUA=";
-+    openSha256 = "sha256-iI41eex/pQhWdQwk9qc9AlnVYcO0HRA9ISoqNdVKN7g=";
-+    settingsSha256 = "sha256-ck6ra8y8nn5kA3L9/VcRR2W2RaWvfVbgBiOh2dRJr/8=";
-+    persistencedSha256 = "sha256-dt/Tqxp7ZfnbLel9BavjWDoEdLJvdJRwFjTFOBYYKLI=";
-   };
+   rsbep = callPackage ../tools/backup/rsbep { };
  
-   latest = selectHighestVersion production (generic {
++  rsbkb = callPackage ../tools/text/rsbkb { };
++
+   rsyslog = callPackage ../tools/system/rsyslog {
+     withHadoop = false; # Currently Broken
+     withKsi = false; # Currently Broken
