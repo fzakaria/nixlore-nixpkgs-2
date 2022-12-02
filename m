@@ -1,35 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers: fix broken meta
-Date: Fri, 02 Dec 2022 02:04:21 +0000
-Message-ID: <204035.patch.fb06fa772303@nixpkgs.nixlore.dev>
-In-Reply-To: <204035@nixpkgs.nixlore.dev>
-References: <204035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python{27,310}Packages.ciso8601: remove unittest2, break on Python 2
+Date: Fri, 02 Dec 2022 02:05:11 +0000
+Message-ID: <203984.c1334671662@nixpkgs.nixlore.dev>
+In-Reply-To: <203984@nixpkgs.nixlore.dev>
+References: <203984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204035/commits/fb06fa772303a0f098cdd0ee5e71b8de0f3bc092
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203984#issuecomment-1334671662
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> This involves temporarily breaking `ciso8601` on Python 2.7 unless the next version is released. I believe this is an acceptable trade-off for this package, given the desire in nixpkgs to stop special casing for Python 2.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index d83a4becf876..393cdb65c4de 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -76,9 +76,9 @@ let
-   # These are the providers that don't fall in line with the default model
-   special-providers =
-     {
--      netlify = automated-providers.netlify.overrideAttrs (_: { meta.broken = stdenv.isDarwin; });
--      pass = automated-providers.pass.overrideAttrs (_: { meta.broken = stdenv.isDarwin; });
--      tencentcloud = automated-providers.tencentcloud.overrideAttrs (_: { meta.broken = stdenv.isDarwin; });
-+      netlify = automated-providers.netlify.overrideAttrs (o: { meta = o.meta // { broken = stdenv.isDarwin; }; });
-+      pass = automated-providers.pass.overrideAttrs (o: { meta = o.meta // { broken = stdenv.isDarwin; }; });
-+      tencentcloud = automated-providers.tencentcloud.overrideAttrs (o: { meta = o.meta // { broken = stdenv.isDarwin; }; });
-       # github api seems to be broken, doesn't just fail to recognize the license, it's ignored entirely.
-       checkly = automated-providers.checkly.override { spdx = "MIT"; };
-       gitlab = automated-providers.gitlab.override { mkProviderFetcher = fetchFromGitLab; owner = "gitlab-org"; };
+Thats fine, we didn't care in the past month for similar cases much.
