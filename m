@@ -1,31 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] erlangR25: 25.2 -> 25.2.1
-Date: Fri, 02 Dec 2022 23:32:28 +0000
-Message-ID: <204198.patch.90fb934fec1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] klaus: 2.0.1 -> 2.0.2
+Date: Fri, 02 Dec 2022 23:32:29 +0000
+Message-ID: <204198.patch.a8480b03a314@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/90fb934fec1bde7c9ce998f12f89bd83f8e825ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/a8480b03a3148ca79ad89b03ed30ae583453a02c
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/erlang/R25.nix | 4 ++--
+ pkgs/development/python-modules/klaus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/R25.nix b/pkgs/development/interpreters/erlang/R25.nix
-index 0f2dff14fcef..d6dc77c3da69 100644
---- a/pkgs/development/interpreters/erlang/R25.nix
-+++ b/pkgs/development/interpreters/erlang/R25.nix
-@@ -1,6 +1,6 @@
- { mkDerivation }:
+diff --git a/pkgs/development/python-modules/klaus/default.nix b/pkgs/development/python-modules/klaus/default.nix
+index ef5a5a7832e0..e20c83265471 100644
+--- a/pkgs/development/python-modules/klaus/default.nix
++++ b/pkgs/development/python-modules/klaus/default.nix
+@@ -2,13 +2,13 @@
  
- mkDerivation {
--  version = "25.2";
--  sha256 = "zZ6i0NIftTcjzB5J51Q16GmVPlc5gPnGfo6EoBT2HY0=";
-+  version = "25.2.1";
-+  sha256 = "xJ3fadveOFZ0TeHhjl3VnAtWyFTOVUIoFubXofvrsT0=";
- }
+ buildPythonPackage rec {
+   pname = "klaus";
+-  version = "2.0.1";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jonashaag";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-a0MbKjDqPSMakjmGS5gfaDaPegQpK4QA+ZdG7skd9QU=";
++    sha256 = "sha256-kQcza2beyekJhRT9RwSdMIkeyapcUDtjgkapK3rocvg=";
+   };
+ 
+   prePatch = ''
