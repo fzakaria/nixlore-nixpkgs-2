@@ -1,17 +1,15 @@
-From: "jooooscha" <jooooscha@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gollum: add options for user and group of gollum process
-Date: Fri, 02 Dec 2022 12:10:26 +0000
-Message-ID: <203621.c1335146827@nixpkgs.nixlore.dev>
-In-Reply-To: <203621@nixpkgs.nixlore.dev>
-References: <203621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: 0.2.33 -> 0.2.34
+Date: Fri, 02 Dec 2022 12:26:09 +0000
+Message-ID: <204049.merged.1669983969@nixpkgs.nixlore.dev>
+In-Reply-To: <204049@nixpkgs.nixlore.dev>
+References: <204049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203621#issuecomment-1335146827
-X-GitHub-Login: jooooscha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204049
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The option for the user is named gollum, but as far as I know, the `name` options overrides this. Therefore, If I set this to my actual linux user account, no extra account would be added. But I could also just rename the `gollum` account, If, for example, I wanted the extra account but with a different name.
-
-Maybe we should make this clearer by not using `gollum`, but I don't see a logical error here.
+Merged into master as 6826c76ba61771ae30652c46d98b993e5d508140.
