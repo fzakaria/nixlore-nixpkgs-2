@@ -1,17 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_coq:_8.16.0_=E2=86=92_8.16.1?=
-Date: Fri, 02 Dec 2022 20:34:02 +0000
-Message-ID: <203797.r1203048315@nixpkgs.nixlore.dev>
-In-Reply-To: <203797@nixpkgs.nixlore.dev>
-References: <203797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pw-viz: init at 0.1.0
+Date: Fri, 02 Dec 2022 20:35:35 +0000
+Message-ID: <203715.merged.1670013335@nixpkgs.nixlore.dev>
+In-Reply-To: <203715@nixpkgs.nixlore.dev>
+References: <203715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203797#pullrequestreview-1203048315
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203715
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jwiegley <jwiegley@users.noreply.github.com>
+Merged into master as 925613c8c49c942ce6ac0fcccf5a7eedb981d34a.
