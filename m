@@ -1,41 +1,65 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "Jonathan Reeve" <jon.reeve@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ammonite: add support for Scala 3.2
-Date: Fri, 02 Dec 2022 16:34:07 +0000
-Message-ID: <204141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ammonite: 2.5.3 -> 2.5.5 and ammonite for Scala 3.2
+Date: Fri, 02 Dec 2022 16:34:08 +0000
+Message-ID: <204141.patch.a55c06c17dc2@nixpkgs.nixlore.dev>
+In-Reply-To: <204141@nixpkgs.nixlore.dev>
+References: <204141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204141/commits/a55c06c17dc2e1588236c5c76d025d44bc849aaf
 X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This just updates Ammonite from 2.5.3 to 2.5.5, and adds the capability to use Scala 3 (formerly "dotty") by providing a version which has Scala 3.2.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204141
-base-commit: 260de5901e5bb56563528794bda6ff10ddddb80a
+ pkgs/development/tools/ammonite/default.nix | 10 +++++++---
+ pkgs/top-level/all-packages.nix             |  5 +++--
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
+index 7d9dbe6f393d..b85593ec4696 100644
+--- a/pkgs/development/tools/ammonite/default.nix
++++ b/pkgs/development/tools/ammonite/default.nix
+@@ -9,7 +9,7 @@ let
+   common = { scalaVersion, sha256 }:
+     stdenv.mkDerivation rec {
+       pname = "ammonite";
+-      version = "2.5.3";
++      version = "2.5.5";
+ 
+       src = fetchurl {
+         url =
+@@ -84,10 +84,14 @@ let
+ in {
+   ammonite_2_12 = common {
+     scalaVersion = "2.12";
+-    sha256 = "sha256-Iov55ohFjcGhur5UEng7aAZJPVua1H/JaKKW6OKS6Zg=";
++    sha256 = "sha256-vW/YhOcS259DT1UFKluiFEHG2MT8PpEGKpWzkvXIvng=";
+   };
+   ammonite_2_13 = common {
+     scalaVersion = "2.13";
+-    sha256 = "sha256-dzUhKUQDHrYZ4WyCk4z4CTxb6vK05qfApR/WPOwhA5s=";
++    sha256 = "sha256-hPIdlsweeq6901XylEMdztvVvEiN+8FNC6H/CTmqtA4=";
++  };
++  ammonite_3_2 = common {
++    scalaVersion = "3.2";
++    sha256 = "sha256-j29K0HNgmAzZ7f4uk2xZGtpXNGJcOFSsS2V/XRFQRic=";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86067e061c06..2349dcb0a419 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2456,8 +2456,9 @@ with pkgs;
+ 
+   inherit (callPackages ../development/tools/ammonite {})
+     ammonite_2_12
+-    ammonite_2_13;
+-  ammonite = if scala == scala_2_12 then ammonite_2_12 else ammonite_2_13;
++    ammonite_2_13
++    ammonite_3_2;
++  ammonite = if scala == scala_2_13 then ammonite_2_13 else ammonite_3_2;
+ 
+   amp = callPackage ../applications/editors/amp {};
+ 
