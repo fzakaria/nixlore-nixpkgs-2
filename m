@@ -1,15 +1,15 @@
-From: "MasterMind2k" <MasterMind2k@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vivaldi does not enable "Hardware acceleration" and WebGL.
-Date: Fri, 02 Dec 2022 23:04:09 +0000
-Message-ID: <204109.c1335944357@nixpkgs.nixlore.dev>
-In-Reply-To: <204109@nixpkgs.nixlore.dev>
-References: <204109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: Restore libxcrypt CFLAGS and LIBS in configureFlags
+Date: Fri, 02 Dec 2022 23:04:45 +0000
+Message-ID: <204180.merged.1670022285@nixpkgs.nixlore.dev>
+In-Reply-To: <204180@nixpkgs.nixlore.dev>
+References: <204180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204109#issuecomment-1335944357
-X-GitHub-Login: MasterMind2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204180
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue is present in NixOS 22.11.
+Merged into staging as 2d7e0f330ae5b8da03033453b34a8aa437e5dc5b.
