@@ -1,44 +1,83 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/modules: Add context to the "option does not exist" error
-Date: Fri, 02 Dec 2022 11:07:25 +0000
-Message-ID: <204086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/modules: Add context to the "option does not exist" error
+Date: Fri, 02 Dec 2022 11:07:26 +0000
+Message-ID: <204086.patch.6110a6009fc7@nixpkgs.nixlore.dev>
+In-Reply-To: <204086@nixpkgs.nixlore.dev>
+References: <204086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204086/commits/6110a6009fc77348e9c47e0801a9b884dc76c730
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Add trace items that provide context for a failed definition that can not be caught within the Nix language.
+Add trace items that provide context for a failed definition that
+can not be caught within the Nix language.
 
 This also adds a test for the `tryEval` behavior of `showDefs`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204086
-base-commit: 08918f71d0942753e3442a9bff9c6fd487623611
+ lib/modules.nix                           | 13 ++++++++++++-
+ lib/tests/modules.sh                      |  3 +++
+ lib/tests/modules/define-enable-abort.nix |  3 +++
+ lib/tests/modules/define-enable-throw.nix |  3 +++
+ 4 files changed, 21 insertions(+), 1 deletion(-)
+ create mode 100644 lib/tests/modules/define-enable-abort.nix
+ create mode 100644 lib/tests/modules/define-enable-throw.nix
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 204a2cc1ac12..23e531de5c3a 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -284,7 +284,18 @@ rec {
+         if config._module.check && config._module.freeformType == null && merged.unmatchedDefns != [] then
+           let
+             firstDef = head merged.unmatchedDefns;
+-            baseMsg = "The option `${showOption (prefix ++ firstDef.prefix)}' does not exist. Definition values:${showDefs [ firstDef ]}";
++            baseMsg =
++              let
++                optText = showOption (prefix ++ firstDef.prefix);
++                defText =
++                  builtins.addErrorContext
++                    "while evaluating the error message for definitions for `${optText}', which is an option that does not exist"
++                    (builtins.addErrorContext
++                      "while evaluating a definition from `${firstDef.file}'"
++                      ( showDefs [ firstDef ])
++                    );
++              in
++                "The option `${optText}' does not exist. Definition values:${defText}";
+           in
+             if attrNames options == [ "_module" ]
+               then
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 6d2eb24db55c..75b316c97212 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -64,6 +64,9 @@ checkConfigOutput '^"one two"$' config.result ./shorthand-meta.nix
+ # Check boolean option.
+ checkConfigOutput '^false$' config.enable ./declare-enable.nix
+ checkConfigError 'The option .* does not exist. Definition values:\n\s*- In .*: true' config.enable ./define-enable.nix
++checkConfigError 'The option .* does not exist. Definition values:\n\s*- In .*' config.enable ./define-enable-throw.nix
++checkConfigError 'while evaluating a definition from `.*/define-enable-abort.nix' config.enable ./define-enable-abort.nix
++checkConfigError 'while evaluating the error message for definitions for .enable., which is an option that does not exist' config.enable ./define-enable-abort.nix
+ 
+ checkConfigOutput '^1$' config.bare-submodule.nested ./declare-bare-submodule.nix ./declare-bare-submodule-nested-option.nix
+ checkConfigOutput '^2$' config.bare-submodule.deep ./declare-bare-submodule.nix ./declare-bare-submodule-deep-option.nix
+diff --git a/lib/tests/modules/define-enable-abort.nix b/lib/tests/modules/define-enable-abort.nix
+new file mode 100644
+index 000000000000..85b58a567cad
+--- /dev/null
++++ b/lib/tests/modules/define-enable-abort.nix
+@@ -0,0 +1,3 @@
++{
++  config.enable = abort "oops";
++}
+diff --git a/lib/tests/modules/define-enable-throw.nix b/lib/tests/modules/define-enable-throw.nix
+new file mode 100644
+index 000000000000..16a59b781dc5
+--- /dev/null
++++ b/lib/tests/modules/define-enable-throw.nix
+@@ -0,0 +1,3 @@
++{
++  config.enable = throw "oops";
++}
