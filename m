@@ -1,67 +1,55 @@
-From: "figsoda" <figsoda@pm.me>
+From: "michaelglass" <michaelglass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topiary: init at unstable-2022-12-02
-Date: Fri, 02 Dec 2022 16:42:12 +0000
-Message-ID: <204143.patch.7c01788915c6@nixpkgs.nixlore.dev>
-In-Reply-To: <204143@nixpkgs.nixlore.dev>
-References: <204143@nixpkgs.nixlore.dev>
+Subject: tmux term info isn't defined on mac, so default tmux package has unexpected behavior
+Date: Fri, 02 Dec 2022 16:55:27 +0000
+Message-ID: <204144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204143/commits/7c01788915c61b7d82b1816733bab736a135c30f
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204144
+X-GitHub-Login: michaelglass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/topiary/default.nix            | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/tools/misc/topiary/default.nix
+### Describe the bug
+tmux 3.3 changes the default TERM to `tmux-256color`, which is invalid out of the box for Mac OS.  See [this note](https://github.com/tmux/tmux/issues/3218).
 
-diff --git a/pkgs/development/tools/misc/topiary/default.nix b/pkgs/development/tools/misc/topiary/default.nix
-new file mode 100644
-index 000000000000..9a9529bfb5b4
---- /dev/null
-+++ b/pkgs/development/tools/misc/topiary/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, rustPlatform, fetchFromGitHub }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "topiary";
-+  version = "unstable-2022-12-02";
-+
-+  src = fetchFromGitHub {
-+    owner = "tweag";
-+    repo = pname;
-+    rev = "ae861a30097bd6297f553eb0ea2597f86f16d156";
-+    sha256 = "sha256-WVrl+LxWSbHkbFGbkUhmw4Klwg6CzfnLAz8F0mF0kb8=";
-+  };
-+
-+  cargoSha256 = "sha256-qoCOcYp1NYz/YhIBP6AkCCudVLpqhztRehc2xZoYp9A=";
-+
-+  postInstall = ''
-+    install -Dm444 languages/* -t $out/share/languages
-+  '';
-+
-+  TOPIARY_LANGUAGE_DIR = "${placeholder "out"}/share/languages";
-+
-+  meta = with lib; {
-+    description = "A uniform formatter for simple languages, as part of the Tree-sitter ecosystem";
-+    homepage = "https://github.com/tweag/topiary";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86067e061c06..a7f52b806c80 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12246,6 +12246,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AppKit Cocoa Foundation;
-   };
- 
-+  topiary = callPackage ../development/tools/misc/topiary { };
-+
-   todo = callPackage ../tools/misc/todo { };
- 
-   tor = callPackage ../tools/security/tor { };
+### Steps To Reproduce
+1. install tmux from OS X and run tmux
+2. from tmux, run vi
+
+### Expected behavior
+vi launches cleanly (this impacts a lot of terminal-things but vi is an obvious example)
+
+### Screenshots / actual behavior
+https://user-images.githubusercontent.com/60136/205343896-4923f676-fab0-491d-ba8a-6de871da91a9.png
+
+### Additional context
+Sure there are many solutions. I see two:
+- making the tmux-256color term info dependency of mac tmux
+- homebrew approaches this by [compiling tmux with a legacy TERM](https://github.com/Homebrew/homebrew-core/blob/master/Formula/tmux.rb#L64)
+
+### Notify maintainers
+@tobias-hammerschmidt @fpletz @SuperSandro2000 @rapenne-s
+(you are all heroes thank u!)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+  ~ ❯ nix-shell -p nix-info --run "nix-info -m"                                                                                                                                      3m 4s
+these 2 paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
+  /nix/store/88v4kjvgwl71byfpvd0baviiq7l5appc-DarwinTools-1
+  /nix/store/q5llpphnydm43r60h1rajw7wdjcb7z7i-nix-info
+copying path '/nix/store/88v4kjvgwl71byfpvd0baviiq7l5appc-DarwinTools-1' from 'https://cache.nixos.org'...
+copying path '/nix/store/q5llpphnydm43r60h1rajw7wdjcb7z7i-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.2.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(michaelglass): `"darwin, nixpkgs-22.11, unstable"`
+ - channels(root): `""`
+ - nixpkgs: `/Users/michaelglass/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/204144
