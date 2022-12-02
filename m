@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-consul-exporter: 0.8.0 -> 0.9.0
-Date: Fri, 02 Dec 2022 05:52:32 +0000
-Message-ID: <204055.patch.f5300868248d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prometheus-consul-exporter: add changelog to meta
+Date: Fri, 02 Dec 2022 05:52:33 +0000
+Message-ID: <204055.patch.a45c3e9b51fa@nixpkgs.nixlore.dev>
 In-Reply-To: <204055@nixpkgs.nixlore.dev>
 References: <204055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204055/commits/f5300868248d6cbc8a65223f94db71297ce60266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204055/commits/a45c3e9b51fa39fa29246b076fa8654adb42a4ab
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/consul-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../monitoring/prometheus/consul-exporter.nix   | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/servers/monitoring/prometheus/consul-exporter.nix b/pkgs/servers/monitoring/prometheus/consul-exporter.nix
-index b9475c97c1a6..ac51ed203d67 100644
+index ac51ed203d67..cab01f1eb75f 100644
 --- a/pkgs/servers/monitoring/prometheus/consul-exporter.nix
 +++ b/pkgs/servers/monitoring/prometheus/consul-exporter.nix
-@@ -2,16 +2,16 @@
+@@ -1,4 +1,7 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
  
  buildGoModule rec {
    pname = "consul_exporter";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
+@@ -7,17 +10,21 @@ buildGoModule rec {
    src = fetchFromGitHub {
      owner = "prometheus";
      repo = "consul_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-5odAKMWK2tDZ3a+bIVIdPgzxrW64hF8nNqItGO7sODI=";
-+    sha256 = "sha256-Y3H4lFRoOLs8BBWUqfQOl9ny7HoRGqKIiq/ONcnzMW0=";
+-    rev = "v${version}";
+-    sha256 = "sha256-Y3H4lFRoOLs8BBWUqfQOl9ny7HoRGqKIiq/ONcnzMW0=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Y3H4lFRoOLs8BBWUqfQOl9ny7HoRGqKIiq/ONcnzMW0=";
    };
  
--  vendorSha256 = "sha256-vbaiHeQRo9hsHa/10f4202xLe9mduELRJMCDFuyKlW0=";
-+  vendorSha256 = "sha256-V3IWhVm47Uwgk3Mcu4JcYYGAdCrHDhkXYXCTXQr1BDE=";
+-  vendorSha256 = "sha256-V3IWhVm47Uwgk3Mcu4JcYYGAdCrHDhkXYXCTXQr1BDE=";
++  vendorHash = "sha256-V3IWhVm47Uwgk3Mcu4JcYYGAdCrHDhkXYXCTXQr1BDE=";
  
-   ldflags = [ "-s" "-w" ];
+-  ldflags = [ "-s" "-w" ];
++  ldflags = [
++    "-s"
++    "-w"
++  ];
  
+   meta = with lib; {
+     description = "Prometheus exporter for Consul metrics";
+     homepage = "https://github.com/prometheus/consul_exporter";
++    changelog = "https://github.com/prometheus/consul_exporter/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ hectorj ];
+     platforms = platforms.unix;
