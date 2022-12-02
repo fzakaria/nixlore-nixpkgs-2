@@ -1,27 +1,27 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-static-sites-client: init at 1.0.021731
-Date: Fri, 02 Dec 2022 20:35:38 +0000
-Message-ID: <204145.rc1038511999@nixpkgs.nixlore.dev>
-In-Reply-To: <204145.rc1038474953@nixpkgs.nixlore.dev>
-References: <204145@nixpkgs.nixlore.dev> <204145.rc1038474953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: add darwin support
+Date: Fri, 02 Dec 2022 20:41:02 +0000
+Message-ID: <204166.c1335823593@nixpkgs.nixlore.dev>
+In-Reply-To: <204166@nixpkgs.nixlore.dev>
+References: <204166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204145#discussion_r1038511999
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204166#issuecomment-1335823593
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/azure-static-sites-client/default.nix b/pkgs/development/tools/azure-static-sites-client/default.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +    "x86_64-darwin" = fetchBinary "macOS";
-> +  };
-> +  isOldVersion = lib.versionOlder flavor.buildId "1.0.021611";
-> +in
-> +stdenv.mkDerivation rec {
-> +  name = "${pname}-${versionFlavor}-${version}";
-> +  pname = "StaticSitesClient";
-> +  version = flavor.buildId;
+It looks like pmbootstrap tests really require sudo, otherwise:
 
-Done.
+```
+RuntimeError: Can't find sudo or doas required to run pmbootstrap. Please install sudo, doas, or specify your own sudo with the PMB_SUDO environmental variable.
+```
+
+I actually doubt pmbootstrap is functional on Darwin, as it relies heavily on chroot IMHO. If it does work well, maybe it would be okay to add something like that about Darwin?
+
+```
+preCheck = lib.optionalString stdenv.isDarwin ''
+  export PMB_SUDO=/usr/bin/sudo
+'';
+```
