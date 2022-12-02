@@ -1,198 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] libsForQt5.qtwebengine: build using python3
-Date: Fri, 02 Dec 2022 15:17:33 +0000
-Message-ID: <204126.patch.74fd39b78588@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] kanidm: 1.1.0-alpha.9 -> 1.1.0-alpha.10
+Date: Fri, 02 Dec 2022 15:17:34 +0000
+Message-ID: <204126.patch.9378ea057121@nixpkgs.nixlore.dev>
 In-Reply-To: <204126@nixpkgs.nixlore.dev>
 References: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/74fd39b78588bcaf1736274a46f7b007907dde47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/9378ea057121794a28db561edda6f4495c0843e4
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 523a65c91e2f0d33081db80f8f8e2ba39f7aacf1)
+https://github.com/kanidm/kanidm/releases/tag/v1.1.0-alpha.10
+(cherry picked from commit 72779c7b0f882c4e0dcfc375b723802437caefba)
 ---
- .../libraries/qt-5/5.12/default.nix           |  3 ++-
- .../libraries/qt-5/5.14/default.nix           |  3 ++-
- .../libraries/qt-5/5.15/default.nix           | 21 +++++++++++++++++--
- pkgs/development/libraries/qt-5/5.15/srcs.nix |  6 ++++++
- .../libraries/qt-5/modules/qtwebengine.nix    |  7 ++++---
- pkgs/top-level/all-packages.nix               |  6 +++---
- 6 files changed, 36 insertions(+), 10 deletions(-)
+ pkgs/servers/kanidm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
-index a93c2b67d43f..a71bd758dc4d 100644
---- a/pkgs/development/libraries/qt-5/5.12/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.12/default.nix
-@@ -16,7 +16,7 @@ top-level attribute to `top-level/all-packages.nix`.
+diff --git a/pkgs/servers/kanidm/default.nix b/pkgs/servers/kanidm/default.nix
+index 0984a622330c..8941a5c7c6cd 100644
+--- a/pkgs/servers/kanidm/default.nix
++++ b/pkgs/servers/kanidm/default.nix
+@@ -17,16 +17,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "kanidm";
+-  version = "1.1.0-alpha.9";
++  version = "1.1.0-alpha.10";
  
- { newScope
- , lib, stdenv, fetchurl, fetchpatch, fetchFromGitHub, makeSetupHook, makeWrapper
--, bison, cups ? null, harfbuzz, libGL, perl
-+, bison, cups ? null, harfbuzz, libGL, perl, python2
- , gstreamer, gst-plugins-base, gtk3, dconf
- , darwin
- , buildPackages
-@@ -205,6 +205,7 @@ let
-       qtwayland = callPackage ../modules/qtwayland.nix {};
-       qtwebchannel = callPackage ../modules/qtwebchannel.nix {};
-       qtwebengine = callPackage ../modules/qtwebengine.nix {
-+        python = python2;
-         inherit (darwin) cctools libobjc libunwind xnu;
-         inherit (darwin.apple_sdk.libs) sandbox;
-         inherit (darwin.apple_sdk.frameworks) ApplicationServices AVFoundation Foundation ForceFeedback GameController AppKit
-diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
-index 808562772f9e..b8594823b6ab 100644
---- a/pkgs/development/libraries/qt-5/5.14/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.14/default.nix
-@@ -16,7 +16,7 @@ top-level attribute to `top-level/all-packages.nix`.
- 
- { newScope
- , lib, stdenv, fetchurl, fetchpatch, fetchFromGitHub, makeSetupHook, makeWrapper
--, bison, cups ? null, harfbuzz, libGL, perl
-+, bison, cups ? null, harfbuzz, libGL, perl, python2
- , gstreamer, gst-plugins-base, gtk3, dconf
- , darwin
- , buildPackages
-@@ -204,6 +204,7 @@ let
-       qtwayland = callPackage ../modules/qtwayland.nix {};
-       qtwebchannel = callPackage ../modules/qtwebchannel.nix {};
-       qtwebengine = callPackage ../modules/qtwebengine.nix {
-+        python = python2;
-         inherit (darwin) cctools libobjc libunwind xnu;
-         inherit (darwin.apple_sdk.libs) sandbox;
-         inherit (darwin.apple_sdk.frameworks) ApplicationServices AVFoundation Foundation ForceFeedback GameController AppKit
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 616bf22ff13a..178150e26549 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -9,7 +9,7 @@ Check for any minor version changes.
- 
- { newScope
- , lib, stdenv, fetchurl, fetchgit, fetchpatch, fetchFromGitHub, makeSetupHook, makeWrapper
--, bison, cups ? null, harfbuzz, libGL, perl
-+, bison, cups ? null, harfbuzz, libGL, perl, python3
- , gstreamer, gst-plugins-base, gtk3, dconf
- , darwin
- , buildPackages
-@@ -63,7 +63,18 @@ let
-     ];
-     qtscript = [ ./qtscript.patch ];
-     qtserialport = [ ./qtserialport.patch ];
--    qtwebengine = lib.optionals stdenv.isDarwin [
-+    qtwebengine = [
-+      (fetchpatch {
-+        url = "https://github.com/archlinux/svntogit-packages/raw/372ae3de526f783bdcb5d51b997fbf511055466a/trunk/qt5-webengine-python3.patch";
-+        hash = "sha256-rUSDwTucXVP3Obdck7LRTeKZ+JYQSNhQ7+W31uHZ9yM=";
-+      })
-+      (fetchpatch {
-+        url = "https://github.com/archlinux/svntogit-packages/raw/372ae3de526f783bdcb5d51b997fbf511055466a/trunk/qt5-webengine-chromium-python3.patch";
-+        stripLen = 1;
-+        extraPrefix = "src/3rdparty/";
-+        hash = "sha256-BODOw1ksPPns2fmMrk6KC5Po513xB0f1ycbsIL9MmHE=";
-+      })
-+    ] ++ lib.optionals stdenv.isDarwin [
-       ./qtwebengine-darwin-no-platform-check.patch
-       ./qtwebengine-mac-dont-set-dsymutil-path.patch
-     ];
-@@ -164,6 +175,12 @@ let
-       qtwebchannel = callPackage ../modules/qtwebchannel.nix {};
-       qtwebengine = callPackage ../modules/qtwebengine.nix {
-         inherit (srcs.qtwebengine) version;
-+        python = python3;
-+        postPatch = ''
-+          # update catapult for python3 compatibility
-+          rm -r src/3rdparty/chromium/third_party/catapult
-+          cp -r ${srcs.catapult} src/3rdparty/chromium/third_party/catapult
-+        '';
-         inherit (darwin) cctools libobjc libunwind xnu;
-         inherit (darwin.apple_sdk.libs) sandbox;
-         inherit (darwin.apple_sdk.frameworks) ApplicationServices AVFoundation Foundation ForceFeedback GameController AppKit
-diff --git a/pkgs/development/libraries/qt-5/5.15/srcs.nix b/pkgs/development/libraries/qt-5/5.15/srcs.nix
-index 35d8eae1abb3..f566c621f249 100644
---- a/pkgs/development/libraries/qt-5/5.15/srcs.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/srcs.nix
-@@ -34,6 +34,12 @@ lib.mapAttrs mk (lib.importJSON ./srcs-generated.json)
-     version = "5.212.0-alpha4";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = "985462590b1c49b26a0b0ee01e24b1eb01942165";
+-    hash = "sha256-JtoDuA3NCKmX+wDqav30VwrLeDALYat1iKFWpbYOO1s=";
++    rev = "fb76326234bffd9c9f3f24808d113f2c335c86fe";
++    hash = "sha256-nE3zyigorAbDp5mgXzoyXWGOG+GaFC//SS/7Z9zj1Ps=";
    };
  
-+  catapult = fetchgit {
-+    url = "https://chromium.googlesource.com/catapult";
-+    rev = "5eedfe23148a234211ba477f76fc2ea2e8529189";
-+    hash = "sha256-LPfBCEB5tJOljXpptsNk0sHGtJf/wIRL7fccN79Nh6o=";
-+  };
-+
-   qtwebengine =
-     let
-       branchName = "5.15.11";
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-index 120caae9a440..d337b030ab8f 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-@@ -1,7 +1,7 @@
- { qtModule
- , qtdeclarative, qtquickcontrols, qtlocation, qtwebchannel
+-  cargoSha256 = "sha256-pkBkXIG2PF5YMeighQwHwhURWbJabfveyszRIdrQjcA=";
++  cargoSha256 = "sha256-/CcmKYPtBHNdhJnO0OmZtW/39HH58qmCE9hFbIiNsaE=";
  
--, bison, flex, git, gperf, ninja, pkg-config, python2, which
-+, bison, flex, git, gperf, ninja, pkg-config, python, which
- , nodejs, qtbase, perl
+   KANIDM_BUILD_PROFILE = "release_nixos_${arch}";
  
- , xorg, libXcursor, libXScrnSaver, libXrandr, libXtst
-@@ -24,13 +24,14 @@
- , qtCompatVersion
- , pipewireSupport ? stdenv.isLinux
- , pipewire_0_2
-+, postPatch ? ""
- }:
- 
- qtModule {
-   pname = "qtwebengine";
-   qtInputs = [ qtdeclarative qtquickcontrols qtlocation qtwebchannel ];
-   nativeBuildInputs = [
--    bison flex git gperf ninja pkg-config python2 which gn nodejs
-+    bison flex git gperf ninja pkg-config python which gn nodejs
-   ] ++ lib.optional stdenv.isDarwin xcbuild;
-   doCheck = true;
-   outputs = [ "bin" "dev" "out" ];
-@@ -102,7 +103,7 @@ qtModule {
-   '' else ''
-   substituteInPlace src/3rdparty/chromium/base/mac/mach_port_broker.mm \
-     --replace "audit_token_to_pid(msg.trailer.msgh_audit)" "msg.trailer.msgh_audit.val[5]"
--  ''));
-+  '')) + postPatch;
- 
-   NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isGNU [
-     # with gcc8, -Wclass-memaccess became part of -Wall and this exceeds the logging limit
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 048c0a127bd3..1f9f9bb9a930 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21964,7 +21964,7 @@ with pkgs;
-     (import ../development/libraries/qt-5/5.12) {
-       inherit newScope;
-       inherit lib fetchurl fetchpatch fetchFromGitHub makeSetupHook makeWrapper;
--      inherit bison cups dconf harfbuzz libGL perl gtk3;
-+      inherit bison cups dconf harfbuzz libGL perl gtk3 python2;
-       inherit (gst_all_1) gstreamer gst-plugins-base;
-       inherit darwin;
-       inherit buildPackages;
-@@ -21977,7 +21977,7 @@ with pkgs;
-     (import ../development/libraries/qt-5/5.14) {
-       inherit newScope;
-       inherit lib fetchurl fetchpatch fetchFromGitHub makeSetupHook makeWrapper;
--      inherit bison cups dconf harfbuzz libGL perl gtk3;
-+      inherit bison cups dconf harfbuzz libGL perl gtk3 python2;
-       inherit (gst_all_1) gstreamer gst-plugins-base;
-       inherit darwin;
-       inherit buildPackages;
-@@ -21990,7 +21990,7 @@ with pkgs;
-     (import ../development/libraries/qt-5/5.15) {
-       inherit newScope;
-       inherit lib stdenv fetchurl fetchpatch fetchgit fetchFromGitHub makeSetupHook makeWrapper;
--      inherit bison cups dconf harfbuzz libGL perl gtk3;
-+      inherit bison cups dconf harfbuzz libGL perl gtk3 python3;
-       inherit (gst_all_1) gstreamer gst-plugins-base;
-       inherit darwin;
-       inherit buildPackages;
