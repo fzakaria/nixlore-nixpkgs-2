@@ -1,59 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libvirt: 8.9.0 -> 8.10.0
-Date: Fri, 02 Dec 2022 19:18:33 +0000
-Message-ID: <204162.patch.32c854e0e41e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libvirt: add changelog to meta
+Date: Fri, 02 Dec 2022 19:18:34 +0000
+Message-ID: <204162.patch.7e0c2c183533@nixpkgs.nixlore.dev>
 In-Reply-To: <204162@nixpkgs.nixlore.dev>
 References: <204162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204162/commits/32c854e0e41eddd0758257c6e13ae567bd42204a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204162/commits/7e0c2c183533c41761811b2fbd17accd061e7ad5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libvirt/default.nix      | 4 ++--
- pkgs/development/python-modules/libvirt/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libvirt/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-index 49cf1907bfd9..a9271ab12d88 100644
+index a9271ab12d88..80c4393a96b5 100644
 --- a/pkgs/development/libraries/libvirt/default.nix
 +++ b/pkgs/development/libraries/libvirt/default.nix
-@@ -114,13 +114,13 @@ stdenv.mkDerivation rec {
-   # NOTE: You must also bump:
-   # <nixpkgs/pkgs/development/python-modules/libvirt/default.nix>
-   # SysVirt in <nixpkgs/pkgs/top-level/perl-packages.nix>
--  version = "8.9.0";
-+  version = "8.10.0";
+@@ -372,8 +372,9 @@ stdenv.mkDerivation rec {
+   passthru.tests.libvirtd = nixosTests.libvirtd;
  
-   src = fetchFromGitLab {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-79frEYItbf1weOkrcyI/Z/TjTg6kLMQbteaTi9LAt0g=";
-+    sha256 = "sha256-MboJLQ0R3l9lUQDjNVACvmxISjypvfxxMHSKF0+k6WM=";
-     fetchSubmodules = true;
-   };
- 
-diff --git a/pkgs/development/python-modules/libvirt/default.nix b/pkgs/development/python-modules/libvirt/default.nix
-index a2f3f9c732a6..f3dd61f84948 100644
---- a/pkgs/development/python-modules/libvirt/default.nix
-+++ b/pkgs/development/python-modules/libvirt/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "libvirt";
--  version = "8.9.0";
-+  version = "8.10.0";
- 
-   src = fetchFromGitLab {
-     owner = "libvirt";
-     repo = "libvirt-python";
-     rev = "v${version}";
--    sha256 = "sha256-vquchyGJlpg0R0R6Wh2MWB5RUZ3jzOQYzUoLwiLxIy8=";
-+    sha256 = "sha256-f2ZWBNCgylKQCmbLCaJsIb5alvZDRZUWQAMOMsxwGbk=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+   meta = {
+-    homepage = "https://libvirt.org/";
+     description = "A toolkit to interact with the virtualization capabilities of recent versions of Linux and other OSes";
++    homepage = "https://libvirt.org/";
++    changelog = "https://gitlab.com/libvirt/libvirt/-/raw/v${version}/NEWS.rst";
+     license = licenses.lgpl2Plus;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ fpletz globin lovesegfault ];
