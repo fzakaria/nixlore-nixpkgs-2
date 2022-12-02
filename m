@@ -1,63 +1,46 @@
-From: "Elinvention" <Elinvention@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mangohud makes Steam games crash
-Date: Fri, 02 Dec 2022 22:06:52 +0000
-Message-ID: <204183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mbedtls: 2.28.0 -> 2.28.1
+Date: Fri, 02 Dec 2022 22:08:11 +0000
+Message-ID: <204184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204183
-X-GitHub-Login: Elinvention
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204184
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Mangohud makes Steam games crash immediately at startup.
+###### Description of changes
 
-I noticed something, but I don't if it's relevant:
-```console
-$ mangohud glxgears
-# works ok
+Fixes CVE-2022-35409.
 
-$ steam-run mangohud glxgears
-/nix/store/9zm6br2ri10a0b71dll2wrim5bnhg6b6-bash-5.1-p16/bin/bash: error while loading shared libraries: __vdso_gettimeofday: invalid mode for dlopen(): Invalid argument
+https://github.com/Mbed-TLS/mbedtls/releases/tag/v2.28.1
+https://mbed-tls.readthedocs.io/en/latest/tech-updates/security-advisories/mbedtls-security-advisory-2022-07/
 
-$ mangohud steam-run glxgears
-# works, but also outputs
-*** stack smashing detected ***: terminated
-*** stack smashing detected ***: terminated
-*** stack smashing detected ***: terminated
-tail: error while loading shared libraries: __vdso_time: invalid mode for dlopen(): Invalid argument
-uname: error while loading shared libraries: __vdso_time: invalid mode for dlopen(): Invalid argument
-*** stack smashing detected ***: terminated
-*** stack smashing detected ***: terminated
-*** stack smashing detected ***: terminated
-*** stack smashing detected ***: terminated
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. choose a Steam game
-2. put `mangohud %command%` in launch options
-3. run the game
+###### Things done
 
-### Expected behavior
-The game should run with mangohud
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.10, NixOS, 22.11 (Raccoon), 22.11.466.596a8e828c5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos-22.11, nixos-unstable"`
- - channels(elia): `"home-manager-22.05.tar.gz"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+I built some of the dependents, it seems fine. See also #187948.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/204183
+GitHub: https://github.com/NixOS/nixpkgs/pull/204184
+base-commit: c2c6c25981df4288a2a989ecb3ff85c21eb2488f
