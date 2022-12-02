@@ -1,31 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyphen: fix pythonImportsCheck
-Date: Fri, 02 Dec 2022 20:35:04 +0000
-Message-ID: <204173.patch.44f39f4ac73f@nixpkgs.nixlore.dev>
-In-Reply-To: <204173@nixpkgs.nixlore.dev>
-References: <204173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nvidia-vaapi-driver: 0.0.7 > unstable-2022-12-01
+Date: Fri, 02 Dec 2022 20:35:14 +0000
+Message-ID: <204174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204173/commits/44f39f4ac73f38fa4f2b7f1660d1cce49ca76179
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204174
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyphen/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #204104.
 
-diff --git a/pkgs/development/python-modules/pyphen/default.nix b/pkgs/development/python-modules/pyphen/default.nix
-index 65b88d5d611b..38dea54f9bae 100644
---- a/pkgs/development/python-modules/pyphen/default.nix
-+++ b/pkgs/development/python-modules/pyphen/default.nix
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-   ];
- 
-   pythonImportsCheck = [
--    "ptpython"
-+    "pyphen"
-   ];
- 
-   meta = with lib; {
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204174
+base-commit: 660e7737851506374da39c0fa550c202c824a17c
