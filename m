@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyopenssl: unbreak on aarch64-darwin
-Date: Fri, 02 Dec 2022 16:43:02 +0000
-Message-ID: <204002.r1202777217@nixpkgs.nixlore.dev>
-In-Reply-To: <204002@nixpkgs.nixlore.dev>
-References: <204002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/top-level.nix: add forbiddenDependenciesRegex option
+Date: Fri, 02 Dec 2022 18:34:12 +0000
+Message-ID: <203956.rc1038421485@nixpkgs.nixlore.dev>
+In-Reply-To: <203956.patch.a34d7b67fd83@nixpkgs.nixlore.dev>
+References: <203956@nixpkgs.nixlore.dev> <203956.patch.a34d7b67fd83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204002#pullrequestreview-1202777217
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203956#discussion_r1038421485
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/activation/test.nix b/nixos/modules/system/activation/test.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    };
+> +    documentation.enable = false;
+> +    fileSystems."/".device = "ignore-root-device";
+> +    boot.loader.grub.enable = false;
+> +  });
+> +  node-forbiddenDependencies-succeed = nixos ({ ... }: {
+> +    system.forbiddenDependenciesRegex = "-dev$";
+> +    system.extraDependencies = [ expect.dev ];
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+test added to make sure extraDependencies dev outputs work
