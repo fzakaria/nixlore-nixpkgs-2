@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.django-postgresql-netfields: 1.2.2 -> 1.3.0
-Date: Fri, 02 Dec 2022 09:41:19 +0000
-Message-ID: <203970.merged.1669974079@nixpkgs.nixlore.dev>
-In-Reply-To: <203970@nixpkgs.nixlore.dev>
-References: <203970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailmap: cleanup shortlog stats for nixos-22.11 release
+Date: Fri, 02 Dec 2022 09:44:51 +0000
+Message-ID: <204039.c1334995698@nixpkgs.nixlore.dev>
+In-Reply-To: <204039@nixpkgs.nixlore.dev>
+References: <204039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203970
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204039#issuecomment-1334995698
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af511a29c4d378aeb74e46ed932666ae0469c9f5.
+Speaking of that command above, are you intentionally keeping `<sandro.jaeckel@sap.com>` separate in the shortlog?
