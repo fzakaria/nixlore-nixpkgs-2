@@ -1,19 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wob: 0.13 -> 0.14.2
-Date: Fri, 02 Dec 2022 14:13:17 +0000
-Message-ID: <202121.c1335292493@nixpkgs.nixlore.dev>
-In-Reply-To: <202121@nixpkgs.nixlore.dev>
-References: <202121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zc-buildout: 3.0.0b2 -> 3.0.1
+Date: Fri, 02 Dec 2022 16:02:29 +0000
+Message-ID: <202522.merged.1669996949@nixpkgs.nixlore.dev>
+In-Reply-To: <202522@nixpkgs.nixlore.dev>
+References: <202522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202121#issuecomment-1335292493
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202522
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202121` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- wob
+Merged into master as 6be5bb3172bf4e76efa7a3bc932b34f44240d2dd.
