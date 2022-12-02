@@ -1,46 +1,15 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] shellhub-agent: 0.10.4 -> 0.10.8
-Date: Fri, 02 Dec 2022 15:17:41 +0000
-Message-ID: <204126.patch.da045408902e@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] Merge pull request #202852 from NixOS/backport-202345-to-release-22.11
+Date: Fri, 02 Dec 2022 15:17:42 +0000
+Message-ID: <204126.patch.5902d07a3c7a@nixpkgs.nixlore.dev>
 In-Reply-To: <204126@nixpkgs.nixlore.dev>
 References: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/da045408902ee9e61de8d02558e16f3e09eb4729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/5902d07a3c7abaf7a8a431192a7eac8deaa06cc2
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit 03bf773416a07b6586c1d76864f2d782a462ea70)
----
- pkgs/applications/networking/shellhub-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index 4016ca04b454..8d404d4ebd25 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -9,18 +9,18 @@
- 
- buildGoModule rec {
-   pname = "shellhub-agent";
--  version = "0.10.4";
-+  version = "0.10.8";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    sha256 = "ov1hA+3sKh9Ms5D3/+ubwcAp+skuIfB3pvsvNSUKiSE=";
-+    sha256 = "BtD22Ss5PuVx2RVLQIsUeGBJBl5lh1XHJ0vcM2bOEwk=";
-   };
- 
-   modRoot = "./agent";
- 
--  vendorSha256 = "sha256-IYDy3teo+hm+yEfZa9V9MFNGmO2tqeh3lAq+Eh4Ek+A=";
-+  vendorSha256 = "sha256-tvKiTQioj999oIUDHUSXTMXOh/LKoykzu8JEUnrelws=";
- 
-   ldflags = [ "-s" "-w" "-X main.AgentVersion=v${version}" ];
- 
+[nixlore: commit 5902d07a3c7abaf7a8a431192a7eac8deaa06cc2 is a merge and has no patch of its own.]
