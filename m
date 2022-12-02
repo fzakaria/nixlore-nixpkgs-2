@@ -1,15 +1,23 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: switch to port type for nixos modules
-Date: Fri, 02 Dec 2022 13:52:35 +0000
-Message-ID: <204001.merged.1669989155@nixpkgs.nixlore.dev>
-In-Reply-To: <204001@nixpkgs.nixlore.dev>
-References: <204001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edk2: 202205 -> 202211
+Date: Fri, 02 Dec 2022 14:09:45 +0000
+Message-ID: <204052.c1335282818@nixpkgs.nixlore.dev>
+In-Reply-To: <204052@nixpkgs.nixlore.dev>
+References: <204052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204001
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204052#issuecomment-1335282818
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f7f695dd7ec0fb0057ea5f87aeda92b4f8633fe.
+Result of `nixpkgs-review pr 204052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- OVMF
+- OVMFFull
+- edk2
+- edk2-uefi-shell
+- quickemu
