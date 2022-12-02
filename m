@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt515.qt3d: fix build on aarch64-darwin
-Date: Fri, 02 Dec 2022 23:22:09 +0000
-Message-ID: <204130.rc1038620776@nixpkgs.nixlore.dev>
-In-Reply-To: <204130.patch.b91a56cc6111@nixpkgs.nixlore.dev>
-References: <204130@nixpkgs.nixlore.dev> <204130.patch.b91a56cc6111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan2: 2.19.2 -> 2.19.3
+Date: Fri, 02 Dec 2022 23:22:28 +0000
+Message-ID: <204194.r1203222118@nixpkgs.nixlore.dev>
+In-Reply-To: <204194@nixpkgs.nixlore.dev>
+References: <204194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204130#discussion_r1038620776
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204194#pullrequestreview-1203222118
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qt3d.nix b/pkgs/development/libraries/qt-5/modules/qt3d.nix
-> @@ -1,7 +1,9 @@
-> [...]
-> +qtModule ({
->    pname = "qt3d";
->    qtInputs = [ qtbase qtdeclarative ];
->    outputs = [ "out" "dev" "bin" ];
-> -}
-> +  # error: use of undeclared identifier 'stat64'
-> +  NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) "-Dstat64=stat";
-> +})
+`nixpkgs-review` happy on x86_64 and functional tests seems fine.
 
-```suggestion
-}
-```
+Changelog is fine too: https://github.com/randombit/botan/blob/2.19.3/news.rst
+
+Result of `nixpkgs-review pr 204194` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- biboumi
+- botan2
+- corectrl
+- keepassxc
+- monotone
+- rnp
+- softhsm
