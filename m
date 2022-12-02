@@ -1,42 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] katana: 0.0.2 -> 0.0.3
-Date: Fri, 02 Dec 2022 23:33:28 +0000
-Message-ID: <204198.patch.1fb820a1f417@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] coder: 0.13.6 -> 0.14.3
+Date: Fri, 02 Dec 2022 23:33:29 +0000
+Message-ID: <204198.patch.847db1b6a9b8@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/1fb820a1f41785bbdfe5e0d0766b496b7c7c37c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/847db1b6a9b857db3d2c2381b688344fae2b9b24
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/katana/default.nix | 6 +++---
+ pkgs/development/tools/coder/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/katana/default.nix b/pkgs/tools/security/katana/default.nix
-index 54657f534fc2..bd5947b689f5 100644
---- a/pkgs/tools/security/katana/default.nix
-+++ b/pkgs/tools/security/katana/default.nix
-@@ -5,16 +5,16 @@
- 
+diff --git a/pkgs/development/tools/coder/default.nix b/pkgs/development/tools/coder/default.nix
+index 0ef4e05409ac..6998c9b8fb1c 100644
+--- a/pkgs/development/tools/coder/default.nix
++++ b/pkgs/development/tools/coder/default.nix
+@@ -5,19 +5,19 @@
+ }:
  buildGoModule rec {
-   pname = "katana";
--  version = "0.0.2";
-+  version = "0.0.3";
+   pname = "coder";
+-  version = "0.13.6";
++  version = "0.14.3";
  
    src = fetchFromGitHub {
-     owner = "projectdiscovery";
+     owner = pname;
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-8OpBxv++AjKNitHqB6y8hN8LlkFBvyzooJZPWhHd28w=";
-+    sha256 = "sha256-Ax99pmoxlyUGLN2OdIItTNTnO/fDquvNadNnNG6ElEk=";
+-    hash = "sha256-F1nimZsOhm1TPFDC6oZjAE6BfPc85tWCsv6HQUXCd2c=";
++    hash = "sha256-S+s6cOO2iISW3x+JM6mkpAC6KJv/x84RgXuaiFHZs+I=";
    };
  
--  vendorSha256 = "sha256-jc8OcImVOmN/iYbcYQJ9Z2cYaNAVVdn9nKWBSuyh2HQ=";
-+  vendorHash = "sha256-IJcMIJF2A5DfyBdcIXTbeX72Q/4SAVZ0U3UIQ2H0fEc=";
+   # integration tests require network access
+   doCheck = false;
  
-   CGO_ENABLED = 0;
+-  vendorHash = "sha256-vK4QfVCyxu7KOOfCpOnkXDlVQJo6kujP203K9VXr4YA=";
++  vendorHash = "sha256-nqmwwdIOm6jTPTAuvIqPf0xgVgIbKsUIs0Mbfka0jyU=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
  
