@@ -1,27 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt515.qt3d: fix build on aarch64-darwin
-Date: Fri, 02 Dec 2022 21:37:24 +0000
-Message-ID: <204130.rc1038561309@nixpkgs.nixlore.dev>
-In-Reply-To: <204130.rc1038487335@nixpkgs.nixlore.dev>
-References: <204130@nixpkgs.nixlore.dev> <204130.rc1038487335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/installer/cd-dvd: use filtered nixpkgs source
+Date: Fri, 02 Dec 2022 21:38:49 +0000
+Message-ID: <204178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204130#discussion_r1038561309
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204178
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qt3d.nix b/pkgs/development/libraries/qt-5/modules/qt3d.nix
-> @@ -1,7 +1,10 @@
-> [...]
->  
-> -qtModule {
-> +qtModule ({
->    pname = "qt3d";
->    qtInputs = [ qtbase qtdeclarative ];
->    outputs = [ "out" "dev" "bin" ];
-> -}
-> +} // lib.optionalAttrs (stdenv.isDarwin && stdenv.isAarch64) {
+I was quite surprised when building the minimal ISO image resulted in a 3.8 GiB image (instead of ~800 MiB). This was because the `nixpkgs` registry entry pinned in `channel.nix` copies the entire `pkgs.path` directory, including `.git`.
 
-Done.
+Let's use the already available clean nixpkgs source instead.
+
+This is still not great reproducibility-wise since *untracked* files will still be included. The next step would be to build the ISO using the flake, but it is not exposed in `flake.nix` currently. I'll look into this in a later PR.
+
+Tested on a VPS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204178
+base-commit: c0f50d7c5afe2123527b3d21d3cd6cd8f34d2a00
