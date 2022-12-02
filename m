@@ -1,48 +1,65 @@
-From: "Albert Safin" <xzfcpw@gmail.com>
+From: "Vladimir Kalnitsky" <klntsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] piston-cli: fix build
-Date: Fri, 02 Dec 2022 15:18:41 +0000
-Message-ID: <204126.patch.09181d49f814@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] Fix hotpatch: skip tests that assume .so files presence at hardcoded paths
+Date: Fri, 02 Dec 2022 15:18:42 +0000
+Message-ID: <204126.patch.48ff5653dfda@nixpkgs.nixlore.dev>
 In-Reply-To: <204126@nixpkgs.nixlore.dev>
 References: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/09181d49f814ec15e62805e516e05c5ebaaf5183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/48ff5653dfdac7d337e09d2d8ad960818f2f502d
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 779cfe0054de825f059c637b0ee0310ba39cfaef)
+(cherry picked from commit cf5b4eae5f34acb11c3c3d02fde904a354609c71)
 ---
- pkgs/tools/misc/piston-cli/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../libraries/hotpatch/default.nix            |  2 ++
+ .../libraries/hotpatch/no-loader-test.patch   | 25 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/libraries/hotpatch/no-loader-test.patch
 
-diff --git a/pkgs/tools/misc/piston-cli/default.nix b/pkgs/tools/misc/piston-cli/default.nix
-index 8059038327bb..44faa2342f93 100644
---- a/pkgs/tools/misc/piston-cli/default.nix
-+++ b/pkgs/tools/misc/piston-cli/default.nix
-@@ -3,6 +3,7 @@
- python3Packages.buildPythonApplication rec {
-   pname = "piston-cli";
-   version = "1.4.3";
-+  format = "pyproject";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
-@@ -15,6 +16,16 @@ python3Packages.buildPythonApplication rec {
-     $out/bin/piston --help > /dev/null
+diff --git a/pkgs/development/libraries/hotpatch/default.nix b/pkgs/development/libraries/hotpatch/default.nix
+index 84803159a2b3..66be524a86ca 100644
+--- a/pkgs/development/libraries/hotpatch/default.nix
++++ b/pkgs/development/libraries/hotpatch/default.nix
+@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
+     LD_LIBRARY_PATH=$(pwd)/src make test
    '';
  
-+  nativeBuildInputs = with python3Packages; [
-+    poetry-core
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'rich = "^10.1.0"' 'rich = "*"' \
-+      --replace 'PyYAML = "^5.4.1"' 'PyYAML = "*"'
-+  '';
++  patches = [ ./no-loader-test.patch ];
 +
    meta = with lib; {
-     broken = stdenv.isDarwin;
-     description = "Piston api tool";
+     description = "Hot patching executables on Linux using .so file injection";
+     homepage = src.meta.homepage;
+diff --git a/pkgs/development/libraries/hotpatch/no-loader-test.patch b/pkgs/development/libraries/hotpatch/no-loader-test.patch
+new file mode 100644
+index 000000000000..5bc975bb848a
+--- /dev/null
++++ b/pkgs/development/libraries/hotpatch/no-loader-test.patch
+@@ -0,0 +1,25 @@
++diff --git a/test/loader.c b/test/loader.c
++index 4e3dfdc..7f98d94 100644
++--- a/test/loader.c
+++++ b/test/loader.c
++@@ -54,20 +54,6 @@ int main(int argc, char **argv)
++ 	assert(ret < 0);
++ 	ret = ld_find_library(maps, mapnum, "libc", false, NULL, 6);
++ 	assert(ret >= 0);
++-#if __WORDSIZE == 64
++-	ret = ld_find_library(maps, mapnum, "/lib64/ld-linux-x86-64.so.2",
++-						  true, NULL, 6);
++-	assert(ret >= 0);
++-	ret = ld_find_library(maps, mapnum, "/lib/ld-linux-x86-64.so.2",
++-						  false, NULL, 6);
++-#else
++-	ret = ld_find_library(maps, mapnum, "/lib/ld-linux.so.2",
++-						  true, NULL, 6);
++-	assert(ret >= 0);
++-	ret = ld_find_library(maps, mapnum, "/lib32/ld-linux.so.2",
++-						  false, NULL, 6);
++-#endif
++-	assert(ret < 0);
++ 	ld_free_maps(maps, mapnum);
++     return 0;
++ }
