@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] act: 0.2.33 -> 0.2.34
-Date: Fri, 02 Dec 2022 12:26:09 +0000
-Message-ID: <204049.merged.1669983969@nixpkgs.nixlore.dev>
-In-Reply-To: <204049@nixpkgs.nixlore.dev>
-References: <204049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailmap: cleanup shortlog stats for nixos-22.11 release
+Date: Fri, 02 Dec 2022 12:31:49 +0000
+Message-ID: <204039.c1335166809@nixpkgs.nixlore.dev>
+In-Reply-To: <204039@nixpkgs.nixlore.dev>
+References: <204039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204049
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204039#issuecomment-1335166809
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6826c76ba61771ae30652c46d98b993e5d508140.
+Well, all my `vladimir.cunat@nic.cz` commits in nixpkgs were due to misconfiguration which I didn't notice for some time.
