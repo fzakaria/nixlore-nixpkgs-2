@@ -1,41 +1,27 @@
-From: "Clindbergh" <Clindbergh@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: citrix_workspace requires a tgz archive that is unavailable to download
-Date: Fri, 02 Dec 2022 06:20:03 +0000
-Message-ID: <199320.c1334812794@nixpkgs.nixlore.dev>
-In-Reply-To: <199320@nixpkgs.nixlore.dev>
-References: <199320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/doc: render option values using `lib.generators.toPretty`
+Date: Fri, 02 Dec 2022 08:22:48 +0000
+Message-ID: <199363.rc1037890312@nixpkgs.nixlore.dev>
+In-Reply-To: <199363.patch.2d26c5d41ff0@nixpkgs.nixlore.dev>
+References: <199363@nixpkgs.nixlore.dev> <199363.patch.2d26c5d41ff0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199320#issuecomment-1334812794
-X-GitHub-Login: Clindbergh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199363#discussion_r1037890312
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@blablablerg, @l0b0: You can use an older version of this package with this [`flake.nix`](https://www.tweag.io/blog/2020-05-25-flakes/) (conveniently managed with [`direnv`](https://github.com/nix-community/nix-direnv)):
-```
-{
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-citrix.url = "github:nixos/nixpkgs/a157a5de1b07b7af930d4eae12a3d70cf4f35d96";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
+> diff --git a/nixos/lib/make-options-doc/options-to-docbook.xsl b/nixos/lib/make-options-doc/options-to-docbook.xsl
+> @@ -138,82 +138,6 @@
+> [...]
+> -      <xsl:apply-templates select="." />
+> -      <xsl:text> </xsl:text>
+> -    </xsl:for-each>
+> -    ]
+> -  </xsl:template>
+> -
+> -
+> -  <xsl:template match="attrs[attr[@name = '_type' and string[@value = 'literalExpression']]]">
 
-  outputs = inputs: inputs.flake-utils.lib.eachDefaultSystem (system:
-    let
-      pkgs = import inputs.nixpkgs { inherit system; };
-      citrixPkgs = import inputs.nixpkgs-citrix { inherit system; config.allowUnfree = true; };
-    in
-    {
-      devShells.default = pkgs.mkShell {
-        nativeBuildInputs = with pkgs; [ citrixPkgs.citrix_workspace ];
-      };
-    }
-  );
-}
-```
-Or spawn a shell with the older version:
-```
-nix run --impure nixpkgs#citrix_workspace -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/a157a5de1b07b7af930d4eae12a3d70cf4f35d96.tar.gz
-```
-Then run `wfica <dot-ica-file>`.
+Note there's already a template for `literalExpression` above.
