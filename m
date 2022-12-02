@@ -1,41 +1,54 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Mesa 22.3.1
-Date: Fri, 02 Dec 2022 15:16:37 +0000
-Message-ID: <204125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libclc: 12.0.1 -> 14.0.6
+Date: Fri, 02 Dec 2022 15:16:38 +0000
+Message-ID: <204125.patch.804a0f037d4e@nixpkgs.nixlore.dev>
+In-Reply-To: <204125@nixpkgs.nixlore.dev>
+References: <204125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125/commits/804a0f037d4ebad40d6f21713eec01a8f951a35a
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Disgusting LLVM hacks inside. Probably breaks other libclc stuff. Barely tested. Have fun.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204125
-base-commit: d6038881b8977fd6dd0a789385749ec3b5add361
+ pkgs/development/libraries/libclc/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix               | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libclc/default.nix b/pkgs/development/libraries/libclc/default.nix
+index a53450e11773..14a20a957967 100644
+--- a/pkgs/development/libraries/libclc/default.nix
++++ b/pkgs/development/libraries/libclc/default.nix
+@@ -7,13 +7,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "libclc";
+-  version = "12.0.1";
++  version = "14.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "llvm";
+     repo = "llvm-project";
+     rev = "llvmorg-${version}";
+-    sha256 = "08s5w2db9imb2yaqsvxs6pg21csi1cf6wa35rf8x6q07mam7j8qv";
++    sha256 = "sha256-vffu4HilvYwtzwgq+NlS26m65DGbp6OSSne2aje1yJE=";
+   };
+   sourceRoot = "source/libclc";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a084bc1815dd..cbbb50b4bab7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20275,7 +20275,9 @@ with pkgs;
+ 
+   libcint = callPackage ../development/libraries/libcint { };
+ 
+-  libclc = callPackage ../development/libraries/libclc { };
++  libclc = callPackage ../development/libraries/libclc {
++    llvmPackages = llvmPackages_latest;
++  };
+ 
+   libcli = callPackage ../development/libraries/libcli { };
+ 
