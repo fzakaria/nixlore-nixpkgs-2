@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mesa 22.3.1
-Date: Fri, 02 Dec 2022 16:00:39 +0000
-Message-ID: <204125.rc1038290237@nixpkgs.nixlore.dev>
-In-Reply-To: <204125.rc1038255383@nixpkgs.nixlore.dev>
-References: <204125@nixpkgs.nixlore.dev> <204125.rc1038255383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: fix cross-compilation on riscv
+Date: Fri, 02 Dec 2022 16:02:38 +0000
+Message-ID: <204118.c1335471001@nixpkgs.nixlore.dev>
+In-Reply-To: <204118@nixpkgs.nixlore.dev>
+References: <204118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#discussion_r1038290237
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204118#issuecomment-1335471001
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -37,9 +41,15 @@ with lib;
-> [...]
-> +  version = "22.3.0";
->    branch  = versions.major version;
->  
-> +  rust-bindgen' = rust-bindgen.override {
-> +    rust-bindgen-unwrapped = rust-bindgen.unwrapped.override {
-> +      clang = llvmPackages.clang;
-> +    };
-> +  };
-
-to make this a little less ugly I would suggest to add an easier way to overwrite clang for rust-bindgen.
+It should only affect cross compilation to the best of my knowledge, and correctly setting `CMAKE_SYSTEM_PROCESSOR` may fix the issue without the hack, see https://cmake.org/cmake/help/latest/variable/CMAKE_SYSTEM_PROCESSOR.html and https://bitbucket.org/multicoreware/x265_git/src/4da1198a94028026ce96ba1781d3c7842e74e173/source/CMakeLists.txt#lines-44
