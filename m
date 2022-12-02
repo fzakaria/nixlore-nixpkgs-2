@@ -1,65 +1,41 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `cargo test` and `buildRustCrate` disagree on test module names
-Date: Fri, 02 Dec 2022 05:33:35 +0000
-Message-ID: <204051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edk2: 202205 -> 202211
+Date: Fri, 02 Dec 2022 05:39:38 +0000
+Message-ID: <204052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204051
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204052
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-There's a `module_path!` macro in Rust standard library that I think takes a value from `--crate-name` passed to `rustc` at compile time.
+- edk2: 202205 -> 202211
 
-If I have a crate with integration tests, the value of this ends up being different when I invoke `cargo test` and when I use nix via `buildRustCrate`.
+###### Description of changes
 
-### Steps To Reproduce
+###### Things done
 
-I've made a repro at https://github.com/Fuuzetsu/nixpkgs-rust-integration-test-repro , please take a look. Set your preferred `nixpkgs` with `-I` or `NIX_PATH` or whatever.
-
-You can see the output in there.
-
-### Expected behavior
-I would expect the behaviour to match that of `cargo`.
-
-### Additional context
-
-I believe this is a problem with the below
-
-```bash
-build_bin_test_file() {
-    local file="$1"
-    local derived_crate_name="${file//\//_}"
-    derived_crate_name="${derived_crate_name%.rs}"
-    build_bin_test "$derived_crate_name" "$file"
-}
-```
-It's invoked as follows in `build-crate.nix`:
-
-```bash
-      find tests -maxdepth 1 \( -type f -o -type l \) -a -name '*.rs' -print0 | while IFS= read -r -d ''' file; do
-        mkdir -p target/bin
-        build_bin_test_file "$file"
-      done
-
-      # find all the subdirectories of tests/ that contain a main.rs file as
-      # that is also a test according to cargo
-      find tests/ -mindepth 1 -maxdepth 2 \( -type f -o -type l \) -a -name 'main.rs' -print0 | while IFS= read -r -d ''' file; do
-        mkdir -p target/bin
-        build_bin_test_file "$file"
-      done
-```
-
-I think the solution is to always strip the leading `tests` directory for `derived_crate_name` and then it will just work.
-
-
-### Notify maintainers
-Not sure who's in charge. @Ericson2314 ? @aanderse ?
-
-### Metadata
-Testing on nixpkgs `975b5083923b915d33dd57670e03553de1e5a3d6`, rest seems irrelevant...
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/204051
+GitHub: https://github.com/NixOS/nixpkgs/pull/204052
+base-commit: b26e38d2549996525fe49b2a8c9c86c2a0c9f453
