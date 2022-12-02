@@ -1,41 +1,60 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pmbootstrap: 1.50.0 -> 1.50.1
-Date: Fri, 02 Dec 2022 22:05:14 +0000
-Message-ID: <204182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pmbootstrap: 1.50.0 -> 1.50.1
+Date: Fri, 02 Dec 2022 22:05:15 +0000
+Message-ID: <204182.patch.0d5cfedbe4f5@nixpkgs.nixlore.dev>
+In-Reply-To: <204182@nixpkgs.nixlore.dev>
+References: <204182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204182/commits/0d5cfedbe4f572360093ca449ac96517d17c0069
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added aarch64-darwin support, since the fix was [upstreamed](https://gitlab.com/postmarketOS/pmbootstrap/-/commit/a56838fb45939b1ea18a0abee27c5e5bc4334048).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204182
-base-commit: 6e51c97f1c849efdfd4f3b78a4870e6aa2da4198
+ pkgs/tools/misc/pmbootstrap/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/pmbootstrap/default.nix b/pkgs/tools/misc/pmbootstrap/default.nix
+index aa6c8ebae2eb..fe2eb882c13e 100644
+--- a/pkgs/tools/misc/pmbootstrap/default.nix
++++ b/pkgs/tools/misc/pmbootstrap/default.nix
+@@ -3,11 +3,11 @@
+ 
+ buildPythonApplication rec {
+   pname = "pmbootstrap";
+-  version = "1.50.0";
++  version = "1.50.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-UtXUq+B3EMHS3CTqfzbyQK0gHgrFwcwQ6zTzw/EwIuA=";
++    hash = "sha256-2S3I3J3wmRkVSUshyQCUTuYgHLsDMnXZQHt7KySBzIY=";
+   };
+ 
+   repo = fetchFromGitLab {
+@@ -15,11 +15,14 @@ buildPythonApplication rec {
+     owner = "postmarketOS";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-wuNsmc7FBk05VgH+E4uwMJeZRTlqAUe6kLvHqCLAwEY=";
++    hash = "sha256-UkgCNob4nazFO8xXyosV+11Sj4yveYBfgh7aw+/6Rlg=";
+   };
+ 
+   pmb_test = "${repo}/test";
+ 
++  # Tests depend on sudo
++  doCheck = stdenv.isLinux;
++
+   checkInputs = [ pytestCheckHook git openssl ps sudo ];
+ 
+   # Add test dependency in PATH
+@@ -93,7 +96,5 @@ buildPythonApplication rec {
+     homepage = "https://gitlab.com/postmarketOS/pmbootstrap";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ onny ];
+-    # https://github.com/NixOS/nixpkgs/pull/146576#issuecomment-974267651
+-    broken = stdenv.isDarwin && stdenv.isAarch64;
+   };
+ }
