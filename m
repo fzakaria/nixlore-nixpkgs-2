@@ -1,37 +1,32 @@
-From: "techknowlogick" <techknowlogick@gitea.io>
+From: "Corbin Simpson" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] gitea: 1.18.1 -> 1.18.2
-Date: Fri, 02 Dec 2022 23:33:14 +0000
-Message-ID: <204198.patch.4c1873e25623@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] Explain why unit tests are disabled.
+Date: Fri, 02 Dec 2022 23:33:15 +0000
+Message-ID: <204198.patch.1f1d1cf5a585@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/4c1873e256236d252ef5f85f3b151c595f15cefe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/1f1d1cf5a5854bf709b8382f138e6f4af329b2c1
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was requested during code review.
 ---
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/yark/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 894f14ba440a..b1373a7098b1 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -15,12 +15,12 @@
+diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
+index 3b03b89ce9bf..c9be7901c14a 100644
+--- a/pkgs/development/python-modules/yark/default.nix
++++ b/pkgs/development/python-modules/yark/default.nix
+@@ -14,6 +14,8 @@ buildPythonPackage rec {
+     click colorama flask requests yt-dlp
+   ];
  
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.18.1";
-+  version = "1.18.2";
++  # There aren't any unit tests. If test discovery runs, it will crash, halting the build.
++  # When upstream adds unit tests, please configure them here. Thanks! ~ C.
+   doCheck = false;
  
-   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
-   src = fetchurl {
-     url = "https://dl.gitea.io/gitea/${version}/gitea-src-${version}.tar.gz";
--    sha256 = "sha256-FUliQ77P0WiwB1dWHDY3FjeJdHhUAcs/97JKXBdEdl0=";
-+    hash = "sha256-NqlY5s3tZT9HO6X0knlTPwoY6tMsYm9SyH3CEZpIcy0=";
-   };
- 
-   patches = [
+   meta = with lib; {
