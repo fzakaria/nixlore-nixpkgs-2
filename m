@@ -1,47 +1,22 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdcat: 0.29.0 -> 0.30.3
-Date: Fri, 02 Dec 2022 01:57:27 +0000
-Message-ID: <204033.patch.fd0f82330f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <204033@nixpkgs.nixlore.dev>
-References: <204033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sketchybar: 2.7.1 -> 2.11.2
+Date: Fri, 02 Dec 2022 01:58:31 +0000
+Message-ID: <203897.c1334666743@nixpkgs.nixlore.dev>
+In-Reply-To: <203897@nixpkgs.nixlore.dev>
+References: <203897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204033/commits/fd0f82330f7c373af512ca2e45f3f82bd2283942
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203897#issuecomment-1334666743
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lunaryorn/mdcat/compare/mdcat-0.29.0...0.30.3
----
- pkgs/tools/text/mdcat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The compile test failed https://github.com/NixOS/nixpkgs/pull/203897/checks?check_run_id=9823832728:
 
-diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-index cc46a5acf5f9..3bbd805f9c77 100644
---- a/pkgs/tools/text/mdcat/default.nix
-+++ b/pkgs/tools/text/mdcat/default.nix
-@@ -12,20 +12,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdcat";
--  version = "0.29.0";
-+  version = "0.30.3";
- 
-   src = fetchFromGitHub {
-     owner = "lunaryorn";
-     repo = "mdcat";
-     rev = "mdcat-${version}";
--    sha256 = "sha256-Fh2OVb4d6WHuoJM503jaN9lan/JCrxMXZjCVpvuYbRQ=";
-+    sha256 = "sha256-tVkRHyWTpl6dubSDtVJVYkHQOfZDR75vUWmI0lp9tI0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config asciidoctor installShellFiles ];
-   buildInputs = [ openssl ]
-     ++ lib.optional stdenv.isDarwin Security;
- 
--  cargoSha256 = "sha256-ZwJX+kXpj6nARFDx/+LsHWLzMUGBYJvM0DA0+WZukpI=";
-+  cargoSha256 = "sha256-cinO426Q6TO6a1i63ff892kicnPxNrs6tJFpqPYuVWc=";
- 
-   checkInputs = [ ansi2html ];
-   # Skip tests that use the network and that include files.
+```
+clang -std=c99 -Wall -DNDEBUG -Ofast -ffast-math -fvisibility=hidden -fno-common -target arm64-apple-macos11 src/sketchybar.m bin/alias.o bin/background.o bin/bar_item.o bin/custom_events.o bin/event.o bin/graph.o bin/image.o bin/mouse.o bin/shadow.o bin/text.o bin/message.o bin/bar.o bin/window.o bin/bar_manager.o bin/display.o bin/event_loop.o bin/group.o bin/mach.o bin/popup.o bin/animation.o bin/workspace.om bin/volume.o -o bin/sketchybar -framework Carbon -framework Cocoa -framework CoreAudio -F/System/Library/PrivateFrameworks -framework SkyLight -framework DisplayServices
+ld: framework not found DisplayServices
+```
+
+Commit https://github.com/FelixKratz/SketchyBar/commit/ca15ea88fdf1b63c4c4c80452a9e6653217c6df5 introduced DisplayServices framework that's not available in nixpkgs.
