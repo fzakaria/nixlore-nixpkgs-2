@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 1.61 -> 1.62
-Date: Fri, 02 Dec 2022 10:00:57 +0000
-Message-ID: <204024.c1335013312@nixpkgs.nixlore.dev>
-In-Reply-To: <204024@nixpkgs.nixlore.dev>
-References: <204024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calc: 2.14.1.0 -> 2.14.1.2
+Date: Fri, 02 Dec 2022 10:02:05 +0000
+Message-ID: <203806.merged.1669975325@nixpkgs.nixlore.dev>
+In-Reply-To: <203806@nixpkgs.nixlore.dev>
+References: <203806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204024#issuecomment-1335013312
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203806
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Merged into master as 132e60b840e1a51ec93484a175cd1cb2adaf8e30.
