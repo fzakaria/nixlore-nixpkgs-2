@@ -1,157 +1,145 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/23] git-lfs: move to git-and-tools
-Date: Fri, 02 Dec 2022 02:32:18 +0000
-Message-ID: <204038.patch.5f3cf8eb59cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/23] git-privacy: move to git-and-tools
+Date: Fri, 02 Dec 2022 02:32:19 +0000
+Message-ID: <204038.patch.94250e8a63db@nixpkgs.nixlore.dev>
 In-Reply-To: <204038@nixpkgs.nixlore.dev>
 References: <204038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204038/commits/5f3cf8eb59cdd3256f91bd6fdc2fd20a2496d24d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204038/commits/94250e8a63db11b3413e476d5a3c9e2e2981b3b1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/git-lfs/default.nix         | 55 +++++++++++++++++++
- .../version-management/git-lfs/default.nix    | 55 -------------------
+ .../git-and-tools/git-privacy/default.nix     | 49 +++++++++++++++++++
+ .../development/tools/git-privacy/default.nix | 49 -------------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 56 insertions(+), 56 deletions(-)
- create mode 100644 pkgs/applications/version-management/git-and-tools/git-lfs/default.nix
- delete mode 100644 pkgs/applications/version-management/git-lfs/default.nix
+ 3 files changed, 50 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-privacy/default.nix
+ delete mode 100644 pkgs/development/tools/git-privacy/default.nix
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-lfs/default.nix b/pkgs/applications/version-management/git-and-tools/git-lfs/default.nix
+diff --git a/pkgs/applications/version-management/git-and-tools/git-privacy/default.nix b/pkgs/applications/version-management/git-and-tools/git-privacy/default.nix
 new file mode 100644
-index 000000000000..bbb7d29422aa
+index 000000000000..c17654174382
 --- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/git-lfs/default.nix
-@@ -0,0 +1,55 @@
-+{ lib, buildGoModule, fetchFromGitHub, asciidoctor, installShellFiles, git, testers, git-lfs }:
++++ b/pkgs/applications/version-management/git-and-tools/git-privacy/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, fetchFromGitHub
++, git
++, python3
++}:
 +
-+buildGoModule rec {
-+  pname = "git-lfs";
-+  version = "3.3.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "git-privacy";
++  version = "2.1.0";
++  format = "setuptools";
++
++  disabled = python3.pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "git-lfs";
-+    repo = "git-lfs";
++    owner = "EMPRI-DEVOPS";
++    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-r1z97sgqo1IyR0oW5b3bMGTUHGE8U+hrWgQ0Su9FRrw=";
++    sha256 = "0hfy43fip1l81672xfwqrz1jryzkjy7h9f2lyikxgibibil0p444";
 +  };
 +
-+  vendorHash = "sha256-did6qAUawmQ/juLzJWIXGzmErj9tBKgM7HROTezX+tw=";
-+
-+  nativeBuildInputs = [ asciidoctor installShellFiles ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/git-lfs/git-lfs/v${lib.versions.major version}/config.Vendor=${version}"
++  propagatedBuildInputs = with python3.pkgs; [
++    click
++    git-filter-repo
++    GitPython
++    pynacl
++    setuptools
 +  ];
 +
-+  subPackages = [ "." ];
++  checkInputs = with python3.pkgs; [
++    git
++    pytestCheckHook
++  ];
 +
-+  preBuild = ''
-+    GOARCH= go generate ./commands
-+  '';
++  disabledTests = [
++    # Tests want to interact with a git repo
++    "TestGitPrivacy"
++  ];
 +
-+  postBuild = ''
-+    make man
-+  '';
-+
-+  checkInputs = [ git ];
-+
-+  preCheck = ''
-+    unset subPackages
-+  '';
-+
-+  postInstall = ''
-+    installManPage man/man*/*
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = git-lfs;
-+  };
++  pythonImportsCheck = [
++    "gitprivacy"
++  ];
 +
 +  meta = with lib; {
-+    description = "Git extension for versioning large files";
-+    homepage = "https://git-lfs.github.com/";
-+    changelog = "https://github.com/git-lfs/git-lfs/raw/v${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ twey marsam ];
++    description = "Tool to redact Git author and committer dates";
++    homepage = "https://github.com/EMPRI-DEVOPS/git-privacy";
++    license = with licenses; [ bsd2 ];
++    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
+diff --git a/pkgs/development/tools/git-privacy/default.nix b/pkgs/development/tools/git-privacy/default.nix
 deleted file mode 100644
-index bbb7d29422aa..000000000000
---- a/pkgs/applications/version-management/git-lfs/default.nix
+index c17654174382..000000000000
+--- a/pkgs/development/tools/git-privacy/default.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub, asciidoctor, installShellFiles, git, testers, git-lfs }:
+@@ -1,49 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, git
+-, python3
+-}:
 -
--buildGoModule rec {
--  pname = "git-lfs";
--  version = "3.3.0";
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "git-privacy";
+-  version = "2.1.0";
+-  format = "setuptools";
+-
+-  disabled = python3.pythonOlder "3.6";
 -
 -  src = fetchFromGitHub {
--    owner = "git-lfs";
--    repo = "git-lfs";
+-    owner = "EMPRI-DEVOPS";
+-    repo = pname;
 -    rev = "v${version}";
--    hash = "sha256-r1z97sgqo1IyR0oW5b3bMGTUHGE8U+hrWgQ0Su9FRrw=";
+-    sha256 = "0hfy43fip1l81672xfwqrz1jryzkjy7h9f2lyikxgibibil0p444";
 -  };
 -
--  vendorHash = "sha256-did6qAUawmQ/juLzJWIXGzmErj9tBKgM7HROTezX+tw=";
--
--  nativeBuildInputs = [ asciidoctor installShellFiles ];
--
--  ldflags = [
--    "-s"
--    "-w"
--    "-X github.com/git-lfs/git-lfs/v${lib.versions.major version}/config.Vendor=${version}"
+-  propagatedBuildInputs = with python3.pkgs; [
+-    click
+-    git-filter-repo
+-    GitPython
+-    pynacl
+-    setuptools
 -  ];
 -
--  subPackages = [ "." ];
+-  checkInputs = with python3.pkgs; [
+-    git
+-    pytestCheckHook
+-  ];
 -
--  preBuild = ''
--    GOARCH= go generate ./commands
--  '';
+-  disabledTests = [
+-    # Tests want to interact with a git repo
+-    "TestGitPrivacy"
+-  ];
 -
--  postBuild = ''
--    make man
--  '';
--
--  checkInputs = [ git ];
--
--  preCheck = ''
--    unset subPackages
--  '';
--
--  postInstall = ''
--    installManPage man/man*/*
--  '';
--
--  passthru.tests.version = testers.testVersion {
--    package = git-lfs;
--  };
+-  pythonImportsCheck = [
+-    "gitprivacy"
+-  ];
 -
 -  meta = with lib; {
--    description = "Git extension for versioning large files";
--    homepage = "https://git-lfs.github.com/";
--    changelog = "https://github.com/git-lfs/git-lfs/raw/v${version}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ twey marsam ];
+-    description = "Tool to redact Git author and committer dates";
+-    homepage = "https://github.com/EMPRI-DEVOPS/git-privacy";
+-    license = with licenses; [ bsd2 ];
+-    maintainers = with maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 351e8ef5bb21..78f7f198841b 100644
+index 78f7f198841b..2c99bf476732 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1718,7 +1718,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+@@ -1732,7 +1732,7 @@ with pkgs;
  
--  git-lfs = lowPrio (callPackage ../applications/version-management/git-lfs { });
-+  git-lfs = lowPrio (callPackage ../applications/version-management/git-and-tools/git-lfs { });
+   git-open = callPackage ../applications/version-management/git-and-tools/git-open { };
  
-   git-my = callPackage ../applications/version-management/git-and-tools/git-my { };
+-  git-privacy = callPackage ../development/tools/git-privacy { };
++  git-privacy = callPackage ../applications/version-management/git-and-tools/git-privacy { };
+ 
+   git-publish = python3Packages.callPackage ../applications/version-management/git-and-tools/git-publish { };
  
