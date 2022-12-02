@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc: 3.0.17.3 -> 3.0.18
-Date: Fri, 02 Dec 2022 20:54:13 +0000
-Message-ID: <204058.merged.1670014453@nixpkgs.nixlore.dev>
-In-Reply-To: <204058@nixpkgs.nixlore.dev>
-References: <204058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.8.11 -> 0.8.12
+Date: Fri, 02 Dec 2022 20:57:55 +0000
+Message-ID: <204163.r1203075177@nixpkgs.nixlore.dev>
+In-Reply-To: <204163@nixpkgs.nixlore.dev>
+References: <204163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204058
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204163#pullrequestreview-1203075177
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52e30611a87df36666f310da857afe220275a015.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
