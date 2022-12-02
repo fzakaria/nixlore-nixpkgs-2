@@ -1,66 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Roosembert Palacios" <roosemberth@posteo.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] klick: 0.12.2 -> 0.14.2
-Date: Fri, 02 Dec 2022 15:17:05 +0000
-Message-ID: <204126.patch.d717f6deb6ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python310Packages.aioquic: fix build
+Date: Fri, 02 Dec 2022 15:17:06 +0000
+Message-ID: <204126.patch.b5dbfbfb69ad@nixpkgs.nixlore.dev>
 In-Reply-To: <204126@nixpkgs.nixlore.dev>
 References: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/d717f6deb6aeab5c2135f8a7c505306500119e06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/b5dbfbfb69adc3d27355ec22c8ab4310beb7c2bf
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3beeeb95756f9c5501115e9aa4c2ec132498a06)
+Signed-off-by: Roosembert Palacios <roosemberth@posteo.ch>
+(cherry picked from commit 26efe9da92e0f482d4b93a251b5857f68d0dcfa4)
 ---
- pkgs/applications/audio/klick/default.nix | 31 +++++++++++++++++------
- 1 file changed, 23 insertions(+), 8 deletions(-)
+ .../development/python-modules/aioquic/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/applications/audio/klick/default.nix b/pkgs/applications/audio/klick/default.nix
-index 281a7148dfea..cbe12a486efa 100644
---- a/pkgs/applications/audio/klick/default.nix
-+++ b/pkgs/applications/audio/klick/default.nix
-@@ -1,19 +1,34 @@
--{ lib, stdenv, fetchurl, sconsPackages, pkg-config
--, libsamplerate, libsndfile, liblo, libjack2, boost }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, sconsPackages
-+, rubberband
-+, boost
-+, libjack2
-+, liblo
-+, libsamplerate
-+, libsndfile
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "klick";
--  version = "0.12.2";
-+  version = "0.14.2";
- 
--  src = fetchurl {
--    url = "http://das.nasophon.de/download/${pname}-${version}.tar.gz";
--    sha256 = "1289533c0849b1b66463bf27f7ce5f71736b655cfb7672ef884c7e6eb957ac42";
-+  src = fetchFromGitHub {
-+    owner = "Allfifthstuning";
-+    repo = "klick";
-+    rev = version;
-+    hash = "sha256-jHyeVCmyy9ipbVaF7GSW19DOVpU9EQJoLcGq9uos+eY=";
+diff --git a/pkgs/development/python-modules/aioquic/default.nix b/pkgs/development/python-modules/aioquic/default.nix
+index 9ea35ea2d668..7b6c8890f887 100644
+--- a/pkgs/development/python-modules/aioquic/default.nix
++++ b/pkgs/development/python-modules/aioquic/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchPypi
++, fetchpatch
+ , buildPythonPackage
+ , openssl
+ , pylsqpack
+@@ -17,6 +18,19 @@ buildPythonPackage rec {
+     sha256 = "sha256-7ENqqs6Ze4RrAeUgDtv34+VrkYJqFE77l0j9jd0zK74=";
    };
  
--  nativeBuildInputs = [ sconsPackages.scons_3_0_1 pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    rubberband
-+    sconsPackages.scons_latest
++  patches = [
++    # This patch is here because it's required by the next patch.
++    (fetchpatch {
++      url = "https://github.com/aiortc/aioquic/commit/3930580b50831a034d21ee4689362188b21a4d6a.patch";
++      hash = "sha256-XjhyajDawN/G1nPtkMbNe66iJCo76UpdA7PqwtxO5ag=";
++    })
++    # https://github.com/aiortc/aioquic/pull/349, fixes test failure due pyopenssl==22
++    (assert lib.versions.major pyopenssl.version == "22"; fetchpatch {
++      url = "https://github.com/aiortc/aioquic/commit/c3b72be85868d67ee32d49ab9bd98a4357cbcde9.patch";
++      hash = "sha256-AjW+U9DpNXgA5yqKkWnx0OYpY2sZR9KIdQ3pSzxU+uY=";
++    })
 +  ];
-   buildInputs = [ libsamplerate libsndfile liblo libjack2 boost ];
-   prefixKey = "PREFIX=";
--  NIX_CFLAGS_COMPILE = "-fpermissive";
- 
-   meta = {
-     homepage = "http://das.nasophon.de/klick/";
++
+   propagatedBuildInputs = [
+     certifi
+     pylsqpack
