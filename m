@@ -1,15 +1,25 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] citrix_workspace: 22.07.0 -> 22.12.0
-Date: Fri, 02 Dec 2022 19:36:49 +0000
-Message-ID: <204115.merged.1670009809@nixpkgs.nixlore.dev>
-In-Reply-To: <204115@nixpkgs.nixlore.dev>
-References: <204115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl: clean up configure script decision
+Date: Fri, 02 Dec 2022 19:37:22 +0000
+Message-ID: <204165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204115
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204165
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 660e7737851506374da39c0fa550c202c824a17c.
+###### Description of changes
+
+This also fixes the build for big-endian MIPS systems.
+
+
+###### Things done
+
+- [x] Checked that none of the example systems as cross-built are affected (derivation remains the same)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204165
+base-commit: c2c6c25981df4288a2a989ecb3ff85c21eb2488f
