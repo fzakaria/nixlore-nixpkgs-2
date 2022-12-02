@@ -1,23 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2: 202205 -> 202211
-Date: Fri, 02 Dec 2022 14:09:45 +0000
-Message-ID: <204052.c1335282818@nixpkgs.nixlore.dev>
-In-Reply-To: <204052@nixpkgs.nixlore.dev>
-References: <204052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sketchybar: 2.7.1 -> 2.11.2
+Date: Fri, 02 Dec 2022 14:45:56 +0000
+Message-ID: <203897.c1335341846@nixpkgs.nixlore.dev>
+In-Reply-To: <203897@nixpkgs.nixlore.dev>
+References: <203897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204052#issuecomment-1335282818
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203897#issuecomment-1335341846
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 204052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm no expert on apple sdk in nixpkgs, but I think private framework is not a problem.
 
-  5 packages built:
-
-- OVMF
-- OVMFFull
-- edk2
-- edk2-uefi-shell
-- quickemu
+https://github.com/NixOS/nixpkgs/commit/2c82907da4492bd1dd92815ae82fe1efea6043d3 (part of https://github.com/NixOS/nixpkgs/pull/117780) added SkyLight framework to nixpkgs.
