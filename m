@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformio: 6.1.4 -> 6.1.5
-Date: Thu, 01 Dec 2022 22:11:49 +0000
-Message-ID: <199032.merged.1669932709@nixpkgs.nixlore.dev>
-In-Reply-To: <199032@nixpkgs.nixlore.dev>
-References: <199032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome: let nautilus show audio/video properties
+Date: Fri, 02 Dec 2022 11:18:11 +0000
+Message-ID: <198617.c1335097288@nixpkgs.nixlore.dev>
+In-Reply-To: <198617@nixpkgs.nixlore.dev>
+References: <198617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199032
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198617#issuecomment-1335097288
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d71bb2627d554f66f1c6612c1b9203380dfbba3.
+Huh, it seems that when using `environment.sessionVariables.GST_PLUGIN_SYSTEM_PATH_1_0 = [...]`, and using the pulseaudio systemd user serivce, the `pulseaudio` wrapper *doesn't prefix `GST_PLUGIN_SYSTEM_PATH_1_0`* with its required deps[1]. (How/what/why?!)
+
+If I start pulseaudio manually as my user, inheriting the same global env vars, then it works -- `GST_PLUGIN_SYSTEM_PATH_1_0` gets prefixed correctly.
+
+[1] Inspected env var from running process: `gdb -q -ex "attach $(pidof pulseaudio)" -ex 'printf "%s\n", getenv("GST_PLUGIN_SYSTEM_PATH_1_0")' -ex "exit" | tr : \\n`
