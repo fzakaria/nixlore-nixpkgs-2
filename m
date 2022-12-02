@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] citrix_workspace: 22.07.0 -> 22.12.0
-Date: Fri, 02 Dec 2022 14:44:00 +0000
-Message-ID: <196585.c1335339603@nixpkgs.nixlore.dev>
-In-Reply-To: <196585@nixpkgs.nixlore.dev>
-References: <196585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnsmasq: Use attrs instead of plain text config
+Date: Fri, 02 Dec 2022 21:25:02 +0000
+Message-ID: <196837.c1335858261@nixpkgs.nixlore.dev>
+In-Reply-To: <196837@nixpkgs.nixlore.dev>
+References: <196837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196585#issuecomment-1335339603
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196837#issuecomment-1335858261
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #204115 for `release-22.11`.
+Of course!
+
+Idle thought, I suspect there's going to be plenty of conflicts like this, until the release note grows big enough that the insert in arbitrary position works well for the merge resolution. I wonder if we could have the release note options included as files, as a glob (e.g. `release-notes/23.05/*.md`), adding new files wouldn't have conflicts like this?
