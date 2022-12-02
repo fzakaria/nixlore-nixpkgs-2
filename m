@@ -1,85 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] txt2tags: 2.6 -> unstable-2022-10-17
-Date: Fri, 02 Dec 2022 15:18:00 +0000
-Message-ID: <204126.patch.f93b8349d1e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] lvtk: build using python3
+Date: Fri, 02 Dec 2022 15:18:01 +0000
+Message-ID: <204126.patch.82b65fb866ce@nixpkgs.nixlore.dev>
 In-Reply-To: <204126@nixpkgs.nixlore.dev>
 References: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/f93b8349d1e3dee3b7e6399b58f69f45da12df36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/82b65fb866ce161d1788d0b806fbdf4b64111897
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 51a147528a022f9bf1892cc4679064f63ff66da5)
+(cherry picked from commit 47fa8adfe1050be0ed7b4d8bde280652dacaced0)
 ---
- pkgs/tools/text/txt2tags/default.nix | 49 +++++++++++++++-------------
- 1 file changed, 26 insertions(+), 23 deletions(-)
+ pkgs/development/libraries/audio/lvtk/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/text/txt2tags/default.nix b/pkgs/tools/text/txt2tags/default.nix
-index 9f237066d7c1..68bc86f144ab 100644
---- a/pkgs/tools/text/txt2tags/default.nix
-+++ b/pkgs/tools/text/txt2tags/default.nix
-@@ -1,35 +1,38 @@
--{ lib, stdenv, fetchurl, python2 }:
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, fetchpatch
-+}:
+diff --git a/pkgs/development/libraries/audio/lvtk/default.nix b/pkgs/development/libraries/audio/lvtk/default.nix
+index 414634f07070..9822640f8d67 100644
+--- a/pkgs/development/libraries/audio/lvtk/default.nix
++++ b/pkgs/development/libraries/audio/lvtk/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, boost, gtkmm2, lv2, pkg-config, python2, wafHook }:
++{ lib, stdenv, fetchFromGitHub, boost, gtkmm2, lv2, pkg-config, python3, wafHook }:
  
--stdenv.mkDerivation rec {
--  version = "2.6";
-+python3.pkgs.buildPythonApplication rec {
-   pname = "txt2tags";
-+  version = "unstable-2022-10-17";
+ stdenv.mkDerivation rec {
+   pname = "lvtk";
+@@ -11,14 +11,20 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-6IoyhBig3Nvc4Y8F0w8b1up6sn8O2RmoUVaBQ//+Aaw=";
+   };
  
--  dontBuild = true;
-+  format = "setuptools";
+-  nativeBuildInputs = [ pkg-config python2 wafHook ];
++  nativeBuildInputs = [ pkg-config python3 wafHook ];
+   buildInputs = [ boost gtkmm2 lv2 ];
  
--  # Python script, needs the interpreter
--  propagatedBuildInputs = [ python2 ];
-+  src = fetchFromGitHub {
-+    owner = "txt2tags";
-+    repo = "txt2tags";
-+    rev = "114ab24ea9111060df136bfc1c8b1a35a59fe0f2";
-+    hash = "sha256-h2OtlUMzEHKyJ9AIO1Uo9Lx7jMYZNMtC6U+usBu7gNU=";
-+  };
+   enableParallelBuilding = true;
  
--  installPhase = ''
--    mkdir -p "$out/bin"
--    mkdir -p "$out/share/doc"
--    mkdir -p "$out/share/man/man1/"
--    sed '1s|/usr/bin/env python|${python2}/bin/python|' < txt2tags > "$out/bin/txt2tags"
--    chmod +x "$out/bin/txt2tags"
--    gzip - < doc/manpage.man > "$out/share/man/man1/txt2tags.1.gz"
--    cp doc/userguide.pdf "$out/share/doc"
--    cp -r extras/ samples/ test/ "$out/share"
-+  postPatch = ''
-+    substituteInPlace test/lib.py \
-+      --replace 'TXT2TAGS = os.path.join(TEST_DIR, "..", "txt2tags.py")' \
-+                'TXT2TAGS = "${placeholder "out"}/bin/txt2tags"' \
-+      --replace "[PYTHON] + TXT2TAGS" "TXT2TAGS"
+-  # Fix including the boost libraries during linking
+   postPatch = ''
++    # Fix including the boost libraries during linking
+     sed -i '/target[ ]*= "ttl2c"/ ilib=["boost_system"],' tools/wscript_build
++
++    # don't use bundled waf
++    rm waf
++
++    # remove (useless) python2 based print
++    sed -e '/print/d' -i wscript
    '';
  
--  src = fetchurl {
--    url = "http://txt2tags.googlecode.com/files/${pname}-${version}.tgz";
--    sha256 = "0p5hql559pk8v5dlzgm75yrcxwvz4z30f1q590yzng0ghvbnf530";
--  };
-+  checkPhase = ''
-+    ${python3.interpreter} test/run.py
-+  '';
- 
-   meta = {
-+    changelog = "https://github.com/txt2tags/txt2tags/blob/${src.rev}/CHANGELOG.md";
-+    description = "Convert between markup languages";
-     homepage = "https://txt2tags.org/";
--    description = "A KISS markup language";
--    license  = lib.licenses.gpl2;
--    maintainers = with lib.maintainers; [ kovirobi ];
--    platforms = with lib.platforms; unix;
-+    license  = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ dotlambda kovirobi ];
-   };
- }
+   wafConfigureFlags = [
