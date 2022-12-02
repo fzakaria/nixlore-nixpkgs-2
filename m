@@ -1,15 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: remmina: closes connection after RDP login
-Date: Fri, 02 Dec 2022 02:03:42 +0000
-Message-ID: <203807.c1334670505@nixpkgs.nixlore.dev>
-In-Reply-To: <203807@nixpkgs.nixlore.dev>
-References: <203807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python{27,310}Packages.unittest2: remove
+Date: Fri, 02 Dec 2022 02:04:13 +0000
+Message-ID: <203986.c1334670943@nixpkgs.nixlore.dev>
+In-Reply-To: <203986@nixpkgs.nixlore.dev>
+References: <203986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203807#issuecomment-1334670505
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203986#issuecomment-1334670943
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issues here, error from `pkgs.freerdp` which remmina used.
+Since we are removing python2 anyway we might as well drop this straight away.
