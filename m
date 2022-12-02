@@ -1,38 +1,31 @@
-From: "Chris Montgomery" <chris@cdom.io>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] maintainers: add @montchr
+Subject: [PATCH 1/1] x265: disable asm on riscv
 Date: Fri, 02 Dec 2022 14:51:20 +0000
-Message-ID: <204116.patch.0f49483ded4e@nixpkgs.nixlore.dev>
-In-Reply-To: <204116@nixpkgs.nixlore.dev>
-References: <204116@nixpkgs.nixlore.dev>
+Message-ID: <204118.patch.ce512b678cac@nixpkgs.nixlore.dev>
+In-Reply-To: <204118@nixpkgs.nixlore.dev>
+References: <204118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204116/commits/0f49483ded4e5a55be0034e0927ff326322fc670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204118/commits/ce512b678cac6d100b48e6dab90cae5626df08d2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/libraries/x265/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 33d6bcd382f3..e4844d491d9e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9344,6 +9344,15 @@
-     githubId = 249317;
-     name = "montag451";
-   };
-+  montchr = {
-+    name = "Chris Montgomery";
-+    email = "chris@cdom.io";
-+    github = "montchr";
-+    githubId = 1757914;
-+    keys = [{
-+      fingerprint = "6460 4147 C434 F65E C306  A21F 135E EDD0 F719 34F3";
-+    }];
-+  };
-   moosingin3space = {
-     email = "moosingin3space@gmail.com";
-     github = "moosingin3space";
+diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
+index b4a7777b8911..7e81d8ff6115 100644
+--- a/pkgs/development/libraries/x265/default.nix
++++ b/pkgs/development/libraries/x265/default.nix
+@@ -34,6 +34,8 @@ let
+     (mkFlag ppaSupport "ENABLE_PPA")
+     (mkFlag vtuneSupport "ENABLE_VTUNE")
+     (mkFlag werrorSupport "WARNINGS_AS_ERRORS")
++    # Potentially riscv cross could be fixed by providing the correct CMAKE_SYSTEM_PROCESSOR flag
++    (mkFlag (!(isCross && stdenv.hostPlatform.isRiscV)) "ENABLE_ASSEMBLY")
+   ];
+ 
+   cmakeStaticLibFlags = [
