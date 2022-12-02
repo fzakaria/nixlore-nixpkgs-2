@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
-Date: Fri, 02 Dec 2022 19:55:19 +0000
-Message-ID: <172237.rc1038480483@nixpkgs.nixlore.dev>
+Date: Fri, 02 Dec 2022 20:21:11 +0000
+Message-ID: <172237.rc1038503559@nixpkgs.nixlore.dev>
 In-Reply-To: <172237.rc882123493@nixpkgs.nixlore.dev>
 References: <172237@nixpkgs.nixlore.dev> <172237.rc882123493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r1038480483
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#discussion_r1038503559
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            --arg toplevel "$out" \
 > +            --arg init "$out/init" \
 
-https://github.com/NixOS/nixpkgs/pull/172237/files#diff-097959078eaf4721c05782835844d922b4810ac16f8aec1598881036648ba36aR43
-
-with the comment you dropped in the last commit, I think, would be a good place!
+I have a better idea, coming soon (if it works). (What I don't  like about just moving it up there is that it's far from where the specialisation stuff is happening, so it's difficult to immediately know what it's talking about.)
