@@ -1,167 +1,55 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] gobject-introspection: use overrideAttrs in the wrapper
+Subject: [PATCH 0/1] neovim: use default verbosity in wrapper to fix plugin manifest
 Date: Fri, 02 Dec 2022 14:51:50 +0000
-Message-ID: <204116.patch.40d493c5fbe1@nixpkgs.nixlore.dev>
-In-Reply-To: <204116@nixpkgs.nixlore.dev>
-References: <204116@nixpkgs.nixlore.dev>
+Message-ID: <204119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204116/commits/40d493c5fbe1755c3bda076134e22b1bfdbdbc5a
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204119
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this way we preserve all the attributes
+I don't know why this works. This is enough to pass the test case, but not enough to build my neovim configuration. It's a slight improvement, so I'm opening the PR.
 
-gobject-introspection: use buildCommand and eval fixupPhase
+###### Description of changes
+
+Motivation: https://github.com/NixOS/nixpkgs/issues/189804#issuecomment-1274036004
+
+Reproduction of failure:
+```
+❯ nix-build -j1 -E '
+  let pkgs = import ./. {}; in
+  pkgs.neovim.override {
+    withNodeJs = true;
+    configure.packages.test = with pkgs.vimPlugins; { start = [ coc-nvim vim-better-whitespace vim-polyglot ]; };
+  }
+'
+```
+It seems to be related to the verbosity level. -V7rplugin.log and below fail, while -V8rplugin.log succeeds (the default is -V10, according to the [docs](https://neovim.io/doc/user/starting.html#-V)).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../gobject-introspection/wrapper.nix         | 128 +++++++++---------
- 1 file changed, 63 insertions(+), 65 deletions(-)
-
-diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-index d59cbe6faffa..6ac3224b2d56 100644
---- a/pkgs/development/libraries/gobject-introspection/wrapper.nix
-+++ b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-@@ -30,78 +30,76 @@ in
- # wrap both pkgsCrossX.buildPackages.gobject-introspection and {pkgs,pkgsSomethingExecutableOnBuildSystem).buildPackages.gobject-introspection
- if (!stdenv.hostPlatform.canExecute stdenv.targetPlatform) && stdenv.targetPlatform.emulatorAvailable buildPackages
- then
--  stdenv.mkDerivation
--    (builtins.removeAttrs overridenUnwrappedGir.drvAttrs [ "name" ] # so we can get a fresh name generated from the pname
--      // {
-+  overridenUnwrappedGir.overrideAttrs
-+    (previousAttrs:
-+      {
- 
--      inherit (overridenUnwrappedGir) meta;
-+        pname = "gobject-introspection-wrapped";
-+        passthru = previousAttrs.passthru // {
-+          unwrapped = overridenUnwrappedGir;
-+        };
-+        dontStrip = true;
-+        depsTargetTargetPropagated = [ overridenTargetUnwrappedGir ];
-+        buildCommand = ''
-+          eval fixupPhase
-+          ${lib.concatMapStrings (output: ''
-+            mkdir -p ${"$" + "${output}"}
-+            ${lib.getExe buildPackages.xorg.lndir} ${overridenUnwrappedGir.${output}} ${"$" + "${output}"}
-+          '') overridenUnwrappedGir.outputs}
-+
-+          cp $dev/bin/g-ir-compiler $dev/bin/.g-ir-compiler-wrapped
-+          cp $dev/bin/g-ir-scanner $dev/bin/.g-ir-scanner-wrapped
-+
-+          (
-+            rm "$dev/bin/g-ir-compiler"
-+            rm "$dev/bin/g-ir-scanner"
-+            export bash="${buildPackages.bash}"
-+            export emulator=${lib.escapeShellArg (stdenv.targetPlatform.emulator buildPackages)}
-+            export emulatorwrapper="$dev/bin/g-ir-scanner-qemuwrapper"
-+            export buildlddtree="${buildPackages.pax-utils}/bin/lddtree"
-+
-+            export targetgir="${lib.getDev overridenTargetUnwrappedGir}"
-+
-+            substituteAll "${./wrappers/g-ir-compiler.sh}" "$dev/bin/g-ir-compiler"
-+            substituteAll "${./wrappers/g-ir-scanner.sh}" "$dev/bin/g-ir-scanner"
-+            substituteAll "${./wrappers/g-ir-scanner-lddwrapper.sh}" "$dev/bin/g-ir-scanner-lddwrapper"
-+            substituteAll "${./wrappers/g-ir-scanner-qemuwrapper.sh}" "$dev/bin/g-ir-scanner-qemuwrapper"
-+            chmod +x $dev/bin/g-ir-compiler
-+            chmod +x $dev/bin/g-ir-scanner*
-+          )
-+        ''
-+        # when cross-compiling and using the wrapper then when a package looks up the g_ir_X
-+        # variable with pkg-config they'll get the host version which can't be run
-+        # override the variable to use the absolute path to g_ir_X in PATH which can be run
-+        + ''
-+          cat >> $dev/nix-support/setup-hook <<-'EOF'
-+            override-pkg-config-gir-variables() {
-+              PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_SCANNER="$(type -p g-ir-scanner)"
-+              PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_COMPILER="$(type -p g-ir-compiler)"
-+              PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_GENERATE="$(type -p g-ir-generate)"
-+              export PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_SCANNER
-+              export PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_COMPILER
-+              export PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_GENERATE
-+            }
-+
-+            preConfigureHooks+=(override-pkg-config-gir-variables)
-+          EOF
-+        '';
-+      })
-+else
-+  overridenUnwrappedGir.overrideAttrs (previousAttrs:
-+    {
-       pname = "gobject-introspection-wrapped";
--      passthru = overridenUnwrappedGir.passthru // {
-+      passthru = previousAttrs.passthru // {
-         unwrapped = overridenUnwrappedGir;
-       };
--      phases = [ "fixupPhase" ]; # don't remove, it is valid to set phases here.
-       dontStrip = true;
-       depsTargetTargetPropagated = [ overridenTargetUnwrappedGir ];
--      postFixup = ''
-+      buildCommand = ''
-+        eval fixupPhase
-         ${lib.concatMapStrings (output: ''
-           mkdir -p ${"$" + "${output}"}
--          ${lib.getExe buildPackages.xorg.lndir} ${gobject-introspection-unwrapped.${output}} ${"$" + "${output}"}
--        '') gobject-introspection-unwrapped.outputs}
--
--        cp $dev/bin/g-ir-compiler $dev/bin/.g-ir-compiler-wrapped
--        cp $dev/bin/g-ir-scanner $dev/bin/.g-ir-scanner-wrapped
--
--        (
--          rm "$dev/bin/g-ir-compiler"
--          rm "$dev/bin/g-ir-scanner"
--          export bash="${buildPackages.bash}"
--          export emulator=${lib.escapeShellArg (stdenv.targetPlatform.emulator buildPackages)}
--          export emulatorwrapper="$dev/bin/g-ir-scanner-qemuwrapper"
--          export buildlddtree="${buildPackages.pax-utils}/bin/lddtree"
--
--          export targetgir="${lib.getDev overridenTargetUnwrappedGir}"
--
--          substituteAll "${./wrappers/g-ir-compiler.sh}" "$dev/bin/g-ir-compiler"
--          substituteAll "${./wrappers/g-ir-scanner.sh}" "$dev/bin/g-ir-scanner"
--          substituteAll "${./wrappers/g-ir-scanner-lddwrapper.sh}" "$dev/bin/g-ir-scanner-lddwrapper"
--          substituteAll "${./wrappers/g-ir-scanner-qemuwrapper.sh}" "$dev/bin/g-ir-scanner-qemuwrapper"
--          chmod +x $dev/bin/g-ir-compiler
--          chmod +x $dev/bin/g-ir-scanner*
--        )
--      ''
--      # when cross-compiling and using the wrapper then when a package looks up the g_ir_X
--      # variable with pkg-config they'll get the host version which can't be run
--      # override the variable to use the absolute path to g_ir_X in PATH which can be run
--      + ''
--        cat >> $dev/nix-support/setup-hook <<-'EOF'
--          override-pkg-config-gir-variables() {
--            PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_SCANNER="$(type -p g-ir-scanner)"
--            PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_COMPILER="$(type -p g-ir-compiler)"
--            PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_GENERATE="$(type -p g-ir-generate)"
--            export PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_SCANNER
--            export PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_COMPILER
--            export PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_G_IR_GENERATE
--          }
--
--          preConfigureHooks+=(override-pkg-config-gir-variables)
--        EOF
-+          ${lib.getExe buildPackages.xorg.lndir} ${overridenUnwrappedGir.${output}} ${"$" + "${output}"}
-+        '') overridenUnwrappedGir.outputs}
-       '';
-     })
--else
--  stdenv.mkDerivation (builtins.removeAttrs overridenUnwrappedGir.drvAttrs [ "name" ] # so we can get a fresh name generated from the pname
--    // {
--    inherit (overridenUnwrappedGir) meta;
--    pname = "gobject-introspection-wrapped";
--    passthru = overridenUnwrappedGir.passthru // {
--      unwrapped = overridenUnwrappedGir;
--    };
--    phases = [ "fixupPhase" ]; # don't remove, it is valid to set phases here.
--    dontStrip = true;
--    depsTargetTargetPropagated = [ overridenTargetUnwrappedGir ];
--    postFixup = ''
--      ${lib.concatMapStrings (output: ''
--        mkdir -p ${"$" + "${output}"}
--        ${lib.getExe buildPackages.xorg.lndir} ${gobject-introspection-unwrapped.${output}} ${"$" + "${output}"}
--      '') gobject-introspection-unwrapped.outputs}
--    '';
--  })
+GitHub: https://github.com/NixOS/nixpkgs/pull/204119
+base-commit: faf429bd5fca7c14d66bd2329841c8278579da23
