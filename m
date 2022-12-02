@@ -1,91 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python310Packages.pycaption: 1.0.1 -> 2.1.0
-Date: Fri, 02 Dec 2022 23:33:13 +0000
-Message-ID: <204198.patch.bdf87c666798@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] gitea: 1.18.1 -> 1.18.2
+Date: Fri, 02 Dec 2022 23:33:14 +0000
+Message-ID: <204198.patch.4c1873e25623@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/bdf87c666798c1795b5c52b99ff5711443507074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/4c1873e256236d252ef5f85f3b151c595f15cefe
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pbs/pycaption/blob/2.1.0/docs/changelog.rst
 ---
- .../python-modules/pycaption/default.nix      | 50 ++++++++++---------
- 1 file changed, 26 insertions(+), 24 deletions(-)
+ pkgs/applications/version-management/gitea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycaption/default.nix b/pkgs/development/python-modules/pycaption/default.nix
-index a0a0ff76337b..6a13832621d0 100644
---- a/pkgs/development/python-modules/pycaption/default.nix
-+++ b/pkgs/development/python-modules/pycaption/default.nix
-@@ -1,41 +1,43 @@
--{ lib, fetchpatch
--, buildPythonPackage, fetchPypi, isPy3k
--, beautifulsoup4, lxml, cssutils, future, enum34, six
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, beautifulsoup4
-+, lxml
-+, cssutils
-+, pytest-lazy-fixture
-+, pytestCheckHook
- }:
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index 894f14ba440a..b1373a7098b1 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -15,12 +15,12 @@
  
- buildPythonPackage rec {
-   pname = "pycaption";
--  version = "1.0.1";
-+  version = "2.1.0";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  format = "setuptools";
+ buildGoPackage rec {
+   pname = "gitea";
+-  version = "1.18.1";
++  version = "1.18.2";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0f2hx9ky65c4niws3x5yx59yi8mqqrw9b2cghd220g4hj9yl800h";
-+    hash = "sha256-mV//EYdP7wKYD3Vc49z6LQVQeOuhzNKFZLf28RYdABk=";
+   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
+   src = fetchurl {
+     url = "https://dl.gitea.io/gitea/${version}/gitea-src-${version}.tar.gz";
+-    sha256 = "sha256-FUliQ77P0WiwB1dWHDY3FjeJdHhUAcs/97JKXBdEdl0=";
++    hash = "sha256-NqlY5s3tZT9HO6X0knlTPwoY6tMsYm9SyH3CEZpIcy0=";
    };
  
--  disabled = !isPy3k;
--
--  prePatch = ''
--    substituteInPlace setup.py \
--      --replace 'beautifulsoup4>=4.2.1,<4.5.0' \
--                'beautifulsoup4>=4.2.1,<5'
--  '';
--
--  # don't require enum34 on python >= 3.4
--  patches = [
--    (fetchpatch {
--        url = "https://github.com/pbs/pycaption/pull/161.patch";
--        sha256 = "0p58awpsqx1qc3x9zfl1gd85h1nk7204lzn4kglsgh1bka0j237j";
--    })
-+  propagatedBuildInputs = [
-+    beautifulsoup4
-+    lxml
-+    cssutils
-   ];
- 
--  propagatedBuildInputs = [ beautifulsoup4 lxml cssutils future enum34 six ];
--
--  # Tests not included in pypi (?)
--  doCheck = false;
-+  checkInputs = [
-+    pytest-lazy-fixture
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/pbs/pycaption/blob/${version}/docs/changelog.rst";
-     description = "Closed caption converter";
-     homepage = "https://github.com/pbs/pycaption";
--    license = with licenses; [ asl20 ];
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ dotlambda ];
-   };
- }
+   patches = [
