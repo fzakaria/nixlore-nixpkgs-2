@@ -1,22 +1,19 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] qemu-vm: remove bootDisk, refactor using make-disk-image with better EFI support
-Date: Fri, 02 Dec 2022 19:23:00 +0000
-Message-ID: <203641.rc1038458067@nixpkgs.nixlore.dev>
-In-Reply-To: <203641.patch.98fba754a322@nixpkgs.nixlore.dev>
-References: <203641@nixpkgs.nixlore.dev> <203641.patch.98fba754a322@nixpkgs.nixlore.dev>
+Date: Fri, 02 Dec 2022 19:24:09 +0000
+Message-ID: <203641.r1202945876@nixpkgs.nixlore.dev>
+In-Reply-To: <203641@nixpkgs.nixlore.dev>
+References: <203641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203641#discussion_r1038458067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203641#pullrequestreview-1202945876
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -979,23 +994,14 @@ in
->          file = ''"$NIX_DISK_IMAGE"'';
->          driveExtraOpts.cache = "writeback";
->          driveExtraOpts.werror = "report";
-> +        deviceExtraOpts.bootindex = mkIf cfg.useBootLoader "1";
+Approved.
 
-Shouldn't this always be bootindex=1 ?
+This is a very good change and I'm happy to see it. Most of my comments are just minor nitpicks.
+
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
