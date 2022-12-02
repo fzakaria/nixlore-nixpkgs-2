@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evan-goode" <evan-goode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] processing: 3 -> 4.1.1
-Date: Thu, 01 Dec 2022 01:29:47 +0000
-Message-ID: <192148.rc1036606007@nixpkgs.nixlore.dev>
-In-Reply-To: <192148.patch.68ef099f5343@nixpkgs.nixlore.dev>
-References: <192148@nixpkgs.nixlore.dev> <192148.patch.68ef099f5343@nixpkgs.nixlore.dev>
+Date: Fri, 02 Dec 2022 05:55:14 +0000
+Message-ID: <192148.rc1037809492@nixpkgs.nixlore.dev>
+In-Reply-To: <192148.rc1036606007@nixpkgs.nixlore.dev>
+References: <192148@nixpkgs.nixlore.dev> <192148.rc1036606007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192148#discussion_r1036606007
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192148#discussion_r1037809492
+X-GitHub-Login: evan-goode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +    ln -sf ${batik}/* java/libraries/svg/library/
 > +    cp java/libraries/svg/library/lib/batik-all-1.15.jar java/libraries/svg/library/batik.jar
 
+Fixed, strange that it built fine for me. Out of curiosity, what command do you run to build from your local nixpkgs? I have been doing:
+
 ```
-tarring jdk
-tar: Removing leading `/' from member names
-tar: Write checkpoint 10000
-tar: Write checkpoint 20000
-tar: Write checkpoint 30000
-tar: Write checkpoint 40000
-tar: Write checkpoint 50000
-cp: cannot stat 'java/libraries/svg/library/lib/batik-all-1.15.jar': No such file or directory
+nix-env -f ~/git/nixpkgs -iA processing
+```
+
+but I have noticed it doesn't always do a new build, even if I have changed the `.nix` file. The following seems to always do a build:
+
+```
+nix-build ~/git/nixpkgs -A processing --check
 ```
