@@ -1,99 +1,97 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] git-backup: move to git-and-tools
-Date: Fri, 02 Dec 2022 02:32:13 +0000
-Message-ID: <204038.patch.5ffe526116a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] git-crecord: move to git-and-tools
+Date: Fri, 02 Dec 2022 02:32:14 +0000
+Message-ID: <204038.patch.f4c3e8fa5a76@nixpkgs.nixlore.dev>
 In-Reply-To: <204038@nixpkgs.nixlore.dev>
 References: <204038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204038/commits/5ffe526116a7b1b6a8721ccffe266d60a0aacece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204038/commits/f4c3e8fa5a7632726632fd3242e7403360e66fc0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/git-backup/default.nix      | 26 +++++++++++++++++++
- .../version-management/git-backup/default.nix | 26 -------------------
+ .../git-and-tools/git-crecord/default.nix     | 25 +++++++++++++++++++
+ .../git-crecord/default.nix                   | 25 -------------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 27 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/applications/version-management/git-and-tools/git-backup/default.nix
- delete mode 100644 pkgs/applications/version-management/git-backup/default.nix
+ 3 files changed, 26 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-crecord/default.nix
+ delete mode 100644 pkgs/applications/version-management/git-crecord/default.nix
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-backup/default.nix b/pkgs/applications/version-management/git-and-tools/git-backup/default.nix
+diff --git a/pkgs/applications/version-management/git-and-tools/git-crecord/default.nix b/pkgs/applications/version-management/git-and-tools/git-crecord/default.nix
 new file mode 100644
-index 000000000000..8c45fdef3f7d
+index 000000000000..1ad75e75b7bf
 --- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/git-backup/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, Security }:
++++ b/pkgs/applications/version-management/git-and-tools/git-crecord/default.nix
+@@ -0,0 +1,25 @@
++{ lib, fetchFromGitHub, python3 }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "git-backup";
-+  version = "0.2.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "git-crecord";
++  version = "20220324.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "jsdw";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0h31j8clvk4gkw4mgva9p0ypf26zhf7f0y564fdmzyw6rsz9wzcj";
++    owner = "andrewshadura";
++    repo = "git-crecord";
++    rev = version;
++    sha256 = "sha256-LWO9vteTIe54zTDWyRotLKIIi5SaGD0c9s7B5aBHm0s=";
 +  };
 +
-+  cargoSha256 = "0lb53sk7rikmj365gvcvn1hq70d6dmhp0aj2dyipb2qasypqz5l3";
++  propagatedBuildInputs = with python3.pkgs; [ docutils ];
 +
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
++  # has no tests
++  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/jsdw/git-backup";
-+    description = "A tool to help you backup your git repositories from services like GitHub";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.marsam ];
++    homepage = "https://github.com/andrewshadura/git-crecord";
++    description = "Git subcommand to interactively select changes to commit or stage";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ onny ];
 +  };
 +}
-diff --git a/pkgs/applications/version-management/git-backup/default.nix b/pkgs/applications/version-management/git-backup/default.nix
+diff --git a/pkgs/applications/version-management/git-crecord/default.nix b/pkgs/applications/version-management/git-crecord/default.nix
 deleted file mode 100644
-index 8c45fdef3f7d..000000000000
---- a/pkgs/applications/version-management/git-backup/default.nix
+index 1ad75e75b7bf..000000000000
+--- a/pkgs/applications/version-management/git-crecord/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, Security }:
+@@ -1,25 +0,0 @@
+-{ lib, fetchFromGitHub, python3 }:
 -
--rustPlatform.buildRustPackage rec {
--  pname = "git-backup";
--  version = "0.2.0";
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "git-crecord";
+-  version = "20220324.0";
 -
 -  src = fetchFromGitHub {
--    owner = "jsdw";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "0h31j8clvk4gkw4mgva9p0ypf26zhf7f0y564fdmzyw6rsz9wzcj";
+-    owner = "andrewshadura";
+-    repo = "git-crecord";
+-    rev = version;
+-    sha256 = "sha256-LWO9vteTIe54zTDWyRotLKIIi5SaGD0c9s7B5aBHm0s=";
 -  };
 -
--  cargoSha256 = "0lb53sk7rikmj365gvcvn1hq70d6dmhp0aj2dyipb2qasypqz5l3";
+-  propagatedBuildInputs = with python3.pkgs; [ docutils ];
 -
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
+-  # has no tests
+-  doCheck = false;
 -
 -  meta = with lib; {
--    homepage = "https://github.com/jsdw/git-backup";
--    description = "A tool to help you backup your git repositories from services like GitHub";
--    license = licenses.mit;
--    maintainers = [ maintainers.marsam ];
+-    homepage = "https://github.com/andrewshadura/git-crecord";
+-    description = "Git subcommand to interactively select changes to commit or stage";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ onny ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 15f5df047c9e..a4220a1d1dd3 100644
+index a4220a1d1dd3..22520c82df5c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1651,7 +1651,7 @@ with pkgs;
+@@ -1680,7 +1680,7 @@ with pkgs;
  
-   git-appraise = callPackage ../applications/version-management/git-and-tools/git-appraise { };
+   git-cola = callPackage ../applications/version-management/git-and-tools/git-cola { };
  
--  git-backup = callPackage ../applications/version-management/git-backup {
-+  git-backup = callPackage ../applications/version-management/git-and-tools/git-backup {
-     openssl = openssl_1_1;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+-  git-crecord = callPackage ../applications/version-management/git-crecord { };
++  git-crecord = callPackage ../applications/version-management/git-and-tools/git-crecord { };
+ 
+   git-credential-1password = callPackage ../applications/version-management/git-and-tools/git-credential-1password { };
+ 
