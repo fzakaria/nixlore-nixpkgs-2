@@ -1,27 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mesa 22.3.1
-Date: Fri, 02 Dec 2022 15:27:51 +0000
-Message-ID: <204125.rc1038257018@nixpkgs.nixlore.dev>
-In-Reply-To: <204125.rc1038255383@nixpkgs.nixlore.dev>
-References: <204125@nixpkgs.nixlore.dev> <204125.rc1038255383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Add context to the "option does not exist" error
+Date: Fri, 02 Dec 2022 15:27:58 +0000
+Message-ID: <204086.c1335421088@nixpkgs.nixlore.dev>
+In-Reply-To: <204086@nixpkgs.nixlore.dev>
+References: <204086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#discussion_r1038257018
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204086#issuecomment-1335421088
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -37,9 +41,15 @@ with lib;
-> [...]
-> +  version = "22.3.0";
->    branch  = versions.major version;
->  
-> +  rust-bindgen' = rust-bindgen.override {
-> +    rust-bindgen-unwrapped = rust-bindgen.unwrapped.override {
-> +      clang = llvmPackages.clang;
-> +    };
-> +  };
-
-The default bindgen is wrapped with libclang 11 which is too old for building rusticl.
+It's really unfortunate how the most useful traces added with `addErrorContext` are almost invisible in Nix's trace output :cry:
