@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hr: 1.3 -> 1.4
-Date: Fri, 02 Dec 2022 01:51:35 +0000
-Message-ID: <204032.patch.1dfeed64ce6e@nixpkgs.nixlore.dev>
-In-Reply-To: <204032@nixpkgs.nixlore.dev>
-References: <204032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark packages that never built ok broken
+Date: Fri, 02 Dec 2022 01:54:20 +0000
+Message-ID: <203997.rc1037718654@nixpkgs.nixlore.dev>
+In-Reply-To: <203997.patch.daa50b9e94d0@nixpkgs.nixlore.dev>
+References: <203997@nixpkgs.nixlore.dev> <203997.patch.daa50b9e94d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204032/commits/1dfeed64ce6e03ebb08734613f1813dab2037c34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203997#discussion_r1037718654
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/openspades/default.nix b/pkgs/games/openspades/default.nix
+> @@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
+>    NIX_CFLAGS_LINK = "-lopenal";
+>  
+>    meta = with lib; {
+> -    broken = stdenv.isDarwin;
+> +    broken = (stdenv.isDarwin && stdenv.isAarch64) || (stdenv.isLinux && stdenv.isAarch64) || (stdenv.isDarwin && stdenv.isx86_64);  # never built on aarch64-linux since first introduction in nixpkgs
 
-diff --git a/pkgs/applications/misc/hr/default.nix b/pkgs/applications/misc/hr/default.nix
-index 706a8ff74955..7435d02c99c8 100644
---- a/pkgs/applications/misc/hr/default.nix
-+++ b/pkgs/applications/misc/hr/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hr";
--  version = "1.3";
-+  version = "1.4";
- 
-   src = fetchFromGitHub {
-     owner = "LuRsT";
-     repo = "hr";
-     rev = version;
--    sha256 = "068kq37lbqfjzh28rlvkprni38ii991naawylwvq6d43y9dpzs2b";
-+    sha256 = "sha256-Pcnkiq7ipLoz6MFWZkCIxneUuZ3w/d+iqiyTz55WZvs=";
-   };
- 
-   dontBuild = true;
+for example here we definitely want to split the comment into an extra line
