@@ -1,15 +1,34 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge pull request #203233 from NixOS/backport-202527-to-release-22.11
-Date: Fri, 02 Dec 2022 15:18:10 +0000
-Message-ID: <204126.patch.eb25660fc7ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] tests.fetchurl: remove alias usage
+Date: Fri, 02 Dec 2022 15:18:11 +0000
+Message-ID: <204126.patch.49bbd2ba3645@nixpkgs.nixlore.dev>
 In-Reply-To: <204126@nixpkgs.nixlore.dev>
 References: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/eb25660fc7ac66976f85bf7ae887a44b908d114c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/49bbd2ba3645520747ff1c17cd7e07ab9d35fdc0
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit eb25660fc7ac66976f85bf7ae887a44b908d114c is a merge and has no patch of its own.]
+(cherry picked from commit 3452cd83167a1c7dcfb0f065686386fbecce237f)
+---
+ pkgs/build-support/fetchurl/tests.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/fetchurl/tests.nix b/pkgs/build-support/fetchurl/tests.nix
+index fc7fb25e158f..e348d77db0bd 100644
+--- a/pkgs/build-support/fetchurl/tests.nix
++++ b/pkgs/build-support/fetchurl/tests.nix
+@@ -1,8 +1,8 @@
+-{ invalidateFetcherByDrvHash, fetchurl, jq, moreutils, ... }: {
++{ testers, fetchurl, jq, moreutils, ... }: {
+   # Tests that we can send custom headers with spaces in them
+   header =
+     let headerValue = "Test '\" <- These are some quotes";
+-    in invalidateFetcherByDrvHash fetchurl {
++    in testers.invalidateFetcherByDrvHash fetchurl {
+       url = "https://httpbin.org/headers";
+       sha256 = builtins.hashString "sha256" (headerValue + "\n");
+       curlOptsList = [ "-H" "Hello: ${headerValue}" ];
