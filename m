@@ -1,15 +1,15 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] citrix_workspace: 22.07.0 -> 22.12.0
-Date: Fri, 02 Dec 2022 07:06:53 +0000
-Message-ID: <196585.c1334840614@nixpkgs.nixlore.dev>
-In-Reply-To: <196585@nixpkgs.nixlore.dev>
-References: <196585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mmsd: init at 1.12.1 with module
+Date: Fri, 02 Dec 2022 13:12:17 +0000
+Message-ID: <196965.c1335216790@nixpkgs.nixlore.dev>
+In-Reply-To: <196965@nixpkgs.nixlore.dev>
+References: <196965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196585#issuecomment-1334840614
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196965#issuecomment-1335216790
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have just tested 22.12.0 successfully so I'd say this is ready to merge :)
+- [X] Add a release note for `23.05`.
