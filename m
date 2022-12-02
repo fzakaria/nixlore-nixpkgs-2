@@ -1,15 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ViennaRNA: 2.4.18 -> 2.5.1, unbreak on aarch64-darwin
-Date: Fri, 02 Dec 2022 23:23:09 +0000
-Message-ID: <204149.merged.1670023389@nixpkgs.nixlore.dev>
-In-Reply-To: <204149@nixpkgs.nixlore.dev>
-References: <204149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt515.qt3d: fix build on aarch64-darwin
+Date: Fri, 02 Dec 2022 23:25:26 +0000
+Message-ID: <204130.rc1038621969@nixpkgs.nixlore.dev>
+In-Reply-To: <204130.rc1038620751@nixpkgs.nixlore.dev>
+References: <204130@nixpkgs.nixlore.dev> <204130.rc1038620751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204149
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204130#discussion_r1038621969
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85f5d65b7e37f84ef0f09f4b8a4dfecf3f9f21cc.
+> diff --git a/pkgs/development/libraries/qt-5/modules/qt3d.nix b/pkgs/development/libraries/qt-5/modules/qt3d.nix
+> @@ -1,7 +1,9 @@
+> -{ qtModule, qtbase, qtdeclarative }:
+> +{ lib, stdenv, qtModule, qtbase, qtdeclarative }:
+>  
+> -qtModule {
+> +qtModule ({
+
+Oh, my bad. Fixed.
