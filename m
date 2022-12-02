@@ -1,31 +1,30 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Chris Montgomery" <chris@cdom.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x265: disable asm on riscv
-Date: Fri, 02 Dec 2022 14:51:20 +0000
-Message-ID: <204118.patch.ce512b678cac@nixpkgs.nixlore.dev>
-In-Reply-To: <204118@nixpkgs.nixlore.dev>
-References: <204118@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] iosevka-bin: add @montchr as maintainer
+Date: Fri, 02 Dec 2022 14:51:21 +0000
+Message-ID: <204116.patch.4cb7fffa6e88@nixpkgs.nixlore.dev>
+In-Reply-To: <204116@nixpkgs.nixlore.dev>
+References: <204116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204118/commits/ce512b678cac6d100b48e6dab90cae5626df08d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204116/commits/4cb7fffa6e8823563c2f4408201b57af5b9aa9ef
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/x265/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/data/fonts/iosevka/bin.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
-index b4a7777b8911..7e81d8ff6115 100644
---- a/pkgs/development/libraries/x265/default.nix
-+++ b/pkgs/development/libraries/x265/default.nix
-@@ -34,6 +34,8 @@ let
-     (mkFlag ppaSupport "ENABLE_PPA")
-     (mkFlag vtuneSupport "ENABLE_VTUNE")
-     (mkFlag werrorSupport "WARNINGS_AS_ERRORS")
-+    # Potentially riscv cross could be fixed by providing the correct CMAKE_SYSTEM_PROCESSOR flag
-+    (mkFlag (!(isCross && stdenv.hostPlatform.isRiscV)) "ENABLE_ASSEMBLY")
-   ];
+diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
+index 5544e846475b..0eabedc7c0bb 100644
+--- a/pkgs/data/fonts/iosevka/bin.nix
++++ b/pkgs/data/fonts/iosevka/bin.nix
+@@ -34,6 +34,7 @@ in stdenv.mkDerivation rec {
+     inherit (iosevka.meta) homepage downloadPage description license platforms;
+     maintainers = with lib.maintainers; [
+       cstrahan
++      montchr
+     ];
+   };
  
-   cmakeStaticLibFlags = [
