@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-canary: 0.0.143 -> 0.0.144
-Date: Fri, 02 Dec 2022 09:05:57 +0000
-Message-ID: <204070.patch.9d0094f9473e@nixpkgs.nixlore.dev>
-In-Reply-To: <204070@nixpkgs.nixlore.dev>
-References: <204070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] unpin various packages to openssl_1_1
+Date: Fri, 02 Dec 2022 09:12:36 +0000
+Message-ID: <204069.c1334962056@nixpkgs.nixlore.dev>
+In-Reply-To: <204069@nixpkgs.nixlore.dev>
+References: <204069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204070/commits/9d0094f9473ec4b883c07630e354a9d8239ebef6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204069#issuecomment-1334962056
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 204069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 9fd102705563..56f58e3e566c 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -3,7 +3,7 @@ let
-   versions = if stdenv.isLinux then {
-     stable = "0.0.21";
-     ptb = "0.0.35";
--    canary = "0.0.143";
-+    canary = "0.0.144";
-   } else {
-     stable = "0.0.264";
-     ptb = "0.0.59";
-@@ -22,7 +22,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        sha256 = "sha256-K+yyg9GTAvggfn4JQCTmq016tMyyzq+nD7aL3+bWFlo=";
-+        sha256 = "sha256-/le3YT8djSj60H+Pq1qUxqc8CNgEZladOeFa9D2ZGl8=";
-       };
-     };
-     x86_64-darwin = {
+  2 packages marked as broken and skipped:
+
+- hottext
+- ipfs
+
+  43 packages built:
+
+- kubo
+- libstrophe
+- lighttpd
+- mdbook-plantuml
+- mosdepth
+- nfd
+- nim (nimPackages.nim)
+- nim-unwrapped
+- nimPackages.bumpy
+- nimPackages.c2nim
+- nimPackages.flatty
+- nimPackages.hts-nim
+- nimPackages.jsonschema
+- nimPackages.jsony
+- nimPackages.nim_builder
+- nimPackages.pixie
+- nimPackages.rocksdb
+- nimPackages.sass
+- nimPackages.sdl2
+- nimPackages.snappy
+- nimPackages.spry
+- nimPackages.spryvm
+- nimPackages.stew
+- nimPackages.tempfile
+- nimPackages.ui
+- nimPackages.vmath
+- nimPackages.zippy
+- nimble-unwrapped
+- nimlsp
+- nimmm
+- nitch
+- nitter
+- nix-binary-cache
+- nrpl
+- profanity
+- python310Packages.ipwhl
+- python39Packages.ipwhl
+- quill
+- swaycwd
+- tridactyl-native
+- vimPlugins.fruzzy
+- xidel
+- xmppc
