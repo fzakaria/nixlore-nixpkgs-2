@@ -1,15 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] lib/modules: Add context to the "option does not exist" error
-Date: Fri, 02 Dec 2022 15:58:38 +0000
-Message-ID: <204131.merged.1669996718@nixpkgs.nixlore.dev>
-In-Reply-To: <204131@nixpkgs.nixlore.dev>
-References: <204131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mesa 22.3.1
+Date: Fri, 02 Dec 2022 16:00:39 +0000
+Message-ID: <204125.rc1038290237@nixpkgs.nixlore.dev>
+In-Reply-To: <204125.rc1038255383@nixpkgs.nixlore.dev>
+References: <204125@nixpkgs.nixlore.dev> <204125.rc1038255383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204131
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#discussion_r1038290237
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 4c00194f56c3e2cf4758fa1f97f901a6a21b1ebf.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -37,9 +41,15 @@ with lib;
+> [...]
+> +  version = "22.3.0";
+>    branch  = versions.major version;
+>  
+> +  rust-bindgen' = rust-bindgen.override {
+> +    rust-bindgen-unwrapped = rust-bindgen.unwrapped.override {
+> +      clang = llvmPackages.clang;
+> +    };
+> +  };
+
+to make this a little less ugly I would suggest to add an easier way to overwrite clang for rust-bindgen.
