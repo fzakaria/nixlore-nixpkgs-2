@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fox: 1.7.9 -> 1.7.81, unbreak on aarch64-darwin
-Date: Fri, 02 Dec 2022 19:46:59 +0000
-Message-ID: <204142.rc1038474311@nixpkgs.nixlore.dev>
-In-Reply-To: <204142.rc1038460733@nixpkgs.nixlore.dev>
-References: <204142@nixpkgs.nixlore.dev> <204142.rc1038460733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-static-sites-client: init at 1.0.021731
+Date: Fri, 02 Dec 2022 19:47:27 +0000
+Message-ID: <204145.rc1038474628@nixpkgs.nixlore.dev>
+In-Reply-To: <204145.patch.8909db923f2b@nixpkgs.nixlore.dev>
+References: <204145@nixpkgs.nixlore.dev> <204145.patch.8909db923f2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204142#discussion_r1038474311
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204145#discussion_r1038474628
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fox/default.nix b/pkgs/development/libraries/fox/default.nix
-> @@ -1,31 +1,32 @@
+> diff --git a/pkgs/development/tools/azure-static-sites-client/default.nix b/pkgs/development/tools/azure-static-sites-client/default.nix
+> @@ -0,0 +1,116 @@
 > [...]
->    pname = "fox";
-> -  version = "1.7.9";
-> +  version = "1.7.81";
->  
->    src = fetchurl {
-> -    url = "ftp://ftp.fox-toolkit.org/pub/${pname}-${version}.tar.gz";
-> -    sha256 = "1jb9368xsin3ppdf6979n5s7in3s9klbxqbwcp0z8misjixl7nzg";
-> +    url = "http://fox-toolkit.org/ftp/${pname}-${version}.tar.gz";
+> +, openssl_1_1
+> +, zlib
+> +, azure-static-sites-client
+> +  # "latest", "stable" or "backup"
+> +, versionFlavor ? "stable"
+> +}:
+> +let
+> +  icu = icu70;
 
-Their SSL certificate is self-signed, so no-go...
+This should be done in top-level or not at all.
