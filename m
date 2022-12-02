@@ -1,17 +1,20 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages."@azure/static-web-apps-cli": init at 1.0.3
-Date: Fri, 02 Dec 2022 09:59:04 +0000
-Message-ID: <204074.c1335011037@nixpkgs.nixlore.dev>
-In-Reply-To: <204074@nixpkgs.nixlore.dev>
-References: <204074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] ft2-clone: 1.61 -> 1.62
+Date: Fri, 02 Dec 2022 10:00:22 +0000
+Message-ID: <204076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204074#issuecomment-1335011037
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204076
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~You should also add an entry to `main-programs.nix` to make it available as `swa`.~
+Bot-based backport to `release-22.11`, triggered by a label in #204024.
 
-Totally overlooked that you already did that.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204076
+base-commit: 14d4e8f09ad7590f6b52ee57fdb60a8460462f2c
