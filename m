@@ -1,17 +1,27 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cups-pdf(-to-pdf): init
-Date: Thu, 01 Dec 2022 19:30:06 +0000
-Message-ID: <182360.c1334258070@nixpkgs.nixlore.dev>
-In-Reply-To: <182360@nixpkgs.nixlore.dev>
-References: <182360@nixpkgs.nixlore.dev>
+Date: Fri, 02 Dec 2022 14:41:31 +0000
+Message-ID: <182360.rc1038210487@nixpkgs.nixlore.dev>
+In-Reply-To: <182360.patch.85aeeac28dea@nixpkgs.nixlore.dev>
+References: <182360@nixpkgs.nixlore.dev> <182360.patch.85aeeac28dea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182360#issuecomment-1334258070
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182360#discussion_r1038210487
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you move the release notes to 23.05 ?
+> diff --git a/pkgs/misc/cups/drivers/cups-pdf-to-pdf/default.nix b/pkgs/misc/cups/drivers/cups-pdf-to-pdf/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    sed -r 's|(gscall, size, ")cp |\1${coreutils}/bin/cp |' cups-pdf.c -i
+> +  '';
+> +
+> +  # gcc command line is taken from original cups-pdf's README file
+> +  # https://fossies.org/linux/cups-pdf/README
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    gcc -O9 -s cups-pdf.c -o cups-pdf -lcups
 
-Done.  Also rebased onto current `nixos-unstable`.  Test still passes.
+This fails on Darwin, which is definitely something that can be used there I think.
