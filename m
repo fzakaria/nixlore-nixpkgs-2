@@ -1,17 +1,20 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cc-wrapper-test: support cross compilers
-Date: Thu, 01 Dec 2022 22:13:51 +0000
-Message-ID: <163117.c1334515958@nixpkgs.nixlore.dev>
+Date: Fri, 02 Dec 2022 06:16:11 +0000
+Message-ID: <163117.c1334810523@nixpkgs.nixlore.dev>
 In-Reply-To: <163117@nixpkgs.nixlore.dev>
 References: <163117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163117#issuecomment-1334515958
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163117#issuecomment-1334810523
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also found that the sanitizer tests are broken on Darwin. A comment in the file says that too, but they seem to be enabled anyway... https://hydra.nixos.org/build/199311100/nixlog/2
-
-Maybe just explicitly disable darwin support while you're at it
+Seems that sanitizers does not work under qemu-user either.
+```
+cc-wrapper-test-aarch64-unknown-linux-gnu> ==265==LeakSanitizer has encountered a fatal error.
+cc-wrapper-test-aarch64-unknown-linux-gnu> ==265==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+cc-wrapper-test-aarch64-unknown-linux-gnu> ==265==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+```
