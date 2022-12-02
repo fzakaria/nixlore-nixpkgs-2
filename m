@@ -1,20 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix GHC loadArchive clang++ error on macOS
-Date: Thu, 01 Dec 2022 19:15:39 +0000
-Message-ID: <149942.c1334232296@nixpkgs.nixlore.dev>
+Date: Fri, 02 Dec 2022 00:46:24 +0000
+Message-ID: <149942.c1334626830@nixpkgs.nixlore.dev>
 In-Reply-To: <149942@nixpkgs.nixlore.dev>
 References: <149942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149942#issuecomment-1334232296
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149942#issuecomment-1334626830
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As stated above, the workaround is not satisfactory, as it may break legitimate use cases that are already working today.
+i agree that this solution is unsatisfactory, however as far as i can tell "something" does need to be done to address this. i'm fine with closing this PR, but i hesitated to do so because it has more activity (and more context) than the discussion at #149937.
 
-Building cabal-install on darwin is unaffected by this issue:
-
-* https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/cabal-install.aarch64-darwin
-* https://hydra.nixos.org/job/nixpkgs/trunk/cabal-install.x86_64-darwin
+if anyone has any ideas for how we should fix this, i'd be more than willing to dedicate some time to exploring them and patching things properly.
