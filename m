@@ -1,19 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitleaks: 8.15.1 -> 8.15.2
-Date: Fri, 02 Dec 2022 16:22:25 +0000
-Message-ID: <204138.c1335498306@nixpkgs.nixlore.dev>
-In-Reply-To: <204138@nixpkgs.nixlore.dev>
-References: <204138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimUtils.packdir: only include python3 if needed
+Date: Fri, 02 Dec 2022 16:24:49 +0000
+Message-ID: <204128.rc1038313000@nixpkgs.nixlore.dev>
+In-Reply-To: <204128.rc1038301826@nixpkgs.nixlore.dev>
+References: <204128@nixpkgs.nixlore.dev> <204128.rc1038301826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204138#issuecomment-1335498306
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204128#discussion_r1038313000
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 204138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-utils.nix b/pkgs/applications/editors/vim/plugins/vim-utils.nix
+> @@ -201,7 +201,7 @@ let
+>          ln -s ${python3Env}/${python3Env.sitePackages} $out/pack/${packageName}/start/__python3_dependencies/python3
+>        '';
+>      in
+> -      [ packdirStart packdirOpt python3link ];
+> +      [ packdirStart packdirOpt ] ++ lib.optional (allPython3Dependencies {} != []) python3link;
 
-  1 package built:
-
-- gitleaks
+That's a good point, I guess we should pass `python3.pkgs` instead?
