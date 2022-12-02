@@ -1,15 +1,17 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] resholve: add usable (overridden) python27
-Date: Fri, 02 Dec 2022 16:25:37 +0000
-Message-ID: <204023.c1335501588@nixpkgs.nixlore.dev>
-In-Reply-To: <204023@nixpkgs.nixlore.dev>
-References: <204023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyopenssl: unbreak on aarch64-darwin
+Date: Fri, 02 Dec 2022 16:43:02 +0000
+Message-ID: <204002.r1202777217@nixpkgs.nixlore.dev>
+In-Reply-To: <204002@nixpkgs.nixlore.dev>
+References: <204002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204023#issuecomment-1335501588
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204002#pullrequestreview-1202777217
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada marked ready for review
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
