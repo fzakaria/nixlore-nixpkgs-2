@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
-Date: Fri, 02 Dec 2022 19:15:25 +0000
-Message-ID: <202022.c1335698317@nixpkgs.nixlore.dev>
-In-Reply-To: <202022@nixpkgs.nixlore.dev>
-References: <202022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
+Date: Fri, 02 Dec 2022 21:06:11 +0000
+Message-ID: <201859.c1335845182@nixpkgs.nixlore.dev>
+In-Reply-To: <201859@nixpkgs.nixlore.dev>
+References: <201859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1335698317
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1335845182
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've published hackage releases for my remaining packages.
+https://github.com/NixOS/nixpkgs/pull/204177.
