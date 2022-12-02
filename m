@@ -1,124 +1,122 @@
-From: "Krisztian Szabo" <krisztian@deep-impact.ch>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] asc: 2.6.0.0 -> 2.6.3.0
-Date: Fri, 02 Dec 2022 15:17:11 +0000
-Message-ID: <204126.patch.072ee64d47f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] multipath-tools: 0.8.3 -> 0.9.3
+Date: Fri, 02 Dec 2022 15:17:12 +0000
+Message-ID: <204126.patch.1e0101565d13@nixpkgs.nixlore.dev>
 In-Reply-To: <204126@nixpkgs.nixlore.dev>
 References: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/072ee64d47f7345f6bfeb109d658a228d8a88664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/1e0101565d13fcb641d2d8680a8f2c066ab8895e
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fixes build
-- Updated to new source repository which users newer libraries
+enable tests
 
-(cherry picked from commit a63ffb18cbea25f8dbe7d7f83600d293842d8176)
+(cherry picked from commit a39a869cac6d40c301affca3b54b3b48ea2a1b19)
 ---
- pkgs/games/asc/default.nix      | 72 ++++++++++++++++++++++++++-------
- pkgs/top-level/all-packages.nix |  1 -
- 2 files changed, 57 insertions(+), 16 deletions(-)
+ .../linux/multipath-tools/default.nix         | 48 +++++++++++--------
+ .../linux/multipath-tools/json-c-0.14.patch   | 21 --------
+ 2 files changed, 29 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch
 
-diff --git a/pkgs/games/asc/default.nix b/pkgs/games/asc/default.nix
-index f351040ff883..94a16f60140d 100644
---- a/pkgs/games/asc/default.nix
-+++ b/pkgs/games/asc/default.nix
-@@ -1,27 +1,69 @@
--{ fetchurl, lib, stdenv, SDL, SDL_image, SDL_mixer, SDL_sound, libsigcxx, physfs
--, boost, expat, freetype, libjpeg, wxGTK32, lua, perl, pkg-config, zlib, zip, bzip2
--, libpng, libtiff, fluidsynth, libmikmod, libvorbis, flac, libogg }:
-+{ fetchFromGitHub
-+, lib
+diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
+index 437fe9bd1bd9..d39da5fb9d7f 100644
+--- a/pkgs/os-specific/linux/multipath-tools/default.nix
++++ b/pkgs/os-specific/linux/multipath-tools/default.nix
+@@ -1,27 +1,30 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pkg-config, perl, lvm2, libaio, readline, systemd, liburcu, json_c, kmod, nixosTests }:
++{ lib
 +, stdenv
-+, SDL
-+, SDL_image
-+, SDL_mixer
-+, SDL_sound
-+, libsigcxx
-+, physfs
-+, boost
-+, expat
-+, freetype
-+, libjpeg
-+, wxGTK32
-+, lua
-+, perl
++, fetchFromGitHub
 +, pkg-config
-+, zlib
-+, zip
-+, bzip2
-+, libpng
-+, libtiff
-+, fluidsynth
-+, libmikmod
-+, libvorbis
-+, flac
-+, libogg
++, perl
++, lvm2
++, libaio
++, readline
++, systemd
++, liburcu
++, json_c
++, kmod
++, cmocka
++, nixosTests
 +}:
  
  stdenv.mkDerivation rec {
-   pname = "asc";
--  version = "2.6.0.0";
-+  version = "2.6.3.0";
+   pname = "multipath-tools";
+-  version = "0.8.3";
++  version = "0.9.3";
  
 -  src = fetchurl {
--    url = "mirror://sourceforge/asc-hq/asc-${version}.tar.bz2";
--    sha256 = "1fybasb6srqfg6pqbvh0s0vvzjq9r0n6aq0z44hs7n68kmaam775";
+-    name = "${pname}-${version}.tar.gz";
+-    url = "https://git.opensvc.com/gitweb.cgi?p=multipath-tools/.git;a=snapshot;h=refs/tags/${version};sf=tgz";
+-    sha256 = "1mgjylklh1cx8px8ffgl12kyc0ln3445vbabd2sy8chq31rpiiq8";
 +  src = fetchFromGitHub {
-+    owner = "ValHaris";
-+    repo = "asc-hq";
-+    rev = "fa3bca082a5cea2b35812349f99b877f0113aef0";
-+    sha256 = "atamYCN2mOqxV6auToTeWdpKuFfC+GLfLdRsfT0ouwQ=";
++    owner = "opensvc";
++    repo = "multipath-tools";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-pIGeZ+jB+6GqkfVN83axHIuY/BobQ+zs+tH+MkLIln0=";
    };
  
--  configureFlags = [ "--disable-paragui" "--disable-paraguitest" ];
+-  patches = [
+-    # fix build with json-c 0.14 https://www.redhat.com/archives/dm-devel/2020-May/msg00261.html
+-    ./json-c-0.14.patch
 -
--  NIX_CFLAGS_COMPILE = "-fpermissive -Wno-error=narrowing -std=c++11"; # I'm too lazy to catch all gcc47-related problems
--  hardeningDisable = [ "format" ];
+-    # pull upstream fix for -fno-common toolchains like clang-12
+-    (fetchpatch {
+-        name = "fno-common.patch";
+-        url = "https://github.com/opensvc/multipath-tools/commit/23a9247fa89cd0c84fe7e0f32468fd698b1caa48.patch";
+-        sha256 = "10hq0g2jfkfbmwhm4x4q5cgsswj30lm34ib153alqzjzsxc1hqjk";
+-    })
+-  ];
 -
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
--    SDL SDL_image SDL_mixer SDL_sound libsigcxx physfs boost expat
--    freetype libjpeg wxGTK32 lua perl zlib zip bzip2 libpng
--    libtiff fluidsynth libmikmod flac libvorbis libogg
-+    SDL
-+    SDL_image
-+    SDL_mixer
-+    SDL_sound
-+    physfs
-+    boost
-+    expat
-+    freetype
-+    libjpeg
-+    wxGTK32
-+    lua
-+    perl
-+    zlib
-+    zip
-+    bzip2
-+    libpng
-+    libtiff
-+    fluidsynth
-+    libmikmod
-+    flac
-+    libvorbis
-+    libogg
-+    libsigcxx
+   postPatch = ''
+     substituteInPlace libmultipath/Makefile \
+       --replace /usr/include/libdevmapper.h ${lib.getDev lvm2}/include/libdevmapper.h
+@@ -53,10 +56,17 @@ stdenv.mkDerivation rec {
+     "SYSTEMDPATH=lib"
    ];
  
++  doCheck = true;
++  preCheck = ''
++    # skip test attempting to access /sys/dev/block
++    substituteInPlace tests/Makefile --replace ' devt ' ' '
++  '';
++  checkInputs = [ cmocka ];
++
+   passthru.tests = { inherit (nixosTests) iscsi-multipath-root; };
+ 
    meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bbb6138f2969..0b510508d315 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33938,7 +33938,6 @@ with pkgs;
- 
-   asc = callPackage ../games/asc {
-     lua = lua5_1;
--    libsigcxx = libsigcxx12;
-     physfs = physfs_2;
-   };
- 
+-    description = "Tools for the Linux multipathing driver";
++    description = "Tools for the Linux multipathing storage driver";
+     homepage = "http://christophe.varoqui.free.fr/";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+diff --git a/pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch b/pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch
+deleted file mode 100644
+index d5fee4248830..000000000000
+--- a/pkgs/os-specific/linux/multipath-tools/json-c-0.14.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/libdmmp/libdmmp_private.h b/libdmmp/libdmmp_private.h
+-index ac85b63f..b1a6ddea 100644
+---- a/libdmmp/libdmmp_private.h
+-+++ b/libdmmp/libdmmp_private.h
+-@@ -30,6 +30,7 @@
+- #include <stdint.h>
+- #include <string.h>
+- #include <assert.h>
+-+#include <stdbool.h>
+- #include <json.h>
+- 
+- #include "libdmmp/libdmmp.h"
+-@@ -82,7 +83,7 @@ static out_type func_name(struct dmmp_context *ctx, const char *var_name) { \
+- do { \
+- 	json_type j_type = json_type_null; \
+- 	json_object *j_obj_tmp = NULL; \
+--	if (json_object_object_get_ex(j_obj, key, &j_obj_tmp) != TRUE) { \
+-+	if (json_object_object_get_ex(j_obj, key, &j_obj_tmp) != true) { \
+- 		_error(ctx, "Invalid JSON output from multipathd IPC: " \
+- 		       "key '%s' not found", key); \
+- 		rc = DMMP_ERR_IPC_ERROR; \
