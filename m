@@ -1,17 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vector: 0.25.1 -> 0.25.2
-Date: Fri, 02 Dec 2022 22:56:29 +0000
-Message-ID: <204127.r1203209677@nixpkgs.nixlore.dev>
-In-Reply-To: <204127@nixpkgs.nixlore.dev>
-References: <204127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: Restore libxcrypt CFLAGS and LIBS in configureFlags
+Date: Fri, 02 Dec 2022 22:56:37 +0000
+Message-ID: <204180.c1335940436@nixpkgs.nixlore.dev>
+In-Reply-To: <204180@nixpkgs.nixlore.dev>
+References: <204180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204127#pullrequestreview-1203209677
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204180#issuecomment-1335940436
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Just my 16-cpu desktop :) I use `contentAddressedByDefault = true` (and a few other speedup hacks) for `staging` checkout to avoid/speedup mostly no-op rebuilds.
 
-The github hash is not updated it seems
+Usually when the error comes up on this hacked setup I check the package failure on vanilla `staging`. For a single package it does not take much time to verify.
