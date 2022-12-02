@@ -1,32 +1,38 @@
-From: "Corbin Simpson" <cds@corbinsimpson.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] Explain why unit tests are disabled.
-Date: Fri, 02 Dec 2022 23:33:15 +0000
-Message-ID: <204198.patch.1f1d1cf5a585@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] igraph: 0.10.2 -> 0.10.3
+Date: Fri, 02 Dec 2022 23:33:16 +0000
+Message-ID: <204198.patch.d57ec2ef092b@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/1f1d1cf5a5854bf709b8382f138e6f4af329b2c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/d57ec2ef092bd5e3dade2923a03a5fa12c2a7a3c
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was requested during code review.
 ---
- pkgs/development/python-modules/yark/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/igraph/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
-index 3b03b89ce9bf..c9be7901c14a 100644
---- a/pkgs/development/python-modules/yark/default.nix
-+++ b/pkgs/development/python-modules/yark/default.nix
-@@ -14,6 +14,8 @@ buildPythonPackage rec {
-     click colorama flask requests yt-dlp
-   ];
+diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
+index 4220922567db..9aea9e545395 100644
+--- a/pkgs/development/libraries/igraph/default.nix
++++ b/pkgs/development/libraries/igraph/default.nix
+@@ -26,13 +26,13 @@ assert (blas.isILP64 == lapack.isILP64 &&
  
-+  # There aren't any unit tests. If test discovery runs, it will crash, halting the build.
-+  # When upstream adds unit tests, please configure them here. Thanks! ~ C.
-   doCheck = false;
+ stdenv.mkDerivation rec {
+   pname = "igraph";
+-  version = "0.10.2";
++  version = "0.10.3";
  
-   meta = with lib; {
+   src = fetchFromGitHub {
+     owner = "igraph";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-6zX9hyz/8H7r+wzpVwz8jDMfd3nqit3pT+wlP0C40Rg=";
++    hash = "sha256-+U8bo68Q6XX3p2sZiIChjidcRwA10gv9eWccRt4MoYM=";
+   };
+ 
+   postPatch = ''
