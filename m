@@ -1,40 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python310Packages.flake8-bugbear: 22.12.6 -> 23.1.17
-Date: Fri, 02 Dec 2022 23:33:10 +0000
-Message-ID: <204198.patch.3526abb3e144@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python310Packages.google-cloud-org-policy: 1.5.0 -> 1.7.0
+Date: Fri, 02 Dec 2022 23:33:11 +0000
+Message-ID: <204198.patch.6b424b3fd67a@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/3526abb3e144d0e08ef72da972b1a641b9e4c7d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/6b424b3fd67a90f99f4a950b61e79ba503ac2c83
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flake8-bugbear/default.nix | 4 ++--
+ .../python-modules/google-cloud-org-policy/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flake8-bugbear/default.nix b/pkgs/development/python-modules/flake8-bugbear/default.nix
-index d1abca2b6e53..0f6e27e637a6 100644
---- a/pkgs/development/python-modules/flake8-bugbear/default.nix
-+++ b/pkgs/development/python-modules/flake8-bugbear/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/google-cloud-org-policy/default.nix b/pkgs/development/python-modules/google-cloud-org-policy/default.nix
+index 8f708fc65213..5a0147c855e4 100644
+--- a/pkgs/development/python-modules/google-cloud-org-policy/default.nix
++++ b/pkgs/development/python-modules/google-cloud-org-policy/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "flake8-bugbear";
--  version = "22.12.6";
-+  version = "23.1.17";
+   pname = "google-cloud-org-policy";
+-  version = "1.5.0";
++  version = "1.7.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-/XV0dwCkp1kOrXepEaPPEWefBphGB6rQPeTWmo3cHPY=";
-+    hash = "sha256-XfHBQWtx8Chf23U6oxOl9yUsoenxWE3EYV0/edJobAM=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-fA8O/pdUNgY3dwj17D7aoHUjzaXpMmL3w0TU6A6gqHo=";
++    hash = "sha256-V1Fpm8P4XD0USNNG1oD6OFrOeDcJyEvYPaHcWKQhLCQ=";
    };
  
    propagatedBuildInputs = [
