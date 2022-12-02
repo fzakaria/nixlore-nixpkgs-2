@@ -1,34 +1,41 @@
-From: "K900" <me@0upti.me>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mesa: enable separateDebugInfo
-Date: Fri, 02 Dec 2022 15:16:40 +0000
-Message-ID: <204125.patch.cdf92e56f7e5@nixpkgs.nixlore.dev>
-In-Reply-To: <204125@nixpkgs.nixlore.dev>
-References: <204125@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] vector: 0.25.1 -> 0.25.2
+Date: Fri, 02 Dec 2022 15:17:02 +0000
+Message-ID: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125/commits/cdf92e56f7e51e97c7acf3020977be20ba8086c4
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is generally useful, and it also makes rusticl work for ??? reasons ???
----
- pkgs/development/libraries/mesa/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 8d8562468757..067a71e2904b 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -93,6 +93,10 @@ self = stdenv.mkDerivation {
-     ++ lib.optional stdenv.isLinux "driversdev"
-     ++ lib.optional enableOpenCL "opencl";
- 
-+  # FIXME: this fixes rusticl/iris segfaulting on startup, _somehow_.
-+  # Needs more investigating.
-+  separateDebugInfo = true;
-+
-   preConfigure = ''
-     PATH=${llvmPackages.libllvm.dev}/bin:$PATH
-   '';
+nb: making the change from webeditor -> hashes have not been updated -> going to wait for build to fail then update with correct hash from build failure :P
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204126
+base-commit: ea940857072b6e0d65f66cdb863c521967e3881e
