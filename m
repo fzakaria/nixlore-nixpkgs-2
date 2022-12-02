@@ -1,30 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo: add darwin support
-Date: Fri, 02 Dec 2022 19:45:32 +0000
-Message-ID: <204166.patch.0809a9923745@nixpkgs.nixlore.dev>
-In-Reply-To: <204166@nixpkgs.nixlore.dev>
-References: <204166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-static-sites-client: init at 1.0.021731
+Date: Fri, 02 Dec 2022 19:45:44 +0000
+Message-ID: <204145.rc1038473564@nixpkgs.nixlore.dev>
+In-Reply-To: <204145.patch.8909db923f2b@nixpkgs.nixlore.dev>
+References: <204145@nixpkgs.nixlore.dev> <204145.patch.8909db923f2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204166/commits/0809a9923745375d1f1874bd5c5fb689f1226ce5
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204145#discussion_r1038473564
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sudo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/azure-static-sites-client/default.nix b/pkgs/development/tools/azure-static-sites-client/default.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +  isOldVersion = lib.versionOlder flavor.buildId "1.0.021611";
+> +in
+> +stdenv.mkDerivation rec {
+> +  name = "${pname}-${versionFlavor}-${version}";
+> +  pname = "StaticSitesClient";
+> +  version = flavor.buildId;
+> +
+> +  src = sources.${stdenv.targetPlatform.system};
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index eb55297f643b..b381210075e3 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -88,6 +88,6 @@ stdenv.mkDerivation rec {
- 
-     maintainers = with lib.maintainers; [ eelco delroth ];
- 
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.unix;
-   };
- }
+Missing throw or unsupported system
