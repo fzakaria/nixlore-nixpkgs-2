@@ -1,23 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] qemu-vm: remove bootDisk, refactor using make-disk-image with better EFI support
-Date: Fri, 02 Dec 2022 19:41:41 +0000
-Message-ID: <203641.rc1038470586@nixpkgs.nixlore.dev>
-In-Reply-To: <203641.rc1038458067@nixpkgs.nixlore.dev>
-References: <203641@nixpkgs.nixlore.dev> <203641.rc1038458067@nixpkgs.nixlore.dev>
+Subject: Re: [nixos-22.11] pulseaudio bluetooth broken: Could not create aptX capsfilter element
+Date: Fri, 02 Dec 2022 20:06:04 +0000
+Message-ID: <203919.c1335786936@nixpkgs.nixlore.dev>
+In-Reply-To: <203919@nixpkgs.nixlore.dev>
+References: <203919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203641#discussion_r1038470586
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203919#issuecomment-1335786936
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -979,23 +994,14 @@ in
->          file = ''"$NIX_DISK_IMAGE"'';
->          driveExtraOpts.cache = "writeback";
->          driveExtraOpts.werror = "report";
-> +        deviceExtraOpts.bootindex = mkIf cfg.useBootLoader "1";
-
-I have no a good mental model of how bootindex works in interaction with direct kernel boot. :/
-Will investigate.
+Note to self: it looks like some state can be left in `/var/lib/bluetooth` that prevents an otherwise working setup from using a2dp profile (`pactl list cards | grep a2dp` lists the profile as unavailable). Workaround `sudo systemctl stop bluetooth && sudo mv /var/lib/bluetooth{,.bak} && reboot`. Followed by re-pairing device(s).
