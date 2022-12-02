@@ -1,39 +1,43 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dmlive: unstable-2022-08-22 -> unstable-2022-11-19
-Date: Fri, 02 Dec 2022 16:28:36 +0000
-Message-ID: <204140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmlive: unstable-2022-08-22 -> unstable-2022-11-19
+Date: Fri, 02 Dec 2022 16:28:37 +0000
+Message-ID: <204140.patch.16e164f0ef9d@nixpkgs.nixlore.dev>
+In-Reply-To: <204140@nixpkgs.nixlore.dev>
+References: <204140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204140/commits/16e164f0ef9d2422bd441c47caae218cbd67476b
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204140
-base-commit: 260de5901e5bb56563528794bda6ff10ddddb80a
+ pkgs/applications/video/dmlive/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/video/dmlive/default.nix b/pkgs/applications/video/dmlive/default.nix
+index 49c542b459fb..c21c29ff583a 100644
+--- a/pkgs/applications/video/dmlive/default.nix
++++ b/pkgs/applications/video/dmlive/default.nix
+@@ -13,16 +13,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "dmlive";
+-  version = "unstable-2022-08-22";
++  version = "unstable-2022-11-19";
+ 
+   src = fetchFromGitHub {
+     owner = "THMonster";
+     repo = pname;
+-    rev = "fd4fa1859f05350658db598a50d29f59d22b55a1";
+-    hash = "sha256-NVabHLxPHi7hWoztthPmVC5VRKQKglpytuUQOY1Hzrw=";
++    rev = "711319043dca3c1fee44cd60841ef51605b42bce";
++    hash = "sha256-weWl9voqTP/1ZBSLuMFzfWE5NskHNPJnFYy9n9IgcZk=";
+   };
+ 
+-  cargoHash = "sha256-TziP7n9Xgi/wHaiF/NI6noMp1iR6vRuAXxvKJwQHbTw=";
++  cargoHash = "sha256-9bonyOCQfO5Eq8T2GVCri+INCe4RUOK28nw4cnmmAWs=";
+ 
+   OPENSSL_NO_VENDOR = true;
+ 
