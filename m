@@ -1,201 +1,119 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] git-town: move to git-and-tools
-Date: Fri, 02 Dec 2022 02:32:26 +0000
-Message-ID: <204038.patch.16aa4709eb3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] git-up: move to git-and-tools
+Date: Fri, 02 Dec 2022 02:32:27 +0000
+Message-ID: <204038.patch.6d744e7d9613@nixpkgs.nixlore.dev>
 In-Reply-To: <204038@nixpkgs.nixlore.dev>
 References: <204038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204038/commits/16aa4709eb3a5463f5f1e7033e66bf0c67accb63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204038/commits/6d744e7d9613a2ee1ed98f403b9846412963fe16
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/git-town/default.nix        | 77 +++++++++++++++++++
- pkgs/tools/misc/git-town/default.nix          | 77 -------------------
+ .../git-and-tools/git-up/default.nix          | 36 +++++++++++++++++++
+ .../version-management/git-up/default.nix     | 36 -------------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 78 insertions(+), 78 deletions(-)
- create mode 100644 pkgs/applications/version-management/git-and-tools/git-town/default.nix
- delete mode 100644 pkgs/tools/misc/git-town/default.nix
+ 3 files changed, 37 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-up/default.nix
+ delete mode 100644 pkgs/applications/version-management/git-up/default.nix
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-town/default.nix b/pkgs/applications/version-management/git-and-tools/git-town/default.nix
+diff --git a/pkgs/applications/version-management/git-and-tools/git-up/default.nix b/pkgs/applications/version-management/git-and-tools/git-up/default.nix
 new file mode 100644
-index 000000000000..abca61358d99
+index 000000000000..0a366827e40d
 --- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/git-town/default.nix
-@@ -0,0 +1,77 @@
-+{ lib, buildGoModule, fetchFromGitHub, fetchpatch, installShellFiles, git, testers, git-town, makeWrapper }:
++++ b/pkgs/applications/version-management/git-and-tools/git-up/default.nix
+@@ -0,0 +1,36 @@
++{ lib, pythonPackages, git }:
 +
-+buildGoModule rec {
-+  pname = "git-town";
-+  version = "7.8.0";
++pythonPackages.buildPythonApplication rec {
++  pname = "git-up";
++  version = "1.6.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "git-town";
-+    repo = "git-town";
-+    rev = "v${version}";
-+    sha256 = "sha256-g9ooMIMN8DN2FcWYkDC1hICCleQYdHf30PYMCit/NMI=";
++  src = pythonPackages.fetchPypi {
++    inherit pname version;
++    sha256 = "0gs791yb0cndg9879vayvcj329jwhzpk6wrf9ri12l5hg8g490za";
 +  };
 +
-+  patches = [
-+    # Fix "go vet" when building using Go 1.18.
-+    (fetchpatch {
-+      name = "fix-go-vet-in-go-1.18.patch";
-+      url = "https://github.com/git-town/git-town/commit/23eb0aca7b28c6a0afc21db553aa0e35d35891aa.patch";
-+      sha256 = "sha256-EyfhKVrQxRJNrYqaZI04dJogaXs1J+bbOIu7p8g2Clc=";
-+    })
-+  ];
++  # git should be on path for tool to work correctly
++  propagatedBuildInputs = [ git ] ++ (with pythonPackages; [ click colorama docopt GitPython six termcolor ]);
 +
-+  vendorSha256 = null;
-+
-+  nativeBuildInputs = [ installShellFiles makeWrapper ];
-+
-+  buildInputs = [ git ];
-+
-+  ldflags =
-+    let
-+      modulePath = "github.com/git-town/git-town/v${lib.versions.major version}"; in
-+    [
-+      "-s"
-+      "-w"
-+      "-X ${modulePath}/src/cmd.version=v${version}"
-+      "-X ${modulePath}/src/cmd.buildDate=nix"
-+    ];
-+
-+  checkInputs = [ git ];
-+  preCheck =
-+    let
-+      skippedTests = [
-+        "TestGodog"
-+        "TestRunner_CreateChildFeatureBranch"
-+        "TestShellRunner_RunStringWith_Dir"
-+        "TestMockingShell_MockCommand"
-+        "TestShellRunner_RunStringWith_Input"
-+      ];
-+    in
-+    ''
-+      HOME=$(mktemp -d)
-+      # Disable tests requiring local operations
-+      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
++  checkInputs = [ git pythonPackages.nose ]; # git needs to be on path
++  # 1. git fails to run as it cannot detect the email address, so we set it
++  # 2. $HOME is by default not a valid dir, so we have to set that too
++  # https://github.com/NixOS/nixpkgs/issues/12591
++  preCheck = ''
++      export HOME=$TMPDIR
++      git config --global user.email "nobody@example.com"
++      git config --global user.name "Nobody"
 +    '';
 +
 +  postInstall = ''
-+    installShellCompletion --cmd git-town \
-+      --bash <($out/bin/git-town completion bash) \
-+      --fish <($out/bin/git-town completion fish) \
-+      --zsh <($out/bin/git-town completion zsh)
-+
-+    wrapProgram $out/bin/git-town --prefix PATH : ${lib.makeBinPath [ git ]}
++    rm -r $out/${pythonPackages.python.sitePackages}/PyGitUp/tests
 +  '';
 +
-+  passthru.tests.version = testers.testVersion {
-+    package = git-town;
-+    command = "git-town version";
-+    version = "v${version}";
-+  };
-+
 +  meta = with lib; {
-+    description = "Generic, high-level git support for git-flow workflows";
-+    homepage = "https://www.git-town.com/";
++    homepage = "https://github.com/msiemens/PyGitUp";
++    description = "A git pull replacement that rebases all local branches when pulling";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ allonsy blaggacao ];
++    maintainers = with maintainers; [ peterhoeg ];
++    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/tools/misc/git-town/default.nix b/pkgs/tools/misc/git-town/default.nix
+diff --git a/pkgs/applications/version-management/git-up/default.nix b/pkgs/applications/version-management/git-up/default.nix
 deleted file mode 100644
-index abca61358d99..000000000000
---- a/pkgs/tools/misc/git-town/default.nix
+index 0a366827e40d..000000000000
+--- a/pkgs/applications/version-management/git-up/default.nix
 +++ /dev/null
-@@ -1,77 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub, fetchpatch, installShellFiles, git, testers, git-town, makeWrapper }:
+@@ -1,36 +0,0 @@
+-{ lib, pythonPackages, git }:
 -
--buildGoModule rec {
--  pname = "git-town";
--  version = "7.8.0";
+-pythonPackages.buildPythonApplication rec {
+-  pname = "git-up";
+-  version = "1.6.1";
 -
--  src = fetchFromGitHub {
--    owner = "git-town";
--    repo = "git-town";
--    rev = "v${version}";
--    sha256 = "sha256-g9ooMIMN8DN2FcWYkDC1hICCleQYdHf30PYMCit/NMI=";
+-  src = pythonPackages.fetchPypi {
+-    inherit pname version;
+-    sha256 = "0gs791yb0cndg9879vayvcj329jwhzpk6wrf9ri12l5hg8g490za";
 -  };
 -
--  patches = [
--    # Fix "go vet" when building using Go 1.18.
--    (fetchpatch {
--      name = "fix-go-vet-in-go-1.18.patch";
--      url = "https://github.com/git-town/git-town/commit/23eb0aca7b28c6a0afc21db553aa0e35d35891aa.patch";
--      sha256 = "sha256-EyfhKVrQxRJNrYqaZI04dJogaXs1J+bbOIu7p8g2Clc=";
--    })
--  ];
+-  # git should be on path for tool to work correctly
+-  propagatedBuildInputs = [ git ] ++ (with pythonPackages; [ click colorama docopt GitPython six termcolor ]);
 -
--  vendorSha256 = null;
--
--  nativeBuildInputs = [ installShellFiles makeWrapper ];
--
--  buildInputs = [ git ];
--
--  ldflags =
--    let
--      modulePath = "github.com/git-town/git-town/v${lib.versions.major version}"; in
--    [
--      "-s"
--      "-w"
--      "-X ${modulePath}/src/cmd.version=v${version}"
--      "-X ${modulePath}/src/cmd.buildDate=nix"
--    ];
--
--  checkInputs = [ git ];
--  preCheck =
--    let
--      skippedTests = [
--        "TestGodog"
--        "TestRunner_CreateChildFeatureBranch"
--        "TestShellRunner_RunStringWith_Dir"
--        "TestMockingShell_MockCommand"
--        "TestShellRunner_RunStringWith_Input"
--      ];
--    in
--    ''
--      HOME=$(mktemp -d)
--      # Disable tests requiring local operations
--      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
+-  checkInputs = [ git pythonPackages.nose ]; # git needs to be on path
+-  # 1. git fails to run as it cannot detect the email address, so we set it
+-  # 2. $HOME is by default not a valid dir, so we have to set that too
+-  # https://github.com/NixOS/nixpkgs/issues/12591
+-  preCheck = ''
+-      export HOME=$TMPDIR
+-      git config --global user.email "nobody@example.com"
+-      git config --global user.name "Nobody"
 -    '';
 -
 -  postInstall = ''
--    installShellCompletion --cmd git-town \
--      --bash <($out/bin/git-town completion bash) \
--      --fish <($out/bin/git-town completion fish) \
--      --zsh <($out/bin/git-town completion zsh)
--
--    wrapProgram $out/bin/git-town --prefix PATH : ${lib.makeBinPath [ git ]}
+-    rm -r $out/${pythonPackages.python.sitePackages}/PyGitUp/tests
 -  '';
 -
--  passthru.tests.version = testers.testVersion {
--    package = git-town;
--    command = "git-town version";
--    version = "v${version}";
--  };
--
 -  meta = with lib; {
--    description = "Generic, high-level git support for git-flow workflows";
--    homepage = "https://www.git-town.com/";
+-    homepage = "https://github.com/msiemens/PyGitUp";
+-    description = "A git pull replacement that rebases all local branches when pulling";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ allonsy blaggacao ];
+-    maintainers = with maintainers; [ peterhoeg ];
+-    platforms = platforms.all;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd40d36ef530..90d483ef8da5 100644
+index 90d483ef8da5..bab69de0df60 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1792,7 +1792,7 @@ with pkgs;
+@@ -1799,7 +1799,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
  
-   git-test = callPackage ../applications/version-management/git-and-tools/git-test { };
+-  git-up = callPackage ../applications/version-management/git-up {
++  git-up = callPackage ../applications/version-management/git-and-tools/git-up {
+     pythonPackages = python3Packages;
+   };
  
--  git-town = callPackage ../tools/misc/git-town { };
-+  git-town = callPackage ../applications/version-management/git-and-tools/git-town { };
- 
-   git-trim = callPackage ../applications/version-management/git-and-tools/git-trim {
-     openssl = openssl_1_1;
