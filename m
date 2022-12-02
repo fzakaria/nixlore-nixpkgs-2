@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_18/19]_terraform-providers.tencentcloud:_1.78.15_?= =?utf-8?q?=E2=86=92_1.78.16?=
-Date: Fri, 02 Dec 2022 03:48:40 +0000
-Message-ID: <204042.patch.6cde0b54ad6f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_19/19]_terraform-providers.utils:_1.5.0_=E2=86=92_1.6.0?=
+Date: Fri, 02 Dec 2022 03:48:41 +0000
+Message-ID: <204042.patch.04f8e51b37c0@nixpkgs.nixlore.dev>
 In-Reply-To: <204042@nixpkgs.nixlore.dev>
 References: <204042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204042/commits/6cde0b54ad6f34120a1050cdbd4d89dbd9a6a0f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204042/commits/04f8e51b37c0183ef66b14c04049e3836bd79675
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 8eca44259be7..33edaebbf252 100644
+index 33edaebbf252..6aa0511186ad 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1095,11 +1095,11 @@
-     "vendorHash": "sha256-8EIxqKkVO706oejlvN79K8aEZAF5H2vZRdr5vbQa0l4="
-   },
-   "tencentcloud": {
--    "hash": "sha256-zJ5nDsd5xK/iDk6LqNKJpqCtwVDarUKsv1Arnf0CNGw=",
-+    "hash": "sha256-kmcZfq9gL3kybCVl4MHXYKykrqtupf7dvizbhNVVhms=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.78.15",
-+    "rev": "v1.78.16",
-     "spdx": "MPL-2.0",
+@@ -1168,13 +1168,13 @@
      "vendorHash": null
    },
+   "utils": {
+-    "hash": "sha256-6o55uGTaqf3rbqoIGiYi5F4zOkK7D0YP+LdaMmBtw24=",
++    "hash": "sha256-B2FdeukUD+xuJHBT1Yv9G2txjX/OmkxAGXDUw2HItig=",
+     "homepage": "https://registry.terraform.io/providers/cloudposse/utils",
+     "owner": "cloudposse",
+     "repo": "terraform-provider-utils",
+-    "rev": "1.5.0",
++    "rev": "1.6.0",
+     "spdx": "Apache-2.0",
+-    "vendorHash": "sha256-D1QpZTh/4BgAbsoo4RRpJoIFwkHYBkN5JWfCOe5N/A0="
++    "vendorHash": "sha256-jyGp0HIu+VxZ7n6Cctq6pi6Z7IKZ7W7FeqnGXk9Pt7o="
+   },
+   "vault": {
+     "hash": "sha256-y5pK+sZ1xWnzlhT4sFUy5Mp6sggLLtaY4Cx2OPamDIc=",
