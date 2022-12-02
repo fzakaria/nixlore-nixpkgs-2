@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "0009-0009-1013-986X" <0009-0009-1013-986X@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.selenium: FileNotFoundError: [Errno 2] No such file or directory, 'getAttribute.js'
-Date: Fri, 02 Dec 2022 13:51:57 +0000
-Message-ID: <181035.c1335259610@nixpkgs.nixlore.dev>
-In-Reply-To: <181035@nixpkgs.nixlore.dev>
-References: <181035@nixpkgs.nixlore.dev>
+Subject: Re: Plasma: Wayland applications don't follow GTK theme
+Date: Fri, 02 Dec 2022 15:55:15 +0000
+Message-ID: <180720.c1335456808@nixpkgs.nixlore.dev>
+In-Reply-To: <180720@nixpkgs.nixlore.dev>
+References: <180720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181035#issuecomment-1335259610
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180720#issuecomment-1335456808
+X-GitHub-Login: 0009-0009-1013-986X
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Enabling dconf and setting the Apllication Style in System Settings worked! (Didn't need to use the terminal command.)
 
-https://discourse.nixos.org/t/how-to-fix-selenium-python-package-locally/23660/1
+@SuperSamus, how did you enable it? [(I'm experiencing this problem via the Fedora KDE Spin.) Prefixing `GTK_THEME=Breeze` corrects it, but this is not a solution.](https://bugzilla.redhat.com/show_bug.cgi?id=2150358)
