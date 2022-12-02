@@ -1,19 +1,25 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: fcitx5-skk
-Date: Sat, 26 Nov 2022 06:35:58 +0000
-Message-ID: <167872.c1327991925@nixpkgs.nixlore.dev>
-In-Reply-To: <167872@nixpkgs.nixlore.dev>
-References: <167872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Document interaction between `networking.useNetworkd` and `systemd.networkd.enable`
+Date: Fri, 02 Dec 2022 14:48:38 +0000
+Message-ID: <167871.rc1038217465@nixpkgs.nixlore.dev>
+In-Reply-To: <167871.patch.2ae17515e08d@nixpkgs.nixlore.dev>
+References: <167871@nixpkgs.nixlore.dev> <167871.patch.2ae17515e08d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167872#issuecomment-1327991925
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167871#discussion_r1038217465
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR is wellcome.
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -928,6 +928,8 @@ let
+>        type = types.bool;
+>        description = lib.mdDoc ''
+>          Whether to manage network configuration using {command}`systemd-network`.
+> +
+> +        This also enables <option>systemd.networkd.enable</option>.
 
-What is `ENABLE_QT` for? Is it involved in fcitx5-qt?
-
-gcc is not necessary in `nativeBuildInputs` because it is always here and someone may want to use other compiler such as clang.
+```suggestion
+        This also enables {option}`systemd.networkd.enable`.
+```
