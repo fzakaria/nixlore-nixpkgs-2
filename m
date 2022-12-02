@@ -1,15 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: remmina: closes connection after RDP login
-Date: Fri, 02 Dec 2022 21:12:32 +0000
-Message-ID: <203807.c1335849555@nixpkgs.nixlore.dev>
-In-Reply-To: <203807@nixpkgs.nixlore.dev>
-References: <203807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-auditable: 0.5.4 -> 0.5.5
+Date: Fri, 02 Dec 2022 22:15:10 +0000
+Message-ID: <204048.merged.1670019310@nixpkgs.nixlore.dev>
+In-Reply-To: <204048@nixpkgs.nixlore.dev>
+References: <204048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203807#issuecomment-1335849555
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204048
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The above-mentioned PR should make this not crash, but I am not sure what the fallback behavior will be.
+Merged into master as daca655b8633401d6fd865af1c21d8c078fd00a7.
