@@ -1,15 +1,36 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] vector: 0.25.1 -> 0.25.2
+Subject: [PATCH 046/100] linuxKernel.kernels.linux_zen: 6.0.8-zen1 -> 6.0.10-zen2
 Date: Fri, 02 Dec 2022 15:17:48 +0000
-Message-ID: <204126.closed.1669994268@nixpkgs.nixlore.dev>
+Message-ID: <204126.patch.23652cb1a5df@nixpkgs.nixlore.dev>
 In-Reply-To: <204126@nixpkgs.nixlore.dev>
 References: <204126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204126/commits/23652cb1a5df0ee685325f62c842acb0168d754d
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(cherry picked from commit 41dbacdcd87ae38cf4e5f0273691b066b48c748b)
+---
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 40ce7182a4e9..6ee6c38a31b8 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -4,9 +4,9 @@ let
+   # comments with variant added for update script
+   # ./update-zen.py zen
+   zenVariant = {
+-    version = "6.0.8"; #zen
+-    suffix = "zen1"; #zen
+-    sha256 = "0vp6vp77blrxa8rcl8wl81di7m4s1cmbznzacx3729560km98ki8"; #zen
++    version = "6.0.10"; #zen
++    suffix = "zen2"; #zen
++    sha256 = "12mpgw1maa5yi35ls4j1m0vmlw4fka69n0pidbxqi3yadbfn2iy5"; #zen
+     isLqx = false;
+   };
+   # ./update-zen.py lqx
