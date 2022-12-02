@@ -1,13 +1,13 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Mesa 22.3.1
-Date: Fri, 02 Dec 2022 15:26:15 +0000
-Message-ID: <204125.rc1038255383@nixpkgs.nixlore.dev>
-In-Reply-To: <204125.patch.cdf92e56f7e5@nixpkgs.nixlore.dev>
-References: <204125@nixpkgs.nixlore.dev> <204125.patch.cdf92e56f7e5@nixpkgs.nixlore.dev>
+Date: Fri, 02 Dec 2022 15:27:51 +0000
+Message-ID: <204125.rc1038257018@nixpkgs.nixlore.dev>
+In-Reply-To: <204125.rc1038255383@nixpkgs.nixlore.dev>
+References: <204125@nixpkgs.nixlore.dev> <204125.rc1038255383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#discussion_r1038255383
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#discussion_r1038257018
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-Can you please explain why this is necessary? Sorry, I don't understand it.
+The default bindgen is wrapped with libclang 11 which is too old for building rusticl.
