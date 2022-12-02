@@ -1,222 +1,45 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: document `mkOrder` and friends
-Date: Fri, 02 Dec 2022 12:42:43 +0000
-Message-ID: <204103.patch.e8927c46b869@nixpkgs.nixlore.dev>
-In-Reply-To: <204103@nixpkgs.nixlore.dev>
-References: <204103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-vaapi-driver: 0.0.7 > unstable-2022-12-01
+Date: Fri, 02 Dec 2022 12:47:31 +0000
+Message-ID: <204104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204103/commits/e8927c46b8693b1d0b1d6e12cd602c6647217d3a
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204104
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a section on ordering option definitions.
+Make the vaapi driver do nothing instead of crash on nvidia 525 drivers.
 
-Also mention `mkDefault` in the section on `mkOverride`.
+This should fix issues like #203807 where it can fall back on other methods, instead of crashing the process immediately.
 
-Clarify the code a bit by renaming `defaultPriority` to
-`defaultOverridePriority` and introducing `defaultOrderPriority`.
+Full diff since the latest release: https://github.com/elFarto/nvidia-vaapi-driver/compare/v0.0.7...6e8b0d067c52c3a7e0c3de745337e6e733c59207
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- lib/modules.nix                               | 19 ++++-----
- .../manual/development/option-def.section.md  | 26 ++++++++++--
- .../development/option-def.section.xml        | 40 ++++++++++++++++---
- nixos/modules/virtualisation/qemu-vm.nix      |  2 +-
- 4 files changed, 67 insertions(+), 20 deletions(-)
-
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 204a2cc1ac12..f5e69ad4bcf5 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -833,7 +833,7 @@ rec {
- 
-   filterOverrides' = defs:
-     let
--      getPrio = def: if def.value._type or "" == "override" then def.value.priority else defaultPriority;
-+      getPrio = def: if def.value._type or "" == "override" then def.value.priority else defaultOverridePriority;
-       highestPrio = foldl' (prio: def: min (getPrio def) prio) 9999 defs;
-       strip = def: if def.value._type or "" == "override" then def // { value = def.value.content; } else def;
-     in {
-@@ -842,7 +842,7 @@ rec {
-     };
- 
-   /* Sort a list of properties.  The sort priority of a property is
--     1000 by default, but can be overridden by wrapping the property
-+     defaultOrderPriority by default, but can be overridden by wrapping the property
-      using mkOrder. */
-   sortProperties = defs:
-     let
-@@ -851,7 +851,7 @@ rec {
-         then def // { value = def.value.content; inherit (def.value) priority; }
-         else def;
-       defs' = map strip defs;
--      compare = a: b: (a.priority or 1000) < (b.priority or 1000);
-+      compare = a: b: (a.priority or defaultOrderPriority) < (b.priority or defaultOrderPriority);
-     in sort compare defs';
- 
-   # This calls substSubModules, whose entire purpose is only to ensure that
-@@ -887,10 +887,13 @@ rec {
- 
-   mkOptionDefault = mkOverride 1500; # priority of option defaults
-   mkDefault = mkOverride 1000; # used in config sections of non-user modules to set a default
-+  defaultOverridePriority = 100;
-   mkImageMediaOverride = mkOverride 60; # image media profiles can be derived by inclusion into host config, hence needing to override host config, but do allow user to mkForce
-   mkForce = mkOverride 50;
-   mkVMOverride = mkOverride 10; # used by ‘nixos-rebuild build-vm’
- 
-+  defaultPriority = lib.warnIf (lib.isInOldestRelease 2305) "lib.modules.defaultPriority is deprecated, please use lib.modules.defaultOverridePriority instead." defaultOverridePriority;
-+
-   mkFixStrictness = lib.warn "lib.mkFixStrictness has no effect and will be removed. It returns its argument unmodified, so you can just remove any calls." id;
- 
-   mkOrder = priority: content:
-@@ -899,11 +902,9 @@ rec {
-     };
- 
-   mkBefore = mkOrder 500;
-+  defaultOrderPriority = 1000;
-   mkAfter = mkOrder 1500;
- 
--  # The default priority for things that don't have a priority specified.
--  defaultPriority = 100;
--
-   # Convenient property used to transfer all definitions and their
-   # properties from one option to another. This property is useful for
-   # renaming options, and also for including properties from another module
-@@ -930,10 +931,10 @@ rec {
-   # Similar to mkAliasAndWrapDefinitions but copies over the priority from the
-   # option as well.
-   #
--  # If a priority is not set, it assumes a priority of defaultPriority.
-+  # If a priority is not set, it assumes a priority of defaultOverridePriority.
-   mkAliasAndWrapDefsWithPriority = wrap: option:
-     let
--      prio = option.highestPrio or defaultPriority;
-+      prio = option.highestPrio or defaultOverridePriority;
-       defsWithPrio = map (mkOverride prio) option.definitions;
-     in mkAliasIfDef option (wrap (mkMerge defsWithPrio));
- 
-@@ -1115,7 +1116,7 @@ rec {
-   # to definitions.
-   mkDerivedConfig = opt: f:
-     mkOverride
--      (opt.highestPrio or defaultPriority)
-+      (opt.highestPrio or defaultOverridePriority)
-       (f opt.value);
- 
-   doRename = { from, to, visible, warn, use, withPriority ? true }:
-diff --git a/nixos/doc/manual/development/option-def.section.md b/nixos/doc/manual/development/option-def.section.md
-index 91b24cd4a3a1..22cf38873cf0 100644
---- a/nixos/doc/manual/development/option-def.section.md
-+++ b/nixos/doc/manual/development/option-def.section.md
-@@ -59,17 +59,35 @@ config = {
- ## Setting Priorities {#sec-option-definitions-setting-priorities .unnumbered}
- 
- A module can override the definitions of an option in other modules by
--setting a *priority*. All option definitions that do not have the lowest
-+setting an *override priority*. All option definitions that do not have the lowest
- priority value are discarded. By default, option definitions have
--priority 1000. You can specify an explicit priority by using
--`mkOverride`, e.g.
-+priority 100 and option defaults have priority 1500.
-+You can specify an explicit priority by using `mkOverride`, e.g.
- 
- ```nix
- services.openssh.enable = mkOverride 10 false;
- ```
- 
- This definition causes all other definitions with priorities above 10 to
--be discarded. The function `mkForce` is equal to `mkOverride 50`.
-+be discarded. The function `mkForce` is equal to `mkOverride 50`, and
-+`mkDefault` is equal to `mkOverride 1000`.
-+
-+## Ordering Definitions {#sec-option-definitions-ordering .unnumbered}
-+
-+It is also possible to influence the order in which the definitions for an option are
-+merged by setting an *order priority* with `mkOrder`. The default order priority is 1000.
-+The functions `mkBefore` and `mkAfter` are equal to `mkOrder 500` and `mkOrder 1500`, respectively.
-+As an example,
-+
-+```nix
-+hardware.firmware = mkBefore [ myFirmware ];
-+```
-+
-+This definition ensures that `myFirmware` comes before other unordered
-+definitions in the final list value of `hardware.firmware`.
-+
-+Note that this is different from [override priorities](#sec-option-definitions-setting-priorities):
-+setting an order does not affect whether the definition is included or not.
- 
- ## Merging Configurations {#sec-option-definitions-merging .unnumbered}
- 
-diff --git a/nixos/doc/manual/from_md/development/option-def.section.xml b/nixos/doc/manual/from_md/development/option-def.section.xml
-index 8c9ef181affd..3c1a979e70f3 100644
---- a/nixos/doc/manual/from_md/development/option-def.section.xml
-+++ b/nixos/doc/manual/from_md/development/option-def.section.xml
-@@ -66,11 +66,11 @@ config = {
-     <title>Setting Priorities</title>
-     <para>
-       A module can override the definitions of an option in other
--      modules by setting a <emphasis>priority</emphasis>. All option
--      definitions that do not have the lowest priority value are
--      discarded. By default, option definitions have priority 1000. You
--      can specify an explicit priority by using
--      <literal>mkOverride</literal>, e.g.
-+      modules by setting an <emphasis>override priority</emphasis>. All
-+      option definitions that do not have the lowest priority value are
-+      discarded. By default, option definitions have priority 100 and
-+      option defaults have priority 1500. You can specify an explicit
-+      priority by using <literal>mkOverride</literal>, e.g.
-     </para>
-     <programlisting language="bash">
- services.openssh.enable = mkOverride 10 false;
-@@ -78,7 +78,35 @@ services.openssh.enable = mkOverride 10 false;
-     <para>
-       This definition causes all other definitions with priorities above
-       10 to be discarded. The function <literal>mkForce</literal> is
--      equal to <literal>mkOverride 50</literal>.
-+      equal to <literal>mkOverride 50</literal>, and
-+      <literal>mkDefault</literal> is equal to
-+      <literal>mkOverride 1000</literal>.
-+    </para>
-+  </section>
-+  <section xml:id="sec-option-definitions-ordering">
-+    <title>Ordering Definitions</title>
-+    <para>
-+      It is also possible to influence the order in which the
-+      definitions for an option are merged by setting an <emphasis>order
-+      priority</emphasis> with <literal>mkOrder</literal>. The default
-+      order priority is 1000. The functions <literal>mkBefore</literal>
-+      and <literal>mkAfter</literal> are equal to
-+      <literal>mkOrder 500</literal> and
-+      <literal>mkOrder 1500</literal>, respectively. As an example,
-+    </para>
-+    <programlisting language="bash">
-+hardware.firmware = mkBefore [ myFirmware ];
-+</programlisting>
-+    <para>
-+      This definition ensures that <literal>myFirmware</literal> comes
-+      before other unordered definitions in the final list value of
-+      <literal>hardware.firmware</literal>.
-+    </para>
-+    <para>
-+      Note that this is different from
-+      <link linkend="sec-option-definitions-setting-priorities">override
-+      priorities</link>: setting an order does not affect whether the
-+      definition is included or not.
-     </para>
-   </section>
-   <section xml:id="sec-option-definitions-merging">
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 9af7e07ccfba..eae898a08a69 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -806,7 +806,7 @@ in
-       optional (
-         cfg.writableStore &&
-         cfg.useNixStoreImage &&
--        opt.writableStore.highestPrio > lib.modules.defaultPriority)
-+        opt.writableStore.highestPrio > lib.modules.defaultOverridePriority)
-         ''
-           You have enabled ${opt.useNixStoreImage} = true,
-           without setting ${opt.writableStore} = false.
+GitHub: https://github.com/NixOS/nixpkgs/pull/204104
+base-commit: acd55240da8f7cd0a2e7df57d02d417c97a0dc15
