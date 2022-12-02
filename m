@@ -1,77 +1,67 @@
-From: "Producer Matt" <58014742+ProducerMatt@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] rsbkb: init at 1.1
-Date: Fri, 02 Dec 2022 23:32:10 +0000
-Message-ID: <204198.patch.e3fb7c3314da@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] onefetch: 2.14.2 -> 2.15.1
+Date: Fri, 02 Dec 2022 23:32:11 +0000
+Message-ID: <204198.patch.6885007b2b4b@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/e3fb7c3314dacd9927b889daed5deed31e61ca98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/6885007b2b4bbb506ba2a88f9d5b988db1090043
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plus Anderson's suggestions
+Diff: https://github.com/o2sh/onefetch/compare/2.14.2...2.15.1
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+Changelog: https://github.com/o2sh/onefetch/blob/v2.15.1/CHANGELOG.md
 ---
- pkgs/tools/text/rsbkb/default.nix | 35 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/text/rsbkb/default.nix
+ pkgs/tools/misc/onefetch/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/text/rsbkb/default.nix b/pkgs/tools/text/rsbkb/default.nix
-new file mode 100644
-index 000000000000..19ec2bcf7b14
---- /dev/null
-+++ b/pkgs/tools/text/rsbkb/default.nix
-@@ -0,0 +1,35 @@
-+{ lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  enableAppletSymlinks ? true,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "rsbkb";
-+  version = "1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "trou";
-+    repo = "rsbkb";
-+    rev = "release-${version}";
-+    hash = "sha256-SqjeH0eOo+upSfPWh2IW75p1VHMqmzAbCchDrXhvMxs=";
-+  };
-+  cargoSha256 = "N3Xlw2JzTjqWLiVNCZaomsWQl330kGVlwdz4Gf05TGU=";
-+
-+  # Setup symlinks for all the utilities,
-+  # busybox style
-+  postInstall = lib.optionalString enableAppletSymlinks
-+    ''
-+    cd $out/bin || exit 1
-+    path="$(realpath --canonicalize-missing ./rsbkb)"
-+    for i in $(./rsbkb list) ; do ln -s $path $i ; done
-+    '';
-+
-+  meta = with lib; {
-+    description = "Command line tools to encode/decode things";
-+    homepage = "https://github.com/trou/rsbkb";
-+    changelog = "https://github.com/trou/rsbkb/releases/tag/release-${version}";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ ProducerMatt ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc604ffd5989..1c0d8541029d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5475,6 +5475,8 @@ with pkgs;
+diff --git a/pkgs/tools/misc/onefetch/default.nix b/pkgs/tools/misc/onefetch/default.nix
+index 934ef186ba1c..cbdbf46d9c06 100644
+--- a/pkgs/tools/misc/onefetch/default.nix
++++ b/pkgs/tools/misc/onefetch/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , installShellFiles
+ , pkg-config
+@@ -15,30 +14,22 @@
  
-   rsbep = callPackage ../tools/backup/rsbep { };
+ rustPlatform.buildRustPackage rec {
+   pname = "onefetch";
+-  version = "2.14.2";
++  version = "2.15.1";
  
-+  rsbkb = callPackage ../tools/text/rsbkb { };
-+
-   rsyslog = callPackage ../tools/system/rsyslog {
-     withHadoop = false; # Currently Broken
-     withKsi = false; # Currently Broken
+   src = fetchFromGitHub {
+     owner = "o2sh";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-LiX91GMJdmhosCZcL3JlzYRieqeQs+YWMAtKTzSBzZY=";
++    sha256 = "sha256-3wXZBPYths3+Vhtq4W2BTR47V63o0bq++fWLIpWrm7Y=";
+   };
+ 
+-  cargoSha256 = "sha256-D1GVwNpuqoiwJsWAZfTR9qUC1xuHR+O0bq9rxmgkYXk=";
++  cargoSha256 = "sha256-xBw2OMJMale4MWRyy6v0E0ZE4A98QXLyRu0k7L+9q8k=";
+ 
+   cargoPatches = [
+     # enable pkg-config feature of zstd
+     ./zstd-pkg-config.patch
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "use-iso-time-for-snapshot-tests";
+-      url = "https://github.com/o2sh/onefetch/commit/b8b0320d2d271bb10053403092833a26e57134d1.patch";
+-      hash = "sha256-LnC+UCvSwMePC4jBjrTKnbyypNvHHNevB2v4y+hv8Pc=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake installShellFiles pkg-config ];
+ 
+   buildInputs = [ zstd ]
