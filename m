@@ -1,55 +1,114 @@
-From: "nat-418" <93013864+nat-418@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] vimPlugins.oil-nvim: init at 2023-01-19
-Date: Fri, 02 Dec 2022 23:32:26 +0000
-Message-ID: <204198.patch.a08c3c996104@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python310Packages.johnnycanencrypt: 0.11.0 -> 0.12.0
+Date: Fri, 02 Dec 2022 23:32:27 +0000
+Message-ID: <204198.patch.36c6a9899bcc@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/a08c3c9961048e8894ae22daeaecaee418748352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/36c6a9899bcc43467734506e508d6fb8da9702eb
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/kushaldas/johnnycanencrypt/releases/tag/v0.12.0
 ---
- pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
- .../editors/vim/plugins/vim-plugin-names            |  1 +
- 2 files changed, 14 insertions(+)
+ .../johnnycanencrypt/default.nix              | 43 +++++++------------
+ 1 file changed, 15 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index e84bbcdadbb8..8371092e46b4 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -6560,6 +6560,19 @@ final: prev:
-     meta.homepage = "https://github.com/pwntester/octo.nvim/";
+diff --git a/pkgs/development/python-modules/johnnycanencrypt/default.nix b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+index 7432cf20622e..dee38f2e143f 100644
+--- a/pkgs/development/python-modules/johnnycanencrypt/default.nix
++++ b/pkgs/development/python-modules/johnnycanencrypt/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
+-, fetchFromGitHub
++, fetchPypi
+ , buildPythonPackage
+ , rustPlatform
+ , llvmPackages
+@@ -8,36 +8,31 @@
+ , pcsclite
+ , nettle
+ , httpx
+-, numpy
+ , pytestCheckHook
+ , pythonOlder
++, vcrpy
+ , PCSC
+ , libiconv
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "johnnycanencrypt";
+-  version = "0.11.0";
+-  disabled = pythonOlder "3.7";
++  version = "0.12.0";
++  disabled = pythonOlder "3.8";
+ 
+-  src = fetchFromGitHub {
+-    owner = "kushaldas";
+-    repo = "johnnycanencrypt";
+-    rev = "v${version}";
+-    hash = "sha256-YhuYejxuKZEv1xQ1fQcXSkt9I80iJOJ6MecG622JJJo=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-aGhM/uyYE7l0h6L00qp+HRUVaj7s/tnHWIHJpLAkmR4=";
    };
  
-+  oil-nvim = buildVimPluginFrom2Nix {
-+    pname = "oil.nvim";
-+    version = "2023-01-19";
-+    src = fetchFromGitHub {
-+      owner = "stevearc";
-+      repo = "oil.nvim";
-+      rev = "f5961e731f641206727eaded197e5879694c35f7";
-+      sha256 = "1q4wcmdbpx2si4ynq4hldbq2asq16qqwrf0lmcpqrldpziffgdv2";
-+      fetchSubmodules = true;
-+    };
-+    meta.homepage = "https://github.com/stevearc/oil.nvim/";
-+  };
-+
-   omnisharp-extended-lsp-nvim = buildVimPluginFrom2Nix {
-     pname = "omnisharp-extended-lsp.nvim";
-     version = "2022-10-29";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 3098d5a2c97e..9537ee42493e 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -552,6 +552,7 @@ https://github.com/neovim/nvimdev.nvim/,,
- https://github.com/glepnir/oceanic-material/,,
- https://github.com/mhartington/oceanic-next/,,
- https://github.com/pwntester/octo.nvim/,,
-+https://github.com/stevearc/oil.nvim/,HEAD,
- https://github.com/Hoffs/omnisharp-extended-lsp.nvim/,HEAD,
- https://github.com/Th3Whit3Wolf/one-nvim/,,
- https://github.com/navarasu/onedark.nvim/,,
+   cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit patches src;
++    inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-r2NU1e3yeZDLOBy9pndGYM3JoH6BBKQkXMLsJR6PTRs=";
++    hash = "sha256-fcwDxkUFtA6LS77xdLktNnZJXmyl/ZzArvIW69SPpmI=";
+   };
+ 
+   format = "pyproject";
+ 
+-  # https://github.com/kushaldas/johnnycanencrypt/issues/125
+-  patches = [ ./Cargo.lock.patch ];
+-
+   LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+ 
+   propagatedBuildInputs = [
+@@ -61,31 +56,23 @@ buildPythonPackage rec {
+     libiconv
+   ];
+ 
+-  # Needed b/c need to check AFTER python wheel is installed (using Rust Build, not buildPythonPackage)
+-  doCheck = false;
+-  doInstallCheck = true;
+-
+-  installCheckInputs = [
++  checkInputs = [
+     pytestCheckHook
+-    numpy
++    vcrpy
+   ];
+ 
+   preCheck = ''
+-    export TESTDIR=$(mktemp -d)
+-    cp -r tests/ $TESTDIR
+-    pushd $TESTDIR
+-  '';
+-
+-  postCheck = ''
+-    popd
++    # import from $out
++    rm -r johnnycanencrypt
+   '';
+ 
+   pythonImportsCheck = [ "johnnycanencrypt" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/kushaldas/johnnycanencrypt";
++    changelog = "https://github.com/kushaldas/johnnycanencrypt/blob/v${version}/changelog.md";
+     description = "Python module for OpenPGP written in Rust";
+-    license = licenses.gpl3Plus;
++    license = licenses.lgpl3Plus;
+     maintainers = with maintainers; [ _0x4A6F ];
+   };
+ }
