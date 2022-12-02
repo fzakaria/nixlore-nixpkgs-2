@@ -1,41 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python310Packages.ytmusicapi: 0.24.1 -> 0.25.0
-Date: Fri, 02 Dec 2022 23:32:07 +0000
-Message-ID: <204198.patch.6387f47a5409@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] steam-run: add libxcrypt to FHS environment
+Date: Fri, 02 Dec 2022 23:32:08 +0000
+Message-ID: <204198.patch.0a22920a9757@nixpkgs.nixlore.dev>
 In-Reply-To: <204198@nixpkgs.nixlore.dev>
 References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/6387f47a54094d85b6fbdac87a623c87ebe9a024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198/commits/0a22920a9757c7bfc27d948ab56a06e8cf24a8a4
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sigma67/ytmusicapi/releases/tag/0.25.0
+Required by some games.
 ---
- pkgs/development/python-modules/ytmusicapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/steam/fhsenv.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
-index 53a6b1846d93..a2adbeb87d29 100644
---- a/pkgs/development/python-modules/ytmusicapi/default.nix
-+++ b/pkgs/development/python-modules/ytmusicapi/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "ytmusicapi";
--  version = "0.24.1";
-+  version = "0.25.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8NYutkZwR8tQzsVzYsOo6HdkiZ6WbIconDjcOwgs3PM=";
-+    hash = "sha256-hpX/qmRRwvCE0N5jIWl6AZkcYaVViK30nPbJwyZD+rM=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index ea9db37cbddf..614d9823f9ff 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -97,6 +97,7 @@ in buildFHSUserEnv rec {
+     libdrm
+     libxkbcommon # paradox launcher
+     libvorbis # Dead Cells
++    libxcrypt # Alien Isolation, XCOM 2, Company of Heroes 2
+     mono
+     xorg.xkeyboardconfig
+     xorg.libpciaccess
