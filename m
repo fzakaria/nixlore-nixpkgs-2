@@ -1,39 +1,69 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <alyssa.ross@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supermin: init at 5.2.2
-Date: Fri, 02 Dec 2022 11:59:38 +0000
-Message-ID: <204096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supermin: init at 5.2.2
+Date: Fri, 02 Dec 2022 11:59:39 +0000
+Message-ID: <204096.patch.2074ae19702b@nixpkgs.nixlore.dev>
+In-Reply-To: <204096@nixpkgs.nixlore.dev>
+References: <204096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204096/commits/2074ae19702b40ffc1552c122bae1dcabc642ed0
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204096
-base-commit: 94ba1055239297f21cdbb275027604d88722cd10
+ .../tools/virtualization/supermin/default.nix | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/virtualization/supermin/default.nix
+
+diff --git a/pkgs/tools/virtualization/supermin/default.nix b/pkgs/tools/virtualization/supermin/default.nix
+new file mode 100644
+index 000000000000..b970b66a8f64
+--- /dev/null
++++ b/pkgs/tools/virtualization/supermin/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchurl
++, cpio, e2fsprogs, perl, pkg-config, ocamlPackages
++, glibc
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "supermin";
++  version = "5.2.2";
++
++  src = fetchurl {
++    url = "https://download.libguestfs.org/supermin/${lib.versions.majorMinor finalAttrs.version}-stable/supermin-${finalAttrs.version}.tar.gz";
++    sha256 = "zjkh02NcgWjPt8oMWoK51c71srJx+Et3bWO4u77sNY4=";
++  };
++
++  nativeBuildInputs = [ cpio e2fsprogs perl pkg-config ]
++    ++ (with ocamlPackages; [ findlib ocaml ]);
++  buildInputs = lib.optionals stdenv.hostPlatform.isGnu [ glibc glibc.static ];
++
++  postPatch = ''
++    patchShebangs src/bin2c.pl
++  '';
++
++  meta = with lib; {
++    homepage = "https://libguestfs.org/supermin.1.html";
++    description = "Tool for creating and building supermin appliances";
++    maintainers = with maintainers; [ qyliss ];
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 464bccae6d56..627126ec2f32 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1453,6 +1453,8 @@ with pkgs;
+ 
+   steamtinkerlaunch = callPackage ../tools/games/steamtinkerlaunch {};
+ 
++  supermin = callPackage ../tools/virtualization/supermin { };
++
+   sx-go = callPackage ../tools/security/sx-go { };
+ 
+   systeroid = callPackage ../tools/system/systeroid { };
