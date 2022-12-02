@@ -1,27 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python{27,310}Packages.deprecation: remove unittest2, break on Python 2
-Date: Fri, 02 Dec 2022 02:12:28 +0000
-Message-ID: <202236.rc1037725972@nixpkgs.nixlore.dev>
-In-Reply-To: <202236.rc1037723987@nixpkgs.nixlore.dev>
-References: <202236@nixpkgs.nixlore.dev> <202236.rc1037723987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dar: cleanup
+Date: Fri, 02 Dec 2022 06:44:17 +0000
+Message-ID: <202310.merged.1669963457@nixpkgs.nixlore.dev>
+In-Reply-To: <202310@nixpkgs.nixlore.dev>
+References: <202310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202236#discussion_r1037725972
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202310
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deprecation/default.nix b/pkgs/development/python-modules/deprecation/default.nix
-> @@ -1,10 +1,8 @@
-> [...]
->  , fetchpatch
->  , packaging
-> -, python
-> -, pythonAtLeast
-> -, pythonOlder
-> -, unittest2
->  , unittestCheckHook
->  }:
-
-It still works in those older versions, because https://github.com/briancurtin/deprecation/pull/57 that we pull in conditionally imports `unittest2`.
+Merged into master as a50b78b535007c3f809c0188f170e67671b083a6.
