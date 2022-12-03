@@ -1,15 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into treewide-meta
-Date: Sat, 03 Dec 2022 16:44:14 +0000
-Message-ID: <204317.patch.b94e83baf5bb@nixpkgs.nixlore.dev>
-In-Reply-To: <204317@nixpkgs.nixlore.dev>
-References: <204317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-22.05] botan2: Fix CVE-2022-43705
+Date: Sat, 03 Dec 2022 16:48:08 +0000
+Message-ID: <204288.c1336196545@nixpkgs.nixlore.dev>
+In-Reply-To: <204288@nixpkgs.nixlore.dev>
+References: <204288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204317/commits/b94e83baf5bb5d37ff851b1cf54a67c0b05505fc
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204288#issuecomment-1336196545
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b94e83baf5bb5d37ff851b1cf54a67c0b05505fc is a merge and has no patch of its own.]
+I can do it...
