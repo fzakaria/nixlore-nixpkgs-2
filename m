@@ -1,15 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql_jdbc: 5.1.59 -> 8.0.31
-Date: Sat, 03 Dec 2022 15:12:15 +0000
-Message-ID: <203662.c1336179424@nixpkgs.nixlore.dev>
-In-Reply-To: <203662@nixpkgs.nixlore.dev>
-References: <203662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcb: init at 1.2
+Date: Sat, 03 Dec 2022 15:46:34 +0000
+Message-ID: <203916.rc1038801169@nixpkgs.nixlore.dev>
+In-Reply-To: <203916.patch.d91dd6b8a4a8@nixpkgs.nixlore.dev>
+References: <203916@nixpkgs.nixlore.dev> <203916.patch.d91dd6b8a4a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203662#issuecomment-1336179424
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203916#discussion_r1038801169
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we could also think about replacing this with https://mariadb.com/kb/en/about-mariadb-connector-j/
+> diff --git a/pkgs/tools/security/tcb/default.nix b/pkgs/tools/security/tcb/default.nix
+> @@ -0,0 +1,47 @@
+> +{ lib, stdenv, fetchurl
+> +, linux-pam, libxcrypt
+> +}:
+
+```suggestion
+{ lib
+, stdenv
+, fetchurl
+, linux-pam
+, libxcrypt
+}:
