@@ -1,37 +1,48 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gv: add explicit libXext build depend
-Date: Sat, 03 Dec 2022 14:08:48 +0000
-Message-ID: <204293.patch.6fcc794d278e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Xaw3d: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Sat, 03 Dec 2022 14:08:49 +0000
+Message-ID: <204293.patch.90c066a6db7c@nixpkgs.nixlore.dev>
 In-Reply-To: <204293@nixpkgs.nixlore.dev>
 References: <204293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204293/commits/6fcc794d278e31e8e93a9607e102770520566e01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204293/commits/90c066a6db7cc3e52a9df19fc4308dee6e434928
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A preparation to remove xlibsWrapper from Xaw3d's propagatedbuildInputs.
+Validated as no change in `out` output with `diffoscope`.
 ---
- pkgs/applications/misc/gv/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/Xaw3d/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/gv/default.nix b/pkgs/applications/misc/gv/default.nix
-index d5aa1ac88179..ca12e3bc77a9 100644
---- a/pkgs/applications/misc/gv/default.nix
-+++ b/pkgs/applications/misc/gv/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, Xaw3d, ghostscriptX, perl, pkg-config, libiconv }:
-+{ lib, stdenv, fetchurl, libXext, Xaw3d, ghostscriptX, perl, pkg-config, libiconv }:
+diff --git a/pkgs/development/libraries/Xaw3d/default.nix b/pkgs/development/libraries/Xaw3d/default.nix
+index 3ec220ca80de..f358a59ad62d 100644
+--- a/pkgs/development/libraries/Xaw3d/default.nix
++++ b/pkgs/development/libraries/Xaw3d/default.nix
+@@ -6,10 +6,12 @@
+ , bison
+ , flex
+ , pkg-config
+-, xlibsWrapper
++, libXext
+ , libXmu
+ , libXpm
+ , libXp
++, libXt
++, xorgproto
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "gv";
-@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
+@@ -22,8 +24,8 @@ stdenv.mkDerivation rec {
+   };
+   dontUseImakeConfigure = true;
+   nativeBuildInputs = [ pkg-config bison flex imake gccmakedep ];
+-  buildInputs = [ libXpm libXp ];
+-  propagatedBuildInputs = [ xlibsWrapper libXmu ];
++  buildInputs = [ libXext libXpm libXp ];
++  propagatedBuildInputs = [ libXmu libXt xorgproto ];
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-+    libXext
-     Xaw3d
-     ghostscriptX
-     perl
+   meta = with lib; {
+     description = "3D widget set based on the Athena Widget set";
