@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.fasteners: 0.17.3 -> 0.18
-Date: Sat, 03 Dec 2022 21:37:06 +0000
-Message-ID: <203088.merged.1670103426@nixpkgs.nixlore.dev>
-In-Reply-To: <203088@nixpkgs.nixlore.dev>
-References: <203088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.spsdk: fix build by relaxing versions
+Date: Sat, 03 Dec 2022 21:50:04 +0000
+Message-ID: <203343.c1336264431@nixpkgs.nixlore.dev>
+In-Reply-To: <203343@nixpkgs.nixlore.dev>
+References: <203343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203088
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203343#issuecomment-1336264431
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f6201c860ea80b1298817b4f7c4101a08166041.
+Great catch! This is something I don't have a grasp on just yet, so I will ask for help on Matrix.
