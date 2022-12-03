@@ -1,19 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] systems/architecture: bump default architecture to x86-64-v2
-Date: Sat, 03 Dec 2022 16:00:34 +0000
-Message-ID: <202526.c1336188635@nixpkgs.nixlore.dev>
-In-Reply-To: <202526@nixpkgs.nixlore.dev>
-References: <202526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] python3Packages.pillow: add patch for CVE-2022-45198, test for CVE-2022-45199
+Date: Sat, 03 Dec 2022 17:10:28 +0000
+Message-ID: <202062.rc1038809238@nixpkgs.nixlore.dev>
+In-Reply-To: <202062.rc1027325169@nixpkgs.nixlore.dev>
+References: <202062@nixpkgs.nixlore.dev> <202062.rc1027325169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202526#issuecomment-1336188635
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202062#discussion_r1038809238
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `x86-64-v2` (this PR) should be safe-ish to enable and brings a good performance boost.
+> diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+> @@ -22,6 +24,51 @@ import ./generic.nix (rec {
+> [...]
+> +      ];
+> +      hash = "sha256-P63rLbY2AOEXVDcOCUzwHRH8JmgieAIfGgiXPK7P4O0=";
+> +    })
+> +  ];
+> +
+> +  # patching mechanism doesn't work with binary files, but the commits contain
+> +  # example images needed for the accompanying tests, so invent our own mechanism
+> +  # to put these in place
 
-Does anyone have a reference about the performance boost?
-
-I looked through threads around OpenSUSE and RHEL, without really finding any interesting measurements ([SPEC](https://jamborm.github.io/spec-2022-07-29-levels/index.html) isn't interesting to me for this purpose).  I fear that the difference for practical workloads might be non-measurable, except some very specific cases.  I mean, performance is about the only positive thing that can come from this PR, right?
+cc #204320
