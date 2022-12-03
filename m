@@ -1,17 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vector: 0.25.1 -> 0.25.2
-Date: Sat, 03 Dec 2022 13:28:29 +0000
-Message-ID: <204127.c1336160866@nixpkgs.nixlore.dev>
-In-Reply-To: <204127@nixpkgs.nixlore.dev>
-References: <204127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan2: 2.19.2 -> 2.19.3
+Date: Sat, 03 Dec 2022 13:28:39 +0000
+Message-ID: <204194.c1336160893@nixpkgs.nixlore.dev>
+In-Reply-To: <204194@nixpkgs.nixlore.dev>
+References: <204194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204127#issuecomment-1336160866
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204194#issuecomment-1336160893
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It says that the hash is invalid 
-
-Have you ever seen the tool nix-update ? Thats what i use to make updates usually
+2.18.1 on 22.05, backporting needs to be done manually.
