@@ -1,15 +1,27 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyperf: 2.4.1 -> 2.5.0
-Date: Sat, 03 Dec 2022 13:45:11 +0000
-Message-ID: <201112.closed.1670075111@nixpkgs.nixlore.dev>
-In-Reply-To: <201112@nixpkgs.nixlore.dev>
-References: <201112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] notmuch-mailmover: init at 0.1.0
+Date: Sat, 03 Dec 2022 15:01:03 +0000
+Message-ID: <201203.rc1038788856@nixpkgs.nixlore.dev>
+In-Reply-To: <201203.patch.6dd5d4a5d211@nixpkgs.nixlore.dev>
+References: <201203@nixpkgs.nixlore.dev> <201203.patch.6dd5d4a5d211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201112
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201203#discussion_r1038788856
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/networking/mailreaders/notmuch/notmuch-mailmover.nix b/pkgs/applications/networking/mailreaders/notmuch/notmuch-mailmover.nix
+> @@ -0,0 +1,30 @@
+> +{
+
+This is not correctly formatted, it should be:
+```
+{ notmuch
+, lib
+, stdenv
+, etc.
+}:
+```
+(please take a look to the other files)
