@@ -1,22 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simple-http-server: 0.6.3 -> 0.6.5
-Date: Sat, 03 Dec 2022 20:10:04 +0000
-Message-ID: <204335.rc1038866623@nixpkgs.nixlore.dev>
-In-Reply-To: <204335.rc1038863147@nixpkgs.nixlore.dev>
-References: <204335@nixpkgs.nixlore.dev> <204335.rc1038863147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skawarePackages: refactor
+Date: Sat, 03 Dec 2022 20:14:24 +0000
+Message-ID: <204308.merged.1670098464@nixpkgs.nixlore.dev>
+In-Reply-To: <204308@nixpkgs.nixlore.dev>
+References: <204308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204335#discussion_r1038866623
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204308
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/simple-http-server/default.nix b/pkgs/servers/simple-http-server/default.nix
-> @@ -23,6 +23,7 @@ rustPlatform.buildRustPackage rec {
->    meta = with lib; {
->      description = "Simple HTTP server in Rust";
->      homepage = "https://github.com/TheWaWaR/simple-http-server";
-> +    changelog = "https://github.com/TheWaWaR/simple-http-server/tree/v${version}";
-
-copied the wrong url lmao, thanks
+Merged into master as f03da02fa98334c719340a32ae05db79835ceac6.
