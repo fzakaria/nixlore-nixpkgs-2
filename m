@@ -1,17 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aoc-cli: init at 0.11.0
+Subject: Re: [PATCH 0/1] gktcord4: add nativeBuildInput wrapGappsHook
 Date: Sat, 03 Dec 2022 00:39:50 +0000
-Message-ID: <204187.r1203261859@nixpkgs.nixlore.dev>
-In-Reply-To: <204187@nixpkgs.nixlore.dev>
-References: <204187@nixpkgs.nixlore.dev>
+Message-ID: <204207.c1335988725@nixpkgs.nixlore.dev>
+In-Reply-To: <204207@nixpkgs.nixlore.dev>
+References: <204207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204187#pullrequestreview-1203261859
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204207#issuecomment-1335988725
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-darwin build is failing due to missing the Security framework, this might be able to fix it
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1500
