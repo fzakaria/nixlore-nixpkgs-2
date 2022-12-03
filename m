@@ -1,21 +1,30 @@
 From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.autopair: init at 1.0.3
-Date: Sat, 03 Dec 2022 09:09:41 +0000
-Message-ID: <164762.r1203444300@nixpkgs.nixlore.dev>
-In-Reply-To: <164762@nixpkgs.nixlore.dev>
-References: <164762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.puffer: init at unstable-2021-05-21
+Date: Sat, 03 Dec 2022 09:09:52 +0000
+Message-ID: <164764.rc1038752952@nixpkgs.nixlore.dev>
+In-Reply-To: <164764.patch.597cf04d2ec7@nixpkgs.nixlore.dev>
+References: <164764@nixpkgs.nixlore.dev> <164764.patch.597cf04d2ec7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164762#pullrequestreview-1203444300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164764#discussion_r1038752952
 X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/shells/fish/plugins/puffer.nix b/pkgs/shells/fish/plugins/puffer.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  pname = "puffer";
+> +  version = "unstable-2021-05-21";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "nickeb96";
+> +    repo = "puffer-fish";
+> +    rev = "df333fff5130ef8bf153c9bafbf0661534f81d9c";
+> +    sha256 = "sha256-VtFrRzI476Hkutwwgkkc9hoiCma6Xyknm7xHeghrLxo=";
 
-if ofborg is happy, so am I
-
-EDIT: nix-review pr is happy too
-
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+nit
+```suggestion
+    hash = "sha256-VtFrRzI476Hkutwwgkkc9hoiCma6Xyknm7xHeghrLxo=";
+```
