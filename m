@@ -1,37 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xz: 5.2.8 -> 5.2.9
-Date: Sat, 03 Dec 2022 16:15:33 +0000
-Message-ID: <204310.patch.4ff395c061a4@nixpkgs.nixlore.dev>
-In-Reply-To: <204310@nixpkgs.nixlore.dev>
-References: <204310@nixpkgs.nixlore.dev>
+Subject: vscode-extensions.vadimcn.vscode-lldb: update.sh fails
+Date: Sat, 03 Dec 2022 16:20:28 +0000
+Message-ID: <204311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204310/commits/4ff395c061a479ff8a7d2b1b920e0918f874e2be
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204311
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://git.tukaani.org/?p=xz.git;a=blob_plain;f=NEWS
----
- pkgs/tools/compression/xz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index 3b7600661067..abc19356c950 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xz";
--  version = "5.2.8";
-+  version = "5.2.9";
- 
-   src = fetchurl {
-     url = "https://tukaani.org/xz/xz-${version}.tar.bz2";
--    sha256 = "H4pD2fzzJdBJox/kUU3IxEptAM6IYNSMQhLR40nSo+0=";
-+    sha256 = "sZRQf7o6Rip1PFUxSczaoWgze8t97v3dBnuph8g9/OY=";
-   };
- 
-   strictDeps = true;
+### Steps To Reproduce
+1. run pkgs/applications/editors/vscode/extensions/vscode-lldb/update.sh
+
+You get the error: error: getting status of '/media/external-data/Code/nixpkgs/pkgs/development/node-packages/node-env.nix': No such file or directory
+
+### Expected behavior
+Successful execution
+
+### Notify maintainers
+@nigelgbanks
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.9, NixOS, 23.05 (Stoat), 23.05.20221127.a115bb9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos, nixpkgs"`
+ - channels(anselmschueler): `""`
+ - nixpkgs: `/nix/store/n0f21zpy9w90sa9v75iwx6fmk897z3nw-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/204311
