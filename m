@@ -1,19 +1,20 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgamin4: 6.16 -> 6.17
-Date: Sat, 03 Dec 2022 13:34:26 +0000
-Message-ID: <204260.r1203464482@nixpkgs.nixlore.dev>
-In-Reply-To: <204260@nixpkgs.nixlore.dev>
-References: <204260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] botan2: 2.19.2 -> 2.19.3
+Date: Sat, 03 Dec 2022 13:34:34 +0000
+Message-ID: <204286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204260#pullrequestreview-1203464482
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204286
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #204194.
 
-Tests pass, too
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: gador <gador@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204286
+base-commit: de1abdcac7f5afe83390996dcc282d0fa3f49715
