@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pocket-casts fails to build due to out of date electron
-Date: Fri, 18 Nov 2022 02:20:26 +0000
-Message-ID: <175999.closed.1668738026@nixpkgs.nixlore.dev>
-In-Reply-To: <175999@nixpkgs.nixlore.dev>
-References: <175999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: add kexec-tarball
+Date: Sat, 03 Dec 2022 08:34:32 +0000
+Message-ID: <176004.c1336114177@nixpkgs.nixlore.dev>
+In-Reply-To: <176004@nixpkgs.nixlore.dev>
+References: <176004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175999
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176004#issuecomment-1336114177
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is what our kexec nixos-installer does
