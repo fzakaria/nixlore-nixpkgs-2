@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pynitrokey fails to build
-Date: Sat, 03 Dec 2022 19:04:58 +0000
-Message-ID: <204333.c1336220292@nixpkgs.nixlore.dev>
-In-Reply-To: <204333@nixpkgs.nixlore.dev>
-References: <204333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fzf: refactor two options
+Date: Sat, 03 Dec 2022 19:09:36 +0000
+Message-ID: <204316.c1336221223@nixpkgs.nixlore.dev>
+In-Reply-To: <204316@nixpkgs.nixlore.dev>
+References: <204316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204333#issuecomment-1336220292
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204316#issuecomment-1336221223
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry this took your time. It should be fixed by https://github.com/NixOS/nixpkgs/pull/203343.
+updated.
