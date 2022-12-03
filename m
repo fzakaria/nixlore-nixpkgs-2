@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] cinnamon.xapp: 2.4.1 -> 2.4.2
-Date: Sat, 03 Dec 2022 02:45:25 +0000
-Message-ID: <204225.patch.8a52c0a3b185@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] hypnotix: 3.0 -> 3.1
+Date: Sat, 03 Dec 2022 02:45:26 +0000
+Message-ID: <204225.patch.28b106b5bcf8@nixpkgs.nixlore.dev>
 In-Reply-To: <204225@nixpkgs.nixlore.dev>
 References: <204225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204225/commits/8a52c0a3b1853b90e3bab9110dd5032ff84abbee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204225/commits/28b106b5bcf849ffa3f7d91d3c4757985324d393
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xapp/compare/2.4.1...2.4.2
+https://github.com/linuxmint/hypnotix/compare/3.0...3.1
 ---
- pkgs/desktops/cinnamon/xapp/default.nix | 4 ++--
+ pkgs/applications/video/hypnotix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/xapp/default.nix b/pkgs/desktops/cinnamon/xapp/default.nix
-index 3ed8a0c4f9e2..07b557d65c0d 100644
---- a/pkgs/desktops/cinnamon/xapp/default.nix
-+++ b/pkgs/desktops/cinnamon/xapp/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/applications/video/hypnotix/default.nix b/pkgs/applications/video/hypnotix/default.nix
+index 8bba5c685a4a..c210743f6eae 100644
+--- a/pkgs/applications/video/hypnotix/default.nix
++++ b/pkgs/applications/video/hypnotix/default.nix
+@@ -12,13 +12,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "xapp";
--  version = "2.4.1";
-+  version = "2.4.2";
+   pname = "hypnotix";
+-  version = "3.0";
++  version = "3.1";
  
-   outputs = [ "out" "dev" ];
- 
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "hypnotix";
      rev = version;
--    hash = "sha256-c86n3aYSS3Klm2HtN8dIN5UvL6Jxz9y1fMF1QAefCIg=";
-+    hash = "sha256-etB+q7FIwbApTUk8RohAy3kHX8Vb4cSY/qkvhj94yTM=";
+-    hash = "sha256-ZSHChUkd1yXVGNUotzyZ9eB7s3apwvRmEJcO5J0vsZQ=";
++    hash = "sha256-hCVItxvYTE0G5inI/A4w4FYfSfrACINBSaKXhA1mh4A=";
    };
  
-   nativeBuildInputs = [
+   patches = [
