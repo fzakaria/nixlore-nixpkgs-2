@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add Vosk offline speech recognition service
-Date: Sat, 03 Dec 2022 00:29:04 +0000
-Message-ID: <186917.rc1038647076@nixpkgs.nixlore.dev>
-In-Reply-To: <186917.rc946774153@nixpkgs.nixlore.dev>
-References: <186917@nixpkgs.nixlore.dev> <186917.rc946774153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gradio: init at 3.20.1
+Date: Sat, 03 Dec 2022 01:25:59 +0000
+Message-ID: <187032.c1336001632@nixpkgs.nixlore.dev>
+In-Reply-To: <187032@nixpkgs.nixlore.dev>
+References: <187032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186917#discussion_r1038647076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187032#issuecomment-1336001632
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/vosk.nix b/nixos/modules/services/audio/vosk.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +      type = types.package;
-> +      default = pkgs.vosk-server;
-> +      defaultText = literalExpression "pkgs.vosk-server";
-> +      description = "The package to use for the Vosk server.";
-> +    };
-> +    interface = mkOption {
-> +      type = types.str;
-> +      default = "0.0.0.0";
+> _Idea_: Should i generalize turn this pytest xfail hook into a a `checkInputs` hook like `pytestCheckHook`? I believe other maintainers would love to have something like this.
 
-We shouldn't do such a confusing conditional.
+Lets move that into another PR to get this one merged faster.
