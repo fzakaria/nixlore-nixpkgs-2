@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] simple-http-server: 0.6.3 -> 0.6.5
-Date: Sat, 03 Dec 2022 18:56:12 +0000
-Message-ID: <204335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] simple-http-server: 0.6.3 -> 0.6.5
+Date: Sat, 03 Dec 2022 18:56:13 +0000
+Message-ID: <204335.patch.352e063a0326@nixpkgs.nixlore.dev>
+In-Reply-To: <204335@nixpkgs.nixlore.dev>
+References: <204335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204335/commits/352e063a03263e0e42bf3523b8cb3f4ddc35d192
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,32 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/TheWaWaR/simple-http-server/compare/v0.6.3...v0.6.5
 
-Changelog: https://github.com/TheWaWaR/simple-http-server/releases/tag/v0.6.5
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/TheWaWaR/simple-http-server/tree/v0.6.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204335
-base-commit: f8be62c5ced7acd1f0ad03b283d3a24f0604557c
+ pkgs/servers/simple-http-server/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/simple-http-server/default.nix b/pkgs/servers/simple-http-server/default.nix
+index 48ed6d78904d..769093269abf 100644
+--- a/pkgs/servers/simple-http-server/default.nix
++++ b/pkgs/servers/simple-http-server/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "simple-http-server";
+-  version = "0.6.3";
++  version = "0.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "TheWaWaR";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-qhYsfbzEBbWii4r/G0trU7XiAMPrX/guRshyZE2xeJk=";
++    sha256 = "sha256-9wssSegekRBUXxpru5WGGu6BLX6BFEgV0QliNJToRFg=";
+   };
+ 
+-  cargoSha256 = "sha256-aldAez28SZM4A8niIHk85pKeRzpxaZiQhV9Ch5dyblI=";
++  cargoSha256 = "sha256-P8Zr5KTjXD0qHkf6QfyfN39PjokpZUfywhzVjIO5rE8=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -23,6 +23,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Simple HTTP server in Rust";
+     homepage = "https://github.com/TheWaWaR/simple-http-server";
++    changelog = "https://github.com/TheWaWaR/simple-http-server/tree/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ figsoda mephistophiles ];
+   };
