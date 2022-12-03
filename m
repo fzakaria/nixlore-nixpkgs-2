@@ -1,34 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zigbee2mqtt: convert to buildNpmPackage and adopt
-Date: Sat, 03 Dec 2022 18:46:47 +0000
-Message-ID: <204331.patch.feb66d6fd867@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/zigbee2mqtt: Update syscall filter
+Date: Sat, 03 Dec 2022 18:46:48 +0000
+Message-ID: <204331.patch.5d685e0eed04@nixpkgs.nixlore.dev>
 In-Reply-To: <204331@nixpkgs.nixlore.dev>
 References: <204331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204331/commits/feb66d6fd867750f7d6c37dd1404ea2c74ac2bfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204331/commits/5d685e0eed043faa6ee397569b58cb5162c4a7dd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using buildNpmPackage simplifies the whole package alot and even allows
-us to use the generic nix-update-script instead of a bespoke one.
+The tests would fail after migrating to `buildNpmPackage`, likely
+because we are now using nodejs 18.
+
+> audit: type=1326 audit(1670092271.655:102): auid=4294967295 uid=317 gid=317 ses=4294967295 subj=kernel pid=995 comm="node" exe="/nix/store/dj805sw07vvpbxx39c8g67x8qddg0ikw-nodejs-18.12.1/bin/node" sig=31 arch=c000003e syscall=330 compat=0 ip=0x7ff8b655f37b code=0x8000000
 ---
- pkgs/servers/zigbee2mqtt/default.nix       |   47 +-
- pkgs/servers/zigbee2mqtt/node-packages.nix | 7214 --------------------
- pkgs/servers/zigbee2mqtt/node.nix          |   17 -
- pkgs/servers/zigbee2mqtt/update.sh         |   35 -
- 4 files changed, 31 insertions(+), 7282 deletions(-)
- delete mode 100644 pkgs/servers/zigbee2mqtt/node-packages.nix
- delete mode 100644 pkgs/servers/zigbee2mqtt/node.nix
- delete mode 100755 pkgs/servers/zigbee2mqtt/update.sh
+ nixos/modules/services/home-automation/zigbee2mqtt.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-[nixlore: this patch is 302741 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
-diff --git a/pkgs/servers/zigbee2mqtt/node-packages.nix b/pkgs/servers/zigbee2mqtt/node-packages.nix
-diff --git a/pkgs/servers/zigbee2mqtt/node.nix b/pkgs/servers/zigbee2mqtt/node.nix
-diff --git a/pkgs/servers/zigbee2mqtt/update.sh b/pkgs/servers/zigbee2mqtt/update.sh
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/feb66d6fd867750f7d6c37dd1404ea2c74ac2bfc.patch
+diff --git a/nixos/modules/services/home-automation/zigbee2mqtt.nix b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+index 71f6e7a25840..796de3a491e4 100644
+--- a/nixos/modules/services/home-automation/zigbee2mqtt.nix
++++ b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+@@ -119,9 +119,8 @@ in
+         ];
+         SystemCallArchitectures = "native";
+         SystemCallFilter = [
+-          "@system-service"
+-          "~@privileged"
+-          "~@resources"
++          "@system-service @pkey"
++          "~@privileged @resources"
+         ];
+         UMask = "0077";
+       };
