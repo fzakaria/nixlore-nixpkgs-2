@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] online-judge-template-generator: init at 4.8.1
-Date: Sat, 03 Dec 2022 09:47:46 +0000
-Message-ID: <156712.c1336124706@nixpkgs.nixlore.dev>
-In-Reply-To: <156712@nixpkgs.nixlore.dev>
-References: <156712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fdt: init at 0.3.2
+Date: Sat, 03 Dec 2022 09:47:47 +0000
+Message-ID: <156885.c1336124708@nixpkgs.nixlore.dev>
+In-Reply-To: <156885@nixpkgs.nixlore.dev>
+References: <156885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156712#issuecomment-1336124706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156885#issuecomment-1336124708
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
