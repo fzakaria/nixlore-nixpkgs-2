@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pytibber: 0.26.1 -> 0.26.3
-Date: Sat, 03 Dec 2022 18:41:47 +0000
-Message-ID: <204301.merged.1670092907@nixpkgs.nixlore.dev>
-In-Reply-To: <204301@nixpkgs.nixlore.dev>
-References: <204301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.lupupy: 0.1.9 -> 0.2.1
+Date: Sat, 03 Dec 2022 18:42:08 +0000
+Message-ID: <204273.merged.1670092928@nixpkgs.nixlore.dev>
+In-Reply-To: <204273@nixpkgs.nixlore.dev>
+References: <204273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204273
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f541e2c82cb275e5141328874f060171e9e90988.
+Merged into master as 84fbbd2d4c67cdbd7371f9b4bad936df39f9c4bb.
