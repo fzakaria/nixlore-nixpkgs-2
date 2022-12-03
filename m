@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.46.2 -> 0.46.3
-Date: Sat, 03 Dec 2022 04:18:39 +0000
-Message-ID: <204209.merged.1670041119@nixpkgs.nixlore.dev>
-In-Reply-To: <204209@nixpkgs.nixlore.dev>
-References: <204209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmlive: unstable-2022-08-22 -> unstable-2022-11-19
+Date: Sat, 03 Dec 2022 04:29:45 +0000
+Message-ID: <204140.r1203345219@nixpkgs.nixlore.dev>
+In-Reply-To: <204140@nixpkgs.nixlore.dev>
+References: <204140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204209
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204140#pullrequestreview-1203345219
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acbdea4b15e6895854beb293cb9f6660a243f5e9.
+Approved.
+
+Tested playing livestream.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
