@@ -1,17 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio: declarative creation of buckets/groups/policies/users (#89559)
-Date: Fri, 02 Dec 2022 07:27:53 +0000
-Message-ID: <164235.c1334855270@nixpkgs.nixlore.dev>
-In-Reply-To: <164235@nixpkgs.nixlore.dev>
-References: <164235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: Always symlink nginx configuration to /etc/nginx/nginx.conf
+Date: Sat, 03 Dec 2022 00:32:10 +0000
+Message-ID: <164100.c1335986233@nixpkgs.nixlore.dev>
+In-Reply-To: <164100@nixpkgs.nixlore.dev>
+References: <164100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164235#issuecomment-1334855270
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164100#issuecomment-1335986233
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Question regarding this meta-discussion about state: Where does "configuration" end and "state" start? I'm having trouble pinpointing the difference between a S3 bucket that is declaratively configured to "be there" as part of a setup and something like  e.g. a virtual host in nginx, which is considered part of the configuration. 
+I would like to oppose this PR in principle... but I can't because of practicality. I have found too many cases where **not** symlinking to `/etc` has been a big problem. In my experience there is a bunch of software which won't properly `reload` when its configuration file doesn't have a stable path.
 
-Staying with minio as an example, would you consider a policy to be state or configuration? It could be defined in a [json configuration document](https://min.io/docs/minio/linux/administration/identity-access-management/policy-based-access-control.html#policy-document-structure) and generated from nix code. While I haven't seen a way to do this for buckets, where is the difference?
+I vote to merge with an added note that I feel like NixOS needs a better solution. Maybe someone will eventually create one :smile:
