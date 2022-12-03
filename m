@@ -1,41 +1,76 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wxhexeditor: python2 -> python3
-Date: Sat, 03 Dec 2022 17:16:00 +0000
-Message-ID: <204321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wxhexeditor: python2 -> python3
+Date: Sat, 03 Dec 2022 17:16:01 +0000
+Message-ID: <204321.patch.68c880d26dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <204321@nixpkgs.nixlore.dev>
+References: <204321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204321/commits/68c880d26dbc45015bc06763fffb5319ac80e86b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#201859
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204321
-base-commit: 813836d64fa57285d108f0dbf2356457ccd304e3
+ .../editors/wxhexeditor/default.nix           | 36 +++++++++++++++----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/wxhexeditor/default.nix b/pkgs/applications/editors/wxhexeditor/default.nix
+index efcbe32f78d7..a036e0532977 100644
+--- a/pkgs/applications/editors/wxhexeditor/default.nix
++++ b/pkgs/applications/editors/wxhexeditor/default.nix
+@@ -1,4 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, wxGTK, autoconf, automake, libtool, python2, gettext, openmp, Cocoa }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, autoconf
++, automake
++, gettext
++, libtool
++, python3
++, wxGTK
++, openmp
++, Cocoa
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wxHexEditor";
+@@ -11,10 +23,22 @@ stdenv.mkDerivation rec {
+     sha256 = "08xnhaif8syv1fa0k6lc3jm7yg2k50b02lyds8w0jyzh4xi5crqj";
+   };
+ 
+-  nativeBuildInputs = [ autoconf automake ];
+-  buildInputs = [ wxGTK libtool python2 gettext ]
+-    ++ lib.optionals stdenv.cc.isClang [ openmp ]
+-    ++ lib.optionals stdenv.isDarwin [ Cocoa ];
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    autoconf
++    automake
++    gettext
++    libtool
++    python3
++    wxGTK
++  ];
++
++  buildInputs = lib.optionals stdenv.cc.isClang [
++    openmp
++  ] ++ lib.optionals stdenv.isDarwin [
++    Cocoa
++  ];
+ 
+   preConfigure = "patchShebangs .";
+ 
+@@ -49,7 +73,7 @@ stdenv.mkDerivation rec {
+       wxHexEditor could edit HDD/SDD disk devices or partitions in raw up to exabyte sizes.
+     '';
+     homepage = "http://www.wxhexeditor.org/";
+-    license = lib.licenses.gpl2;
++    license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ wegank ];
+   };
