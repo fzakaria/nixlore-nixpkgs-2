@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wackbyte" <wackbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] resholve: add usable (overridden) python27
-Date: Sat, 03 Dec 2022 22:42:30 +0000
-Message-ID: <204023.c1336271903@nixpkgs.nixlore.dev>
-In-Reply-To: <204023@nixpkgs.nixlore.dev>
-References: <204023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexoptix-app: 5.13.0 -> 5.13.1
+Date: Sat, 03 Dec 2022 23:28:13 +0000
+Message-ID: <203617.c1336277907@nixpkgs.nixlore.dev>
+In-Reply-To: <203617@nixpkgs.nixlore.dev>
+References: <203617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204023#issuecomment-1336271903
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203617#issuecomment-1336277907
+X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the timeline for getting rid of this band-aid?
+Result of `nixpkgs-review pr 203617` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- flexoptix-app
+
+GUI launches
