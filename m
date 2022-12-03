@@ -1,15 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: 20220825.0828.c10f01f -> 20221031.1308.130cc26
-Date: Sat, 03 Dec 2022 05:37:44 +0000
-Message-ID: <199821.c1336070479@nixpkgs.nixlore.dev>
-In-Reply-To: <199821@nixpkgs.nixlore.dev>
-References: <199821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fuzzel: librsvg -> nanosvg
+Date: Sat, 03 Dec 2022 13:56:30 +0000
+Message-ID: <200053.r1203466304@nixpkgs.nixlore.dev>
+In-Reply-To: <200053@nixpkgs.nixlore.dev>
+References: <200053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199821#issuecomment-1336070479
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200053#pullrequestreview-1203466304
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
