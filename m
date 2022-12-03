@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tegola:_0.15.2_=E2=86=92_0.16.0?=
-Date: Sat, 03 Dec 2022 12:20:54 +0000
-Message-ID: <203990.merged.1670070054@nixpkgs.nixlore.dev>
-In-Reply-To: <203990@nixpkgs.nixlore.dev>
-References: <203990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devspace: 6.1.1 -> 6.2.1
+Date: Sat, 03 Dec 2022 12:21:54 +0000
+Message-ID: <203968.merged.1670070114@nixpkgs.nixlore.dev>
+In-Reply-To: <203968@nixpkgs.nixlore.dev>
+References: <203968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203968
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94b24582009b83d615d08ee62427d14921ca41de.
+Merged into master as 02ebd8556cf8eb63d35a4abaa58d697cf7588d6c.
