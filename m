@@ -1,43 +1,49 @@
 From: "jariji" <jariji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solfege: add gdk-pixbuf dependency
-Date: Sat, 03 Dec 2022 00:52:41 +0000
-Message-ID: <204210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solfege: Add gdk-pixbuf dependency.
+Date: Sat, 03 Dec 2022 00:52:42 +0000
+Message-ID: <204210.patch.65aeaead6064@nixpkgs.nixlore.dev>
+In-Reply-To: <204210@nixpkgs.nixlore.dev>
+References: <204210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204210/commits/65aeaead60649fbc0717cddfbe494d5c2b788a58
 X-GitHub-Login: jariji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Add gdk-pixbuf dependency. An error occurs at startup without this change.
-It is in nativeBuildInputs instead of buildInputs because the fix does not work in buildInputs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+An error occurs at startup without this change.
+It is in nativeBuildInputs instead of buildInputs because
+the fix does not work in buildInputs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204210
-base-commit: de4eb33b76d6722cb80721d7efec48475a262401
+ pkgs/misc/solfege/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/solfege/default.nix b/pkgs/misc/solfege/default.nix
+index a40cc6fd3383..1ebc666d3f75 100644
+--- a/pkgs/misc/solfege/default.nix
++++ b/pkgs/misc/solfege/default.nix
+@@ -1,6 +1,6 @@
+ { lib, fetchurl, gettext, pkg-config, texinfo, wrapGAppsHook
+ , buildPythonApplication, pycairo, pygobject3
+-, gobject-introspection, gtk3, librsvg
++, gdk-pixbuf, gobject-introspection, gtk3, librsvg
+ , alsa-utils, timidity, mpg123, vorbis-tools, csound, lilypond
+ , automake, autoconf, txt2man
+ }:
+@@ -24,12 +24,12 @@ buildPythonApplication rec {
+   preConfigure = ''
+     aclocal
+     autoconf
+-  '';
+-
++  ''
++;
+   nativeBuildInputs = [
+     automake
+     autoconf
+-
++    gdk-pixbuf
+     gettext
+     pkg-config
+     texinfo
