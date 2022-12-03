@@ -1,86 +1,41 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/no-x-libs: add more replacements
-Date: Sat, 03 Dec 2022 16:49:55 +0000
-Message-ID: <204287.c1336196784@nixpkgs.nixlore.dev>
-In-Reply-To: <204287@nixpkgs.nixlore.dev>
-References: <204287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions: update various
+Date: Sat, 03 Dec 2022 16:51:19 +0000
+Message-ID: <204319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204287#issuecomment-1336196784
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204319
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Artturin Is there an easy way to measure the delta in the closure size?
+###### Description of changes
 
-this doesn't change the closure size much (atleast for a minimal-ish system assuming i did the comparison correctly) but instead reduces the dependency tree size ( reducing compilation times if compiling from ex staging)
+Updated various VSCode extension
 
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/refs/pull/204287/head";
-    # commit before the above pr
-    nixpkgs-before.url = "github:NixOS/nixpkgs/7bfceb02093f2c7ea0ea7e353c99b26e9a4022fc";
-  };
+###### Things done
 
-  outputs = inputs:
-    let
-      pkgs = import inputs.nixpkgs { system = "x86_64-linux"; };
-      pkgs-before = import inputs.nixpkgs-before { system = "x86_64-linux"; };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-      node = pkgs.nixos ({ modulesPath, ... }: {
-        fileSystems."/".device = "ignore-root-device";
-        boot.loader.grub.enable = false;
-        imports = [
-          (modulesPath + "/profiles/minimal.nix")
-        ];
-        networking.networkmanager = {
-          enable = true;
-          plugins = pkgs.lib.mkForce [];
-        };
-      });
-      node-before = pkgs-before.nixos ({ modulesPath, ... }: {
-        fileSystems."/".device = "ignore-root-device";
-        boot.loader.grub.enable = false;
-        imports = [
-          (modulesPath + "/profiles/minimal.nix")
-        ];
-        networking.networkmanager = {
-          enable = true;
-          plugins = pkgs.lib.mkForce [];
-        };
-        nixpkgs.overlays = [
-          (_: super: {
-           # had to add this because the compilation was broken before
-            stoken = super.stoken.override { withGTK3 = false; };
-          })
-        ];
-      });
-
-      closureInfo = pkgs.closureInfo { rootPaths = [ node.config.system.build.toplevel ]; };
-      closureInfoBefore = pkgs.closureInfo { rootPaths = [ node-before.config.system.build.toplevel ]; };
-    in
-    {
-      packages.x86_64-linux.default = pkgs.runCommand "compare"
-        {
-          inherit closureInfo closureInfoBefore;
-          nativeBuildInputs = [ pkgs.nodePackages.insect ];
-        } ''
-        sizeBytes=$(cat $closureInfo/total-nar-size)
-        sizeBeforeBytes=$(cat $closureInfoBefore/total-nar-size)
-        insect "$((sizeBeforeBytes - sizeBytes)) bytes -> megabytes"
-        touch $out
-      '';
-      packages.x86_64-linux.has-libX = closureInfoBefore;
-      packages.x86_64-linux.no-libX = closureInfo;
-    };
-}
-```
-
-```
-nix path-info -rsSh ".#packages.x86_64-linux.has-libX" --derivation | wc -l
-2167
-$ nix path-info -rsSh ".#packages.x86_64-linux.no-libX" --derivation | wc -l
-1866
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204319
+base-commit: 86c83ab79d71084b4b107adf4c3838b7cbcc6446
