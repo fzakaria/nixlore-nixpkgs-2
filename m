@@ -1,37 +1,42 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnvim: 0.1.6 -> 0.3.1
-Date: Sat, 03 Dec 2022 16:01:28 +0000
-Message-ID: <204082.c1336188844@nixpkgs.nixlore.dev>
-In-Reply-To: <204082@nixpkgs.nixlore.dev>
-References: <204082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cups-brother-hll2375dw: init at 4.0.0-1
+Date: Sat, 03 Dec 2022 16:05:39 +0000
+Message-ID: <204306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204082#issuecomment-1336188844
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204306
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> works on linux but other platforms dont like the change
+###### Description of changes
 
-gnvim-unwrapped builds, the problem is the [wrapper](https://github.com/NixOS/nixpkgs/blob/9eafc501b3c4294d23c137bf615fee28c3045d4e/pkgs/applications/editors/neovim/gnvim/wrapper.nix)
+Init of cups driver for Brothers HL-L2375DW laser printer.
+Heavily based on #165514
 
-imo the `gnvim.app` is an artifact from the time where gnvim depended on webkitgtk, and is not needed anymore. So I'd replace the wrapper with something like
+###### Things done
 
-```
-buildCommand = ''
-    makeWrapper '${gnvim-unwrapped}/bin/gnvim' "$out/bin/gnvim" \
-      --prefix PATH : "${neovim}/bin" \
-      --set GNVIM_RUNTIME_PATH "${gnvim-unwrapped}/share/gnvim/runtime"
-    mkdir -p "$out/share"
-  '' + lib.optionalString (!stdenv.isDarwin) ''
-    ln -s '${gnvim-unwrapped}/share/icons' "$out/share/icons"
-    # copy and fix .desktop file
-    cp -r '${gnvim-unwrapped}/share/applications' "$out/share/applications"
-    # Sed needs a writable directory to do inplace modifications
-    chmod u+rw "$out/share/applications"
-    sed -e "s|Exec=.\\+gnvim\\>|Exec=gnvim|" -i $out/share/applications/*.desktop
-  '';
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-That should at least make the build process happy
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204306
+base-commit: c2d23d1de3b0984a4f0528717e4136ecc91fb79e
