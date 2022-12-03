@@ -1,41 +1,72 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] isabelle: Use prebuilt z3
-Date: Sat, 03 Dec 2022 18:38:46 +0000
-Message-ID: <204330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] isabelle: make withComponents function use finalAttrs
+Date: Sat, 03 Dec 2022 18:38:47 +0000
+Message-ID: <204330.patch.d5299641bb35@nixpkgs.nixlore.dev>
+In-Reply-To: <204330@nixpkgs.nixlore.dev>
+References: <204330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204330/commits/d5299641bb35b3ead5db880a02a27d1665587f5e
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Required because old versions of z3 are being marked as insecure
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Before this change
+```
+(isabelle.overrideAttrs (
+  /* whatever */
+)).withComponents (/* whatever */)
+```
+would ignore the `overrideAttrs` and use the normal `isabelle`
+derivation instead. This commit fixes this
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204330
-base-commit: fa81d500a3a185bf0a136a226565d845d4d63319
+ pkgs/applications/science/logic/isabelle/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
+index 1bb7ede6da7b..7a796cefe441 100644
+--- a/pkgs/applications/science/logic/isabelle/default.nix
++++ b/pkgs/applications/science/logic/isabelle/default.nix
+@@ -15,7 +15,6 @@
+ , perl
+ , makeDesktopItem
+ , isabelle-components
+-, isabelle
+ , symlinkJoin
+ , fetchhg
+ }:
+@@ -46,7 +45,7 @@ let
+       cp libsha1.so $out/lib/
+     '';
+   };
+-in stdenv.mkDerivation rec {
++in stdenv.mkDerivation (finalAttrs: rec {
+   pname = "isabelle";
+   version = "2022";
+ 
+@@ -219,14 +218,15 @@ in stdenv.mkDerivation rec {
+     maintainers = [ maintainers.jwiegley maintainers.jvanbruegge ];
+     platforms = platforms.unix;
+   };
+-} // {
+-  withComponents = f:
++
++  passthru.withComponents = f:
+     let
++      isabelle = finalAttrs.finalPackage;
+       base = "$out/${isabelle.dirname}";
+       components = f isabelle-components;
+     in symlinkJoin {
+       name = "isabelle-with-components-${isabelle.version}";
+-      paths = [ isabelle ] ++ components;
++      paths = [ isabelle ] ++ (builtins.map (c: c.override { inherit isabelle; }) components);
+ 
+       postBuild = ''
+         rm $out/bin/*
+@@ -244,4 +244,4 @@ in stdenv.mkDerivation rec {
+         echo contrib/${c.pname}-${c.version} >> ${base}/etc/components
+       '') components;
+     };
+-}
++})
