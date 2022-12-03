@@ -1,41 +1,57 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-screenshot: 6.0.2 -> 6.0.3
-Date: Sat, 03 Dec 2022 03:12:21 +0000
-Message-ID: <204228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-screenshot: 6.0.2 -> 6.0.3
+Date: Sat, 03 Dec 2022 03:12:22 +0000
+Message-ID: <204228.patch.b3b6b3d564b9@nixpkgs.nixlore.dev>
+In-Reply-To: <204228@nixpkgs.nixlore.dev>
+References: <204228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204228/commits/b3b6b3d564b959b7460dcdabc3a6a0f6e7c3fac6
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/170361
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204228
-base-commit: 8149fc84381dcd0a96b58e366d942de2f56466b7
+ .../apps/elementary-screenshot/default.nix         | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+index 48a68860dd94..8418091fb4fa 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , nix-update-script
+ , pkg-config
+ , meson
+@@ -19,24 +18,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-screenshot";
+-  version = "6.0.2";
++  version = "6.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "screenshot";
+     rev = version;
+-    sha256 = "sha256-n+L08C/W5YnHZ5P3F1NGUYE2SH94sc4+kr1x+wXZ+cw=";
++    sha256 = "sha256-7BrowiMUDcf0raeOEFen2V3nenymgE6Rg5a3RilMQaI=";
+   };
+ 
+-  patches = [
+-    # Fix build with meson 0.61
+-    # https://github.com/elementary/screenshot/pull/241
+-    (fetchpatch {
+-      url = "https://github.com/elementary/screenshot/commit/80a5d942e813dd098e1ef0f6629b81d2ccef05ae.patch";
+-      sha256 = "sha256-jOQuzUJvsjqytplLcW9BeIxzi9+/k2GFa4hHVZ3+wts=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     desktop-file-utils
+     meson
