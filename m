@@ -1,17 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia: fix test expecting mbedtls 2.28.0
-Date: Sat, 03 Dec 2022 13:24:53 +0000
-Message-ID: <204283.r1203463668@nixpkgs.nixlore.dev>
-In-Reply-To: <204283@nixpkgs.nixlore.dev>
-References: <204283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vector: 0.25.1 -> 0.25.2
+Date: Sat, 03 Dec 2022 13:28:29 +0000
+Message-ID: <204127.c1336160866@nixpkgs.nixlore.dev>
+In-Reply-To: <204127@nixpkgs.nixlore.dev>
+References: <204127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204283#pullrequestreview-1203463668
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204127#issuecomment-1336160866
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It says that the hash is invalid 
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Have you ever seen the tool nix-update ? Thats what i use to make updates usually
