@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Prism019" <Prism019@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] terraform-providers: update 2022-12-03
-Date: Sat, 03 Dec 2022 05:01:31 +0000
-Message-ID: <204229.merged.1670043691@nixpkgs.nixlore.dev>
-In-Reply-To: <204229@nixpkgs.nixlore.dev>
-References: <204229@nixpkgs.nixlore.dev>
+Subject: Re: GTK3 and GTK4 applications fail to display Noto CJK fonts.
+Date: Sat, 03 Dec 2022 05:04:49 +0000
+Message-ID: <204181.c1336061423@nixpkgs.nixlore.dev>
+In-Reply-To: <204181@nixpkgs.nixlore.dev>
+References: <204181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204229
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204181#issuecomment-1336061423
+X-GitHub-Login: Prism019
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd97c7fab54130ce01c2d1c41f6af07d225d9ce9.
+> We have a test for this: `nixosTests.noto-fonts`, would you mind building the test to see if it reproduce?
+
+Apologies, I can't seem to figure out how to do that! I ran the `Reproduce locally` command from Hydra, and it seems to have just output a nix store path. Inside is `nix-support/hydra-{aggregate-constituents,build-products}`.
