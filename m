@@ -1,32 +1,38 @@
 From: "Geoffrey Huntley" <ghuntley@ghuntley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] update description
-Date: Sat, 03 Dec 2022 07:22:26 +0000
-Message-ID: <204244.patch.bf4430457db0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] update shas
+Date: Sat, 03 Dec 2022 07:22:27 +0000
+Message-ID: <204244.patch.4201556c090a@nixpkgs.nixlore.dev>
 In-Reply-To: <204244@nixpkgs.nixlore.dev>
 References: <204244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204244/commits/bf4430457db0df5f137fdd78f5b548fd5ffd3469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204244/commits/4201556c090aae15d0c49ecf5590e0a1d9516f45
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Colin Arnott <github@urandom.co.uk>
 ---
- pkgs/development/tools/coder/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/coder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/coder/default.nix b/pkgs/development/tools/coder/default.nix
-index d478abca31c9..7e53e832941a 100644
+index 7e53e832941a..6cc572b87bc1 100644
 --- a/pkgs/development/tools/coder/default.nix
 +++ b/pkgs/development/tools/coder/default.nix
-@@ -29,7 +29,7 @@ buildGoModule rec {
-   '';
+@@ -11,13 +11,13 @@ buildGoModule rec {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-tPpWj2MV2LLIOGq+RTpHpLozgqv7gBgYD3jjehRXOvk=";
++    hash = "sha256-85eH3gKn1khMiksA/kL+fHt1WiaOzVntYCiL1PR/0Cg=";
+   };
  
-   meta = with lib; {
--    description = "Coder provisions software development environments via Terraform on Linux, macOS, Windows, X86, ARM, and of course, Kubernetes.";
-+    description = "Provision software development environments via Terraform on Linux, macOS, Windows, X86, ARM, and of course, Kubernetes";
-     homepage = "https://coder.com";
-     license = licenses.agpl3;
-     maintainers = with maintainers; [ ghuntley urandom ];
+   # integration tests require network access
+   doCheck = false;
+ 
+-  vendorHash = "sha256-3SStGCDpo+AS4PM9mbXM0EjsJ/3CVFQyb/NRK9RSZ3A=";
++  vendorHash = "sha256-tdqqGM2b8un4BFtvRJsmiIGdb1AOKP8XxcgGg2DilXA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
