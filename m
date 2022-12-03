@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Motrix
-Date: Tue, 29 Nov 2022 00:27:09 +0000
-Message-ID: <157984.closed.1669681629@nixpkgs.nixlore.dev>
-In-Reply-To: <157984@nixpkgs.nixlore.dev>
-References: <157984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] steam: many fixes
+Date: Sat, 03 Dec 2022 20:11:42 +0000
+Message-ID: <157907.c1336249936@nixpkgs.nixlore.dev>
+In-Reply-To: <157907@nixpkgs.nixlore.dev>
+References: <157907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157984
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157907#issuecomment-1336249936
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/overriding-steam-runtime/23683/4
