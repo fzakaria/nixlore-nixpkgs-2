@@ -1,19 +1,15 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.spsdk: fix build by relaxing versions
-Date: Sat, 03 Dec 2022 20:46:07 +0000
-Message-ID: <203343.r1203572418@nixpkgs.nixlore.dev>
-In-Reply-To: <203343@nixpkgs.nixlore.dev>
-References: <203343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 12.50 -> 12.51
+Date: Sat, 03 Dec 2022 21:06:36 +0000
+Message-ID: <203241.merged.1670101596@nixpkgs.nixlore.dev>
+In-Reply-To: <203241@nixpkgs.nixlore.dev>
+References: <203241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203343#pullrequestreview-1203572418
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203241
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This fixes the build error, though I can’t test if it works on real hardware.
-
-Reviewed-by: sbruder <sbruder@users.noreply.github.com>
+Merged into master as 58273785b898b106405996a9c0fcdcd3ec89be0a.
