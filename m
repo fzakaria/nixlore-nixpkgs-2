@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _3mux: update patches
-Date: Sat, 03 Dec 2022 20:40:01 +0000
-Message-ID: <203201.c1336254210@nixpkgs.nixlore.dev>
-In-Reply-To: <203201@nixpkgs.nixlore.dev>
-References: <203201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cchardet: fix for python 3.11
+Date: Sat, 03 Dec 2022 20:40:02 +0000
+Message-ID: <203204.c1336254211@nixpkgs.nixlore.dev>
+In-Reply-To: <203204@nixpkgs.nixlore.dev>
+References: <203204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203201#issuecomment-1336254210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203204#issuecomment-1336254211
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
