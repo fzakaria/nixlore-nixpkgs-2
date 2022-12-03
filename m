@@ -1,41 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] matrix-appservice-irc: convert to buildNpmPackage
-Date: Sat, 03 Dec 2022 19:14:52 +0000
-Message-ID: <204338.patch.ad293fba9e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] CODEOWNERS: Remove piegames from matrix-appservice-irc
+Date: Sat, 03 Dec 2022 19:14:53 +0000
+Message-ID: <204338.patch.e606938c517b@nixpkgs.nixlore.dev>
 In-Reply-To: <204338@nixpkgs.nixlore.dev>
 References: <204338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204338/commits/ad293fba9e7a77d1f9fd9993dd05926599f415e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204338/commits/e606938c517bf9595c0af2c9fb9ef65fbb6346c5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../matrix-appservice-irc/default.nix         |   50 +-
- .../generate-dependencies.sh                  |   11 -
- .../node-composition.nix                      |   17 -
- .../matrix-appservice-irc/node-packages.nix   | 6954 -----------------
- .../matrix-appservice-irc/package.json        |   73 -
- .../matrix-appservice-irc/src.json            |   11 -
- .../matrix-appservice-irc/update.sh           |   26 -
- 7 files changed, 22 insertions(+), 7120 deletions(-)
- delete mode 100755 pkgs/servers/matrix-synapse/matrix-appservice-irc/generate-dependencies.sh
- delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-irc/node-composition.nix
- delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-irc/node-packages.nix
- delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-irc/package.json
- delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-irc/src.json
- delete mode 100755 pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
+ .github/CODEOWNERS | 3 ---
+ 1 file changed, 3 deletions(-)
 
-[nixlore: this patch is 284057 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/generate-dependencies.sh b/pkgs/servers/matrix-synapse/matrix-appservice-irc/generate-dependencies.sh
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-composition.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-composition.nix
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-packages.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-packages.nix
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/package.json b/pkgs/servers/matrix-synapse/matrix-appservice-irc/package.json
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/src.json b/pkgs/servers/matrix-synapse/matrix-appservice-irc/src.json
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh b/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ad293fba9e7a77d1f9fd9993dd05926599f415e9.patch
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 696a451e4d0f..8f34ecaa0db3 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -284,11 +284,8 @@
+ # Matrix
+ /pkgs/servers/heisenbridge                                 @piegamesde
+ /pkgs/servers/matrix-conduit                               @piegamesde
+-/pkgs/servers/matrix-synapse/matrix-appservice-irc         @piegamesde
+ /nixos/modules/services/misc/heisenbridge.nix              @piegamesde
+-/nixos/modules/services/misc/matrix-appservice-irc.nix     @piegamesde
+ /nixos/modules/services/misc/matrix-conduit.nix            @piegamesde
+-/nixos/tests/matrix-appservice-irc.nix                     @piegamesde
+ /nixos/tests/matrix-conduit.nix                            @piegamesde
+ 
+ # Dotnet
