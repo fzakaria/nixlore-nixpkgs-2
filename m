@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: 3.4.17 -> 3.4.18
-Date: Sat, 03 Dec 2022 18:26:22 +0000
-Message-ID: <204188.c1336213456@nixpkgs.nixlore.dev>
-In-Reply-To: <204188@nixpkgs.nixlore.dev>
-References: <204188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: drop wxGTK30-gtk2
+Date: Sat, 03 Dec 2022 18:33:13 +0000
+Message-ID: <204214.c1336214713@nixpkgs.nixlore.dev>
+In-Reply-To: <204214@nixpkgs.nixlore.dev>
+References: <204214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204188#issuecomment-1336213456
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204214#issuecomment-1336214713
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just made a proposal here: #204329
+Been 2 years since the last try and now there's 0 rebuilds so lgtm
