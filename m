@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadd-notification-center: 2022-04-20 -> 2022-11-07 and build from source
-Date: Thu, 24 Nov 2022 12:26:26 +0000
-Message-ID: <156621.rc1031454764@nixpkgs.nixlore.dev>
-In-Reply-To: <156621.patch.c3853b4745ae@nixpkgs.nixlore.dev>
-References: <156621@nixpkgs.nixlore.dev> <156621.patch.c3853b4745ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fdt: init at 0.3.2
+Date: Sat, 03 Dec 2022 08:08:41 +0000
+Message-ID: <156885.rc1038747459@nixpkgs.nixlore.dev>
+In-Reply-To: <156885.patch.900949c48fd0@nixpkgs.nixlore.dev>
+References: <156885@nixpkgs.nixlore.dev> <156885.patch.900949c48fd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156621#discussion_r1031454764
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156885#discussion_r1038747459
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/deadd-notification-center/default.nix b/pkgs/applications/misc/deadd-notification-center/default.nix
-> @@ -1,62 +1,61 @@
+> diff --git a/pkgs/development/python-modules/fdt/default.nix b/pkgs/development/python-modules/fdt/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +        [Unit]
-> +        Description=Deadd Notification Center
-> +        PartOf=graphical-session.target
+> +    sha256 = "c16ad9558497412b57118724f945f4043dbd5014ce55c238963b0ff47ea0de34";
+> +  };
 > +
-> +        [Service]
-> +        Type=dbus
-> +        BusName=org.freedesktop.Notifications
-> +        ExecStart=$out/bin/deadd-notification-center
+> +  meta = with lib; {
+> +    description = "Flattened Device Tree Python Module";
+> +    homepage = "https://github.com/molejar/pyFDT";
+> +    license = licenses.asl20;
+> +    maintainers = [ maintainers.tilcreator ];
 
-Then this workaround would also disappear.
+nit
+```suggestion
+    maintainers = with maintainers; [ tilcreator ];
+```
