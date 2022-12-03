@@ -1,68 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildMozillaMach: Cleanup obsolete version gates
-Date: Sat, 03 Dec 2022 21:56:39 +0000
-Message-ID: <204362.patch.b9f0c28f6c0e@nixpkgs.nixlore.dev>
-In-Reply-To: <204362@nixpkgs.nixlore.dev>
-References: <204362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-hack: 0.5.23 -> 0.5.24
+Date: Sat, 03 Dec 2022 21:57:48 +0000
+Message-ID: <204363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204362/commits/b9f0c28f6c0e0e0ddf012c447ab6e66c368b014d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204363
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/common.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+Changelog: https://github.com/taiki-e/cargo-hack/blob/v0.5.24/CHANGELOG.md
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 711c4b2d70a2..49cd312592f2 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -291,11 +291,9 @@ buildStdenv.mkDerivation ({
-     # https://bugzilla.mozilla.org/show_bug.cgi?id=1497286
-     unset AS
- 
--  '' + lib.optionalString (lib.versionAtLeast version "100.0") ''
-     # Use our own python
-     export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=system
- 
--  '' + lib.optionalString (lib.versionAtLeast version "95.0") ''
-     # RBox WASM Sandboxing
-     export WASM_CC=${pkgsCross.wasi32.stdenv.cc}/bin/${pkgsCross.wasi32.stdenv.cc.targetPrefix}cc
-     export WASM_CXX=${pkgsCross.wasi32.stdenv.cc}/bin/${pkgsCross.wasi32.stdenv.cc.targetPrefix}c++
-@@ -357,6 +355,7 @@ buildStdenv.mkDerivation ({
-     "--with-system-png" # needs APNG support
-     "--with-system-webp"
-     "--with-system-zlib"
-+    "--with-wasi-sysroot=${wasiSysRoot}"
-     # for firefox, host is buildPlatform, target is hostPlatform
-     "--host=${buildStdenv.buildPlatform.config}"
-     "--target=${buildStdenv.hostPlatform.config}"
-@@ -370,8 +369,6 @@ buildStdenv.mkDerivation ({
-   # https://bugzilla.mozilla.org/show_bug.cgi?id=1482204
-   ++ lib.optional (ltoSupport && (buildStdenv.isAarch32 || buildStdenv.isi686 || buildStdenv.isx86_64)) "--disable-elf-hack"
-   ++ lib.optional (!drmSupport) "--disable-eme"
--  ++ lib.optional (lib.versionAtLeast version "95") "--with-wasi-sysroot=${wasiSysRoot}"
--  ++ lib.optional (lib.versionAtLeast version "100") (enableFeature sndioSupport "sndio")
-   ++ [
-     (enableFeature alsaSupport "alsa")
-     (enableFeature crashreporterSupport "crashreporter")
-@@ -381,6 +378,7 @@ buildStdenv.mkDerivation ({
-     (enableFeature jackSupport "jack")
-     (enableFeature jemallocSupport "jemalloc")
-     (enableFeature pulseaudioSupport "pulseaudio")
-+    (enableFeature sndioSupport "sndio")
-     (enableFeature webrtcSupport "webrtc")
-     (enableFeature debugBuild "debug")
-     (if debugBuild then "--enable-profiling" else "--enable-optimize")
-@@ -434,7 +432,7 @@ buildStdenv.mkDerivation ({
-   ++ lib.optional  alsaSupport alsa-lib
-   ++ lib.optional  jackSupport libjack2
-   ++ lib.optional  pulseaudioSupport libpulseaudio # only headers are needed
--  ++ lib.optional  (sndioSupport && lib.versionAtLeast version "100") sndio
-+  ++ lib.optional  sndioSupport sndio
-   ++ lib.optional  gssSupport libkrb5
-   ++ lib.optionals waylandSupport [ libxkbcommon libdrm ]
-   ++ lib.optional  jemallocSupport jemalloc
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204363
+base-commit: 6f6201c860ea80b1298817b4f7c4101a08166041
