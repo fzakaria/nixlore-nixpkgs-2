@@ -1,15 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-arango: init at 7.5.1
-Date: Sat, 03 Dec 2022 01:48:01 +0000
-Message-ID: <193783.c1336006832@nixpkgs.nixlore.dev>
-In-Reply-To: <193783@nixpkgs.nixlore.dev>
-References: <193783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marksman: init at 2022-12-28
+Date: Sat, 03 Dec 2022 01:49:42 +0000
+Message-ID: <193682.rc1038661632@nixpkgs.nixlore.dev>
+In-Reply-To: <193682.rc1020975864@nixpkgs.nixlore.dev>
+References: <193682@nixpkgs.nixlore.dev> <193682.rc1020975864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193783#issuecomment-1336006832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193682#discussion_r1038661632
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could make an option that disabled those tests. There are some other packages that do that already. Should have remembered that earlier.
+> diff --git a/pkgs/development/tools/marksman/update.sh b/pkgs/development/tools/marksman/update.sh
+> @@ -0,0 +1,18 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts
+> +#shellcheck shell=bash
+> +
+> +set -eu -o pipefail
+> +shopt -s inherit_errexit
+> +
+> +version=$(curl -s https://api.github.com/repos/artempyanykh/marksman/releases/latest | jq -r .tag_name)
+
+> You still think that `${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""}` is correct?
+
+No, but it works probably due to resplicing.
