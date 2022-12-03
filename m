@@ -1,112 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wackbyte" <wackbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.aiobotocore: enable tests
-Date: Sat, 03 Dec 2022 01:36:13 +0000
-Message-ID: <204215.patch.2945028f11e3@nixpkgs.nixlore.dev>
-In-Reply-To: <204215@nixpkgs.nixlore.dev>
-References: <204215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.astro-build.astro-vscode: init at 0.29.1
+Date: Sat, 03 Dec 2022 01:36:36 +0000
+Message-ID: <204216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204215/commits/2945028f11e3d7ce7548c5dbf7d55621fc4f0057
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204216
+X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiobotocore/default.nix    | 58 +++++++++++++++----
- 1 file changed, 48 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
-index 391267d480e3..4762372e8c80 100644
---- a/pkgs/development/python-modules/aiobotocore/default.nix
-+++ b/pkgs/development/python-modules/aiobotocore/default.nix
-@@ -1,11 +1,15 @@
- { lib
-+, aiohttp
-+, aioitertools
-+, botocore
- , buildPythonPackage
--, fetchPypi
-+, dill
-+, fetchFromGitHub
-+, moto
-+, pytest-asyncio
-+, pytestCheckHook
- , pythonOlder
- , wrapt
--, aioitertools
--, aiohttp
--, botocore
- }:
- 
- buildPythonPackage rec {
-@@ -15,9 +19,11 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-XI7nnR8UJz4/jzr1yJPbiJ7xYyJ7F47Ky1rqRUfTuac=";
-+  src = fetchFromGitHub {
-+    owner = "aio-libs";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-jJ1Yc5vs33vXdSjDFUXhdquz1s7NxzJELQsM3hthhzg=";
-   };
- 
-   # Relax version constraints: aiobotocore works with newer botocore versions
-@@ -27,19 +33,51 @@ buildPythonPackage rec {
-   '';
- 
-   propagatedBuildInputs = [
--    wrapt
-     aiohttp
-     aioitertools
-     botocore
-+    wrapt
-   ];
- 
--  # Tests not distributed on PyPI
--  doCheck = false;
-+  checkInputs = [
-+    dill
-+    moto
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [
-     "aiobotocore"
-   ];
- 
-+  disabledTestPaths = [
-+    # Tests require network access
-+    "tests/boto_tests/test_signers.py"
-+    "tests/python3.8/"
-+    "tests/test_basic_s3.py"
-+    "tests/test_batch.py"
-+    "tests/test_dynamodb.py"
-+    "tests/test_ec2.py"
-+    "tests/test_eventstreams.py"
-+    "tests/test_lambda.py"
-+    "tests/test_monitor.py"
-+    "tests/test_mturk.py"
-+    "tests/test_patches.py"
-+    "tests/test_sns.py"
-+    "tests/test_sqs.py"
-+    "tests/test_version.py"
-+    "tests/test_waiter.py"
-+  ];
-+
-+  disabledTests = [
-+    "test_get_credential"
-+    "test_load_sso_credentials_without_cache"
-+    "test_load_sso_credentials"
-+    "test_required_config_not_set"
-+    "test_sso_cred_fetcher_raises_helpful_message_on_unauthorized_exception"
-+    "test_sso_credential_fetcher_can_fetch_credentials"
-+  ];
-+
-   meta = with lib; {
-     description = "Python client for amazon services";
-     homepage = "https://github.com/aio-libs/aiobotocore";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - Not a binary, but I have tested it (with the `astro.language-server.ls-path` setting as `${pkgs.nodePackages."@astrojs/language-server"}/bin/astro-ls`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204216
+base-commit: 068e7cb3409852b18ff9eceac7932dba4d1e1fb2
