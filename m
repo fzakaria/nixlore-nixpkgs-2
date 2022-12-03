@@ -1,17 +1,22 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "jocelynthode" <jocelynthode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_production: 515.86.01 -> 525.60.11
-Date: Sat, 03 Dec 2022 05:57:53 +0000
-Message-ID: <203522.r1203417821@nixpkgs.nixlore.dev>
-In-Reply-To: <203522@nixpkgs.nixlore.dev>
-References: <203522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readarr: init at 0.1.4.1596
+Date: Sat, 03 Dec 2022 08:34:39 +0000
+Message-ID: <203487.rc1038749848@nixpkgs.nixlore.dev>
+In-Reply-To: <203487.rc1036998166@nixpkgs.nixlore.dev>
+References: <203487@nixpkgs.nixlore.dev> <203487.rc1036998166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203522#pullrequestreview-1203417821
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203487#discussion_r1038749848
+X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -356,6 +356,7 @@ in
+>        rstudio-server = 324;
+>        localtimed = 325;
+>        automatic-timezoned = 326;
+> +      readarr = 327;
 
-Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
+Done I have removed the fixed uids/gids :)
