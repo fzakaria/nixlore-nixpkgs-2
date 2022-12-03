@@ -1,22 +1,27 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readarr: init at 0.1.4.1596
-Date: Sat, 03 Dec 2022 08:34:39 +0000
-Message-ID: <203487.rc1038749848@nixpkgs.nixlore.dev>
-In-Reply-To: <203487.rc1036998166@nixpkgs.nixlore.dev>
-References: <203487@nixpkgs.nixlore.dev> <203487.rc1036998166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aesmd: allow to customize quote provider library, init sgx-azure-dcap-client at 1.11.2
+Date: Sat, 03 Dec 2022 09:11:13 +0000
+Message-ID: <203449.rc1038753083@nixpkgs.nixlore.dev>
+In-Reply-To: <203449.rc1038705588@nixpkgs.nixlore.dev>
+References: <203449@nixpkgs.nixlore.dev> <203449.rc1038705588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203487#discussion_r1038749848
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203449#discussion_r1038753083
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -356,6 +356,7 @@ in
->        rstudio-server = 324;
->        localtimed = 325;
->        automatic-timezoned = 326;
-> +      readarr = 327;
+> diff --git a/nixos/modules/services/security/aesmd.nix b/nixos/modules/services/security/aesmd.nix
+> @@ -25,6 +25,22 @@ in
+> [...]
+> +      default = { };
+> +      description = mdDoc "Additional environment variables to pass to the AESM service.";
+> +      # Example environment variable for `sgx-azure-dcap-client` provider library
+> +      example = {
+> +        AZDCAP_COLLATERAL_VERSION = "v2";
+> +        AZDCAP_DEBUG_LOG_LEVEL = "INFO";
+> +      };
+> +    };
 
-Done I have removed the fixed uids/gids :)
+You think they should use `config.systemd.services.aesmd.environment`? I don't think that's very ergonomic. How should we advice people?
