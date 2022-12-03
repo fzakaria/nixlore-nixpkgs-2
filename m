@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/mastodon:_replace_mastodon-env_with_a_pro?= =?utf-8?q?per_wrapper_mastodon-t=E2=80=A6?=
-Date: Sat, 03 Dec 2022 11:51:43 +0000
-Message-ID: <203825.r1203456467@nixpkgs.nixlore.dev>
-In-Reply-To: <203825@nixpkgs.nixlore.dev>
-References: <203825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib: add /home to pathsNeededForBoot
+Date: Sat, 03 Dec 2022 12:17:22 +0000
+Message-ID: <203768.c1336148091@nixpkgs.nixlore.dev>
+In-Reply-To: <203768@nixpkgs.nixlore.dev>
+References: <203768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203825#pullrequestreview-1203456467
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203768#issuecomment-1336148091
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+This patch equals setting `fileSystems."/home".neededForBoot = true`.
