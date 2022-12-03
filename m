@@ -1,52 +1,49 @@
-From: "David Morgan" <djm_uk@protonmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.copy-toolkit: init at 1.1
-Date: Sat, 03 Dec 2022 16:21:24 +0000
-Message-ID: <204312.patch.c4eae1d75e1f@nixpkgs.nixlore.dev>
-In-Reply-To: <204312@nixpkgs.nixlore.dev>
-References: <204312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-22.05] botan2: Fix CVE-2022-43705
+Date: Sat, 03 Dec 2022 16:22:41 +0000
+Message-ID: <204288.c1336192566@nixpkgs.nixlore.dev>
+In-Reply-To: <204288@nixpkgs.nixlore.dev>
+References: <204288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204312/commits/c4eae1d75e1f3a1c73848a3e6e0351028a481b30
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204288#issuecomment-1336192566
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+release-22.05
+```
+[...]
+botan-aarch64-linux> OCSP request check w/o next_update w/o max_age ran 9 tests all ok
+botan-aarch64-linux> OCSP request check w/o next_update with max_age ran 9 tests all ok
+botan-aarch64-linux> OCSP request check with next_update w/o max_age ran 12 tests all ok
+botan-aarch64-linux> OCSP request check with next_update with max_age ran 12 tests all ok
+botan-aarch64-linux> OCSP request encoding ran 3 tests all ok
+botan-aarch64-linux> OCSP request softfail check ran 3 tests all ok
+botan-aarch64-linux> OCSP response certificate access ran 3 tests all ok
+botan-aarch64-linux> OCSP response parsing ran 7 tests all ok
+[...]
+botan-aarch64-linux> Tests complete ran 2706551 tests in 15.93 sec 10 tests failed
+```
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index f2dad8812874..a69dccdaf9af 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -119,6 +119,29 @@ in rec {
-     };
-   };
- 
-+  copy-toolkit = mkTmuxPlugin rec {
-+    pluginName = "copy-toolkit";
-+    rtpFilePath = "copytk.tmux";
-+    version = "1.1";
-+    src = fetchFromGitHub {
-+      owner = "CrispyConductor";
-+      repo = "tmux-copy-toolkit";
-+      rev = "v${version}";
-+      sha256 = "MEMC9klm+PH66UHwrB2SqdCaZX0LAujL+Woo/hV84m4=";
-+    };
-+    postInstall = ''
-+      sed -i -e 's|python3 |${pkgs.python3}/bin/python3 |g' $target/copytk.tmux
-+      sed -i -e 's|/bin/bash|${pkgs.bash}/bin/bash|g;s|/bin/cat|${pkgs.coreutils}/bin/cat|g' $target/copytk.py
-+    '';
-+    meta = {
-+      homepage = "https://github.com/CrispyConductor/tmux-copy-toolkit";
-+      description = "Various copy-mode tools";
-+      license = lib.licenses.mit;
-+      platforms = lib.platforms.unix;
-+      maintainers = with lib.maintainers; [ deejayem ];
-+    };
-+  };
-+
-   copycat = mkTmuxPlugin {
-     pluginName = "copycat";
-     version = "unstable-2020-01-09";
+this branch
+```
+[...]
+botan-aarch64-linux> OCSP request check w/o next_update w/o max_age ran 9 tests all ok
+botan-aarch64-linux> OCSP request check w/o next_update with max_age ran 9 tests all ok
+botan-aarch64-linux> OCSP request check with next_update w/o max_age ran 12 tests all ok
+botan-aarch64-linux> OCSP request check with next_update with max_age ran 12 tests all ok
+botan-aarch64-linux> OCSP request encoding ran 3 tests all ok
+botan-aarch64-linux> OCSP request softfail check ran 3 tests all ok
+botan-aarch64-linux> OCSP response certificate access ran 3 tests all ok
+botan-aarch64-linux> OCSP response parsing ran 7 tests all ok
+[...]
+botan-aarch64-linux> x509_path_with_ocsp:
+botan-aarch64-linux> x509_path_with_ocsp ran 1 tests 1 FAILED
+botan-aarch64-linux> Failure 1: Test error Error reading from src/tests/data/x509/ocsp/bdr-ocsp-resp.der
+[...]
+botan-aarch64-linux> Tests complete ran 2706542 tests in 17.21 sec 11 tests failed
+```
+
+Looks like we're missing an artifact.
