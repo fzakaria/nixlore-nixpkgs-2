@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 31.4.0 -> 31.4.1.1
-Date: Sat, 03 Dec 2022 20:09:46 +0000
-Message-ID: <204336.merged.1670098186@nixpkgs.nixlore.dev>
-In-Reply-To: <204336@nixpkgs.nixlore.dev>
-References: <204336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple-http-server: 0.6.3 -> 0.6.5
+Date: Sat, 03 Dec 2022 20:10:04 +0000
+Message-ID: <204335.rc1038866623@nixpkgs.nixlore.dev>
+In-Reply-To: <204335.rc1038863147@nixpkgs.nixlore.dev>
+References: <204335@nixpkgs.nixlore.dev> <204335.rc1038863147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204336
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204335#discussion_r1038866623
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c068cc53e806fb1921cd0af0b92c9b4ed7ecc24.
+> diff --git a/pkgs/servers/simple-http-server/default.nix b/pkgs/servers/simple-http-server/default.nix
+> @@ -23,6 +23,7 @@ rustPlatform.buildRustPackage rec {
+>    meta = with lib; {
+>      description = "Simple HTTP server in Rust";
+>      homepage = "https://github.com/TheWaWaR/simple-http-server";
+> +    changelog = "https://github.com/TheWaWaR/simple-http-server/tree/v${version}";
+
+copied the wrong url lmao, thanks
