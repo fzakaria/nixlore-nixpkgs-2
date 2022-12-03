@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.backports-datetime-fromisoformat: 1.0.0 -> 2.0.0
-Date: Sat, 03 Dec 2022 12:59:35 +0000
-Message-ID: <203044.c1336155836@nixpkgs.nixlore.dev>
-In-Reply-To: <203044@nixpkgs.nixlore.dev>
-References: <203044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/sgtpuzzles: init
+Date: Sat, 03 Dec 2022 13:02:59 +0000
+Message-ID: <202995.rc1038774689@nixpkgs.nixlore.dev>
+In-Reply-To: <202995.patch.f86e1e9a7914@nixpkgs.nixlore.dev>
+References: <202995@nixpkgs.nixlore.dev> <202995.patch.f86e1e9a7914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203044#issuecomment-1336155836
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202995#discussion_r1038774689
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #203385
+> diff --git a/nixos/tests/sgtpuzzles.nix b/nixos/tests/sgtpuzzles.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    maintainers = [ tomfitzhenry ];
+> +  };
+> +
+> +  nodes.machine = { ... }:
+> +
+> +  {
+> +    imports = [
+> +      ./common/user-account.nix
+
+Why is this (and `displayManager` and `su alice`) needed?
