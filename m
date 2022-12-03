@@ -1,47 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zigbee2mqtt: 1.28.0 -> 1.28.4
-Date: Sat, 03 Dec 2022 21:34:35 +0000
-Message-ID: <204358.patch.a32fe8ff31d2@nixpkgs.nixlore.dev>
-In-Reply-To: <204358@nixpkgs.nixlore.dev>
-References: <204358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metasploit: 6.2.28 -> 6.2.29
+Date: Sat, 03 Dec 2022 21:35:05 +0000
+Message-ID: <204359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204358/commits/a32fe8ff31d2fde3e62f21c6217c13dcec5b8657
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.28.4
-https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.28.3
-https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.28.2
-https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.28.1
-(cherry picked from commit 05fd51130c84b0a07b57dbf5e20082dd89655943)
----
- pkgs/servers/zigbee2mqtt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
-index bd8f2783cefa..a5224f9e615e 100644
---- a/pkgs/servers/zigbee2mqtt/default.nix
-+++ b/pkgs/servers/zigbee2mqtt/default.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "zigbee2mqtt";
--  version = "1.28.0";
-+  version = "1.28.4";
- 
-   src = fetchFromGitHub {
-     owner = "Koenkk";
-     repo = "zigbee2mqtt";
-     rev = version;
--    hash = "sha256-0GVU2bjghFdNyXljUGzxO71qhbHMVoO7I4E2c237+mw=";
-+    hash = "sha256-7eyCmgpbcjPrpFHscHTab6xRnL4ABvaYaaVcbUcynT8=";
-   };
- 
--  npmDepsHash = "sha256-LcPJtvtnBcPRVrdBWeHr7yznh26NwQpJxJZidX5rHVQ=";
-+  npmDepsHash = "sha256-qQPn2BwXwXyzyPYYRmgIvzJENZ/XKWATcludorlFEZw=";
- 
-   nativeBuildInputs = [
-     python3
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204359
+base-commit: 3b52939d5954d5e1ccbb556f4168ff7f6b7bfb0a
