@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.bitstring: 3.1.9 -> 4.0.1
-Date: Sat, 03 Dec 2022 20:40:05 +0000
-Message-ID: <203309.c1336254222@nixpkgs.nixlore.dev>
-In-Reply-To: <203309@nixpkgs.nixlore.dev>
-References: <203309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aaa: init at 1.1.1
+Date: Sat, 03 Dec 2022 20:42:38 +0000
+Message-ID: <203290.merged.1670100158@nixpkgs.nixlore.dev>
+In-Reply-To: <203290@nixpkgs.nixlore.dev>
+References: <203290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203309#issuecomment-1336254222
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203290
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1502
+Merged into master as e5378ad184e784d1b2348fa777933a1f69725a07.
