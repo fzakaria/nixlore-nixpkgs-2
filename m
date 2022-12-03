@@ -1,25 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbedtls: 2.28.0 -> 2.28.1
-Date: Sat, 03 Dec 2022 15:50:01 +0000
-Message-ID: <204184.c1336186686@nixpkgs.nixlore.dev>
-In-Reply-To: <204184@nixpkgs.nixlore.dev>
-References: <204184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnvim: 0.1.6 -> 0.3.1
+Date: Sat, 03 Dec 2022 16:01:28 +0000
+Message-ID: <204082.c1336188844@nixpkgs.nixlore.dev>
+In-Reply-To: <204082@nixpkgs.nixlore.dev>
+References: <204082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204184#issuecomment-1336186686
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204082#issuecomment-1336188844
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+> works on linux but other platforms dont like the change
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-204184-to-release-22.11 origin/release-22.11
-cd .worktree/backport-204184-to-release-22.11
-git checkout -b backport-204184-to-release-22.11
-ancref=$(git merge-base c2c6c25981df4288a2a989ecb3ff85c21eb2488f 3b0a78f9fe3bd2e02de077bf136e16d825ac2741)
-git cherry-pick -x $ancref..3b0a78f9fe3bd2e02de077bf136e16d825ac2741
+gnvim-unwrapped builds, the problem is the [wrapper](https://github.com/NixOS/nixpkgs/blob/9eafc501b3c4294d23c137bf615fee28c3045d4e/pkgs/applications/editors/neovim/gnvim/wrapper.nix)
+
+imo the `gnvim.app` is an artifact from the time where gnvim depended on webkitgtk, and is not needed anymore. So I'd replace the wrapper with something like
+
 ```
+buildCommand = ''
+    makeWrapper '${gnvim-unwrapped}/bin/gnvim' "$out/bin/gnvim" \
+      --prefix PATH : "${neovim}/bin" \
+      --set GNVIM_RUNTIME_PATH "${gnvim-unwrapped}/share/gnvim/runtime"
+    mkdir -p "$out/share"
+  '' + lib.optionalString (!stdenv.isDarwin) ''
+    ln -s '${gnvim-unwrapped}/share/icons' "$out/share/icons"
+    # copy and fix .desktop file
+    cp -r '${gnvim-unwrapped}/share/applications' "$out/share/applications"
+    # Sed needs a writable directory to do inplace modifications
+    chmod u+rw "$out/share/applications"
+    sed -e "s|Exec=.\\+gnvim\\>|Exec=gnvim|" -i $out/share/applications/*.desktop
+  '';
+```
+
+That should at least make the build process happy
