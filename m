@@ -1,15 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-22.05] botan2: Fix CVE-2022-43705
-Date: Sat, 03 Dec 2022 15:42:17 +0000
-Message-ID: <204288.c1336185482@nixpkgs.nixlore.dev>
-In-Reply-To: <204288@nixpkgs.nixlore.dev>
-References: <204288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Xaw3d: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Sat, 03 Dec 2022 15:42:59 +0000
+Message-ID: <204293.c1336185593@nixpkgs.nixlore.dev>
+In-Reply-To: <204293@nixpkgs.nixlore.dev>
+References: <204293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204288#issuecomment-1336185482
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204293#issuecomment-1336185593
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's anything like unstable, enabling the tests was a simple matter of `doCheck = true` which we can easily run just for testing.
+> emacsPackages.khalel
+> emacsPackages.ligo-mode
+
+Both already fail on `master` as their checksums don't match fetched files.
