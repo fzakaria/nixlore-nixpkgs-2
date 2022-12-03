@@ -1,43 +1,41 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] coder: 0.12.5 -> 0.13.1
-Date: Sat, 03 Dec 2022 10:06:03 +0000
-Message-ID: <204244.rc1038758446@nixpkgs.nixlore.dev>
-In-Reply-To: <204244.rc1038743437@nixpkgs.nixlore.dev>
-References: <204244@nixpkgs.nixlore.dev> <204244.rc1038743437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manual: update meta-attributes section
+Date: Sat, 03 Dec 2022 10:06:06 +0000
+Message-ID: <204257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204244#discussion_r1038758446
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204257
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/coder/default.nix b/pkgs/development/tools/coder/default.nix
-> @@ -5,7 +5,7 @@
->  }:
->  buildGoModule rec {
->    pname = "coder";
-> -  version = "0.12.5";
-> +  version = "0.13.1";
+###### Description of changes
 
-```diff
-index e80fd5d3518..f14f2440d43 100644
---- a/pkgs/development/tools/coder/default.nix
-+++ b/pkgs/development/tools/coder/default.nix
-@@ -11,13 +11,13 @@ buildGoModule rec {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-tPpWj2MV2LLIOGq+RTpHpLozgqv7gBgYD3jjehRXOvk=";
-+    hash = "sha256-85eH3gKn1khMiksA/kL+fHt1WiaOzVntYCiL1PR/0Cg=";
-   };
+Promote the `maintainers = with maintainers; [ ]` syntax as that is most common in nixpkgs, and remove the `nix-env` example which doesn't work like that anymore.
 
-   # integration tests require network access
-   doCheck = false;
+###### Things done
 
--  vendorHash = "sha256-3SStGCDpo+AS4PM9mbXM0EjsJ/3CVFQyb/NRK9RSZ3A=";
-+  vendorHash = "sha256-tdqqGM2b8un4BFtvRJsmiIGdb1AOKP8XxcgGg2DilXA=";
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-   nativeBuildInputs = [ installShellFiles ];
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204257
+base-commit: 18ec6c809405963237fa74d27403dee04adbc876
