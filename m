@@ -1,40 +1,32 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] linux/hardened/patches/6.0: 6.0.8-hardened1 -> 6.0.10-hardened1
-Date: Sat, 03 Dec 2022 08:21:21 +0000
-Message-ID: <204246.patch.426cb050f16b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] linux: set X86_AMD_PSTATE=y instead of =m
+Date: Sat, 03 Dec 2022 08:21:22 +0000
+Message-ID: <204246.patch.d3790f6d6805@nixpkgs.nixlore.dev>
 In-Reply-To: <204246@nixpkgs.nixlore.dev>
 References: <204246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204246/commits/426cb050f16bb5ec3acaa55e7701bf1e7b014db2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204246/commits/d3790f6d6805a87cd144a784430d1d7cf08e03b6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aea291b0187b2c897f3d8a873fad8e1d984b3b4d)
+(cherry picked from commit b9a4991020b229e700fd8d7443f10befdc4dd9ce)
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 66041573d9c4..9fbdb35f0323 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "6.0": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.0.8-hardened1.patch",
--            "sha256": "08xvsqb3d0j98n2i4468ja9miydgy3kcrz66fbi1kymn79yam62n",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.0.8-hardened1/linux-hardened-6.0.8-hardened1.patch"
-+            "name": "linux-hardened-6.0.10-hardened1.patch",
-+            "sha256": "1zbhqwhbzjc2jsmbrqk6y4w62b9drhzh2kb1p5bwgi3nd17f43jj",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.0.10-hardened1/linux-hardened-6.0.10-hardened1.patch"
-         },
--        "sha256": "0mx2bxgnxm3vz688268939xw90jqci7xn992kfpny74mjqwzir0d",
--        "version": "6.0.8"
-+        "sha256": "1l0xak4w7c16cg8lhracy8r18zzdl0x5s654w6ivyw6dhk6pzr9r",
-+        "version": "6.0.10"
-     }
- }
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 6dc9bc6b0f47..22b71ad7af6f 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -78,7 +78,7 @@ let
+       INTEL_RAPL                       = whenAtLeast "5.3" module;
+       X86_INTEL_LPSS                   = yes;
+       X86_INTEL_PSTATE                 = yes;
+-      X86_AMD_PSTATE                   = whenAtLeast "5.17" module;
++      X86_AMD_PSTATE                   = whenAtLeast "5.17" yes;
+     };
+ 
+     external-firmware = {
