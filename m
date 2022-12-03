@@ -1,41 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] matrix-appservice-irc: convert to buildNpmPackage
-Date: Sat, 03 Dec 2022 19:14:51 +0000
-Message-ID: <204338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-appservice-irc: convert to buildNpmPackage
+Date: Sat, 03 Dec 2022 19:14:52 +0000
+Message-ID: <204338.patch.ad293fba9e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <204338@nixpkgs.nixlore.dev>
+References: <204338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204338/commits/ad293fba9e7a77d1f9fd9993dd05926599f415e9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Convert the build of matrix-appservice-irc from node2nix to buildNpmPackage.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204338
-base-commit: 386563c4ed48bf1b0953c47bc5228db78803edf6
+ .../matrix-appservice-irc/default.nix         |   50 +-
+ .../generate-dependencies.sh                  |   11 -
+ .../node-composition.nix                      |   17 -
+ .../matrix-appservice-irc/node-packages.nix   | 6954 -----------------
+ .../matrix-appservice-irc/package.json        |   73 -
+ .../matrix-appservice-irc/src.json            |   11 -
+ .../matrix-appservice-irc/update.sh           |   26 -
+ 7 files changed, 22 insertions(+), 7120 deletions(-)
+ delete mode 100755 pkgs/servers/matrix-synapse/matrix-appservice-irc/generate-dependencies.sh
+ delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-irc/node-composition.nix
+ delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-irc/node-packages.nix
+ delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-irc/package.json
+ delete mode 100644 pkgs/servers/matrix-synapse/matrix-appservice-irc/src.json
+ delete mode 100755 pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
+
+[nixlore: this patch is 284057 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/generate-dependencies.sh b/pkgs/servers/matrix-synapse/matrix-appservice-irc/generate-dependencies.sh
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-composition.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-composition.nix
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-packages.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/node-packages.nix
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/package.json b/pkgs/servers/matrix-synapse/matrix-appservice-irc/package.json
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/src.json b/pkgs/servers/matrix-synapse/matrix-appservice-irc/src.json
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh b/pkgs/servers/matrix-synapse/matrix-appservice-irc/update.sh
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/ad293fba9e7a77d1f9fd9993dd05926599f415e9.patch
