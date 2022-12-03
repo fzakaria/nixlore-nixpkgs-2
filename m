@@ -1,22 +1,26 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcb: init at 1.2
-Date: Sat, 03 Dec 2022 15:57:52 +0000
-Message-ID: <203916.rc1038802263@nixpkgs.nixlore.dev>
-In-Reply-To: <203916.rc1038801169@nixpkgs.nixlore.dev>
-References: <203916@nixpkgs.nixlore.dev> <203916.rc1038801169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: further cleanup config after drop of 4.9
+Date: Sat, 03 Dec 2022 16:02:46 +0000
+Message-ID: <203682.rc1038802748@nixpkgs.nixlore.dev>
+In-Reply-To: <203682.rc1038772099@nixpkgs.nixlore.dev>
+References: <203682@nixpkgs.nixlore.dev> <203682.rc1038772099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203916#discussion_r1038802263
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203682#discussion_r1038802748
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/tcb/default.nix b/pkgs/tools/security/tcb/default.nix
-> @@ -0,0 +1,47 @@
-> +{ lib, stdenv, fetchurl
-> +, linux-pam, libxcrypt
-> +}:
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -55,8 +55,7 @@ let
+>      hasAttr getAttr optional optionals optionalString optionalAttrs maintainers platforms;
+>  
+>    # Dependencies that are required to build kernel modules
+> -  moduleBuildDependencies = [ perl ]
+> -    ++ optional (lib.versionAtLeast version "4.14") libelf
+> +  moduleBuildDependencies = [ libelf perl ]
 
-Can I keep the current formatting? :)
-The other suggested variants have been fixed.
+Oh right, yeah I was wondering were the rebuilds were coming from.
+
+Amending
