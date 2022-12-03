@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia: fix test expecting mbedtls 2.28.0
-Date: Sat, 03 Dec 2022 13:33:12 +0000
-Message-ID: <204283.c1336161724@nixpkgs.nixlore.dev>
-In-Reply-To: <204283@nixpkgs.nixlore.dev>
-References: <204283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgamin4: 6.16 -> 6.17
+Date: Sat, 03 Dec 2022 13:34:26 +0000
+Message-ID: <204260.r1203464482@nixpkgs.nixlore.dev>
+In-Reply-To: <204260@nixpkgs.nixlore.dev>
+References: <204260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204283#issuecomment-1336161724
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204260#pullrequestreview-1203464482
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could also remove the line entirely to avoid a future situation where the version somehow gets reported differently, but this works too.
+Approved.
+
+Tests pass, too
+
+Reviewed-by: gador <gador@users.noreply.github.com>
