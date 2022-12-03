@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "asciimoth" <asciimoth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] zsh-forgit: init at 22.11.0
-Date: Sat, 03 Dec 2022 11:40:01 +0000
-Message-ID: <203339.merged.1670067601@nixpkgs.nixlore.dev>
-In-Reply-To: <203339@nixpkgs.nixlore.dev>
-References: <203339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aaa: init at 1.1.1
+Date: Sat, 03 Dec 2022 12:07:28 +0000
+Message-ID: <203290.reopened.1670069248@nixpkgs.nixlore.dev>
+In-Reply-To: <203290@nixpkgs.nixlore.dev>
+References: <203290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203339
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203290
+X-GitHub-Login: asciimoth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as a3cf95141d73582781b1e7ca8ab457471ed93fc7.
+Reopened.
