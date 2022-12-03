@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-11-28
-Date: Sat, 03 Dec 2022 14:50:33 +0000
-Message-ID: <203426.c1336175209@nixpkgs.nixlore.dev>
-In-Reply-To: <203426@nixpkgs.nixlore.dev>
-References: <203426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: Check if `lxcfs` is enabled before adding it as service dependency
+Date: Sat, 03 Dec 2022 15:40:26 +0000
+Message-ID: <203484.c1336185138@nixpkgs.nixlore.dev>
+In-Reply-To: <203484@nixpkgs.nixlore.dev>
+References: <203484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426#issuecomment-1336175209
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203484#issuecomment-1336185138
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have a few build regressions printing
-```
-error: invalid conversion from 'mpfr_srcptr'
-```
-but the straightforward solution rebuilds stdenv, so I suppose they will get left for the next iteration.  (commit cfe4a8d8702)
+Successfully created backport PR #204305 for `release-22.11`.
