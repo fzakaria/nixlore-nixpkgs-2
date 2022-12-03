@@ -1,22 +1,21 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: make module conform with rfc42 and upstream (0.17.1) config.
-Date: Sat, 03 Dec 2022 07:10:03 +0000
-Message-ID: <203938.c1336101278@nixpkgs.nixlore.dev>
-In-Reply-To: <203938@nixpkgs.nixlore.dev>
-References: <203938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firejail: remove the need for qualifications
+Date: Sat, 03 Dec 2022 10:09:39 +0000
+Message-ID: <203779.r1203449023@nixpkgs.nixlore.dev>
+In-Reply-To: <203779@nixpkgs.nixlore.dev>
+References: <203779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203938#issuecomment-1336101278
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203779#pullrequestreview-1203449023
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  explicitly include options that are either important
+Approved.
 
-- override_local_dns is a key feature so my vote is to include?
-- we have `log.level` ... undecided if to include `log.format`
+LGTM
+Thank you for improving this module, looks like a good tweak to me. I checked the meta.priority handling which is fine.
+Do you know if it's possible to prioritize the firejail wrapped binary over a binary which is installed via home-manager? Because the librewolf module in home-manager installs the browser too which unfortunately has a higher priority than the firejail wrapper :(
 
-https://user-images.githubusercontent.com/127353/205429446-13751fef-69fb-4310-855c-85a753b59078.png
-
-A downside of RFC42 is it reduces discovery of options. I often head to https://search.nixos.org -> options and search for config options. Having items listed there highlights that the option is configurable.
+Reviewed-by: onny <onny@users.noreply.github.com>
