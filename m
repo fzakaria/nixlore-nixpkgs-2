@@ -1,24 +1,15 @@
-From: "maxbachmann" <maxbachmann@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.rapidfuzz: 2.13.2 -> 2.13.3 and fix darwin build
-Date: Sat, 03 Dec 2022 16:06:44 +0000
-Message-ID: <204153.rc1038803178@nixpkgs.nixlore.dev>
-In-Reply-To: <204153.rc1038765661@nixpkgs.nixlore.dev>
-References: <204153@nixpkgs.nixlore.dev> <204153.rc1038765661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] brave: 1.43.89 -> 1.46.133
+Date: Sat, 03 Dec 2022 16:08:29 +0000
+Message-ID: <204298.merged.1670083709@nixpkgs.nixlore.dev>
+In-Reply-To: <204298@nixpkgs.nixlore.dev>
+References: <204298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204153#discussion_r1038803178
-X-GitHub-Login: maxbachmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204298
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
-> @@ -51,6 +51,8 @@ buildPythonPackage rec {
->  
->    preBuild = ''
->      export RAPIDFUZZ_BUILD_EXTENSION=1
-> +  '' + lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
-> +    export CMAKE_ARGS="-DCMAKE_CXX_COMPILER_AR=$AR -DCMAKE_CXX_COMPILER_RANLIB=$RANLIB"
->    '';
-
-Yes I guess in this case setting it yourself is probably the right solution. Not sure where this is set right now.
+Merged into release-22.05 as e09913998d89659044c29ef5df4a86542e78a2ef.
