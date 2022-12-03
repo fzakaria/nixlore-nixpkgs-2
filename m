@@ -1,51 +1,84 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: 5.12.1 -> 5.15.0
-Date: Sat, 03 Dec 2022 22:02:46 +0000
-Message-ID: <196410.c1336266320@nixpkgs.nixlore.dev>
-In-Reply-To: <196410@nixpkgs.nixlore.dev>
-References: <196410@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot from pkgsMusl does not boot
+Date: Sat, 03 Dec 2022 23:46:17 +0000
+Message-ID: <196261.c1336279879@nixpkgs.nixlore.dev>
+In-Reply-To: <196261@nixpkgs.nixlore.dev>
+References: <196261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196410#issuecomment-1336266320
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196261#issuecomment-1336279879
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, late comment but instead of using `LD_LIBRARY_PATH` we can use a patch that fixes loading of X11:
-
-##### fix-libx11-path.patch
-``` patch
-commit 692231f1bc1d7dd440b947715988cc61e4dfa10a
-Author: Nicolas Berbiche <nicolas@normie.dev>
-Date:   Tue Apr 5 02:12:29 2022 -0400
-
-    xinit: use configuration time variable to retrieve libX11 so
-
-diff --git a/ulauncher/utils/xinit.py b/ulauncher/utils/xinit.py
-index d358533..cd51803 100644
---- a/ulauncher/utils/xinit.py
-+++ b/ulauncher/utils/xinit.py
-@@ -11,7 +11,7 @@ if IS_X11_COMPATIBLE:
-     # discussion of this ABI version back to before 2009, 12 years prior to when this code was added.
-     # Also, with most of the development focus on Wayland, the chance of a ABI version bump in X11 is
-     # exceptionally small. Therefore, no additional fancy discovery methods are necessary.
--    x11 = cdll.LoadLibrary("libX11.so.6")
-+    x11 = cdll.LoadLibrary("@libx11_path@")
- 
-     # In order to use any X11 calls from multiple threads, the X11 library must be initialized to use
-     # mutex protection. XInitThreads() sets this up and must be called before any other X11
+Bisected this, first within nixpkgs:
 ```
-And substituting it:
-##### ulauncher.nix
-``` nix
-{
-  patches = [
-    (pkgs.substituteAll {
-      src = ./fix-libx11-path.patch;
-      libx11_path = "${pkgs.xorg.x11}/lib/libX11${pkgs.stdenv.hostPlatform.extensions.sharedLibrary}";
-    })
-  ];
-}
+3869ce784e80445cc6037999b087e7ca61ebf60f is the first bad commit
+commit 3869ce784e80445cc6037999b087e7ca61ebf60f
+Author: Andreas Rammhold <andreas@rammhold.de>
+Date:   Sun Dec 12 03:56:45 2021 +0100
+
+    systemd: 249.7 -> 250.3
+
+ .../from_md/release-notes/rl-2205.section.xml      |   5 +
+ nixos/doc/manual/release-notes/rl-2205.section.md  |   2 +
+ ...e-units-for-uninitialised-encrypted-devic.patch |   4 +-
+ ...002-Don-t-try-to-unmount-nix-or-nix-store.patch |   8 +-
+ .../linux/systemd/0003-Fix-NixOS-containers.patch  |  10 +-
+ .../0004-Look-for-fsck-in-the-right-place.patch    |   6 +-
+ ...-Add-some-NixOS-specific-unit-directories.patch |  18 +-
+ ...rid-of-a-useless-message-in-user-sessions.patch |   8 +-
+ ...ocaled-timedated-disable-methods-that-cha.patch |  10 +-
+ .../linux/systemd/0008-Fix-hwdb-paths.patch        |   4 +-
+ ...Change-usr-share-zoneinfo-to-etc-zoneinfo.patch |  22 +--
+ ...10-localectl-use-etc-X11-xkb-for-list-x11.patch |   8 +-
+ ...-create-statedir-and-don-t-touch-prefixdi.patch |  12 +-
+ ...stemd-environment-when-calling-generators.patch |   8 +-
+ .../0013-add-rootprefix-to-lookup-dir-paths.patch  |   6 +-
+ ...tdown-execute-scripts-in-etc-systemd-syst.patch |  10 +-
+ ...ep-execute-scripts-in-etc-systemd-system-.patch |   6 +-
+ ...-nodes.service-Update-ConditionFileNotEmp.patch |  23 +--
+ ...h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch |   6 +-
+ ...0018-pkg-config-derive-prefix-from-prefix.patch |   4 +-
+ ...9-core-handle-lookup-paths-being-symlinks.patch |  14 +-
+ pkgs/os-specific/linux/systemd/default.nix         | 189 ++++++++++++++-------
+ 22 files changed, 224 insertions(+), 159 deletions(-)
+
 ```
-I don't feel like submitting a PR, so do whatever you want with this knowledge :)
+Then within systemd:
+```
+1224d57ba533c8cda8a5b610588b7032b07492e1 is the first bad commit
+commit 1224d57ba533c8cda8a5b610588b7032b07492e1
+Author: Jan Janssen <medhefgo@web.de>
+Date:   Tue Oct 26 10:56:17 2021 +0200
+
+    sd-boot: Always compile with -ffreestanding and -fshort-wchar
+    
+    This is not a hosted environment and we should not pretend otherwise
+    if -ffreestanding is not supported.
+    
+    With EFI strings being in UCS2, it is not supported to build without
+    -fshort-wchar as gcc/clang default to a w_char_t size of 4 bytes.
+    
+    This also makes the charset for wide chars explicit on gcc. This way
+    we get a nice error message if anyone ever tries to add 💩 to strings.
+
+ src/boot/efi/meson.build | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+```
+In the end, it builds and boots even in later versions when removing the `fwide-exec-charset` parameter again:
+```diff
+diff --git a/src/boot/efi/meson.build b/src/boot/efi/meson.build
+index 299a01b9be..68257e8a47 100644
+--- a/src/boot/efi/meson.build
++++ b/src/boot/efi/meson.build
+@@ -180,7 +180,6 @@ efi_cflags = cc.get_supported_arguments(
+                 '-fno-stack-protector',
+                 '-fno-strict-aliasing',
+                 '-fpic',
+-                '-fwide-exec-charset=UCS2',
+                 '-Wall',
+                 '-Wextra',
+                 '-Wsign-compare',
+```
