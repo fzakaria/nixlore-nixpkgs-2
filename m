@@ -1,113 +1,63 @@
-From: "Leixb" <Leixb@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: miniupnpc: missing binary
-Date: Sat, 03 Dec 2022 13:58:20 +0000
-Message-ID: <204291@nixpkgs.nixlore.dev>
+Subject: Installer doesn't update nixpkgs flake input correctly
+Date: Sat, 03 Dec 2022 14:05:27 +0000
+Message-ID: <204292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204291
-X-GitHub-Login: Leixb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204292
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-`miniupnpc` package used to provide the `upnpc` binary. Now it only contains library files.
+Weird input resolution behavior that's uncharacteristic for a distro that emphasizes being reproducible and boring.
 
 ### Steps To Reproduce
-```console
-$ nix build nixpkgs#miniupnpc
-$ ./result/bin/upnpc
-result/bin/upnpc: command not found
 
-$ tree result
-result
-├── include
-│   └── miniupnpc
-│       ├── igd_desc_parse.h
-│       ├── miniupnpc_declspec.h
-│       ├── miniupnpc.h
-│       ├── miniupnpctypes.h
-│       ├── miniwget.h
-│       ├── portlistingparse.h
-│       ├── upnpcommands.h
-│       ├── upnpdev.h
-│       ├── upnperrors.h
-│       └── upnpreplyparse.h
-└── lib
-    ├── cmake
-    │   └── miniupnpc
-    │       ├── libminiupnpc-shared.cmake
-    │       ├── libminiupnpc-shared-release.cmake
-    │       ├── libminiupnpc-static.cmake
-    │       ├── libminiupnpc-static-release.cmake
-    │       ├── miniupnpc-config.cmake
-    │       └── miniupnpc-private.cmake
-    ├── libminiupnpc.a
-    ├── libminiupnpc.so -> libminiupnpc.so.17
-    ├── libminiupnpc.so.17 -> libminiupnpc.so.2.2.3
-    ├── libminiupnpc.so.2.2.3
-    └── pkgconfig
-        └── miniupnpc.pc
+Steps to reproduce the behavior:
 
-6 directories, 21 files
-```
+1. install nixos 22.11 with the minimal installer
+2. `nix flake init` in `/etc/nixos`
+3. add `nixosConfigurations."nixos" = nixpkgs.lib.nixosSystem { modules = [ ./configuration.nix ]; }`
+4. boot into installation
+5. `nixos-rebuild switch`
+6. we're now running nixos 23.05 (unstable). Ok?
+7. be unhappy about the partition layout and learn that a graphics driver fix landed in the release
+8. boot into installer to perform an offline fs shrinking and partition table configuration update
+9. `nix flake lock --update-input nixpkgs` to update the graphics driver
+10. boot into installation
+11. graphics driver is still the old version
+12. install Pop! OS
+
+
 ### Expected behavior
 
-`bin/upnpc` is available.
+At (6), do not upgrade to nixos-unstable.
 
-Previous working build (before #202815):
-```console
-$ nix build nixpkgs/7cce48d5970c234072b2d35113ce3368625fd64e#miniupnpc
-$ tree result
-result
-├── bin
-│   ├── external-ip
-│   └── upnpc
-├── include
-│   └── miniupnpc
-│       ├── igd_desc_parse.h
-│       ├── miniupnpc_declspec.h
-│       ├── miniupnpc.h
-│       ├── miniupnpctypes.h
-│       ├── miniwget.h
-│       ├── portlistingparse.h
-│       ├── upnpcommands.h
-│       ├── upnpdev.h
-│       ├── upnperrors.h
-│       └── upnpreplyparse.h
-├── lib
-│   ├── libminiupnpc.a
-│   ├── libminiupnpc.so -> libminiupnpc.so.16
-│   └── libminiupnpc.so.16
-└── share
-    └── man
-        └── man3
-            └── miniupnpc.3.gz
+At (9), do not downgrade to the installer nixpkgs
 
-7 directories, 16 files
-```
+**Suggested solution**
+
+Remove the flake registry from NixOS to solve (9)
+
+Remove the flake registry from Nix, so that the user must specify the channel, solving (6) and (9).
+
 ### Screenshots
-If applicable, add screenshots to help explain your problem.
+
 
 ### Additional context
 
-Seems that this was introduced by #202815
 
 ### Notify maintainers
 
+
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.7-xanmod1, NixOS, 23.05 (Stoat), 23.05.20221130.e76c78d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos-21.11"`
- - nixpkgs: `/nix/store/8c75f43ms4brvphrgdy1a8vy5dy1j0si-source`
-```
+
+NixOS 22.11 minimal ISO
+Nix 2.11.0
+Nix 2.11.1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/204291
+GitHub: https://github.com/NixOS/nixpkgs/issues/204292
