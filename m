@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nginx: make global redirect vhost option accept exceptions
-Date: Sat, 03 Dec 2022 21:05:11 +0000
-Message-ID: <201867.c1336257736@nixpkgs.nixlore.dev>
+Date: Sat, 03 Dec 2022 21:20:12 +0000
+Message-ID: <201867.c1336260085@nixpkgs.nixlore.dev>
 In-Reply-To: <201867@nixpkgs.nixlore.dev>
 References: <201867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201867#issuecomment-1336257736
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201867#issuecomment-1336260085
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we inherit the new test into nginx's passthru.tests please?
+@mweinelt updated!
