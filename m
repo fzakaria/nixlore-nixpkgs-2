@@ -1,76 +1,57 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jna: init at 4.5.2
-Date: Sat, 03 Dec 2022 16:35:26 +0000
-Message-ID: <204315.patch.a64dcea595c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] freenet: use jna from nixpkgs, not upstream bundled one
+Date: Sat, 03 Dec 2022 16:35:27 +0000
+Message-ID: <204315.patch.58e794cdb44d@nixpkgs.nixlore.dev>
 In-Reply-To: <204315@nixpkgs.nixlore.dev>
 References: <204315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204315/commits/a64dcea595c7085ab1add8dddd5d7c1cc088d17d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204315/commits/58e794cdb44db6260aa415bb0ce7fe2fcfef0202
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/java-modules/jna/default.nix | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/java-modules/jna/default.nix
+ .../networking/p2p/freenet/default.nix            | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/java-modules/jna/default.nix b/pkgs/development/java-modules/jna/default.nix
-new file mode 100644
-index 000000000000..5ab3f14354b1
---- /dev/null
-+++ b/pkgs/development/java-modules/jna/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, lib, fetchFromGitHub, ant, jdk8 }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "jna";
-+  version = "4.5.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "java-native-access";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-FJXYej49soHPa+kAUeLZYzbw+NnFoag2LdKrTihPWvE=";
-+  };
-+
-+  nativeBuildInputs = [ ant jdk8 ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    rm -r dist # remove prebuilt files
-+    ant dist
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm444 -t $out/share/java dist/jna{,-platform}.jar
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    inherit (src.meta) homepage;
-+    description = "Java Native Access";
-+    license = with licenses; [ lgpl21 asl20 ];
-+    maintainers = with maintainers; [ nagy ];
-+    platforms = platforms.linux;
-+    changelog = "https://github.com/java-native-access/jna/blob/${version}/CHANGES.md";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6c6afb60b06..c431aad550c5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14696,6 +14696,8 @@ with pkgs;
-     jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+diff --git a/pkgs/applications/networking/p2p/freenet/default.nix b/pkgs/applications/networking/p2p/freenet/default.nix
+index 9f4f1d841472..05cc0466264f 100644
+--- a/pkgs/applications/networking/p2p/freenet/default.nix
++++ b/pkgs/applications/networking/p2p/freenet/default.nix
+@@ -1,15 +1,7 @@
+-{ lib, stdenv, fetchurl, jdk, bash, coreutils, substituteAll, nixosTests }:
++{ lib, stdenv, fetchurl, jdk, bash, coreutils, substituteAll, nixosTests, jna }:
+ 
+ let
+   version = "build01494";
+-  jna = fetchurl {
+-    url = "https://github.com/freenet/fred/releases/download/${version}/jna-4.5.2.jar";
+-    sha256 = "sha256-DI63rPZyYWVteQBRkd66ujtr9d1gpDc1okVCk4Hb7P8=";
+-  };
+-  jna_platform = fetchurl {
+-    url = "https://github.com/freenet/fred/releases/download/${version}/jna-platform-4.5.2.jar";
+-    sha256 = "sha256-8dAMFn2JIcbiPGJu+fHDrgvkc8lcaP+gErx65VqH4tY=";
+-  };
+   freenet_ext = fetchurl {
+     url = "https://github.com/freenet/fred/releases/download/${version}/freenet-ext.jar";
+     sha256 = "sha256-MvKz1r7t9UE36i+aPr72dmbXafCWawjNF/19tZuk158=";
+@@ -38,8 +30,8 @@ let
+       mkdir -p $out/share/freenet
+       ln -s ${bcprov} $out/share/freenet/bcprov.jar
+       ln -s ${freenet_ext} $out/share/freenet/freenet-ext.jar
+-      ln -s ${jna_platform} $out/share/freenet/jna_platform.jar
+-      ln -s ${jna} $out/share/freenet/jna.jar
++      ln -s ${jna}/share/java/jna-platform.jar $out/share/freenet/jna_platform.jar
++      ln -s ${jna}/share/java/jna.jar $out/share/freenet/jna.jar
+       ln -s $src $out/share/freenet/freenet.jar
+     '';
    };
- 
-+  jna = callPackage ../development/java-modules/jna { };
-+
-   javacard-devkit = pkgsi686Linux.callPackage ../development/compilers/javacard-devkit { };
- 
-   juniper = callPackage ../development/compilers/juniper { };
+@@ -71,5 +63,6 @@ in stdenv.mkDerivation {
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ nagy ];
+     platforms = with lib.platforms; linux;
++    changelog = "https://github.com/freenet/fred/blob/build${version}/NEWS.md";
+   };
+ }
