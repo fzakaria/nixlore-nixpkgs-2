@@ -1,60 +1,68 @@
 From: "laalsaas" <laalsaas@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] skim: refactor
-Date: Sat, 03 Dec 2022 20:54:15 +0000
-Message-ID: <204352.patch.2a7fae33a433@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] skim: init module
+Date: Sat, 03 Dec 2022 20:54:16 +0000
+Message-ID: <204352.patch.a78621f9b02c@nixpkgs.nixlore.dev>
 In-Reply-To: <204352@nixpkgs.nixlore.dev>
 References: <204352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204352/commits/2a7fae33a433147cc9c78dbd33702fa9ad7c4ad0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204352/commits/a78621f9b02cb5a1a0d671b9f721349a9ad0e558
 X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/skim/default.nix | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ nixos/modules/module-list.nix   |  1 +
+ nixos/modules/programs/skim.nix | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 nixos/modules/programs/skim.nix
 
-diff --git a/pkgs/tools/misc/skim/default.nix b/pkgs/tools/misc/skim/default.nix
-index 919099e8e41f..3a999bb0e201 100644
---- a/pkgs/tools/misc/skim/default.nix
-+++ b/pkgs/tools/misc/skim/default.nix
-@@ -1,4 +1,9 @@
--{ lib, stdenv, fetchCrate, rustPlatform }:
-+{ lib
-+, stdenv
-+, fetchCrate
-+, rustPlatform
-+, installShellFiles
-+}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "skim";
-@@ -9,6 +14,8 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-LkPkwYsaSLfaZktHF23Fgaks+fDlbB1S6SRgXtJRBqQ=";
-   };
- 
-+  nativeBuildInputs = [ installShellFiles ];
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 59d6cf165f18..f3ec76c0e9f7 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -215,6 +215,7 @@
+   ./programs/screen.nix
+   ./programs/sedutil.nix
+   ./programs/seahorse.nix
++  ./programs/skim.nix
+   ./programs/slock.nix
+   ./programs/shadow.nix
+   ./programs/spacefm.nix
+diff --git a/nixos/modules/programs/skim.nix b/nixos/modules/programs/skim.nix
+new file mode 100644
+index 000000000000..1333cdd30ab2
+--- /dev/null
++++ b/nixos/modules/programs/skim.nix
+@@ -0,0 +1,30 @@
++{ pkgs, config, lib, ... }:
++let
++  inherit (lib) mdDoc mkEnableOption mkPackageOption optional optionalString;
++  cfg = config.programs.skim;
++in
++{
++  options = {
++    programs.skim = {
++      fuzzyCompletion = mkEnableOption (mdDoc "fuzzy Completion with skim");
++      keybindings = mkEnableOption (mdDoc "skim keybindings");
++      package = mkPackageOption pkgs "skim" {};
++    };
++  };
 +
-   outputs = [ "out" "vim" ];
- 
-   cargoSha256 = "sha256-lG26dgvjqCZ/4KgzurMrlhl+JKec+xLt/5uA6XcsSPk=";
-@@ -19,10 +26,15 @@ rustPlatform.buildRustPackage rec {
- 
-   postInstall = ''
-     install -D -m 555 bin/sk-tmux -t $out/bin
--    install -D -m 644 man/man1/* -t $out/man/man1
--    install -D -m 444 shell/* -t $out/share/skim
++  config = {
++    environment.systemPackages = optional (cfg.keybindings || cfg.fuzzyCompletion) cfg.package;
 +
-     install -D -m 444 plugin/skim.vim -t $vim/plugin
- 
-+    install -D -m 444 shell/* -t $out/share/skim
-+    install -D shell/key-bindings.fish $out/share/fish/vendor_functions.d/sk_key_bindings.fish
-+    mkdir -p $out/share/fish/vendor_conf.d
-+    echo sk_key_bindings > $out/share/fish/vendor_conf.d/load-sk-key-bindings.fish
-+    installManPage man/man1/*
++    programs.bash.interactiveShellInit = optionalString cfg.fuzzyCompletion ''
++      source ${cfg.package}/share/skim/completion.bash
++    '' + optionalString cfg.keybindings ''
++      source ${cfg.package}/share/skim/key-bindings.bash
++    '';
 +
-     cat <<SCRIPT > $out/bin/sk-share
-     #! ${stdenv.shell}
-     # Run this script to find the skim shared folder where all the shell
++    programs.zsh.interactiveShellInit = optionalString cfg.fuzzyCompletion ''
++      source ${cfg.package}/share/skim/completion.zsh
++    '' + optionalString cfg.keybindings ''
++      source ${cfg.package}/share/skim/key-bindings.zsh
++    '';
++  };
++}
