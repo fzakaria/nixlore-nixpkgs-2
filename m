@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim: fix build on aarch64-darwin
-Date: Sat, 03 Dec 2022 04:23:50 +0000
-Message-ID: <204028.c1336045246@nixpkgs.nixlore.dev>
-In-Reply-To: <204028@nixpkgs.nixlore.dev>
-References: <204028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-edit: init at unstable-2022-05-05
+Date: Sat, 03 Dec 2022 04:52:30 +0000
+Message-ID: <203920.rc1038712494@nixpkgs.nixlore.dev>
+In-Reply-To: <203920.rc1038649759@nixpkgs.nixlore.dev>
+References: <203920@nixpkgs.nixlore.dev> <203920.rc1038649759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204028#issuecomment-1336045246
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203920#discussion_r1038712494
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that regression was my fault 88c9a92624c7e44396390b03c27dbb6212962f3b.
+> diff --git a/pkgs/shells/zsh/zsh-edit/default.nix b/pkgs/shells/zsh/zsh-edit/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "zsh-edit";
+> +  version = "unstable-2022-05-05";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "marlonrichert";
+> +    repo = "zsh-edit";
+
+we shouldn't replace every string that happens to match pname
