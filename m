@@ -1,19 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia: fix test expecting mbedtls 2.28.0
-Date: Sat, 03 Dec 2022 13:21:55 +0000
-Message-ID: <204283.r1203463452@nixpkgs.nixlore.dev>
-In-Reply-To: <204283@nixpkgs.nixlore.dev>
-References: <204283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.elkm1-lib: 2.1.0 -> 2.2.1
+Date: Sat, 03 Dec 2022 13:23:05 +0000
+Message-ID: <204272.c1336160021@nixpkgs.nixlore.dev>
+In-Reply-To: <204272@nixpkgs.nixlore.dev>
+References: <204272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204283#pullrequestreview-1203463452
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204272#issuecomment-1336160021
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 204272` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff LGTM, waiting for ofborg.
+  3 packages built:
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+- home-assistant-component-tests.elkm1
+- python310Packages.elkm1-lib
+- python39Packages.elkm1-lib
