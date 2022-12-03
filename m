@@ -1,27 +1,19 @@
-From: "mirkobrombin" <mirkobrombin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bottles: 2022.10.14.1 -> 2022.11.14
-Date: Sat, 03 Dec 2022 06:19:20 +0000
-Message-ID: <202265.rc1038736187@nixpkgs.nixlore.dev>
-In-Reply-To: <202265.rc1038670190@nixpkgs.nixlore.dev>
-References: <202265@nixpkgs.nixlore.dev> <202265.rc1038670190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages.nix: reorder git-and-tools expressions
+Date: Sat, 03 Dec 2022 08:38:00 +0000
+Message-ID: <202465.c1336114733@nixpkgs.nixlore.dev>
+In-Reply-To: <202465@nixpkgs.nixlore.dev>
+References: <202465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202265#discussion_r1038736187
-X-GitHub-Login: mirkobrombin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202465#issuecomment-1336114733
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bottles/vulkan_icd.patch b/pkgs/applications/misc/bottles/vulkan_icd.patch
-> @@ -1,11 +1,13 @@
-> [...]
->           "/etc/vulkan",
->           "/usr/local/share/vulkan",
-> -         "/usr/local/etc/vulkan"
-> +-        "/usr/local/etc/vulkan"
-> ++        "/usr/local/etc/vulkan",
->  +        "/run/opengl-driver/share/vulkan/",
->  +        "/run/opengl-driver-32/share/vulkan/",
->       ]
-
-I think it's convenient
+Uh, this didn't just reorder the lines, probably just due to "conflicts" accumulated over time.  Example:
+```diff
+-  subsurface = libsForQt5.callPackage ../applications/misc/subsurface { };
++  subsurface = libsForQt514.callPackage ../applications/misc/subsurface { };
+```
