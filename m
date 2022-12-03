@@ -1,17 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `cargo test` and `buildRustCrate` disagree on test module names
-Date: Sat, 03 Dec 2022 14:56:42 +0000
-Message-ID: <204051.c1336176219@nixpkgs.nixlore.dev>
-In-Reply-To: <204051@nixpkgs.nixlore.dev>
-References: <204051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomlcpp: 0.pre+date=2022-05-01 -> 0.pre+date=2022-06-25
+Date: Sat, 03 Dec 2022 15:02:29 +0000
+Message-ID: <203937.merged.1670079749@nixpkgs.nixlore.dev>
+In-Reply-To: <203937@nixpkgs.nixlore.dev>
+References: <203937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204051#issuecomment-1336176219
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203937
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Fuuzetsu not sure how my name came up here, but I haven't dealt much with the lower level `rust` stuff in `nixpkgs`. Sorry!
-
-I think I saw your name on some recent Rust-related merge. Apologies for mis-notification!
+Merged into master as cfc93544f0c1eb060b7c2e62613760c0c81dbab5.
