@@ -1,51 +1,15 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mame: revert the use of substituteAll to substituteInPlace
-Date: Sat, 03 Dec 2022 23:49:48 +0000
-Message-ID: <204370.patch.9a7e20255be1@nixpkgs.nixlore.dev>
-In-Reply-To: <204370@nixpkgs.nixlore.dev>
-References: <204370@nixpkgs.nixlore.dev>
+Subject: Re: Discourage/prohibit inheriting from package sets in callPackage
+Date: Sat, 03 Dec 2022 23:51:29 +0000
+Message-ID: <204303.c1336280444@nixpkgs.nixlore.dev>
+In-Reply-To: <204303@nixpkgs.nixlore.dev>
+References: <204303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204370/commits/9a7e20255be15ce8ac45bf34d906ad7b21e7a725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204303#issuecomment-1336280444
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/mame/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/emulators/mame/default.nix b/pkgs/applications/emulators/mame/default.nix
-index db2dff5f188d..760b9e63d282 100644
---- a/pkgs/applications/emulators/mame/default.nix
-+++ b/pkgs/applications/emulators/mame/default.nix
-@@ -27,7 +27,6 @@
- , qtbase
- , rapidjson
- , sqlite
--, substituteAll
- , utf8proc
- , which
- , writeScript
-@@ -108,12 +107,16 @@ stdenv.mkDerivation rec {
-     # by default MAME assumes that paths with stock resources are relative and
-     # that you run MAME changing to install directory, so we add absolute paths
-     # here
--    (substituteAll {
--      mamePath = "$out/opt/mame";
--      src = ./001-use-absolute-paths.diff;
--    })
-+    ./001-use-absolute-paths.diff
-   ];
- 
-+  # Since the bug described in https://github.com/NixOS/nixpkgs/issues/135438,
-+  # it is not possible to use substituteAll
-+  postPatch = ''
-+    substituteInPlace src/emu/emuopts.cpp \
-+      --subst-var-by mamePath "$out/opt/mame"
-+  '';
-+
-   desktopItems = [
-     (makeDesktopItem {
-       name = "MAME";
+https://github.com/NixOS/nixpkgs/pull/204370
