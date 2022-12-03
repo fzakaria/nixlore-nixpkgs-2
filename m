@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/8]_terraform-providers.aws:_4.44.0_=E2=86=92_4.45.0?=
-Date: Sat, 03 Dec 2022 03:32:57 +0000
-Message-ID: <204229.patch.975f017ed66f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/8]_terraform-providers.mailgun:_0.7.3_=E2=86=92_0.7.4?=
+Date: Sat, 03 Dec 2022 03:32:58 +0000
+Message-ID: <204229.patch.4cf452247931@nixpkgs.nixlore.dev>
 In-Reply-To: <204229@nixpkgs.nixlore.dev>
 References: <204229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204229/commits/975f017ed66fdbbe4d93125b51a1f5dae6c6477e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204229/commits/4cf4522479318e078a0102d7948cd5a75f528926
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index c3c5410e7714..5a5b12db7c2e 100644
+index 5a5b12db7c2e..e88c39c52c73 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -112,13 +112,13 @@
-     "vendorHash": null
+@@ -707,11 +707,11 @@
+     "vendorHash": "sha256-omaslX89hMAdIppBfILsGO6133Q3UgihgiJcy/Gn83M="
    },
-   "aws": {
--    "hash": "sha256-e+D9xI3lZfMDze1YW+Wjni29cPfsSlghmCkLFP/4ork=",
-+    "hash": "sha256-g38aJ8JN/0PZ0ArSti1/5nzflIlkz/qhn5Qz4yXCie8=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-aws",
--    "rev": "v4.44.0",
-+    "rev": "v4.45.0",
+   "mailgun": {
+-    "hash": "sha256-EQDpDuLX3uKVom/UuNbWX72N6pTPSvK+qh6nyHTcMiI=",
++    "hash": "sha256-r1E2Y5JRu77T29ebUNTXUEypnrsfYYbBhvpKZGt5T9w=",
+     "homepage": "https://registry.terraform.io/providers/wgebis/mailgun",
+     "owner": "wgebis",
+     "repo": "terraform-provider-mailgun",
+-    "rev": "v0.7.3",
++    "rev": "v0.7.4",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-mDn16Cww7PD5tPKRKf4uoOK3UJH9se8LCziTX10XcXY="
-+    "vendorHash": "sha256-C3wr/3huORBacbe0+Z0qqH+iSaJCxQwLq9wqLSirDiM="
+     "vendorHash": "sha256-yUXxq8NTOv8ZmWp0WiIID2cRU6AZiItIs99uGZpt9dc="
    },
-   "azuread": {
-     "hash": "sha256-itaFeOEnoTIJfACvJZCIe9RWNVgewdVFZzXUK7yGglQ=",
