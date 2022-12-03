@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mirkobrombin" <mirkobrombin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.tabula-py: build a self-contained package and fix missing pkg_resources
-Date: Sat, 03 Dec 2022 04:24:23 +0000
-Message-ID: <202554.merged.1670041463@nixpkgs.nixlore.dev>
-In-Reply-To: <202554@nixpkgs.nixlore.dev>
-References: <202554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: 2022.10.14.1 -> 2022.11.14
+Date: Sat, 03 Dec 2022 06:19:20 +0000
+Message-ID: <202265.rc1038736187@nixpkgs.nixlore.dev>
+In-Reply-To: <202265.rc1038670190@nixpkgs.nixlore.dev>
+References: <202265@nixpkgs.nixlore.dev> <202265.rc1038670190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202554
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202265#discussion_r1038736187
+X-GitHub-Login: mirkobrombin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbbb55d3ac81aff8f953c49da56fcb07dd8364ea.
+> diff --git a/pkgs/applications/misc/bottles/vulkan_icd.patch b/pkgs/applications/misc/bottles/vulkan_icd.patch
+> @@ -1,11 +1,13 @@
+> [...]
+>           "/etc/vulkan",
+>           "/usr/local/share/vulkan",
+> -         "/usr/local/etc/vulkan"
+> +-        "/usr/local/etc/vulkan"
+> ++        "/usr/local/etc/vulkan",
+>  +        "/run/opengl-driver/share/vulkan/",
+>  +        "/run/opengl-driver-32/share/vulkan/",
+>       ]
+
+I think it's convenient
