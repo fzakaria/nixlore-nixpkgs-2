@@ -1,17 +1,19 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
-Date: Sat, 03 Dec 2022 08:03:11 +0000
-Message-ID: <202022.c1336109522@nixpkgs.nixlore.dev>
-In-Reply-To: <202022@nixpkgs.nixlore.dev>
-References: <202022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
+Date: Sat, 03 Dec 2022 10:00:26 +0000
+Message-ID: <201859.c1336126254@nixpkgs.nixlore.dev>
+In-Reply-To: <201859@nixpkgs.nixlore.dev>
+References: <201859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1336109522
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1336126254
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I think a `brick` update broke `nix-tree`. I would love to fix it but I'm on a vacation for another 5 days.
+Can anyone explain why `sqlitecpp` is supposed to be affected by this change? I tested whether I can build it with this patch and it wasn't affected:
 
-So if anyone has time they can override the `brick` version for `nix-tree`, otherwise you can mark it as broken and I'll publish a new release when I am back.
+```
+curl -L https://github.com/NixOS/nixpkgs/pull/201859.patch | git apply && nix build --show-trace -Lf. sqlitecpp`
+```
