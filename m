@@ -1,17 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: make global redirect vhost option accept exceptions
-Date: Sat, 03 Dec 2022 21:36:03 +0000
-Message-ID: <201867.r1203576268@nixpkgs.nixlore.dev>
-In-Reply-To: <201867@nixpkgs.nixlore.dev>
-References: <201867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
+Date: Sat, 03 Dec 2022 22:50:50 +0000
+Message-ID: <202022.c1336273000@nixpkgs.nixlore.dev>
+In-Reply-To: <202022@nixpkgs.nixlore.dev>
+References: <202022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201867#pullrequestreview-1203576268
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1336273000
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It looks like `nix-diff` is failing to build because of a too-strict version bound.  I sent a PR loosening it here: https://github.com/Gabriella439/nix-diff/pull/64.  If this gets merged in and released (or even if a hackage revision is made), then `nix-diff` should start building again.
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+cc @Gabriella439
