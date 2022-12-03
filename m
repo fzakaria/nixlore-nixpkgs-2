@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aaa: init at 1.1.1
-Date: Sat, 03 Dec 2022 20:42:38 +0000
-Message-ID: <203290.merged.1670100158@nixpkgs.nixlore.dev>
-In-Reply-To: <203290@nixpkgs.nixlore.dev>
-References: <203290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.spsdk: fix build by relaxing versions
+Date: Sat, 03 Dec 2022 20:46:07 +0000
+Message-ID: <203343.r1203572418@nixpkgs.nixlore.dev>
+In-Reply-To: <203343@nixpkgs.nixlore.dev>
+References: <203343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203290
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203343#pullrequestreview-1203572418
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5378ad184e784d1b2348fa777933a1f69725a07.
+Approved.
+
+This fixes the build error, though I can’t test if it works on real hardware.
+
+Reviewed-by: sbruder <sbruder@users.noreply.github.com>
