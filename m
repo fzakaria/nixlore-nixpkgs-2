@@ -1,39 +1,31 @@
 From: "Geoffrey Huntley" <ghuntley@ghuntley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] coder: v0.12.5 -> v0.13.1
-Date: Sat, 03 Dec 2022 07:22:23 +0000
-Message-ID: <204244.patch.209798565c60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Update pkgs/development/tools/coder/default.nix
+Date: Sat, 03 Dec 2022 07:22:24 +0000
+Message-ID: <204244.patch.ac2abf497f1e@nixpkgs.nixlore.dev>
 In-Reply-To: <204244@nixpkgs.nixlore.dev>
 References: <204244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204244/commits/209798565c60313b194d770822cd1c0703bfa2f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204244/commits/ac2abf497f1e0ad323ccb55a1ad967c5d8ad03f8
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/coder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/coder/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/coder/default.nix b/pkgs/development/tools/coder/default.nix
-index 080e73ab2687..cdd5cb5a7926 100644
+index cdd5cb5a7926..e80fd5d3518d 100644
 --- a/pkgs/development/tools/coder/default.nix
 +++ b/pkgs/development/tools/coder/default.nix
-@@ -5,7 +5,7 @@
- }:
- buildGoModule rec {
-   pname = "coder";
--  version = "0.12.5";
-+  version = "0.13.1";
+@@ -29,7 +29,7 @@ buildGoModule rec {
+   '';
  
-   src = fetchFromGitHub {
-     owner = pname;
-@@ -32,6 +32,6 @@ buildGoModule rec {
-     description = "Remote development environments on your infrastructure provisioned with Terraform";
+   meta = with lib; {
+-    description = "Remote development environments on your infrastructure provisioned with Terraform";
++    description = "Coder provisions software development environments via Terraform on Linux, macOS, Windows, X86, ARM, and of course, Kubernetes.";
      homepage = "https://coder.com";
      license = licenses.agpl3;
--    maintainers = with maintainers; [ urandom ];
-+    maintainers = with maintainers; [ urandom ghuntley ];
-   };
- }
+     maintainers = with maintainers; [ urandom ghuntley ];
