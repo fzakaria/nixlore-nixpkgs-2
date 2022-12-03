@@ -1,33 +1,40 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] linux_latest-libre: 19001 -> 19007
-Date: Sat, 03 Dec 2022 23:11:21 +0000
-Message-ID: <204366.patch.fc19dc621669@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] linux/hardened/patches/5.10: 5.10.156-hardened1 -> 5.10.157-hardened1
+Date: Sat, 03 Dec 2022 23:11:22 +0000
+Message-ID: <204366.patch.9865bcdfcb49@nixpkgs.nixlore.dev>
 In-Reply-To: <204366@nixpkgs.nixlore.dev>
 References: <204366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204366/commits/fc19dc62166933b98e7cc3d069355b93b31eefb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204366/commits/9865bcdfcb493e99a08a84b2960eca96718ddeae
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 5bcf2f357328..9900a10417ec 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "19001";
--    sha256 = "0y2j37dgpagm0qvi66xw138mr7vpdg4ifnh24pl8aacp83xxglq9";
-+    rev = "19007";
-+    sha256 = "1f37z6xn4ikc2p06y8rdaja8cj2r9qnp9y0zrl8g8kqmdzs6c15g";
-   }
- , ...
- }:
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index 9fbdb35f0323..b8dc5e516b22 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -22,12 +22,12 @@
+     "5.10": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-5.10.156-hardened1.patch",
+-            "sha256": "1caf5136i8k4afr1jfbnnqgbhq877in3azicbpazcgv1js9f0n30",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.156-hardened1/linux-hardened-5.10.156-hardened1.patch"
++            "name": "linux-hardened-5.10.157-hardened1.patch",
++            "sha256": "1igmixscnjynnczwcrwp2kcw2llrbw3zlg4qzvyfmqvf3ylbbq5z",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.157-hardened1/linux-hardened-5.10.157-hardened1.patch"
+         },
+-        "sha256": "08srjps110zi4ivzh0z2jf78ddyfj2wivdliffb2f03jr9j9k7k7",
+-        "version": "5.10.156"
++        "sha256": "0zrjdmaj3sx0w7397glaiq6w9wwdj7lpff77a09kzmbyfz0dfk7w",
++        "version": "5.10.157"
+     },
+     "5.15": {
+         "patch": {
