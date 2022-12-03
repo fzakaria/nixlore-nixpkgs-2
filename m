@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] julia: fix test expecting mbedtls 2.28.0
-Date: Sat, 03 Dec 2022 14:51:57 +0000
-Message-ID: <204283.c1336175429@nixpkgs.nixlore.dev>
+Date: Sat, 03 Dec 2022 14:52:57 +0000
+Message-ID: <204283.c1336175603@nixpkgs.nixlore.dev>
 In-Reply-To: <204283@nixpkgs.nixlore.dev>
 References: <204283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204283#issuecomment-1336175429
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204283#issuecomment-1336175603
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build julia
+The tests are flaky on aarch64-linux as always.
