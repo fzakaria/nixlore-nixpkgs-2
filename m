@@ -1,31 +1,49 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-screenshot: 6.0.2 -> 6.0.3
-Date: Sat, 03 Dec 2022 03:13:02 +0000
-Message-ID: <204228.c1336025085@nixpkgs.nixlore.dev>
-In-Reply-To: <204228@nixpkgs.nixlore.dev>
-References: <204228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vector: 0.25.1 -> 0.25.2
+Date: Sat, 03 Dec 2022 03:13:08 +0000
+Message-ID: <204127.rc1038670981@nixpkgs.nixlore.dev>
+In-Reply-To: <204127.rc1038318787@nixpkgs.nixlore.dev>
+References: <204127@nixpkgs.nixlore.dev> <204127.rc1038318787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204228#issuecomment-1336025085
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204127#discussion_r1038670981
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+> @@ -44,7 +44,7 @@ rustPlatform.buildRustPackage {
+>      hash = "sha256-7iYiSO966o0M9M0ijGCpuRVRgus+tURLBN9S5lPDRb8=";
 
-#### [pantheon.elementary-screenshot](https://github.com/elementary/screenshot): [6.0.2 → 6.0.3](https://github.com/elementary/screenshot/compare/6.0.2...6.0.3)
+```
+nix-prefetch-git --url https://github.com/vectordotdev/vector  --rev v0.25.2
+Initialized empty Git repository in /tmp/git-checkout-tmp-OOxCoXBD/vector/.git/
+remote: Enumerating objects: 7770, done.
+remote: Counting objects: 100% (7770/7770), done.
+remote: Compressing objects: 100% (5832/5832), done.
+remote: Total 7770 (delta 558), reused 5614 (delta 448), pack-reused 0
+Receiving objects: 100% (7770/7770), 16.10 MiB | 12.07 MiB/s, done.
+Resolving deltas: 100% (558/558), done.
+From https://github.com/vectordotdev/vector
+ * tag               v0.25.2    -> FETCH_HEAD
+Switched to a new branch 'fetchgit'
+removing `.git'...
 
-- [x] [`Fix data/meson.build (#241)`](https://github.com/elementary/screenshot/commit/80a5d942e813dd098e1ef0f6629b81d2ccef05ae)
-  - Files: `meson.build`
-- [x] [`README: Fix libhandy-1 package name (#246)`](https://github.com/elementary/screenshot/commit/e1ab16a85bbec5dfcbbfa8c6513d8f2d83f2008b)
-- [x] [`Update screenshot.appdata.xml.in`](https://github.com/elementary/screenshot/commit/01dede54a700f3469500b9de7f4c80a1d0224978)
-- [x] [`Redesign icon (#184)`](https://github.com/elementary/screenshot/commit/5a5b1c9564291a7220e3b0f9349c07b5499a7c02)
-- [x] [`Update runtime to version 7 (#250)`](https://github.com/elementary/screenshot/commit/2a64f06d5ecf64dc17bee79f36648eb659f4112d)
-- [x] [`Validate file name (#247)`](https://github.com/elementary/screenshot/commit/3776e829d543923be3d4487d972baa8ce44ee3cd)
-  - Files: `meson.build`
-- [x] [`SaveDialog: redesign (#252)`](https://github.com/elementary/screenshot/commit/9c0bef8826090c705f9ead23cfe59f7b4083fcb4)
-  - Files: `meson.build`
-- [x] [`Update runtime to 7.1 (#254)`](https://github.com/elementary/screenshot/commit/2eb043cd5b33cfa44b50a5499f7ced8f8223533e)
-- [x] [`Release 6.0.3 (#249)`](https://github.com/elementary/screenshot/commit/ece167084327bdbd474f62410f26d51448175d15)
-  - Tags: `6.0.3`
-  - Files: `meson.build`
+git revision is d690c440ded1646e07d3c7dee73db09953f745bb
+path is /nix/store/ws0h32b5q0nl4s6kn1ms67fr9ng3lysn-vector
+git human-readable version is -- none --
+Commit date is 2022-11-29 09:46:18 -0800
+hash is 0c0bbqp6k4nirw347r54sp9mpsfyzyvb7v47rrs6wmy0nxlmaj42
+{
+  "url": "https://github.com/vectordotdev/vector",
+  "rev": "d690c440ded1646e07d3c7dee73db09953f745bb",
+  "date": "2022-11-29T09:46:18-08:00",
+  "path": "/nix/store/ws0h32b5q0nl4s6kn1ms67fr9ng3lysn-vector",
+  "sha256": "0c0bbqp6k4nirw347r54sp9mpsfyzyvb7v47rrs6wmy0nxlmaj42",
+  "fetchLFS": false,
+  "fetchSubmodules": false,
+  "deepClone": false,
+  "leaveDotGit": false
+}
+```
