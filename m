@@ -1,44 +1,94 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] remy: init at df2c1ae
-Date: Sat, 03 Dec 2022 15:28:52 +0000
-Message-ID: <204302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] remy: init at df2c1ae
+Date: Sat, 03 Dec 2022 15:28:53 +0000
+Message-ID: <204302.patch.38c07bdd2b77@nixpkgs.nixlore.dev>
+In-Reply-To: <204302@nixpkgs.nixlore.dev>
+References: <204302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204302/commits/38c07bdd2b770e3283f844441b3336acfa77e8bb
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add https://github.com/bordaigorl/remy, a pyqt5-based management application for remarkable tablets.
-
-Todos:
-- [ ] package https://pypi.org/project/simplification/
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204302
-base-commit: c468311685568490ead5581cb6433b4142897493
+ .../misc/remarkable/remy/default.nix          | 55 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/applications/misc/remarkable/remy/default.nix
+
+diff --git a/pkgs/applications/misc/remarkable/remy/default.nix b/pkgs/applications/misc/remarkable/remy/default.nix
+new file mode 100644
+index 000000000000..b04f5ceb8cfd
+--- /dev/null
++++ b/pkgs/applications/misc/remarkable/remy/default.nix
+@@ -0,0 +1,55 @@
++{ lib, buildPythonApplication, fetchPypi, fetchFromGitHub, python3Packages, qt5 }:
++let
++  pypdf2 = python3Packages.pypdf2.overrideAttrs (oldAttrs: rec {
++    pname = "PyPDF2";
++    version = "1.28.4";
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "sha256-BM5CzQVweIH+28oxZHRFEYBf6MMGGK5M+yuUDjNo1a0=";
++    };
++    # Tests broken on Python 3.x
++    unittestCheckPhase = "true";
++    doCheck = false;
++  });
++in
++buildPythonApplication rec {
++  pname = "remy";
++  version = "0.5";
++
++  src = fetchFromGitHub {
++    owner = "bordaigorl";
++    repo = "remy";
++    rev = "df2c1aec2efe8ba8f1f2ae098478eb8f580188dd";
++    sha256 = "sha256-kbeNoQgEJetoStaVodmLVcWWDNj5g4k7r9PdhzAqVvQ=";
++  };
++
++  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
++
++  propagatedBuildInputs = with python3Packages; [
++    requests
++    sip
++    arrow
++    paramiko
++    pyqt5
++    pypdf2
++  ];
++
++  # no tests
++  doCheck = false;
++  pythonImportsCheck = [ "remy" ];
++
++  preBuild = ''
++      ${python3Packages.pyqt5}/bin/pyrcc5 -o remy/gui/resources.py resources.qrc
++  '';
++
++  postFixup = ''
++    wrapQtApp $out/bin/remy
++  '';
++
++  meta = with lib; {
++    description = "Remy, an online & offline manager for the reMarkable tablet";
++    homepage = "https://github.com/bordaigorl/remy";
++    license = licenses.gpl3;
++    maintainers = [ maintainers.phaer ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9df56d2890b7..0b65ee11c788 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5297,6 +5297,8 @@ with pkgs;
+ 
+   remarkable-mouse = python3Packages.callPackage ../applications/misc/remarkable/remarkable-mouse { };
+ 
++  remy = python3Packages.callPackage ../applications/misc/remarkable/remy { };
++
+   restream = callPackage ../applications/misc/remarkable/restream { };
+ 
+   ropgadget = with python3Packages; toPythonApplication ropgadget;
