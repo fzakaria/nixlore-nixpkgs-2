@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "theduke" <theduke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-screenshot: 6.0.2 -> 6.0.3
-Date: Sat, 03 Dec 2022 10:01:19 +0000
-Message-ID: <204228.merged.1670061679@nixpkgs.nixlore.dev>
-In-Reply-To: <204228@nixpkgs.nixlore.dev>
-References: <204228@nixpkgs.nixlore.dev>
+Subject: Re: rust-analyzer installed by rustup not in path
+Date: Sat, 03 Dec 2022 10:01:46 +0000
+Message-ID: <204208.c1336126452@nixpkgs.nixlore.dev>
+In-Reply-To: <204208@nixpkgs.nixlore.dev>
+References: <204208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204228
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204208#issuecomment-1336126452
+X-GitHub-Login: theduke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18ec6c809405963237fa74d27403dee04adbc876.
+I concur.
