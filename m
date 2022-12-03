@@ -1,15 +1,15 @@
-From: "IceDBorn" <IceDBorn@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtual devices created in pipewire do not show up as audio inputs in qtwebengine-based browsers
-Date: Sat, 03 Dec 2022 12:53:16 +0000
-Message-ID: <197728.c1336154886@nixpkgs.nixlore.dev>
-In-Reply-To: <197728@nixpkgs.nixlore.dev>
-References: <197728@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_polkit:_121_=E2=86=92_122?=
+Date: Sat, 03 Dec 2022 22:44:37 +0000
+Message-ID: <197975.merged.1670107477@nixpkgs.nixlore.dev>
+In-Reply-To: <197975@nixpkgs.nixlore.dev>
+References: <197975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197728#issuecomment-1336154886
-X-GitHub-Login: IceDBorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197975
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Astavie Can you paste the code for creating the package you have so far?
+Merged into staging as 7d04a756202a20aad129bc8cf8b588a909696384.
