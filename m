@@ -1,41 +1,51 @@
-From: "john-shaffer" <john-shaffer@users.noreply.github.com>
+From: "John Shaffer" <jdsha@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xcircuit: 3.10.12 -> 3.10.37
-Date: Sat, 03 Dec 2022 02:01:02 +0000
-Message-ID: <204222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xcircuit: 3.10.12 -> 3.10.37, maintain
+Date: Sat, 03 Dec 2022 02:01:03 +0000
+Message-ID: <204222.patch.5b8578a64322@nixpkgs.nixlore.dev>
+In-Reply-To: <204222@nixpkgs.nixlore.dev>
+References: <204222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204222/commits/5b8578a64322665b86ac950e20db0d9f0277707a
 X-GitHub-Login: john-shaffer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Various bug fixes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204222
-base-commit: 8149fc84381dcd0a96b58e366d942de2f56466b7
+ .../science/electronics/xcircuit/default.nix       | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/xcircuit/default.nix b/pkgs/applications/science/electronics/xcircuit/default.nix
+index eb2a29382e60..61b63ff1d7a4 100644
+--- a/pkgs/applications/science/electronics/xcircuit/default.nix
++++ b/pkgs/applications/science/electronics/xcircuit/default.nix
+@@ -1,13 +1,15 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, automake, pkg-config
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, automake, pkg-config
+ , cairo, ghostscript, ngspice, tcl, tk, xorg, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "3.10.12";
++  version = "3.10.37";
+   pname = "xcircuit";
+ 
+-  src = fetchurl {
+-    url = "http://opencircuitdesign.com/xcircuit/archive/xcircuit-${version}.tgz";
+-    sha256 = "1h1ywc3mr7plvwnhdii2zgnnv5ih2nhyl4qbdjpi83dq0aq1s2mn";
++  src = fetchFromGitHub {
++    owner = "RTimothyEdwards";
++    repo = "XCircuit";
++    rev = "0056213308c92bec909e8469a0fa1515b72fc3d2";
++    sha256 = "sha256-LXU5VEkLF1aKYz9ynI1qQjJUwt/zKFMPYj153OgJOOI=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook automake pkg-config ];
+@@ -26,6 +28,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://opencircuitdesign.com/xcircuit";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ spacefrogg thoughtpolice ];
++    maintainers = with maintainers; [ john-shaffer spacefrogg thoughtpolice ];
+   };
+ }
