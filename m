@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.spsdk: fix build by relaxing versions
-Date: Sat, 03 Dec 2022 20:40:04 +0000
-Message-ID: <203343.c1336254215@nixpkgs.nixlore.dev>
-In-Reply-To: <203343@nixpkgs.nixlore.dev>
-References: <203343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.bitstring: 3.1.9 -> 4.0.1
+Date: Sat, 03 Dec 2022 20:40:05 +0000
+Message-ID: <203309.c1336254222@nixpkgs.nixlore.dev>
+In-Reply-To: <203309@nixpkgs.nixlore.dev>
+References: <203309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203343#issuecomment-1336254215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203309#issuecomment-1336254222
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
