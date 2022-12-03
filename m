@@ -1,24 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: further cleanup config after drop of 4.9
-Date: Sat, 03 Dec 2022 12:35:59 +0000
-Message-ID: <203682.rc1038772099@nixpkgs.nixlore.dev>
-In-Reply-To: <203682.patch.13f89aee64e9@nixpkgs.nixlore.dev>
-References: <203682@nixpkgs.nixlore.dev> <203682.patch.13f89aee64e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib: add /home to pathsNeededForBoot
+Date: Sat, 03 Dec 2022 13:04:39 +0000
+Message-ID: <203768.c1336156851@nixpkgs.nixlore.dev>
+In-Reply-To: <203768@nixpkgs.nixlore.dev>
+References: <203768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203682#discussion_r1038772099
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203768#issuecomment-1336156851
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -55,8 +55,7 @@ let
->      hasAttr getAttr optional optionals optionalString optionalAttrs maintainers platforms;
->  
->    # Dependencies that are required to build kernel modules
-> -  moduleBuildDependencies = [ perl ]
-> -    ++ optional (lib.versionAtLeast version "4.14") libelf
-> +  moduleBuildDependencies = [ libelf perl ]
+in https://github.com/NixOS/nixpkgs/pull/146142#issuecomment-974735181 @mightyiam says
 
-Nit: if you don't swap the order here, it will be easier to verify that the change is really no-op on all (Hydra's) builds.
+> adding a path to the defaults of neededForBoot also means its inclusion in the initrd image, I suppose. Now, in NixOS, by default there's only a single link there, but some user might have placed more files there. Upgrading and not knowing of this change could result in a larger initrd for that user.
