@@ -1,101 +1,83 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/62] python3Packages.pillow: 9.2.0 -> 9.3.0
-Date: Sun, 04 Dec 2022 12:52:43 +0000
-Message-ID: <204471.patch.8cf56af6ee93@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/62] python310Packages.twisted: 22.8.0 -> 22.10.0
+Date: Sun, 04 Dec 2022 12:52:44 +0000
+Message-ID: <204471.patch.b15a4b752dcb@nixpkgs.nixlore.dev>
 In-Reply-To: <204471@nixpkgs.nixlore.dev>
 References: <204471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/8cf56af6ee9375d951eea57c4d5133ef51145be8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/b15a4b752dcb70ade63ed44e251075a39cea3cf3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-pillow/Pillow/blob/9.3.0/CHANGES.rst
+fixes CVE-2022-39348
+https://github.com/twisted/twisted/releases/tag/twisted-22.10.0
 
-Pass through format to generic builder, updated disabled tests thereby
-recovering pillow-simd.
-
-(cherry picked from commit 9105610435a02a0204956ecb5feb80980b7c37be)
+(cherry picked from commit f281935aaa36fe799d306d75c0a093ad33eee434)
 ---
- .../python-modules/pillow-simd/default.nix      |  2 ++
- .../python-modules/pillow/default.nix           |  5 +++--
- .../python-modules/pillow/generic.nix           | 17 +++++++++--------
- 3 files changed, 14 insertions(+), 10 deletions(-)
+ .../python-modules/twisted/default.nix        | 20 +++++--------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow-simd/default.nix b/pkgs/development/python-modules/pillow-simd/default.nix
-index b39a86a7fbfc..f16ef4465562 100644
---- a/pkgs/development/python-modules/pillow-simd/default.nix
-+++ b/pkgs/development/python-modules/pillow-simd/default.nix
-@@ -9,6 +9,8 @@ import ../pillow/generic.nix (rec {
-   # check for release version on https://pypi.org/project/Pillow-SIMD/#history
-   # does not match the latest pillow release version!
-   version = "9.0.0.post1";
-+  format = "setuptools";
-+
-   disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index 6e50be53f99d..05fe40802c5d 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -12,14 +12,15 @@
- 
- import ./generic.nix (rec {
-   pname = "pillow";
--  version = "9.2.0";
-+  version = "9.3.0";
-+  format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "Pillow";
-     inherit version;
--    sha256 = "sha256-deY2/T4PuHJpPyPMuKX/LNV4gBJR86T2hUxqXUN9PAQ=";
-+    hash = "sha256-yTWiKlV6VgEI14D5oPxCbddFmUDcVPqknYMknI0+dg8=";
-   };
- 
-   passthru.tests = {
-diff --git a/pkgs/development/python-modules/pillow/generic.nix b/pkgs/development/python-modules/pillow/generic.nix
-index 54f730751076..adad6038964c 100644
---- a/pkgs/development/python-modules/pillow/generic.nix
-+++ b/pkgs/development/python-modules/pillow/generic.nix
-@@ -11,7 +11,7 @@
- with args;
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index fae5ef8cf103..9b0f39e050e2 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -16,6 +16,7 @@
+ , glibcLocales
+ , h2
+ , hyperlink
++, hypothesis
+ , idna
+ , incremental
+ , priority
+@@ -45,7 +46,7 @@
  
  buildPythonPackage rec {
--  inherit pname version src meta passthru patches;
-+  inherit pname version format src meta passthru patches;
+   pname = "twisted";
+-  version = "22.8.0";
++  version = "22.10.0";
+   format = "setuptools";
  
-   # Disable imagefont tests, because they don't work well with infinality:
-   # https://github.com/python-pillow/Pillow/issues/1259
-@@ -19,18 +19,19 @@ buildPythonPackage rec {
-     rm Tests/test_imagefont.py
-   '';
+   disabled = pythonOlder "3.6";
+@@ -54,17 +55,9 @@ buildPythonPackage rec {
+     pname = "Twisted";
+     inherit version;
+     extension = "tar.gz";
+-    hash = "sha256-5bYN458tHaFT++GHTYhf4/y9sh/MRG+nWaU+j8NRO+0=";
++    hash = "sha256-Mqy9QKlPX0bntCwQm/riswIlCUVWF4Oot6BZBI8tTTE=";
+   };
  
--  # Disable darwin tests which require executables: `iconutil` and `screencapture`
--  disabledTests = lib.optionals stdenv.isDarwin [
--    "test_grab"
--    "test_grabclipboard"
--    "test_save"
-+  disabledTests = [
-+    # Code quality mismathch 9 vs 10
-+    "test_pyroma"
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-test_openFileDescriptors.patch";
+-      url = "https://github.com/twisted/twisted/commit/47f47634940141466177261b20bb43c300531e38.patch";
+-      hash = "sha256-wacnF166PnZHXJEqTlPZUdDILJIVHOcnC2a34SQumvs=";
+-    })
+-  ];
+-
+   __darwinAllowLocalNetworking = true;
  
-     # pillow-simd
-     "test_roundtrip"
-     "test_basic"
--  ] ++ lib.optionals (lib.versions.major version == "6") [
--    # RuntimeError: Error setting from dictionary
-     "test_custom_metadata"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # Disable darwin tests which require executables: `iconutil` and `screencapture`
-+    "test_grab"
-+    "test_grabclipboard"
-+    "test_save"
-   ];
+   propagatedBuildInputs = [
+@@ -128,6 +121,7 @@ buildPythonPackage rec {
+   checkInputs = [
+     git
+     glibcLocales
++    hypothesis
+     pyhamcrest
+   ]
+   ++ passthru.optional-dependencies.conch
+@@ -169,11 +163,7 @@ buildPythonPackage rec {
  
-   propagatedBuildInputs = [ olefile ]
+   meta = with lib; {
+     homepage = "https://github.com/twisted/twisted";
+-    description = "Twisted, an event-driven networking engine written in Python";
+-    longDescription = ''
+-      Twisted is an event-driven networking engine written in Python
+-      and licensed under the MIT license.
+-    '';
++    description = "Asynchronous networking framework written in Python";
+     license = licenses.mit;
+     maintainers = with maintainers; [ SuperSandro2000 ];
+   };
