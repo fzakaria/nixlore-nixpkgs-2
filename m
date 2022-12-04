@@ -1,65 +1,72 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python2Packages.TurboCheetah: remove
-Date: Sun, 04 Dec 2022 04:09:55 +0000
-Message-ID: <204400.patch.d3b70b47e306@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python2Packages.cheetah: remove
+Date: Sun, 04 Dec 2022 04:09:56 +0000
+Message-ID: <204400.patch.ccd71595e9a5@nixpkgs.nixlore.dev>
 In-Reply-To: <204400@nixpkgs.nixlore.dev>
 References: <204400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204400/commits/d3b70b47e3068c80693bc7ae091ed672e6523175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204400/commits/ccd71595e9a541519a8c0a9e5b09ba1c19f5967a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/TurboCheetah/default.nix  | 26 -------------------
+ .../python2-modules/cheetah/default.nix       | 33 -------------------
  pkgs/top-level/python2-packages.nix           |  2 --
- 2 files changed, 28 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/TurboCheetah/default.nix
+ 2 files changed, 35 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/cheetah/default.nix
 
-diff --git a/pkgs/development/python2-modules/TurboCheetah/default.nix b/pkgs/development/python2-modules/TurboCheetah/default.nix
+diff --git a/pkgs/development/python2-modules/cheetah/default.nix b/pkgs/development/python2-modules/cheetah/default.nix
 deleted file mode 100644
-index 717b2b5f2780..000000000000
---- a/pkgs/development/python2-modules/TurboCheetah/default.nix
+index 1cee46fa7252..000000000000
+--- a/pkgs/development/python2-modules/cheetah/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
+@@ -1,33 +0,0 @@
 -{ lib
 -, buildPythonPackage
 -, fetchPypi
--, cheetah
--, nose
+-, markdown
+-, isPy3k
+-, TurboCheetah
 -}:
 -
 -buildPythonPackage rec {
--  pname = "TurboCheetah";
--  version = "1.0";
+-  pname = "cheetah";
+-  version = "2.4.4";
+-
+-  disabled = isPy3k;
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "9e4c7ecb0d061bfb58281363ee1b09337083f013a8b4d0355326a5d8668f450c";
+-    sha256 = "be308229f0c1e5e5af4f27d7ee06d90bb19e6af3059794e5fd536a6f29a9b550";
 -  };
 -
--  propagatedBuildInputs = [ cheetah ];
+-  propagatedBuildInputs = [ markdown ];
 -
--  checkInputs = [ nose ];
+-  doCheck = false; # Circular dependency
+-
+-  checkInputs = [
+-    TurboCheetah
+-  ];
 -
 -  meta = {
--    description = "TurboGears plugin to support use of Cheetah templates";
--    homepage = "http://docs.turbogears.org/TurboCheetah";
+-    homepage = "http://www.cheetahtemplate.org/";
+-    description = "A template engine and code generation tool";
 -    license = lib.licenses.mit;
 -  };
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index f6d6bbbb2480..92715ae717bb 100644
+index 92715ae717bb..a79fb846e9bd 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -129,8 +129,6 @@ with self; with super; {
+@@ -17,8 +17,6 @@ with self; with super; {
  
-   sphinx = callPackage ../development/python2-modules/sphinx { };
+   chardet = callPackage ../development/python2-modules/chardet { };
  
--  TurboCheetah = callPackage ../development/python2-modules/TurboCheetah { };
+-  cheetah = callPackage ../development/python2-modules/cheetah { };
 -
-   typing = callPackage ../development/python2-modules/typing { };
+   configparser = callPackage ../development/python2-modules/configparser { };
  
-   zeek = disabled super.zeek;
+   construct = callPackage ../development/python2-modules/construct { };
