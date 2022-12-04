@@ -1,19 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreddit: Add package option to module
-Date: Sun, 04 Dec 2022 16:52:00 +0000
-Message-ID: <204474.r1203680771@nixpkgs.nixlore.dev>
-In-Reply-To: <204474@nixpkgs.nixlore.dev>
-References: <204474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightningcss: 1.17.0 -> 1.17.1
+Date: Sun, 04 Dec 2022 16:52:29 +0000
+Message-ID: <204416.merged.1670172749@nixpkgs.nixlore.dev>
+In-Reply-To: <204416@nixpkgs.nixlore.dev>
+References: <204416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204474#pullrequestreview-1203680771
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204416
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+Merged into master as 795024f23db30f38e933a9882d62f3b90cb5ea2b.
