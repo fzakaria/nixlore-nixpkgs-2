@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkmark: init at unstable-2022-09-09
-Date: Sun, 04 Dec 2022 14:21:03 +0000
-Message-ID: <204314.merged.1670163663@nixpkgs.nixlore.dev>
-In-Reply-To: <204314@nixpkgs.nixlore.dev>
-References: <204314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] immudb: 1.4.0 -> 1.4.1
+Date: Sun, 04 Dec 2022 14:21:21 +0000
+Message-ID: <204479.r1203661618@nixpkgs.nixlore.dev>
+In-Reply-To: <204479@nixpkgs.nixlore.dev>
+References: <204479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204314
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204479#pullrequestreview-1203661618
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6955675d4678d90d2c4a8852fe9d17e11ae6656.
+Approved.
+
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
