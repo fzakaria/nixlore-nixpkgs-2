@@ -1,30 +1,30 @@
 From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] gopass-jsonapi: 1.14.11 -> 1.15.0
-Date: Sun, 04 Dec 2022 12:54:18 +0000
-Message-ID: <204472.patch.c8d5a16c0870@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] gopass-summon-provider: 1.14.11 -> 1.15.0
+Date: Sun, 04 Dec 2022 12:54:19 +0000
+Message-ID: <204472.patch.535618da52ac@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/c8d5a16c08707545bb13ddbc4e2a1852b0a69b85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/535618da52accf863c17393b0c567f44e32b7011
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gopasspw/gopass-jsonapi/releases/tag/v1.15.0
+https://github.com/gopasspw/gopass-summon-provider/releases/tag/v1.15.0
 ---
- pkgs/tools/security/gopass/jsonapi.nix | 6 +++---
+ pkgs/tools/security/gopass/summon.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/gopass/jsonapi.nix b/pkgs/tools/security/gopass/jsonapi.nix
-index b4b61cef78b6..dcd2e10dab2f 100644
---- a/pkgs/tools/security/gopass/jsonapi.nix
-+++ b/pkgs/tools/security/gopass/jsonapi.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/tools/security/gopass/summon.nix b/pkgs/tools/security/gopass/summon.nix
+index 83205c3f08b7..2bca19acb77f 100644
+--- a/pkgs/tools/security/gopass/summon.nix
++++ b/pkgs/tools/security/gopass/summon.nix
+@@ -7,16 +7,16 @@
  
  buildGoModule rec {
-   pname = "gopass-jsonapi";
+   pname = "gopass-summon-provider";
 -  version = "1.14.11";
 +  version = "1.15.0";
  
@@ -32,12 +32,12 @@ index b4b61cef78b6..dcd2e10dab2f 100644
      owner = "gopasspw";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-pQ94SMGhIh3Hh/y6kUXQSFb+ADgOZGcLaNVdzGosse0=";
-+    hash = "sha256-0pCk82na0lWEaRlHhf/Q2BC3K2/sLBHZzKvCN86TMMI=";
+-    hash = "sha256-UHho7obnpAYgtw269A07gKPgZawNeY4/bzXv1kGvgVw=";
++    hash = "sha256-cF9nwFmBpK/Q3ZIkYos8PSQJmRAnqXCrVcfb72TXpdE=";
    };
  
--  vendorHash = "sha256-eKbO0NFQzNa6TOQu7M1tUk9xXC0K7enHR8ujlNIWfzc=";
-+  vendorHash = "sha256-fuazCxWJAnxUsxakN2VT9DWNwRO/s89G1sJXk48uO34=";
+-  vendorHash = "sha256-6GRK1M358LC6S/sjiN42+whz1Z3S+PRKyPOZr8n+daQ=";
++  vendorHash = "sha256-KPCmYNSMa8F9xtStEyN5xho2/OF1ZqVFmLexHV3wJzM=";
  
    subPackages = [ "." ];
  
