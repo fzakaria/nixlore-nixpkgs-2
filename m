@@ -1,15 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librewolf: 107.0-1 -> 107.0.1-2
-Date: Sun, 04 Dec 2022 23:43:32 +0000
-Message-ID: <204532.c1336552849@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2022 23:43:36 +0000
+Message-ID: <204532.c1336552869@nixpkgs.nixlore.dev>
 In-Reply-To: <204532@nixpkgs.nixlore.dev>
 References: <204532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204532#issuecomment-1336552849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204532#issuecomment-1336552869
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.05 with exitcode 1
+Git push to origin failed for release-22.11 with exitcode 1
