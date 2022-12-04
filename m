@@ -1,20 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersion.nix_2_3: Remove
-Date: Sun, 04 Dec 2022 13:51:19 +0000
-Message-ID: <204371.c1336417036@nixpkgs.nixlore.dev>
-In-Reply-To: <204371@nixpkgs.nixlore.dev>
-References: <204371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightningcss: 1.17.0 -> 1.17.1
+Date: Sun, 04 Dec 2022 13:51:47 +0000
+Message-ID: <204416.rc1038974595@nixpkgs.nixlore.dev>
+In-Reply-To: <204416.rc1038969078@nixpkgs.nixlore.dev>
+References: <204416@nixpkgs.nixlore.dev> <204416.rc1038969078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204371#issuecomment-1336417036
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204416#discussion_r1038974595
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > What about the remaining packages in `nixVersions` (2.6 to 2.10)?
-> 
-> 2.6 is there quite newly: PR #200357
+> diff --git a/pkgs/development/tools/lightningcss/default.nix b/pkgs/development/tools/lightningcss/default.nix
+> @@ -1,31 +1,39 @@
+> [...]
+> +  cargoTestFlags = [
+> +    "--lib"
+> +  ];
+>  
+>    meta = with lib; {
+>      description = "Extremely fast CSS parser, transformer, and minifier written in Rust";
+>      homepage = "https://lightningcss.dev/";
+> +    chagnelog = "https://github.com/parcel-bundler/lightningcss/releases/tag/v${version}";
 
-removals of 2.6-2.9 in https://github.com/NixOS/nixpkgs/pull/204481 
-they should be uncontroversial
+Thanks for checking. Fixed.
