@@ -1,128 +1,152 @@
 From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] asusctl: init at 4.5.2
-Date: Sun, 04 Dec 2022 12:54:04 +0000
-Message-ID: <204472.patch.e6cd79839e87@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] nixos/asusctl: init
+Date: Sun, 04 Dec 2022 12:54:05 +0000
+Message-ID: <204472.patch.617acfbff357@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/e6cd79839e873354dede1f487c27bd55cb87b540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/617acfbff3571c69eabc836a3b4e98941ddbc880
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/system/asusctl/default.nix | 89 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/applications/system/asusctl/default.nix
+ nixos/modules/module-list.nix             |   1 +
+ nixos/modules/services/hardware/asusd.nix | 114 ++++++++++++++++++++++
+ 2 files changed, 115 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/asusd.nix
 
-diff --git a/pkgs/applications/system/asusctl/default.nix b/pkgs/applications/system/asusctl/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 765a532407f7..f691d74bfd22 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -450,6 +450,7 @@
+   ./services/hardware/acpid.nix
+   ./services/hardware/actkbd.nix
+   ./services/hardware/argonone.nix
++  ./services/hardware/asusd.nix
+   ./services/hardware/auto-cpufreq.nix
+   ./services/hardware/bluetooth.nix
+   ./services/hardware/bolt.nix
+diff --git a/nixos/modules/services/hardware/asusd.nix b/nixos/modules/services/hardware/asusd.nix
 new file mode 100644
-index 000000000000..8c6330e69fbf
+index 000000000000..f0751c440251
 --- /dev/null
-+++ b/pkgs/applications/system/asusctl/default.nix
-@@ -0,0 +1,89 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitLab
-+, e2fsprogs
-+, systemd
-+, coreutils
-+, pkg-config
-+, cmake
-+, fontconfig
-+, gtk3
-+, libappindicator
-+}:
++++ b/nixos/modules/services/hardware/asusd.nix
+@@ -0,0 +1,114 @@
++{ config, lib, pkgs, ... }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "asusctl";
-+  version = "4.5.2";
++let
++  cfg = config.services.asusd;
++  json = pkgs.formats.json { };
++  toml = pkgs.formats.toml { };
++in
++{
++  options = {
++    services.asusd = {
++      enable = lib.mkEnableOption (lib.mdDoc "the asusd service for ASUS ROG laptops");
 +
-+  src = fetchFromGitLab {
-+    owner = "asus-linux";
-+    repo = "asusctl";
-+    rev = version;
-+    hash = "sha256-hrmH4DDNzc7iMa5YJUQEb3Ng4QekPG+CoGWoHtv9e58=";
++      enableUserService = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Activate the asusd-user service.
++        '';
++      };
++
++      animeConfig = lib.mkOption {
++        type = json.type;
++        default = { };
++        description = lib.mdDoc ''
++          The content of /etc/asusd/anime.conf.
++          See https://asus-linux.org/asusctl/#anime-control.
++        '';
++      };
++
++      asusdConfig = lib.mkOption {
++        type = json.type;
++        default = { };
++        description = lib.mdDoc ''
++          The content of /etc/asusd/asusd.conf.
++          See https://asus-linux.org/asusctl/.
++        '';
++      };
++
++      auraConfig = lib.mkOption {
++        type = json.type;
++        default = { };
++        description = lib.mdDoc ''
++          The content of /etc/asusd/aura.conf.
++          See https://asus-linux.org/asusctl/#led-keyboard-control.
++        '';
++      };
++
++      profileConfig = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
++        default = "";
++        description = lib.mdDoc ''
++          The content of /etc/asusd/profile.conf.
++          See https://asus-linux.org/asusctl/#profiles.
++        '';
++      };
++
++      ledModesConfig = lib.mkOption {
++        type = lib.types.nullOr toml.type;
++        default = null;
++        description = lib.mdDoc ''
++          The content of /etc/asusd/asusd-ledmodes.toml. Leave `null` to use default settings.
++          See https://asus-linux.org/asusctl/#led-keyboard-control.
++        '';
++      };
++
++      userLedModesConfig = lib.mkOption {
++        type = lib.types.nullOr toml.type;
++        default = null;
++        description = lib.mdDoc ''
++          The content of /etc/asusd/asusd-user-ledmodes.toml.
++          See https://asus-linux.org/asusctl/#led-keyboard-control.
++        '';
++      };
++    };
 +  };
 +
-+  cargoSha256 = "sha256-7JOy5mKkP021+tx8a579WvmqQewEkjFgcwD/f7gzDt8=";
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.asusctl ];
 +
-+  postPatch = ''
-+    files="
-+      daemon/src/config.rs
-+      daemon/src/ctrl_anime/config.rs
-+      daemon-user/src/daemon.rs
-+      daemon-user/src/ctrl_anime.rs
-+      daemon-user/src/user_config.rs
-+      rog-control-center/src/main.rs
-+    "
-+    for file in $files; do
-+      substituteInPlace $file --replace /usr/share $out/share
-+    done
++    environment.etc =
++      let
++        maybeConfig = name: cfg: lib.mkIf (cfg != { }) {
++          source = json.generate name cfg;
++          mode = "0644";
++        };
++      in
++      {
++        "asusd/anime.conf" = maybeConfig "anime.conf" cfg.animeConfig;
++        "asusd/asusd.conf" = maybeConfig "asusd.conf" cfg.asusdConfig;
++        "asusd/aura.conf" = maybeConfig "aura.conf" cfg.auraConfig;
++        "asusd/profile.conf" = lib.mkIf (cfg.profileConfig != null) {
++          source = pkgs.writeText "profile.conf" cfg.profileConfig;
++          mode = "0644";
++        };
++        "asusd/asusd-ledmodes.toml" = {
++          source =
++            if cfg.ledModesConfig == null
++            then "${pkgs.asusctl}/share/asusd/data/asusd-ledmodes.toml"
++            else toml.generate "asusd-ledmodes.toml" cfg.ledModesConfig;
++          mode = "0644";
++        };
++      };
 +
-+    substituteInPlace daemon/src/ctrl_platform.rs --replace /usr/bin/chattr ${e2fsprogs}/bin/chattr
++    services.dbus.enable = true;
++    systemd.packages = [ pkgs.asusctl ];
++    services.dbus.packages = [ pkgs.asusctl ];
++    services.udev.packages = [ pkgs.asusctl ];
++    services.supergfxd.enable = true;
 +
-+    substituteInPlace data/asusd.rules --replace systemctl ${systemd}/bin/systemctl
-+    substituteInPlace data/asusd.service \
-+      --replace /usr/bin/asusd $out/bin/asusd \
-+      --replace /bin/sleep ${coreutils}/bin/sleep
-+    substituteInPlace data/asusd-user.service \
-+      --replace /usr/bin/asusd-user $out/bin/asusd-user \
-+      --replace /usr/bin/sleep ${coreutils}/bin/sleep
-+  '';
-+
-+  nativeBuildInputs = [ pkg-config cmake ];
-+
-+  buildInputs = [ systemd fontconfig gtk3 ];
-+
-+  # upstream has minimal tests, so don't rebuild twice
-+  doCheck = false;
-+
-+  postInstall = ''
-+    install -Dm444 -t $out/share/dbus-1/system.d/ data/asusd.conf
-+    install -Dm444 -t $out/share/rog-gui/layouts/ rog-aura/data/layouts/*
-+
-+    install -Dm444 -t $out/share/applications/ rog-control-center/data/rog-control-center.desktop
-+    install -Dm444 -t $out/share/icons/hicolor/512x512/apps/ rog-control-center/data/rog-control-center.png data/icons/asus_notif_*
-+    install -Dm444 -t $out/share/icons/hicolor/scalable/status/ data/icons/scalable/*
-+
-+    install -Dm444 -t $out/share/asusd/anime/asus/rog/ rog-anime/data/anime/asus/rog/Sunset.gif
-+    install -Dm444 -t $out/share/asusd/anime/asus/gaming/ rog-anime/data/anime/asus/gaming/Controller.gif
-+    install -Dm444 -t $out/share/asusd/anime/custom/ rog-anime/data/anime/custom/*
-+
-+    install -Dm444 -t $out/share/asusd/data/ data/asusd-ledmodes.toml
-+
-+    install -Dm444 data/asusd.rules $out/lib/udev/rules.d/99-asusd.rules
-+    install -Dm444 -t $out/share/dbus-1/system.d/ data/asusd.conf
-+    install -Dm444 -t $out/lib/systemd/system/ data/asusd.service
-+    install -Dm444 -t $out/lib/systemd/user/ data/asusd-user.service
-+  '';
-+
-+  postFixup = ''
-+    patchelf --add-rpath "${libappindicator}/lib" "$out/bin/rog-control-center"
-+  '';
-+
-+  meta = with lib; {
-+    description = "A control daemon, CLI tools, and a collection of crates for interacting with ASUS ROG laptops";
-+    homepage = "https://gitlab.com/asus-linux/asusctl";
-+    license = licenses.mpl20;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ k900 aacebedo ];
++    systemd.user.services.asusd-user.enable = cfg.enableUserService;
 +  };
++
++  meta.maintainers = pkgs.asusctl.meta.maintainers;
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 706d99e74a55..1b30b5a643af 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2766,6 +2766,8 @@ with pkgs;
-     autoreconfHook = buildPackages.autoreconfHook269;
-   };
- 
-+  asusctl = callPackage ../applications/system/asusctl { };
-+
-   autorevision = callPackage ../tools/misc/autorevision { };
- 
-   automirror = callPackage ../tools/misc/automirror { };
