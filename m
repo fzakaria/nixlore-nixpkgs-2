@@ -1,32 +1,30 @@
-From: "Madoura" <madouura@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Revert "rocm-llvm: enable clang-tools-extra for clang-tidy"
-Date: Sun, 04 Dec 2022 00:48:02 +0000
-Message-ID: <204378.patch.75d7299df143@nixpkgs.nixlore.dev>
-In-Reply-To: <204378@nixpkgs.nixlore.dev>
-References: <204378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: use sri hash syntax
+Date: Sun, 04 Dec 2022 00:50:12 +0000
+Message-ID: <204343.rc1038890400@nixpkgs.nixlore.dev>
+In-Reply-To: <204343.rc1038889919@nixpkgs.nixlore.dev>
+References: <204343@nixpkgs.nixlore.dev> <204343.rc1038889919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204378/commits/75d7299df1438a2f96fa6f47ef454a2cb41e6be3
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204343#discussion_r1038890400
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c998cad49d07e8686a805a088a679ab15e0b0551.
----
- pkgs/development/compilers/llvm/rocm/llvm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/doc/builders/images/appimagetools.section.md b/doc/builders/images/appimagetools.section.md
+> @@ -35,7 +35,7 @@ appimageTools.wrapType2 { # or wrapType1
+>    name = "patchwork";
+>    src = fetchurl {
+>      url = "https://github.com/ssbc/patchwork/releases/download/v3.11.4/Patchwork-3.11.4-linux-x86_64.AppImage";
+> -    sha256 = "1blsprpkvm0ws9b96gb36f0rbf8f5jgmw4x6dsb1kswr4ysf591s";
+> +    hash = "sha256-1blsprpkvm0ws9b96gb36f0rbf8f5jgmw4x6dsb1kswr4ysf591s=";
 
-diff --git a/pkgs/development/compilers/llvm/rocm/llvm.nix b/pkgs/development/compilers/llvm/rocm/llvm.nix
-index 143c9516d5ad..b148b936ca56 100644
---- a/pkgs/development/compilers/llvm/rocm/llvm.nix
-+++ b/pkgs/development/compilers/llvm/rocm/llvm.nix
-@@ -41,7 +41,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
-     "-DLLVM_INSTALL_UTILS=ON" # Needed by rustc
-     "-DLLVM_TARGETS_TO_BUILD=AMDGPU;${llvmNativeTarget}"
--    "-DLLVM_ENABLE_PROJECTS=clang;lld;compiler-rt;clang-tools-extra"
-+    "-DLLVM_ENABLE_PROJECTS=clang;lld;compiler-rt"
-   ]
-   ++ lib.optionals enableManpages [
-     "-DLLVM_BINUTILS_INCDIR=${libbfd.dev}/include"
+You could do this
+
+```
+$ nix hash to-sri --type sha256 1blsprpkvm0ws9b96gb36f0rbf8f5jgmw4x6dsb1kswr4ysf591s
+sha256-OqTitCeZ6xmWbqYTXp8sDrmVgTNjPZNW0hzUPW++mq4=
+```
+
+Although I suspect these hashes to be bogus anyway. However, one may reasonably expect an SRI hash to contain such things as upper case letters. A lack of those may again confuse people.
