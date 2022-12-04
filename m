@@ -1,27 +1,20 @@
-From: "shunueda" <shunueda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cups-brother-mfcl2800dw, dwarfs, proton-pass: enable strictDeps and structuredAttrs
-Date: Sun, 13 Dec 2026 05:53:55 +0000
-Message-ID: <601565.rc4902678947@nixpkgs.nixlore.dev>
-In-Reply-To: <601565.rc4901115251@nixpkgs.nixlore.dev>
-References: <601565@nixpkgs.nixlore.dev> <601565.rc4901115251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] librewolf: 107.0-1 -> 107.0.1-2
+Date: Sun, 04 Dec 2022 23:42:21 +0000
+Message-ID: <204556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601565#discussion_r4902678947
-X-GitHub-Login: shunueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204556
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-pass/darwin.nix b/pkgs/by-name/pr/proton-pass/darwin.nix
-> @@ -17,8 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    src = passthru.sources.${stdenv.hostPlatform.system};
->  
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +
->    nativeBuildInputs = [ undmg ];
->  
-> +  buildInputs = [ bashNonInteractive ]; # Shebang of uninstall.sh
+Bot-based backport to `release-22.11`, triggered by a label in #204532.
 
-TIL. Sgtm, thank you!
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204556
+base-commit: e169cf5b3b1e6cc4a25ff15087c2621605f83409
