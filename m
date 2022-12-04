@@ -1,19 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.django_classytags: 3.0.1 -> 4.0.0
-Date: Sun, 04 Dec 2022 12:51:18 +0000
-Message-ID: <204394.r1203649126@nixpkgs.nixlore.dev>
-In-Reply-To: <204394@nixpkgs.nixlore.dev>
-References: <204394@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/62] staging-next-22.11 - iteration 1 - 2022-12-04
+Date: Sun, 04 Dec 2022 12:52:12 +0000
+Message-ID: <204471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204394#pullrequestreview-1203649126
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-22.11/unstable#tabs-constituents
+- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-22.11
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-22.11 PR: _none_ this time
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204471
+base-commit: e8ec26f41fd94805d8fbf2552d8e7a449612c08e
