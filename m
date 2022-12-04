@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2-gnutls: 0.10.0 -> 0.11.0
-Date: Sun, 04 Dec 2022 10:01:29 +0000
-Message-ID: <203208.merged.1670148089@nixpkgs.nixlore.dev>
-In-Reply-To: <203208@nixpkgs.nixlore.dev>
-References: <203208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aesmd: allow to customize quote provider library, init sgx-azure-dcap-client at 1.11.2
+Date: Sun, 04 Dec 2022 11:01:17 +0000
+Message-ID: <203449.rc1038949854@nixpkgs.nixlore.dev>
+In-Reply-To: <203449.patch.4e937f0d6b8f@nixpkgs.nixlore.dev>
+References: <203449@nixpkgs.nixlore.dev> <203449.patch.4e937f0d6b8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203208
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203449#discussion_r1038949854
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d653d402b3764c7f69788d57156ebc598fa819a.
+> diff --git a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    mkdir -p src/Linux/ext/intel
+> +    find -L '${headers}' -type f -exec ln -s {} src/Linux/ext/intel \;
+> +
+> +    substitute src/Linux/Makefile{.in,} \
+> +      --replace '##CURLINC##' '${curl.dev}/include/curl/' \
+> +      --replace '-Wall' '-Wall -Wno-deprecated-declarations' \
+
+This is usually more robust since it does not require patching:
+
+```
+NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
+```
