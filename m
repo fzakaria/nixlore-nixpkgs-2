@@ -1,28 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_rocm-related:_5.3.3_=E2=86=92_5.4.0?=
-Date: Sun, 04 Dec 2022 11:16:21 +0000
-Message-ID: <204378.rc1038951802@nixpkgs.nixlore.dev>
-In-Reply-To: <204378.patch.9b98f8433af2@nixpkgs.nixlore.dev>
-References: <204378@nixpkgs.nixlore.dev> <204378.patch.9b98f8433af2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mesa 22.3.1
+Date: Sun, 04 Dec 2022 11:16:26 +0000
+Message-ID: <204125.c1336384046@nixpkgs.nixlore.dev>
+In-Reply-To: <204125@nixpkgs.nixlore.dev>
+References: <204125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204378#discussion_r1038951802
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#issuecomment-1336384046
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
-> @@ -172,6 +169,14 @@ stdenv.mkDerivation (finalAttrs: {
->      #!/usr/bin/env nix-shell
->      #!nix-shell -i bash -p curl jq common-updater-scripts nix-prefetch-github
->      version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCm-Developer-Tools/HIP/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
-> +
-> +    IFS='.'
-> +    read -a version_arr <<< "$version"
-
-My bash is a bit rusty but doesn't
-```suggestion
-    IFS='.' read -a version_arr <<< "$version"
-```
-also work?
+We probably also have to add this patch for an upstream regression: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/20145
