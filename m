@@ -1,65 +1,73 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python2Packages.qpid-python: remove
-Date: Sun, 04 Dec 2022 04:09:50 +0000
-Message-ID: <204400.patch.2eb15da44871@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python2Packages.mutagen: remove
+Date: Sun, 04 Dec 2022 04:09:51 +0000
+Message-ID: <204400.patch.c99c95f79540@nixpkgs.nixlore.dev>
 In-Reply-To: <204400@nixpkgs.nixlore.dev>
 References: <204400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204400/commits/2eb15da44871f226a8ce0392aec9121db0bde34b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204400/commits/c99c95f795407fa3b26b29b163d06b12994572de
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/qpid-python/default.nix   | 26 -------------------
+ .../python2-modules/mutagen/default.nix       | 34 -------------------
  pkgs/top-level/python2-packages.nix           |  2 --
- 2 files changed, 28 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/qpid-python/default.nix
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/mutagen/default.nix
 
-diff --git a/pkgs/development/python2-modules/qpid-python/default.nix b/pkgs/development/python2-modules/qpid-python/default.nix
+diff --git a/pkgs/development/python2-modules/mutagen/default.nix b/pkgs/development/python2-modules/mutagen/default.nix
 deleted file mode 100644
-index e22b3215e81f..000000000000
---- a/pkgs/development/python2-modules/qpid-python/default.nix
+index 7f2e9f452b4d..000000000000
+--- a/pkgs/development/python2-modules/mutagen/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
+@@ -1,34 +0,0 @@
 -{ lib
 -, buildPythonPackage
--, fetchurl
--, isPy3k
+-, fetchPypi
+-, hypothesis
+-, pycodestyle
+-, pyflakes
+-, pytest
+-, setuptools
+-, pkgs
 -}:
 -
 -buildPythonPackage rec {
--  pname = "qpid-python";
--  version = "0.32";
--  disabled = isPy3k;
+-  pname = "mutagen";
+-  version = "1.43.1";
 -
--  src = fetchurl {
--    url = "http://www.us.apache.org/dist/qpid/${version}/${pname}-${version}.tar.gz";
--    sha256 = "09hdfjgk8z4s3dr8ym2r6xn97j1f9mkb2743pr6zd0bnj01vhsv4";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "d873baeb7815311d3420aab0a1d83f050f628228cbc2d6045a14a16460411bc9";
 -  };
 -
--  # needs a broker running and then ./qpid-python-test
--  doCheck = false;
+-  propagatedBuildInputs = [ setuptools ];
+-  checkInputs = [
+-    pkgs.faad2 pkgs.flac pkgs.vorbis-tools pkgs.liboggz
+-    pkgs.glibcLocales pycodestyle pyflakes pytest hypothesis
+-  ];
+-  LC_ALL = "en_US.UTF-8";
 -
 -  meta = with lib; {
--    homepage = "https://qpid.apache.org/";
--    description = "Python client implementation and AMQP conformance tests for Apache Qpid";
--    license = licenses.asl20;
+-    description = "Python multimedia tagging library";
+-    homepage = "https://mutagen.readthedocs.io";
+-    license = licenses.lgpl2Plus;
+-    platforms = platforms.all;
 -  };
--
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 773f8d860f0a..5c7aab88165e 100644
+index 5c7aab88165e..c1ca9707f061 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -115,8 +115,6 @@ with self; with super; {
+@@ -59,8 +59,6 @@ with self; with super; {
  
-   pyyaml = callPackage ../development/python2-modules/pyyaml { };
+   more-itertools = callPackage ../development/python2-modules/more-itertools { };
  
--  qpid-python = callPackage ../development/python2-modules/qpid-python { };
+-  mutagen = callPackage ../development/python2-modules/mutagen { };
 -
-   recoll = disabled super.recoll;
+   numpy = callPackage ../development/python2-modules/numpy { };
  
-   rivet = disabled super.rivet;
+   packaging = callPackage ../development/python2-modules/packaging { };
