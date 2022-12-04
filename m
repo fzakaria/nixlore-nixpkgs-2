@@ -1,16 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] immudb: 1.4.0 -> 1.4.1
-Date: Sun, 04 Dec 2022 13:49:04 +0000
-Message-ID: <204479.c1336416502@nixpkgs.nixlore.dev>
-In-Reply-To: <204479@nixpkgs.nixlore.dev>
-References: <204479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersion.nix_2_3: Remove
+Date: Sun, 04 Dec 2022 13:51:19 +0000
+Message-ID: <204371.c1336417036@nixpkgs.nixlore.dev>
+In-Reply-To: <204371@nixpkgs.nixlore.dev>
+References: <204371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204479#issuecomment-1336416502
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204371#issuecomment-1336417036
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2022-39199
-https://nvd.nist.gov/vuln/detail/CVE-2022-36111
+> > What about the remaining packages in `nixVersions` (2.6 to 2.10)?
+> 
+> 2.6 is there quite newly: PR #200357
+
+removals of 2.6-2.9 in https://github.com/NixOS/nixpkgs/pull/204481 
+they should be uncontroversial
