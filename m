@@ -1,45 +1,89 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixVersion.nix_2_3: Remove
-Date: Sun, 04 Dec 2022 00:07:30 +0000
-Message-ID: <204371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.nixpkgs: drop
+Date: Sun, 04 Dec 2022 00:07:31 +0000
+Message-ID: <204371.patch.37c9c9a93fc7@nixpkgs.nixlore.dev>
+In-Reply-To: <204371@nixpkgs.nixlore.dev>
+References: <204371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204371/commits/37c9c9a93fc7c7acfb927ebc5b9fb40c89b19aff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix 2.3 is the last version not using libarchive for decompression and
-therefore prevents us from migrating the compression algorithm used for
-the binary cache.
+This package depends on pythonix, which has been archived upstream.
 
-This resulted from interest in using zstd compression on hydra.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The pythonix package depends on nix<2.4 and since nix 2.3 is going to be
+removed it cannot be supported anymore.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204371
-base-commit: cb44be3b012215051430b812592574fa23f72643
+ .../python-modules/nixpkgs/default.nix        | 33 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 35 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/nixpkgs/default.nix
+
+diff --git a/pkgs/development/python-modules/nixpkgs/default.nix b/pkgs/development/python-modules/nixpkgs/default.nix
+deleted file mode 100644
+index acebe5d758f7..000000000000
+--- a/pkgs/development/python-modules/nixpkgs/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, pbr
+-, pythonix
+-, pythonAtLeast
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "nixpkgs";
+-  version = "0.2.4";
+-  disabled = ! pythonAtLeast "3.5";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0dlvq4bpamhlva86042wlc0xxfsxlpdgm2adfb1c6y3vjgbm0nvd";
+-  };
+-
+-  buildInputs = [ pbr ];
+-  propagatedBuildInputs = [ pythonix ];
+-
+-  # does not have any tests
+-  doCheck = false;
+-  pythonImportsCheck = [ "nixpkgs" ];
+-
+-  meta = with lib; {
+-    description = "Allows to `from nixpkgs import` stuff in interactive Python sessions";
+-    homepage = "https://github.com/t184256/nixpkgs-python-importer";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ t184256 ];
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 6c529b52e1ac..b7b109c3954f 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -237,6 +237,7 @@ mapAliases ({
+   net2grid = gridnet; # add 2022-04-22
+   nghttp2 = throw "in 1.52.0 removed deprecated python bindings."; # added 2023-06-08
+   ninja-python = ninja; # add 2022-08-03
++  nixpkgs = throw "nixpkgs has been removed, because it was relying on pythonix, which is incompatible with nix>2.3 and has been removed."; # added 2023-10-17
+   nose-cover3 = throw "nose-cover3 has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-02-16
+   nose_progressive = throw "nose_progressive has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; #added 2023-02-21
+   notifymuch = throw "notifymuch has been promoted to a top-level attribute"; # added 2022-10-02
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dfd31b4e57dd..d03d779c5313 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8063,8 +8063,6 @@ self: super: with self; {
+     inherit (pkgs) nix;
+   };
+ 
+-  nixpkgs = callPackage ../development/python-modules/nixpkgs { };
+-
+   nixpkgs-pytools = callPackage ../development/python-modules/nixpkgs-pytools { };
+ 
+   nix-prefetch-github = callPackage ../development/python-modules/nix-prefetch-github { };
