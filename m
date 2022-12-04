@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rigsofrods: 0.4.7.0 -> 2021.04
-Date: Tue, 08 Nov 2022 00:20:27 +0000
-Message-ID: <131564.closed.1667866827@nixpkgs.nixlore.dev>
-In-Reply-To: <131564@nixpkgs.nixlore.dev>
-References: <131564@nixpkgs.nixlore.dev>
+Subject: Re: Asusctl
+Date: Sun, 04 Dec 2022 07:56:19 +0000
+Message-ID: <131811.closed.1670140579@nixpkgs.nixlore.dev>
+In-Reply-To: <131811@nixpkgs.nixlore.dev>
+References: <131811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131564
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131811
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
