@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tcb: init at 1.2
-Date: Sun, 04 Dec 2022 15:59:39 +0000
-Message-ID: <203916.r1203674400@nixpkgs.nixlore.dev>
-In-Reply-To: <203916@nixpkgs.nixlore.dev>
-References: <203916@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2022 16:00:15 +0000
+Message-ID: <203916.rc1038993123@nixpkgs.nixlore.dev>
+In-Reply-To: <203916.rc1038979300@nixpkgs.nixlore.dev>
+References: <203916@nixpkgs.nixlore.dev> <203916.rc1038979300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203916#pullrequestreview-1203674400
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203916#discussion_r1038993123
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/security/tcb/fix-makefiles.patch b/pkgs/tools/security/tcb/fix-makefiles.patch
+> @@ -0,0 +1,54 @@
+> +diff --git a/Make.defs b/Make.defs
+
+These changes have more to do with NixOS compatibility. There is no way to check on other systems right now.
