@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "higebu" <higebu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.yolink-api: 0.1.0 -> 0.1.5
-Date: Sun, 04 Dec 2022 11:48:38 +0000
-Message-ID: <204454.c1336391757@nixpkgs.nixlore.dev>
-In-Reply-To: <204454@nixpkgs.nixlore.dev>
-References: <204454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgp: 3.8.0 -> 3.9.0
+Date: Sun, 04 Dec 2022 11:49:57 +0000
+Message-ID: <204398.r1203641202@nixpkgs.nixlore.dev>
+In-Reply-To: <204398@nixpkgs.nixlore.dev>
+References: <204398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204454#issuecomment-1336391757
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204398#pullrequestreview-1203641202
+X-GitHub-Login: higebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 204454` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- home-assistant-component-tests.yolink
-- python310Packages.yolink-api
-- python39Packages.yolink-api
+Reviewed-by: higebu <higebu@users.noreply.github.com>
