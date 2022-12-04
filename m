@@ -1,48 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.yamlloader: disable on unsupported Python releases
-Date: Sun, 04 Dec 2022 13:22:18 +0000
-Message-ID: <204477.patch.53dfcae8a12e@nixpkgs.nixlore.dev>
-In-Reply-To: <204477@nixpkgs.nixlore.dev>
-References: <204477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metal-cli: 0.11.0 -> 0.12.0
+Date: Sun, 04 Dec 2022 13:23:20 +0000
+Message-ID: <204421.rc1038970077@nixpkgs.nixlore.dev>
+In-Reply-To: <204421.patch.517ce3aba91e@nixpkgs.nixlore.dev>
+References: <204421@nixpkgs.nixlore.dev> <204421.patch.517ce3aba91e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204477/commits/53dfcae8a12e2f81fdb788d425aa740272534e3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204421#discussion_r1038970077
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/yamlloader/default.nix          | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
+> @@ -1,24 +1,31 @@
+> [...]
+> +  version = "0.12.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "equinix";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-tbnG/MF83cAnsG2LOqdQSGF2XT+UWSzIpxVbkolzEQQ=";
+> +    has = "sha256-oPMojw6CGncBJ8PZOTrzvQu2gRs1cw1Jwi38eOZggI8=";
 
-diff --git a/pkgs/development/python-modules/yamlloader/default.nix b/pkgs/development/python-modules/yamlloader/default.nix
-index 01abcb16228f..5dd4b4d8a1dc 100644
---- a/pkgs/development/python-modules/yamlloader/default.nix
-+++ b/pkgs/development/python-modules/yamlloader/default.nix
-@@ -1,14 +1,22 @@
--{ lib, buildPythonPackage, fetchPypi
--, pytest, pyyaml, hypothesis
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytest
-+, pyyaml
-+, hypothesis
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "yamlloader";
-   version = "1.2.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-NWaf17n4xrONuGGlFwFULEJnK0boq2MlNIaoy4N3toc=";
-+    hash = "sha256-NWaf17n4xrONuGGlFwFULEJnK0boq2MlNIaoy4N3toc=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+    hash = "sha256-oPMojw6CGncBJ8PZOTrzvQu2gRs1cw1Jwi38eOZggI8=";
+```
