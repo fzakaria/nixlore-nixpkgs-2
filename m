@@ -1,34 +1,20 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: BIND "dnssec-policy default" is a footgun with default NixOS settings
-Date: Sun, 04 Dec 2022 02:12:36 +0000
-Message-ID: <204391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] capnproto: 0.10.2 -> 0.10.3
+Date: Sun, 04 Dec 2022 02:17:19 +0000
+Message-ID: <204392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204391
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204392
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-"dnssec-policy default" causes BIND to store the DNSSEC private key in ``config.bind.directory``, which is by default on the non-persistent tmpfs ``/run`` filesystem.
+Bot-based backport to `release-22.11`, triggered by a label in #204059.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install BIND with the default options and set up DNSSEC with "dnssec-policy default"
-2. Reboot the server
-
-BIND cannot find the DNSSEC private key anymore, generates a new one, increments the serial number and triggers a XFER.
-
-Your DNS is now hosed until you upload new DS to the registrar and they propagate them. According to Murphy's law, the problem usually triggers during registrar maintainance.
-
-### Expected behavior
-One of these:
-1. A strong warning in the documentation that ``config.bind.directory`` must be changed to a persistent location if you use DNSSEC (and possibly other features - I am not that familiar with BIND).
-2. ``config.bind.directory`` pointing to a persistent location by default.
-3. A Nix option to enable DNSSEC which automatically changes ``config.bind.directory`` to a persistent location.
-
-@globin
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/204391
+GitHub: https://github.com/NixOS/nixpkgs/pull/204392
+base-commit: 4a8306947aa965121c7c38221d6f73e438a5d55e
