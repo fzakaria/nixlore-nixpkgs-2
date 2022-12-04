@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] time-decode: 4.1.2 -> 4.2.0
-Date: Sun, 04 Dec 2022 13:27:28 +0000
-Message-ID: <204102.merged.1670160448@nixpkgs.nixlore.dev>
-In-Reply-To: <204102@nixpkgs.nixlore.dev>
-References: <204102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightningcss: 1.17.0 -> 1.17.1
+Date: Sun, 04 Dec 2022 13:27:44 +0000
+Message-ID: <204416.c1336411895@nixpkgs.nixlore.dev>
+In-Reply-To: <204416@nixpkgs.nixlore.dev>
+References: <204416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204102
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204416#issuecomment-1336411895
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7da6bf1de8196d3dabb7f52e2fa029ce480ceba4.
+```sh-session
+$ curl 'https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/204416.patch' | git apply -v
+$ nix-build -A lightningcss
+$ result/bin/lightningcss --version | cut -d ' ' -f2
+1.0.0-alpha.38
+```
+
+This built fine
