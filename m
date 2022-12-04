@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/7]_rocm-related:_5.3.3_=E2=86=92_5.4.0?=
-Date: Sun, 04 Dec 2022 09:33:56 +0000
-Message-ID: <204378.rc1038937817@nixpkgs.nixlore.dev>
-In-Reply-To: <204378.patch.9b98f8433af2@nixpkgs.nixlore.dev>
-References: <204378@nixpkgs.nixlore.dev> <204378.patch.9b98f8433af2@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2022 09:36:07 +0000
+Message-ID: <204378.r1203624828@nixpkgs.nixlore.dev>
+In-Reply-To: <204378@nixpkgs.nixlore.dev>
+References: <204378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204378#discussion_r1038937817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204378#pullrequestreview-1203624828
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
-> @@ -172,6 +169,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCm-Developer-Tools/HIP/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
-> +
-> +    IFS='.'
-> +    read -a version_arr <<< "$version"
-> +
-> +    if [ "''${#version_arr[*]}" == 2 ]; then
-> +      version="''${version}.0"
-> +    fi
-
-We probably want to restore IFS for the rest of the script
+We should do a generic updater for rocm instead of copying the changes to all packages.
