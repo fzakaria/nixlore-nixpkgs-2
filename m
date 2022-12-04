@@ -1,26 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodePackages."@ansible/ansible-language-server": drop
-Date: Sun, 04 Dec 2022 19:49:33 +0000
-Message-ID: <204524.patch.3a5e1d626cea@nixpkgs.nixlore.dev>
-In-Reply-To: <204524@nixpkgs.nixlore.dev>
-References: <204524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-22.11] storcli: 7.2106.00 -> 7.2309.00, perccli: 7.1910.00 -> 7.2110.00
+Date: Sun, 04 Dec 2022 19:50:33 +0000
+Message-ID: <204511.r1203699778@nixpkgs.nixlore.dev>
+In-Reply-To: <204511@nixpkgs.nixlore.dev>
+References: <204511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204524/commits/3a5e1d626cea9459a8e4ce65ef1ba77bbeef61e9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204511#pullrequestreview-1203699778
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in favor of `ansible-language-server` built using buildNpmPackage.
----
- .../node-packages/node-packages.json          |     1 -
- .../node-packages/node-packages.nix           | 14666 ++++++++--------
- 2 files changed, 6901 insertions(+), 7766 deletions(-)
+Approved.
 
-[nixlore: this patch is 1294844 bytes, so its hunks are left out. The file headers below are complete.]
+Packages are identical to those in `master` (same /nix/store path). Running `{storcli,percli} show` as in the original PR produces the same result.
 
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3a5e1d626cea9459a8e4ce65ef1ba77bbeef61e9.patch
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
