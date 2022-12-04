@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmap-formatter: 2.0.2 -> 2.0.4
-Date: Sun, 04 Dec 2022 11:58:23 +0000
-Message-ID: <204459.merged.1670155103@nixpkgs.nixlore.dev>
-In-Reply-To: <204459@nixpkgs.nixlore.dev>
-References: <204459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oh-my-posh: 12.22.0 -> 12.25.0
+Date: Sun, 04 Dec 2022 11:59:15 +0000
+Message-ID: <204466.rc1038957941@nixpkgs.nixlore.dev>
+In-Reply-To: <204466.patch.19759744324a@nixpkgs.nixlore.dev>
+References: <204466@nixpkgs.nixlore.dev> <204466.patch.19759744324a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204459
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204466#discussion_r1038957941
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf4acff90836484c727bccfd04e1779bc53c6253.
+> diff --git a/pkgs/development/tools/oh-my-posh/default.nix b/pkgs/development/tools/oh-my-posh/default.nix
+> @@ -1,25 +1,39 @@
+> [...]
+> +  version = "12.25.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "jandedobbeleer";
+>      repo = pname;
+> -    rev = "v${version}";
+> -    hash = "sha256-UIoMJjZrU9aDGnDx5K2SJO6lBgivMqGUDbtTfF3WfNE=";
+> +    rev = "refs/tags/v${version}";
+
+why are we hardcoding `refs/tags/`?
