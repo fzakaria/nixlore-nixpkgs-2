@@ -1,19 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 7.8.3 -> 7.9.0
-Date: Sat, 03 Dec 2022 23:59:32 +0000
-Message-ID: <204237.r1203585150@nixpkgs.nixlore.dev>
-In-Reply-To: <204237@nixpkgs.nixlore.dev>
-References: <204237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.rapidfuzz: 2.13.2 -> 2.13.3 and fix darwin build
+Date: Sun, 04 Dec 2022 00:02:08 +0000
+Message-ID: <204153.c1336281854@nixpkgs.nixlore.dev>
+In-Reply-To: <204153@nixpkgs.nixlore.dev>
+References: <204153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204237#pullrequestreview-1203585150
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204153#issuecomment-1336281854
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Trying again to see if the segmentation fault in the x86_64-darwin build is reproducible. It was not locally on a GitHub runner.
 
-Builds & runs, macos 10.15, nixos x86_64 & aarch64-linux
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+@ofborg build python310Packages.levenshtein
