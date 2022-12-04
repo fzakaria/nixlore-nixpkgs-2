@@ -1,17 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] dolibarr: 16.0.1 -> 16.0.3
-Date: Sun, 04 Dec 2022 23:00:16 +0000
-Message-ID: <204478.c1336540504@nixpkgs.nixlore.dev>
-In-Reply-To: <204478@nixpkgs.nixlore.dev>
-References: <204478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-full: rename from vim_configurable
+Date: Sun, 04 Dec 2022 23:00:59 +0000
+Message-ID: <204438.rc1039045388@nixpkgs.nixlore.dev>
+In-Reply-To: <204438.patch.4e5ebcc3ed1d@nixpkgs.nixlore.dev>
+References: <204438@nixpkgs.nixlore.dev> <204438.patch.4e5ebcc3ed1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204478#issuecomment-1336540504
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204438#discussion_r1039045388
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://gist.github.com/risicle/8629a975268dd3e82e15705f7ff2c86f
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+> @@ -128,6 +128,17 @@
+> [...]
+> +        <para>
+> +          <literal>vim_configurable</literal> has been renamed to
+> +          <literal>vim-full</literal> to avoid confusion:
+> +          <literal>vim-full</literal>’s build-time features are
+> +          configurable, but both <literal>vim</literal> and
+> +          <literal>vim-full</literal> are
+> +          <emphasis>customizable</emphasis> (in the sense of user
+> +          configuration).
 
-I guess that's a "too fast" processing thing, is it happening only on your machine, or do you see it on Hydra sometimes on x86?
+maybe append `i.e, .vimrc ` ?
