@@ -1,15 +1,23 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc: Make xss optional
-Date: Sun, 04 Dec 2022 14:53:58 +0000
-Message-ID: <203272.c1336431929@nixpkgs.nixlore.dev>
-In-Reply-To: <203272@nixpkgs.nixlore.dev>
-References: <203272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.spsdk: fix build by relaxing versions
+Date: Sun, 04 Dec 2022 15:42:35 +0000
+Message-ID: <203343.c1336443469@nixpkgs.nixlore.dev>
+In-Reply-To: <203343@nixpkgs.nixlore.dev>
+References: <203343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203272#issuecomment-1336431929
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203343#issuecomment-1336443469
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there currently any situation in which the idle detection actually works? Reading https://github.com/BOINC/boinc/issues/2256, it sounds like it can't work when boinc runs under its own user.
+Result of `nixpkgs-review pr 203343` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- pynitrokey
+- python310Packages.pyocd
+- python310Packages.spsdk
+- python39Packages.pyocd
+- python39Packages.spsdk
