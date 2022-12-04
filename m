@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastly: 4.4.0 -> 4.4.1
-Date: Sun, 04 Dec 2022 13:20:28 +0000
-Message-ID: <204393.merged.1670160028@nixpkgs.nixlore.dev>
-In-Reply-To: <204393@nixpkgs.nixlore.dev>
-References: <204393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Switch default openFirewall to false for NixOS services
+Date: Sun, 04 Dec 2022 13:21:21 +0000
+Message-ID: <204472.c1336410453@nixpkgs.nixlore.dev>
+In-Reply-To: <204472@nixpkgs.nixlore.dev>
+References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204393
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472#issuecomment-1336410453
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 692a67c07a26cd77cd720925409d0a33f92ea5bc.
+If you're going to do both approaches it might make sense to use `system.stateVersion` and set a `default` value for new versions of NixOS to avoid forcing new users to choose.
+
+Sounds good.
