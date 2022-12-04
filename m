@@ -1,15 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dxvk: 1.10.3 -> 2.0
-Date: Sun, 04 Dec 2022 04:42:18 +0000
-Message-ID: <200618.c1336320568@nixpkgs.nixlore.dev>
-In-Reply-To: <200618@nixpkgs.nixlore.dev>
-References: <200618@nixpkgs.nixlore.dev>
+Subject: Re: Discord Canary 0.0.143 fails to build with `withOpenASAR = true;`
+Date: Sun, 04 Dec 2022 04:46:44 +0000
+Message-ID: <200561.c1336320957@nixpkgs.nixlore.dev>
+In-Reply-To: <200561@nixpkgs.nixlore.dev>
+References: <200561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200618#issuecomment-1336320568
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200561#issuecomment-1336320957
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taking this out of draft now that 22.11 is out.
+> same, but with ordinary discord
+
+@dibusure 
+
+Ordinary Discord failing to build should probably its own separate issue.
