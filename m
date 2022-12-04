@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-update-script: add version regex support
-Date: Sun, 04 Dec 2022 17:32:16 +0000
-Message-ID: <202828.r1203685616@nixpkgs.nixlore.dev>
-In-Reply-To: <202828@nixpkgs.nixlore.dev>
-References: <202828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simp1e-cursors: init at 20221103.2
+Date: Sun, 04 Dec 2022 18:21:10 +0000
+Message-ID: <202620.rc1039011018@nixpkgs.nixlore.dev>
+In-Reply-To: <202620.patch.cff76b9e7cbd@nixpkgs.nixlore.dev>
+References: <202620@nixpkgs.nixlore.dev> <202620.patch.cff76b9e7cbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202828#pullrequestreview-1203685616
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202620#discussion_r1039011018
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changes lgtm, but there is a merge conflict and I'm not sure about the formatting/indentation
+> diff --git a/pkgs/data/icons/simp1e-cursors/default.nix b/pkgs/data/icons/simp1e-cursors/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  ];
+> +
+> +  buildPhase = ''
+> +    patchShebangs .
+> +    HOME=$TMP ./build.sh
+> +  '';
+> +
+> +  installPhase = ''
+
+Add `runHook preInstall` at the beginning, and `runHook postInstall` at the end.
