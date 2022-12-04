@@ -1,25 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: use sri hash syntax
-Date: Sun, 04 Dec 2022 00:42:32 +0000
-Message-ID: <204343.rc1038889919@nixpkgs.nixlore.dev>
-In-Reply-To: <204343.patch.bac379f30a6f@nixpkgs.nixlore.dev>
-References: <204343@nixpkgs.nixlore.dev> <204343.patch.bac379f30a6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.rapidfuzz: 2.13.2 -> 2.13.3 and fix darwin build
+Date: Sun, 04 Dec 2022 00:42:56 +0000
+Message-ID: <204153.c1336288688@nixpkgs.nixlore.dev>
+In-Reply-To: <204153@nixpkgs.nixlore.dev>
+References: <204153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204343#discussion_r1038889919
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204153#issuecomment-1336288688
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/appimagetools.section.md b/doc/builders/images/appimagetools.section.md
-> @@ -35,7 +35,7 @@ appimageTools.wrapType2 { # or wrapType1
->    name = "patchwork";
->    src = fetchurl {
->      url = "https://github.com/ssbc/patchwork/releases/download/v3.11.4/Patchwork-3.11.4-linux-x86_64.AppImage";
-> -    sha256 = "1blsprpkvm0ws9b96gb36f0rbf8f5jgmw4x6dsb1kswr4ysf591s";
-> +    hash = "sha256-1blsprpkvm0ws9b96gb36f0rbf8f5jgmw4x6dsb1kswr4ysf591s=";
-
-Shouldn't the sri hash be base64?
-
-(Here and elsewhere)
+Sounds good. I'll create a separate PR with the 3 commits that fix issues.
