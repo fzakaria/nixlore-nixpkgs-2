@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cplay-ng: init at 5.1.0
-Date: Sun, 04 Dec 2022 15:25:08 +0000
-Message-ID: <203911.rc1038988431@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2022 15:27:31 +0000
+Message-ID: <203911.rc1038988730@nixpkgs.nixlore.dev>
 In-Reply-To: <203911.rc1038978350@nixpkgs.nixlore.dev>
 References: <203911@nixpkgs.nixlore.dev> <203911.rc1038978350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203911#discussion_r1038988431
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203911#discussion_r1038988730
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.gpl2Plus;
 > +    platforms = platforms.all;
 
-I am not understanding your point. Python is the restriction per se.
-And, as far as I remember, `meta.platforms` is automatically filled by `buildPythonApplication`. So, there is no need to set it except maybe for restrict it even more.
+> meta.platforms is automatically filled by buildPythonApplication
+
+oh right. i always forget this. removed.
