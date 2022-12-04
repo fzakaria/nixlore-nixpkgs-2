@@ -1,27 +1,17 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-static-sites-client: init at 1.0.021731
-Date: Sun, 04 Dec 2022 19:25:05 +0000
-Message-ID: <204145.rc1039018462@nixpkgs.nixlore.dev>
-In-Reply-To: <204145.rc1038763386@nixpkgs.nixlore.dev>
-References: <204145@nixpkgs.nixlore.dev> <204145.rc1038763386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: make `ldd` and `ldconfig` paths absolute on Linux
+Date: Sun, 04 Dec 2022 19:37:40 +0000
+Message-ID: <204072.r1203698581@nixpkgs.nixlore.dev>
+In-Reply-To: <204072@nixpkgs.nixlore.dev>
+References: <204072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204145#discussion_r1039018462
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204072#pullrequestreview-1203698581
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/azure-static-sites-client/default.nix b/pkgs/development/tools/azure-static-sites-client/default.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Azure static sites client";
-> +    homepage = "https://github.com/Azure/static-web-apps-cli";
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    license = licenses.unfree;
-> +    maintainers = with maintainers; [ veehaitch ];
-> +    platforms = [ "x86_64-linux" ];
-> +  };
+Approved.
 
-Done.
+Reviewed-by: newAM <newAM@users.noreply.github.com>
