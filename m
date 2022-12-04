@@ -1,15 +1,15 @@
-From: "jooooscha" <jooooscha@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gollum: add options for user and group of gollum process
-Date: Sun, 04 Dec 2022 21:51:51 +0000
-Message-ID: <203621.c1336525996@nixpkgs.nixlore.dev>
-In-Reply-To: <203621@nixpkgs.nixlore.dev>
-References: <203621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: fix 22.11 release notes
+Date: Sun, 04 Dec 2022 21:54:48 +0000
+Message-ID: <203665.c1336526637@nixpkgs.nixlore.dev>
+In-Reply-To: <203665@nixpkgs.nixlore.dev>
+References: <203665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203621#issuecomment-1336525996
-X-GitHub-Login: jooooscha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203665#issuecomment-1336526637
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One question, I read, I can automatically create a backport PR by adding the `release-22.11` label. However, I don't seem to have the rights to add labels. Can only admins to this?
+Successfully created backport PR #204543 for `release-22.11`.
