@@ -1,93 +1,77 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pythonix: drop
-Date: Sun, 04 Dec 2022 00:07:32 +0000
-Message-ID: <204371.patch.78b175657a5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixVersions.nix_2_3: Remove
+Date: Sun, 04 Dec 2022 00:07:33 +0000
+Message-ID: <204371.patch.c9d3cdaf2eb0@nixpkgs.nixlore.dev>
 In-Reply-To: <204371@nixpkgs.nixlore.dev>
 References: <204371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204371/commits/78b175657a5f9a2a3d090d4279ae4f2b549be9b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204371/commits/c9d3cdaf2eb0f08ae05efefe0248747a80e402da
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pythonix is not compatble with nix>2.3 and since we plan to remove nix
-2.3 it cannot be supported any longer.
+Nix 2.3 is the last version not using libarchive for decompression and
+therefore prevents us from migrating the compression algorithm used for
+the binary cache.
 ---
- .../python-modules/pythonix/default.nix       | 36 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  5 ---
- 3 files changed, 1 insertion(+), 41 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pythonix/default.nix
+ .../doc/manual/release-notes/rl-2311.section.md |  2 ++
+ pkgs/tools/package-management/nix/default.nix   | 17 +++--------------
+ 2 files changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pythonix/default.nix b/pkgs/development/python-modules/pythonix/default.nix
-deleted file mode 100644
-index 9059e3b424ef..000000000000
---- a/pkgs/development/python-modules/pythonix/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, buildPythonPackage, fetchFromGitHub, ninja, boost, meson, pkg-config, nix, isPy3k, python }:
--
--buildPythonPackage rec {
--  pname = "pythonix";
--  version = "0.1.7";
--  format = "other";
--
--  src = fetchFromGitHub {
--    owner = "Mic92";
--    repo = "pythonix";
--    rev = "v${version}";
--    sha256 = "1wxqv3i4bva2qq9mx670bcx0g0irjn68fvk28dwvhay9ndwcspqf";
--  };
--
--  disabled = !isPy3k;
--
--  nativeBuildInputs = [ meson ninja pkg-config ];
--
--  buildInputs = [ nix boost ];
--
--  postInstall = ''
--    # This is typically set by pipInstallHook/eggInstallHook,
--    # so we have to do so manually when using meson
--    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
--  '';
--
--  pythonImportsCheck = [ "nix" ];
--
--  meta = with lib; {
--    description = ''
--       Eval nix code from python.
--    '';
--    maintainers = [ ];
--    license = licenses.mit;
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index b7b109c3954f..ea1a3eeb6b57 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -338,6 +338,7 @@ mapAliases ({
-   pytest_xdist = pytest-xdist; # added 2021-01-04
-   python_simple_hipchat = python-simple-hipchat; # added 2021-07-21
-   pytoml = throw "pytoml has been removed because it is unmaintained and is superseded by toml"; # Added 2023-04-11
-+  pythonix = throw "pythonix has been removed, because it was archived upstream and it is incompatible with nix>2.3."; # Added 2022-12-04
-   pytorch = torch; # added 2022-09-30
-   pytorch-bin = torch-bin; # added 2022-09-30
-   pytorchWithCuda = torchWithCuda; # added 2022-09-30
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d03d779c5313..930566b90fb9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11354,11 +11354,6 @@ self: super: with self; {
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 69722b9ab53b..6263e6c5ec10 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -173,6 +173,8 @@
  
-   python-i18n = callPackage ../development/python-modules/python-i18n { };
+ - `nix-prefetch-git` now ignores global and user git config, to improve reproducibility.
  
--  pythonix = callPackage ../development/python-modules/pythonix {
--    nix = pkgs.nixVersions.nix_2_3;
--    meson = pkgs.meson.override { python3 = self.python; };
--  };
++- `nixVersions.nix_2_3` has been removed, since it is the last version to not support compression agility using `libarchive`. Nix 2.4 or higher will be required to use the binary cache.
++
+ - The [services.caddy.acmeCA](#opt-services.caddy.acmeCA) option now defaults to `null` instead of `"https://acme-v02.api.letsencrypt.org/directory"`, to use all of Caddy's default ACME CAs and enable Caddy's automatic issuer fallback feature by default, as recommended by upstream.
+ 
+ - The default priorities of [`services.nextcloud.phpOptions`](#opt-services.nextcloud.phpOptions) have changed. This means that e.g.
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 6a2b2948ff95..08ff913399be 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -14,9 +14,7 @@
+ , confDir ? "/etc"
+ }:
+ let
+-  boehmgc-nix_2_3 = boehmgc.override { enableLargeConfig = true; };
 -
-   python-jenkins = callPackage ../development/python-modules/python-jenkins { };
+-  boehmgc-nix = boehmgc-nix_2_3.overrideAttrs (drv: {
++  boehmgc-nix = (boehmgc.override { enableLargeConfig = true; }).overrideAttrs (drv: {
+     # Part of the GC solution in https://github.com/NixOS/nix/pull/4944
+     patches = (drv.patches or [ ]) ++ [ ./patches/boehmgc-coroutine-sp-fallback.patch ];
+   });
+@@ -120,17 +118,6 @@ let
+   };
  
-   python-jose = callPackage ../development/python-modules/python-jose { };
+ in lib.makeExtensible (self: ({
+-  nix_2_3 = (common rec {
+-    version = "2.3.16";
+-    src = fetchurl {
+-      url = "https://nixos.org/releases/nix/nix-${version}/nix-${version}.tar.xz";
+-      hash = "sha256-fuaBtp8FtSVJLSAsO+3Nne4ZYLuBj2JpD2xEk7fCqrw=";
+-    };
+-    patches = [
+-      patch-monitorfdhup
+-    ];
+-  }).override { boehmgc = boehmgc-nix_2_3; };
+-
+   nix_2_10 = common {
+     version = "2.10.3";
+     hash = "sha256-B9EyDUz/9tlcWwf24lwxCFmkxuPTVW7HFYvp0C4xGbc=";
+@@ -217,6 +204,8 @@ in lib.makeExtensible (self: ({
+ 
+   unstable = self.stable;
+ } // lib.optionalAttrs config.allowAliases {
++  nix_2_3 = throw "nixVersions.nix_2_3 has been removed";
++
+   nix_2_4 = throw "nixVersions.nix_2_4 has been removed";
+ 
+   nix_2_5 = throw "nixVersions.nix_2_5 has been removed";
