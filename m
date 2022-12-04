@@ -1,32 +1,46 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/62] python27: add thiagokokada as maintainer
-Date: Sun, 04 Dec 2022 12:52:47 +0000
-Message-ID: <204471.patch.1d292438e099@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/62] python27: fix CVE-2021-3733
+Date: Sun, 04 Dec 2022 12:52:48 +0000
+Message-ID: <204471.patch.c0f8ef34b441@nixpkgs.nixlore.dev>
 In-Reply-To: <204471@nixpkgs.nixlore.dev>
 References: <204471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/1d292438e0990dbb38e61e7c1715904cbce49f89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/c0f8ef34b4411325b35833412346df7c009f3529
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b3d02fb8b5c6b822faaeb22afbb9fefabf38982f)
+(cherry picked from commit d345fb25003313c0af43f867c9b5660fdfcae59a)
 ---
- pkgs/development/interpreters/python/cpython/2.7/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../interpreters/python/cpython/2.7/default.nix          | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index 6e231c928eca..ebbae7381b01 100644
+index ebbae7381b01..684088186a0a 100644
 --- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
 +++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -329,7 +329,7 @@ in with passthru; stdenv.mkDerivation ({
-       '';
-       license = lib.licenses.psfl;
-       platforms = lib.platforms.all;
--      maintainers = with lib.maintainers; [ fridh ];
-+      maintainers = with lib.maintainers; [ fridh thiagokokada ];
-       # Higher priority than Python 3.x so that `/bin/python` points to `/bin/python2`
-       # in case both 2 and 3 are installed.
-       priority = -100;
+@@ -79,6 +79,8 @@ let
+ 
+   version = with sourceVersion; "${major}.${minor}.${patch}${suffix}";
+ 
++  # ActiveState is a fork of cpython that includes fixes for security
++  # issues after its EOL
+   src = fetchFromGitHub {
+     owner = "ActiveState";
+     repo = "cpython";
+@@ -121,6 +123,13 @@ let
+       # Backport from CPython 3.8 of a good list of tests to run for PGO.
+       ./profile-task.patch
+ 
++      # remove once 2.7.18.6 is released
++      (fetchpatch {
++        name = "CVE-2021-3733.patch";
++        url = "https://github.com/ActiveState/cpython/commit/eeb7fe50450f08a782921f3229abed2f23e7b2d7.patch";
++        sha256 = "sha256-ch4cMoFythDmyvlVxOAVw3Ow4PPWVDq5o9c1qox2824=";
++      })
++
+       # The workaround is for unittests on Win64, which we don't support.
+       # It does break aarch64-darwin, which we do support. See:
+       # * https://bugs.python.org/issue35523
