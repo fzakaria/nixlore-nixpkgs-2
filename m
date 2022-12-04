@@ -1,15 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findimagedupes: 2.19.1 -> 2.20.1
-Date: Sun, 04 Dec 2022 10:09:46 +0000
-Message-ID: <201170.merged.1670148586@nixpkgs.nixlore.dev>
-In-Reply-To: <201170@nixpkgs.nixlore.dev>
-References: <201170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iaito: 5.7.6 -> 5.7.8
+Date: Sun, 04 Dec 2022 10:24:31 +0000
+Message-ID: <201087.rc1038944908@nixpkgs.nixlore.dev>
+In-Reply-To: <201087.rc1032812249@nixpkgs.nixlore.dev>
+References: <201087@nixpkgs.nixlore.dev> <201087.rc1032812249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201170
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201087#discussion_r1038944908
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2d2f70b82ada0eadbcb1df2bca32d841a3c1bf1.
+> diff --git a/pkgs/tools/security/iaito/default.nix b/pkgs/tools/security/iaito/default.nix
+> @@ -9,60 +9,77 @@
+> [...]
+> -    install -m644 -Dt $out/share/pixmaps $src/src/img/iaito-o.svg
+> +    install -m644 -Dt $out/share/metainfo ../org.radare.iaito.appdata.xml
+> +    install -m644 -Dt $out/share/applications ../org.radare.iaito.desktop
+> +    install -m644 -Dt $out/share/pixmaps ../img/iaito-o.svg
+> +
+> +    pushd ../../../iaito-translations
+> +    make install PREFIX=$out -j$NIX_BUILD_CORES
+> +    popd
+
+I'll look into this and make another PR soon.
