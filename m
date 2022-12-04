@@ -1,17 +1,17 @@
-From: "jooooscha" <jooooscha@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gollum: add options for user and group of gollum process
-Date: Sun, 04 Dec 2022 16:47:31 +0000
-Message-ID: <203621.c1336464826@nixpkgs.nixlore.dev>
-In-Reply-To: <203621@nixpkgs.nixlore.dev>
-References: <203621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acme-sh: 3.0.4 -> 3.0.5
+Date: Sun, 04 Dec 2022 16:54:00 +0000
+Message-ID: <203765.r1203680985@nixpkgs.nixlore.dev>
+In-Reply-To: <203765@nixpkgs.nixlore.dev>
+References: <203765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203621#issuecomment-1336464826
-X-GitHub-Login: jooooscha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203765#pullrequestreview-1203680985
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I get your point. However, your proposed change, would prevent the use of any other username for the service, other than `gollum` or the own Linux user. But, I don't care. If you think that is not needed, I am ok with that
+Approved.
 
-Anyway, thanks for your assistance and taking your time :)
+Reviewed-by: mkaito <mkaito@users.noreply.github.com>
