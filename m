@@ -1,46 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildGo{module,package}: do not build with verbose flags
-Date: Sun, 04 Dec 2022 15:41:09 +0000
-Message-ID: <204497.patch.4a94d77712e5@nixpkgs.nixlore.dev>
-In-Reply-To: <204497@nixpkgs.nixlore.dev>
-References: <204497@nixpkgs.nixlore.dev>
+Subject: Re: pynitrokey fails to build
+Date: Sun, 04 Dec 2022 15:44:09 +0000
+Message-ID: <204333.closed.1670168649@nixpkgs.nixlore.dev>
+In-Reply-To: <204333@nixpkgs.nixlore.dev>
+References: <204333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204497/commits/4a94d77712e5d0e758e1df019542f97efe2999ae
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204333
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This creates a lot of noise that can hide actual compile errors.
----
- pkgs/build-support/go/module.nix  | 2 +-
- pkgs/build-support/go/package.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 84d9023209d3..647f2a2f7adc 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -209,7 +209,7 @@ let
-         flags+=($buildFlags "''${buildFlagsArray[@]}")
-         flags+=(''${tags:+-tags=${lib.concatStringsSep "," tags}})
-         flags+=(''${ldflags:+-ldflags="$ldflags"})
--        flags+=("-v" "-p" "$NIX_BUILD_CORES")
-+        flags+=("-p" "$NIX_BUILD_CORES")
- 
-         if [ "$cmd" = "test" ]; then
-           flags+=(-vet=off)
-diff --git a/pkgs/build-support/go/package.nix b/pkgs/build-support/go/package.nix
-index 957a65572b85..ba1ab37a0c0e 100644
---- a/pkgs/build-support/go/package.nix
-+++ b/pkgs/build-support/go/package.nix
-@@ -168,7 +168,7 @@ let
-         flags+=($buildFlags "''${buildFlagsArray[@]}")
-         flags+=(''${tags:+-tags=${lib.concatStringsSep "," tags}})
-         flags+=(''${ldflags:+-ldflags="$ldflags"})
--        flags+=("-v" "-p" "$NIX_BUILD_CORES")
-+        flags+=("-p" "$NIX_BUILD_CORES")
- 
-         if [ "$cmd" = "test" ]; then
-           flags+=(-vet=off)
+Closed.
