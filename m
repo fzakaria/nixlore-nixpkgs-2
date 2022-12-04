@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] capnproto: 0.10.2 -> 0.10.3
-Date: Sun, 04 Dec 2022 02:17:19 +0000
-Message-ID: <204392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] capnproto: 0.10.2 -> 0.10.3
+Date: Sun, 04 Dec 2022 02:17:20 +0000
+Message-ID: <204392.patch.4c55144c0796@nixpkgs.nixlore.dev>
+In-Reply-To: <204392@nixpkgs.nixlore.dev>
+References: <204392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204392/commits/4c55144c0796f6060d021f2186d256d73826bbf9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #204059.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit ef5eb1f9487071e6600d26c2dfb48f48c827829f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204392
-base-commit: 4a8306947aa965121c7c38221d6f73e438a5d55e
+ pkgs/development/libraries/capnproto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/capnproto/default.nix b/pkgs/development/libraries/capnproto/default.nix
+index 9af591db120e..fda33fa16460 100644
+--- a/pkgs/development/libraries/capnproto/default.nix
++++ b/pkgs/development/libraries/capnproto/default.nix
+@@ -8,14 +8,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "capnproto";
+-  version = "0.10.2";
++  version = "0.10.3";
+ 
+   # release tarballs are missing some ekam rules
+   src = fetchFromGitHub {
+     owner = "capnproto";
+     repo = "capnproto";
+     rev = "v${version}";
+-    sha256 = "sha256-vBp4CAfPpd7/hdGk7JBxMTjtFFvXx16ODOfqDd8bAjc=";
++    sha256 = "sha256-QrBSIKDwVlG8AIE/F4tnRq14xdhT05NKsBMldWzQQFo=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
