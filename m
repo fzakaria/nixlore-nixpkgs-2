@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uxplay: 1.57 -> 1.58, fix build on darwin
-Date: Sun, 04 Dec 2022 01:50:15 +0000
-Message-ID: <200514.c1336298471@nixpkgs.nixlore.dev>
-In-Reply-To: <200514@nixpkgs.nixlore.dev>
-References: <200514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: revive nix_2_6
+Date: Sun, 04 Dec 2022 13:47:02 +0000
+Message-ID: <200357.c1336416015@nixpkgs.nixlore.dev>
+In-Reply-To: <200357@nixpkgs.nixlore.dev>
+References: <200357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200514#issuecomment-1336298471
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200357#issuecomment-1336416015
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1503
+2_6 will be removed again in https://github.com/NixOS/nixpkgs/pull/204481
