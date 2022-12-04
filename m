@@ -1,51 +1,62 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python310Packages.tasklib: add changelog to meta
-Date: Sun, 04 Dec 2022 12:53:31 +0000
-Message-ID: <204472.patch.fe100740d503@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] fractal: fix build on darwin
+Date: Sun, 04 Dec 2022 12:53:32 +0000
+Message-ID: <204472.patch.7d6a0320c096@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/fe100740d503b0de7e5e3ed9f5d81c2faa07f26b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/7d6a0320c0965736ab7ccd9de4337df6e18bc17c
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tasklib/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/fractal/default.nix        | 5 +++++
+ pkgs/development/libraries/libhandy/0.x.nix                  | 4 ++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tasklib/default.nix b/pkgs/development/python-modules/tasklib/default.nix
-index 940668694581..8324f26e76e3 100644
---- a/pkgs/development/python-modules/tasklib/default.nix
-+++ b/pkgs/development/python-modules/tasklib/default.nix
-@@ -1,4 +1,8 @@
--{ lib, pythonPackages, taskwarrior, writeShellScriptBin }:
-+{ lib
-+, pythonPackages
-+, taskwarrior
-+, writeShellScriptBin
-+}:
+diff --git a/pkgs/applications/networking/instant-messengers/fractal/default.nix b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+index bfc322fea6cf..67762c63f72f 100644
+--- a/pkgs/applications/networking/instant-messengers/fractal/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fractal/default.nix
+@@ -92,6 +92,10 @@ stdenv.mkDerivation rec {
+     patchShebangs scripts/meson_post_install.py scripts/test.sh
+   '';
  
- with pythonPackages;
- 
-@@ -12,7 +16,7 @@ in buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-XM1zG1JjbdEEV6i42FjLDQJv+qsePnUbr3kb+APjfXs=";
-+    hash = "sha256-XM1zG1JjbdEEV6i42FjLDQJv+qsePnUbr3kb+APjfXs=";
++  preConfigure = ''
++    export GETTEXT_DIR="${gettext}"
++  '';
++
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = pname;
+@@ -103,5 +107,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://gitlab.gnome.org/GNOME/fractal";
+     license = licenses.gpl3;
+     maintainers = teams.gnome.members ++ (with maintainers; [ dtzWill ]);
++    platforms = platforms.unix;
    };
+ }
+diff --git a/pkgs/development/libraries/libhandy/0.x.nix b/pkgs/development/libraries/libhandy/0.x.nix
+index 0109b4335e4e..5aa3f8520ea5 100644
+--- a/pkgs/development/libraries/libhandy/0.x.nix
++++ b/pkgs/development/libraries/libhandy/0.x.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     "-Dintrospection=enabled"
+   ];
  
-   propagatedBuildInputs = [
-@@ -28,7 +32,8 @@ in buildPythonPackage rec {
+-  doCheck = true;
++  doCheck = !stdenv.isDarwin;
  
-   meta = with lib; {
-     homepage = "https://github.com/robgolding/tasklib";
--    description = "A library for interacting with taskwarrior databases";
-+    description = "Library for interacting with taskwarrior databases";
-+    changelog = "https://github.com/GothenburgBitFactory/tasklib/releases/tag/${version}";
-     maintainers = with maintainers; [ arcnmx ];
-     platforms = platforms.all;
-     license = licenses.bsd3;
+   checkPhase = ''
+     NO_AT_BRIDGE=1 \
+@@ -48,6 +48,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://source.puri.sm/Librem5/libhandy";
+     license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ jtojnar ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
