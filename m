@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aesmd: allow to customize quote provider library, init sgx-azure-dcap-client at 1.11.2
-Date: Sun, 04 Dec 2022 11:07:11 +0000
-Message-ID: <203449.rc1038950636@nixpkgs.nixlore.dev>
-In-Reply-To: <203449.patch.4e937f0d6b8f@nixpkgs.nixlore.dev>
-References: <203449@nixpkgs.nixlore.dev> <203449.patch.4e937f0d6b8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagger: 2022.11.1-f1 -> 2022.11.2
+Date: Sun, 04 Dec 2022 12:27:21 +0000
+Message-ID: <203214.merged.1670156841@nixpkgs.nixlore.dev>
+In-Reply-To: <203214@nixpkgs.nixlore.dev>
+References: <203214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203449#discussion_r1038950636
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203214
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +    mkdir -p src/Linux/ext/intel
-> +    find -L '${headers}' -type f -exec ln -s {} src/Linux/ext/intel \;
-> +
-> +    substitute src/Linux/Makefile{.in,} \
-> +      --replace '##CURLINC##' '${curl.dev}/include/curl/' \
-> +      --replace '-Wall' '-Wall -Wno-deprecated-declarations' \
-> +      --replace 'prefix = /usr/local' 'prefix =' \
-> +      --replace '$(TEST_SUITE): $(PROVIDER_LIB) $(TEST_SUITE_OBJ)' '$(TEST_SUITE): $(TEST_SUITE_OBJ)'
-
-Is provider lib not build by the project anymore?
+Merged into master as 5d80334cccd20c6325fda951205193a46d3ad3cd.
