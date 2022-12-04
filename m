@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] raspa, raspa-data: init at 2.0.47
-Date: Sun, 04 Dec 2022 19:05:35 +0000
-Message-ID: <186127.rc1039016196@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2022 19:06:16 +0000
+Message-ID: <186127.rc1039016275@nixpkgs.nixlore.dev>
 In-Reply-To: <186127.patch.4e72d111e925@nixpkgs.nixlore.dev>
 References: <186127@nixpkgs.nixlore.dev> <186127.patch.4e72d111e925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186127#discussion_r1039016196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186127#discussion_r1039016275
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/molecular-dynamics/raspa/default.nix b/pkgs/applications/science/molecular-dynamics/raspa/default.nix
-> @@ -0,0 +1,83 @@
+> diff --git a/pkgs/applications/science/molecular-dynamics/raspa/data.nix b/pkgs/applications/science/molecular-dynamics/raspa/data.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +  postInstall = ''
-> +    wrapProgram "$out/bin/simulate" \
-> +      --set RASPA_DIR "$out" \
-> +      --prefix LD_LYBRARY_PATH : "$out/lib" \
-> +      --prefix DYLD_LYBRARY_PATH : "$out/lib"
+> +    mkdir -p "$examples/share/raspa"
+> +    mv examples "$examples/share/raspa"
+> +    mkdir -p "$doc/share/raspa"
+> +    mv -T "Docs" "$doc/share/raspa/doc"
+> +    mkdir "$out"
+> +    runHook postInstall
 > +  '';
-> +  # Keep the shebangs of the examples from being patched
-> +  dontPatchShebangs = true;
+> +  dontFixup = true;
 
-why? They are not going to work on nixos.
+Why do we need this?
