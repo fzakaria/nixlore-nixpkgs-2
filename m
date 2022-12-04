@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tcb: init at 1.2
-Date: Sun, 04 Dec 2022 21:16:59 +0000
-Message-ID: <203916.merged.1670188619@nixpkgs.nixlore.dev>
-In-Reply-To: <203916@nixpkgs.nixlore.dev>
-References: <203916@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2022 21:27:42 +0000
+Message-ID: <203916.rc1039032695@nixpkgs.nixlore.dev>
+In-Reply-To: <203916.rc1038979300@nixpkgs.nixlore.dev>
+References: <203916@nixpkgs.nixlore.dev> <203916.rc1038979300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203916
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203916#discussion_r1039032695
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 707d2e9687883399501c9a076fbaf7b20374bd51.
+> diff --git a/pkgs/tools/security/tcb/fix-makefiles.patch b/pkgs/tools/security/tcb/fix-makefiles.patch
+> @@ -0,0 +1,54 @@
+> +diff --git a/Make.defs b/Make.defs
+
+@solardiz is it possible to add some of the changes in the patch to upstream? Or add build support to NixOS?
