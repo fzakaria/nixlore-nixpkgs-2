@@ -1,39 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gallery-dl: 1.24.0 -> 1.24.1
-Date: Sun, 04 Dec 2022 22:33:10 +0000
-Message-ID: <204549.patch.8ce7117d942a@nixpkgs.nixlore.dev>
-In-Reply-To: <204549@nixpkgs.nixlore.dev>
-References: <204549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqbit: 2.1.4 -> 2.1.5
+Date: Sun, 04 Dec 2022 22:33:33 +0000
+Message-ID: <204496.merged.1670193213@nixpkgs.nixlore.dev>
+In-Reply-To: <204496@nixpkgs.nixlore.dev>
+References: <204496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204549/commits/8ce7117d942aca3944a6b7f6ccd8f1b574e9ebe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204496
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mikf/gallery-dl/releases/tag/v1.24.1
----
- pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index 0b7233e189c0..edd5f491cced 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonApplication rec {
-   pname = "gallery-dl";
--  version = "1.24.0";
-+  version = "1.24.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "gallery_dl";
--    sha256 = "sha256-LGZjPkiX252IRgRG1fxVS4IdnKA3RgVjOhZLxYScIJo=";
-+    sha256 = "sha256-pjm410aT4+Lj3PBAlibmglNPGlmBgkRoHAg7JrIDp0s=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as b44f78a2c76e2461f6a89eb487bcd03f9fe17bfb.
