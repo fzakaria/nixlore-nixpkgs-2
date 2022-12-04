@@ -1,31 +1,15 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/62] bundler: add meta.changelog
-Date: Sun, 04 Dec 2022 12:52:18 +0000
-Message-ID: <204471.patch.9ac48cf24e91@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/62] Merge pull request #202317 from NixOS/backport-201668-to-staging-22.11
+Date: Sun, 04 Dec 2022 12:52:19 +0000
+Message-ID: <204471.patch.f4c75a41427e@nixpkgs.nixlore.dev>
 In-Reply-To: <204471@nixpkgs.nixlore.dev>
 References: <204471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/9ac48cf24e915fa56575f51ee00e73275df17670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/f4c75a41427e92f04c1f3eb61d670393b24b6cb6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 86b196f1553cd3307e28e1ce8e98a6f417b6d5e2)
----
- pkgs/development/ruby-modules/bundler/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index f75d0a65074d..35b93abda490 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -25,6 +25,7 @@ buildRubyGem rec {
-   meta = with lib; {
-     description = "Manage your Ruby application's gem dependencies";
-     homepage = "https://bundler.io";
-+    changelog = "https://github.com/rubygems/rubygems/blob/bundler-v${version}/bundler/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [anthonyroussel];
-   };
+[nixlore: commit f4c75a41427e92f04c1f3eb61d670393b24b6cb6 is a merge and has no patch of its own.]
