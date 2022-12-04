@@ -1,22 +1,39 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stuck with grub as the bootloader, contrary to configuration.nix
-Date: Sat, 19 Nov 2022 12:38:25 +0000
-Message-ID: <114827.c1320877217@nixpkgs.nixlore.dev>
-In-Reply-To: <114827@nixpkgs.nixlore.dev>
-References: <114827@nixpkgs.nixlore.dev>
+Subject: Re: initrd.secrets of previous generations prevent to switch to new generation
+Date: Sun, 04 Dec 2022 20:52:24 +0000
+Message-ID: <114594.c1336514410@nixpkgs.nixlore.dev>
+In-Reply-To: <114594@nixpkgs.nixlore.dev>
+References: <114594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114827#issuecomment-1320877217
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114594#issuecomment-1336514410
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think what's happening is that when you switch bootloaders, the old one always remains installed. It's not part of the new closure, so NixOS does not know to explicitly uninstall it.
+I think there is a bug here.
 
-You need to switch your firmware to the new bootloader too or manually uninstall the old bootloader.
+TLDR; The secrets are only named after the initrd, so if the initrd is unchanged, as install-grub.pl runs, it overwrites the secrets in turn with the secrets in the system corresponding oldest matching initrd name.
 
-Uninstalling all bootloaders on every boot would be the solution but that probably is not the best idea. We'd have to mark NixOS-installed bootloaders somehow and only uninstall those (unless activated in the current generation) to not disturb other distros installed besides NixOS.   
+Profiles are added in a loop here:
 
-Even that has problems though if you dual-boot NixOS as we wouldn't want to uninstall the other NixOS installation's bootloaders.  
-To do that we'd have to mark all of our bootloaders with an installation-specific ID somehow. I'm not sure that's possible.
+https://github.com/NixOS/nixpkgs/blob/d47adb096e27c6d843d8242ad967114768aa64c4/nixos/modules/system/boot/loader/grub/install-grub.pl#L571
+
+This appears to add generations in the most-recent-first order.
+
+Then `addEntry` is responsible for creating a secrets for the profile, which it does by renaming onto `$initrdSecretsPath`.
+
+https://github.com/NixOS/nixpkgs/blob/d47adb096e27c6d843d8242ad967114768aa64c4/nixos/modules/system/boot/loader/grub/install-grub.pl#L464
+
+However, this path is only a function of the initrd name:
+
+https://github.com/NixOS/nixpkgs/blob/d47adb096e27c6d843d8242ad967114768aa64c4/nixos/modules/system/boot/loader/grub/install-grub.pl#L454
+
+Which is the base name of the `Cwd::abs_path`:
+
+https://github.com/NixOS/nixpkgs/blob/d47adb096e27c6d843d8242ad967114768aa64c4/nixos/modules/system/boot/loader/grub/install-grub.pl#L449
+
+Consequently, if the initrd is unchanged between generations, it looks to me as though the secrets will end up using the oldest version of the secrets available for that initrd.
+
+Indeed if I look through my grub menu, that's what I see. When I change the secrets, I get a new `append-initrd-secrets`, but not a new `/boot/kernels/*-initrd-secrets`.
