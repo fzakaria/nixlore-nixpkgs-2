@@ -1,52 +1,40 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] grafana: 9.2.6 -> 9.3.1
-Date: Sun, 04 Dec 2022 12:54:23 +0000
-Message-ID: <204472.patch.0dda5996101f@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] ngtcp2-gnutls: 0.10.0 -> 0.11.0
+Date: Sun, 04 Dec 2022 12:54:24 +0000
+Message-ID: <204472.patch.fef9a0d11744@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/0dda5996101fd31a4423e71a987a9a1bfe811c11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/fef9a0d11744d7fbe0eadc8f99f2ab6a37b99d81
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v9.3.0
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v9.3.1
+https://github.com/ngtcp2/ngtcp2/releases/tag/v0.11.0
+I somehow forgot this one; it's sufficiently compatible.
 ---
- pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 9db78b35765a..02f0ed567b92 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
+index 6d623a308f0c..c65b0c0eabf2 100644
+--- a/pkgs/development/libraries/ngtcp2/gnutls.nix
++++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
+@@ -6,13 +6,13 @@
  
- buildGoModule rec {
-   pname = "grafana";
--  version = "9.2.6";
-+  version = "9.3.1";
+ stdenv.mkDerivation rec {
+   pname = "ngtcp2";
+-  version = "0.10.0";
++  version = "0.11.0";
  
-   excludedPackages = [ "alert_webhook_listener" "clean-swagger" "release_publisher" "slow_proxy" "slow_proxy_mac" "macaron" "devenv" ];
- 
-@@ -10,15 +10,15 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     owner = "ngtcp2";
+     repo = "ngtcp2";
      rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "sha256-1ETiJbxVzCWALLtaA5lsCNQPd9x2ayWfUOf4b8pHSLE=";
-+    sha256 = "sha256-XZsR6h7qG2EYKv0Zr/ZjDf4WqF16khqFzYIF3ekQ08c=";
+-    sha256 = "sha256-zDiJlwcDTLCU+WpJ6Jz6tve4oV+XMRYOtppC2fj/HgU=";
++    sha256 = "sha256-u6orYF/VzXpcUdCitPawoet3KAhXlTQ2giR5eTQkrLY=";
    };
  
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "sha256-aQ8OvxClSN9fdodxVqnqFhDYRpc38rsx3H8oja2PV4A=";
-+    sha256 = "sha256-7LIcSPxvueQYxeofzmtvvlnSboeo+TOF6xVA+g+oHqE=";
-   };
- 
--  vendorSha256 = "sha256-dPvXVMfTBeCEaxRH3mj0mqBWikE3tcEcQfOMFMfBD6o=";
-+  vendorSha256 = "sha256-oV440W9r6b74JaY8Ej2OEIPpxhdUmjq77RJOoJb6Upw=";
- 
-   nativeBuildInputs = [ wire ];
- 
+   outputs = [ "out" "dev" ];
