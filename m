@@ -1,27 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaiscr: init at unstable-2020-10-21
-Date: Sun, 04 Dec 2022 15:22:18 +0000
-Message-ID: <204375.rc1038988027@nixpkgs.nixlore.dev>
-In-Reply-To: <204375.rc1038939636@nixpkgs.nixlore.dev>
-References: <204375@nixpkgs.nixlore.dev> <204375.rc1038939636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk-io: 1.2.2 -> 1.2.3
+Date: Sun, 04 Dec 2022 15:25:49 +0000
+Message-ID: <204483.merged.1670167549@nixpkgs.nixlore.dev>
+In-Reply-To: <204483@nixpkgs.nixlore.dev>
+References: <204483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204375#discussion_r1038988027
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204483
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kaiscr/default.nix b/pkgs/applications/video/kaiscr/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    gtk3
-> +  ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp kailive.py $out/bin/kailive
-> +    cp kaiscr.py $out/bin/kaiscr
-> +  '';
-
-It did for `kaiscr`. Forgot to add a shebang to `kailive` so that's not working. Good catch ^^
+Merged into master as 5f6f7b474d330f4a7a5b0e75eb86e0004f56b89e.
