@@ -1,41 +1,82 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ansible-language-server: init at 1.0.2-next.0
-Date: Sun, 04 Dec 2022 19:49:31 +0000
-Message-ID: <204524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ansible-language-server: init at 1.0.2-next.0
+Date: Sun, 04 Dec 2022 19:49:32 +0000
+Message-ID: <204524.patch.5d723f6ad412@nixpkgs.nixlore.dev>
+In-Reply-To: <204524@nixpkgs.nixlore.dev>
+References: <204524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204524/commits/5d723f6ad4126ae0e2525c85e6995209c3cf0e15
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Freeing the ansible-language-server from the annoying node package set.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204524
-base-commit: fc9f1e2b48e3283442833a38b0100c6fe9b0f72a
+ .../tools/ansible-language-server/default.nix | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/tools/ansible-language-server/default.nix
+
+diff --git a/pkgs/development/tools/ansible-language-server/default.nix b/pkgs/development/tools/ansible-language-server/default.nix
+new file mode 100644
+index 000000000000..be4bba8c2659
+--- /dev/null
++++ b/pkgs/development/tools/ansible-language-server/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitHub
++}:
++
++buildNpmPackage rec {
++  pname = "ansible-language-server";
++  version = "1.0.2-next.0";
++
++  src = fetchFromGitHub {
++    owner = "ansible";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-E4xWwqXl5n/eChJ8JM32K2gTYE/F8Y76J3Sll++48Uo=";
++  };
++
++  npmDepsHash = "sha256-8FP6hF85w1Zbhiwi2V350ZWFAykAfvsXRGL8bvGk1XE=";
++  npmBuildScript = "compile";
++
++  # We remove the prepare and prepack scripts because they run the
++  # build script, and therefore are redundant.
++  #
++  # Additionally, the prepack script runs npm ci in addition to the
++  # build script. Directly before npm pack is run, we make npm unaware
++  # of the dependency cache, causing the npm ci invocation to fail,
++  # wiping out node_modules, which causes a mysterious error stating that tsc isn't installed.
++  postPatch = ''
++    sed -i '/"prepare"/d' package.json
++    sed -i '/"prepack"/d' package.json
++  '';
++
++  passthru.updateScript = {
++    attrPath = pname;
++  };
++
++  meta = with lib; {
++    changelog = "https://github.com/ansible/ansible-language-server/releases/tag/v${version}";
++    description = "Ansible Language Server";
++    homepage = "https://github.com/ansible/ansible-language-server";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8825c82a6480..b301c0d10cfd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16463,6 +16463,8 @@ with pkgs;
+ 
+   ansible-doctor = with python3.pkgs; toPythonApplication ansible-doctor;
+ 
++  ansible-language-server = callPackage ../development/tools/ansible-language-server { };
++
+   ansible-later = with python3.pkgs; toPythonApplication ansible-later;
+ 
+   ansible-lint = with python3.pkgs; toPythonApplication ansible-lint;
