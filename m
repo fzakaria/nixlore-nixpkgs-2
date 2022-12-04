@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] aesmd: allow to customize quote provider library, init sgx-azure-dcap-client at 1.11.2
-Date: Sun, 04 Dec 2022 11:01:17 +0000
-Message-ID: <203449.rc1038949854@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2022 11:03:49 +0000
+Message-ID: <203449.rc1038950176@nixpkgs.nixlore.dev>
 In-Reply-To: <203449.patch.4e937f0d6b8f@nixpkgs.nixlore.dev>
 References: <203449@nixpkgs.nixlore.dev> <203449.patch.4e937f0d6b8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203449#discussion_r1038949854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203449#discussion_r1038950176
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,13 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,96 @@
 > [...]
 > +
-> +  postPatch = ''
-> +    mkdir -p src/Linux/ext/intel
-> +    find -L '${headers}' -type f -exec ln -s {} src/Linux/ext/intel \;
+> +  makeFlags = [
+> +    "-C src/Linux"
+> +  ];
 > +
-> +    substitute src/Linux/Makefile{.in,} \
-> +      --replace '##CURLINC##' '${curl.dev}/include/curl/' \
-> +      --replace '-Wall' '-Wall -Wno-deprecated-declarations' \
+> +  installFlags = [
+> +    "DESTDIR=$(out)"
+> +  ];
 
-This is usually more robust since it does not require patching:
-
-```
-NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
+```suggestion
 ```
