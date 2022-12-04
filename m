@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libzim: 8.0.1 -> 8.1.0
-Date: Sun, 04 Dec 2022 07:57:06 +0000
-Message-ID: <204415.patch.fe49c3168000@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libzim: add changelog to meta
+Date: Sun, 04 Dec 2022 07:57:07 +0000
+Message-ID: <204415.patch.bd7d06ed30e8@nixpkgs.nixlore.dev>
 In-Reply-To: <204415@nixpkgs.nixlore.dev>
 References: <204415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204415/commits/fe49c3168000bbbe59d89c273e98f1d289d06d0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204415/commits/bd7d06ed30e83b0c8e53127f43e9d5f763b2665b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libzim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libzim/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/libzim/default.nix b/pkgs/development/libraries/libzim/default.nix
-index 0296c6a5a564..f54f84f70d13 100644
+index f54f84f70d13..23c3e902608a 100644
 --- a/pkgs/development/libraries/libzim/default.nix
 +++ b/pkgs/development/libraries/libzim/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libzim";
--  version = "8.0.1";
-+  version = "8.1.0";
- 
+@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
      owner = "openzim";
      repo = pname;
-     rev = version;
--    sha256 = "sha256-IehJe+25aDuMbOuC3Hwnkip2djqlTSIs51yZ/zw1L9Y=";
-+    sha256 = "sha256-ab7UUF+I0/xaGChvdjylEQRHLOjmtg/wk+/JEGehGLE=";
+-    rev = version;
+-    sha256 = "sha256-ab7UUF+I0/xaGChvdjylEQRHLOjmtg/wk+/JEGehGLE=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-ab7UUF+I0/xaGChvdjylEQRHLOjmtg/wk+/JEGehGLE=";
    };
  
    nativeBuildInputs = [
+@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Reference implementation of the ZIM specification";
+     homepage = "https://github.com/openzim/libzim";
++    changelog = "https://github.com/openzim/libzim/releases/tag/${version}";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ fab ];
+   };
