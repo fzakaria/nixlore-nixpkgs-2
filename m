@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lightningcss: 1.17.0 -> 1.17.1
-Date: Sun, 04 Dec 2022 13:51:47 +0000
-Message-ID: <204416.rc1038974595@nixpkgs.nixlore.dev>
-In-Reply-To: <204416.rc1038969078@nixpkgs.nixlore.dev>
-References: <204416@nixpkgs.nixlore.dev> <204416.rc1038969078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twisted: disable failing test on aarch64-darwin
+Date: Sun, 04 Dec 2022 13:52:02 +0000
+Message-ID: <204475.merged.1670161922@nixpkgs.nixlore.dev>
+In-Reply-To: <204475@nixpkgs.nixlore.dev>
+References: <204475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204416#discussion_r1038974595
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204475
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/lightningcss/default.nix b/pkgs/development/tools/lightningcss/default.nix
-> @@ -1,31 +1,39 @@
-> [...]
-> +  cargoTestFlags = [
-> +    "--lib"
-> +  ];
->  
->    meta = with lib; {
->      description = "Extremely fast CSS parser, transformer, and minifier written in Rust";
->      homepage = "https://lightningcss.dev/";
-> +    chagnelog = "https://github.com/parcel-bundler/lightningcss/releases/tag/v${version}";
-
-Thanks for checking. Fixed.
+Merged into staging-next as 21835cba160d694e75d8ce7cac56b267b36aeb3d.
