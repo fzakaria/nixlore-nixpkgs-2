@@ -1,20 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.async-upnp-client: 0.32.2 -> 0.32.3
-Date: Sun, 04 Dec 2022 12:11:30 +0000
-Message-ID: <204453.c1336396928@nixpkgs.nixlore.dev>
-In-Reply-To: <204453@nixpkgs.nixlore.dev>
-References: <204453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.bleak-retry-connector: 2.8.7 -> 2.9.0, python310Packages.aiohomekit: 2.3.5 -> 2.4.0
+Date: Sun, 04 Dec 2022 12:13:56 +0000
+Message-ID: <204436.c1336397395@nixpkgs.nixlore.dev>
+In-Reply-To: <204436@nixpkgs.nixlore.dev>
+References: <204436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204453#issuecomment-1336396928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204436#issuecomment-1336397395
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 204453` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 204436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  701 packages built:
+  715 packages built:
 
 - home-assistant
 - home-assistant-component-tests.abode
@@ -711,9 +711,23 @@ Result of `nixpkgs-review pr 204453` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.zone
 - home-assistant-component-tests.zwave_js
 - home-assistant-component-tests.zwave_me
-- python310Packages.async-upnp-client
-- python310Packages.openhomedevice
-- python310Packages.python-songpal
-- python39Packages.async-upnp-client
-- python39Packages.openhomedevice
-- python39Packages.python-songpal
+- python310Packages.aiohomekit
+- python310Packages.airthings-ble
+- python310Packages.bleak-retry-connector
+- python310Packages.cometblue-lite
+- python310Packages.led-ble
+- python310Packages.pymicrobot
+- python310Packages.pysnooz
+- python310Packages.pyswitchbot
+- python310Packages.xiaomi-ble
+- python310Packages.yalexs-ble
+- python39Packages.aiohomekit
+- python39Packages.airthings-ble
+- python39Packages.bleak-retry-connector
+- python39Packages.cometblue-lite
+- python39Packages.led-ble
+- python39Packages.pymicrobot
+- python39Packages.pysnooz
+- python39Packages.pyswitchbot
+- python39Packages.xiaomi-ble
+- python39Packages.yalexs-ble
