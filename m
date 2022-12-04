@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mmsd: init at 1.12.1 with module
-Date: Sun, 04 Dec 2022 21:19:31 +0000
-Message-ID: <196965.r1203709185@nixpkgs.nixlore.dev>
-In-Reply-To: <196965@nixpkgs.nixlore.dev>
-References: <196965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnsmasq: Use attrs instead of plain text config
+Date: Sun, 04 Dec 2022 23:19:40 +0000
+Message-ID: <196837.c1336546888@nixpkgs.nixlore.dev>
+In-Reply-To: <196837@nixpkgs.nixlore.dev>
+References: <196837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196965#pullrequestreview-1203709185
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196837#issuecomment-1336546888
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Otherwise is OK
+No worries, and sorry it's taking so long
