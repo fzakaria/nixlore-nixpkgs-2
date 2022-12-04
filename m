@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simp1e-cursors: init at 20221103.2
-Date: Sun, 04 Dec 2022 11:55:16 +0000
-Message-ID: <202620.c1336393090@nixpkgs.nixlore.dev>
-In-Reply-To: <202620@nixpkgs.nixlore.dev>
-References: <202620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update Lapce
+Date: Sun, 04 Dec 2022 11:55:57 +0000
+Message-ID: <202779.c1336393239@nixpkgs.nixlore.dev>
+In-Reply-To: <202779@nixpkgs.nixlore.dev>
+References: <202779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202620#issuecomment-1336393090
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202779#issuecomment-1336393239
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+binaries :heavy_check_mark: 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1506
+Thank you!
