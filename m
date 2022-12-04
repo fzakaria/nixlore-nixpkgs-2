@@ -1,28 +1,17 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging Request: imaginary
-Date: Sun, 04 Dec 2022 14:18:38 +0000
-Message-ID: <204482@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_rocm-related:_5.3.3_=E2=86=92_5.4.0?=
+Date: Sun, 04 Dec 2022 14:18:59 +0000
+Message-ID: <204378.c1336423658@nixpkgs.nixlore.dev>
+In-Reply-To: <204378@nixpkgs.nixlore.dev>
+References: <204378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204482
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204378#issuecomment-1336423658
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-[Fast](https://github.com/h2non/imaginary#benchmarks) HTTP [microservice](http://microservices.io/patterns/microservices.html) written in Go for high-level image processing backed by [bimg](https://github.com/h2non/bimg) and [libvips](https://github.com/jcupitt/libvips).
+> We should do a generic updater for rocm instead of copying the changes to all packages.
 
-Recommended for [use with nextcloud](https://docs.nextcloud.com/server/25/admin_manual/installation/server_tuning.html#previews).
-
-**Metadata**
-
-* homepage URL: https://github.com/h2non/imaginary
-* source URL: https://github.com/h2non/imaginary
-* license: mit
-* platforms: linux and probably more
-
-Getting it as a simple package would be a great first step. Having a proper module so it can run as a NixOS service is the end game.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/204482
+Alright, I'll go ahead and incorporate the changes from #204219 into that since it'll be easier for all of us then.
