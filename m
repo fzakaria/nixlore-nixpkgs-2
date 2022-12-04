@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pydal: 20220916.1 -> 20221110.1
-Date: Sun, 04 Dec 2022 22:20:59 +0000
-Message-ID: <201100.merged.1670192459@nixpkgs.nixlore.dev>
-In-Reply-To: <201100@nixpkgs.nixlore.dev>
-References: <201100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.protonvpn-nm-lib: 3.13.0 -> 3.14.0
+Date: Sun, 04 Dec 2022 22:32:32 +0000
+Message-ID: <201089.r1203718553@nixpkgs.nixlore.dev>
+In-Reply-To: <201089@nixpkgs.nixlore.dev>
+References: <201089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201089#pullrequestreview-1203718553
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 847e6ecc484f70849e1cf9777a1559c601e276f4.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
