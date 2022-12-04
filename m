@@ -1,17 +1,21 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Switch default openFirewall to false for NixOS services
-Date: Sun, 04 Dec 2022 13:14:51 +0000
-Message-ID: <204472.c1336409221@nixpkgs.nixlore.dev>
-In-Reply-To: <204472@nixpkgs.nixlore.dev>
-References: <204472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightningcss: 1.17.0 -> 1.17.1
+Date: Sun, 04 Dec 2022 13:15:47 +0000
+Message-ID: <204416.c1336409400@nixpkgs.nixlore.dev>
+In-Reply-To: <204416@nixpkgs.nixlore.dev>
+References: <204416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472#issuecomment-1336409221
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204416#issuecomment-1336409400
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could either list the change in the release notes as a breaking action item for users or don't set a default value which will force users to provide a value.
+```sh-session
+$ nixpkgs-review pr 204416
+1 package marked as broken and skipped:
+lightningcss
+```
 
-I see, a first step would be to not define the value so nixpkgs-unstable users will need to explicitly set it to true or false on their config, and after a while we could set it to false?
+First run failed.
