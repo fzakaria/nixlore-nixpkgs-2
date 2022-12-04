@@ -1,15 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyezviz: 0.2.0.9 -> 0.2.0.10
-Date: Sun, 04 Dec 2022 22:05:04 +0000
-Message-ID: <204515.merged.1670191504@nixpkgs.nixlore.dev>
-In-Reply-To: <204515@nixpkgs.nixlore.dev>
-References: <204515@nixpkgs.nixlore.dev>
+Subject: movie-monad is outdated 0.0.5.0 -> 0.0.7.0
+Date: Sun, 04 Dec 2022 22:05:51 +0000
+Message-ID: <204544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204515
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204544
+X-GitHub-Login: Birdthatcantfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 894337cb6aa7af7b6f2af6a7631976c16bf38146.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: movie-monad
+
+current version: 0.0.5.0
+desired version: 0.0.7.0
+
+###### Notify maintainers
+
+maintainers: @NixOS/haskell
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/204544
