@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aiolookin: 0.1.1 -> 1.0.0
-Date: Sun, 04 Dec 2022 12:29:15 +0000
-Message-ID: <204439.merged.1670156955@nixpkgs.nixlore.dev>
-In-Reply-To: <204439@nixpkgs.nixlore.dev>
-References: <204439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oh-my-posh: 12.22.0 -> 12.25.0
+Date: Sun, 04 Dec 2022 12:29:32 +0000
+Message-ID: <204466.rc1038962406@nixpkgs.nixlore.dev>
+In-Reply-To: <204466.patch.19759744324a@nixpkgs.nixlore.dev>
+References: <204466@nixpkgs.nixlore.dev> <204466.patch.19759744324a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204439
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204466#discussion_r1038962406
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11cd8b5a037aeac4aa2b3fa6030db0125b00f439.
+> diff --git a/pkgs/development/tools/oh-my-posh/default.nix b/pkgs/development/tools/oh-my-posh/default.nix
+> @@ -1,25 +1,39 @@
+> -{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +, installShellFiles
+> +}:
+
+same as below, can we wait for a semantic change?
