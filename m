@@ -1,89 +1,93 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.nixpkgs: drop
-Date: Sun, 04 Dec 2022 00:07:31 +0000
-Message-ID: <204371.patch.37c9c9a93fc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pythonix: drop
+Date: Sun, 04 Dec 2022 00:07:32 +0000
+Message-ID: <204371.patch.78b175657a5f@nixpkgs.nixlore.dev>
 In-Reply-To: <204371@nixpkgs.nixlore.dev>
 References: <204371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204371/commits/37c9c9a93fc7c7acfb927ebc5b9fb40c89b19aff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204371/commits/78b175657a5f9a2a3d090d4279ae4f2b549be9b7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package depends on pythonix, which has been archived upstream.
-
-The pythonix package depends on nix<2.4 and since nix 2.3 is going to be
-removed it cannot be supported anymore.
+Pythonix is not compatble with nix>2.3 and since we plan to remove nix
+2.3 it cannot be supported any longer.
 ---
- .../python-modules/nixpkgs/default.nix        | 33 -------------------
+ .../python-modules/pythonix/default.nix       | 36 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 35 deletions(-)
- delete mode 100644 pkgs/development/python-modules/nixpkgs/default.nix
+ pkgs/top-level/python-packages.nix            |  5 ---
+ 3 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pythonix/default.nix
 
-diff --git a/pkgs/development/python-modules/nixpkgs/default.nix b/pkgs/development/python-modules/nixpkgs/default.nix
+diff --git a/pkgs/development/python-modules/pythonix/default.nix b/pkgs/development/python-modules/pythonix/default.nix
 deleted file mode 100644
-index acebe5d758f7..000000000000
---- a/pkgs/development/python-modules/nixpkgs/default.nix
+index 9059e3b424ef..000000000000
+--- a/pkgs/development/python-modules/pythonix/default.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, pbr
--, pythonix
--, pythonAtLeast
--}:
+@@ -1,36 +0,0 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, ninja, boost, meson, pkg-config, nix, isPy3k, python }:
 -
 -buildPythonPackage rec {
--  pname = "nixpkgs";
--  version = "0.2.4";
--  disabled = ! pythonAtLeast "3.5";
+-  pname = "pythonix";
+-  version = "0.1.7";
+-  format = "other";
 -
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0dlvq4bpamhlva86042wlc0xxfsxlpdgm2adfb1c6y3vjgbm0nvd";
+-  src = fetchFromGitHub {
+-    owner = "Mic92";
+-    repo = "pythonix";
+-    rev = "v${version}";
+-    sha256 = "1wxqv3i4bva2qq9mx670bcx0g0irjn68fvk28dwvhay9ndwcspqf";
 -  };
 -
--  buildInputs = [ pbr ];
--  propagatedBuildInputs = [ pythonix ];
+-  disabled = !isPy3k;
 -
--  # does not have any tests
--  doCheck = false;
--  pythonImportsCheck = [ "nixpkgs" ];
+-  nativeBuildInputs = [ meson ninja pkg-config ];
+-
+-  buildInputs = [ nix boost ];
+-
+-  postInstall = ''
+-    # This is typically set by pipInstallHook/eggInstallHook,
+-    # so we have to do so manually when using meson
+-    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
+-  '';
+-
+-  pythonImportsCheck = [ "nix" ];
 -
 -  meta = with lib; {
--    description = "Allows to `from nixpkgs import` stuff in interactive Python sessions";
--    homepage = "https://github.com/t184256/nixpkgs-python-importer";
+-    description = ''
+-       Eval nix code from python.
+-    '';
+-    maintainers = [ ];
 -    license = licenses.mit;
--    maintainers = with maintainers; [ t184256 ];
 -  };
--
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 6c529b52e1ac..b7b109c3954f 100644
+index b7b109c3954f..ea1a3eeb6b57 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -237,6 +237,7 @@ mapAliases ({
-   net2grid = gridnet; # add 2022-04-22
-   nghttp2 = throw "in 1.52.0 removed deprecated python bindings."; # added 2023-06-08
-   ninja-python = ninja; # add 2022-08-03
-+  nixpkgs = throw "nixpkgs has been removed, because it was relying on pythonix, which is incompatible with nix>2.3 and has been removed."; # added 2023-10-17
-   nose-cover3 = throw "nose-cover3 has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-02-16
-   nose_progressive = throw "nose_progressive has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; #added 2023-02-21
-   notifymuch = throw "notifymuch has been promoted to a top-level attribute"; # added 2022-10-02
+@@ -338,6 +338,7 @@ mapAliases ({
+   pytest_xdist = pytest-xdist; # added 2021-01-04
+   python_simple_hipchat = python-simple-hipchat; # added 2021-07-21
+   pytoml = throw "pytoml has been removed because it is unmaintained and is superseded by toml"; # Added 2023-04-11
++  pythonix = throw "pythonix has been removed, because it was archived upstream and it is incompatible with nix>2.3."; # Added 2022-12-04
+   pytorch = torch; # added 2022-09-30
+   pytorch-bin = torch-bin; # added 2022-09-30
+   pytorchWithCuda = torchWithCuda; # added 2022-09-30
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dfd31b4e57dd..d03d779c5313 100644
+index d03d779c5313..930566b90fb9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8063,8 +8063,6 @@ self: super: with self; {
-     inherit (pkgs) nix;
-   };
+@@ -11354,11 +11354,6 @@ self: super: with self; {
  
--  nixpkgs = callPackage ../development/python-modules/nixpkgs { };
+   python-i18n = callPackage ../development/python-modules/python-i18n { };
+ 
+-  pythonix = callPackage ../development/python-modules/pythonix {
+-    nix = pkgs.nixVersions.nix_2_3;
+-    meson = pkgs.meson.override { python3 = self.python; };
+-  };
 -
-   nixpkgs-pytools = callPackage ../development/python-modules/nixpkgs-pytools { };
+   python-jenkins = callPackage ../development/python-modules/python-jenkins { };
  
-   nix-prefetch-github = callPackage ../development/python-modules/nix-prefetch-github { };
+   python-jose = callPackage ../development/python-modules/python-jose { };
