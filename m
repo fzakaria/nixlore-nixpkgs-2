@@ -1,64 +1,36 @@
-From: "ajs124" <git@ajs124.de>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <muscaln@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/62] tzdata: 2022f -> 2022g
+Subject: [PATCH 007/100] usbutils: 014 -> 015
 Date: Sun, 04 Dec 2022 12:52:55 +0000
-Message-ID: <204471.patch.85ed8cc6b31d@nixpkgs.nixlore.dev>
-In-Reply-To: <204471@nixpkgs.nixlore.dev>
-References: <204471@nixpkgs.nixlore.dev>
+Message-ID: <204472.patch.58b57797deb3@nixpkgs.nixlore.dev>
+In-Reply-To: <204472@nixpkgs.nixlore.dev>
+References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/85ed8cc6b31db82f1d9dfe3df16a2f198588790c
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/58b57797deb355b30fcc1c1d9b9c437995b45ebd
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mm.icann.org/pipermail/tz-announce/2022-November/000076.html
-(cherry picked from commit 9472190421345df29e79b45c55b9bc5abb39f7bb)
 ---
- pkgs/data/misc/tzdata/default.nix | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
+ pkgs/os-specific/linux/usbutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 1453b3899ef7..81f23c9a828f 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -1,17 +1,17 @@
--{ lib, stdenv, fetchurl, fetchpatch, buildPackages }:
-+{ lib, stdenv, fetchurl, buildPackages }:
+diff --git a/pkgs/os-specific/linux/usbutils/default.nix b/pkgs/os-specific/linux/usbutils/default.nix
+index 0e0163c2ae2a..20936fa7d495 100644
+--- a/pkgs/os-specific/linux/usbutils/default.nix
++++ b/pkgs/os-specific/linux/usbutils/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "tzdata";
--  version = "2022f";
-+  version = "2022g";
+   pname = "usbutils";
+-  version = "014";
++  version = "015";
  
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
--      hash = "sha256-mZDXH2ddISVnuTH+iq4cq3An+J/vuKedgIppM6Z68AA=";
-+      hash = "sha256-RJHbgoGulKhNk55Ce92D3DifJnZNJ9mlxS14LBZ2RHg=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
--      hash = "sha256-5FQ+kPhPkfqCgJ6piTAFL9vBOIDIpiPuOk6qQvimTBU=";
-+      hash = "sha256-lhC7C5ZW/0BMNhpB8yhtpTBktUadhPAMnLIxTIYU2nQ=";
-     })
-   ];
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/usb/usbutils/usbutils-${version}.tar.xz";
+-    sha256 = "sha256-Ogec+tYFYCJ7ZxkkgteBO/ljJvy7ZsBCVIOXFfJ2/Gk=";
++    sha256 = "sha256-w7RRux9P+fY1bKxaaVaprI6F2BZRr1ainmiflPpv2m4=";
+   };
  
-@@ -19,17 +19,6 @@ stdenv.mkDerivation rec {
- 
-   patches = lib.optionals stdenv.hostPlatform.isWindows [
-     ./0001-Add-exe-extension-for-MS-Windows-binaries.patch
--  ] ++ [
--    (fetchpatch {
--      name = "fix-get-random-on-osx-1.patch";
--      url = "https://github.com/eggert/tz/commit/5db8b3ba4816ccb8f4ffeb84f05b99e87d3b1be6.patch";
--      hash = "sha256-FevGjiSahYwEjRUTvRY0Y6/jUO4YHiTlAAPixzEy5hw=";
--    })
--    (fetchpatch {
--      name = "fix-get-random-on-osx-2.patch";
--      url = "https://github.com/eggert/tz/commit/841183210311b1d4ffb4084bfde8fa8bdf3e6757.patch";
--      hash = "sha256-1tUTZBMT7V463P7eygpFS6/k5gTeeXumk5+V4gdKpEI=";
--    })
-   ];
- 
-   outputs = [ "out" "bin" "man" "dev" ];
+   patches = [
