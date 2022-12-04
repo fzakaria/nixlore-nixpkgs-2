@@ -1,17 +1,15 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_senpai:_unstable-2022-11-15_=E2=86=92_unstable-?= =?utf-8?q?2022-12-02?=
-Date: Sun, 04 Dec 2022 19:13:23 +0000
-Message-ID: <204245.r1203696165@nixpkgs.nixlore.dev>
-In-Reply-To: <204245@nixpkgs.nixlore.dev>
-References: <204245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple-http-server: 0.6.3 -> 0.6.5
+Date: Sun, 04 Dec 2022 19:15:49 +0000
+Message-ID: <204335.merged.1670181349@nixpkgs.nixlore.dev>
+In-Reply-To: <204335@nixpkgs.nixlore.dev>
+References: <204335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204245#pullrequestreview-1203696165
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204335
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: malte-v <malte-v@users.noreply.github.com>
+Merged into master as b084193beb22a2a5a1a5051b50ce2c7ab9ebeef3.
