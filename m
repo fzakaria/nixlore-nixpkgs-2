@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.327 -> 1.1.373
-Date: Sun, 04 Dec 2022 21:41:30 +0000
-Message-ID: <202597.merged.1670190090@nixpkgs.nixlore.dev>
-In-Reply-To: <202597@nixpkgs.nixlore.dev>
-References: <202597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zinc: init at version 0.3.5
+Date: Sun, 04 Dec 2022 21:42:41 +0000
+Message-ID: <202764.rc1039034534@nixpkgs.nixlore.dev>
+In-Reply-To: <202764.patch.18fc6612f571@nixpkgs.nixlore.dev>
+References: <202764@nixpkgs.nixlore.dev> <202764.patch.18fc6612f571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202764#discussion_r1039034534
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13be200c1b9b23ce7a1208688a4d4aac79b9951f.
+> diff --git a/pkgs/servers/search/zinc/default.nix b/pkgs/servers/search/zinc/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp zinc $out/bin/
+> +  '';
+> +
+> +  meta = with lib; {
+> +    inherit (src.meta) homepage;
+
+Please write the homepage in plain text
