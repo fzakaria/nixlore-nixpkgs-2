@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lokinet: 0.9.10 -> 0.9.11
-Date: Sun, 04 Dec 2022 12:27:30 +0000
-Message-ID: <204419.r1203646181@nixpkgs.nixlore.dev>
-In-Reply-To: <204419@nixpkgs.nixlore.dev>
-References: <204419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metal-cli: 0.11.0 -> 0.12.0
+Date: Sun, 04 Dec 2022 12:27:59 +0000
+Message-ID: <204421.r1203646237@nixpkgs.nixlore.dev>
+In-Reply-To: <204421@nixpkgs.nixlore.dev>
+References: <204421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204419#pullrequestreview-1203646181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204421#pullrequestreview-1203646237
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
