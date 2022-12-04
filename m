@@ -1,30 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.nibe: add changelog to meta
-Date: Sun, 04 Dec 2022 10:30:35 +0000
-Message-ID: <204441.patch.fb7c7ce09627@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.nibe: 1.2.1 -> 1.5.0
+Date: Sun, 04 Dec 2022 10:30:36 +0000
+Message-ID: <204441.patch.b3b74074b0bc@nixpkgs.nixlore.dev>
 In-Reply-To: <204441@nixpkgs.nixlore.dev>
 References: <204441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204441/commits/fb7c7ce096274a5427f013c75ea6d48f1abd68ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204441/commits/b3b74074b0bc941252374b84e78c79753782fd2f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/yozik04/nibe/compare/refs/tags/1.2.1...1.5.0
+
+Changelog: https://github.com/yozik04/nibe/releases/tag/1.5.0
 ---
- pkgs/development/python-modules/nibe/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/nibe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nibe/default.nix b/pkgs/development/python-modules/nibe/default.nix
-index 4a3ce21b82a7..2d8b9e6ab2b0 100644
+index 2d8b9e6ab2b0..09188adba625 100644
 --- a/pkgs/development/python-modules/nibe/default.nix
 +++ b/pkgs/development/python-modules/nibe/default.nix
-@@ -51,6 +51,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library for the communication with Nibe heatpumps";
-     homepage = "https://github.com/yozik04/nibe";
-+    changelog = "https://github.com/yozik04/nibe/releases/tag/${version}";
-     license = with licenses; [ gpl3Plus ];
-     maintainers = with maintainers; [ fab ];
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "nibe";
+-  version = "1.2.1";
++  version = "1.5.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "yozik04";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-y1/yZE5Gfj2XPscZ27TNXOM/VGy/iIFkvg2TCNsh4tI=";
++    hash = "sha256-X2WcyBjJbS2WuaaYeBpWM+Tw4mmFOjNX/s070u8LN/4=";
    };
+ 
+   nativeBuildInputs = [
