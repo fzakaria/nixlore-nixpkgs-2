@@ -1,44 +1,32 @@
 From: "archer-65" <mario.liguori.056@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] notmuch-mailmover: correct hash
-Date: Sun, 04 Dec 2022 14:44:09 +0000
-Message-ID: <204485.patch.a8070becc753@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] notmuch: added to pkgs/top-level/all-packages.nix
+Date: Sun, 04 Dec 2022 14:44:10 +0000
+Message-ID: <204485.patch.b2282869dc2f@nixpkgs.nixlore.dev>
 In-Reply-To: <204485@nixpkgs.nixlore.dev>
 References: <204485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204485/commits/a8070becc753fca3701d8b02c06b24a33dae760e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204485/commits/b2282869dc2f013e7b866b0145a192a5a24ef023
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3c9ab688dd3a33b2be3ad172eea21818bc8bd521)
+(cherry picked from commit 4e44595cf8c48d4d2e71124b3411f55e167738fd)
 ---
- .../networking/mailreaders/notmuch/notmuch-mailmover.nix   | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/notmuch-mailmover.nix b/pkgs/applications/networking/mailreaders/notmuch/notmuch-mailmover.nix
-index 73bb50a0fe40..04af1a4ae6d7 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/notmuch-mailmover.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/notmuch-mailmover.nix
-@@ -1,4 +1,5 @@
- {
-+  notmuch,
-   lib,
-   stdenv,
-   fetchFromGitHub,
-@@ -12,10 +13,12 @@ rustPlatform.buildRustPackage rec {
-     owner = "michaeladler";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = lib.fakeSha256;
-+    sha256 = "sha256-b2Q1JcXIp56Niv5kdPgQSM91e8hPPdyhWIG4f7kQn78=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6dbc5e9756df..6e35848593bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30973,6 +30973,8 @@ with pkgs;
+     pythonPackages = python3Packages;
    };
  
--  cargoSha256 = lib.fakeSha256;
-+  buildInputs = [notmuch];
++  notmuch-mailmover = callPackage ../applications/networking/mailreaders/notmuch/notmuch-mailmover.nix { };
 +
-+  cargoSha256 = "sha256-AW0mCdQN3WJhSErJ/MqnNIsRX+C6Pb/zHCQh7v/70MU=";
+   notejot = callPackage ../applications/misc/notejot { };
  
-   meta = with lib; {
-     description = "Application to assign notmuch tagged mails to IMAP folders";
+   notmuch-mutt = callPackage ../applications/networking/mailreaders/notmuch/mutt.nix { };
