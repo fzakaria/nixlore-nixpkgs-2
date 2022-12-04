@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] dnsproxy: 0.46.3 -> 0.46.4
-Date: Sun, 04 Dec 2022 12:53:48 +0000
-Message-ID: <204472.patch.4e56f0e7e543@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] cinnamon.bulky: 2.5 -> 2.6
+Date: Sun, 04 Dec 2022 12:53:49 +0000
+Message-ID: <204472.patch.1545c0c8673e@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/4e56f0e7e5439d88bc409b5655ba06d4deb445a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/1545c0c8673e027e972ae23fa2845fb9ece8198a
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/linuxmint/bulky/compare/2.5...2.6
 ---
- pkgs/tools/networking/dnsproxy/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/bulky/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-index 4eb8764c0546..1940cf907d8e 100644
---- a/pkgs/tools/networking/dnsproxy/default.nix
-+++ b/pkgs/tools/networking/dnsproxy/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/desktops/cinnamon/bulky/default.nix b/pkgs/desktops/cinnamon/bulky/default.nix
+index 45008a0b7bd0..5aec87bb79e1 100644
+--- a/pkgs/desktops/cinnamon/bulky/default.nix
++++ b/pkgs/desktops/cinnamon/bulky/default.nix
+@@ -13,13 +13,13 @@
  
- buildGoModule rec {
-   pname = "dnsproxy";
--  version = "0.46.3";
-+  version = "0.46.4";
+ stdenv.mkDerivation rec {
+   pname = "bulky";
+-  version = "2.5";
++  version = "2.6";
  
    src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-7Sp46Rk99P/QgkL4ge9wCHIJ4MUqDo9f/uGA0xKlyaw=";
-+    sha256 = "sha256-QJ9qLcQKuv2T3Vf9ASuCI+w6+6NysZJAYbUEEglWLts=";
+     owner = "linuxmint";
+     repo = "bulky";
+     rev = version;
+-    hash = "sha256-WgpB/oMA3w7KO7KmkGXsl92siFGQo3Y4mLvMLTi54k8=";
++    hash = "sha256-OI7sIPMZOTmVoWj4Y7kEH0mxay4DwO5kPjclgRDVMus=";
    };
  
-   vendorSha256 = null;
+   nativeBuildInputs = [
