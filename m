@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immudb: 1.4.0 -> 1.4.1
-Date: Sun, 04 Dec 2022 13:37:29 +0000
-Message-ID: <202309.c1336413878@nixpkgs.nixlore.dev>
-In-Reply-To: <202309@nixpkgs.nixlore.dev>
-References: <202309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] GNOME: more updates
+Date: Sun, 04 Dec 2022 17:00:25 +0000
+Message-ID: <202384.c1336467246@nixpkgs.nixlore.dev>
+In-Reply-To: <202384@nixpkgs.nixlore.dev>
+References: <202384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202309#issuecomment-1336413878
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202384#issuecomment-1336467246
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Looks like 43.2 was scheduled for yesterday so we might just as well wait a bit for shell updates & others.
