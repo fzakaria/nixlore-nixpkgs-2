@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rathole: 0.4.5 -> 0.4.7
-Date: Sun, 04 Dec 2022 21:59:56 +0000
-Message-ID: <204535.r1203713900@nixpkgs.nixlore.dev>
-In-Reply-To: <204535@nixpkgs.nixlore.dev>
-References: <204535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.diff-cover: 7.1.1 -> 7.2.0
+Date: Sun, 04 Dec 2022 22:00:21 +0000
+Message-ID: <204531.r1203713955@nixpkgs.nixlore.dev>
+In-Reply-To: <204531@nixpkgs.nixlore.dev>
+References: <204531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204535#pullrequestreview-1203713900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204531#pullrequestreview-1203713955
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
