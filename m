@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nmap-formatter: 2.0.2 -> 2.0.4
-Date: Sun, 04 Dec 2022 11:26:53 +0000
-Message-ID: <204459.patch.7821c619933a@nixpkgs.nixlore.dev>
-In-Reply-To: <204459@nixpkgs.nixlore.dev>
-References: <204459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Issue template improvements
+Date: Sun, 04 Dec 2022 11:29:08 +0000
+Message-ID: <204460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204459/commits/7821c619933a9d1a59ef00bbc747c2b5e694468d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204460
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/nmap-formatter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/nmap-formatter/default.nix b/pkgs/tools/security/nmap-formatter/default.nix
-index ecb8d1724ccc..2fcb7a0f83c6 100644
---- a/pkgs/tools/security/nmap-formatter/default.nix
-+++ b/pkgs/tools/security/nmap-formatter/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "nmap-formatter";
--  version = "2.0.2";
-+  version = "2.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "vdjagilev";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-v+qswkG/cbkJujlCMfjYj7y5972G89R/YSmhzHiAMY0=";
-+    hash = "sha256-UIGXstgQMBMept9W+HhyE30WYWleaU9bUTX5frctrS8=";
-   };
- 
--  vendorSha256 = "sha256-u36eHSb6YlGJNkgmRDclxTsdkONLKn8J/GKaoCgy+Qk=";
-+  vendorSha256 = "sha256-VX/JVqCKhjBq67D7juHdgpzBgSjOHn0Pbmx9s04tinw=";
- 
-   meta = with lib; {
-     description = "Tool that allows you to convert nmap output";
+Improves the issue templates, inspired by #203004
+
+- Also fill in issue titles as part of the template
+- Fixed some wording, tried to make them friendlier overall
+- Changed some section ordering, slight improvements to consistency
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+CC @Krutonium, @NixOS/documentation-team
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204460
+base-commit: 14ddeaebcbe9a25748221d1d7ecdf98e20e2325e
