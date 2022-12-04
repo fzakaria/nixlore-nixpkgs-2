@@ -1,39 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.oralb-ble: 0.14.2 -> 0.14.3
-Date: Sun, 04 Dec 2022 00:55:58 +0000
-Message-ID: <204382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.oralb-ble: add changelog to meta
+Date: Sun, 04 Dec 2022 00:55:59 +0000
+Message-ID: <204382.patch.535084792259@nixpkgs.nixlore.dev>
+In-Reply-To: <204382@nixpkgs.nixlore.dev>
+References: <204382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204382/commits/535084792259b49f51863437265f535643b60b5c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204382
-base-commit: 9467d172558b607dc12006df0467ee353bc7b1f9
+ pkgs/development/python-modules/oralb-ble/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/oralb-ble/default.nix b/pkgs/development/python-modules/oralb-ble/default.nix
+index ae8d4c51af35..1d4b743b3e77 100644
+--- a/pkgs/development/python-modules/oralb-ble/default.nix
++++ b/pkgs/development/python-modules/oralb-ble/default.nix
+@@ -49,6 +49,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library for Oral B BLE devices";
+     homepage = "https://github.com/Bluetooth-Devices/oralb-ble";
++    changelog = "https://github.com/Bluetooth-Devices/oralb-ble/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
