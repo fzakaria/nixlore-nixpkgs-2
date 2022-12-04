@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dropbear: 2022.82 -> 2022.83
-Date: Sun, 04 Dec 2022 13:04:05 +0000
-Message-ID: <204068.c1336407060@nixpkgs.nixlore.dev>
-In-Reply-To: <204068@nixpkgs.nixlore.dev>
-References: <204068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] conftest: 0.35.0 -> 0.36.0
+Date: Sun, 04 Dec 2022 13:05:58 +0000
+Message-ID: <204056.r1203651124@nixpkgs.nixlore.dev>
+In-Reply-To: <204056@nixpkgs.nixlore.dev>
+References: <204056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204068#issuecomment-1336407060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204056#pullrequestreview-1203651124
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 204068` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- dropbear
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
