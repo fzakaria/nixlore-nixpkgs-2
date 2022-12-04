@@ -1,13 +1,13 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fishPlugins.puffer: init at unstable-2021-05-21
-Date: Sat, 03 Dec 2022 23:08:41 +0000
-Message-ID: <164764.rc1038882837@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2022 00:55:08 +0000
+Message-ID: <164764.rc1038890783@nixpkgs.nixlore.dev>
 In-Reply-To: <164764.rc1038752952@nixpkgs.nixlore.dev>
 References: <164764@nixpkgs.nixlore.dev> <164764.rc1038752952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164764#discussion_r1038882837
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164764#discussion_r1038890783
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    rev = "df333fff5130ef8bf153c9bafbf0661534f81d9c";
 > +    sha256 = "sha256-VtFrRzI476Hkutwwgkkc9hoiCma6Xyknm7xHeghrLxo=";
 
-i mean if it works the same it doesn't really matter but i would only start to implement rfcs that have been merged and thus accepted by the  community
+yep, it will continue to still work, but it is suggested that we mention it during reviews: https://discourse.nixos.org/t/20493
+
+the rfc is just about enforcing it.
