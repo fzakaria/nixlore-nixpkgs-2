@@ -1,35 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] libtomcrypt: add changelog to meta
-Date: Sun, 04 Dec 2022 12:53:40 +0000
-Message-ID: <204472.patch.49d38922ae48@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] antlr2: drop python2
+Date: Sun, 04 Dec 2022 12:53:41 +0000
+Message-ID: <204472.patch.49d976bc6035@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/49d38922ae48a79650edd3d36a8b7134599513f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/49d976bc603530a114f4b45dbac9e9693505afe5
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libtomcrypt/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/tools/parsing/antlr/2.7.7.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtomcrypt/default.nix b/pkgs/development/libraries/libtomcrypt/default.nix
-index b836a72c00c4..929e62ca2b89 100644
---- a/pkgs/development/libraries/libtomcrypt/default.nix
-+++ b/pkgs/development/libraries/libtomcrypt/default.nix
-@@ -36,9 +36,11 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+diff --git a/pkgs/development/tools/parsing/antlr/2.7.7.nix b/pkgs/development/tools/parsing/antlr/2.7.7.nix
+index 3fc1b2cd8661..b7437d70bf80 100644
+--- a/pkgs/development/tools/parsing/antlr/2.7.7.nix
++++ b/pkgs/development/tools/parsing/antlr/2.7.7.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, jdk, python2 }:
++{ lib, stdenv, fetchurl, jdk }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "antlr";
+@@ -9,7 +9,6 @@ stdenv.mkDerivation rec {
+   };
+   patches = [ ./2.7.7-fixes.patch ];
+   buildInputs = [ jdk ];
+-  nativeBuildInputs = [ python2 ];
  
    meta = with lib; {
--    homepage = "https://www.libtom.net/LibTomCrypt/";
-     description = "A fairly comprehensive, modular and portable cryptographic toolkit";
-+    homepage = "https://www.libtom.net/LibTomCrypt/";
-+    changelog = "https://github.com/libtom/libtomcrypt/raw/v${version}/changes";
-     license = with licenses; [ publicDomain wtfpl ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.all;
-   };
- }
+     description = "Powerful parser generator";
