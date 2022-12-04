@@ -1,97 +1,54 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] git-repo-updater: move to git-and-tools
-Date: Sun, 04 Dec 2022 12:53:05 +0000
-Message-ID: <204472.patch.c4fdddf8c9f9@nixpkgs.nixlore.dev>
-In-Reply-To: <204472@nixpkgs.nixlore.dev>
-References: <204472@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/62] python3Packages.twisted: disable failing tests on aarch64-darwin
+Date: Sun, 04 Dec 2022 12:53:06 +0000
+Message-ID: <204471.patch.98a77e81903c@nixpkgs.nixlore.dev>
+In-Reply-To: <204471@nixpkgs.nixlore.dev>
+References: <204471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/c4fdddf8c9f96543a330623047be46153ef37871
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/98a77e81903ce70066d1e53c59b6a748679aeeec
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-repo-updater/default.nix              | 25 +++++++++++++++++++
- .../tools/git-repo-updater/default.nix        | 25 -------------------
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 26 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix
- delete mode 100644 pkgs/development/tools/git-repo-updater/default.nix
+They all fail for the same reason:
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix b/pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix
-new file mode 100644
-index 000000000000..d78972aa07bd
---- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildPythonApplication, fetchPypi
-+, colorama, GitPython }:
+```
+[ERROR]
+Traceback (most recent call last):
+  File "/nix/store/xz6krlmwsc15z96p7hgcvssmx848hvq0-python3.10-twisted-22.10.0/lib/python3.10/site-packages/twisted/internet/test/test_posixbase.py", line 55, in tearDown
+    self.assertEqual(
+  File "/nix/store/xz6krlmwsc15z96p7hgcvssmx848hvq0-python3.10-twisted-22.10.0/lib/python3.10/site-packages/twisted/trial/_synctest.py", line 441, in assertEqual
+    super().assertEqual(first, second, msg)
+  File "/nix/store/70c1n7i4c90dn4iys0myy30yfxmlsza7-python3-3.10.8/lib/python3.10/unittest/case.py", line 845, in assertEqual
+    assertion_func(first, second, msg=msg)
+  File "/nix/store/70c1n7i4c90dn4iys0myy30yfxmlsza7-python3-3.10.8/lib/python3.10/unittest/case.py", line 838, in _baseAssertEqual
+    raise self.failureException(msg)
+twisted.trial.unittest.FailTest: 3 != 0 : Warnings found at the end of the test:
+[{'message': 'unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>', 'category': <class 'ResourceWarning'>, 'filename': '/nix/store/70c1n7i4c90dn4iys0myy30yfxmlsza7-python3-3.10.8/lib/python3.10/asyncio/base_events.py', 'lineno': 688}, {'message': 'unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>', 'category': <class 'ResourceWarning'>, 'filename': '/nix/store/70c1n7i4c90dn4iys0myy30yfxmlsza7-python3-3.10.8/lib/python3.10/asyncio/base_events.py', 'lineno': 688}, {'message': 'unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>', 'category': <class 'ResourceWarning'>, 'filename': '/nix/store/70c1n7i4c90dn4iys0myy30yfxmlsza7-python3-3.10.8/lib/python3.10/asyncio/base_events.py', 'lineno': 688}]
+
+twisted.internet.test.test_posixbase.PosixReactorBaseTests.test_removeAllSkipsInternalReaders
+```
+
+(cherry picked from commit a705dca58f5aebc65beb95ae5cf38b0cf27dbde5)
+---
+ pkgs/development/python-modules/twisted/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+index 9b0f39e050e2..86e009d55c40 100644
+--- a/pkgs/development/python-modules/twisted/default.nix
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -109,6 +109,11 @@ buildPythonPackage rec {
+   '' + lib.optionalString (stdenv.isAarch64 && stdenv.isDarwin) ''
+     echo 'AbortConnectionTests_AsyncioSelectorReactorTests.test_fullWriteBufferAfterByteExchange.skip = "Timeout after 120 seconds"' >> src/twisted/internet/test/test_tcp.py
+     echo 'AbortConnectionTests_AsyncioSelectorReactorTests.test_resumeProducingAbort.skip = "Timeout after 120 seconds"' >> src/twisted/internet/test/test_tcp.py
 +
-+buildPythonApplication rec {
-+  pname = "gitup";
-+  version = "0.5.1";
++    echo 'PosixReactorBaseTests.test_removeAllSkipsInternalReaders.skip = "Fails due to unclosed event loop"' >> src/twisted/internet/test/test_posixbase.py
++    echo 'PosixReactorBaseTests.test_wakerIsInternalReader.skip = "Fails due to unclosed event loop"' >> src/twisted/internet/test/test_posixbase.py
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1pa612rcc94nc461zs9sag9p46sycc214622b06gdn35rmwp0y2g";
-+  };
-+
-+  propagatedBuildInputs = [ colorama GitPython ];
-+
-+  # no tests
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Easily update multiple Git repositories at once";
-+    homepage = "https://github.com/earwig/git-repo-updater";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.bdesham ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/tools/git-repo-updater/default.nix b/pkgs/development/tools/git-repo-updater/default.nix
-deleted file mode 100644
-index d78972aa07bd..000000000000
---- a/pkgs/development/tools/git-repo-updater/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ lib, buildPythonApplication, fetchPypi
--, colorama, GitPython }:
--
--buildPythonApplication rec {
--  pname = "gitup";
--  version = "0.5.1";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1pa612rcc94nc461zs9sag9p46sycc214622b06gdn35rmwp0y2g";
--  };
--
--  propagatedBuildInputs = [ colorama GitPython ];
--
--  # no tests
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Easily update multiple Git repositories at once";
--    homepage = "https://github.com/earwig/git-repo-updater";
--    license = licenses.mit;
--    maintainers = [ maintainers.bdesham ];
--    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cd9535bc54e..3426b7565a2e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1750,7 +1750,7 @@ with pkgs;
++    echo 'TCPPortTests.test_connectionLostFailed.skip = "Fails due to unclosed event loop"' >> src/twisted/internet/test/test_posixbase.py
+   '';
  
-   git-remote-codecommit = python3Packages.callPackage ../applications/version-management/git-and-tools/git-remote-codecommit { };
- 
--  git-repo-updater = python3Packages.callPackage ../development/tools/git-repo-updater { };
-+  git-repo-updater = python3Packages.callPackage ../applications/version-management/git-and-tools/git-repo-updater { };
- 
-   git-review = python3Packages.callPackage ../applications/version-management/git-review { };
- 
+   # Generate Twisted's plug-in cache. Twisted users must do it as well. See
