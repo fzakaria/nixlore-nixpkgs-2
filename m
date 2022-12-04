@@ -1,21 +1,20 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lightningcss: 1.17.0 -> 1.17.1
-Date: Sun, 04 Dec 2022 13:15:47 +0000
-Message-ID: <204416.c1336409400@nixpkgs.nixlore.dev>
-In-Reply-To: <204416@nixpkgs.nixlore.dev>
-References: <204416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.django_classytags: 3.0.1 -> 4.0.0
+Date: Sun, 04 Dec 2022 13:16:31 +0000
+Message-ID: <204394.c1336409530@nixpkgs.nixlore.dev>
+In-Reply-To: <204394@nixpkgs.nixlore.dev>
+References: <204394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204416#issuecomment-1336409400
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204394#issuecomment-1336409530
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```sh-session
-$ nixpkgs-review pr 204416
-1 package marked as broken and skipped:
-lightningcss
-```
+Result of `nixpkgs-review pr 204394` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-First run failed.
+  2 packages built:
+
+- python310Packages.django_classytags
+- python39Packages.django_classytags
