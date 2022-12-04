@@ -1,20 +1,17 @@
-From: "Prism019" <Prism019@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK3 and GTK4 applications fail to display Noto CJK fonts.
-Date: Sun, 04 Dec 2022 03:12:00 +0000
-Message-ID: <204181.c1336309789@nixpkgs.nixlore.dev>
-In-Reply-To: <204181@nixpkgs.nixlore.dev>
-References: <204181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.46.3 -> 0.46.4
+Date: Sun, 04 Dec 2022 03:14:15 +0000
+Message-ID: <204388.r1203596337@nixpkgs.nixlore.dev>
+In-Reply-To: <204388@nixpkgs.nixlore.dev>
+References: <204388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204181#issuecomment-1336309789
-X-GitHub-Login: Prism019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204388#pullrequestreview-1203596337
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(to get around having to use `--impure` I entered a shell first)
-```
-❯ nix shell github:NixOS/nixpkgs/nixos-22.11#gnome.gnome-font-viewer
-❯ LC_ALL=en_US.UTF-8 gnome-font-viewer
-```
-Exhibits the same behaviour.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
