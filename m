@@ -1,108 +1,68 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] rustPlatform.cargoNextestHook: init
-Date: Sun, 04 Dec 2022 12:53:19 +0000
-Message-ID: <204472.patch.fa1814cfaf15@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] rustPlatform.buildRustPackage: add useNextest option to check with cargo-nextest
+Date: Sun, 04 Dec 2022 12:53:20 +0000
+Message-ID: <204472.patch.be4b1829e11c@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/fa1814cfaf1592a17c78a20b64c81f19292bd9d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/be4b1829e11c3e4b6e3941df4b441182dd61b170
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rust/hooks/cargo-nextest-hook.sh          | 54 +++++++++++++++++++
- pkgs/build-support/rust/hooks/default.nix     | 10 ++++
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
+ pkgs/build-support/rust/build-rust-package/default.nix | 4 +++-
+ pkgs/development/compilers/rust/make-rust-platform.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
-new file mode 100644
-index 000000000000..de85683ead2a
---- /dev/null
-+++ b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
-@@ -0,0 +1,54 @@
-+declare -a checkFlags
-+declare -a cargoTestFlags
-+
-+cargoNextestHook() {
-+    echo "Executing cargoNextestHook"
-+
-+    runHook preCheck
-+
-+    if [[ -n "${buildAndTestSubdir-}" ]]; then
-+        pushd "${buildAndTestSubdir}"
-+    fi
-+
-+    if [[ -z ${dontUseCargoParallelTests-} ]]; then
-+        threads=$NIX_BUILD_CORES
-+    else
-+        threads=1
-+    fi
-+
-+    if [ "${cargoCheckType}" != "debug" ]; then
-+        cargoCheckProfileFlag="--${cargoCheckType}"
-+    fi
-+
-+    if [ -n "${cargoCheckNoDefaultFeatures-}" ]; then
-+        cargoCheckNoDefaultFeaturesFlag=--no-default-features
-+    fi
-+
-+    if [ -n "${cargoCheckFeatures-}" ]; then
-+        cargoCheckFeaturesFlag="--features=${cargoCheckFeatures// /,}"
-+    fi
-+
-+    argstr="${cargoCheckProfileFlag} ${cargoCheckNoDefaultFeaturesFlag} ${cargoCheckFeaturesFlag}
-+        --target @rustTargetPlatformSpec@ --frozen ${cargoTestFlags}"
-+
-+    (
-+        set -x
-+        cargo nextest run \
-+              -j ${threads} \
-+              ${argstr} -- \
-+              ${checkFlags} \
-+              ${checkFlagsArray+"${checkFlagsArray[@]}"}
-+    )
-+
-+    if [[ -n "${buildAndTestSubdir-}" ]]; then
-+        popd
-+    fi
-+
-+    echo "Finished cargoNextestHook"
-+
-+    runHook postCheck
-+}
-+
-+if [ -z "${dontCargoCheck-}" ] && [ -z "${checkPhase-}" ]; then
-+  checkPhase=cargoNextestHook
-+fi
-diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
-index 6ee122adb52a..b9bbac371985 100644
---- a/pkgs/build-support/rust/hooks/default.nix
-+++ b/pkgs/build-support/rust/hooks/default.nix
-@@ -1,6 +1,7 @@
- { buildPackages
- , callPackage
- , cargo
-+, cargo-nextest
- , clang
- , lib
- , makeSetupHook
-@@ -55,6 +56,15 @@ in {
-       };
-     } ./cargo-install-hook.sh) {};
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 812831c2959c..679e10a3442e 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -9,6 +9,7 @@
+ , cargoBuildHook
+ , cargoCheckHook
+ , cargoInstallHook
++, cargoNextestHook
+ , cargoSetupHook
+ , rustc
+ , libiconv
+@@ -40,6 +41,7 @@
+ , checkNoDefaultFeatures ? buildNoDefaultFeatures
+ , buildFeatures ? [ ]
+ , checkFeatures ? buildFeatures
++, useNextest ? false
+ , depsExtraArgs ? {}
  
-+  cargoNextestHook = callPackage ({ }:
-+    makeSetupHook {
-+      name = "cargo-nextest-hook.sh";
-+      deps = [ cargo cargo-nextest ];
-+      substitutions = {
-+        inherit rustTargetPlatformSpec;
-+      };
-+    } ./cargo-nextest-hook.sh) {};
-+
-   cargoSetupHook = callPackage ({ }:
-     makeSetupHook {
-       name = "cargo-setup-hook.sh";
+ # Toggles whether a custom sysroot is created when the target is a .json file.
+@@ -117,7 +119,7 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+     cacert
+     git
+     cargoBuildHook
+-    cargoCheckHook
++    (if useNextest then cargoNextestHook else cargoCheckHook)
+     cargoInstallHook
+     cargoSetupHook
+     rustc
+diff --git a/pkgs/development/compilers/rust/make-rust-platform.nix b/pkgs/development/compilers/rust/make-rust-platform.nix
+index b859d01dc085..f61ba57d7b95 100644
+--- a/pkgs/development/compilers/rust/make-rust-platform.nix
++++ b/pkgs/development/compilers/rust/make-rust-platform.nix
+@@ -14,7 +14,7 @@ rec {
+ 
+   buildRustPackage = callPackage ../../../build-support/rust/build-rust-package {
+     git = buildPackages.gitMinimal;
+-    inherit stdenv cargoBuildHook cargoCheckHook cargoInstallHook cargoSetupHook
++    inherit stdenv cargoBuildHook cargoCheckHook cargoInstallHook cargoNextestHook cargoSetupHook
+       fetchCargoTarball importCargoLock rustc;
+   };
+ 
+@@ -31,5 +31,5 @@ rec {
+   # Hooks
+   inherit (callPackage ../../../build-support/rust/hooks {
+     inherit stdenv cargo rustc;
+-  }) cargoBuildHook cargoCheckHook cargoInstallHook cargoSetupHook maturinBuildHook bindgenHook;
++  }) cargoBuildHook cargoCheckHook cargoInstallHook cargoNextestHook cargoSetupHook maturinBuildHook bindgenHook;
+ }
