@@ -1,51 +1,34 @@
-From: "Chuang Zhu" <git@chuang.cz>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/62] glslang: fix broken paths in output cmake files
-Date: Sun, 04 Dec 2022 12:52:16 +0000
-Message-ID: <204471.patch.a8dff7e9efb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/62] bundler: 2.3.25 -> 2.3.26
+Date: Sun, 04 Dec 2022 12:52:17 +0000
+Message-ID: <204471.patch.92bab47f2d34@nixpkgs.nixlore.dev>
 In-Reply-To: <204471@nixpkgs.nixlore.dev>
 References: <204471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/a8dff7e9efb2a4205d13cd766540d458b0f2b658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/92bab47f2d343fc7aeff9dc8035cdda3b5ec3780
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 40655660032852e0ab88ec6164c53e5c6329a9ed)
+(cherry picked from commit 11563bf92fc8ea48ecdb5157b92854395e190d8b)
 ---
- pkgs/development/compilers/glslang/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
-index dddf7a2b63d5..d93f647f8462 100644
---- a/pkgs/development/compilers/glslang/default.nix
-+++ b/pkgs/development/compilers/glslang/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchFromGitHub
-+, fetchpatch
- , bison
- , cmake
- , jq
-@@ -26,6 +27,20 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
+index 5ba3503d9861..f75d0a65074d 100644
+--- a/pkgs/development/ruby-modules/bundler/default.nix
++++ b/pkgs/development/ruby-modules/bundler/default.nix
+@@ -4,8 +4,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "bundler";
+-  version = "2.3.25";
+-  source.sha256 = "sha256-/YHsRjXEGJtm/QeJU31cs4s4ELcHZfbh6C3aFbl1ka0=";
++  version = "2.3.26";
++  source.sha256 = "sha256-HuU832HnKK2Cxtv/Bs/NhVHVQi6I6GID8OLb6a6Zngk=";
+   dontPatchShebangs = true;
  
-   nativeBuildInputs = [ cmake python3 bison jq ];
- 
-+  patches = [
-+    # https://github.com/NixOS/nixpkgs/pull/201747
-+    (fetchpatch {
-+      name = "Fix-locations-of-cmake-files-in-side-compat-shims.patch";
-+      url = "https://github.com/KhronosGroup/glslang/commit/88fd417b0bb7d91755961c70e846d274c182f2b0.patch";
-+      hash = "sha256-rjeaPX5Ieem6zkICNvPd2SjvvLzG5wBERZfDLZEJsAk=";
-+    })
-+    (fetchpatch {
-+      name = "Use-CMAKE_INSTALL_FULL_LIBDIR-in-compat-cmake-files.patch";
-+      url = "https://github.com/KhronosGroup/glslang/commit/7627bd89583c5aafb8b38c81c15494019271fabf.patch";
-+      hash = "sha256-1Dwhn78PG4gAGgEwTXpC+mkZRyvy8sTIsEvihXFeNaQ=";
-+    })
-+  ];
-+
-   postPatch = ''
-     cp --no-preserve=mode -r "${spirv-tools.src}" External/spirv-tools
-     ln -s "${spirv-headers.src}" External/spirv-tools/external/spirv-headers
+   passthru.updateScript = writeScript "gem-update-script" ''
