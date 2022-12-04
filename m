@@ -1,22 +1,19 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calico-various,calicoctl,confd-calico: init at 3.24.5
-Date: Sun, 04 Dec 2022 10:16:39 +0000
-Message-ID: <203932.rc1038943837@nixpkgs.nixlore.dev>
-In-Reply-To: <203932.patch.112fa9293858@nixpkgs.nixlore.dev>
-References: <203932@nixpkgs.nixlore.dev> <203932.patch.112fa9293858@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2022 10:17:26 +0000
+Message-ID: <203932.r1203629930@nixpkgs.nixlore.dev>
+In-Reply-To: <203932@nixpkgs.nixlore.dev>
+References: <203932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203932#discussion_r1038943837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203932#pullrequestreview-1203629930
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27822,6 +27822,8 @@ with pkgs;
->  
->    calibre-web = callPackage ../servers/calibre-web { };
->  
-> +  inherit (callPackage ../applications/networking/cluster/calico {}) calico-apiserver calico-app-policy calico-cni-plugin calico-kube-controllers calico-pod2daemon calico-typha calicoctl confd-calico;
+Changes requested.
 
-This line is quite long, it would look better if we split these.
+We should specify `ldflags` for all packages: the complicated part is that they [differ a lot](https://github.com/projectcalico/calico/search?q=ldflags). The bare minimum should be `[ "-s" "-w" ]` as per #177698. 
+
+You should also declare `meta.mainProgram` so that it would be possible to run these packages via `nix run nixpkgs#calico-foobar`.
