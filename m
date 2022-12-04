@@ -1,15 +1,24 @@
-From: "PetarKirov" <PetarKirov@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.1.6 -> 2.1.7
-Date: Sun, 04 Dec 2022 21:14:49 +0000
-Message-ID: <204043.c1336518952@nixpkgs.nixlore.dev>
-In-Reply-To: <204043@nixpkgs.nixlore.dev>
-References: <204043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcb: init at 1.2
+Date: Sun, 04 Dec 2022 21:15:06 +0000
+Message-ID: <203916.rc1039031090@nixpkgs.nixlore.dev>
+In-Reply-To: <203916.rc1038979300@nixpkgs.nixlore.dev>
+References: <203916@nixpkgs.nixlore.dev> <203916.rc1038979300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204043#issuecomment-1336518952
-X-GitHub-Login: PetarKirov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203916#discussion_r1039031090
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @r-burns can this PR be backported to 22.11, so that `latestCompatibleLinuxPackages` can be bumped to 6.0?
+> diff --git a/pkgs/tools/security/tcb/fix-makefiles.patch b/pkgs/tools/security/tcb/fix-makefiles.patch
+> @@ -0,0 +1,54 @@
+> +diff --git a/Make.defs b/Make.defs
+
+I don't think so.
+Many other projects follow GNU convention about installation directories; indeed even CMake has support to it:
+
+https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html
+
+https://www.gnu.org/prep/standards/html_node/Directory-Variables.html
