@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 7.8.3 -> 7.9.0
-Date: Sun, 04 Dec 2022 13:20:16 +0000
-Message-ID: <204237.merged.1670160016@nixpkgs.nixlore.dev>
-In-Reply-To: <204237@nixpkgs.nixlore.dev>
-References: <204237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastly: 4.4.0 -> 4.4.1
+Date: Sun, 04 Dec 2022 13:20:17 +0000
+Message-ID: <204393.r1203653044@nixpkgs.nixlore.dev>
+In-Reply-To: <204393@nixpkgs.nixlore.dev>
+References: <204393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204237
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204393#pullrequestreview-1203653044
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e71521a0e429fa89719046063a31bd398e92c95a.
+Change looks good to me.
