@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.bleak-retry-connector: 2.8.7 -> 2.9.0, python310Packages.aiohomekit: 2.3.5 -> 2.4.0
-Date: Sun, 04 Dec 2022 12:15:54 +0000
-Message-ID: <204436.merged.1670156154@nixpkgs.nixlore.dev>
-In-Reply-To: <204436@nixpkgs.nixlore.dev>
-References: <204436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioecowitt: 2022.09.3 -> 2022.11.0
+Date: Sun, 04 Dec 2022 12:16:29 +0000
+Message-ID: <204455.merged.1670156189@nixpkgs.nixlore.dev>
+In-Reply-To: <204455@nixpkgs.nixlore.dev>
+References: <204455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204455
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a567c314eba47a4bd4b4b0a4e3d91161a8046ce.
+Merged into master as 0360a6e60b0c4630e1712085102cf6272321104e.
