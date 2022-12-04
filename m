@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fnotifystat: 0.02.07 -> 0.02.08
-Date: Sun, 04 Dec 2022 13:33:24 +0000
-Message-ID: <204092.merged.1670160804@nixpkgs.nixlore.dev>
-In-Reply-To: <204092@nixpkgs.nixlore.dev>
-References: <204092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] dolibarr: 16.0.1 -> 16.0.3
+Date: Sun, 04 Dec 2022 13:33:58 +0000
+Message-ID: <204478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204092
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204478
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cb169b440401e78d48d4c768fce74e22a9585af.
+Bot-based backport to `release-22.11`, triggered by a label in #202830.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204478
+base-commit: 267a3d939c3aa4cea15d3b1ccac59f5e29c05bb3
