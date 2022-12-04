@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.skia-pathops: 0.7.2 -> 0.7.4
-Date: Sun, 04 Dec 2022 10:29:26 +0000
-Message-ID: <204230.merged.1670149766@nixpkgs.nixlore.dev>
-In-Reply-To: <204230@nixpkgs.nixlore.dev>
-References: <204230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastly: 4.4.0 -> 4.4.1
+Date: Sun, 04 Dec 2022 10:29:41 +0000
+Message-ID: <204393.r1203631556@nixpkgs.nixlore.dev>
+In-Reply-To: <204393@nixpkgs.nixlore.dev>
+References: <204393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204393#pullrequestreview-1203631556
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 12d75d5f2dc1a800f86a102ce39c08b1fba7467f.
+Approved.
+
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
