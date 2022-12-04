@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.django_classytags: 3.0.1 -> 4.0.0
-Date: Sun, 04 Dec 2022 13:16:31 +0000
-Message-ID: <204394.c1336409530@nixpkgs.nixlore.dev>
-In-Reply-To: <204394@nixpkgs.nixlore.dev>
-References: <204394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightningcss: 1.17.0 -> 1.17.1
+Date: Sun, 04 Dec 2022 13:17:26 +0000
+Message-ID: <204416.rc1038969078@nixpkgs.nixlore.dev>
+In-Reply-To: <204416.patch.ae5a00be39af@nixpkgs.nixlore.dev>
+References: <204416@nixpkgs.nixlore.dev> <204416.patch.ae5a00be39af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204394#issuecomment-1336409530
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204416#discussion_r1038969078
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 204394` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/lightningcss/default.nix b/pkgs/development/tools/lightningcss/default.nix
+> @@ -1,31 +1,39 @@
+> [...]
+> +  cargoTestFlags = [
+> +    "--lib"
+> +  ];
+>  
+>    meta = with lib; {
+>      description = "Extremely fast CSS parser, transformer, and minifier written in Rust";
+>      homepage = "https://lightningcss.dev/";
+> +    chagnelog = "https://github.com/parcel-bundler/lightningcss/releases/tag/v${version}";
 
-  2 packages built:
-
-- python310Packages.django_classytags
-- python39Packages.django_classytags
+Typo: `chagnelog`
