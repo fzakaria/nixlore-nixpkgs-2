@@ -1,17 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.rapidfuzz: 2.13.2 -> 2.13.3 and fix darwin build
-Date: Sun, 04 Dec 2022 00:02:08 +0000
-Message-ID: <204153.c1336281854@nixpkgs.nixlore.dev>
-In-Reply-To: <204153@nixpkgs.nixlore.dev>
-References: <204153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dinghy: 0.15.0 -> 1.0.0
+Date: Sun, 04 Dec 2022 00:07:18 +0000
+Message-ID: <204368.r1203585559@nixpkgs.nixlore.dev>
+In-Reply-To: <204368@nixpkgs.nixlore.dev>
+References: <204368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204153#issuecomment-1336281854
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204368#pullrequestreview-1203585559
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying again to see if the segmentation fault in the x86_64-darwin build is reproducible. It was not locally on a GitHub runner.
+Approved.
 
-@ofborg build python310Packages.levenshtein
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
