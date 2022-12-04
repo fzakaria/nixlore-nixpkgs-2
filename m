@@ -1,30 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] open-vm-tools: add changelog to meta
-Date: Sun, 04 Dec 2022 11:59:46 +0000
-Message-ID: <204468.patch.e28c015ba2f1@nixpkgs.nixlore.dev>
-In-Reply-To: <204468@nixpkgs.nixlore.dev>
-References: <204468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oh-my-posh: 12.22.0 -> 12.25.0
+Date: Sun, 04 Dec 2022 12:05:02 +0000
+Message-ID: <204466.rc1038958856@nixpkgs.nixlore.dev>
+In-Reply-To: <204466.rc1038957941@nixpkgs.nixlore.dev>
+References: <204466@nixpkgs.nixlore.dev> <204466.rc1038957941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204468/commits/e28c015ba2f16c5d3062ddb98de27e52866cffc4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204466#discussion_r1038958856
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/open-vm-tools/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/tools/oh-my-posh/default.nix b/pkgs/development/tools/oh-my-posh/default.nix
+> @@ -1,25 +1,39 @@
+> [...]
+> +  version = "12.25.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "jandedobbeleer";
+>      repo = pname;
+> -    rev = "v${version}";
+> -    hash = "sha256-UIoMJjZrU9aDGnDx5K2SJO6lBgivMqGUDbtTfF3WfNE=";
+> +    rev = "refs/tags/v${version}";
 
-diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-index fa8c3a6bca3d..b060c6290493 100644
---- a/pkgs/applications/virtualization/open-vm-tools/default.nix
-+++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
-@@ -137,6 +137,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     homepage = "https://github.com/vmware/open-vm-tools";
-+    changelog = "https://github.com/vmware/open-vm-tools/releases/tag/stable-${version}";
-     description = "Set of tools for VMWare guests to improve host-guest interaction";
-     longDescription = ''
-       A set of services and modules that enable several features in VMware products for
+See https://discourse.nixos.org/t/why-is-the-r-ryantm-bot-using-refs-tags-in-the-version/20519
