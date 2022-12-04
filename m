@@ -1,17 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: 33.0.3 -> 33.0.3p1
-Date: Sat, 03 Dec 2022 20:37:10 +0000
-Message-ID: <201090.c1336253818@nixpkgs.nixlore.dev>
-In-Reply-To: <201090@nixpkgs.nixlore.dev>
-References: <201090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] Cinnamon 5.6
+Date: Sun, 04 Dec 2022 01:31:35 +0000
+Message-ID: <201328.c1336296076@nixpkgs.nixlore.dev>
+In-Reply-To: <201328@nixpkgs.nixlore.dev>
+References: <201328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201090#issuecomment-1336253818
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328#issuecomment-1336296076
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for my lack of a response and thanks for the bump and awesome Darwin cleanup! :)
-
-I just noticed that we can even cleanup the `postInstall` part now and updated the description as well: https://github.com/NixOS/nixpkgs/pull/204348
+@mkg20001 Re-enabled thanks.
