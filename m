@@ -1,58 +1,64 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oapi-codegen: add changelog to meta
-Date: Sun, 04 Dec 2022 11:38:27 +0000
-Message-ID: <204461.patch.f264e5e53259@nixpkgs.nixlore.dev>
-In-Reply-To: <204461@nixpkgs.nixlore.dev>
-References: <204461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] tests.trivial-builders.references: refactor and move expressions into trivial-builders/test/references
+Date: Sun, 04 Dec 2022 11:40:24 +0000
+Message-ID: <204462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204461/commits/f264e5e5325909380c7cdeb0d02e62d1bed885c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204462
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/oapi-codegen/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/oapi-codegen/default.nix b/pkgs/tools/networking/oapi-codegen/default.nix
-index a45740cc5024..af5509033cb5 100644
---- a/pkgs/tools/networking/oapi-codegen/default.nix
-+++ b/pkgs/tools/networking/oapi-codegen/default.nix
-@@ -1,4 +1,7 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
- 
- buildGoModule rec {
-   pname = "oapi-codegen";
-@@ -7,19 +10,20 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "deepmap";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-VbaGFTDfe/bm4EP3chiG4FPEna+uC4HnfGG4C7YUWHc=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-VbaGFTDfe/bm4EP3chiG4FPEna+uC4HnfGG4C7YUWHc=";
-   };
- 
--  vendorSha256 = "sha256-o9pEeM8WgGVopnfBccWZHwFR420mQAA4K/HV2RcU2wU=";
-+  vendorHash = "sha256-o9pEeM8WgGVopnfBccWZHwFR420mQAA4K/HV2RcU2wU=";
- 
-   # Tests use network
-   doCheck = false;
- 
-   meta = with lib; {
-     description = "Go client and server OpenAPI 3 generator";
--    homepage    = "https://github.com/deepmap/oapi-codegen";
--    license     = licenses.asl20;
--    maintainers = [ maintainers.j4m3s ];
-+    homepage = "https://github.com/deepmap/oapi-codegen";
-+    changelog = "https://github.com/deepmap/oapi-codegen/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ j4m3s ];
-   };
- }
+Make a `testScriptBin` that contains the substituted test script.
+* Add an `installCheckPhase` to check the result script with ShellCheck.
+* Passthru as `references.testScriptBin` to run the (substituted) test script directly (without VM).
+* Drop the logic in build script that detects if it is run in the Nix sandbox.
+* Inline sample application; drop invoke-*.nix.
+
+Format expressions.
+* Format with `nixpkgs-fmt`.
+* Use multi-line style of set patterns.
+
+Call the `samples` with `callPackage`.
+* Rename `sample` to `samples`.
+* Take individual packages / build helpers directly from the set pattern.
+* Define `cleanSamples` to filter out overriders such as `<pkg>.override` added by `callPackage`.
+
+Passthru samples and invocation results for easier debugging.
+* Passthru `samples`, `references` and `directReferences`
+
+Move all the related files into directory `trivial-builders/test/reference`
+* Make the `trivial-builders/test` directory cleaner, and `samples.nix` not ambiguous.
+* Call it with `callPackage ./references { }` instead of `callPackaeg ./references.nix` in `trivial-builders/test/default.nix`.
+* Pass it into `tests.trivial-builders.writeStringReferencesToFile`
+
+Cc: @roberth
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204462
+base-commit: 17572dd79fb56671aeb81780c1161234e3450a7b
