@@ -1,18 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Issue template improvements
-Date: Sun, 04 Dec 2022 21:35:53 +0000
-Message-ID: <204460.c1336523148@nixpkgs.nixlore.dev>
-In-Reply-To: <204460@nixpkgs.nixlore.dev>
-References: <204460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] tmuxPlugins.copy-toolkit: init at 1.1
+Date: Sun, 04 Dec 2022 21:45:22 +0000
+Message-ID: <204519.r1203712165@nixpkgs.nixlore.dev>
+In-Reply-To: <204519@nixpkgs.nixlore.dev>
+References: <204519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204460#issuecomment-1336523148
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204519#pullrequestreview-1203712165
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, how would one make such a form optional? I personally hate those for a few reasons
+Approved.
 
-- They are needlessly strict, whereas with a template it's clear that you can edit it to make the issue look good
-- No proper preview functionality
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
