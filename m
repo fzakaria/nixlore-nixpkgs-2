@@ -1,43 +1,28 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tests.trivial-builders.references fails to build: The option `meta.description' does not exist
-Date: Sun, 04 Dec 2022 11:14:56 +0000
-Message-ID: <204456@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_rocm-related:_5.3.3_=E2=86=92_5.4.0?=
+Date: Sun, 04 Dec 2022 11:16:21 +0000
+Message-ID: <204378.rc1038951802@nixpkgs.nixlore.dev>
+In-Reply-To: <204378.patch.9b98f8433af2@nixpkgs.nixlore.dev>
+References: <204378@nixpkgs.nixlore.dev> <204378.patch.9b98f8433af2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204456
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204378#discussion_r1038951802
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build `tests.trivial-builders.references`
+> diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
+> @@ -172,6 +169,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      #!/usr/bin/env nix-shell
+>      #!nix-shell -i bash -p curl jq common-updater-scripts nix-prefetch-github
+>      version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCm-Developer-Tools/HIP/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
+> +
+> +    IFS='.'
+> +    read -a version_arr <<< "$version"
 
-### Build log
-```console
-$ nix-build --no-out-link -A tests.trivial-builders.references
-error: The option `meta.description' does not exist. Definition values:
-       - In `makeTest parameters': "Run the Nixpkgs trivial builders tests"
-(use '--show-trace' to show detailed location information)
+My bash is a bit rusty but doesn't
+```suggestion
+    IFS='.' read -a version_arr <<< "$version"
 ```
-### Additional context
-Building against the master branch commit cee75d23a9825985cad20b0deaac752766f6725c.
-
-`nix build -A tests.trivial-builders.references` is the instructed way to build the tests by [`pkgs/build-support/trivial-builders/test/references.nix`](https://github.com/NixOS/nixpkgs/blob/cee75d23a9825985cad20b0deaac752766f6725c/pkgs/build-support/trivial-builders/test/references.nix).
-
-The error might be caused by the attribute `meta` specified in the above file. I think it's a bug of the builder `nixosTest` since adding the `meta` attributes should be encouraged and that the builder should handle it properly.
-
-### Notify maintainers
-
-@roberth
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/204456
+also work?
