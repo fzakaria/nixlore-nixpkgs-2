@@ -1,39 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.yalexs-ble: add changelog to meta
-Date: Sun, 04 Dec 2022 10:21:04 +0000
-Message-ID: <204436.patch.4322694dcadf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.bleak-retry-connector: 2.8.7 -> 2.9.0
+Date: Sun, 04 Dec 2022 10:21:05 +0000
+Message-ID: <204436.patch.4cc21802ebb0@nixpkgs.nixlore.dev>
 In-Reply-To: <204436@nixpkgs.nixlore.dev>
 References: <204436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204436/commits/4322694dcadf415d4a8a80b4e8e7a2a5e86fa680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204436/commits/4cc21802ebb087a50890c93dfe8ffc3257b24b96
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/Bluetooth-Devices/bleak-retry-connector/compare/refs/tags/v2.8.7...v2.9.0
 ---
- pkgs/development/python-modules/yalexs-ble/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../python-modules/bleak-retry-connector/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yalexs-ble/default.nix b/pkgs/development/python-modules/yalexs-ble/default.nix
-index 084feb2e6ca4..5056727e941f 100644
---- a/pkgs/development/python-modules/yalexs-ble/default.nix
-+++ b/pkgs/development/python-modules/yalexs-ble/default.nix
+diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+index af101a7a07ef..b040ef83d9d9 100644
+--- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
++++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "bleak-retry-connector";
+-  version = "2.8.7";
++  version = "2.9.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
 @@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "bdraco";
+     owner = "Bluetooth-Devices";
      repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-cU4aeJlRBwxQm6a/rqpO2HVZfz/vfEo4P5x+BjKqqeo=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-V/MXy2Q8iUFmEqnUygIoPisq0ZY9gO31QEXLajYtDUo=";
++    hash = "sha256-U9Urxu7BdTTecONcb2d6jg9oE6fmdNMEVSayLNQiyvY=";
    };
  
-@@ -53,6 +53,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library for Yale BLE devices";
-     homepage = "https://github.com/bdraco/yalexs-ble";
-+    changelog = "https://github.com/bdraco/yalexs-ble/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ gpl3Only ];
-     maintainers = with maintainers; [ fab ];
-   };
+   postPatch = ''
