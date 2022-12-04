@@ -1,84 +1,76 @@
 From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] supergfxctl: init at 5.0.1
-Date: Sun, 04 Dec 2022 12:54:02 +0000
-Message-ID: <204472.patch.5572f86adb12@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] nixos/supergfxctl: init
+Date: Sun, 04 Dec 2022 12:54:03 +0000
+Message-ID: <204472.patch.d2bb97bf9e76@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/5572f86adb121a915f75a482b77d4c90668b190f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/d2bb97bf9e7665b413c0987c503c68d110eb3c66
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../system/supergfxctl/default.nix            | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/applications/system/supergfxctl/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/hardware/supergfxd.nix | 38 +++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/supergfxd.nix
 
-diff --git a/pkgs/applications/system/supergfxctl/default.nix b/pkgs/applications/system/supergfxctl/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 3d6f1e84ecec..765a532407f7 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -477,6 +477,7 @@
+   ./services/hardware/sane_extra_backends/brscan5.nix
+   ./services/hardware/sane_extra_backends/dsseries.nix
+   ./services/hardware/spacenavd.nix
++  ./services/hardware/supergfxd.nix
+   ./services/hardware/tcsd.nix
+   ./services/hardware/tlp.nix
+   ./services/hardware/thinkfan.nix
+diff --git a/nixos/modules/services/hardware/supergfxd.nix b/nixos/modules/services/hardware/supergfxd.nix
 new file mode 100644
-index 000000000000..f1a88e39e4e7
+index 000000000000..abb6bedb98ff
 --- /dev/null
-+++ b/pkgs/applications/system/supergfxctl/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitLab
-+, pkg-config
-+, systemd
-+}:
++++ b/nixos/modules/services/hardware/supergfxd.nix
+@@ -0,0 +1,38 @@
++{ config, lib, pkgs, ... }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "supergfxctl";
-+  version = "5.0.1";
++let
++  cfg = config.services.supergfxd;
++  ini = pkgs.formats.ini { };
++in
++{
++  options = {
++    services.supergfxd = {
++      enable = lib.mkEnableOption (lib.mdDoc "Enable the supergfxd service");
 +
-+  src = fetchFromGitLab {
-+    owner = "asus-linux";
-+    repo = "supergfxctl";
-+    rev = version;
-+    hash = "sha256-4q+7F8s6y+oDkBUKIBBsXZ2EtADcChdnjmABjBUnH9k=";
++      settings = lib.mkOption {
++        type = lib.types.nullOr ini.type;
++        default = null;
++        description = lib.mdDoc ''
++          The content of /etc/supergfxd.conf.
++          See https://gitlab.com/asus-linux/supergfxctl/#config-options-etcsupergfxdconf.
++        '';
++      };
++    };
 +  };
 +
-+  cargoSha256 = "sha256-nfs9sUq9569qXsC7JYMzrRPdQQm/l4HZANlG7827K8o=";
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.supergfxctl ];
 +
-+  postPatch = ''
-+    substituteInPlace data/supergfxd.service --replace /usr/bin/supergfxd $out/bin/supergfxd
-+    substituteInPlace data/99-nvidia-ac.rules --replace /usr/bin/systemctl ${systemd}/bin/systemctl
-+  '';
++    environment.etc."supergfxd.conf" = lib.mkIf (cfg.settings != null) (ini.generate "supergfxd.conf" cfg.settings);
 +
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ systemd ];
++    services.dbus.enable = true;
 +
-+  # upstream doesn't have tests, don't build twice just to find that out
-+  doCheck = false;
++    systemd.packages = [ pkgs.supergfxctl ];
++    systemd.services.supergfxd.wantedBy = [ "multi-user.target" ];
 +
-+  postInstall = ''
-+    install -Dm444 -t $out/lib/udev/rules.d/ data/*.rules
-+    install -Dm444 -t $out/share/dbus-1/system.d/ data/org.supergfxctl.Daemon.conf
-+    install -Dm444 -t $out/lib/systemd/system/ data/supergfxd.service
-+  '';
-+
-+  meta = with lib; {
-+    description = "A GPU switching utility, mostly for ASUS laptops";
-+    homepage = "https://gitlab.com/asus-linux/supergfxctl";
-+    license = licenses.mpl20;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = [ maintainers.k900 ];
++    services.dbus.packages = [ pkgs.supergfxctl ];
++    services.udev.packages = [ pkgs.supergfxctl ];
 +  };
++
++  meta.maintainers = pkgs.supergfxctl.meta.maintainers;
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f30247a59c4..706d99e74a55 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3330,6 +3330,8 @@ with pkgs;
- 
-   sshs = callPackage ../development/tools/sshs { };
- 
-+  supergfxctl = callPackage ../applications/system/supergfxctl { };
-+
-   titaniumenv = callPackage ../development/mobile/titaniumenv { };
- 
-   abootimg = callPackage ../development/mobile/abootimg {};
