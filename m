@@ -1,21 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/62] staging-next-22.11 - iteration 1 - 2022-12-04
-Date: Sun, 04 Dec 2022 12:52:12 +0000
-Message-ID: <204471@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/62] glib: fix cross compile
+Date: Sun, 04 Dec 2022 12:52:13 +0000
+Message-ID: <204471.patch.82b95c2bc363@nixpkgs.nixlore.dev>
+In-Reply-To: <204471@nixpkgs.nixlore.dev>
+References: <204471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/82b95c2bc363e8ebb9bd410ec37a6674767660ec
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-22.11/unstable#tabs-constituents
-- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-22.11
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-22.11 PR: _none_ this time
+Made libxslt an unconditional input. It's used for building man pages,
+which are enabled on cross builds.
 
+(cherry picked from commit e9c35f11c2f90d80ad33854525f5a16c8d3f8cfc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204471
-base-commit: e8ec26f41fd94805d8fbf2552d8e7a449612c08e
+ pkgs/development/libraries/glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 9fc05f5f8754..4f4b6b6dd3a6 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -152,12 +152,12 @@ stdenv.mkDerivation (finalAttrs: {
+     perl
+     python3
+     gettext
++    libxslt
++    docbook_xsl
+   ] ++ lib.optionals buildDocs [
+     gtk-doc
+-    docbook_xsl
+     docbook_xml_dtd_45
+     libxml2
+-    libxslt
+   ];
+ 
+   propagatedBuildInputs = [ zlib libffi gettext libiconv ];
