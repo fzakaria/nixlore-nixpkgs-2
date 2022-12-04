@@ -1,39 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/6]_networkmanager:_1.40.2_=E2=86=92_1.40.6?=
-Date: Sun, 04 Dec 2022 00:57:16 +0000
-Message-ID: <204383.patch.d6e3bd194333@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/6]_mobile-broadband-provider-info:_20220725_=E2=86=92_?= =?utf-8?q?20221107?=
+Date: Sun, 04 Dec 2022 00:57:17 +0000
+Message-ID: <204383.patch.26c6895e1005@nixpkgs.nixlore.dev>
 In-Reply-To: <204383@nixpkgs.nixlore.dev>
 References: <204383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204383/commits/d6e3bd1943332b6db5d45075ccae413de7f14511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204383/commits/26c6895e1005b3e4f6dfe0d16afbd1f12d0a054c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/compare/1.40.2...1.40.6
+https://gitlab.gnome.org/GNOME/mobile-broadband-provider-info/-/compare/20220725...20221107
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/tools/networking/networkmanager/default.nix | 4 ++--
+ pkgs/data/misc/mobile-broadband-provider-info/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index 3a2b2ef175e9..03c205f2d647 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -58,11 +58,11 @@ let
- in
+diff --git a/pkgs/data/misc/mobile-broadband-provider-info/default.nix b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
+index 85f45ec516df..104ec58f718f 100644
+--- a/pkgs/data/misc/mobile-broadband-provider-info/default.nix
++++ b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
+@@ -2,11 +2,11 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "networkmanager";
--  version = "1.40.2";
-+  version = "1.40.6";
+   pname = "mobile-broadband-provider-info";
+-  version = "20220725";
++  version = "20221107";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/NetworkManager/${lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
--    sha256 = "sha256-sSbnWiNJNsmcR7JZxVEg692b92rE79MMmBHlagSBwnM=";
-+    sha256 = "sha256-LwJbLVr33lk7v0fBfk2YorlgjqkKgmD7CAgL6XQ5U04=";
+     url = "mirror://gnome/sources/${pname}/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-SEWuAcKH8t+wIrxi1ZoUiHP/xKZz9RAgViZXQm1jKs0=";
++    sha256 = "sha256-2TOSVmw0epbu2V2oxmpdoN2U9BFc+zowX/JoLGTP2BA=";
    };
  
-   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
+   nativeBuildInputs = [
