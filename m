@@ -1,23 +1,27 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "JensAc" <JensAc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xk6: init at 0.6.1
-Date: Sat, 03 Dec 2022 09:01:19 +0000
-Message-ID: <163018.rc1038752241@nixpkgs.nixlore.dev>
-In-Reply-To: <163018.patch.ae17257ea319@nixpkgs.nixlore.dev>
-References: <163018@nixpkgs.nixlore.dev> <163018.patch.ae17257ea319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dcpj315w{lpr, -cupswrapper}: init at 1.1.3
+Date: Sun, 04 Dec 2022 11:58:38 +0000
+Message-ID: <162871.rc1038957854@nixpkgs.nixlore.dev>
+In-Reply-To: <162871.rc1038751771@nixpkgs.nixlore.dev>
+References: <162871@nixpkgs.nixlore.dev> <162871.rc1038751771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163018#discussion_r1038752241
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162871#discussion_r1038957854
+X-GitHub-Login: JensAc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7078,6 +7078,10 @@ with pkgs;
->  
->    k6 = callPackage ../development/tools/k6 { };
->  
-> +  xk6 = callPackage ../development/tools/k6/xk6.nix {
-> +      go = go_1_17;
+> diff --git a/pkgs/misc/cups/drivers/brother/dcpj315w/default.nix b/pkgs/misc/cups/drivers/brother/dcpj315w/default.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    unpackPhase = "dpkg-deb -x $src $out";
+> +
+> +    installPhase = ''
+> +      substituteInPlace $out/opt/brother/Printers/${model}/lpd/filter${model} \
+> +      --replace /opt "$out/opt"
+> +
+> +      substituteInPlace $out/opt/brother/Printers/${model}/inf/brdcpj315wrc \
+> +      --replace "Letter" "A4"
 
-why is go1.17 required? it is currently eol
+If I remember well, the printer was always printing letter formarts even if A4 was selected. This lead to a shift of the printed area on the A4 page. As I only print A4, this did the trick for me. However, I don't know whether a print on letter would work fine with this setup.
