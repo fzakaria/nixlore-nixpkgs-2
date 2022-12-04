@@ -1,64 +1,82 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] tests.trivial-builders.references: refactor and move expressions into trivial-builders/test/references
-Date: Sun, 04 Dec 2022 11:40:24 +0000
-Message-ID: <204462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] trivial-builders/test/references-test.sh: lint with ShellCheck
+Date: Sun, 04 Dec 2022 11:40:25 +0000
+Message-ID: <204462.patch.1d56e7909d69@nixpkgs.nixlore.dev>
+In-Reply-To: <204462@nixpkgs.nixlore.dev>
+References: <204462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204462/commits/1d56e7909d692b4a8cd52d8d503391e63f279c7a
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Make a `testScriptBin` that contains the substituted test script.
-* Add an `installCheckPhase` to check the result script with ShellCheck.
-* Passthru as `references.testScriptBin` to run the (substituted) test script directly (without VM).
-* Drop the logic in build script that detects if it is run in the Nix sandbox.
-* Inline sample application; drop invoke-*.nix.
-
-Format expressions.
-* Format with `nixpkgs-fmt`.
-* Use multi-line style of set patterns.
-
-Call the `samples` with `callPackage`.
-* Rename `sample` to `samples`.
-* Take individual packages / build helpers directly from the set pattern.
-* Define `cleanSamples` to filter out overriders such as `<pkg>.override` added by `callPackage`.
-
-Passthru samples and invocation results for easier debugging.
-* Passthru `samples`, `references` and `directReferences`
-
-Move all the related files into directory `trivial-builders/test/reference`
-* Make the `trivial-builders/test` directory cleaner, and `samples.nix` not ambiguous.
-* Call it with `callPackage ./references { }` instead of `callPackaeg ./references.nix` in `trivial-builders/test/default.nix`.
-* Pass it into `tests.trivial-builders.writeStringReferencesToFile`
-
-Cc: @roberth
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204462
-base-commit: 17572dd79fb56671aeb81780c1161234e3450a7b
+ .../trivial-builders/test/references-test.sh  | 32 +++++++++++--------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/build-support/trivial-builders/test/references-test.sh b/pkgs/build-support/trivial-builders/test/references-test.sh
+index 473ca6e10769..4f464ac249fe 100755
+--- a/pkgs/build-support/trivial-builders/test/references-test.sh
++++ b/pkgs/build-support/trivial-builders/test/references-test.sh
+@@ -23,40 +23,46 @@ set -euo pipefail
+ # set -x
+ # PS4='+(${BASH_SOURCE}:${LINENO}): ${FUNCNAME[0]:+${FUNCNAME[0]}(): }'
+ 
+-cd "$(dirname ${BASH_SOURCE[0]})"  # nixpkgs root
++cd "$(dirname "${BASH_SOURCE[0]}")"  # nixpkgs root
+ 
+ if [[ -z ${SAMPLE:-} ]]; then
+   echo "Running the script directly is currently not supported."
+   echo "If you need to iterate, remove the raw path, which is not returned by nix-build."
+   exit 1
+-#   sample=( `nix-build --no-out-link sample.nix` )
+-#   directRefs=( `nix-build --no-out-link invoke-writeDirectReferencesToFile.nix` )
+-#   references=( `nix-build --no-out-link invoke-writeReferencesToFile.nix` )
++#   # shellcheck disable=SC2206 # deliberately unquoted
++#   sample=( $(nix-build --no-out-link sample.nix) )
++#   # shellcheck disable=SC2206 # deliberately unquoted
++#   directRefs=( $(nix-build --no-out-link invoke-writeDirectReferencesToFile.nix) )
++#   # shellcheck disable=SC2206 # deliberately unquoted
++#   references=( $(nix-build --no-out-link invoke-writeReferencesToFile.nix) )
+ #   echo "sample: ${#sample[@]}"
+ #   echo "direct: ${#directRefs[@]}"
+ #   echo "indirect: ${#references[@]}"
+ else
+   # Injected by Nix (to avoid evaluating in a derivation)
+   # turn them into arrays
+-  sample=($SAMPLE)
+-  directRefs=($DIRECT_REFS)
+-  references=($REFERENCES)
++  # shellcheck disable=SC2206 # deliberately unquoted
++  sample=( $SAMPLE )
++  # shellcheck disable=SC2206 # deliberately unquoted
++  directRefs=( $DIRECT_REFS )
++  # shellcheck disable=SC2206 # deliberately unquoted
++  references=( $REFERENCES )
+ fi
+ 
+ echo >&2 Testing direct references...
+ for i in "${!sample[@]}"; do
+-  echo >&2 Checking '#'$i ${sample[$i]} ${directRefs[$i]}
++  echo >&2 Checking "#$i" "${sample[$i]}" "${directRefs[$i]}"
+   diff -U3 \
+-    <(sort <${directRefs[$i]}) \
+-    <(nix-store -q --references ${sample[$i]} | sort)
++    <(sort <"${directRefs[$i]}") \
++    <(nix-store -q --references "${sample[$i]}" | sort)
+ done
+ 
+ echo >&2 Testing closure...
+ for i in "${!sample[@]}"; do
+-  echo >&2 Checking '#'$i ${sample[$i]} ${references[$i]}
++  echo >&2 Checking "#$i" "${sample[$i]}" "${references[$i]}"
+   diff -U3 \
+-    <(sort <${references[$i]}) \
+-    <(nix-store -q --requisites ${sample[$i]} | sort)
++    <(sort <"${references[$i]}") \
++    <(nix-store -q --requisites "${sample[$i]}" | sort)
+ done
+ 
+ echo 'OK!'
