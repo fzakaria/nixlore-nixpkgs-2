@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] ungoogled-chromium: 108.0.5359.72 -> 108.0.5359.95
-Date: Sun, 04 Dec 2022 12:44:05 +0000
-Message-ID: <204445.merged.1670157845@nixpkgs.nixlore.dev>
-In-Reply-To: <204445@nixpkgs.nixlore.dev>
-References: <204445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] operator-sdk: 1.25.2 -> 1.25.3
+Date: Sun, 04 Dec 2022 12:47:30 +0000
+Message-ID: <204470.r1203648610@nixpkgs.nixlore.dev>
+In-Reply-To: <204470@nixpkgs.nixlore.dev>
+References: <204470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204445
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204470#pullrequestreview-1203648610
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 267a3d939c3aa4cea15d3b1ccac59f5e29c05bb3.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
