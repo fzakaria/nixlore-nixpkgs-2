@@ -1,27 +1,22 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-code-generator: init at 0.25.4
-Date: Sun, 04 Dec 2022 10:18:52 +0000
-Message-ID: <203926.rc1038944182@nixpkgs.nixlore.dev>
-In-Reply-To: <203926.rc1038801906@nixpkgs.nixlore.dev>
-References: <203926@nixpkgs.nixlore.dev> <203926.rc1038801906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calico-various,calicoctl,confd-calico: init at 3.24.5
+Date: Sun, 04 Dec 2022 10:19:30 +0000
+Message-ID: <203932.rc1038944263@nixpkgs.nixlore.dev>
+In-Reply-To: <203932.rc1038943837@nixpkgs.nixlore.dev>
+References: <203932@nixpkgs.nixlore.dev> <203932.rc1038943837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203926#discussion_r1038944182
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203932#discussion_r1038944263
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/code-generator/default.nix b/pkgs/applications/networking/cluster/code-generator/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    owner = "kubernetes";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-GKF6DXvyZujInOZbV0ePUu71BEl1s/chNTN1PucdIYw=";
-> +  };
-> +
-> +  vendorHash = "sha256-zjgTtGen6a8TPi/DrwheTS1VQ+hd+KI7UHoyMZ4W4+k=";
-> +
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27822,6 +27822,8 @@ with pkgs;
+>  
+>    calibre-web = callPackage ../servers/calibre-web { };
+>  
+> +  inherit (callPackage ../applications/networking/cluster/calico {}) calico-apiserver calico-app-policy calico-cni-plugin calico-kube-controllers calico-pod2daemon calico-typha calicoctl confd-calico;
 
-See #177698.
+fair, but I am unclear on how to break apart these words, can you make a proposal that is syntactically valid?
