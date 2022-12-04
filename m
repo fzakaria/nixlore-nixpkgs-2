@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 9.2.6 -> 9.3.1
-Date: Sun, 04 Dec 2022 09:48:04 +0000
-Message-ID: <204350.merged.1670147284@nixpkgs.nixlore.dev>
-In-Reply-To: <204350@nixpkgs.nixlore.dev>
-References: <204350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaiscr: init at unstable-2020-10-21
+Date: Sun, 04 Dec 2022 09:50:09 +0000
+Message-ID: <204375.r1203625855@nixpkgs.nixlore.dev>
+In-Reply-To: <204375@nixpkgs.nixlore.dev>
+References: <204375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204350
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204375#pullrequestreview-1203625855
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 159e5723cf7bfb814f8e0cc6a871172919cb7287.
+Changes requested.
