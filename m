@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 9.2.6 -> 9.3.1
-Date: Sun, 04 Dec 2022 09:54:00 +0000
-Message-ID: <204350.c1336363535@nixpkgs.nixlore.dev>
-In-Reply-To: <204350@nixpkgs.nixlore.dev>
-References: <204350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.opentimestamps: 0.4.2 -> 0.4.3
+Date: Sun, 04 Dec 2022 09:55:42 +0000
+Message-ID: <204429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204350#issuecomment-1336363535
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204429
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #204428 for `release-22.11`.
+- [x] Built on `x86_64-linux`
+
+cc @prusnak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204429
+base-commit: 527de1f34a6feac396545190eac56b9b2beabfa9
