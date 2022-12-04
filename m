@@ -1,17 +1,19 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-local: apply patch to fix tests
-Date: Sun, 04 Dec 2022 16:23:14 +0000
-Message-ID: <204161.c1336456305@nixpkgs.nixlore.dev>
-In-Reply-To: <204161@nixpkgs.nixlore.dev>
-References: <204161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Switch default openFirewall to false for NixOS services
+Date: Sun, 04 Dec 2022 16:25:47 +0000
+Message-ID: <204472.r1203677855@nixpkgs.nixlore.dev>
+In-Reply-To: <204472@nixpkgs.nixlore.dev>
+References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204161#issuecomment-1336456305
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472#pullrequestreview-1203677855
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> contents of the patch were the same though so the fetchpatch hash didn't update
+Approved.
 
-https://github.com/mopidy/mopidy-local/commit/f2c198f8eb253f62100afc58f652e73a76d5a090.patch is not identical to https://github.com/mopidy/mopidy-local/commit/751b8a54ba978809cf2a8b51a0f29211b7095d0e.patch, the metadata before the diffstat differs. Does `fetchpatch` not take that into account?
+None of these services should render the server running these unreachable, so reverting or fixing should be relatively trivial for an administrator. `stateVersion` is usually used if a change will impact user-data if not deployed correctly (e.g. changes to the postgresql module). Adding an entry to the release-notes should thus be sufficient IMHO (but I wouldn't want to merge it without one).
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
