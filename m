@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyfetch: 1.4.3 -> 1.4.4
-Date: Sun, 04 Dec 2022 09:45:58 +0000
-Message-ID: <201554.merged.1670147158@nixpkgs.nixlore.dev>
-In-Reply-To: <201554@nixpkgs.nixlore.dev>
-References: <201554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findimagedupes: 2.19.1 -> 2.20.1
+Date: Sun, 04 Dec 2022 10:09:36 +0000
+Message-ID: <201170.c1336366566@nixpkgs.nixlore.dev>
+In-Reply-To: <201170@nixpkgs.nixlore.dev>
+References: <201170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201554
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201170#issuecomment-1336366566
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f31982419dd9ba4bb2defb13d9a292c762935d26.
+something got fixed upstream. I ran `nixpkgs-review pr 201170` and everything seems fine.
