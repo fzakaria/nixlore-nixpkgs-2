@@ -1,32 +1,20 @@
-From: "arcnmx" <git@git.arcn.mx>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers: passthru.provider-source-address
-Date: Sun, 04 Dec 2022 03:29:50 +0000
-Message-ID: <204395.patch.d145d9f34fce@nixpkgs.nixlore.dev>
-In-Reply-To: <204395@nixpkgs.nixlore.dev>
-References: <204395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] rPackages.bigmemory: fix evaluation on darwin
+Date: Sun, 04 Dec 2022 03:30:14 +0000
+Message-ID: <204396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204395/commits/d145d9f34fcef9e5f6cec42af73a413e87c5aeaa
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204396
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a regression caused by #203000: the attr was turned into an
-optional argument, so was no longer being included in `passthru`.
----
- .../networking/cluster/terraform-providers/default.nix           | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-22.11`, triggered by a label in #202645.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 393cdb65c4de..d2759931b7ed 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -61,6 +61,7 @@ let
- 
-         # Keep the attributes around for later consumption
-         passthru = attrs // {
-+          inherit provider-source-address;
-           updateScript = writeShellScript "update" ''
-             provider="$(basename ${provider-source-address})"
-             ./pkgs/applications/networking/cluster/terraform-providers/update-provider "$provider"
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204396
+base-commit: 4a8306947aa965121c7c38221d6f73e438a5d55e
