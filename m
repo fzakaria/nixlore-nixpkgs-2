@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgurbash2: 3.2 -> 3.3
-Date: Sun, 04 Dec 2022 05:18:48 +0000
-Message-ID: <204402.patch.3587d6881d59@nixpkgs.nixlore.dev>
-In-Reply-To: <204402@nixpkgs.nixlore.dev>
-References: <204402@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_rocm-related:_5.3.3_=E2=86=92_5.4.0?=
+Date: Sun, 04 Dec 2022 05:35:01 +0000
+Message-ID: <204378.c1336326754@nixpkgs.nixlore.dev>
+In-Reply-To: <204378@nixpkgs.nixlore.dev>
+References: <204378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204402/commits/3587d6881d59ef58262acada598e0fb1cde0e9ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204378#issuecomment-1336326754
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/imgurbash2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 204378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/graphics/imgurbash2/default.nix b/pkgs/tools/graphics/imgurbash2/default.nix
-index 30848d7d0dc9..6c0e827a8488 100644
---- a/pkgs/tools/graphics/imgurbash2/default.nix
-+++ b/pkgs/tools/graphics/imgurbash2/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "imgurbash2";
--  version = "3.2";
-+  version = "3.3";
- 
-   src = fetchFromGitHub {
-     owner = "ram-on";
-     repo = "imgurbash2";
-     rev = version;
--    sha256 = "10zs6p17psl1vq5vpkfkf9nrlmibk6v1ds3yxbf1rip1zaqlwxg6";
-+    sha256 = "sha256-7J3LquzcYX0wBR6kshz7VuPv/TftTzKFdWcgsML2DnI=";
-   };
- 
-   installPhase = ''
+  32 packages built:
+
+- blender-hip
+- clang-ocl
+- composable_kernel
+- hip
+- hipcub
+- hipsparse
+- llvmPackages_rocm.clang
+- llvmPackages_rocm.clangNoCompilerRt
+- llvmPackages_rocm.llvm
+- miopen (miopen-hip)
+- miopen-opencl
+- miopengemm
+- rccl
+- rocblas
+- rocclr
+- rocfft
+- rocm-cmake
+- rocm-comgr
+- rocm-device-libs
+- rocm-opencl-icd
+- rocm-opencl-runtime
+- rocm-runtime
+- rocm-smi
+- rocm-thunk
+- rocminfo
+- rocmlir
+- rocprim
+- rocrand
+- rocsparse
+- rocthrust
+- rocwmma
+- tensile
