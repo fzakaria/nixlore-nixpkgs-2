@@ -1,40 +1,24 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svtplay-dl: 4.15 -> 4.17
-Date: Sun, 04 Dec 2022 15:36:17 +0000
-Message-ID: <204495.patch.4f2073733159@nixpkgs.nixlore.dev>
-In-Reply-To: <204495@nixpkgs.nixlore.dev>
-References: <204495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jna: init at 4.5.2
+Date: Sun, 04 Dec 2022 15:37:24 +0000
+Message-ID: <204315.rc1038990063@nixpkgs.nixlore.dev>
+In-Reply-To: <204315.rc1038985023@nixpkgs.nixlore.dev>
+References: <204315@nixpkgs.nixlore.dev> <204315.rc1038985023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204495/commits/4f20737331592931dae67163d2ecaf449bb047e3
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204315#discussion_r1038990063
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/svtplay-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/p2p/freenet/default.nix b/pkgs/applications/networking/p2p/freenet/default.nix
+> @@ -1,15 +1,7 @@
+> -{ lib, stdenv, fetchurl, jdk, bash, coreutils, substituteAll, nixosTests }:
+> +{ lib, stdenv, fetchurl, jdk, bash, coreutils, substituteAll, nixosTests, jna }:
+>  
+>  let
+>    version = "build01494";
+> -  jna = fetchurl {
 
-diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
-index 18a8352d9e71..1711ef522c1c 100644
---- a/pkgs/tools/misc/svtplay-dl/default.nix
-+++ b/pkgs/tools/misc/svtplay-dl/default.nix
-@@ -15,7 +15,7 @@ let
-     python pytest nose cryptography pyyaml requests mock requests-mock
-     python-dateutil setuptools;
- 
--  version = "4.15";
-+  version = "4.17";
- 
- in
- 
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     owner = "spaam";
-     repo = "svtplay-dl";
-     rev = version;
--    hash = "sha256-l8cdJWJbIAkp1RRfq1Q5ugJKinIwudd2Ke6esK/hNjc=";
-+    hash = "sha256-1LkWkila0EG3FfjhTohsirpQ/9wXp5IdoTxliRvT4YU=";
-   };
- 
-   pythonPaths = [ cryptography pyyaml requests ];
+Do you mean the commit message itself?
