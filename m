@@ -1,15 +1,97 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/62] Merge branch 'staging-22.11' into staging-next-22.11
+Subject: [PATCH 017/100] git-repo-updater: move to git-and-tools
 Date: Sun, 04 Dec 2022 12:53:05 +0000
-Message-ID: <204471.patch.4033d13b30dd@nixpkgs.nixlore.dev>
-In-Reply-To: <204471@nixpkgs.nixlore.dev>
-References: <204471@nixpkgs.nixlore.dev>
+Message-ID: <204472.patch.c4fdddf8c9f9@nixpkgs.nixlore.dev>
+In-Reply-To: <204472@nixpkgs.nixlore.dev>
+References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/4033d13b30dd931ebb56dec9694f70b1d6cb2551
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/c4fdddf8c9f96543a330623047be46153ef37871
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4033d13b30dd931ebb56dec9694f70b1d6cb2551 is a merge and has no patch of its own.]
+---
+ .../git-repo-updater/default.nix              | 25 +++++++++++++++++++
+ .../tools/git-repo-updater/default.nix        | 25 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 26 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix
+ delete mode 100644 pkgs/development/tools/git-repo-updater/default.nix
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix b/pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix
+new file mode 100644
+index 000000000000..d78972aa07bd
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonApplication, fetchPypi
++, colorama, GitPython }:
++
++buildPythonApplication rec {
++  pname = "gitup";
++  version = "0.5.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1pa612rcc94nc461zs9sag9p46sycc214622b06gdn35rmwp0y2g";
++  };
++
++  propagatedBuildInputs = [ colorama GitPython ];
++
++  # no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Easily update multiple Git repositories at once";
++    homepage = "https://github.com/earwig/git-repo-updater";
++    license = licenses.mit;
++    maintainers = [ maintainers.bdesham ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/development/tools/git-repo-updater/default.nix b/pkgs/development/tools/git-repo-updater/default.nix
+deleted file mode 100644
+index d78972aa07bd..000000000000
+--- a/pkgs/development/tools/git-repo-updater/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, buildPythonApplication, fetchPypi
+-, colorama, GitPython }:
+-
+-buildPythonApplication rec {
+-  pname = "gitup";
+-  version = "0.5.1";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1pa612rcc94nc461zs9sag9p46sycc214622b06gdn35rmwp0y2g";
+-  };
+-
+-  propagatedBuildInputs = [ colorama GitPython ];
+-
+-  # no tests
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Easily update multiple Git repositories at once";
+-    homepage = "https://github.com/earwig/git-repo-updater";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.bdesham ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cd9535bc54e..3426b7565a2e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1750,7 +1750,7 @@ with pkgs;
+ 
+   git-remote-codecommit = python3Packages.callPackage ../applications/version-management/git-and-tools/git-remote-codecommit { };
+ 
+-  git-repo-updater = python3Packages.callPackage ../development/tools/git-repo-updater { };
++  git-repo-updater = python3Packages.callPackage ../applications/version-management/git-and-tools/git-repo-updater { };
+ 
+   git-review = python3Packages.callPackage ../applications/version-management/git-review { };
+ 
