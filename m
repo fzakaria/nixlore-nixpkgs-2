@@ -1,46 +1,41 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/62] python27: fix CVE-2021-3733
+Subject: [PATCH 000/100] Switch default openFirewall to false for NixOS services
 Date: Sun, 04 Dec 2022 12:52:48 +0000
-Message-ID: <204471.patch.c0f8ef34b441@nixpkgs.nixlore.dev>
-In-Reply-To: <204471@nixpkgs.nixlore.dev>
-References: <204471@nixpkgs.nixlore.dev>
+Message-ID: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/c0f8ef34b4411325b35833412346df7c009f3529
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d345fb25003313c0af43f867c9b5660fdfcae59a)
----
- .../interpreters/python/cpython/2.7/default.nix          | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index ebbae7381b01..684088186a0a 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -79,6 +79,8 @@ let
- 
-   version = with sourceVersion; "${major}.${minor}.${patch}${suffix}";
- 
-+  # ActiveState is a fork of cpython that includes fixes for security
-+  # issues after its EOL
-   src = fetchFromGitHub {
-     owner = "ActiveState";
-     repo = "cpython";
-@@ -121,6 +123,13 @@ let
-       # Backport from CPython 3.8 of a good list of tests to run for PGO.
-       ./profile-task.patch
- 
-+      # remove once 2.7.18.6 is released
-+      (fetchpatch {
-+        name = "CVE-2021-3733.patch";
-+        url = "https://github.com/ActiveState/cpython/commit/eeb7fe50450f08a782921f3229abed2f23e7b2d7.patch";
-+        sha256 = "sha256-ch4cMoFythDmyvlVxOAVw3Ow4PPWVDq5o9c1qox2824=";
-+      })
-+
-       # The workaround is for unittests on Win64, which we don't support.
-       # It does break aarch64-darwin, which we do support. See:
-       # * https://bugs.python.org/issue35523
+openFirewall should be set to false all the time, except for openssh, this avoids surprises to users who may not want to expose an enabled service without explicit consent.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204472
+base-commit: 49f29b0abcb7b9272fe01f9fc031012a69029d54
