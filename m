@@ -1,17 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Prism019" <Prism019@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerc: substitute awk in filters
-Date: Sun, 04 Dec 2022 02:56:21 +0000
-Message-ID: <204322.c1336307774@nixpkgs.nixlore.dev>
-In-Reply-To: <204322@nixpkgs.nixlore.dev>
-References: <204322@nixpkgs.nixlore.dev>
+Subject: Re: GTK3 and GTK4 applications fail to display Noto CJK fonts.
+Date: Sun, 04 Dec 2022 02:57:19 +0000
+Message-ID: <204181.c1336307890@nixpkgs.nixlore.dev>
+In-Reply-To: <204181@nixpkgs.nixlore.dev>
+References: <204181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204322#issuecomment-1336307774
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204181#issuecomment-1336307890
+X-GitHub-Login: Prism019
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested (x86_64-linux) and can confirm this fixes some functionality that was previously broken in aerc: i'm now able to successfully read + reply to a message :+1: 
-
-without this patch, message reading was broken, as you say. thanks for the fix!
+The only thing in `$LD_LIBRARY_PATH` is pipewire's jack library; I'm not overriding anything.
