@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] clhep: 2.4.6.0 -> 2.4.6.1 (#204263)
-Date: Sun, 04 Dec 2022 12:52:51 +0000
-Message-ID: <204472.patch.a8a22824539f@nixpkgs.nixlore.dev>
-In-Reply-To: <204472@nixpkgs.nixlore.dev>
-References: <204472@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/62] Merge pull request #203397 from NixOS/backport-200858-to-staging-22.11
+Date: Sun, 04 Dec 2022 12:52:52 +0000
+Message-ID: <204471.patch.238489d12f1d@nixpkgs.nixlore.dev>
+In-Reply-To: <204471@nixpkgs.nixlore.dev>
+References: <204471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/a8a22824539f4e418661b7b355359dc89c06e2a7
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/238489d12f1d01db5d49dbb30f4397db7cc821d0
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/clhep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/physics/clhep/default.nix b/pkgs/development/libraries/physics/clhep/default.nix
-index a3b85e36796e..f5327edef6f1 100644
---- a/pkgs/development/libraries/physics/clhep/default.nix
-+++ b/pkgs/development/libraries/physics/clhep/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clhep";
--  version = "2.4.6.0";
-+  version = "2.4.6.1";
- 
-   src = fetchurl {
-     url = "https://proj-clhep.web.cern.ch/proj-clhep/dist1/clhep-${version}.tgz";
--    hash = "sha256-6NFt67hM7SjkDproR4nPWgra1F+SE/usPOdYPgbKp7E=";
-+    hash = "sha256-FwFhuOSYVV91xt55Nq/elWqT/JqhIaFtd56mAgh6Mjk=";
-   };
- 
-   prePatch = ''
+[nixlore: commit 238489d12f1d01db5d49dbb30f4397db7cc821d0 is a merge and has no patch of its own.]
