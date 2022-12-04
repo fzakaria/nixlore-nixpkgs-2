@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: reference wrapped binaries in service files
-Date: Sun, 04 Dec 2022 10:28:24 +0000
-Message-ID: <204172.merged.1670149704@nixpkgs.nixlore.dev>
-In-Reply-To: <204172@nixpkgs.nixlore.dev>
-References: <204172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-full: rename from vim_configurable
+Date: Sun, 04 Dec 2022 10:28:54 +0000
+Message-ID: <204438.r1203631479@nixpkgs.nixlore.dev>
+In-Reply-To: <204438@nixpkgs.nixlore.dev>
+References: <204438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204172
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204438#pullrequestreview-1203631479
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c26ff1ed9badf9ec4e5c572a755985360f682010.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
