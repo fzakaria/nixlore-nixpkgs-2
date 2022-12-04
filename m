@@ -1,44 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nearcore: 1.29.1 -> 1.29.2
-Date: Sun, 04 Dec 2022 10:53:39 +0000
-Message-ID: <204451.patch.b7b1183aed75@nixpkgs.nixlore.dev>
-In-Reply-To: <204451@nixpkgs.nixlore.dev>
-References: <204451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.05] element-{web,desktop}: 1.11.14 -> 1.11.15
+Date: Sun, 04 Dec 2022 10:53:42 +0000
+Message-ID: <204452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204451/commits/b7b1183aed75eec4a5ae0d4dcfb4c59bc1ee048a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204452
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/nearcore/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/nearcore/default.nix b/pkgs/applications/blockchains/nearcore/default.nix
-index 058888d965da..e484538f4168 100644
---- a/pkgs/applications/blockchains/nearcore/default.nix
-+++ b/pkgs/applications/blockchains/nearcore/default.nix
-@@ -4,7 +4,7 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "nearcore";
--  version = "1.29.1";
-+  version = "1.29.2";
- 
-   # https://github.com/near/nearcore/tags
-   src = fetchFromGitHub {
-@@ -13,10 +13,10 @@ rustPlatform.buildRustPackage rec {
-     # there is also a branch for this version number, so we need to be explicit
-     rev = "refs/tags/${version}";
- 
--    sha256 = "sha256-TmmGLrDpNOfadOIwmG7XRgI89XQjaqIavxCEE2plumc=";
-+    sha256 = "sha256-dVju9emwTqNQCYST4HuwSWdafM0yxVS3JXXJqCdFEpc=";
-   };
- 
--  cargoSha256 = "sha256-4suoHP6AXhXlt7+sHMX5RW/LGZrbMhNNmzYvFBcnMTs=";
-+  cargoSha256 = "sha256-k/JzKbWn5M+H6w1UEv2APzZNBZOBYZY09keyCrXaGCM=";
-   cargoPatches = [ ./0001-make-near-test-contracts-optional.patch ];
- 
-   postPatch = ''
+###### Description of changes
+Backport of 13f3fdd8b3b69f93729459ba2b57d5d58570d8c7 (#204351) to 22.05.
+
+ChangeLog web: https://github.com/vector-im/element-web/releases/tag/v1.11.15
+ChangeLog desktop: https://github.com/vector-im/element-desktop/releases/tag/v1.11.15
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204452
+base-commit: ed418392a6023ded8319f5c925246aa0c860deea
