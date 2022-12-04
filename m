@@ -1,19 +1,49 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.hyperv-daemons: add path conditions for kvp and vss
-Date: Sun, 04 Dec 2022 13:44:03 +0000
-Message-ID: <204480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.hyperv-daemons: add path conditions for kvp and vss
+Date: Sun, 04 Dec 2022 13:44:04 +0000
+Message-ID: <204480.patch.f9743988adab@nixpkgs.nixlore.dev>
+In-Reply-To: <204480@nixpkgs.nixlore.dev>
+References: <204480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204480/commits/f9743988adab260740f30950614ef88c3a9d3ef9
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same spirit as https://github.com/NixOS/nixpkgs/pull/120835
-
-I ran into this because Vultr's virtualisation is now detected as HyperV instead of QEMU, but `/dev/vmbus` doesn't exist so this service failed.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204480
-base-commit: fff98427fb55dfa2410445c77c6f055e3825495d
+ nixos/modules/virtualisation/hyperv-guest.nix     | 2 --
+ pkgs/os-specific/linux/hyperv-daemons/default.nix | 6 +++---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/hyperv-guest.nix b/nixos/modules/virtualisation/hyperv-guest.nix
+index 7c73e32be695..cba4f92abe82 100644
+--- a/nixos/modules/virtualisation/hyperv-guest.nix
++++ b/nixos/modules/virtualisation/hyperv-guest.nix
+@@ -56,8 +56,6 @@ in {
+     systemd = {
+       packages = [ config.boot.kernelPackages.hyperv-daemons.lib ];
+ 
+-      services.hv-vss.unitConfig.ConditionPathExists = [ "/dev/vmbus/hv_vss" ];
+-
+       targets.hyperv-daemons = {
+         wantedBy = [ "multi-user.target" ];
+       };
+diff --git a/pkgs/os-specific/linux/hyperv-daemons/default.nix b/pkgs/os-specific/linux/hyperv-daemons/default.nix
+index a659908a7a09..12033063c165 100644
+--- a/pkgs/os-specific/linux/hyperv-daemons/default.nix
++++ b/pkgs/os-specific/linux/hyperv-daemons/default.nix
+@@ -73,9 +73,9 @@ in stdenv.mkDerivation {
+   buildCommand = ''
+     system=$lib/lib/systemd/system
+ 
+-    install -Dm444 ${service "fcopy" "file copy (FCOPY)" "hv_fcopy" } $system/hv-fcopy.service
+-    install -Dm444 ${service "kvp"   "key-value pair (KVP)"     ""  } $system/hv-kvp.service
+-    install -Dm444 ${service "vss"   "volume shadow copy (VSS)" ""  } $system/hv-vss.service
++    install -Dm444 ${service "fcopy" "file copy (FCOPY)"        "hv_fcopy" } $system/hv-fcopy.service
++    install -Dm444 ${service "kvp"   "key-value pair (KVP)"     "hv_kvp"   } $system/hv-kvp.service
++    install -Dm444 ${service "vss"   "volume shadow copy (VSS)" "hv_vss"   } $system/hv-vss.service
+ 
+     cat > $system/hyperv-daemons.target <<EOF
+     [Unit]
