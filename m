@@ -1,27 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iaito: 5.7.6 -> 5.7.8
-Date: Sun, 04 Dec 2022 10:24:31 +0000
-Message-ID: <201087.rc1038944908@nixpkgs.nixlore.dev>
-In-Reply-To: <201087.rc1032812249@nixpkgs.nixlore.dev>
-References: <201087@nixpkgs.nixlore.dev> <201087.rc1032812249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] notmuch-mailmover: init at 0.1.0
+Date: Sun, 04 Dec 2022 14:38:07 +0000
+Message-ID: <201203.merged.1670164687@nixpkgs.nixlore.dev>
+In-Reply-To: <201203@nixpkgs.nixlore.dev>
+References: <201203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201087#discussion_r1038944908
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201203
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/iaito/default.nix b/pkgs/tools/security/iaito/default.nix
-> @@ -9,60 +9,77 @@
-> [...]
-> -    install -m644 -Dt $out/share/pixmaps $src/src/img/iaito-o.svg
-> +    install -m644 -Dt $out/share/metainfo ../org.radare.iaito.appdata.xml
-> +    install -m644 -Dt $out/share/applications ../org.radare.iaito.desktop
-> +    install -m644 -Dt $out/share/pixmaps ../img/iaito-o.svg
-> +
-> +    pushd ../../../iaito-translations
-> +    make install PREFIX=$out -j$NIX_BUILD_CORES
-> +    popd
-
-I'll look into this and make another PR soon.
+Merged into master as e2c00264d2fd257ebe717d03e9878c4749d02c3c.
