@@ -1,67 +1,62 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] wine: use stdenv_32bit for wine32
-Date: Sun, 04 Dec 2022 01:23:52 +0000
-Message-ID: <204387.patch.ba64f7f5d44e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] mfcl3770cdw: use stdenv_32bit instead of pkgsi686Linux
+Date: Sun, 04 Dec 2022 01:23:53 +0000
+Message-ID: <204387.patch.1387bbe7f9c6@nixpkgs.nixlore.dev>
 In-Reply-To: <204387@nixpkgs.nixlore.dev>
 References: <204387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204387/commits/ba64f7f5d44ec37ff28b4c48893c0253d90c465d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204387/commits/1387bbe7f9c6bce7fee139112a7ce2c719edb28c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to make sure all things in nativeBuildInputs are executable on
-buildPlatform
+ ["trace: warning: dpkg-1.21.1ubuntu2.1 in mfcl3770cdwdrv-1.0.2-0 nativeBuildInputs not executable on build", "trace: warning: hook in mfcl3770cdwdrv-1.0.2-0 nativeBuildInputs not executable on build", "trace: warning: dpkg-1.21.1ubuntu2.1 in mfcl3770cdwdrv-1.0.2-0 nativeBuildInputs not executable on build", "trace: warning: hook in mfcl3770cdwdrv-1.0.2-0 nativeBuildInputs not executable on build"]
 
 ```
-checking build system type... i686-pc-linux-gnu
-checking host system type... i686-pc-linux-gnu
-```
+nix-repl> o = lib.lists.last wine.nativeBuildInputs
 
-to
+nix-repl> o
+«derivation /nix/store/i7ya4lqal0awbgxrabkq70gx56skvax5-i686-w64-mingw32-stage-final-gcc-wrapper-11.3.0.drv»
 
-```
-wine> checking build system type... x86_64-pc-linux-gnu
-wine> checking host system type... x86_64-pc-linux-gnu
-```
+nix-repl> stdenv.buildPlatform.canExecute o.stdenv.hostPlatform
+true
 
-i don't know if this affects anything negatively but wine builds and the log output is similar but with stuff like `gcc -m32 ...` and `-m32` in other places
-
-Weird things in the log are
-
-```diff
-checking for cups/cups.h... yes
-checking for cups/ppd.h... yes
-- checking for -lcups... libcups.so.2
-+ checking for -lcups... not found
-...
-- configure: libcapi20 development files not found, ISDN won't be supported.
-+ configure: libcapi20 32-bit development files not found, ISDN won't be supported.
-+ configure: libcups 32-bit development files not found, CUPS won't be supported.
-```
-
-no diff in
-```
-nix-repl> pkgs = import ./. { system = "i686-linux"; }
-
-nix-repl> pkgs.wine
-«derivation /nix/store/lik48akxk5hk3hvbqhaxgsh0827kv3zd-wine-7.0.drv»
+nix-repl> pkgsi686Linux.stdenv.buildPlatform.canExecute o.stdenv.hostPlatform
+false
 ```
 ---
- pkgs/applications/emulators/wine/packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/misc/cups/drivers/brother/mfcl3770cdw/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/emulators/wine/packages.nix b/pkgs/applications/emulators/wine/packages.nix
-index 3b5aa19658ce..440fd167d980 100644
---- a/pkgs/applications/emulators/wine/packages.nix
-+++ b/pkgs/applications/emulators/wine/packages.nix
-@@ -11,6 +11,7 @@ in with src; {
-   wine32 = pkgsi686Linux.callPackage ./base.nix {
-     pname = "wine";
-     inherit src version supportFlags patches moltenvk;
-+    stdenv = stdenv_32bit;
-     pkgArches = [ pkgsi686Linux ];
-     vkd3dArches = lib.optionals supportFlags.vkd3dSupport [ vkd3d_i686 ];
-     geckos = [ gecko32 ];
+diff --git a/pkgs/misc/cups/drivers/brother/mfcl3770cdw/default.nix b/pkgs/misc/cups/drivers/brother/mfcl3770cdw/default.nix
+index 828b4bb831b6..26e40cc56fa7 100644
+--- a/pkgs/misc/cups/drivers/brother/mfcl3770cdw/default.nix
++++ b/pkgs/misc/cups/drivers/brother/mfcl3770cdw/default.nix
+@@ -1,5 +1,5 @@
+-{ pkgsi686Linux
+-, stdenv
++{ stdenv
++, stdenv_32bit
+ , fetchurl
+ , dpkg
+ , makeWrapper
+@@ -22,7 +22,7 @@ let
+   reldir = "opt/brother/Printers/${model}/";
+ 
+ in rec {
+-  driver = pkgsi686Linux.stdenv.mkDerivation rec {
++  driver = stdenv.mkDerivation rec {
+     inherit src version;
+     name = "${model}drv-${version}";
+ 
+@@ -41,7 +41,7 @@ in rec {
+           coreutils ghostscript gnugrep gnused which
+         ]}
+     # need to use i686 glibc here, these are 32bit proprietary binaries
+-    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++    patchelf --set-interpreter "${stdenv_32bit.cc.libc.out}/lib/32/ld-linux.so.2" \
+       $dir/lpd/brmfcl3770cdwfilter
+     '';
+ 
