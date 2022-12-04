@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zinc: init at version 0.3.5
-Date: Sun, 04 Dec 2022 12:43:26 +0000
-Message-ID: <202764.c1336402911@nixpkgs.nixlore.dev>
-In-Reply-To: <202764@nixpkgs.nixlore.dev>
-References: <202764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolibarr: 16.0.1 -> 16.0.3
+Date: Sun, 04 Dec 2022 13:28:27 +0000
+Message-ID: <202830.c1336412028@nixpkgs.nixlore.dev>
+In-Reply-To: <202830@nixpkgs.nixlore.dev>
+References: <202830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202764#issuecomment-1336402911
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202830#issuecomment-1336412028
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1508
+https://nvd.nist.gov/vuln/detail/CVE-2022-4093
