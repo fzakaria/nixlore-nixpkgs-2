@@ -1,15 +1,17 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam not loading Nvidia Vulkan libs
-Date: Sun, 13 Nov 2022 23:29:13 +0000
-Message-ID: <161136.closed.1668382153@nixpkgs.nixlore.dev>
-In-Reply-To: <161136@nixpkgs.nixlore.dev>
-References: <161136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-vscode-marketplace, nix-prefetch-openvsx: init at 0.1.0
+Date: Sun, 04 Dec 2022 12:42:54 +0000
+Message-ID: <161369.c1336402798@nixpkgs.nixlore.dev>
+In-Reply-To: <161369@nixpkgs.nixlore.dev>
+References: <161369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161136
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161369#issuecomment-1336402798
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1507
