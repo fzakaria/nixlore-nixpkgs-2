@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sentriz" <sentriz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Switch default openFirewall to false for NixOS services
-Date: Sun, 04 Dec 2022 14:51:42 +0000
-Message-ID: <204472.c1336431440@nixpkgs.nixlore.dev>
-In-Reply-To: <204472@nixpkgs.nixlore.dev>
-References: <204472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: 0.14.0 -> 0.15.0
+Date: Sun, 04 Dec 2022 14:52:47 +0000
+Message-ID: <204476.c1336431683@nixpkgs.nixlore.dev>
+In-Reply-To: <204476@nixpkgs.nixlore.dev>
+References: <204476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472#issuecomment-1336431440
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204476#issuecomment-1336431683
+X-GitHub-Login: sentriz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh... I just noticed this in the release notes:
-
-> The services.unifi.openPorts option default value of true is now deprecated and will be changed to false in 22.11. Configurations using this default will print a warning when rebuilt.
+hi! thanks for the update. I don't use nix but doesn't explicitly need alsalib anymore. (though mpv may still require it) does it need to be mentioned in the default.nix anymore?
