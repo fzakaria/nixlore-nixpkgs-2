@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-dotenv: init at 2022-05-15
-Date: Sun, 04 Dec 2022 22:09:55 +0000
-Message-ID: <204528.merged.1670191795@nixpkgs.nixlore.dev>
-In-Reply-To: <204528@nixpkgs.nixlore.dev>
-References: <204528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pony-corral: 0.6.0 -> 0.6.1
+Date: Sun, 04 Dec 2022 22:12:31 +0000
+Message-ID: <204277.r1203715672@nixpkgs.nixlore.dev>
+In-Reply-To: <204277@nixpkgs.nixlore.dev>
+References: <204277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204528
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204277#pullrequestreview-1203715672
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95364e7f66a6b8bd41c7f5e333dfb844d3132555.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
