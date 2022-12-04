@@ -1,167 +1,108 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] josh: move to git-and-tools
-Date: Sun, 04 Dec 2022 12:53:18 +0000
-Message-ID: <204472.patch.ae49b0326edf@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] rustPlatform.cargoNextestHook: init
+Date: Sun, 04 Dec 2022 12:53:19 +0000
+Message-ID: <204472.patch.fa1814cfaf15@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/ae49b0326edf833a7f5e5eaac771945ee63a4888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/fa1814cfaf1592a17c78a20b64c81f19292bd9d4
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/josh/default.nix            | 60 +++++++++++++++++++
- .../version-management/josh/default.nix       | 60 -------------------
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 61 insertions(+), 61 deletions(-)
- create mode 100644 pkgs/applications/version-management/git-and-tools/josh/default.nix
- delete mode 100644 pkgs/applications/version-management/josh/default.nix
+ .../rust/hooks/cargo-nextest-hook.sh          | 54 +++++++++++++++++++
+ pkgs/build-support/rust/hooks/default.nix     | 10 ++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
 
-diff --git a/pkgs/applications/version-management/git-and-tools/josh/default.nix b/pkgs/applications/version-management/git-and-tools/josh/default.nix
+diff --git a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
 new file mode 100644
-index 000000000000..acf2b24c0794
+index 000000000000..de85683ead2a
 --- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/josh/default.nix
-@@ -0,0 +1,60 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, libgit2
-+, openssl
-+, pkg-config
-+, makeWrapper
-+, git
-+, darwin
-+}:
++++ b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
+@@ -0,0 +1,54 @@
++declare -a checkFlags
++declare -a cargoTestFlags
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "josh";
-+  version = "22.06.22";
++cargoNextestHook() {
++    echo "Executing cargoNextestHook"
 +
-+  src = fetchFromGitHub {
-+    owner = "esrlabs";
-+    repo = "josh";
-+    rev = "r" + version;
-+    sha256 = "0511qv9zyjvv4zfz6zyi69ssbkrwa24n0ah5w9mb4gzd547as8pq";
-+  };
++    runHook preCheck
 +
-+  cargoSha256 = "0zfjjyyz4pxar1mfkkj9aij4dnwqy3asdrmay1iy6ijjn1qd97n4";
++    if [[ -n "${buildAndTestSubdir-}" ]]; then
++        pushd "${buildAndTestSubdir}"
++    fi
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
++    if [[ -z ${dontUseCargoParallelTests-} ]]; then
++        threads=$NIX_BUILD_CORES
++    else
++        threads=1
++    fi
 +
-+  buildInputs = [
-+    libgit2
-+    openssl
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.Security
-+  ];
++    if [ "${cargoCheckType}" != "debug" ]; then
++        cargoCheckProfileFlag="--${cargoCheckType}"
++    fi
 +
-+  cargoBuildFlags = [
-+    "-p" "josh"
-+    "-p" "josh-proxy"
-+    # TODO: josh-ui
-+  ];
++    if [ -n "${cargoCheckNoDefaultFeatures-}" ]; then
++        cargoCheckNoDefaultFeaturesFlag=--no-default-features
++    fi
 +
-+  postInstall = ''
-+    wrapProgram "$out/bin/josh-proxy" --prefix PATH : "${git}/bin"
-+  '';
++    if [ -n "${cargoCheckFeatures-}" ]; then
++        cargoCheckFeaturesFlag="--features=${cargoCheckFeatures// /,}"
++    fi
 +
-+  meta = {
-+    description = "Just One Single History";
-+    homepage = "https://josh-project.github.io/josh/";
-+    downloadPage = "https://github.com/josh-project/josh";
-+    changelog = "https://github.com/josh-project/josh/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = [
-+      lib.maintainers.sternenseemann
-+      lib.maintainers.tazjin
-+    ];
-+    platforms = lib.platforms.all;
-+  };
++    argstr="${cargoCheckProfileFlag} ${cargoCheckNoDefaultFeaturesFlag} ${cargoCheckFeaturesFlag}
++        --target @rustTargetPlatformSpec@ --frozen ${cargoTestFlags}"
++
++    (
++        set -x
++        cargo nextest run \
++              -j ${threads} \
++              ${argstr} -- \
++              ${checkFlags} \
++              ${checkFlagsArray+"${checkFlagsArray[@]}"}
++    )
++
++    if [[ -n "${buildAndTestSubdir-}" ]]; then
++        popd
++    fi
++
++    echo "Finished cargoNextestHook"
++
++    runHook postCheck
 +}
-diff --git a/pkgs/applications/version-management/josh/default.nix b/pkgs/applications/version-management/josh/default.nix
-deleted file mode 100644
-index acf2b24c0794..000000000000
---- a/pkgs/applications/version-management/josh/default.nix
-+++ /dev/null
-@@ -1,60 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, rustPlatform
--, libgit2
--, openssl
--, pkg-config
--, makeWrapper
--, git
--, darwin
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "josh";
--  version = "22.06.22";
--
--  src = fetchFromGitHub {
--    owner = "esrlabs";
--    repo = "josh";
--    rev = "r" + version;
--    sha256 = "0511qv9zyjvv4zfz6zyi69ssbkrwa24n0ah5w9mb4gzd547as8pq";
--  };
--
--  cargoSha256 = "0zfjjyyz4pxar1mfkkj9aij4dnwqy3asdrmay1iy6ijjn1qd97n4";
--
--  nativeBuildInputs = [
--    pkg-config
--    makeWrapper
--  ];
--
--  buildInputs = [
--    libgit2
--    openssl
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    darwin.Security
--  ];
--
--  cargoBuildFlags = [
--    "-p" "josh"
--    "-p" "josh-proxy"
--    # TODO: josh-ui
--  ];
--
--  postInstall = ''
--    wrapProgram "$out/bin/josh-proxy" --prefix PATH : "${git}/bin"
--  '';
--
--  meta = {
--    description = "Just One Single History";
--    homepage = "https://josh-project.github.io/josh/";
--    downloadPage = "https://github.com/josh-project/josh";
--    changelog = "https://github.com/josh-project/josh/releases/tag/${version}";
--    license = lib.licenses.mit;
--    maintainers = [
--      lib.maintainers.sternenseemann
--      lib.maintainers.tazjin
--    ];
--    platforms = lib.platforms.all;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b47f3153b8d7..7f30247a59c4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1853,7 +1853,7 @@ with pkgs;
++
++if [ -z "${dontCargoCheck-}" ] && [ -z "${checkPhase-}" ]; then
++  checkPhase=cargoNextestHook
++fi
+diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
+index 6ee122adb52a..b9bbac371985 100644
+--- a/pkgs/build-support/rust/hooks/default.nix
++++ b/pkgs/build-support/rust/hooks/default.nix
+@@ -1,6 +1,7 @@
+ { buildPackages
+ , callPackage
+ , cargo
++, cargo-nextest
+ , clang
+ , lib
+ , makeSetupHook
+@@ -55,6 +56,15 @@ in {
+       };
+     } ./cargo-install-hook.sh) {};
  
-   hut = callPackage ../applications/version-management/git-and-tools/hut { };
- 
--  josh = callPackage ../applications/version-management/josh { };
-+  josh = callPackage ../applications/version-management/git-and-tools/josh { };
- 
-   lab = callPackage ../applications/version-management/git-and-tools/lab { };
- 
++  cargoNextestHook = callPackage ({ }:
++    makeSetupHook {
++      name = "cargo-nextest-hook.sh";
++      deps = [ cargo cargo-nextest ];
++      substitutions = {
++        inherit rustTargetPlatformSpec;
++      };
++    } ./cargo-nextest-hook.sh) {};
++
+   cargoSetupHook = callPackage ({ }:
+     makeSetupHook {
+       name = "cargo-setup-hook.sh";
