@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] electron_22: init at 22.0.0
-Date: Sun, 04 Dec 2022 15:21:25 +0000
-Message-ID: <204491.merged.1670167285@nixpkgs.nixlore.dev>
-In-Reply-To: <204491@nixpkgs.nixlore.dev>
-References: <204491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaiscr: init at unstable-2020-10-21
+Date: Sun, 04 Dec 2022 15:22:18 +0000
+Message-ID: <204375.rc1038988027@nixpkgs.nixlore.dev>
+In-Reply-To: <204375.rc1038939636@nixpkgs.nixlore.dev>
+References: <204375@nixpkgs.nixlore.dev> <204375.rc1038939636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204491
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204375#discussion_r1038988027
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 01e741b63b94ab4ea76ba00b5894f34394479eb0.
+> diff --git a/pkgs/applications/video/kaiscr/default.nix b/pkgs/applications/video/kaiscr/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    gtk3
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp kailive.py $out/bin/kailive
+> +    cp kaiscr.py $out/bin/kaiscr
+> +  '';
+
+It did for `kaiscr`. Forgot to add a shebang to `kailive` so that's not working. Good catch ^^
