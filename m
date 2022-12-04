@@ -1,40 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] sticky: 1.12 -> 1.13
-Date: Sun, 04 Dec 2022 12:53:54 +0000
-Message-ID: <204472.patch.a88653b5176c@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] lightdm-slick-greeter: 1.5.9 -> 1.6.0
+Date: Sun, 04 Dec 2022 12:53:55 +0000
+Message-ID: <204472.patch.c6e5849a0628@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/a88653b5176ca546234f0ad483eac575344313a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/c6e5849a0628c8211194e9d191bec84dbe5c585b
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/sticky/compare/1.12...1.13
+The greeter sets its own cursor theme and size internally via GtkSettings.
+
+https://github.com/linuxmint/slick-greeter/compare/1.5.9...1.6.0
 ---
- pkgs/applications/misc/sticky/default.nix | 4 ++--
+ .../display-managers/lightdm-slick-greeter/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/sticky/default.nix b/pkgs/applications/misc/sticky/default.nix
-index cab49db654e2..384e4f10940e 100644
---- a/pkgs/applications/misc/sticky/default.nix
-+++ b/pkgs/applications/misc/sticky/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix b/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
+index fe912d2cc30a..eedfaee00c59 100644
+--- a/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
++++ b/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
+@@ -20,13 +20,13 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "sticky";
--  version = "1.12";
-+  version = "1.13";
-   format = "other";
+ stdenv.mkDerivation rec {
+   pname = "lightdm-slick-greeter";
+-  version = "1.5.9";
++  version = "1.6.0";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "slick-greeter";
      rev = version;
--    hash = "sha256-kAO8Qz4bTn3+YeIXAvPZ1SpKgn+g+rBgi9+TaqL1vOY=";
-+    hash = "sha256-oirTDIbvG9/iAkYrquX+ciujAnLUmubkBVvTyaiz2g8=";
+-    sha256 = "sha256-UEzidH4ZWggcOWHHuAclHbbgATDBdogL99Ze0PlwRoc=";
++    sha256 = "sha256-XoGha0DyrtrGXW72Zvnk1FrvULPMYc0FvQj4JFSKxXo=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
