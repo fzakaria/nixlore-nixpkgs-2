@@ -1,23 +1,67 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] stdenv.mkDerivation: check that depsBuildX are executable on the build system
-Date: Sun, 04 Dec 2022 01:23:51 +0000
-Message-ID: <204387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] wine: use stdenv_32bit for wine32
+Date: Sun, 04 Dec 2022 01:23:52 +0000
+Message-ID: <204387.patch.ba64f7f5d44e@nixpkgs.nixlore.dev>
+In-Reply-To: <204387@nixpkgs.nixlore.dev>
+References: <204387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204387/commits/ba64f7f5d44ec37ff28b4c48893c0253d90c465d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+to make sure all things in nativeBuildInputs are executable on
+buildPlatform
+
 ```
-nix-repl> :p pkgsCross.aarch64-multiplatform.keybinder.nativeBuildInputs
-[ «derivation /nix/store/sxxk0g9gd18w9r28gbfx8wl65sr8liwm-aarch64-unknown-linux-gnu-pkg-config-wrapper-0.29.2.drv» «derivation /nix/store/ldbs4pw57hy3szqfh8ycskrgywpaahqs-autoconf-2.71.drv» trace: warning: automake-aarch64-unknown-linux-gnu-1.11.6 in keybinder nativeBuildInputs not executable on build
-«derivation /nix/store/yj8vj3gbd78scrj4xjmdx4rm5p87dyb9-automake-aarch64-unknown-linux-gnu-1.11.6.drv» ]
+checking build system type... i686-pc-linux-gnu
+checking host system type... i686-pc-linux-gnu
 ```
 
-TODO less duplication and better warning by merging with checkDependencyList/make a function which takes these as args
+to
 
+```
+wine> checking build system type... x86_64-pc-linux-gnu
+wine> checking host system type... x86_64-pc-linux-gnu
+```
+
+i don't know if this affects anything negatively but wine builds and the log output is similar but with stuff like `gcc -m32 ...` and `-m32` in other places
+
+Weird things in the log are
+
+```diff
+checking for cups/cups.h... yes
+checking for cups/ppd.h... yes
+- checking for -lcups... libcups.so.2
++ checking for -lcups... not found
+...
+- configure: libcapi20 development files not found, ISDN won't be supported.
++ configure: libcapi20 32-bit development files not found, ISDN won't be supported.
++ configure: libcups 32-bit development files not found, CUPS won't be supported.
+```
+
+no diff in
+```
+nix-repl> pkgs = import ./. { system = "i686-linux"; }
+
+nix-repl> pkgs.wine
+«derivation /nix/store/lik48akxk5hk3hvbqhaxgsh0827kv3zd-wine-7.0.drv»
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204387
-base-commit: 03e0baa2148016d6f9cb1c0cfb48855ae9d47171
+ pkgs/applications/emulators/wine/packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/emulators/wine/packages.nix b/pkgs/applications/emulators/wine/packages.nix
+index 3b5aa19658ce..440fd167d980 100644
+--- a/pkgs/applications/emulators/wine/packages.nix
++++ b/pkgs/applications/emulators/wine/packages.nix
+@@ -11,6 +11,7 @@ in with src; {
+   wine32 = pkgsi686Linux.callPackage ./base.nix {
+     pname = "wine";
+     inherit src version supportFlags patches moltenvk;
++    stdenv = stdenv_32bit;
+     pkgArches = [ pkgsi686Linux ];
+     vkd3dArches = lib.optionals supportFlags.vkd3dSupport [ vkd3d_i686 ];
+     geckos = [ gecko32 ];
