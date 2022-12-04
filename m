@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_rPackages.rgl:_use_xorg.*_packages_directly_ins?= =?utf-8?q?tead_of_xlibsWrapper_i=E2=80=A6?=
-Date: Sun, 04 Dec 2022 22:50:15 +0000
-Message-ID: <204518.merged.1670194215@nixpkgs.nixlore.dev>
-In-Reply-To: <204518@nixpkgs.nixlore.dev>
-References: <204518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kermit-terminal: 3.7 -> 3.8
+Date: Sun, 04 Dec 2022 22:51:35 +0000
+Message-ID: <204539.merged.1670194295@nixpkgs.nixlore.dev>
+In-Reply-To: <204539@nixpkgs.nixlore.dev>
+References: <204539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204518
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204539
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3588017d81b54976383ac68f5a3e3e36dcc74c24.
+Merged into master as 75aecb3e6868e95faadbcdf397ea0e6c8ae3c216.
