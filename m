@@ -1,41 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libzim: add changelog to meta
-Date: Sun, 04 Dec 2022 07:57:07 +0000
-Message-ID: <204415.patch.bd7d06ed30e8@nixpkgs.nixlore.dev>
-In-Reply-To: <204415@nixpkgs.nixlore.dev>
-References: <204415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cryptonite: fix compilation with avx
+Date: Sun, 04 Dec 2022 08:02:03 +0000
+Message-ID: <204239.c1336344635@nixpkgs.nixlore.dev>
+In-Reply-To: <204239@nixpkgs.nixlore.dev>
+References: <204239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204415/commits/bd7d06ed30e83b0c8e53127f43e9d5f763b2665b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204239#issuecomment-1336344635
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libzim/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> Is it building right now without avx, is that why this patch is needed? Do you have a personal overlay where you enable avx for all of nixpkgs?
 
-diff --git a/pkgs/development/libraries/libzim/default.nix b/pkgs/development/libraries/libzim/default.nix
-index f54f84f70d13..23c3e902608a 100644
---- a/pkgs/development/libraries/libzim/default.nix
-+++ b/pkgs/development/libraries/libzim/default.nix
-@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "openzim";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-ab7UUF+I0/xaGChvdjylEQRHLOjmtg/wk+/JEGehGLE=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-ab7UUF+I0/xaGChvdjylEQRHLOjmtg/wk+/JEGehGLE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Reference implementation of the ZIM specification";
-     homepage = "https://github.com/openzim/libzim";
-+    changelog = "https://github.com/openzim/libzim/releases/tag/${version}";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ fab ];
-   };
+yes and yes. I am setting nixpkgs.config.gcc.arch to skyflake and in all haskell packages I am using this was the only build failure.
