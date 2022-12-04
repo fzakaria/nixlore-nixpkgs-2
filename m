@@ -1,41 +1,65 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] python2Packages: remove some
-Date: Sun, 04 Dec 2022 04:09:49 +0000
-Message-ID: <204400@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] python2Packages.qpid-python: remove
+Date: Sun, 04 Dec 2022 04:09:50 +0000
+Message-ID: <204400.patch.2eb15da44871@nixpkgs.nixlore.dev>
+In-Reply-To: <204400@nixpkgs.nixlore.dev>
+References: <204400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204400/commits/2eb15da44871f226a8ce0392aec9121db0bde34b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related to https://github.com/NixOS/nixpkgs/pull/201859
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204400
-base-commit: 82297143fd3c23e5e01c2a024376964bde76fe38
+ .../python2-modules/qpid-python/default.nix   | 26 -------------------
+ pkgs/top-level/python2-packages.nix           |  2 --
+ 2 files changed, 28 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/qpid-python/default.nix
+
+diff --git a/pkgs/development/python2-modules/qpid-python/default.nix b/pkgs/development/python2-modules/qpid-python/default.nix
+deleted file mode 100644
+index e22b3215e81f..000000000000
+--- a/pkgs/development/python2-modules/qpid-python/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchurl
+-, isPy3k
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "qpid-python";
+-  version = "0.32";
+-  disabled = isPy3k;
+-
+-  src = fetchurl {
+-    url = "http://www.us.apache.org/dist/qpid/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "09hdfjgk8z4s3dr8ym2r6xn97j1f9mkb2743pr6zd0bnj01vhsv4";
+-  };
+-
+-  # needs a broker running and then ./qpid-python-test
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    homepage = "https://qpid.apache.org/";
+-    description = "Python client implementation and AMQP conformance tests for Apache Qpid";
+-    license = licenses.asl20;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index 773f8d860f0a..5c7aab88165e 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -115,8 +115,6 @@ with self; with super; {
+ 
+   pyyaml = callPackage ../development/python2-modules/pyyaml { };
+ 
+-  qpid-python = callPackage ../development/python2-modules/qpid-python { };
+-
+   recoll = disabled super.recoll;
+ 
+   rivet = disabled super.rivet;
