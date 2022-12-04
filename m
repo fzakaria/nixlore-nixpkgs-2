@@ -1,32 +1,41 @@
-From: "arcnmx" <git@git.arcn.mx>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] terraform-providers: passthru.provider-source-address
-Date: Sun, 04 Dec 2022 12:53:58 +0000
-Message-ID: <204472.patch.b0095480d522@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] zine: 0.8.0 -> 0.8.1
+Date: Sun, 04 Dec 2022 12:53:59 +0000
+Message-ID: <204472.patch.e1e88d307928@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/b0095480d522a79159b61031f436e0a76f16be50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/e1e88d307928cbe27d9b3b0a096b8ed6d3d8dec0
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a regression caused by #203000: the attr was turned into an
-optional argument, so was no longer being included in `passthru`.
+Changelog: https://github.com/zineland/zine/releases/tag/v0.8.1
 ---
- .../networking/cluster/terraform-providers/default.nix           | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/misc/zine/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 393cdb65c4de..d2759931b7ed 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -61,6 +61,7 @@ let
+diff --git a/pkgs/applications/misc/zine/default.nix b/pkgs/applications/misc/zine/default.nix
+index 83b9a614d647..ee4348608ce5 100644
+--- a/pkgs/applications/misc/zine/default.nix
++++ b/pkgs/applications/misc/zine/default.nix
+@@ -10,14 +10,14 @@
  
-         # Keep the attributes around for later consumption
-         passthru = attrs // {
-+          inherit provider-source-address;
-           updateScript = writeShellScript "update" ''
-             provider="$(basename ${provider-source-address})"
-             ./pkgs/applications/networking/cluster/terraform-providers/update-provider "$provider"
+ rustPlatform.buildRustPackage rec {
+   pname = "zine";
+-  version = "0.8.0";
++  version = "0.8.1";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-diG5YgaJt3XHd0yzMofaCamKLm9QACtY2DjtMi7ckSA=";
++    sha256 = "sha256-mcYBaNmfpXDMhZuDxZ8WgwRb0CM3WjATrMH5YcU2Dxo=";
+   };
+ 
+-  cargoSha256 = "sha256-lGNM1cY1rDlAfrQvfXwy+YGVq8oqTGPVVE2oCq+8Z8o=";
++  cargoSha256 = "sha256-Xfy7RRQairzfhVmh2E5ny07/9jACDdTqU2aj4IT1rkE=";
+ 
+   nativeBuildInputs = [
+     pkg-config
