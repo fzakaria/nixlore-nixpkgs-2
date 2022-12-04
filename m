@@ -1,54 +1,254 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/62] python3Packages.twisted: disable failing tests on aarch64-darwin
+Subject: [PATCH 018/100] git-repo: move to git-and-tools
 Date: Sun, 04 Dec 2022 12:53:06 +0000
-Message-ID: <204471.patch.98a77e81903c@nixpkgs.nixlore.dev>
-In-Reply-To: <204471@nixpkgs.nixlore.dev>
-References: <204471@nixpkgs.nixlore.dev>
+Message-ID: <204472.patch.f88f1b6f79f5@nixpkgs.nixlore.dev>
+In-Reply-To: <204472@nixpkgs.nixlore.dev>
+References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204471/commits/98a77e81903ce70066d1e53c59b6a748679aeeec
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/f88f1b6f79f56df9879ac6047a0480b2b5479fa5
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They all fail for the same reason:
-
-```
-[ERROR]
-Traceback (most recent call last):
-  File "/nix/store/xz6krlmwsc15z96p7hgcvssmx848hvq0-python3.10-twisted-22.10.0/lib/python3.10/site-packages/twisted/internet/test/test_posixbase.py", line 55, in tearDown
-    self.assertEqual(
-  File "/nix/store/xz6krlmwsc15z96p7hgcvssmx848hvq0-python3.10-twisted-22.10.0/lib/python3.10/site-packages/twisted/trial/_synctest.py", line 441, in assertEqual
-    super().assertEqual(first, second, msg)
-  File "/nix/store/70c1n7i4c90dn4iys0myy30yfxmlsza7-python3-3.10.8/lib/python3.10/unittest/case.py", line 845, in assertEqual
-    assertion_func(first, second, msg=msg)
-  File "/nix/store/70c1n7i4c90dn4iys0myy30yfxmlsza7-python3-3.10.8/lib/python3.10/unittest/case.py", line 838, in _baseAssertEqual
-    raise self.failureException(msg)
-twisted.trial.unittest.FailTest: 3 != 0 : Warnings found at the end of the test:
-[{'message': 'unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>', 'category': <class 'ResourceWarning'>, 'filename': '/nix/store/70c1n7i4c90dn4iys0myy30yfxmlsza7-python3-3.10.8/lib/python3.10/asyncio/base_events.py', 'lineno': 688}, {'message': 'unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>', 'category': <class 'ResourceWarning'>, 'filename': '/nix/store/70c1n7i4c90dn4iys0myy30yfxmlsza7-python3-3.10.8/lib/python3.10/asyncio/base_events.py', 'lineno': 688}, {'message': 'unclosed event loop <_UnixSelectorEventLoop running=False closed=False debug=False>', 'category': <class 'ResourceWarning'>, 'filename': '/nix/store/70c1n7i4c90dn4iys0myy30yfxmlsza7-python3-3.10.8/lib/python3.10/asyncio/base_events.py', 'lineno': 688}]
-
-twisted.internet.test.test_posixbase.PosixReactorBaseTests.test_removeAllSkipsInternalReaders
-```
-
-(cherry picked from commit a705dca58f5aebc65beb95ae5cf38b0cf27dbde5)
+Also add a legacy alias.
 ---
- pkgs/development/python-modules/twisted/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../git-and-tools/git-repo/default.nix        | 62 +++++++++++++++++++
+ .../git-repo/import-ssl-module.patch          | 28 +++++++++
+ .../version-management/git-repo/default.nix   | 62 -------------------
+ .../git-repo/import-ssl-module.patch          | 28 ---------
+ pkgs/top-level/all-packages.nix               |  5 +-
+ 5 files changed, 93 insertions(+), 92 deletions(-)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-repo/default.nix
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-repo/import-ssl-module.patch
+ delete mode 100644 pkgs/applications/version-management/git-repo/default.nix
+ delete mode 100644 pkgs/applications/version-management/git-repo/import-ssl-module.patch
 
-diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
-index 9b0f39e050e2..86e009d55c40 100644
---- a/pkgs/development/python-modules/twisted/default.nix
-+++ b/pkgs/development/python-modules/twisted/default.nix
-@@ -109,6 +109,11 @@ buildPythonPackage rec {
-   '' + lib.optionalString (stdenv.isAarch64 && stdenv.isDarwin) ''
-     echo 'AbortConnectionTests_AsyncioSelectorReactorTests.test_fullWriteBufferAfterByteExchange.skip = "Timeout after 120 seconds"' >> src/twisted/internet/test/test_tcp.py
-     echo 'AbortConnectionTests_AsyncioSelectorReactorTests.test_resumeProducingAbort.skip = "Timeout after 120 seconds"' >> src/twisted/internet/test/test_tcp.py
+diff --git a/pkgs/applications/version-management/git-and-tools/git-repo/default.nix b/pkgs/applications/version-management/git-and-tools/git-repo/default.nix
+new file mode 100644
+index 000000000000..e47ea6b12dbe
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/git-repo/default.nix
+@@ -0,0 +1,62 @@
++{ lib, stdenv, fetchFromGitHub, makeWrapper, nix-update-script
++, python3, git, gnupg, less, openssh
++}:
 +
-+    echo 'PosixReactorBaseTests.test_removeAllSkipsInternalReaders.skip = "Fails due to unclosed event loop"' >> src/twisted/internet/test/test_posixbase.py
-+    echo 'PosixReactorBaseTests.test_wakerIsInternalReader.skip = "Fails due to unclosed event loop"' >> src/twisted/internet/test/test_posixbase.py
++stdenv.mkDerivation rec {
++  pname = "git-repo";
++  version = "2.30";
 +
-+    echo 'TCPPortTests.test_connectionLostFailed.skip = "Fails due to unclosed event loop"' >> src/twisted/internet/test/test_posixbase.py
-   '';
++  src = fetchFromGitHub {
++    owner = "android";
++    repo = "tools_repo";
++    rev = "v${version}";
++    sha256 = "sha256-Ck+Q7sHhMqUWu6WeA3DhY+svMxH2sU0WvmyvZ5qsW+E=";
++  };
++
++  # Fix 'NameError: name 'ssl' is not defined'
++  patches = [ ./import-ssl-module.patch ];
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ python3 ];
++
++  postPatch = ''
++    substituteInPlace repo --replace \
++      'urllib.request.urlopen(url)' \
++      'urllib.request.urlopen(url, context=ssl.create_default_context())'
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp repo $out/bin/repo
++
++    runHook postInstall
++  '';
++
++  # Important runtime dependencies
++  postFixup = ''
++    wrapProgram $out/bin/repo --prefix PATH ":" \
++      "${lib.makeBinPath [ git gnupg less openssh ]}"
++  '';
++
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = "gitRepo";
++    };
++  };
++
++  meta = with lib; {
++    description = "Android's repo management tool";
++    longDescription = ''
++      Repo is a Python script based on Git that helps manage many Git
++      repositories, does the uploads to revision control systems, and automates
++      parts of the development workflow. Repo is not meant to replace Git, only
++      to make it easier to work with Git.
++    '';
++    homepage = "https://android.googlesource.com/tools/repo";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ otavio ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/applications/version-management/git-and-tools/git-repo/import-ssl-module.patch b/pkgs/applications/version-management/git-and-tools/git-repo/import-ssl-module.patch
+new file mode 100644
+index 000000000000..efc3d2b1f8a5
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/git-repo/import-ssl-module.patch
+@@ -0,0 +1,28 @@
++Fix runtime error due missing import
++
++Traceback (most recent call last):
++  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 1339, in <module>
++    main(sys.argv[1:])
++  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 1304, in main
++    _Init(args, gitc_init=(cmd == 'gitc-init'))
++  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 607, in _Init
++    _Clone(url, dst, opt.clone_bundle, opt.quiet, opt.verbose)
++  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 912, in _Clone
++    if clone_bundle and _DownloadBundle(url, cwd, quiet, verbose):
++  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 860, in _DownloadBundle
++    r = urllib.request.urlopen(url, context=ssl.create_default_context())
++NameError: name 'ssl' is not defined
++builder for '/nix/store/4hvds8fv8xmzlm86yg9cf1lj6hrya7sg-amdvlk-src.drv' failed with exit code 1
++
++diff --git a/repo b/repo
++index 8b05def..f394b3e 100755
++--- a/repo
+++++ b/repo
++@@ -236,6 +236,7 @@ import optparse
++ import re
++ import shutil
++ import stat
+++import ssl
++ 
++ if sys.version_info[0] == 3:
++   import urllib.request
+diff --git a/pkgs/applications/version-management/git-repo/default.nix b/pkgs/applications/version-management/git-repo/default.nix
+deleted file mode 100644
+index e47ea6b12dbe..000000000000
+--- a/pkgs/applications/version-management/git-repo/default.nix
++++ /dev/null
+@@ -1,62 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper, nix-update-script
+-, python3, git, gnupg, less, openssh
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "git-repo";
+-  version = "2.30";
+-
+-  src = fetchFromGitHub {
+-    owner = "android";
+-    repo = "tools_repo";
+-    rev = "v${version}";
+-    sha256 = "sha256-Ck+Q7sHhMqUWu6WeA3DhY+svMxH2sU0WvmyvZ5qsW+E=";
+-  };
+-
+-  # Fix 'NameError: name 'ssl' is not defined'
+-  patches = [ ./import-ssl-module.patch ];
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ python3 ];
+-
+-  postPatch = ''
+-    substituteInPlace repo --replace \
+-      'urllib.request.urlopen(url)' \
+-      'urllib.request.urlopen(url, context=ssl.create_default_context())'
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    cp repo $out/bin/repo
+-
+-    runHook postInstall
+-  '';
+-
+-  # Important runtime dependencies
+-  postFixup = ''
+-    wrapProgram $out/bin/repo --prefix PATH ":" \
+-      "${lib.makeBinPath [ git gnupg less openssh ]}"
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script {
+-      attrPath = "gitRepo";
+-    };
+-  };
+-
+-  meta = with lib; {
+-    description = "Android's repo management tool";
+-    longDescription = ''
+-      Repo is a Python script based on Git that helps manage many Git
+-      repositories, does the uploads to revision control systems, and automates
+-      parts of the development workflow. Repo is not meant to replace Git, only
+-      to make it easier to work with Git.
+-    '';
+-    homepage = "https://android.googlesource.com/tools/repo";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ otavio ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/applications/version-management/git-repo/import-ssl-module.patch b/pkgs/applications/version-management/git-repo/import-ssl-module.patch
+deleted file mode 100644
+index efc3d2b1f8a5..000000000000
+--- a/pkgs/applications/version-management/git-repo/import-ssl-module.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-Fix runtime error due missing import
+-
+-Traceback (most recent call last):
+-  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 1339, in <module>
+-    main(sys.argv[1:])
+-  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 1304, in main
+-    _Init(args, gitc_init=(cmd == 'gitc-init'))
+-  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 607, in _Init
+-    _Clone(url, dst, opt.clone_bundle, opt.quiet, opt.verbose)
+-  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 912, in _Clone
+-    if clone_bundle and _DownloadBundle(url, cwd, quiet, verbose):
+-  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 860, in _DownloadBundle
+-    r = urllib.request.urlopen(url, context=ssl.create_default_context())
+-NameError: name 'ssl' is not defined
+-builder for '/nix/store/4hvds8fv8xmzlm86yg9cf1lj6hrya7sg-amdvlk-src.drv' failed with exit code 1
+-
+-diff --git a/repo b/repo
+-index 8b05def..f394b3e 100755
+---- a/repo
+-+++ b/repo
+-@@ -236,6 +236,7 @@ import optparse
+- import re
+- import shutil
+- import stat
+-+import ssl
+- 
+- if sys.version_info[0] == 3:
+-   import urllib.request
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3426b7565a2e..7058151a982d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1750,6 +1750,9 @@ with pkgs;
  
-   # Generate Twisted's plug-in cache. Twisted users must do it as well. See
+   git-remote-codecommit = python3Packages.callPackage ../applications/version-management/git-and-tools/git-remote-codecommit { };
+ 
++  gitRepo = git-repo;
++  git-repo = callPackage ../applications/version-management/git-and-tools/git-repo { };
++
+   git-repo-updater = python3Packages.callPackage ../applications/version-management/git-and-tools/git-repo-updater { };
+ 
+   git-review = python3Packages.callPackage ../applications/version-management/git-review { };
+@@ -1812,8 +1815,6 @@ with pkgs;
+ 
+   git2cl = callPackage ../applications/version-management/git-and-tools/git2cl { };
+ 
+-  gitRepo = callPackage ../applications/version-management/git-repo { };
+-
+   gitbatch = callPackage ../applications/version-management/git-and-tools/gitbatch { };
+ 
+   gitflow = callPackage ../applications/version-management/git-and-tools/gitflow { };
