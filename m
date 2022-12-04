@@ -1,13 +1,13 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "JensAc" <JensAc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dcpj315w{lpr, -cupswrapper}: init at 1.1.3
-Date: Sun, 04 Dec 2022 12:27:03 +0000
-Message-ID: <162871.rc1038962098@nixpkgs.nixlore.dev>
+Date: Sun, 04 Dec 2022 13:32:32 +0000
+Message-ID: <162871.rc1038971504@nixpkgs.nixlore.dev>
 In-Reply-To: <162871.rc1038751771@nixpkgs.nixlore.dev>
 References: <162871@nixpkgs.nixlore.dev> <162871.rc1038751771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162871#discussion_r1038962098
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162871#discussion_r1038971504
+X-GitHub-Login: JensAc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,22 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      substituteInPlace $out/opt/brother/Printers/${model}/inf/brdcpj315wrc \
 > +      --replace "Letter" "A4"
 
-I am sympathetic to the fact that you need this for your use of the driver, but I am concerned about changing the default behaviour if it only fixes a subset of users (and breaks the rest).
+I don't know whether fixing this upstream is realistic. Actually, I cannot even test this, as I am lacking letter format paper. It would be great, if someone from the community could verify the behavior I observed for A4, and also check what happens when you actually print on letter. However, I don't know who else owns a dcpj 315
 
-if you can patch the bug, that would be optimal, or at least submit that upstream, assuming brother takes feedback.
-
-otherwise, we should probably expose an attr for controlling this so that we can have a mirror package or you can override things yourself:
-```nix
-# dcpj315w/default.nix
-{ size ? "Letter"
-, lib
-```
-```nix
-# all-packages.nix
-dcpj315w-lpr = callPackage ../path/to/dcpj315w/default.nix {}; 
-dcpj315w-a4-lpr = callPackage ../path/to/dcpj315w/default.nix { size = "A4" }; 
-```
-```nix
-# configuration.nix
-dcpj315w-lpr.override { size = "A4"; }
-```
+For me overriding seams plausible. If the driver is installed by others they might open up issues and then these could be investigated as a community effort. What do you think?
