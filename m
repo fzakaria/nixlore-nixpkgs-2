@@ -1,15 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] nixos/profiles/base: install vim w/nix-syntax plugin
-Date: Sun, 04 Dec 2022 09:33:35 +0000
-Message-ID: <204313.merged.1670146415@nixpkgs.nixlore.dev>
-In-Reply-To: <204313@nixpkgs.nixlore.dev>
-References: <204313@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_rocm-related:_5.3.3_=E2=86=92_5.4.0?=
+Date: Sun, 04 Dec 2022 09:33:56 +0000
+Message-ID: <204378.rc1038937817@nixpkgs.nixlore.dev>
+In-Reply-To: <204378.patch.9b98f8433af2@nixpkgs.nixlore.dev>
+References: <204378@nixpkgs.nixlore.dev> <204378.patch.9b98f8433af2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204313
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204378#discussion_r1038937817
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as ed418392a6023ded8319f5c925246aa0c860deea.
+> diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
+> @@ -172,6 +169,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      version="$(curl ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} -sL "https://api.github.com/repos/ROCm-Developer-Tools/HIP/tags" | jq '.[].name | split("-") | .[1] | select( . != null )' --raw-output | sort -n | tail -1)"
+> +
+> +    IFS='.'
+> +    read -a version_arr <<< "$version"
+> +
+> +    if [ "''${#version_arr[*]}" == 2 ]; then
+> +      version="''${version}.0"
+> +    fi
+
+We probably want to restore IFS for the rest of the script
