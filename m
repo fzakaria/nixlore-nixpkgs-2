@@ -1,51 +1,85 @@
 From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] perccli: 7.1910.00 -> 7.2110.00
-Date: Sun, 04 Dec 2022 12:56:09 +0000
-Message-ID: <204473.patch.846af65f2732@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] perccli: stylistic rewrite
+Date: Sun, 04 Dec 2022 12:56:10 +0000
+Message-ID: <204473.patch.bdd6f483ae28@nixpkgs.nixlore.dev>
 In-Reply-To: <204473@nixpkgs.nixlore.dev>
 References: <204473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204473/commits/846af65f2732c83b03cd656d0ab510751d54f023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204473/commits/bdd6f483ae280fa0990406fd117dc21bbf407f07
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/perccli/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/perccli/default.nix | 35 +++++++++++++++++++----------
+ 1 file changed, 23 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/tools/misc/perccli/default.nix b/pkgs/tools/misc/perccli/default.nix
-index 517fffead533..fcb4f2725b84 100644
+index fcb4f2725b84..aca382d50462 100644
 --- a/pkgs/tools/misc/perccli/default.nix
 +++ b/pkgs/tools/misc/perccli/default.nix
-@@ -3,13 +3,16 @@
- , fetchurl
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenvNoCC
+-, fetchurl
++, fetchzip
  , rpmextract
  }:
-+
- stdenvNoCC.mkDerivation rec {
-   pname = "perccli";
--  version = "7.1910.00";
-+  version = "7.2110.00";
  
-   src = fetchurl {
--    url = "https://dl.dell.com/FOLDER07815522M/1/PERCCLI_${version}_A12_Linux.tar.gz";
--    sha256 = "sha256-Gt/kr5schR/IzFmnhXO57gjZpOJ9NSnPX/Sj7zo8Qjk=";
-+    # On pkg update: manually adjust the version in the URL because of the different format.
-+    url = "https://dl.dell.com/FOLDER09074160M/1/PERCCLI_7.211.0_Linux.tar.gz";
-+    sha256 = "sha256-FQasejMVm80uliXOg/riGGwcsK0fSDGh1KYz9r34wBQ=";
-+
+@@ -8,10 +8,10 @@ stdenvNoCC.mkDerivation rec {
+   pname = "perccli";
+   version = "7.2110.00";
+ 
+-  src = fetchurl {
++  src = fetchzip {
+     # On pkg update: manually adjust the version in the URL because of the different format.
+     url = "https://dl.dell.com/FOLDER09074160M/1/PERCCLI_7.211.0_Linux.tar.gz";
+-    sha256 = "sha256-FQasejMVm80uliXOg/riGGwcsK0fSDGh1KYz9r34wBQ=";
++    sha256 = "sha256-8gk+0CrgeisfN2hNpaO1oFey57y7KuNy2i6PWTikDls=";
+ 
      # Dell seems to block "uncommon" user-agents, such as Nixpkgs's custom one.
      # Sending no user-agent at all seems to be fine though.
-     curlOptsList = [ "--user-agent" "" ];
-@@ -19,7 +22,7 @@ stdenvNoCC.mkDerivation rec {
+@@ -20,21 +20,32 @@ stdenvNoCC.mkDerivation rec {
  
-   buildCommand = ''
-     tar xf $src
--    rpmextract PERCCLI_*_Linux/perccli-*.noarch.rpm
-+    rpmextract perccli-00${version}00.0000-1.noarch.rpm
-     install -D ./opt/MegaRAID/perccli/perccli64 $out/bin/perccli64
-     ln -s perccli64 $out/bin/perccli
+   nativeBuildInputs = [ rpmextract ];
  
+-  buildCommand = ''
+-    tar xf $src
+-    rpmextract perccli-00${version}00.0000-1.noarch.rpm
+-    install -D ./opt/MegaRAID/perccli/perccli64 $out/bin/perccli64
+-    ln -s perccli64 $out/bin/perccli
+-
+-    # Not needed because the binary is statically linked
+-    #eval fixupPhase
++  unpackPhase = ''
++    rpmextract $src/perccli-00${version}00.0000-1.noarch.rpm
+   '';
+ 
++  dontPatch = true;
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = let
++    inherit (stdenvNoCC.hostPlatform) system;
++    platforms = {
++      x86_64-linux = ''
++        install -D ./opt/MegaRAID/perccli/perccli64 $out/bin/perccli64
++        ln -s perccli64 $out/bin/perccli
++      '';
++    };
++  in platforms.${system} or (throw "unsupported system: ${system}");
++
++  # Not needed because the binary is statically linked
++  dontFixup = true;
++
+   meta = with lib; {
+     description = "Perccli Support for PERC RAID controllers";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+     maintainers = with maintainers; [ panicgh ];
+-    platforms = with platforms; intersectLists x86_64 linux;
++    platforms = [ "x86_64-linux" ];
+   };
+ }
