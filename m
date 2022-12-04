@@ -1,17 +1,19 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cplay-ng: init at 5.1.0
-Date: Sun, 04 Dec 2022 14:16:31 +0000
-Message-ID: <203911.r1203660866@nixpkgs.nixlore.dev>
-In-Reply-To: <203911@nixpkgs.nixlore.dev>
-References: <203911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcb: init at 1.2
+Date: Sun, 04 Dec 2022 14:22:43 +0000
+Message-ID: <203916.rc1038979300@nixpkgs.nixlore.dev>
+In-Reply-To: <203916.patch.d91dd6b8a4a8@nixpkgs.nixlore.dev>
+References: <203916@nixpkgs.nixlore.dev> <203916.patch.d91dd6b8a4a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203911#pullrequestreview-1203660866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203916#discussion_r1038979300
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/security/tcb/fix-makefiles.patch b/pkgs/tools/security/tcb/fix-makefiles.patch
+> @@ -0,0 +1,54 @@
+> +diff --git a/Make.defs b/Make.defs
 
-Otherwise LGTM
+This should be upstreamed.
