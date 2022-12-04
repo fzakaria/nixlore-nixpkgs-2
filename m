@@ -1,15 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolibarr: 16.0.1 -> 16.0.3
-Date: Sun, 04 Dec 2022 13:28:27 +0000
-Message-ID: <202830.c1336412028@nixpkgs.nixlore.dev>
-In-Reply-To: <202830@nixpkgs.nixlore.dev>
-References: <202830@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_geogebra:_5-0-723-0_=E2=86=92_5-0-745-0,_geogeb?= =?utf-8?q?ra6:_6-0-723-0_=E2=86=92_6-0-745-0?=
+Date: Sun, 04 Dec 2022 13:29:00 +0000
+Message-ID: <203029.r1203654208@nixpkgs.nixlore.dev>
+In-Reply-To: <203029@nixpkgs.nixlore.dev>
+References: <203029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202830#issuecomment-1336412028
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203029#pullrequestreview-1203654208
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2022-4093
+Approved.
+
+* Geogebra 5 builds and runs correctly.
+* Geogebra 6 throws warnings that `electron-14` is EOL, but builds and runs correctly. Unsure of what the strategy is to update longterm. Might need an issue opened.
+
+Overall, LGTM.
+
+Reviewed-by: soupglasses <soupglasses@users.noreply.github.com>
