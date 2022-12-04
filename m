@@ -1,25 +1,46 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "gekoke" <gekoke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.callCabal2nix: allow setting source filter
-Date: Thu, 01 Dec 2022 22:37:54 +0000
-Message-ID: <195285.rc1037624202@nixpkgs.nixlore.dev>
-In-Reply-To: <195285.patch.74e2574979c5@nixpkgs.nixlore.dev>
-References: <195285@nixpkgs.nixlore.dev> <195285.patch.74e2574979c5@nixpkgs.nixlore.dev>
+Subject: Re: jamesnvc/lsp_server (Prolog)
+Date: Sun, 04 Dec 2022 15:41:38 +0000
+Message-ID: <195383.c1336443263@nixpkgs.nixlore.dev>
+In-Reply-To: <195383@nixpkgs.nixlore.dev>
+References: <195383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195285#discussion_r1037624202
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195383#issuecomment-1336443263
+X-GitHub-Login: gekoke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -181,9 +181,37 @@ let
->        };
->      }) (self.callPackage src args);
->  
-> +    # Creates a Haskell package from a source package by calling cabal2nix on the source.
-> +    callCabal2nixWithOptions' =
+https://github.com/NixOS/nixpkgs/blob/c7b0317c909c8c49cc0e1c8a44e7e48f355cc537/pkgs/development/compilers/swi-prolog/default.nix already has an example of how one should install Prolog packages. Here's how I did it:
+```nix
+{ pkgs
+, lib
+, config
+, ...
+}:
+with lib; let
+  cfg = config.modules.dev.prolog;
+  lspServer = builtins.fetchTarball {
+    name = "swipl-pack-lsp_server";
+    url = github:jamesnvc/lsp_server/archive/refs/tags/v2.2.7.zip;
+    sha256 = "0aw49ral058xaqv3b5q977i4qhmfywblhzy5hyx81ka11rx40l7c";
+  };
+  depPath = "${prolog}";
+  prolog = (pkgs.swiProlog.override {
+    withGui = true;
+    extraPacks = map (depPath: "'file://${depPath}'") [
+      lspServer
+    ];
+  });
+in
+{
+  options.modules.dev.prolog = {
+    enable = mkEnableOption "SWI-Prolog support";
+  };
 
-I agree that it is nice to have this function.  I've wanted this functionality myself.
-
-But would you be able to come up with a better name for `callCabal2nixWithOptions'`?  Maybe, `callCabal2nixConfigurable` (not that that is much better...)?
+  config = mkIf cfg.enable {
+    home.packages = [prolog];
+  };
+}
+```
