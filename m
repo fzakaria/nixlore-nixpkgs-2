@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer/cd-dvd: use filtered nixpkgs source
-Date: Sun, 04 Dec 2022 13:54:50 +0000
-Message-ID: <204178.c1336417863@nixpkgs.nixlore.dev>
-In-Reply-To: <204178@nixpkgs.nixlore.dev>
-References: <204178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightningcss: 1.17.0 -> 1.17.1
+Date: Sun, 04 Dec 2022 13:58:40 +0000
+Message-ID: <204416.r1203658346@nixpkgs.nixlore.dev>
+In-Reply-To: <204416@nixpkgs.nixlore.dev>
+References: <204416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204178#issuecomment-1336417863
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204416#pullrequestreview-1203658346
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, this is for another PR. I've updated the comments.
+Approved.
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>
