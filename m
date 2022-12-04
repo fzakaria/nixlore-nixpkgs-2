@@ -1,43 +1,40 @@
-From: "mariaa144" <mariaa144@users.noreply.github.com>
+From: "karliatto" <karliatto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OnionShare missing gevent-socketio for annonymous chat
-Date: Sun, 04 Dec 2022 11:45:29 +0000
-Message-ID: <204463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron_22: init at 22.0.0
+Date: Sun, 04 Dec 2022 11:47:32 +0000
+Message-ID: <204464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204463
-X-GitHub-Login: mariaa144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204464
+X-GitHub-Login: karliatto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Running the annonymous chat returns and error about `Invalid async_mode specified`. I think the issue can be resolved by installing `gevent-socketio` but I haven't tested it.
+###### Description of changes
+Add Electron 22 and make it the default electron package.
 
-See: https://github.com/onionshare/onionshare/issues/1510
+###### Things done
 
-### Steps To Reproduce
-`onionshare-cli --chat`
-```
-Traceback (most recent call last):
-  File "/nix/store/gn3bq4a5aks8h10vynwc2hdb2ygn8bri-onionshare-cli-2.6/bin/.onionshare-cli-wrapped", line 9, in <module>
-    sys.exit(main())
-  File "/nix/store/gn3bq4a5aks8h10vynwc2hdb2ygn8bri-onionshare-cli-2.6/lib/python3.10/site-packages/onionshare_cli/__init__.py", line 299, in main
-    web = Web(common, False, mode_settings, mode)
-  File "/nix/store/gn3bq4a5aks8h10vynwc2hdb2ygn8bri-onionshare-cli-2.6/lib/python3.10/site-packages/onionshare_cli/web/web.py", line 171, in __init__
-    self.socketio.init_app(self.app)
-  File "/nix/store/cxcndcf0hcc6ny82fadqkr9ch5fsf2c2-python3.10-Flask-SocketIO-5.1.1/lib/python3.10/site-packages/flask_socketio/__init__.py", line 243, in init_app
-    self.server = socketio.Server(**self.server_options)
-  File "/nix/store/92smcwsggji5invw07d6md14iwk4xdyc-python3.10-python-socketio-5.7.1/lib/python3.10/site-packages/socketio/server.py", line 134, in __init__
-    self.eio = self._engineio_server_class()(**engineio_options)
-  File "/nix/store/7wfmv7l39v52x14fa0r6s8z29sxnmys6-python3.10-python-engineio-4.3.4/lib/python3.10/site-packages/engineio/server.py", line 150, in __init__
-    raise ValueError('Invalid async_mode specified')
-ValueError: Invalid async_mode specified
-```
-### Expected behavior
-Instead of an error the annonymous chat server should start.
-
-### Notify maintainers
-@lourkeur
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/204463
+GitHub: https://github.com/NixOS/nixpkgs/pull/204464
+base-commit: 14ddeaebcbe9a25748221d1d7ecdf98e20e2325e
