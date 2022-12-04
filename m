@@ -1,45 +1,45 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] nco: add darwin support
-Date: Sun, 04 Dec 2022 12:53:43 +0000
-Message-ID: <204472.patch.0258ac565ff0@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] libreddit: 0.24.2 -> 0.25.0
+Date: Sun, 04 Dec 2022 12:53:44 +0000
+Message-ID: <204472.patch.7233db8b91fc@nixpkgs.nixlore.dev>
 In-Reply-To: <204472@nixpkgs.nixlore.dev>
 References: <204472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/0258ac565ff051f3dbed263105ce5cbb55e160cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204472/commits/7233db8b91fcce5ea34b2bd012d1aef861bd743a
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nco/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Diff: https://github.com/libreddit/libreddit/compare/refs/tags/v0.24.2...v0.25.0
 
-diff --git a/pkgs/development/libraries/nco/default.nix b/pkgs/development/libraries/nco/default.nix
-index 9d90e399ca77..ef396f299937 100644
---- a/pkgs/development/libraries/nco/default.nix
-+++ b/pkgs/development/libraries/nco/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, netcdf, netcdfcxx4, gsl, udunits, antlr2, which, curl, flex, coreutils }:
-+{ lib, stdenv, fetchFromGitHub, netcdf, netcdfcxx4, gsl, udunits, antlr2, which, curl, flex, coreutils, libtool }:
+Changelog: https://github.com/libreddit/libreddit/releases/tag/v0.25.0
+---
+ pkgs/servers/libreddit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/libreddit/default.nix b/pkgs/servers/libreddit/default.nix
+index 32b58e19f580..0209102eb8d9 100644
+--- a/pkgs/servers/libreddit/default.nix
++++ b/pkgs/servers/libreddit/default.nix
+@@ -8,16 +8,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "nco";
-@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
-       --replace "/bin/mv" "${coreutils}/bin/mv"
-   '';
+ rustPlatform.buildRustPackage rec {
+   pname = "libreddit";
+-  version = "0.24.2";
++  version = "0.25.0";
  
-+  makeFlags = lib.optionals stdenv.isDarwin [ "LIBTOOL=${libtool}/bin/libtool" ];
-+
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
-@@ -30,6 +32,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://nco.sourceforge.net/";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ bzizou ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
+   src = fetchFromGitHub {
+     owner = "libreddit";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-TT0DTD/X4cHIZGrwxyqOOFevAHwqYfmIJ13+oscQpws=";
++    hash = "sha256-IIL06jhl9wMLQTQtr96kq4Kkf2oGO3xxJxcB9Y34iUk=";
    };
- }
+ 
+-  cargoSha256 = "sha256-RAToJZTaWVnxGdWSJdLSJ7JUPT+l5VfPzvNOhXgdneY=";
++  cargoSha256 = "sha256-uIr8aUDErHVUKML2l6nITSBpOxqg3h1Md0948BxvutI=";
+ 
+   buildInputs = lib.optional stdenv.isDarwin [
+     Security
