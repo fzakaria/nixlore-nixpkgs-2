@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_polkit:_121_=E2=86=92_122?=
-Date: Sat, 03 Dec 2022 22:44:37 +0000
-Message-ID: <197975.merged.1670107477@nixpkgs.nixlore.dev>
-In-Reply-To: <197975@nixpkgs.nixlore.dev>
-References: <197975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex: 1.19.3 -> 1.24.3
+Date: Sun, 04 Dec 2022 10:19:17 +0000
+Message-ID: <197762.rc1038944235@nixpkgs.nixlore.dev>
+In-Reply-To: <197762.rc1004768253@nixpkgs.nixlore.dev>
+References: <197762@nixpkgs.nixlore.dev> <197762.rc1004768253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197975
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197762#discussion_r1038944235
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7d04a756202a20aad129bc8cf8b588a909696384.
+> diff --git a/pkgs/applications/editors/imhex/default.nix b/pkgs/applications/editors/imhex/default.nix
+> @@ -77,6 +77,7 @@ gcc12Stdenv.mkDerivation rec {
+>    postInstall = ''
+>      ln -s $out/share/imhex/plugins $out/bin/
+
+Also they should not be under $out/bin
