@@ -1,54 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qrencode: move SDL2 to tests to easily disable dependency on xorg
-Date: Sun, 04 Dec 2022 22:07:47 +0000
-Message-ID: <204545.patch.5770a027990d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/no-x-libs: add qrencode
+Date: Sun, 04 Dec 2022 22:07:48 +0000
+Message-ID: <204545.patch.714cd4a0a556@nixpkgs.nixlore.dev>
 In-Reply-To: <204545@nixpkgs.nixlore.dev>
 References: <204545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204545/commits/5770a027990d6da936fe0ae577735f9bf446e052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204545/commits/714cd4a0a5564fa1b23f71e7da574c28f43ef65f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qrencode/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ nixos/modules/config/no-x-libs.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/qrencode/default.nix b/pkgs/development/libraries/qrencode/default.nix
-index 57ccfd382f7b..b8f01bcff5a1 100644
---- a/pkgs/development/libraries/qrencode/default.nix
-+++ b/pkgs/development/libraries/qrencode/default.nix
-@@ -12,12 +12,16 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+index 18ea1f52a976..eeb61289c44b 100644
+--- a/nixos/modules/config/no-x-libs.nix
++++ b/nixos/modules/config/no-x-libs.nix
+@@ -44,6 +44,7 @@ with lib;
+       networkmanager-sstp = super.networkmanager-vpnc.override { withGnome = false; };
+       networkmanager-vpnc = super.networkmanager-vpnc.override { withGnome = false; };
+       qemu = super.qemu.override { gtkSupport = false; spiceSupport = false; sdlSupport = false; };
++      qrencode = super.qrencode.overrideAttrs (_: { doCheck = false; });
+       zbar = super.zbar.override { enableVideo = false; withXorg = false; };
+     }));
    };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ SDL2 libpng ] ++ lib.optionals stdenv.isDarwin [ libiconv libobjc ];
-+
-+  buildInputs = [ libpng ]
-+    ++ lib.optionals stdenv.isDarwin [ libiconv libobjc ];
- 
-   configureFlags = [
-     "--with-tests"
-   ];
- 
-+  checkInputs = [ SDL2 ];
-+
-   doCheck = true;
- 
-   checkPhase = ''
-@@ -33,13 +37,11 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://fukuchi.org/works/qrencode/";
-     description = "C library for encoding data in a QR Code symbol";
--
-     longDescription = ''
-       Libqrencode is a C library for encoding data in a QR Code symbol,
-       a kind of 2D symbology that can be scanned by handy terminals
-       such as a mobile phone with CCD.
-     '';
--
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ adolfogc yana ];
-     platforms = platforms.all;
