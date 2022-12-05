@@ -1,19 +1,15 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simp1e-cursors: init at 20221103.2
-Date: Mon, 05 Dec 2022 07:29:42 +0000
-Message-ID: <202620.r1203984674@nixpkgs.nixlore.dev>
-In-Reply-To: <202620@nixpkgs.nixlore.dev>
-References: <202620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: 2022.11.02-2 -> 2022.11.24-3
+Date: Mon, 05 Dec 2022 13:52:56 +0000
+Message-ID: <202855.merged.1670248376@nixpkgs.nixlore.dev>
+In-Reply-To: <202855@nixpkgs.nixlore.dev>
+References: <202855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202620#pullrequestreview-1203984674
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202855
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested two of the cursor themes, it works.
-
-Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
+Merged into master as 7fb167b1a5cdd6ad544817ec6d741195f27ee5b8.
