@@ -1,67 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.ovoenergy: 1.2.0 -> 1.3.0
-Date: Mon, 05 Dec 2022 22:58:55 +0000
-Message-ID: <204703.patch.de4dc9bc7953@nixpkgs.nixlore.dev>
-In-Reply-To: <204703@nixpkgs.nixlore.dev>
-References: <204703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.python-novaclient: 18.1.0 -> 18.2.0
+Date: Mon, 05 Dec 2022 23:00:43 +0000
+Message-ID: <204704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204703/commits/de4dc9bc795368a561a8d66db8641e96c4170a58
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204704
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/timmo001/ovoenergy/releases/tag/1.3.0
----
- .../python-modules/ovoenergy/default.nix      | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/ovoenergy/default.nix b/pkgs/development/python-modules/ovoenergy/default.nix
-index 051235ce0309..79082c8a71c5 100644
---- a/pkgs/development/python-modules/ovoenergy/default.nix
-+++ b/pkgs/development/python-modules/ovoenergy/default.nix
-@@ -3,12 +3,16 @@
- , buildPythonPackage
- , click
- , fetchFromGitHub
-+, incremental
-+, pydantic
- , pythonOlder
-+, pythonRelaxDepsHook
-+, typer
- }:
- 
- buildPythonPackage rec {
-   pname = "ovoenergy";
--  version = "1.2.0";
-+  version = "1.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,13 +20,23 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "timmo001";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-OSK74uvpHuEtWgbLVFrz1NO7lvtHbt690smGQ+GlsOI=";
-+    rev = "${version}";
-+    hash = "sha256-ZbLs8w0qeaV2qWP08FKnlZ3fefj15Bw2A2bGpL6/d0I=";
-   };
- 
-+  pythonRelaxDeps = true;
-+
-+
-+  nativeBuildInputs = [
-+    incremental
-+    pythonRelaxDepsHook
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-     click
-+    pydantic
-+    typer
-   ];
- 
-   # Project has no tests
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204704
+base-commit: 2987aa0aab66bcfd906aabcc2a6a66d14f4d5b31
