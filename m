@@ -1,64 +1,45 @@
-From: "Luke Gorrie" <luke@nuddy.net>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shaderc: 2021.0 -> 2022.4
-Date: Mon, 05 Dec 2022 14:22:43 +0000
-Message-ID: <204643.patch.059fb3863bf3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaderc: 2021.0 -> 2022.4
+Date: Mon, 05 Dec 2022 14:24:15 +0000
+Message-ID: <204643.c1337457474@nixpkgs.nixlore.dev>
 In-Reply-To: <204643@nixpkgs.nixlore.dev>
 References: <204643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204643/commits/059fb3863bf3ceb1f670ee70919db7a9260cf8fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204643#issuecomment-1337457474
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/shaderc/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/compilers/shaderc/default.nix b/pkgs/development/compilers/shaderc/default.nix
-index 65938fcc2265..ccf2152fcc51 100644
---- a/pkgs/development/compilers/shaderc/default.nix
-+++ b/pkgs/development/compilers/shaderc/default.nix
-@@ -8,25 +8,25 @@ let
-   glslang = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "glslang";
--    rev = "18eef33bd7a4bf5ad8c69f99cb72022608cf6e73";
--    sha256 = "sha256-tkWVvYmSpJPaZ8VJOkAWndDWhA0PiHAkR3feBAo+knM=";
-+    rev = "728c689574fba7e53305b475cd57f196c1a21226";
-+    sha256 = "sha256-BAgDQosiO3e4yy2DpQ6SjrJNrHTUDSduHFRvzWvd4v0=";
-   };
-   spirv-tools = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Tools";
--    rev = "c2d5375fa7cc87c93f692e7200d5d974283d4391";
--    sha256 = "sha256-tMJRljrlH+qb+27rTn+3LuEyMOVpiU0zSCiGNfUTb6g=";
-+    rev = "d9446130d5165f7fafcb3599252a22e264c7d4bd";
-+    sha256 = "sha256-fuYhzfkWXDm1icLHifc32XZCNQ6Dj5f5WJslT2JoMbc=";
-   };
-   spirv-headers = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Headers";
--    rev = "0c28b6451d77774912e52949c1e57fa726edf113";
--    sha256 = "sha256-KpCMceTV/BRaoJe1qeXhKYQNQqdGaM6Q9nklpJKzHFY=";
-+    rev = "c214f6f2d1a7253bb0e9f195c2dc5b0659dc99ef";
-+    sha256 = "sha256-/9EDOiqN6ZzDhRKP/Kv8D/BT2Cs7G8wyzEsGATLpmrA=";
-   };
- in
- stdenv.mkDerivation rec {
-   pname = "shaderc";
--  version = "2021.0";
-+  version = "2022.4";
- 
-   outputs = [ "out" "lib" "bin" "dev" "static" ];
- 
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-     owner = "google";
-     repo = "shaderc";
-     rev = "v${version}";
--    sha256 = "sha256-RfSMzrGVtdXbr/mjSrHoN447e3vMQfJbesQMvLOARBs=";
-+    sha256 = "sha256-/p2gJ7Lnh8IfvwBwHPDtmfLJ8j+Rbv+Oxu9lxY6fxfk=";
-   };
- 
-   patchPhase = ''
+I'm running the `nixpkgs-review` tests now and it triggers at least one error:
+```
+$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/luke/.cache/nixpkgs-review/rev-059fb3863bf3ceb1f670ee70919db7a9260cf8fc/build.nix
+error: builder for '/nix/store/42067yf747jk431c894gr33wx43wxnik-Install_NDI_SDK_v5_Linux.tar.gz.drv' failed with exit code 1;
+       last 10 log lines:
+       >
+       >   https://ndi.tv/sdk/
+       >
+       > Once you have downloaded the file, please use the following command and
+       > re-run the installation:
+       >
+       >   $ nix-prefetch-url file://$PWD/Install_NDI_SDK_v5_Linux.tar.gz
+       >
+       > ***
+       >
+       For full logs, run 'nix log /nix/store/42067yf747jk431c894gr33wx43wxnik-Install_NDI_SDK_v5_Linux.tar.gz.drv'.
+error: 1 dependencies of derivation '/nix/store/6cgqb4cxx965xfnjc8hldxiilsqkrfkg-ndi-5.5.2.drv' failed to build
+error: builder for '/nix/store/dmkh55cwg4jb24g0bm2sayb36pd1jyq4-libplacebo-4.208.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > [48/52] Compiling C object src/libplacebo.so.208.p/opengl_gpu_pass.c.o
+       > [49/52] Compiling C object src/libplacebo.so.208.p/renderer.c.o
+       > [50/52] Compiling C object src/libplacebo.so.208.p/opengl_gpu_tex.c.o
+       > [51/52] Compiling C++ object src/libplacebo.so.208.p/glsl_glslang.cc.o
+       > FAILED: src/libplacebo.so.208.p/glsl_glslang.cc.o
+       > g++ -Isrc/libplacebo.so.208.p -Isrc -I../src -Isrc/include -I../src/include -I/nix/store/ikskca898mvi478hi39d6yc48q904r26-libunwind-1.6.2-dev/include -I/nix/store/ynx9hdg43s6r0cydr8wik1p3w8i48vri-lcms2-2.13.1-dev/include -I/nix/store/a4fawsb30s0fxfs98m49p0zlhs80wwyb-shaderc-2022.4-dev/include -I/nix/store/549gxgwk3paa3sdb53xy67k4lc1cbf61-vulkan-headers-1.3.231.0/include -I/nix/store/xh2m4kkvkh6hfzwscmcpsddnflnkq1x8-libepoxy-1.5.10-dev/include -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wnon-virtual-dtor -Wextra -std=c++11 -Wundef -Wshadow -Wparentheses -Wpointer-arith -fvisibility=hidden -fPIC -pthread -MD -MQ src/libplacebo.so.208.p/glsl_glslang.cc.o -MF src/libplacebo.so.208.p/glsl_glslang.cc.o.d -o src/libplacebo.so.208.p/glsl_glslang.cc.o -c ../src/glsl/glslang.cc
+       > ../src/glsl/glslang.cc:224:1: error: cannot convert '<brace-enclosed initializer list>' to 'int' in initialization
+       >   224 | };
+       >       | ^
+       > ninja: build stopped: subcommand failed.
+       For full logs, run 'nix log /nix/store/dmkh55cwg4jb24g0bm2sayb36pd1jyq4-libplacebo-4.208.0.drv'.
+```
