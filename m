@@ -1,10 +1,12 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Nathan Henrie" <nate@n8henrie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/installer/cd-dvd/iso-image: honor EFI boot timeout
-Date: Mon, 05 Dec 2022 18:50:39 +0000
-Message-ID: <204669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/installer/cd-dvd/iso-image: Honor boot.loader.timeout for EFI
+Date: Mon, 05 Dec 2022 18:50:40 +0000
+Message-ID: <204669.patch.7e1a3e4a8f6c@nixpkgs.nixlore.dev>
+In-Reply-To: <204669@nixpkgs.nixlore.dev>
+References: <204669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204669/commits/7e1a3e4a8f6cf85cd39d460222e52fe041a95c1c
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +16,35 @@ EFI boot timeout is currently a static 10 whereas syslinux uses
 boot.loader.timeout. This changes the EFI config to match.
 
 Some discussion at https://discourse.nixos.org/t/how-to-override-let-variables/23741/2
-
-###### Description of changes
-
-Changes `iso-image.nix` to use the timeout configured at `boot.loader.timeout`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204669
-base-commit: 4a6d66b322fb23a1f513c812f06f1f1f73b1696a
+ nixos/modules/installer/cd-dvd/iso-image.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index 81aca8617389..659df7851b08 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -77,6 +77,14 @@ let
+     else
+       config.boot.loader.timeout * 10;
+ 
++  # Timeout in grub is in seconds.
++  # null means max timeout (infinity)
++  # 0 means disable timeout
++  grubEfiTimeout = if config.boot.loader.timeout == null then
++      -1
++    else
++      config.boot.loader.timeout;
++
+   # The configuration file for syslinux.
+ 
+   # Notes on syslinux configuration and UNetbootin compatibility:
+@@ -284,7 +292,7 @@ let
+     if serial; then set with_serial=yes ;fi
+     export with_serial
+     clear
+-    set timeout=10
++    set timeout=${toString grubEfiTimeout}
+ 
+     # This message will only be viewable when "gfxterm" is not used.
+     echo ""
