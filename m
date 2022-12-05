@@ -1,15 +1,15 @@
-From: "johnalotoski" <johnalotoski@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Since systemd-251.3 mdadm doesn't start at boot time
-Date: Mon, 05 Dec 2022 03:54:06 +0000
-Message-ID: <196800.c1336709962@nixpkgs.nixlore.dev>
-In-Reply-To: <196800@nixpkgs.nixlore.dev>
-References: <196800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnsmasq: Use attrs instead of plain text config
+Date: Mon, 05 Dec 2022 15:33:32 +0000
+Message-ID: <196837.c1337584250@nixpkgs.nixlore.dev>
+In-Reply-To: <196837@nixpkgs.nixlore.dev>
+References: <196837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196800#issuecomment-1336709962
-X-GitHub-Login: johnalotoski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196837#issuecomment-1337584250
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That workaround [works for me](https://github.com/johnalotoski/nixos-etc/commit/9c679fea5ecffd9f3ebce07d3e8656d3c2f0e000) @mmarx!  Thanks very much for the tip!
+@RaitoBezarius No worries, I know everyone has been very busy with 22.11, plus also it's winter so I don't know about you but I get less done due to less sunlight. (But also sadly I have been struggling to be as active for Nix stuff in the past two and a half years)
