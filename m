@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scryer-prolog: 0.9.0 -> 0.9.1
-Date: Mon, 05 Dec 2022 11:18:12 +0000
-Message-ID: <201054.rc1039463185@nixpkgs.nixlore.dev>
-In-Reply-To: <201054.patch.1a0449aba32c@nixpkgs.nixlore.dev>
-References: <201054@nixpkgs.nixlore.dev> <201054.patch.1a0449aba32c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hugegraph: init at 1.0.0
+Date: Mon, 05 Dec 2022 13:29:18 +0000
+Message-ID: <200756.rc1039605522@nixpkgs.nixlore.dev>
+In-Reply-To: <200756.rc1038656684@nixpkgs.nixlore.dev>
+References: <200756@nixpkgs.nixlore.dev> <200756.rc1038656684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201054#discussion_r1039463185
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200756#discussion_r1039605522
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/scryer-prolog/default.nix b/pkgs/development/compilers/scryer-prolog/default.nix
-> @@ -13,30 +13,21 @@
-> [...]
->    cargoPatches = [
->      # Use system openssl, gmp, mpc and mpfr.
->      ./cargo.patch
-> -
-> -    ./fix-tests.patch
-> -
-> -    # Avoid testing failing with "couldn't save history"
-> -    (fetchpatch {
+> diff --git a/pkgs/development/tools/protoc-gen-grpc-java/Makefile b/pkgs/development/tools/protoc-gen-grpc-java/Makefile
+> @@ -0,0 +1,28 @@
+> +CXX ?= g++
 
-Please remove the unused fetchpatch from inputs.
+I copied the makefile in `protoc-gen-grpc-web` and adapted it slightly. :slightly_smiling_face:
