@@ -1,40 +1,41 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.apfs: unstable-2022-08-15 -> unstable-2022-10-20
-Date: Mon, 05 Dec 2022 16:09:25 +0000
-Message-ID: <204652.patch.732b59e37016@nixpkgs.nixlore.dev>
-In-Reply-To: <204652@nixpkgs.nixlore.dev>
-References: <204652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/bluetooth: add input and network service configs
+Date: Mon, 05 Dec 2022 16:17:27 +0000
+Message-ID: <204653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204652/commits/732b59e37016f247a62819163b85f120e7c79b11
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204653
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a compatibility issue with Linux 6.0: https://github.com/linux-apfs/linux-apfs-rw/commit/e2ca36a76d35aea025e4b76f3ffb18401fa554bc.
----
- pkgs/os-specific/linux/apfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+Fixes #204418
+CC: @jbit for testing this out.
 
-diff --git a/pkgs/os-specific/linux/apfs/default.nix b/pkgs/os-specific/linux/apfs/default.nix
-index fc34561164a3..da0660ad1139 100644
---- a/pkgs/os-specific/linux/apfs/default.nix
-+++ b/pkgs/os-specific/linux/apfs/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation {
-   pname = "apfs";
--  version = "unstable-2022-08-15-${kernel.version}";
-+  version = "unstable-2022-10-20-${kernel.version}";
- 
-   src = fetchFromGitHub {
-     owner = "linux-apfs";
-     repo = "linux-apfs-rw";
--    rev = "e4bf2d51d3fe8485ad2b28a89c157ada32ee3d77";
--    sha256 = "sha256-zvl1H9AIExgt6t2A2w7zDwXmRsmLY8y3P6EfbBuFdh8=";
-+    rev = "e6eb67c92d425d395eac1c4403629391bdd5064d";
-+    sha256 = "sha256-6rv5qZCjOqt0FaNFhA3tYg6/SdssvoT8kPVhalajgOo=";
-   };
- 
-   hardeningDisable = [ "pic" ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204653
+base-commit: f2d78a4d52b69d6430e498d06880267e36a881ab
