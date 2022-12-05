@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] resholve: add usable (overridden) python27
-Date: Mon, 05 Dec 2022 13:36:07 +0000
-Message-ID: <204023.c1337365631@nixpkgs.nixlore.dev>
-In-Reply-To: <204023@nixpkgs.nixlore.dev>
-References: <204023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib: add /home to pathsNeededForBoot
+Date: Mon, 05 Dec 2022 13:40:50 +0000
+Message-ID: <203768.c1337374776@nixpkgs.nixlore.dev>
+In-Reply-To: <203768@nixpkgs.nixlore.dev>
+References: <203768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204023#issuecomment-1337365631
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203768#issuecomment-1337374776
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`system` is an alias, so this breaks eval without aliases enabled
+Maybe people familiar with initrd can help review this. @dasJ  @ElvishJerricco
