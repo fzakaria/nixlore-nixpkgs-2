@@ -1,15 +1,17 @@
-From: "znewman01" <znewman01@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Mon, 05 Dec 2022 19:25:15 +0000
-Message-ID: <201562.r1205060788@nixpkgs.nixlore.dev>
-In-Reply-To: <201562@nixpkgs.nixlore.dev>
-References: <201562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] operator-sdk: build all binaries
+Date: Mon, 05 Dec 2022 21:21:13 +0000
+Message-ID: <201773.r1205303362@nixpkgs.nixlore.dev>
+In-Reply-To: <201773@nixpkgs.nixlore.dev>
+References: <201773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#pullrequestreview-1205060788
-X-GitHub-Login: znewman01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201773#pullrequestreview-1205303362
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My turn to apologize now for the delay. Looking good overall, one big comment and one little one, then I'm happy to approve
+Approved.
+
+Reviewed-by: Frostman <Frostman@users.noreply.github.com>
