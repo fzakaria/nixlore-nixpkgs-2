@@ -1,43 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.homematicip: 1.0.12 -> 1.0.13
-Date: Mon, 05 Dec 2022 22:36:22 +0000
-Message-ID: <204699.patch.cf42f9ad107e@nixpkgs.nixlore.dev>
-In-Reply-To: <204699@nixpkgs.nixlore.dev>
-References: <204699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] rustPlatform.buildRustPackage: build auditable binaries
+Date: Mon, 05 Dec 2022 22:39:33 +0000
+Message-ID: <204686.c1338277414@nixpkgs.nixlore.dev>
+In-Reply-To: <204686@nixpkgs.nixlore.dev>
+References: <204686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204699/commits/cf42f9ad107ec8168fefd2076d12cda59d7e1e7e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686#issuecomment-1338277414
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hahn-th/homematicip-rest-api/compare/refs/tags/1.0.12...1.0.13
+> maybe we can opt in for a small set of packages and make it the default when it's observed to be stable?
 
-Changelog: https://github.com/hahn-th/homematicip-rest-api/releases/tag/1.0.13
----
- pkgs/development/python-modules/homematicip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+^ This is what I meant when I said this:
 
-diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
-index 50819a3c3444..3f983681316e 100644
---- a/pkgs/development/python-modules/homematicip/default.nix
-+++ b/pkgs/development/python-modules/homematicip/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "homematicip";
--  version = "1.0.12";
-+  version = "1.0.13";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "hahn-th";
-     repo = "homematicip-rest-api";
-     rev = "refs/tags/${version}";
--    hash = "sha256-gad+sg5MZvAzy1xE+xF/4GdLClB5EiyPH39nIlhO7IQ=";
-+    hash = "sha256-bNVvQbwtef7Q0OBtR/8vsDDPkgGQgzdBC3QyoxLW3Wo=";
-   };
- 
-   propagatedBuildInputs = [
+> Keep it opt-in for testing and revisit making it the default has been in master for a few weeks?
+
+___
+
+> Given that the changes to the hook will cause every package to be rebuilt anyway
+
+Don't see how this makes any difference as packages will be rebuilt in the following staging cycles anyway?
+
+> I don't think there's necessarily much harm in enabling it by default now, but I'm also not familiar enough with the Rust ecosystem to know whether or not just doing this is likely to be harmful in some edgecase.
+
+Reverting it after it is in master would mean another staging cycle so I think a change that affects every use of `buildRustPackage` warrants a bit of testing before making it the default?
