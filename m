@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] document Import From Derivation (IFD) policy
-Date: Mon, 05 Dec 2022 16:58:16 +0000
-Message-ID: <204626.rc1039851120@nixpkgs.nixlore.dev>
+Date: Mon, 05 Dec 2022 16:59:41 +0000
+Message-ID: <204626.rc1039852644@nixpkgs.nixlore.dev>
 In-Reply-To: <204626.rc1039846504@nixpkgs.nixlore.dev>
 References: <204626@nixpkgs.nixlore.dev> <204626.rc1039846504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626#discussion_r1039851120
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626#discussion_r1039852644
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +These that can't be used inside Nixpkgs because they require [Import From Derivation](#ssec-import-from-derivation), which is not allowed in Nixpkgs.
 > +Using them in Nixpkgs requires checking the intermediate build results into version control.
 
-A more accurate/clear description instead of intermediate would be "files from the source," I think.
+By `they` I meant to say npmlock2nix and nix-npm-buildpackage
