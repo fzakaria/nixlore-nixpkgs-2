@@ -1,43 +1,41 @@
-From: "Xe" <Xe@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tailscale: services.tailscale.loginServer && services.tailscale.preAuthKey && systemd.services.tailscale-autoconnect
-Date: Mon, 05 Dec 2022 14:13:56 +0000
-Message-ID: <204622.c1337441247@nixpkgs.nixlore.dev>
-In-Reply-To: <204622@nixpkgs.nixlore.dev>
-References: <204622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resholve: use system from stdenv.hostPlatform instead of alias
+Date: Mon, 05 Dec 2022 14:14:10 +0000
+Message-ID: <204641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204622#issuecomment-1337441247
-X-GitHub-Login: Xe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204641
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did actually just write another iteration of this for my blog (in an upcoming post about Terraform crimes), but I put the authkey in `/etc/tailscale/authkey`. My implementation has a systemd one shot job that connects the machine to Tailscale after lustrating the key over from Ubuntu running cloud-init and nixos-infect. You can see my code here: https://github.com/Xe/automagic-terraform-nixos/blob/main/main.tf#L51-L83
+###### Description of changes
 
-I would find this useful, especially because it would make it a lot easier for me to automate the creation of NixOS machines on my tailnet.
+See: https://github.com/NixOS/nixpkgs/pull/204023#issuecomment-1337365631
 
-I have to admit that the `sleep 2` is there as a part of the hacking process for that Minecraft post and is fairly arbitrarily chosen (sleeping for 1 second wasn't reliable enough). At the time `tailscale up` didn't wait for `tailscaled` to be ready and now it does, so that `sleep 2` may not actually be relevant.
+###### Things done
 
-I'd also suggest creating a separate `autoLogin` or `autoConnect` set of options for this, IE:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```nix
- options.services.tailscale.autoConnect = {
-    enable = mkEnableOption "Enables automatic connection to your tailnet via the following options";
- 
-    loginServer = mkOption {
-        type = types.str;
-        default = "https://controlplane.tailscale.com";
-        description = lib.mdDoc ''Base URL of the Tailscale (or Headscale) control server.'';
-        example = literalExpression ''"https://controlplane.example.com"'';
-    };
-
-    preAuthKey = mkOption {
-        type = types.str;
-        default = "/var/lib/tailscale/auth.key";
-        description = lib.mdDoc ''Node pre-authentication key; if it begins with "file:", then it's a path to a file containing the authkey'';
-        example = literalExpression ''"/var/lib/tailscale/auth.key"'';
-    };
-  }
-```
-
-Then you could have your `mkIf` on `config.services.tailscale.autoConnect.enable` instead. You could also add a ConditionPathExists to the oneshot job for the preAuthKey path that the user provides.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204641
+base-commit: 0bda862edc8b106779faafa4b5467f5fb85f3362
