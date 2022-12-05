@@ -1,89 +1,42 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] macvim: remove python2 option
-Date: Mon, 05 Dec 2022 20:07:33 +0000
-Message-ID: <204677.patch.bbd7a1511c7c@nixpkgs.nixlore.dev>
-In-Reply-To: <204677@nixpkgs.nixlore.dev>
-References: <204677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] oras: 0.15.1 -> 0.16.0
+Date: Mon, 05 Dec 2022 20:08:42 +0000
+Message-ID: <204678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204677/commits/bbd7a1511c7c84a59141290bc930dc8b87293b2f
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204678
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/macvim.nix | 33 ++++++++++++------------
- 1 file changed, 17 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-index 806e2f9d4fd0..f5b79ecdb01e 100644
---- a/pkgs/applications/editors/vim/macvim.nix
-+++ b/pkgs/applications/editors/vim/macvim.nix
-@@ -1,18 +1,19 @@
--{ lib, stdenv, fetchFromGitHub, runCommand, ncurses, gettext
--, pkg-config, cscope, ruby, tcl, perl, luajit
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, runCommand
-+, ncurses
-+, gettext
-+, pkg-config
-+, cscope
-+, ruby
-+, tcl
-+, perl
-+, luajit
- , darwin
--
--, usePython27 ? false
--, python27 ? null, python37 ? null
-+, python37
- }:
- 
--let
--  python = if usePython27
--           then { pkg = python27; name = "python"; }
--           else { pkg = python37; name = "python3"; };
--in
--assert python.pkg != null;
--
- let
-   # Building requires a few system tools to be in PATH.
-   # Some of these we could patch into the relevant source files (such as xcodebuild and
-@@ -40,7 +41,7 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [ pkg-config buildSymlinks ];
-   buildInputs = [
--    gettext ncurses cscope luajit ruby tcl perl python.pkg
-+    gettext ncurses cscope luajit ruby tcl perl python37
-   ];
- 
-   patches = [ ./macvim.patch ];
-@@ -53,14 +54,14 @@ stdenv.mkDerivation {
-       "--enable-multibyte"
-       "--enable-nls"
-       "--enable-luainterp=dynamic"
--      "--enable-${python.name}interp=dynamic"
-+      "--enable-python3interp=dynamic"
-       "--enable-perlinterp=dynamic"
-       "--enable-rubyinterp=dynamic"
-       "--enable-tclinterp=yes"
-       "--without-local-dir"
-       "--with-luajit"
-       "--with-lua-prefix=${luajit}"
--      "--with-${python.name}-command=${python.pkg}/bin/${python.name}"
-+      "--with-python3-command=${python37}/bin/python3"
-       "--with-ruby-command=${ruby}/bin/ruby"
-       "--with-tclsh=${tcl}/bin/tclsh"
-       "--with-tlib=ncurses"
-@@ -158,7 +159,7 @@ stdenv.mkDerivation {
-     libperl=$(dirname $(find ${perl} -name "libperl.dylib"))
-     install_name_tool -add_rpath ${luajit}/lib $exe
-     install_name_tool -add_rpath ${tcl}/lib $exe
--    install_name_tool -add_rpath ${python.pkg}/lib $exe
-+    install_name_tool -add_rpath ${python37}/lib $exe
-     install_name_tool -add_rpath $libperl $exe
-     install_name_tool -add_rpath ${ruby}/lib $exe
- 
+https://github.com/oras-project/oras/releases/tag/v0.16.0
+and enable completions
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204678
+base-commit: fc9f1e2b48e3283442833a38b0100c6fe9b0f72a
