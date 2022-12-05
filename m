@@ -1,15 +1,16 @@
-From: "Elinvention" <Elinvention@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: miniupnpc: missing binary
-Date: Mon, 05 Dec 2022 20:48:19 +0000
-Message-ID: <204291.c1338143094@nixpkgs.nixlore.dev>
-In-Reply-To: <204291@nixpkgs.nixlore.dev>
-References: <204291@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_rocm-related:_5.3.3_=E2=86=92_5.4.0?=
+Date: Mon, 05 Dec 2022 20:56:53 +0000
+Message-ID: <204378.c1338150582@nixpkgs.nixlore.dev>
+In-Reply-To: <204378@nixpkgs.nixlore.dev>
+References: <204378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204291#issuecomment-1338143094
-X-GitHub-Login: Elinvention
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204378#issuecomment-1338150582
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change broke my scripts on nixos stable that expected `upnpc` and `external-ip` commands to be present.
+cc @SuperSandro2000
+Are there any further issues I need to address before we get this merged?
