@@ -1,43 +1,64 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "Luke Gorrie" <luke@nuddy.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shaderc: 2021.0 -> 2022.4
-Date: Mon, 05 Dec 2022 14:22:42 +0000
-Message-ID: <204643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shaderc: 2021.0 -> 2022.4
+Date: Mon, 05 Dec 2022 14:22:43 +0000
+Message-ID: <204643.patch.059fb3863bf3@nixpkgs.nixlore.dev>
+In-Reply-To: <204643@nixpkgs.nixlore.dev>
+References: <204643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204643/commits/059fb3863bf3ceb1f670ee70919db7a9260cf8fc
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade shaderc and its vendored dependencies (based on reading the comment and following the "known good" revision list from shaderc upstream.)
-
-Confirmed that this fixes a problem in a real-world application that depends on the newer version (Lisp `vk` module, out of tree.)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204643
-base-commit: 0bda862edc8b106779faafa4b5467f5fb85f3362
+ pkgs/development/compilers/shaderc/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/shaderc/default.nix b/pkgs/development/compilers/shaderc/default.nix
+index 65938fcc2265..ccf2152fcc51 100644
+--- a/pkgs/development/compilers/shaderc/default.nix
++++ b/pkgs/development/compilers/shaderc/default.nix
+@@ -8,25 +8,25 @@ let
+   glslang = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "glslang";
+-    rev = "18eef33bd7a4bf5ad8c69f99cb72022608cf6e73";
+-    sha256 = "sha256-tkWVvYmSpJPaZ8VJOkAWndDWhA0PiHAkR3feBAo+knM=";
++    rev = "728c689574fba7e53305b475cd57f196c1a21226";
++    sha256 = "sha256-BAgDQosiO3e4yy2DpQ6SjrJNrHTUDSduHFRvzWvd4v0=";
+   };
+   spirv-tools = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Tools";
+-    rev = "c2d5375fa7cc87c93f692e7200d5d974283d4391";
+-    sha256 = "sha256-tMJRljrlH+qb+27rTn+3LuEyMOVpiU0zSCiGNfUTb6g=";
++    rev = "d9446130d5165f7fafcb3599252a22e264c7d4bd";
++    sha256 = "sha256-fuYhzfkWXDm1icLHifc32XZCNQ6Dj5f5WJslT2JoMbc=";
+   };
+   spirv-headers = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Headers";
+-    rev = "0c28b6451d77774912e52949c1e57fa726edf113";
+-    sha256 = "sha256-KpCMceTV/BRaoJe1qeXhKYQNQqdGaM6Q9nklpJKzHFY=";
++    rev = "c214f6f2d1a7253bb0e9f195c2dc5b0659dc99ef";
++    sha256 = "sha256-/9EDOiqN6ZzDhRKP/Kv8D/BT2Cs7G8wyzEsGATLpmrA=";
+   };
+ in
+ stdenv.mkDerivation rec {
+   pname = "shaderc";
+-  version = "2021.0";
++  version = "2022.4";
+ 
+   outputs = [ "out" "lib" "bin" "dev" "static" ];
+ 
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     owner = "google";
+     repo = "shaderc";
+     rev = "v${version}";
+-    sha256 = "sha256-RfSMzrGVtdXbr/mjSrHoN447e3vMQfJbesQMvLOARBs=";
++    sha256 = "sha256-/p2gJ7Lnh8IfvwBwHPDtmfLJ8j+Rbv+Oxu9lxY6fxfk=";
+   };
+ 
+   patchPhase = ''
