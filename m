@@ -1,18 +1,29 @@
-From: "ashuramaruzxc" <ashuramaruzxc@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMD AMF(AMD Media Framework)
-Date: Mon, 05 Dec 2022 07:38:41 +0000
-Message-ID: <204502.c1336871844@nixpkgs.nixlore.dev>
-In-Reply-To: <204502@nixpkgs.nixlore.dev>
-References: <204502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc: add hint about lib.fakeSha256 to go section
+Date: Mon, 05 Dec 2022 07:52:00 +0000
+Message-ID: <204132.rc1039259549@nixpkgs.nixlore.dev>
+In-Reply-To: <204132.patch.36a47d6b9ab3@nixpkgs.nixlore.dev>
+References: <204132@nixpkgs.nixlore.dev> <204132.patch.36a47d6b9ab3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204502#issuecomment-1336871844
-X-GitHub-Login: ashuramaruzxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204132#discussion_r1039259549
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need amf only for obs because ffmpeg works great with h264/h265 vaapi encoding. The problem is basically is that obs doesn't allows me to encode the video with those video codecs with custom ffmpeg output, i'm always getting errors obs failed to open those video codecs.
-My gpu is capable of encoding h264_vaapi/hevc_vaapi which standalone ffmpeg just shows that everything is working correctly.
-But i cannot capture my screen through pipewire with just ffmpeg. And the reason why i need custom ffmpeg output in obs is that i need loseless audio encoders(flac, wav).
-That's why it's probably easier to just request a packaging of AMF
+> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+> @@ -11,7 +11,13 @@ The function `buildGoModule` builds Go programs managed with Go modules. It buil
+> [...]
+> -- `vendorHash`: is the hash of the output of the intermediate fetcher derivation. `vendorHash` can also take `null` as an input. When `null` is used as a value, rather than fetching the dependencies and vendoring them, we use the vendoring included within the source repo. If you'd like to not have to update this field on dependency changes, run `go mod vendor` in your source repo and set `vendorHash = null;`
+> +- `vendorHash`: is the hash of the output of the intermediate fetcher derivation.
+> +
+> +  `vendorHash` can also be set to `null`.
+> +  In that case, rather than fetching the dependencies and vendoring them, the dependencies vendored in the source repo will be used.
+> +
+> +  To avoid updating this field when dependencies change, run `go mod vendor` in your source repo and set `vendorHash = null;`  
+> +  To obtain the actual hash, set `vendorHash = lib.fakeSha256;` and run the build. ([more details here](https://nixos.org/manual/nixpkgs/stable/#sec-source-hashes))
+
+```suggestion
+  To obtain the actual hash, set `vendorHash = lib.fakeSha256;` and run the build ([more details here](https://nixos.org/manual/nixpkgs/stable/#sec-source-hashes)).
+```
