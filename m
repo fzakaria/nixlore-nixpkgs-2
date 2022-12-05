@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "nixos/lib: add /home to pathsNeededForBoot""
-Date: Mon, 05 Dec 2022 15:38:02 +0000
-Message-ID: <204290.closed.1670254682@nixpkgs.nixlore.dev>
-In-Reply-To: <204290@nixpkgs.nixlore.dev>
-References: <204290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcfly: update description to latest from repo
+Date: Mon, 05 Dec 2022 15:48:16 +0000
+Message-ID: <204073.c1337604576@nixpkgs.nixlore.dev>
+In-Reply-To: <204073@nixpkgs.nixlore.dev>
+References: <204073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204290
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204073#issuecomment-1337604576
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It's weird that I somehow didn't get a notification. Not that it means much but it looks good to me 😄
