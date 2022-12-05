@@ -1,20 +1,19 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emanote: patch out erroneous runtime deps due to cabal _Path module
-Date: Mon, 05 Dec 2022 20:15:01 +0000
-Message-ID: <204675.c1338109374@nixpkgs.nixlore.dev>
-In-Reply-To: <204675@nixpkgs.nixlore.dev>
-References: <204675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-auth-oauthlib: fix build on darwin
+Date: Mon, 05 Dec 2022 20:15:54 +0000
+Message-ID: <204589.r1205209246@nixpkgs.nixlore.dev>
+In-Reply-To: <204589@nixpkgs.nixlore.dev>
+References: <204589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204675#issuecomment-1338109374
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204589#pullrequestreview-1205209246
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I notice that `nix-build -A emanote` causes both an executable and library build:
+Approved.
 
-- `Building executable 'emanote' for emanote-0.8.0.0..`
-- `Building library for emanote-0.8.0.0..`
+Looks fine to me
 
-That seems sensible but also the library isn't present in `./result/` so I feel like something funny is going on. Can anybody explain why the library is being built here? This happens without this patch too.
+Reviewed-by: terlar <terlar@users.noreply.github.com>
