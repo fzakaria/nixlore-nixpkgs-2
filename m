@@ -1,15 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: warn that NIX_CFLAGS_COMPILE will break the build
-Date: Mon, 05 Dec 2022 22:47:13 +0000
-Message-ID: <204694.c1338283173@nixpkgs.nixlore.dev>
-In-Reply-To: <204694@nixpkgs.nixlore.dev>
-References: <204694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.rich-click: 1.5.2 -> 1.6.0
+Date: Mon, 05 Dec 2022 22:47:31 +0000
+Message-ID: <204700.c1338283381@nixpkgs.nixlore.dev>
+In-Reply-To: <204700@nixpkgs.nixlore.dev>
+References: <204700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204694#issuecomment-1338283173
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204700#issuecomment-1338283381
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, it is sad that `buildRustPackage` does not allow [`finalAttrs`](https://github.com/NixOS/nixpkgs/pull/119942).  :frowning_face: :frowning_face: :frowning_face:
+Result of `nixpkgs-review pr 204700` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.rich-click
+- python39Packages.rich-click
