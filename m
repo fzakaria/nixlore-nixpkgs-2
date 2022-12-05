@@ -1,38 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "wkral" <wkral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hugegraph: init at 1.0.0
-Date: Mon, 05 Dec 2022 14:35:25 +0000
-Message-ID: <200756.rc1039678780@nixpkgs.nixlore.dev>
-In-Reply-To: <200756.rc1038656588@nixpkgs.nixlore.dev>
-References: <200756@nixpkgs.nixlore.dev> <200756.rc1038656588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scryer-prolog: 0.9.0 -> 0.9.1
+Date: Mon, 05 Dec 2022 17:15:53 +0000
+Message-ID: <201054.rc1039871362@nixpkgs.nixlore.dev>
+In-Reply-To: <201054.rc1039463185@nixpkgs.nixlore.dev>
+References: <201054@nixpkgs.nixlore.dev> <201054.rc1039463185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200756#discussion_r1039678780
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201054#discussion_r1039871362
+X-GitHub-Login: wkral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/protoc-gen-grpc-java/default.nix b/pkgs/development/tools/protoc-gen-grpc-java/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/development/compilers/scryer-prolog/default.nix b/pkgs/development/compilers/scryer-prolog/default.nix
+> @@ -13,30 +13,21 @@
 > [...]
-> +    repo = "grpc-java";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-06jBntoyYCQNNGr1hMgBGtc+tGYQUoPqHdTvHMm54rI=";
-> +  };
-> +
-> +  sourceRoot = "source/compiler/src/java_plugin/cpp";
-> +
-> +  patchPhase = ''
+>    cargoPatches = [
+>      # Use system openssl, gmp, mpc and mpfr.
+>      ./cargo.patch
+> -
+> -    ./fix-tests.patch
+> -
+> -    # Avoid testing failing with "couldn't save history"
+> -    (fetchpatch {
 
-because if you then add:
-
-```
-patches = [
-  ./something.patch
-  ./other-thing.patch
-];
-```
-
-it wont work because you overwrote the `patchPhase`
-
-and if you overwrite phases you should call the pre and post hooks yourself
+Done, thanks for catching that.
