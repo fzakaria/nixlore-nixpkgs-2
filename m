@@ -1,31 +1,44 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] mdbook: make auditable
-Date: Mon, 05 Dec 2022 21:24:07 +0000
-Message-ID: <204686.patch.9e3db33a6b05@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] cargo-auditable: 0.5.5 -> unstable-2022-12-07
+Date: Mon, 05 Dec 2022 21:24:08 +0000
+Message-ID: <204686.patch.ac17e99f6c30@nixpkgs.nixlore.dev>
 In-Reply-To: <204686@nixpkgs.nixlore.dev>
 References: <204686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686/commits/9e3db33a6b05806ec098f54d89d2bdb74fdbbfb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686/commits/ac17e99f6c3022ce5d8fae790dc98431395a105e
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/rust-secure-code/cargo-auditable/compare/v0.5.5...246468da22d619c816227797fb176c44026c7105
 ---
- pkgs/tools/text/mdbook/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/rust/cargo-auditable/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index 56d60eb7fb55..3376937880c1 100644
---- a/pkgs/tools/text/mdbook/default.nix
-+++ b/pkgs/tools/text/mdbook/default.nix
-@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/development/tools/rust/cargo-auditable/default.nix b/pkgs/development/tools/rust/cargo-auditable/default.nix
+index 6d8424040d02..b60c0fe62050 100644
+--- a/pkgs/development/tools/rust/cargo-auditable/default.nix
++++ b/pkgs/development/tools/rust/cargo-auditable/default.nix
+@@ -3,16 +3,16 @@
+ let
+   args = rec {
+     pname = "cargo-auditable";
+-    version = "0.5.5";
++    version = "unstable-2022-12-07";
  
-   cargoSha256 = "sha256-KVoMC8ypikABVkIj5dCSHzYZ9CV8UMuAFxSEYLaQTSk=";
+     src = fetchFromGitHub {
+       owner = "rust-secure-code";
+       repo = pname;
+-      rev = "v${version}";
+-      sha256 = "sha256-mEmTgd7sC2jmYeb5pEO985v/aWWKlq/mSQUAGi32loY=";
++      rev = "246468da22d619c816227797fb176c44026c7105";
++      sha256 = "sha256-tZ6qA20TM+mZa2bYWWdFeM+6104e+hVE9Swst2n6Mx8=";
+     };
  
-+  auditable = true; # TODO: remove when this is the default
-+
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
+-    cargoSha256 = "sha256-G72UUqvFaTY/GQSkpz1wIzjb7vIWuAjvKMZosUB6YsA=";
++    cargoSha256 = "sha256-LkFP/m/pTIDnIueNDwM89lk7FNXnT4Fl8EIdXgR9oOg=";
  
-   # Tests rely on unset 'RUST_LOG' value to emit INFO messages.
+     meta = with lib; {
+       description = "A tool to make production Rust binaries auditable";
