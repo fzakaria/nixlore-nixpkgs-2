@@ -1,35 +1,67 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] make-symlinks-relative: fix no such file or directory if output is created in postFixup
-Date: Mon, 05 Dec 2022 22:10:50 +0000
-Message-ID: <204692.patch.6c01681679f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests.hooks.default-stdenv-hooks.make-symlinks-relative: init
+Date: Mon, 05 Dec 2022 22:10:51 +0000
+Message-ID: <204692.patch.11b49fa7915f@nixpkgs.nixlore.dev>
 In-Reply-To: <204692@nixpkgs.nixlore.dev>
 References: <204692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204692/commits/6c01681679f7d2da1d300b6d16d11d58ba8b2286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204692/commits/11b49fa7915f35251e18fe967fc63b4900dbad81
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wlroots(and others) have
-```
-wlroots> +++ find /nix/store/3a0xwszw8n5dzzhsgfnilvsqi4hk565s-wlroots-0.15.1-examples -type l -print0
-wlroots> find: '/nix/store/3a0xwszw8n5dzzhsgfnilvsqi4hk565s-wlroots-0.15.1-examples': No such file or directory
-```
-
-because the examples output is created in postFixup while this hook runs in fixupPhase
 ---
- pkgs/build-support/setup-hooks/make-symlinks-relative.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/test/default.nix       |  2 ++
+ pkgs/test/hooks/default.nix | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/test/hooks/default.nix
 
-diff --git a/pkgs/build-support/setup-hooks/make-symlinks-relative.sh b/pkgs/build-support/setup-hooks/make-symlinks-relative.sh
-index 0608d3ca81c4..cd9c2eaa2d80 100644
---- a/pkgs/build-support/setup-hooks/make-symlinks-relative.sh
-+++ b/pkgs/build-support/setup-hooks/make-symlinks-relative.sh
-@@ -1,4 +1,4 @@
--fixupOutputHooks+=(_makeSymlinksRelative)
-+postFixupHooks+=(_makeSymlinksRelative)
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 3a39d247c8fe..6913415138ad 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -26,6 +26,8 @@ with pkgs;
  
- # For every symlink in $output that refers to another file in $output
- # ensure that the symlink is relative. This removes references to the output
+   haskell = callPackage ./haskell { };
+ 
++  hooks = callPackage ./hooks { };
++
+   cc-multilib-gcc = callPackage ./cc-wrapper/multilib.nix { stdenv = gccMultiStdenv; };
+   cc-multilib-clang = callPackage ./cc-wrapper/multilib.nix { stdenv = clangMultiStdenv; };
+ 
+diff --git a/pkgs/test/hooks/default.nix b/pkgs/test/hooks/default.nix
+new file mode 100644
+index 000000000000..fe3a9b2a2167
+--- /dev/null
++++ b/pkgs/test/hooks/default.nix
+@@ -0,0 +1,28 @@
++# To run these tests:
++# nix-build -A tests.hooks
++
++{ stdenv, pkgs, lib }:
++
++{
++  # this attrset is for hooks in `stdenv.defaultNativeBuildInputs`
++  default-stdenv-hooks = lib.recurseIntoAttrs {
++    make-symlinks-relative = stdenv.mkDerivation {
++      name = "test-make-symlinks-relative";
++      passAsFile = [ "buildCommand" ];
++      buildCommand = ''
++        mkdir -p $out/{bar,baz}
++        source1="$out/bar/foo"
++        destination1="$out/baz/foo"
++        echo foo > $source1
++        ln -s $source1 $destination1
++        echo "symlink before patching: $(readlink $destination1)"
++
++        _makeSymlinksRelative
++
++        echo "symlink after patching: $(readlink $destination1)"
++        ([[ -e $destination1 ]] && echo "symlink isn't broken") || (echo "symlink is broken" && exit 1)
++        ([[ $(readlink $destination1) == "../bar/foo" ]] && echo "absolute symlink was made relative") || (echo "symlink was not made relative" && exit 1)
++      '';
++    };
++  };
++}
