@@ -1,32 +1,22 @@
-From: "Valentin Gagarin" <valentin@fricklerhandwerk.de>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update doc/contributing/coding-conventions.chapter.md
-Date: Mon, 05 Dec 2022 11:08:17 +0000
-Message-ID: <204626.patch.d9f9ead58a39@nixpkgs.nixlore.dev>
-In-Reply-To: <204626@nixpkgs.nixlore.dev>
-References: <204626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] make openFirewall options to false for NixOS services
+Date: Mon, 05 Dec 2022 11:09:53 +0000
+Message-ID: <204618.rc1039455932@nixpkgs.nixlore.dev>
+In-Reply-To: <204618.rc1039409129@nixpkgs.nixlore.dev>
+References: <204618@nixpkgs.nixlore.dev> <204618.rc1039409129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626/commits/d9f9ead58a390545e9b508cbfb71e56cd5824199
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204618#discussion_r1039455932
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Mostly Void <dit7ya@users.noreply.github.com>
----
- doc/contributing/coding-conventions.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -27,6 +27,14 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - `services.sourcehut.dispatch` and the corresponding package (`sourcehut.dispatchsrht`) have been removed due to [upstream deprecation](https://sourcehut.org/blog/2022-08-01-dispatch-deprecation-plans/).
+>  
+> +- The `snapserver` module option `openFirewall` default value has been changed from `true` to `false`. You will need to explicitely set this option to `true`, or configure your firewall.
 
-diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-index a8cea4493cc2..275a3c7af5d2 100644
---- a/doc/contributing/coding-conventions.chapter.md
-+++ b/doc/contributing/coding-conventions.chapter.md
-@@ -674,7 +674,7 @@ stdenv.mkDerivation {
- ### Import From Derivation {#ssec-import-from-derivation}
- 
- Import From Derivation (IFD) is disallowed in Nixpkgs for performance reasons:
--[Hydra] evaluates the entire package set, and sequential builds during evalation would increase evaluation times to become impractical.
-+[Hydra] evaluates the entire package set, and sequential builds during evaluation would increase evaluation times to become impractical.
- 
- [Hydra]: https://github.com/NixOS/hydra
- 
+I'll do that, and this even caught an issue! The module for avahi is `avahi` and not `avahi-daemon`.
