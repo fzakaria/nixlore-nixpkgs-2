@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: 2.0.2 -> 2.0.3
-Date: Mon, 05 Dec 2022 02:25:51 +0000
-Message-ID: <204579.patch.709ab669fe59@nixpkgs.nixlore.dev>
-In-Reply-To: <204579@nixpkgs.nixlore.dev>
-References: <204579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] signal-desktop: 5.63.1 -> 6.0.0
+Date: Mon, 05 Dec 2022 02:33:58 +0000
+Message-ID: <204580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204579/commits/709ab669fe59aca3c984c90211bfe89d674da744
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204580
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skaffold/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #203827.
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index 73763ce654d4..c4c8fc0c4bdc 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "skaffold";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleContainerTools";
-     repo = "skaffold";
-     rev = "v${version}";
--    sha256 = "sha256-ldyGKey/s6FJLmxV25Q+blNjOOsASGqUsnqiXJme3+g=";
-+    sha256 = "sha256-wt1BEa8ir8i4VWW03opfy7cSNqCPzQoHgtJz+i8iaLw=";
-   };
- 
--  vendorSha256 = "sha256-yy1BVorjLEcZR6PqupBiZx2plwPJ6xlxripbyB6RLek=";
-+  vendorSha256 = "sha256-2i7NKf/VJduBec4rEBJqFt1cb6ODqOviSY+flGekN4w=";
- 
-   subPackages = ["cmd/skaffold"];
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204580
+base-commit: 7187c12972bde6e2c00a3dae864e1aa92efcc316
