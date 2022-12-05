@@ -1,23 +1,27 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcfly: update description to latest from repo
-Date: Mon, 05 Dec 2022 19:59:54 +0000
-Message-ID: <204073.rc1040033689@nixpkgs.nixlore.dev>
-In-Reply-To: <204073.rc1040031410@nixpkgs.nixlore.dev>
-References: <204073@nixpkgs.nixlore.dev> <204073.rc1040031410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patsh: 0.1.3 -> 0.2.0
+Date: Mon, 05 Dec 2022 20:03:43 +0000
+Message-ID: <204377.rc1040038145@nixpkgs.nixlore.dev>
+In-Reply-To: <204377.rc1038893846@nixpkgs.nixlore.dev>
+References: <204377@nixpkgs.nixlore.dev> <204377.rc1038893846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204073#discussion_r1040033689
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204377#discussion_r1040038145
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mcfly/default.nix b/pkgs/tools/misc/mcfly/default.nix
-> @@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
+> diff --git a/pkgs/development/tools/misc/patsh/default.nix b/pkgs/development/tools/misc/patsh/default.nix
+> @@ -1,30 +1,41 @@
+> [...]
+> +  checkInputs = [ custom ];
 >  
->    meta = with lib; {
->      homepage = "https://github.com/cantino/mcfly";
-> -    description = "An upgraded ctrl-r for Bash whose history results make sense for what you're working on right now";
-> +    description = "An upgraded ctrl-r where history results make sense for what you're working on right now.";
+> -  TREE_SITTER_BASH = runCommand "tree-sitter-bash" { } ''
+> -    mkdir $out
+> -    ln -s ${tree-sitter.builtGrammars.tree-sitter-bash}/parser $out/libtree-sitter-bash.a
+> +  postPatch = ''
+> +    for file in tests/fixtures/*-expected.sh; do
+> +      substituteInPlace $file \
 
-Done.
+https://github.com/NixOS/nixpkgs/pull/204676
