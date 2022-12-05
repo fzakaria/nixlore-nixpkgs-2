@@ -1,46 +1,179 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mbedtls_3: init at 3.2.1
-Date: Mon, 05 Dec 2022 17:09:09 +0000
-Message-ID: <204658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mbedtls_3: init at 3.2.1
+Date: Mon, 05 Dec 2022 17:09:10 +0000
+Message-ID: <204658.patch.100cad48588f@nixpkgs.nixlore.dev>
+In-Reply-To: <204658@nixpkgs.nixlore.dev>
+References: <204658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204658/commits/100cad48588f8491afad78e7014791ce88f312b2
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+mbedtls 3 is incompatible with mbedtls 2, so create a new package for
+version 3.
 
-mbedtls 3 is incompatible with mbedtls 2, so create a new package for version 3.
-
-* Added mbedtls 3.2.1 at the attribute path `mbedtls`
-* mbedtls 2 is now `mbedtls_2`
-* Updated packages that don't build with the new mbedtls to explicitly use mbedtls_2
-* Removed comment disabling nixpkgs-update, since the version information on Repology looks correct now
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable: `selftest` executable
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Remove comment disabling nixpkgs-update, since the version information
+on repology looks correct now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204658
-base-commit: 493419b07748381a3cf8786ef790bba383ae31e9
+ pkgs/development/libraries/mbedtls/2.nix      |  6 +++
+ pkgs/development/libraries/mbedtls/3.nix      |  6 +++
+ .../development/libraries/mbedtls/default.nix | 49 -------------------
+ .../development/libraries/mbedtls/generic.nix | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +-
+ 5 files changed, 63 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/development/libraries/mbedtls/2.nix
+ create mode 100644 pkgs/development/libraries/mbedtls/3.nix
+ delete mode 100644 pkgs/development/libraries/mbedtls/default.nix
+ create mode 100644 pkgs/development/libraries/mbedtls/generic.nix
+
+diff --git a/pkgs/development/libraries/mbedtls/2.nix b/pkgs/development/libraries/mbedtls/2.nix
+new file mode 100644
+index 000000000000..ba1f520b08cf
+--- /dev/null
++++ b/pkgs/development/libraries/mbedtls/2.nix
+@@ -0,0 +1,6 @@
++{ callPackage }:
++
++callPackage ./generic.nix {
++  version = "2.28.1";
++  hash = "sha256-brbZB3fINDeVWXf50ct4bxYkoBVyD6bBBijZyFQSnyw=";
++}
+diff --git a/pkgs/development/libraries/mbedtls/3.nix b/pkgs/development/libraries/mbedtls/3.nix
+new file mode 100644
+index 000000000000..d6f53feb086b
+--- /dev/null
++++ b/pkgs/development/libraries/mbedtls/3.nix
+@@ -0,0 +1,6 @@
++{ callPackage }:
++
++callPackage ./generic.nix {
++  version = "3.2.1";
++  hash = "sha256-+M36NvFe4gw2PRbld/2JV3yBGrqK6soWcmrSEkUNcrc=";
++}
+diff --git a/pkgs/development/libraries/mbedtls/default.nix b/pkgs/development/libraries/mbedtls/default.nix
+deleted file mode 100644
+index 2bd924d870c7..000000000000
+--- a/pkgs/development/libraries/mbedtls/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib, stdenv
+-, fetchFromGitHub
+-
+-, cmake
+-, ninja
+-, perl # Project uses Perl for scripting and testing
+-, python3
+-
+-, enableThreading ? true # Threading can be disabled to increase security https://tls.mbed.org/kb/development/thread-safety-and-multi-threading
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "mbedtls";
+-  # Auto updates are disabled due to repology listing dev releases as release
+-  # versions. See
+-  #  * https://github.com/NixOS/nixpkgs/pull/119838#issuecomment-822100428
+-  #  * https://github.com/NixOS/nixpkgs/commit/0ee02a9d42b5fe1825b0f7cee7a9986bb4ba975d
+-  version = "2.28.1"; # nixpkgs-update: no auto update
+-
+-  src = fetchFromGitHub {
+-    owner = "ARMmbed";
+-    repo = "mbedtls";
+-    rev = "${pname}-${version}";
+-    sha256 = "sha256-brbZB3fINDeVWXf50ct4bxYkoBVyD6bBBijZyFQSnyw=";
+-  };
+-
+-  nativeBuildInputs = [ cmake ninja perl python3 ];
+-
+-  strictDeps = true;
+-
+-  postConfigure = lib.optionalString enableThreading ''
+-    perl scripts/config.pl set MBEDTLS_THREADING_C    # Threading abstraction layer
+-    perl scripts/config.pl set MBEDTLS_THREADING_PTHREAD    # POSIX thread wrapper layer for the threading layer.
+-  '';
+-
+-  cmakeFlags = [ "-DUSE_SHARED_MBEDTLS_LIBRARY=on" ];
+-  NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isGNU [
+-    "-Wno-error=format"
+-    "-Wno-error=format-truncation"
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://tls.mbed.org/";
+-    description = "Portable cryptographic and TLS library, formerly known as PolarSSL";
+-    license = licenses.asl20;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ ];
+-  };
+-}
+diff --git a/pkgs/development/libraries/mbedtls/generic.nix b/pkgs/development/libraries/mbedtls/generic.nix
+new file mode 100644
+index 000000000000..bb87c6dbc8ad
+--- /dev/null
++++ b/pkgs/development/libraries/mbedtls/generic.nix
+@@ -0,0 +1,49 @@
++{ lib
++, stdenv
++, version
++, hash
++, fetchFromGitHub
++
++, cmake
++, ninja
++, perl # Project uses Perl for scripting and testing
++, python3
++
++, enableThreading ? true # Threading can be disabled to increase security https://tls.mbed.org/kb/development/thread-safety-and-multi-threading
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mbedtls";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "Mbed-TLS";
++    repo = "mbedtls";
++    rev = "${pname}-${version}";
++    inherit hash;
++  };
++
++  nativeBuildInputs = [ cmake ninja perl python3 ];
++
++  strictDeps = true;
++
++  postConfigure = lib.optionalString enableThreading ''
++    perl scripts/config.pl set MBEDTLS_THREADING_C    # Threading abstraction layer
++    perl scripts/config.pl set MBEDTLS_THREADING_PTHREAD    # POSIX thread wrapper layer for the threading layer.
++  '';
++
++  cmakeFlags = [ "-DUSE_SHARED_MBEDTLS_LIBRARY=on" ];
++  NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isGNU [
++    "-Wno-error=format"
++    "-Wno-error=format-truncation"
++  ];
++
++  meta = with lib; {
++    homepage = "https://www.trustedfirmware.org/projects/mbed-tls/";
++    changelog = "https://github.com/Mbed-TLS/mbedtls/blob/${pname}-${version}/ChangeLog";
++    description = "Portable cryptographic and TLS library, formerly known as PolarSSL";
++    license = licenses.asl20;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ raphaelr ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 96d9cb14ea13..d650881ce20c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21486,7 +21486,8 @@ with pkgs;
+ 
+   maxflow = callPackage ../development/libraries/maxflow { };
+ 
+-  mbedtls = callPackage ../development/libraries/mbedtls { };
++  mbedtls = callPackage ../development/libraries/mbedtls/2.nix { };
++  mbedtls_3 = callPackage ../development/libraries/mbedtls/3.nix { };
+ 
+   mdctags = callPackage ../development/tools/misc/mdctags { };
+ 
