@@ -1,39 +1,67 @@
-From: "luigi311" <luigi311@users.noreply.github.com>
+From: "Luigi311" <git@luigi311.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clickable: 7.4.0 -> 7.7.2
-Date: Mon, 05 Dec 2022 10:30:58 +0000
-Message-ID: <204624@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_clickable:_7.4.0_=E2=86=92_7.7.2?=
+Date: Mon, 05 Dec 2022 10:30:59 +0000
+Message-ID: <204624.patch.bccaad5e7b42@nixpkgs.nixlore.dev>
+In-Reply-To: <204624@nixpkgs.nixlore.dev>
+References: <204624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204624/commits/bccaad5e7b422cdaee8b88b741d23109b017c6ea
 X-GitHub-Login: luigi311
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204624
-base-commit: 543070eafe8d5e86ebaa3095fd1e568db09b9b73
+ pkgs/development/tools/clickable/default.nix | 20 +++++++-------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/tools/clickable/default.nix b/pkgs/development/tools/clickable/default.nix
+index 6d3bc8663674..c929d53681dc 100644
+--- a/pkgs/development/tools/clickable/default.nix
++++ b/pkgs/development/tools/clickable/default.nix
+@@ -6,18 +6,19 @@
+ , pyyaml
+ , jsonschema
+ , argcomplete
++, watchdog
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "clickable";
+-  version = "7.4.0";
++  version = "7.7.2";
+ 
+   src = fetchFromGitLab {
+     owner = "clickable";
+     repo = "clickable";
+     rev = "v${version}";
+-    sha256 = "sha256-QS7vi0gUQbqqRYkZwD2B+zkt6DQ6AamQO7sihD8qWS0=";
++    sha256 = "1l67n07mb18ffryfwk21q6lfsmvij6gigyi4kp2kn5dqh1hi17bl";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -26,18 +27,11 @@ buildPythonPackage rec {
+     pyyaml
+     jsonschema
+     argcomplete
++    watchdog
+   ];
+-
+-  checkInputs = [ pytestCheckHook ];
+-
+-  disabledTests = [
+-    # Test require network connection
+-    "test_cpp_plugin"
+-    "test_html"
+-    "test_python"
+-    "test_qml_only"
+-    "test_rust"
+-  ];
++  
++  # Disable checks due to them requiring docker or networking
++  doCheck = false;
+ 
+   meta = {
+     description = "A build system for Ubuntu Touch apps";
