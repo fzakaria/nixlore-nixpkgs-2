@@ -1,85 +1,55 @@
-From: "qhga" <qhga@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Qutebrowser-qt6 does not follow system cursor theme
-Date: Mon, 05 Dec 2022 22:15:54 +0000
-Message-ID: <204693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crosvm: warn that NIX_CFLAGS_COMPILE will break the build
+Date: Mon, 05 Dec 2022 22:18:41 +0000
+Message-ID: <204694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204693
-X-GitHub-Login: qhga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204694
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Similar to the issue mentioned in #181176, when qutebrowser with qt6 is installed it does not follow the system cursor theme.
-It appears as if all qt6 applications share this problem right now.
+CC @alyssais
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install qutebrowser-qt6 package.
-2. Set a default cursor in your nix config / homemanager config
-3. Open up qutebrowser and move the mouse over the window => Should show the default X Mouse theme instead of the custom one.
-4. The screenshot below should help to understand the problem
+###### Description of changes
 
-### Expected behavior
-qt6 apps should also adhere to the cursor theme.
+(note: this seems to affect only arm, not x86)
 
-### Screenshots
-![image](https://user-images.githubusercontent.com/15987853/205752617-c61fbf04-f498-4d9f-801e-c2cdb56d1bd5.png)
+This was a bit of a headache to track down, so I'd like to add a `warnIf` to save others the hassle.
 
-### Additional context
-With the regular qutebrowser package the cursor theme works fine.
-
-Relevant package source: https://github.com/NixOS/nixpkgs/blob/61a8a98e6d557e6dd7ed0cdb54c3a3e3bbc5e25c/pkgs/applications/networking/browsers/qutebrowser/default.nix#L153
-
-I am using bspwm + lightdm.
-
-Relevant homemanager config snippet:
+As of crosvm-107, if you put anything in `NIX_CFLAGS_COMPILE` (including ARM model-specific spectre mitigation flags), `build.rs` will produce an empty `constants.json`, which will then cause the `bpf` files to not be produced, which will result in errors like this at the very end of the build process:
 ```
-home = {
-    # ...
-    pointerCursor = {
-      x11.enable = true;
-      name = "Bibata-Original-Amber";
-      package = pkgs.bibata-cursors;
-      size = 16;
-    };
-};
+error: couldn't read /build/crosvm-5a49a83/target/aarch64-unknown-linux-gnu/release/build/crosvm-44bfa298077e14a2/out/policy_output/9p_device.bpf: No su
+ --> /build/crosvm-5a49a83/target/aarch64-unknown-linux-gnu/release/build/crosvm-44bfa298077e14a2/out/bpf_includes.in:2:15
+  |
+2 | ...", include_bytes!("/build/crosvm-5a49a83/target/aarch64-unknown-linux-gnu/release/build/crosvm-44bfa298077e14a2/out/policy_output/9p_device.bpf")
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: this error originates in the macro `include_bytes` (in Nightly builds, run with -Z macro-backtrace for more info)
 ```
+###### Things done
 
-Relevant nix config snippet:
-```
-services = {
-    # ...
-    xserver = {
-          # ...
-          gtk.cursorTheme = {
-            name = "Bibata-Original-Amber";
-            package = pkgs.bibata-cursors;
-            size = 16;
-          };
-   };
-}
-```
-
-### Notify maintainers
-@jagajaga @rnhmjoj @ebzzry @dotlambda @nrdxp
-
-Thanks for your work! This is not urgent and I just wanted to leave it here for others with similar problems.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.9, NixOS, 23.05 (Stoat), 23.05.20221125.5dc7114`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/204693
+GitHub: https://github.com/NixOS/nixpkgs/pull/204694
+base-commit: 87b127561505fac2e7d044c77e218ef50ce94faf
