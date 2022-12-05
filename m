@@ -1,36 +1,38 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocaml-ng.ocamlPackages=5F5=5F0:_5.0.0-=CE=B21_?= =?utf-8?q?=E2=86=92_5.0.0-=CE=B22?=
-Date: Mon, 05 Dec 2022 19:52:46 +0000
-Message-ID: <204674.patch.665370fbcb39@nixpkgs.nixlore.dev>
-In-Reply-To: <204674@nixpkgs.nixlore.dev>
-References: <204674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emanote: patch out erroneous runtime deps due to cabal _Path module
+Date: Mon, 05 Dec 2022 19:52:50 +0000
+Message-ID: <204675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204674/commits/665370fbcb3933a7523978e96280f85695e2bba4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204675
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0c66d64a5bc787836a4601bd41d55b3aebcf2ef)
----
- pkgs/development/compilers/ocaml/5.0.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Patch emanote static binary's dependencies to remove erroneous references due to Cabal *_Path modules.
 
-diff --git a/pkgs/development/compilers/ocaml/5.0.nix b/pkgs/development/compilers/ocaml/5.0.nix
-index a36b3e31a427..f469be56445b 100644
---- a/pkgs/development/compilers/ocaml/5.0.nix
-+++ b/pkgs/development/compilers/ocaml/5.0.nix
-@@ -1,9 +1,9 @@
- import ./generic.nix {
-   major_version = "5";
-   minor_version = "0";
--  patch_version = "0-beta1";
-+  patch_version = "0-beta2";
-   src = fetchTarball {
--    url = "https://caml.inria.fr/pub/distrib/ocaml-5.0/ocaml-5.0.0~beta1.tar.xz";
--    sha256 = "sha256:1kwb53ra5qbwiiyrx5da7l5mqkjf0fr3rqgkrm3wr83l25scimj4";
-+    url = "https://caml.inria.fr/pub/distrib/ocaml-5.0/ocaml-5.0.0~beta2.tar.xz";
-+    sha256 = "sha256:1r76a3wadidca9306wkkcxdh5l0rk93pc6xmbs46cc1jfm6pgwas";
-   };
- }
+Reduces closure size for static executable reported by `nix path-info -S ./result` from 5643632280
+ to 570510096
+
+- Follow-up to https://github.com/NixOS/nixpkgs/pull/199442
+
+## What I did:
+
+- Duplicated https://github.com/NixOS/nixpkgs/pull/86194 but for emanote
+- Added extra deps shown by `nix-tree ./result` to the list of disallowed packages (pandoc, warp).
+- Noted smaller closure size
+- Removed overrides until the closure got big again.
+ 
+![b7e](https://user-images.githubusercontent.com/14615/205730268-76dff269-a2a6-493a-801b-98d5b32a738f.jpg)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204675
+base-commit: 929771b9ed06bc8405647267101fb75dec43cc03
