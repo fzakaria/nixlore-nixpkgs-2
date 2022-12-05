@@ -1,31 +1,44 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] ripgrep: make auditable
-Date: Mon, 05 Dec 2022 21:24:05 +0000
-Message-ID: <204686.patch.f053bc8339e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] rav1e: make auditable
+Date: Mon, 05 Dec 2022 21:24:06 +0000
+Message-ID: <204686.patch.b632d78aeacc@nixpkgs.nixlore.dev>
 In-Reply-To: <204686@nixpkgs.nixlore.dev>
 References: <204686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686/commits/f053bc8339e2fa2598eac55814ef10d4ce7cd157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686/commits/b632d78aeacc6259065e4471c1817d3a99b4f305
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/ripgrep/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/video/rav1e/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
-index 022f8bd25bb7..be989994dbff 100644
---- a/pkgs/tools/text/ripgrep/default.nix
-+++ b/pkgs/tools/text/ripgrep/default.nix
-@@ -22,6 +22,8 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
+index ed6a8f542343..b664f32b4df9 100644
+--- a/pkgs/tools/video/rav1e/default.nix
++++ b/pkgs/tools/video/rav1e/default.nix
+@@ -13,17 +13,19 @@ in rustPlatform.buildRustPackage rec {
  
-   cargoSha256 = "1kfdgh8dra4jxgcdb0lln5wwrimz0dpp33bq3h7jgs8ngaq2a9wp";
+   cargoSha256 = "sha256-V9QbztkFj3t5yBV+yySysDy3Q6IUY4gNzBL8h23aEg4=";
  
 +  auditable = true; # TODO: remove when this is the default
 +
-   nativeBuildInputs = [ asciidoctor installShellFiles ]
-     ++ lib.optional withPCRE2 pkg-config;
-   buildInputs = lib.optional withPCRE2 pcre2
+   nativeBuildInputs = [ nasm cargo-c ];
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+ 
+   checkType = "debug";
+ 
+   postBuild = ''
+-    cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
++    $cargoCommand cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
+   '';
+ 
+   postInstall = ''
+-    cargo cinstall --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
++    $cargoCommand cinstall --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
+   '';
+ 
+   meta = with lib; {
