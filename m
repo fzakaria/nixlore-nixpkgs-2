@@ -1,15 +1,20 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] organicmaps: 2022.11.02-2 -> 2022.11.24-3
-Date: Mon, 05 Dec 2022 15:02:40 +0000
-Message-ID: <204638.merged.1670252560@nixpkgs.nixlore.dev>
-In-Reply-To: <204638@nixpkgs.nixlore.dev>
-References: <204638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-22.11] open-vm-tools: 12.1.0 -> 12.1.5
+Date: Mon, 05 Dec 2022 15:05:44 +0000
+Message-ID: <204645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204638
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204645
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 219b2fc946a59851cdfc59efdd11129e1cee2b44.
+Bot-based backport to `staging-22.11`, triggered by a label in #204468.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204645
+base-commit: 6cc3cf9d61dc98b938d9a90710d20b9569a28ac5
