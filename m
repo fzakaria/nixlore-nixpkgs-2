@@ -1,25 +1,27 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snowflake: 2.3.1 -> 2.4.0
-Date: Mon, 05 Dec 2022 09:15:38 +0000
-Message-ID: <203923.r1204156342@nixpkgs.nixlore.dev>
-In-Reply-To: <203923@nixpkgs.nixlore.dev>
-References: <203923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: make module conform with rfc42 and upstream (0.17.1) config.
+Date: Mon, 05 Dec 2022 10:01:02 +0000
+Message-ID: <203938.rc1039383161@nixpkgs.nixlore.dev>
+In-Reply-To: <203938.rc1038627283@nixpkgs.nixlore.dev>
+References: <203938@nixpkgs.nixlore.dev> <203938.rc1038627283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203923#pullrequestreview-1204156342
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203938#discussion_r1039383161
+X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/headscale.nix b/nixos/tests/headscale.nix
+> @@ -0,0 +1,17 @@
+> [...]
+> +  meta.maintainers = with lib.maintainers; [ misterio77 ];
+> +
+> +  nodes.machine = { ... }: {
+> +    services.headscale.enable = true;
+> +    environment.systemPackages = [ pkgs.headscale ];
+> +  };
+> +
+> +  testScript = ''
 
-Result of `nixpkgs-review pr 203923` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- onionshare
-- onionshare-gui
-- snowflake
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+Yes its great!, I did not even know about this!
