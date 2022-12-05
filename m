@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxext-opengraph: 0.6.3 -> 0.7.3
-Date: Mon, 05 Dec 2022 14:46:31 +0000
-Message-ID: <198644.c1337509034@nixpkgs.nixlore.dev>
-In-Reply-To: <198644@nixpkgs.nixlore.dev>
-References: <198644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpkg: 1.21.1ubuntu2.1 -> 1.21.21ubuntu1
+Date: Mon, 05 Dec 2022 17:31:24 +0000
+Message-ID: <198859.c1337795692@nixpkgs.nixlore.dev>
+In-Reply-To: <198859@nixpkgs.nixlore.dev>
+References: <198859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198644#issuecomment-1337509034
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198859#issuecomment-1337795692
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1511
+This include the fix for CVE-2022-1664.
