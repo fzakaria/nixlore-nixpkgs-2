@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bazarr: 1.1.2 -> 1.1.3
-Date: Mon, 05 Dec 2022 13:04:36 +0000
-Message-ID: <204634.patch.73735027b310@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/bazarr: remove unneeded timezone workaround
+Date: Mon, 05 Dec 2022 13:04:37 +0000
+Message-ID: <204634.patch.1f7f68b6fb39@nixpkgs.nixlore.dev>
 In-Reply-To: <204634@nixpkgs.nixlore.dev>
 References: <204634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204634/commits/73735027b310d0b719815a89aba6d1ea9d3ddc93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204634/commits/1f7f68b6fb39f94600630aff7e69262a37a1ad92
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The issue was fixed in bazarr-1.1.3.
 ---
- pkgs/servers/bazarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/bazarr.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/servers/bazarr/default.nix b/pkgs/servers/bazarr/default.nix
-index ce9b03189222..71f2272e3b52 100644
---- a/pkgs/servers/bazarr/default.nix
-+++ b/pkgs/servers/bazarr/default.nix
-@@ -8,13 +8,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "bazarr";
--  version = "1.1.2";
-+  version = "1.1.3";
+diff --git a/nixos/tests/bazarr.nix b/nixos/tests/bazarr.nix
+index 13b27bb530c0..2e49c958dd00 100644
+--- a/nixos/tests/bazarr.nix
++++ b/nixos/tests/bazarr.nix
+@@ -17,9 +17,6 @@ in
+         listenPort = port;
+       };
+       nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["unrar"];
+-      # Workaround for https://github.com/morpheus65535/bazarr/issues/1983
+-      # ("Crash when running without timezone info").
+-      time.timeZone = "UTC";
+     };
  
-   sourceRoot = ".";
- 
-   src = fetchurl {
-     url = "https://github.com/morpheus65535/bazarr/releases/download/v${version}/bazarr.zip";
--    sha256 = "sha256-cTSRfnMYAyoOoTy0wx8sxqyS92zP6GZu8aH5hRRTxU4=";
-+    sha256 = "sha256-jt6E+VtD7JdPIJdWBkVrQyiNfT7vxSYz4kXrFQAdpXE=";
-   };
- 
-   nativeBuildInputs = [ unzip makeWrapper ];
+   testScript = ''
