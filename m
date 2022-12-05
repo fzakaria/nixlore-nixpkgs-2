@@ -1,27 +1,21 @@
 From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mastodon: Allow configuring sidekiq processes
-Date: Mon, 05 Dec 2022 17:47:34 +0000
-Message-ID: <202408.rc1039901320@nixpkgs.nixlore.dev>
-In-Reply-To: <202408.patch.f5470fefa9bf@nixpkgs.nixlore.dev>
-References: <202408@nixpkgs.nixlore.dev> <202408.patch.f5470fefa9bf@nixpkgs.nixlore.dev>
+Date: Mon, 05 Dec 2022 17:54:32 +0000
+Message-ID: <202408.r1204918069@nixpkgs.nixlore.dev>
+In-Reply-To: <202408@nixpkgs.nixlore.dev>
+References: <202408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202408#discussion_r1039901320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202408#pullrequestreview-1204918069
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -190,12 +223,53 @@ in {
-> [...]
-> +        default = {
-> +          all = {
-> +            jobClasses = [ ];
-> +            threads = null;
-> +          };
-> +        };
-> +        example = {
-> +          all = {
+Changes requested.
 
-Is `all` a special sidekiq queue? Couldn't find documentation on it on the fly.
+Thanks for your PR and the extensive explanations you provided with it.
+
+I have some minor nits and questions but this looks like it is more or less ready to go. Also there seem to be some merge conflicts remaining.
+
+@Izorkin The changes regarding `SyslogIdentifier` and `mastodon.target` didn't have anything to do with the scope of this PR.  Please propose changes like this in separate PRs that just tackle one issue at a time, instead of sneaking them in in reviews. Makes the review process easier. For now I'd say the changes are uncontroversial enough to keep them in.
