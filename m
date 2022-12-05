@@ -1,18 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/no-x-libs: add more replacements
-Date: Mon, 05 Dec 2022 01:43:17 +0000
-Message-ID: <204287.c1336610451@nixpkgs.nixlore.dev>
-In-Reply-To: <204287@nixpkgs.nixlore.dev>
-References: <204287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libredwg: 0.12.4 -> 0.12.5, unbreak on aarch64-darwin
+Date: Mon, 05 Dec 2022 02:07:26 +0000
+Message-ID: <204158.c1336631530@nixpkgs.nixlore.dev>
+In-Reply-To: <204158@nixpkgs.nixlore.dev>
+References: <204158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204287#issuecomment-1336610451
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204158#issuecomment-1336631530
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI you motivated to try this again especially for my simd branch and I created the following PRs:
-- #204545
-- #204564
-- #204573
+@ofborg build freecad
