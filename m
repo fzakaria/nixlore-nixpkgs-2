@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] organicmaps: 2022.11.02-2 -> 2022.11.24-3
-Date: Mon, 05 Dec 2022 13:58:45 +0000
-Message-ID: <202855.c1337417068@nixpkgs.nixlore.dev>
-In-Reply-To: <202855@nixpkgs.nixlore.dev>
-References: <202855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add wait-online.enable option
+Date: Mon, 05 Dec 2022 16:46:04 +0000
+Message-ID: <202956.r1204900569@nixpkgs.nixlore.dev>
+In-Reply-To: <202956@nixpkgs.nixlore.dev>
+References: <202956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202855#issuecomment-1337417068
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202956#pullrequestreview-1204900569
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #204638 for `release-22.11`.
+Approved.
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>
