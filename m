@@ -1,15 +1,16 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: oh my posh
-Date: Sun, 27 Nov 2022 02:53:10 +0000
-Message-ID: <159963.closed.1669517590@nixpkgs.nixlore.dev>
-In-Reply-To: <159963@nixpkgs.nixlore.dev>
-References: <159963@nixpkgs.nixlore.dev>
+Subject: Re: Current GNOME ISO exceeds Hydra output limit on Hydra
+Date: Mon, 05 Dec 2022 19:20:09 +0000
+Message-ID: <159612.c1338010609@nixpkgs.nixlore.dev>
+In-Reply-To: <159612@nixpkgs.nixlore.dev>
+References: <159612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159963
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159612#issuecomment-1338010609
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This has been affecting the ROCm builds a bit, particularly concerning ``rocm-llvm`` (with ``clang-tools-extra``), ``miopen`` (with KDBs), and ``rocfft``. (It's just a gigantic ``.so``, with everything built)
+I'm not sure how realistic it is to ask this, or the reasons why we would not want to do this, but raising the limit to around 5GiB would be ideal concerning the ROCm packages.
