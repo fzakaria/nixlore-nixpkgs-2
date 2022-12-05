@@ -1,15 +1,156 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-secrets: 6.5 -> 7.0
-Date: Mon, 05 Dec 2022 16:36:51 +0000
-Message-ID: <201792.c1337686791@nixpkgs.nixlore.dev>
-In-Reply-To: <201792@nixpkgs.nixlore.dev>
-References: <201792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
+Date: Mon, 05 Dec 2022 16:53:57 +0000
+Message-ID: <201859.c1337724486@nixpkgs.nixlore.dev>
+In-Reply-To: <201859@nixpkgs.nixlore.dev>
+References: <201859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201792#issuecomment-1337686791
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1337724486
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #204655 for `release-22.11`.
+Current standing:
+Estimated Rebuilds
+```
+Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
+     40 x86_64-darwin
+     95 x86_64-linux
+
+afl.x86_64-linux                                                                                                 /nix/store/xa9zbjrxv96c96msgzzq3ziqf57s6wd3-afl-2.57b
+apacheHttpdPackages_2_4.mod_python.x86_64-darwin                                                                 /nix/store/6a6bfn0jm77pii8w492h3bmrqw9iqahz-mod_python-3.5.0
+apacheHttpdPackages_2_4.mod_python.x86_64-linux                                                                  /nix/store/q64282r8dwibhi5n0j4p4yclxfqhmmj8-mod_python-3.5.0
+apacheHttpdPackages_2_4.mod_wsgi2.x86_64-darwin                                                                  /nix/store/bknq5y67iinbzyn8n8jay27ypz7qvc5b-mod_wsgi-4.9.4
+apacheHttpdPackages_2_4.mod_wsgi2.x86_64-linux                                                                   /nix/store/xpdig5zhdqq6y180zs1qczk69jvwm6g6-mod_wsgi-4.9.4
+apacheHttpdPackages_2_4.mod_wsgi.x86_64-darwin                                                                   /nix/store/bknq5y67iinbzyn8n8jay27ypz7qvc5b-mod_wsgi-4.9.4
+apacheHttpdPackages_2_4.mod_wsgi.x86_64-linux                                                                    /nix/store/xpdig5zhdqq6y180zs1qczk69jvwm6g6-mod_wsgi-4.9.4
+apacheHttpdPackages.mod_python.x86_64-darwin                                                                     /nix/store/6a6bfn0jm77pii8w492h3bmrqw9iqahz-mod_python-3.5.0
+apacheHttpdPackages.mod_python.x86_64-linux                                                                      /nix/store/q64282r8dwibhi5n0j4p4yclxfqhmmj8-mod_python-3.5.0
+apacheHttpdPackages.mod_wsgi2.x86_64-darwin                                                                      /nix/store/bknq5y67iinbzyn8n8jay27ypz7qvc5b-mod_wsgi-4.9.4
+apacheHttpdPackages.mod_wsgi2.x86_64-linux                                                                       /nix/store/xpdig5zhdqq6y180zs1qczk69jvwm6g6-mod_wsgi-4.9.4
+apacheHttpdPackages.mod_wsgi.x86_64-darwin                                                                       /nix/store/bknq5y67iinbzyn8n8jay27ypz7qvc5b-mod_wsgi-4.9.4
+apacheHttpdPackages.mod_wsgi.x86_64-linux                                                                        /nix/store/xpdig5zhdqq6y180zs1qczk69jvwm6g6-mod_wsgi-4.9.4
+apfelgrid.x86_64-darwin                                                                                          /nix/store/7cmy46ya8h7hw39s9bmdgrww592mrg69-apfelgrid-1.0.1
+apfelgrid.x86_64-linux                                                                                           /nix/store/5h3bp70xz8vwsc6gygmhb7isjpg8169x-apfelgrid-1.0.1
+applgrid.x86_64-darwin                                                                                           /nix/store/6hfjsil5zxv17ra0il5bkws491qvmhsf-applgrid-1.4.70
+applgrid.x86_64-linux                                                                                            /nix/store/5csrqh36aa6akq27ymrvyayxsg8dxhv5-applgrid-1.4.70
+bisq-desktop.x86_64-linux                                                                                        /nix/store/3hih3sj08l08c5swh84rvbhypxnnav01-bisq-desktop-1.9.6
+btanks.x86_64-linux                                                                                              /nix/store/88wh3d6chw2rd4vgzq1r9k2vxk1zv9kp-btanks-0.9.8083
+cassandra_3_0.x86_64-darwin                                                                                      /nix/store/jcpgvx17018vyaqif68xw11ha6lapav1-cassandra-3.0.26
+cassandra_3_0.x86_64-linux                                                                                       /nix/store/9lsnbk5iprszh3bh81h6s6kp3rnch9zd-cassandra-3.0.26
+cassandra_3_11.x86_64-darwin                                                                                     /nix/store/vwcqz0gmkqjlc2vykk2gxyy47hsh7mmj-cassandra-3.11.12
+cassandra_3_11.x86_64-linux                                                                                      /nix/store/q949zj1fm2844jq08w6apc5b9jwg45g4-cassandra-3.11.12
+cassandra.x86_64-darwin                                                                                          /nix/store/vwcqz0gmkqjlc2vykk2gxyy47hsh7mmj-cassandra-3.11.12
+cassandra.x86_64-linux                                                                                           /nix/store/q949zj1fm2844jq08w6apc5b9jwg45g4-cassandra-3.11.12
+chirp.x86_64-linux                                                                                               dist=/nix/store/0793gwyfczfbdgay5bjz1c7lk3anybkj-chirp-daily-20220823-dist;/nix/store/s1mnisnwhl5xgfd6165vkc9gw4s4957d-chirp-daily-20220823
+cppcms.x86_64-linux                                                                                              /nix/store/37narbgihsnvrsqv16dnii08k1pllhqj-cppcms-1.2.1
+csound-qt.x86_64-linux                                                                                           /nix/store/il4pn9svs18ig12rb5m9gsdjalxx9amg-csound-qt-0.9.6-beta3
+cvs2svn.x86_64-darwin                                                                                            dist=/nix/store/d05qiranq4bl62rymrdfypn6sr6s4i91-cvs2svn-2.5.0-dist;/nix/store/s8zlh51jaz742llavqvmz40xmn5w5va4-cvs2svn-2.5.0
+cvs2svn.x86_64-linux                                                                                             dist=/nix/store/fsbyi6x00gqsxnkk7755qmvnbjwphpbg-cvs2svn-2.5.0-dist;/nix/store/3h5shvl4n730pz3r2s5cp5yk3f7fncy7-cvs2svn-2.5.0
+dia.x86_64-darwin                                                                                                /nix/store/jvqn7d9ds1xa3kdcz44c8vwlw2aya340-dia-0.97.3.20170622
+dia.x86_64-linux                                                                                                 /nix/store/cg5assxrfnbkymf19danz1xm1pkivbck-dia-0.97.3.20170622
+dictdDBs.wiktionary.x86_64-linux                                                                                 /nix/store/li5cilvsj397vbwzrygxqpcc0zkf3xh0-dict-db-wiktionary-20220420
+dictdDBs.wordnet.x86_64-darwin                                                                                   /nix/store/ybzs1p9mxagzng9lmll45iyj6mdpafxv-dict-db-wordnet-542
+dictdDBs.wordnet.x86_64-linux                                                                                    /nix/store/nf6fzmpl8101yd30m1sjpbwbch8f6079-dict-db-wordnet-542
+ecopcr.x86_64-linux                                                                                              /nix/store/lcp68g980zr74jxswzsiyw48yc2ihxdg-ecopcr-0.8.0
+fcitx-engines.mozc.x86_64-linux                                                                                  /nix/store/vd3daxap3xm24yzlrh121xlkxhzi2g92-fcitx-mozc-2.23.2815.102
+fehlstart.x86_64-linux                                                                                           /nix/store/swlvb042dzlvai0l8khbxf6hr8yapvil-fehlstart-unstable-2016-05-23
+fluxus.x86_64-linux                                                                                              /nix/store/k3907a3vr6zh6xqxdf7xjh6q4glqsrlr-fluxus-0.19
+foundationdb51.x86_64-linux                                                                                      debug=/nix/store/mcl3vvjlfk7001p0891c1rfwnl50fixv-foundationdb-5.1.7-debug;dev=/nix/store/4pl7pxlc1r6ncq6d677d1aawbs6wxg74-foundationdb-5.1.7-dev;lib=/nix/store/yx0gn3g6simxz8vjpzj6djh6gpmjmqdx-foundationdb-5.1.7-lib;/nix/store/8q0hasadn191af1raac9glwbaxbbibd9-foundationdb-5.1.7;pythonsrc=/nix/store/mc1gddwfrhklwzsw0hs79m76mfwmfc77-foundationdb-5.1.7-pythonsrc
+foundationdb52.x86_64-linux                                                                                      debug=/nix/store/10wpxmrx4jz65j13s6037ggjwgc4n2qr-foundationdb-5.2.8-debug;dev=/nix/store/ay50xfkn8y00jljgcn58rk0z9d2bdr5q-foundationdb-5.2.8-dev;lib=/nix/store/24s5irkws4g260rmw45p5cn8rfyifiia-foundationdb-5.2.8-lib;/nix/store/q69a0k5wa6cbdzb6m727mip2mc8mnclx-foundationdb-5.2.8;pythonsrc=/nix/store/986fgms2izh4rppwbv8w8wkfg98178sm-foundationdb-5.2.8-pythonsrc
+foundationdb60.x86_64-linux                                                                                      debug=/nix/store/r8xb6cdk6x1fmvmqr33cj1ghd7y8n2mk-foundationdb-6.0.18-debug;dev=/nix/store/na4is8f7fnv0j06p0n5vf64i278lmysh-foundationdb-6.0.18-dev;lib=/nix/store/w9fj6b3zfinhg3mg74asj58i9gfsmb5n-foundationdb-6.0.18-lib;/nix/store/349727bdpxl6qvykjbmr1v7nr3ymgxdq-foundationdb-6.0.18;pythonsrc=/nix/store/zgy0j1yry0lxflfzzd146vz4hkg80fd9-foundationdb-6.0.18-pythonsrc
+gitstats.x86_64-darwin                                                                                           /nix/store/c24i1m89hkrr4i4pzbhdf8k13blvylk4-gitstats-2016-01-08
+gitstats.x86_64-linux                                                                                            /nix/store/pjcw4brfx7llg2zl395s7pdpa18n49a1-gitstats-2016-01-08
+globulation2.x86_64-linux                                                                                        /nix/store/k8fksqjqr0lvbina1p0asz6w6yj4mcm4-glob2-0.9.4.4
+gnome2.gnome_python_desktop.x86_64-linux                                                                         /nix/store/fz8qy6fm7n6zfxkyryp38w1n4d79763q-gnome-python-desktop-2.32.0
+gnome2.gnome_python.x86_64-linux                                                                                 /nix/store/lilpmhk6qk5y2pp3rgikyqbgcgj373jx-gnome-python-2.28.1
+gnome2.python_rsvg.x86_64-linux                                                                                  /nix/store/fz8qy6fm7n6zfxkyryp38w1n4d79763q-gnome-python-desktop-2.32.0
+gnubg.x86_64-linux                                                                                               /nix/store/0c1yfgrzd4nlj0l1hxjaz5wcvmxif18c-gnubg-1.06.002
+hexio.x86_64-linux                                                                                               /nix/store/l08r91kk5bmi0lflxfqdnwka73kv12wm-hexio-1.0-RC1
+isabelle-components.isabelle-linter.x86_64-linux                                                                 /nix/store/jjvlckv0fjlxpj6xih6pva40w8gkmm6f-isabelle-linter-unstable-2022-09-05
+isabelle.x86_64-darwin                                                                                           /nix/store/3r1f7msbgqmhl1mk4z2z8c33vwkkbc5y-isabelle-2022
+isabelle.x86_64-linux                                                                                            /nix/store/fw010mvxp5rgd2ld4g9v9x62ndvzk8l3-isabelle-2022
+javaPackages.openjfx11.x86_64-linux                                                                              /nix/store/xqv3zbl91811b70x8hc3in8y0a509hzr-openjfx-modular-sdk-11.0.3-1
+keybinder.x86_64-linux                                                                                           /nix/store/0fvy7hsz92d4wi75llgz03j7j0vf4khs-keybinder-0.3.0
+linuxKernel.packages.linux_4_14_hardened.hyperv-daemons.x86_64-linux                                             bin=/nix/store/j6v0f76pa77qasksp339xxpcsm97b9z3-hyperv-daemons-4.14.300-bin;lib=/nix/store/npvlb1nbg82k58kz67zi5k4yl4zvpa0c-hyperv-daemons-4.14.300-lib;/nix/store/9py511nipd5irwrd9j9g3ci1xh3hrabv-hyperv-daemons-4.14.300
+linuxKernel.packages.linux_4_14.hyperv-daemons.x86_64-linux                                                      bin=/nix/store/8dp2qq6x98pmsssprxjcyvl6zf1jimzq-hyperv-daemons-4.14.300-bin;lib=/nix/store/n4agnmmajqfasmwh4s03ncl6gvl24k3p-hyperv-daemons-4.14.300-lib;/nix/store/4fxsgp93rsg7a7hh54f5yq3vn55zxcbw-hyperv-daemons-4.14.300
+linuxPackages_4_14_hardened.hyperv-daemons.x86_64-linux                                                          bin=/nix/store/j6v0f76pa77qasksp339xxpcsm97b9z3-hyperv-daemons-4.14.300-bin;lib=/nix/store/npvlb1nbg82k58kz67zi5k4yl4zvpa0c-hyperv-daemons-4.14.300-lib;/nix/store/9py511nipd5irwrd9j9g3ci1xh3hrabv-hyperv-daemons-4.14.300
+manta.x86_64-darwin                                                                                              /nix/store/jnf4qs0xc8yzf5i0x9j258flsf055c0v-manta-1.6.0
+manta.x86_64-linux                                                                                               /nix/store/v7ayk62zs0n55zk748a8gq893vnifj9r-manta-1.6.0
+mod_python.x86_64-darwin                                                                                         /nix/store/6a6bfn0jm77pii8w492h3bmrqw9iqahz-mod_python-3.5.0
+mod_python.x86_64-linux                                                                                          /nix/store/q64282r8dwibhi5n0j4p4yclxfqhmmj8-mod_python-3.5.0
+mod_wsgi.x86_64-darwin                                                                                           /nix/store/bknq5y67iinbzyn8n8jay27ypz7qvc5b-mod_wsgi-4.9.4
+mod_wsgi.x86_64-linux                                                                                            /nix/store/xpdig5zhdqq6y180zs1qczk69jvwm6g6-mod_wsgi-4.9.4
+mongodb-3_4.x86_64-darwin                                                                                        /nix/store/8gxckphibmxv6v0lljigwnfiyyk00a1c-mongodb-3.4.24
+mongodb-3_4.x86_64-linux                                                                                         /nix/store/8wy2ajlm6b4qz2cvnrvycizbh20zg77m-mongodb-3.4.24
+mongodb.x86_64-darwin                                                                                            /nix/store/8gxckphibmxv6v0lljigwnfiyyk00a1c-mongodb-3.4.24
+mongodb.x86_64-linux                                                                                             /nix/store/8wy2ajlm6b4qz2cvnrvycizbh20zg77m-mongodb-3.4.24
+neard.x86_64-linux                                                                                               dev=/nix/store/b24kr2asdqc18ijibixi5qifjnw2r4xm-neard-0.18-dev;/nix/store/9xy172mazycrbdr9zq6xrfmjhsjypfvi-neard-0.18
+neovide.x86_64-darwin                                                                                            /nix/store/w1kk8s88qdxc70pgxsvc2ajkaxshk55a-neovide-0.10.3
+neovide.x86_64-linux                                                                                             /nix/store/9irpkq7ny20xp1hzvsx8lf75wdma26zf-neovide-0.10.3
+neuron-full.x86_64-linux                                                                                         /nix/store/y39p9pm9f1yfkwpklxpflbwmqi4b05v1-neuron-mpi-7.5
+nova-filters.x86_64-linux                                                                                        /nix/store/sqzdsxlmzsxgnb001grydpbn0ixdprjv-nova-filters-0.2-2
+openjfx11.x86_64-linux                                                                                           /nix/store/xqv3zbl91811b70x8hc3in8y0a509hzr-openjfx-modular-sdk-11.0.3-1
+opentsdb.x86_64-linux                                                                                            /nix/store/mj8ygrc5wbmf9zsnkxibgj1va1g1kxr0-opentsdb-2.4.0
+palemoon.x86_64-linux                                                                                            /nix/store/zb6fi8ni7s979r7ld2h85cy8wq522c67-palemoon-31.4.1.1
+pam_usb.x86_64-linux                                                                                             /nix/store/k7r36b99swyyz0sq7csvzwpfjpz76gd1-pam_usb-0.5.0
+platypus.x86_64-darwin                                                                                           /nix/store/grs92fq4mylxny667a2jfal3jkc1clm7-platypus-unstable-2018-07-22
+platypus.x86_64-linux                                                                                            /nix/store/kbyz4yqrdghdhhvc0ml2cqsh24zd181b-platypus-unstable-2018-07-22
+proxysql.x86_64-linux                                                                                            /nix/store/fk1bb85n9hfklf3zcjzp6xn04k1q20a2-proxysql-2.4.4
+pyditz.x86_64-linux                                                                                              dist=/nix/store/k75p4iisb7sxryg43a5wwj5zqd88xf88-pyditz-0.11-dist;/nix/store/36rcngcc2q7jz4s3822r4ff6akb91f3b-pyditz-0.11
+pypy27.x86_64-darwin                                                                                             /nix/store/a7xgqg3b5mmfi0jsxg1csb5i6cp647lq-pypy-7.3.9
+pypy27.x86_64-linux                                                                                              /nix/store/hss4rwrd5jnl6mrap2r4lypx6irnvycn-pypy-7.3.9
+pypy2.x86_64-darwin                                                                                              /nix/store/a7xgqg3b5mmfi0jsxg1csb5i6cp647lq-pypy-7.3.9
+pypy2.x86_64-linux                                                                                               /nix/store/hss4rwrd5jnl6mrap2r4lypx6irnvycn-pypy-7.3.9
+pypy37.x86_64-darwin                                                                                             /nix/store/fzl499smb1qr5d4p89warnzfyk0rm098-pypy3-7.3.9
+pypy37.x86_64-linux                                                                                              /nix/store/jvjghmqkygrppqhkhpv9z74nbb7bb80j-pypy3-7.3.9
+pypy38.x86_64-darwin                                                                                             /nix/store/kh1j2abi50wssx6xssmawhrbn5309dxm-pypy3-7.3.9
+pypy38.x86_64-linux                                                                                              /nix/store/nhhlrc0sw75pmfw5sagp6l8pz0zlp060-pypy3-7.3.9
+pypy39.x86_64-darwin                                                                                             /nix/store/7c5m634n41j9hmw8i5lpdbzpgzmz8875-pypy3.9-7.3.9
+pypy39.x86_64-linux                                                                                              /nix/store/v7w806zp80dg8x89j4i8jmds0zbfxirn-pypy3.9-7.3.9
+pypy3.x86_64-darwin                                                                                              /nix/store/7c5m634n41j9hmw8i5lpdbzpgzmz8875-pypy3.9-7.3.9
+pypy3.x86_64-linux                                                                                               /nix/store/v7w806zp80dg8x89j4i8jmds0zbfxirn-pypy3.9-7.3.9
+pypy.x86_64-darwin                                                                                               /nix/store/a7xgqg3b5mmfi0jsxg1csb5i6cp647lq-pypy-7.3.9
+pypy.x86_64-linux                                                                                                /nix/store/hss4rwrd5jnl6mrap2r4lypx6irnvycn-pypy-7.3.9
+python27Full.x86_64-darwin                                                                                       /nix/store/yzsfmrg1lwfsqx07bnbwrb422x7jjcxm-python-2.7.18
+python27Full.x86_64-linux                                                                                        /nix/store/djm5s2sx3ncx3gv8vvrmyxnm8dza5pid-python-2.7.18
+python27.x86_64-darwin                                                                                           /nix/store/zqlqlxcfai0n07bnrks0wa53gl3g5c6k-python-2.7.18
+python27.x86_64-linux                                                                                            /nix/store/pbxiafh0aj3z2gs9ln96clxqfqjrf9c5-python-2.7.18
+python2Full.x86_64-darwin                                                                                        /nix/store/yzsfmrg1lwfsqx07bnbwrb422x7jjcxm-python-2.7.18
+python2Full.x86_64-linux                                                                                         /nix/store/djm5s2sx3ncx3gv8vvrmyxnm8dza5pid-python-2.7.18
+python2.x86_64-darwin                                                                                            /nix/store/zqlqlxcfai0n07bnrks0wa53gl3g5c6k-python-2.7.18
+python2.x86_64-linux                                                                                             /nix/store/pbxiafh0aj3z2gs9ln96clxqfqjrf9c5-python-2.7.18
+python310Packages.foundationdb51.x86_64-linux                                                                    dist=/nix/store/v662jb0a55cd4v53j29v604kl6abnhnc-python3.10-foundationdb-5.1.7-dist;/nix/store/h8v9igbf84a9fm9g74nq4cgy9pjv19l1-python3.10-foundationdb-5.1.7
+python310Packages.foundationdb52.x86_64-linux                                                                    dist=/nix/store/nwxplhxw33z3hfmvz4wj6042qxgwxpb6-python3.10-foundationdb-5.2.8-dist;/nix/store/3q2askds7rai5mby06qlkf6pkz3a37nn-python3.10-foundationdb-5.2.8
+python310Packages.foundationdb60.x86_64-linux                                                                    dist=/nix/store/2pyhz263iyxqk6amzprlgryl4gf4cdip-python3.10-foundationdb-6.0.18-dist;/nix/store/560761g6b1fq98ld8rmmngd305hk68lx-python3.10-foundationdb-6.0.18
+python39Packages.foundationdb51.x86_64-linux                                                                     dist=/nix/store/p1lm86p36j8ng9ypsa1lf30mds5jnkzb-python3.9-foundationdb-5.1.7-dist;/nix/store/n4yk9ki62q44znck7fww3bgs4a71pgz7-python3.9-foundationdb-5.1.7
+python39Packages.foundationdb52.x86_64-linux                                                                     dist=/nix/store/fl1034gwwxzvs5wpwfbd521ziyl4jmsf-python3.9-foundationdb-5.2.8-dist;/nix/store/753gsxdha009g32zm86aq9ggmsrl4vxr-python3.9-foundationdb-5.2.8
+python39Packages.foundationdb60.x86_64-linux                                                                     dist=/nix/store/mm3hcdydh7y9svivzvly0y2ad1wrwc8z-python3.9-foundationdb-6.0.18-dist;/nix/store/3w0j73w824s2ndyy1zr3pnl0y4zg76zv-python3.9-foundationdb-6.0.18
+python-qt.x86_64-linux                                                                                           /nix/store/153y0bnvm3918falf6gsfl06vn1xis5a-python-qt-3.2
+rabbitmq-java-client.x86_64-linux                                                                                /nix/store/87aiz9rbz102y2wsf06cwvjzdjb4s0v9-rabbitmq-java-client-3.3.4
+rethinkdb.x86_64-linux                                                                                           /nix/store/sbn9aw1f0li4x1mlndnr3if2ymg6z296-rethinkdb-2.4.1
+retrofe.x86_64-linux                                                                                             /nix/store/qi7yfis7f8c35i4b3rwpkrg2rcqww7n7-retrofe-0.10.31
+root5.x86_64-darwin                                                                                              /nix/store/2mbvhxjsx1immspb5l0y3ksnm7hm22rs-root-5.34.38
+root5.x86_64-linux                                                                                               /nix/store/n4mk2m474azkmiccwkrsd07wlxpza8ma-root-5.34.38
+springLobby.x86_64-linux                                                                                         /nix/store/r0hi1h93h4s51q1qiz2yaw3fh481i95z-springlobby-0.273
+spring.x86_64-linux                                                                                              /nix/store/17fah2jvzfcz3i8vmchx3pwh7l6y5m1n-spring-105.0.1-1486-g8581792
+storm.x86_64-darwin                                                                                              /nix/store/13c1n8v2rzwnwwzq9kfdwrgdvg55dqsl-apache-storm-2.4.0
+storm.x86_64-linux                                                                                               /nix/store/9dgp6dky8a7nzvjwwc2z0nfk5amq8sd9-apache-storm-2.4.0
+strelka.x86_64-linux                                                                                             /nix/store/2gwpcxnvsdlz45kdd11a8578hl287d06-strelka-2.9.10
+tailor.x86_64-darwin                                                                                             dist=/nix/store/457axmi8qnnbsyqkvvm9shbwi0sw3vpc-tailor-0.9.35-dist;/nix/store/ii5xpfy178d4wa7k0ccrbsnghpl9ddwc-tailor-0.9.35
+tailor.x86_64-linux                                                                                              dist=/nix/store/9hq6izzmzb6l3h9a3fxwa6sf6bl15dyj-tailor-0.9.35-dist;/nix/store/9szhl47nhvlrpac5q22i8l8ialmbi54l-tailor-0.9.35
+tennix.x86_64-linux                                                                                              /nix/store/ip86cviwv0riwm9yr52m3wc550d4xw9y-tennix-1.1
+tests.writers.x86_64-darwin                                                                                      /nix/store/7rijdq4fll9y7bacd2ldn0pn3p37l3jg-test-writers
+tests.writers.x86_64-linux                                                                                       /nix/store/95phvq3ja8m7r2284rgdprgjbpahr6lh-test-writers
+tlaps.x86_64-darwin                                                                                              /nix/store/h5lw7c2jpkzi82dlnyw8nh4z27y5ppkj-tlaps-1.4.5
+tlaps.x86_64-linux                                                                                               /nix/store/raq0rikrfc68vwy2wpna78j5q802dvzp-tlaps-1.4.5
+trustedGrub-for-HP.x86_64-linux                                                                                  /nix/store/b2fp41dq0hib8ss6mp2gyaw8axwj2j85-trustedGRUB2-1.2.1
+trustedGrub.x86_64-linux                                                                                         /nix/store/snjwi1047n9mrvfp7f3302qljiyn3lbn-trustedGRUB2-1.2.0
+tvheadend.x86_64-linux                                                                                           /nix/store/ymsjx9n02kb1vllm4plpmsc3zsbd3y1x-tvheadend-4.2.8
+vdrift-bin.x86_64-linux                                                                                          /nix/store/r335hrl3dgh60l2b9m8znc5kfnn25rbn-vdrift-unstable-2017-12-09
+xe-guest-utilities.x86_64-linux                                                                                  /nix/store/f3hp82w9whpy7phkqimg5dna94g2k356-xe-guest-utilities-6.2.0
+xtrlock-pam.x86_64-linux                                                                                         /nix/store/k1i66bcl67f4zb302mhbinr785107hfz-xtrlock-pam-3.4-post-20150909
+z3_4_4_0.x86_64-darwin                                                                                           /nix/store/0np0fz186bwsg1acbymhbx0hciswrxch-z3-4.4.0
+```
