@@ -1,17 +1,17 @@
-From: "millerjason" <millerjason@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-full: rename from vim_configurable
-Date: Mon, 05 Dec 2022 03:59:16 +0000
-Message-ID: <204438.r1203830102@nixpkgs.nixlore.dev>
-In-Reply-To: <204438@nixpkgs.nixlore.dev>
-References: <204438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] coder: 0.12.5 -> 0.13.1
+Date: Mon, 05 Dec 2022 04:20:54 +0000
+Message-ID: <204244.c1336732276@nixpkgs.nixlore.dev>
+In-Reply-To: <204244@nixpkgs.nixlore.dev>
+References: <204244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204438#pullrequestreview-1203830102
-X-GitHub-Login: millerjason
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204244#issuecomment-1336732276
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> if ofborg is happy, so am I
 
-Reviewed-by: millerjason <millerjason@users.noreply.github.com>
+Ofborg is happy. Can I get your approval and let's ship it.
