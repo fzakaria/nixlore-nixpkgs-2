@@ -1,52 +1,94 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sellout" <sellout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.ttls: 1.4.3 -> 1.5.1
-Date: Mon, 05 Dec 2022 08:40:46 +0000
-Message-ID: <204605.patch.4e3a77ecf0cc@nixpkgs.nixlore.dev>
-In-Reply-To: <204605@nixpkgs.nixlore.dev>
-References: <204605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkshell: refactor Bash snippet
+Date: Mon, 05 Dec 2022 08:47:34 +0000
+Message-ID: <204606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204605/commits/4e3a77ecf0cc79f00d870a6babde63b5a2c3ebbe
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204606
+X-GitHub-Login: sellout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jschlyter/ttls/compare/refs/tags/v1.4.3...v1.5.1
+###### Description of changes
 
-Changelog: https://github.com/jschlyter/ttls/blob/v1.5.1/CHANGES.md
+I’ve been using https://github.com/Fuuzetsu/shellcheck-nix-attributes on most of my derivations, and attaching it to one derived from `mkShell` resulted in
+```
+shellcheck_buildPhase
+
+In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 1:
+echo "------------------------------------------------------------" >>$out
+^-- SC2129 (style): Consider using { cmd1; cmd2; } >> file instead of individual redirects.
+                                                                      ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+echo "------------------------------------------------------------" >>"$out"
+
+In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 2:
+echo " WARNING: the existence of this path is not guaranteed." >>$out
+                                                                 ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+echo " WARNING: the existence of this path is not guaranteed." >>"$out"
+
+In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 3:
+echo " It is an internal implementation detail for pkgs.mkShell."   >>$out
+                                                                      ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+echo " It is an internal implementation detail for pkgs.mkShell."   >>"$out"
+
+In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 4:
+echo "------------------------------------------------------------" >>$out
+                                                                      ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+echo "------------------------------------------------------------" >>"$out"
+
+In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 5:
+echo >> $out
+        ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+echo >> "$out"
+
+In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 7:
+export >> $out
+          ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+export >> "$out"
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...
+  https://www.shellcheck.net/wiki/SC2129 -- Consider using { cmd1; cmd2; } >>...
+```
+——— https://garnix.io/build/qgxbameB
+
+This addresses the shellcheck complaints.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/ttls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ttls/default.nix b/pkgs/development/python-modules/ttls/default.nix
-index 573d70b36bf1..f9e11387d326 100644
---- a/pkgs/development/python-modules/ttls/default.nix
-+++ b/pkgs/development/python-modules/ttls/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "ttls";
--  version = "1.4.3";
-+  version = "1.5.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "jschlyter";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lBmkfB7HXB+1xLbfOl4wVtsOVfKhztoDBqzV8i6bFAg=";
-+    hash = "sha256-Oh70mLwTaJ2+uQDr2t6wAgskW5L06mZxtD/8dE01YA0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module to interact with Twinkly LEDs";
-     homepage = "https://github.com/jschlyter/ttls";
--    changelog = ""https://github.com/jschlyter/ttls/blob/v${version}/CHANGES.md;
-+    changelog = "https://github.com/jschlyter/ttls/blob/v${version}/CHANGES.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/204606
+base-commit: 5b9b93b9be4234aaf9cd53e3247a927225095514
