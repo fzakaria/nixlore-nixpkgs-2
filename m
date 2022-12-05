@@ -1,44 +1,31 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] rav1e: make auditable
-Date: Mon, 05 Dec 2022 21:24:06 +0000
-Message-ID: <204686.patch.b632d78aeacc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] mdbook: make auditable
+Date: Mon, 05 Dec 2022 21:24:07 +0000
+Message-ID: <204686.patch.9e3db33a6b05@nixpkgs.nixlore.dev>
 In-Reply-To: <204686@nixpkgs.nixlore.dev>
 References: <204686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686/commits/b632d78aeacc6259065e4471c1817d3a99b4f305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686/commits/9e3db33a6b05806ec098f54d89d2bdb74fdbbfb1
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/video/rav1e/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/text/mdbook/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
-index ed6a8f542343..b664f32b4df9 100644
---- a/pkgs/tools/video/rav1e/default.nix
-+++ b/pkgs/tools/video/rav1e/default.nix
-@@ -13,17 +13,19 @@ in rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
+index 56d60eb7fb55..3376937880c1 100644
+--- a/pkgs/tools/text/mdbook/default.nix
++++ b/pkgs/tools/text/mdbook/default.nix
+@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage rec {
  
-   cargoSha256 = "sha256-V9QbztkFj3t5yBV+yySysDy3Q6IUY4gNzBL8h23aEg4=";
+   cargoSha256 = "sha256-KVoMC8ypikABVkIj5dCSHzYZ9CV8UMuAFxSEYLaQTSk=";
  
 +  auditable = true; # TODO: remove when this is the default
 +
-   nativeBuildInputs = [ nasm cargo-c ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
  
-   checkType = "debug";
- 
-   postBuild = ''
--    cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-+    $cargoCommand cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-   '';
- 
-   postInstall = ''
--    cargo cinstall --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-+    $cargoCommand cinstall --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-   '';
- 
-   meta = with lib; {
+   # Tests rely on unset 'RUST_LOG' value to emit INFO messages.
