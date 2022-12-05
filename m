@@ -1,79 +1,39 @@
-From: "Yurii Matsiuk" <24990891+ymatsiuk@users.noreply.github.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bluetooth: add input and network service configs
-Date: Mon, 05 Dec 2022 16:17:28 +0000
-Message-ID: <204653.patch.1d61d168a6fe@nixpkgs.nixlore.dev>
-In-Reply-To: <204653@nixpkgs.nixlore.dev>
-References: <204653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dufs: skip may-fail tests
+Date: Mon, 05 Dec 2022 16:25:58 +0000
+Message-ID: <204654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204653/commits/1d61d168a6fe30eb42c02fff8a097a5c224c7ec9
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204654
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/bluetooth.nix | 27 +++++++++++++++++++
- pkgs/os-specific/linux/bluez/default.nix      |  4 +++
- 2 files changed, 31 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
-index 8b90c1913bc5..c034d934f09b 100644
---- a/nixos/modules/services/hardware/bluetooth.nix
-+++ b/nixos/modules/services/hardware/bluetooth.nix
-@@ -77,6 +77,29 @@ in
-         };
-         description = lib.mdDoc "Set configuration for system-wide bluetooth (/etc/bluetooth/main.conf).";
-       };
-+
-+      input = mkOption {
-+        type = cfgFmt.type;
-+        default = { };
-+        example = {
-+          General = {
-+            IdleTimeout = 30;
-+            ClassicBondedOnly = true;
-+          };
-+        };
-+        description = lib.mdDoc "Set configuration for the input service (/etc/bluetooth/input.conf).";
-+      };
-+
-+      network = mkOption {
-+        type = cfgFmt.type;
-+        default = { };
-+        example = {
-+          General = {
-+            DisableSecurity = true;
-+          };
-+        };
-+        description = lib.mdDoc "Set configuration for the network service (/etc/bluetooth/network.conf).";
-+      };
-     };
-   };
- 
-@@ -86,6 +109,10 @@ in
-     environment.systemPackages = [ package ]
-       ++ optional cfg.hsphfpd.enable pkgs.hsphfpd;
- 
-+    environment.etc."bluetooth/input.conf".source =
-+      cfgFmt.generate "input.conf" cfg.input;
-+    environment.etc."bluetooth/network.conf".source =
-+      cfgFmt.generate "network.conf" cfg.network;
-     environment.etc."bluetooth/main.conf".source =
-       cfgFmt.generate "main.conf" (recursiveUpdate defaults cfg.settings);
-     services.udev.packages = [ package ];
-diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-index ff8fbb460b27..14372040d42c 100644
---- a/pkgs/os-specific/linux/bluez/default.nix
-+++ b/pkgs/os-specific/linux/bluez/default.nix
-@@ -121,6 +121,10 @@ in stdenv.mkDerivation rec {
-     mkdir $out/etc/bluetooth
-     ln -s /etc/bluetooth/main.conf $out/etc/bluetooth/main.conf
- 
-+    # https://github.com/NixOS/nixpkgs/issues/204418
-+    ln -s /etc/bluetooth/input.conf $out/etc/bluetooth/input.conf
-+    ln -s /etc/bluetooth/network.conf $out/etc/bluetooth/network.conf
-+
-     # Add missing tools, ref https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/bluez
-     for files in `find tools/ -type f -perm -755`; do
-       filename=$(basename $files)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204654
+base-commit: bd5bde3e99da9df19aa450bbaddc93c1f5c93f9c
