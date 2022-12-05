@@ -1,15 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.gen:_0.5_=E2=86=92_1.0?=
-Date: Mon, 05 Dec 2022 10:20:07 +0000
-Message-ID: <203453.c1337089520@nixpkgs.nixlore.dev>
-In-Reply-To: <203453@nixpkgs.nixlore.dev>
-References: <203453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses.cc-by-nd-30: Specify redistributable = true
+Date: Mon, 05 Dec 2022 10:50:51 +0000
+Message-ID: <203109.r1204304204@nixpkgs.nixlore.dev>
+In-Reply-To: <203109@nixpkgs.nixlore.dev>
+References: <203109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203453#issuecomment-1337089520
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203109#pullrequestreview-1204304204
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #204620 for `release-22.11`.
+Approved.
+
+The code comment isn't really necessary but doesn't hurt either.
+
+LGTM.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
