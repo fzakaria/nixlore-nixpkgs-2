@@ -1,90 +1,126 @@
 From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qtsass: init at 0.4.0
-Date: Mon, 05 Dec 2022 16:52:39 +0000
-Message-ID: <204656.patch.0624ea1fb864@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] eontimer: init at unstable-2020-05-22
+Date: Mon, 05 Dec 2022 16:52:40 +0000
+Message-ID: <204656.patch.d32fc553c992@nixpkgs.nixlore.dev>
 In-Reply-To: <204656@nixpkgs.nixlore.dev>
 References: <204656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204656/commits/0624ea1fb86466f1ec92e5b2f89646338bb98f06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204656/commits/d32fc553c992de9ab90d338f1eb7a07133fa91a5
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qtsass/default.nix         | 37 +++++++++++++++++++
+ pkgs/tools/games/eontimer/default.nix         | 67 +++++++++++++++++++
+ .../eontimer/set-desktop-file-name.patch      | 12 ++++
  pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/qtsass/default.nix
+ 3 files changed, 81 insertions(+)
+ create mode 100644 pkgs/tools/games/eontimer/default.nix
+ create mode 100644 pkgs/tools/games/eontimer/set-desktop-file-name.patch
 
-diff --git a/pkgs/development/python-modules/qtsass/default.nix b/pkgs/development/python-modules/qtsass/default.nix
+diff --git a/pkgs/tools/games/eontimer/default.nix b/pkgs/tools/games/eontimer/default.nix
 new file mode 100644
-index 000000000000..5e85429a9628
+index 000000000000..ffb243ec8747
 --- /dev/null
-+++ b/pkgs/development/python-modules/qtsass/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/tools/games/eontimer/default.nix
+@@ -0,0 +1,67 @@
 +{ lib
-+, buildPythonPackage
++, stdenv
++, copyDesktopItems
++, makeDesktopItem
 +, fetchFromGitHub
-+, flaky
-+, libsass
-+, pytestCheckHook
-+, pythonRelaxDepsHook
++, fetchpatch
++, cmake
++, sfml
++, qtbase
++, qttools
++, qtsass
++, wrapQtAppsHook
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "qtsass";
-+  version = "0.4.0";
++stdenv.mkDerivation rec {
++  pname = "eontimer";
++  version = "unstable-2020-05-22";
 +
 +  src = fetchFromGitHub {
-+    owner = "spyder-ide";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "LzLTI22rE/mrzAjBHMDgWfa2Cdm/KP76D8QJvxyMbeo=";
++    owner = "DasAmpharos";
++    repo = "EonTimer";
++    rev = "d53e42a508de4003b719791ce36e37a8f49dbfc9";
++    sha256 = "jelFKEaifMOtKWJIkJvDMoP+dsQOfNPkx9YjyK4HVj4=";
 +  };
 +
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/DasAmpharos/EonTimer/pull/95/commits/70685414d8f052394badd0f45daff4083018c788.patch";
++      sha256 = "AcExUornaHtvEgg3TzAkf9TCXAJ0kdgcV++yUTxX3NI=";
++    })
++    ./set-desktop-file-name.patch
++  ];
 +
-+  propagatedBuildInputs = [ libsass ];
++  preConfigure = ''
++    qtsass -o resources/styles resources/styles
++  '';
 +
-+  checkInputs = [ pytestCheckHook flaky ];
++  installPhase = ''
++    runHook preInstall
++    install -D EonTimer $out/bin/EonTimer
++    install -Dm 644 $src/docs/icon.svg $out/share/pixmaps/EonTimer.svg
++    runHook postInstall
++  '';
 +
-+  pythonRelaxDeps = [ "libsass" ];
++  nativeBuildInputs = [ cmake qtsass wrapQtAppsHook copyDesktopItems ];
 +
-+  pytestFlagsArray = [ "tests/" ];
++  desktopItems = [
++    (makeDesktopItem {
++      name = "eontimer";
++      exec = "EonTimer";
++      icon = "EonTimer";
++      comment = "Timer designed for Pokémon RNG";
++      desktopName = "EonTimer";
++      categories = [ "Utility" ];
++    })
++  ];
++
++  buildInputs = [ qtbase qttools sfml ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/spyder-ide/qtsass";
-+    description = "Compile SASS files to Qt stylesheets";
++    homepage = "https://github.com/DasAmpharos/EonTimer";
++    description = "Timer designed for Pokémon RNG";
 +    license = licenses.mit;
++    platforms = platforms.all;
 +    maintainers = with maintainers; [ leo60228 ];
 +  };
 +}
+diff --git a/pkgs/tools/games/eontimer/set-desktop-file-name.patch b/pkgs/tools/games/eontimer/set-desktop-file-name.patch
+new file mode 100644
+index 000000000000..905790df91e6
+--- /dev/null
++++ b/pkgs/tools/games/eontimer/set-desktop-file-name.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/main.cpp b/src/main.cpp
++index 8ad1666..37cce71 100644
++--- a/src/main.cpp
+++++ b/src/main.cpp
++@@ -8,6 +8,7 @@ int main(int argc, char **argv) {
++     QCoreApplication::setApplicationName(APP_NAME);
++     QCoreApplication::setOrganizationName("DylanMeadows");
++     QCoreApplication::setOrganizationDomain("io.github.dylmeadows");
+++    QGuiApplication::setDesktopFileName("eontimer");
++     qRegisterMetaTypeStreamOperators<QList<int>>("QList<int>");
++ 
++     gui::ApplicationWindow window;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1ca99c980872..e9df105c5763 100644
+index e9df105c5763..e5a30d418ad9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11927,6 +11927,8 @@ with pkgs;
+@@ -7535,6 +7535,8 @@ with pkgs;
  
-   qtikz = libsForQt5.callPackage ../applications/graphics/ktikz { };
+   eot_utilities = callPackage ../tools/misc/eot-utilities { };
  
-+  qtsass = with python3.pkgs; toPythonApplication qtsass;
++  eontimer = libsForQt5.callPackage ../tools/games/eontimer { };
 +
-   qtspim = libsForQt5.callPackage ../development/tools/misc/qtspim { };
+   eplot = callPackage ../tools/graphics/eplot { };
  
-   quadrafuzz = callPackage ../applications/audio/quadrafuzz { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad48d07ba5d8..23fbb2871472 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10458,6 +10458,8 @@ self: super: with self; {
- 
-   qtpy = callPackage ../development/python-modules/qtpy { };
- 
-+  qtsass = callPackage ../development/python-modules/qtsass { };
-+
-   quadprog = callPackage ../development/python-modules/quadprog { };
- 
-   qualysclient = callPackage ../development/python-modules/qualysclient { };
+   epstool = callPackage ../tools/graphics/epstool { };
