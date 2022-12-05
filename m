@@ -1,45 +1,43 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaderc: 2021.0 -> 2022.4
-Date: Mon, 05 Dec 2022 14:24:15 +0000
-Message-ID: <204643.c1337457474@nixpkgs.nixlore.dev>
-In-Reply-To: <204643@nixpkgs.nixlore.dev>
-References: <204643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] usbmuxd2: init at unstable-2022-02-07
+Date: Mon, 05 Dec 2022 14:24:16 +0000
+Message-ID: <204644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204643#issuecomment-1337457474
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204644
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running the `nixpkgs-review` tests now and it triggers at least one error:
-```
-$ nix --experimental-features nix-command build --no-link --keep-going --option build-use-sandbox relaxed -f /home/luke/.cache/nixpkgs-review/rev-059fb3863bf3ceb1f670ee70919db7a9260cf8fc/build.nix
-error: builder for '/nix/store/42067yf747jk431c894gr33wx43wxnik-Install_NDI_SDK_v5_Linux.tar.gz.drv' failed with exit code 1;
-       last 10 log lines:
-       >
-       >   https://ndi.tv/sdk/
-       >
-       > Once you have downloaded the file, please use the following command and
-       > re-run the installation:
-       >
-       >   $ nix-prefetch-url file://$PWD/Install_NDI_SDK_v5_Linux.tar.gz
-       >
-       > ***
-       >
-       For full logs, run 'nix log /nix/store/42067yf747jk431c894gr33wx43wxnik-Install_NDI_SDK_v5_Linux.tar.gz.drv'.
-error: 1 dependencies of derivation '/nix/store/6cgqb4cxx965xfnjc8hldxiilsqkrfkg-ndi-5.5.2.drv' failed to build
-error: builder for '/nix/store/dmkh55cwg4jb24g0bm2sayb36pd1jyq4-libplacebo-4.208.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > [48/52] Compiling C object src/libplacebo.so.208.p/opengl_gpu_pass.c.o
-       > [49/52] Compiling C object src/libplacebo.so.208.p/renderer.c.o
-       > [50/52] Compiling C object src/libplacebo.so.208.p/opengl_gpu_tex.c.o
-       > [51/52] Compiling C++ object src/libplacebo.so.208.p/glsl_glslang.cc.o
-       > FAILED: src/libplacebo.so.208.p/glsl_glslang.cc.o
-       > g++ -Isrc/libplacebo.so.208.p -Isrc -I../src -Isrc/include -I../src/include -I/nix/store/ikskca898mvi478hi39d6yc48q904r26-libunwind-1.6.2-dev/include -I/nix/store/ynx9hdg43s6r0cydr8wik1p3w8i48vri-lcms2-2.13.1-dev/include -I/nix/store/a4fawsb30s0fxfs98m49p0zlhs80wwyb-shaderc-2022.4-dev/include -I/nix/store/549gxgwk3paa3sdb53xy67k4lc1cbf61-vulkan-headers-1.3.231.0/include -I/nix/store/xh2m4kkvkh6hfzwscmcpsddnflnkq1x8-libepoxy-1.5.10-dev/include -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wnon-virtual-dtor -Wextra -std=c++11 -Wundef -Wshadow -Wparentheses -Wpointer-arith -fvisibility=hidden -fPIC -pthread -MD -MQ src/libplacebo.so.208.p/glsl_glslang.cc.o -MF src/libplacebo.so.208.p/glsl_glslang.cc.o.d -o src/libplacebo.so.208.p/glsl_glslang.cc.o -c ../src/glsl/glslang.cc
-       > ../src/glsl/glslang.cc:224:1: error: cannot convert '<brace-enclosed initializer list>' to 'int' in initialization
-       >   224 | };
-       >       | ^
-       > ninja: build stopped: subcommand failed.
-       For full logs, run 'nix log /nix/store/dmkh55cwg4jb24g0bm2sayb36pd1jyq4-libplacebo-4.208.0.drv'.
-```
+###### Description of changes
+
+[usbmuxd2](https://github.com/tihmstar/usbmuxd2) is a rewrite and alternative for the older and discontinued usbmuxd for tethering and pairing iOS devices.
+
+usbmuxd has several issues, see the [article](https://nixos.wiki/wiki/IOS) in the NixOS wiki for example.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204644
+base-commit: 433e236aca0c0bd9f51beb8ef79314d1e01e7cdd
