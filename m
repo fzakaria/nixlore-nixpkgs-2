@@ -1,59 +1,31 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] rustPlatform.buildRustPackage: make it not auditable by default
-Date: Mon, 05 Dec 2022 21:24:00 +0000
-Message-ID: <204686.patch.0e5137f267ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] alacritty: make auditable
+Date: Mon, 05 Dec 2022 21:24:01 +0000
+Message-ID: <204686.patch.0024ffa7c26e@nixpkgs.nixlore.dev>
 In-Reply-To: <204686@nixpkgs.nixlore.dev>
 References: <204686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686/commits/0e5137f267ecf7dc0c9d68cc1b6fde13f5dc77ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686/commits/0024ffa7c26ecaff146cae9f04f465dd5ee144cc
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/build-rust-package/default.nix  | 3 ++-
- pkgs/development/compilers/rust/cargo.nix               | 2 +-
- pkgs/development/tools/rust/cargo-auditable/default.nix | 4 +++-
- 3 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/applications/terminal-emulators/alacritty/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-index a7a9d9b52fc0..6da9566f8813 100644
---- a/pkgs/build-support/rust/build-rust-package/default.nix
-+++ b/pkgs/build-support/rust/build-rust-package/default.nix
-@@ -43,7 +43,8 @@
- , buildFeatures ? [ ]
- , checkFeatures ? buildFeatures
- , useNextest ? false
--, auditable ? true
-+, auditable ? false # TODO: change to true
-+
- , depsExtraArgs ? {}
+diff --git a/pkgs/applications/terminal-emulators/alacritty/default.nix b/pkgs/applications/terminal-emulators/alacritty/default.nix
+index 7c0bd8b6410a..272b875cd7a8 100644
+--- a/pkgs/applications/terminal-emulators/alacritty/default.nix
++++ b/pkgs/applications/terminal-emulators/alacritty/default.nix
+@@ -60,6 +60,8 @@ rustPlatform.buildRustPackage rec {
  
- # Toggles whether a custom sysroot is created when the target is a .json file.
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index ec80533cc069..5571918fdc62 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -2,7 +2,7 @@
- , file, curl, pkg-config, python3, openssl, cmake, zlib
- , installShellFiles, makeWrapper, cacert, rustPlatform, rustc
- , libiconv, CoreFoundation, Security
--, auditable ? true
-+, auditable ? false # TODO: change to true when this is the default
- }:
+   cargoSha256 = "sha256-t6ckX0PYI8UHfXhGRpcX8ly3DzE9A6i9P6f3Ny3DBzw=";
  
- rustPlatform.buildRustPackage {
-diff --git a/pkgs/development/tools/rust/cargo-auditable/default.nix b/pkgs/development/tools/rust/cargo-auditable/default.nix
-index 52d647b2b0a5..6d8424040d02 100644
---- a/pkgs/development/tools/rust/cargo-auditable/default.nix
-+++ b/pkgs/development/tools/rust/cargo-auditable/default.nix
-@@ -35,4 +35,6 @@ let
-   });
- in
- 
--rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } args
-+rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } (args // {
 +  auditable = true; # TODO: remove when this is the default
-+})
++
+   nativeBuildInputs = [
+     cmake
+     installShellFiles
