@@ -1,16 +1,15 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marksman: init at 2022-12-28
-Date: Sun, 04 Dec 2022 23:04:49 +0000
-Message-ID: <193682.c1336542365@nixpkgs.nixlore.dev>
-In-Reply-To: <193682@nixpkgs.nixlore.dev>
-References: <193682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyhamcrest: 2.0.3 -> 2.0.4
+Date: Mon, 05 Dec 2022 18:01:25 +0000
+Message-ID: <193652.merged.1670263285@nixpkgs.nixlore.dev>
+In-Reply-To: <193652@nixpkgs.nixlore.dev>
+References: <193652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193682#issuecomment-1336542365
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193652
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~There's a new release https://github.com/artempyanykh/marksman/releases/tag/2022-11-25
-Better to bump before merge?~~ I'm still learning and realized that the update script makes this trivial (just tested it and successfully bumped to + built the new version)
+Merged into staging as c96b7c69740951659c231b6bc358e12bc49b01da.
