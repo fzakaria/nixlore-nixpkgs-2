@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: enable cargo parallel tests with nextest
-Date: Mon, 05 Dec 2022 21:49:42 +0000
-Message-ID: <204592.c1338221538@nixpkgs.nixlore.dev>
-In-Reply-To: <204592@nixpkgs.nixlore.dev>
-References: <204592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbmuxd2: init at unstable-2022-02-07
+Date: Mon, 05 Dec 2022 21:50:39 +0000
+Message-ID: <204644.c1338222688@nixpkgs.nixlore.dev>
+In-Reply-To: <204644@nixpkgs.nixlore.dev>
+References: <204644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204592#issuecomment-1338221538
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204644#issuecomment-1338222688
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks ok but please wait a bit before merging your own prs without reviews
+Can you give some context for why there's two versions of usbmuxd and why we need each?
