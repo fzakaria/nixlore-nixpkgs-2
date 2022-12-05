@@ -1,51 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-storage-queue: 2.1.0 -> 12.5.0
-Date: Mon, 05 Dec 2022 21:44:09 +0000
-Message-ID: <204688.patch.4244a76a3656@nixpkgs.nixlore.dev>
-In-Reply-To: <204688@nixpkgs.nixlore.dev>
-References: <204688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: enable cargo parallel tests with nextest
+Date: Mon, 05 Dec 2022 21:49:42 +0000
+Message-ID: <204592.c1338221538@nixpkgs.nixlore.dev>
+In-Reply-To: <204592@nixpkgs.nixlore.dev>
+References: <204592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204688/commits/4244a76a36560ae57dfef97336f2e6a21c57cab3
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204592#issuecomment-1338221538
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-30187
-
-https://github.com/Azure/azure-sdk-for-python/blob/azure-storage-queue_12.5.0/sdk/storage/azure-storage-queue/CHANGELOG.md
----
- .../python-modules/azure-storage-queue/default.nix         | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/azure-storage-queue/default.nix b/pkgs/development/python-modules/azure-storage-queue/default.nix
-index 515b3f398dfd..aa69731809ba 100644
---- a/pkgs/development/python-modules/azure-storage-queue/default.nix
-+++ b/pkgs/development/python-modules/azure-storage-queue/default.nix
-@@ -3,20 +3,23 @@
- , fetchPypi
- , azure-common
- , azure-storage-common
-+, msrest
- }:
- 
- buildPythonPackage rec {
-   pname = "azure-storage-queue";
--  version = "2.1.0";
-+  version = "12.5.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "14e82d3691f1bbd23f2aff143a6c17af3c297164f6e597d223b65a67051ba278";
-+    sha256 = "sha256-OzdEJK9y0y2v+Lr5tkYwB0w6iz/VMypFIWs7yWvHsXI=";
-+    extension = "zip";
-   };
- 
-   propagatedBuildInputs = [
-     azure-common
-     azure-storage-common
-+    msrest
-   ];
- 
-   # has no tests
+Looks ok but please wait a bit before merging your own prs without reviews
