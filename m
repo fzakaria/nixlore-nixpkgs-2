@@ -1,124 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usbmuxd2: init at unstable-2022-02-07
-Date: Mon, 05 Dec 2022 14:24:17 +0000
-Message-ID: <204644.patch.5453971b64ed@nixpkgs.nixlore.dev>
-In-Reply-To: <204644@nixpkgs.nixlore.dev>
-References: <204644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaderc: 2021.0 -> 2022.4
+Date: Mon, 05 Dec 2022 14:26:14 +0000
+Message-ID: <204643.c1337460607@nixpkgs.nixlore.dev>
+In-Reply-To: <204643@nixpkgs.nixlore.dev>
+References: <204643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204644/commits/5453971b64ed41244c00ffa67f2b08fec7825ae7
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204643#issuecomment-1337460607
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/usbmuxd2/default.nix | 85 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 +
- 2 files changed, 87 insertions(+)
- create mode 100644 pkgs/tools/misc/usbmuxd2/default.nix
-
-diff --git a/pkgs/tools/misc/usbmuxd2/default.nix b/pkgs/tools/misc/usbmuxd2/default.nix
-new file mode 100644
-index 000000000000..f4ac629d073c
---- /dev/null
-+++ b/pkgs/tools/misc/usbmuxd2/default.nix
-@@ -0,0 +1,85 @@
-+{ lib
-+, clangStdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, pkg-config
-+, libimobiledevice
-+, libusb1
-+, avahi
-+, clang
-+}: let
-+
-+  libgeneral = clangStdenv.mkDerivation rec {
-+    pname = "libgeneral";
-+    version = "unstable-2021-12-12";
-+    src = fetchFromGitHub {
-+      owner = "tihmstar";
-+      repo = pname;
-+      rev = "017d71edb0a12ff4fa01a39d12cd297d8b3d8d34";
-+      sha256 = "sha256-NrSl/BeKe3wahiYTHGRVSq3PLgQfu76kHCC5ziY7cgQ=";
-+    };
-+    postPatch = ''
-+      # Set package version so we don't require git
-+      sed -i '/AC_INIT/s/m4_esyscmd.*/${version})/' configure.ac
-+    '';
-+    nativeBuildInputs = [
-+      autoreconfHook
-+      pkg-config
-+    ];
-+    meta = with lib; {
-+      description = "Helper library used by usbmuxd2";
-+      homepage = "https://github.com/tihmstar/libgeneral";
-+      license = licenses.lgpl21;
-+      platforms = platforms.all;
-+    };
-+  };
-+
-+in
-+clangStdenv.mkDerivation rec {
-+  pname = "usbmuxd2";
-+  version = "unstable-2022-02-07";
-+
-+  src = fetchFromGitHub {
-+    owner = "tihmstar";
-+    repo = pname;
-+    rev = "753b79eaf317c56df6c8b1fb6da5847cc54a0bb0";
-+    hash = "sha256-T9bt3KOJwFpdPeFuXfBhkBZNaNzix3Q3D47vASR+fVg=";
-+  };
-+
-+  postPatch = ''
-+    # Set package version so we don't require git
-+    sed -i '/AC_INIT/s/m4_esyscmd.*/${version})/' configure.ac
-+    # Do not check libgeneral version
-+    sed -i 's/libgeneral >= 39/libgeneral/' configure.ac
-+  '';
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    clang
-+    pkg-config
-+  ];
-+
-+  propagatedBuildInputs = [
-+    avahi
-+    libgeneral
-+    libimobiledevice
-+    libusb1
-+  ];
-+
-+  configureFlags = [
-+    "--with-udevrulesdir=${placeholder "out"}/lib/udev/rules.d"
-+    "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-+  ];
-+
-+  makeFlags = [
-+    "sbindir=${placeholder "out"}/bin"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/tihmstar/usbmuxd2";
-+    description = "A socket daemon to multiplex connections from and to iOS devices";
-+    license = licenses.lgpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ onny ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b721e3997ba..5b2e7deb45c5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12550,6 +12550,8 @@ with pkgs;
- 
-   usbmuxd = callPackage ../tools/misc/usbmuxd {};
- 
-+  usbmuxd2 = callPackage ../tools/misc/usbmuxd2 {};
-+
-   ustreamer = callPackage ../applications/video/ustreamer { };
- 
-   usync = callPackage ../applications/misc/usync { };
+I'm not sure if release notes are needed for this? On the one hand it's a simple package upgrade but on the other hand the upstream `shaderc` doesn't seem to offer much compatibility. The reason I made this update in the first place is that one of the API functions was renamed breaking inter-version compatibility.
