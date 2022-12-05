@@ -1,29 +1,29 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] clang-tools: move into llvmPackages
-Date: Sun, 04 Dec 2022 22:31:37 +0000
-Message-ID: <191698.rc1039041060@nixpkgs.nixlore.dev>
-In-Reply-To: <191698.rc1039037975@nixpkgs.nixlore.dev>
-References: <191698@nixpkgs.nixlore.dev> <191698.rc1039037975@nixpkgs.nixlore.dev>
+Date: Mon, 05 Dec 2022 00:42:55 +0000
+Message-ID: <191698.rc1039062595@nixpkgs.nixlore.dev>
+In-Reply-To: <191698.rc1039037950@nixpkgs.nixlore.dev>
+References: <191698@nixpkgs.nixlore.dev> <191698.rc1039037950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191698#discussion_r1039041060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191698#discussion_r1039062595
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/clang-tools/python.nix b/pkgs/development/tools/clang-tools/python.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13660,6 +13660,50 @@ with pkgs;
 > [...]
-> +    mkdir -p $out/share
-> +    lndir -silent "$clang_unwrapped_python/share" "$out/share"
+> +  };
 > +
-> +    runHook postInstall
-> +  '';
+> +  clang-tools-python_7 = callPackage ../development/tools/clang-tools/python.nix {
+> +    llvmPackages = llvmPackages_7;
+> +  };
 > +
-> +  meta = clang-unwrapped.meta // {
-> +    description = "Standalone Python scripts provided by Clang";
+> +  clang-tools-python_8 = callPackage ../development/tools/clang-tools/python.nix {
+> +    llvmPackages = llvmPackages_8;
 
-Update: I have changed my mind after seeing `meta.name` and `meta.mainProgram` from clang-unwrapped.meta.name`.
+Sounds great.
 
-The attributes to inherit should be explicitly specified as you suggested for the `raspa` PR (https://github.com/NixOS/nixpkgs/pull/186127#discussion_r1039016406).
+Not sure what would be the proper way to move it into `llvmPackages`. It's quite confusing to see such one-version-per-folder form of packaging. We wouldn't need so many copies of `clang-tools/`.
