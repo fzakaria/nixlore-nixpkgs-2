@@ -1,44 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-blackbox-exporter: 0.22.0 -> 0.23.0
-Date: Mon, 05 Dec 2022 17:22:51 +0000
-Message-ID: <204660.patch.6b72d76d8ef2@nixpkgs.nixlore.dev>
-In-Reply-To: <204660@nixpkgs.nixlore.dev>
-References: <204660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazarr: 1.1.2 -> 1.1.3
+Date: Mon, 05 Dec 2022 17:23:13 +0000
+Message-ID: <204634.r1204958670@nixpkgs.nixlore.dev>
+In-Reply-To: <204634@nixpkgs.nixlore.dev>
+References: <204634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204660/commits/6b72d76d8ef26def56d50a12d8280b5f32587c1b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204634#pullrequestreview-1204958670
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 55ef419a6e2b4536549e6115d66a11f611674cbc)
----
- pkgs/servers/monitoring/prometheus/blackbox-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-index a5cb1f25cd64..1a6910d023dc 100644
---- a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "blackbox_exporter";
--  version = "0.22.0";
-+  version = "0.23.0";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "prometheus";
-     repo = "blackbox_exporter";
--    sha256 = "sha256-TelyZTzh/+fHe42H3AarZzuU8zY1EflHVo9c4WymMVc=";
-+    sha256 = "sha256-im/B5PM7oSE9ejcr558sJKM67UjZUXfm5dci4ZlMycA=";
-   };
- 
--  vendorSha256 = "sha256-pzEEi9O/Sgsv1dFm7wQt6PaP/beV5PMrXEZC9N/6lUc=";
-+  vendorSha256 = "sha256-f2m/8KvnEX0lZkmQtFOLOMj5gMUIiBKKvC+yq7QY0B4=";
- 
-   # dns-lookup is performed for the tests
-   doCheck = false;
+Can not be tested with nix-review.
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-204634-1]$ bazarr 
+Bazarr starting...
+Traceback (most recent call last):
+  File "/nix/store/ychpqvm4hhv74jdflf7ah71pcdhc4dv6-bazarr-1.1.3/share/bazarr/bazarr/main.py", line 22, in <module>
+    from init import *  # noqa E402
+  File "/nix/store/ychpqvm4hhv74jdflf7ah71pcdhc4dv6-bazarr-1.1.3/share/bazarr/bazarr/init.py", line 26, in <module>
+    restore_from_backup()
+  File "/nix/store/ychpqvm4hhv74jdflf7ah71pcdhc4dv6-bazarr-1.1.3/share/bazarr/bazarr/utilities/backup.py", line 89, in restore_from_backup
+    restore_config_path = os.path.join(get_restore_path(), 'config.ini')
+  File "/nix/store/ychpqvm4hhv74jdflf7ah71pcdhc4dv6-bazarr-1.1.3/share/bazarr/bazarr/utilities/backup.py", line 28, in get_restore_path
+    os.makedirs(restore_dir)
+  File "/nix/store/zdba9frlxj2ba8ca095win3nphsiiqhb-python3-3.10.8/lib/python3.10/os.py", line 215, in makedirs
+    makedirs(head, exist_ok=exist_ok)
+  File "/nix/store/zdba9frlxj2ba8ca095win3nphsiiqhb-python3-3.10.8/lib/python3.10/os.py", line 225, in makedirs
+    mkdir(name, mode)
+OSError: [Errno 30] Read-only file system: '/nix/store/ychpqvm4hhv74jdflf7ah71pcdhc4dv6-bazarr-1.1.3/share/bazarr/data'
+Bazarr exited.
+```
