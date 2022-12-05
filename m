@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailspring: add libappindicator
-Date: Mon, 05 Dec 2022 20:38:35 +0000
-Message-ID: <204547.merged.1670272715@nixpkgs.nixlore.dev>
-In-Reply-To: <204547@nixpkgs.nixlore.dev>
-References: <204547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] grafana: 9.2.6 -> 9.3.1
+Date: Mon, 05 Dec 2022 20:42:38 +0000
+Message-ID: <204428.r1205250763@nixpkgs.nixlore.dev>
+In-Reply-To: <204428@nixpkgs.nixlore.dev>
+References: <204428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204547
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204428#pullrequestreview-1205250763
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cebef3cb09ad0b29bedb4c2a0cda89a13fa1ace.
+Approved.
+
+Reviewed-by: Frostman <Frostman@users.noreply.github.com>
