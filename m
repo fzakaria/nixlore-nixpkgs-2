@@ -1,15 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-22.11]_coq:_8.16.0_=E2=86=92_?= =?utf-8?q?8.16.1?=
-Date: Mon, 05 Dec 2022 09:19:21 +0000
-Message-ID: <204601.merged.1670231961@nixpkgs.nixlore.dev>
-In-Reply-To: <204601@nixpkgs.nixlore.dev>
-References: <204601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.elmax-api: 0.0.2 -> 0.0.3
+Date: Mon, 05 Dec 2022 09:21:27 +0000
+Message-ID: <204613.c1337013803@nixpkgs.nixlore.dev>
+In-Reply-To: <204613@nixpkgs.nixlore.dev>
+References: <204613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204601
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204613#issuecomment-1337013803
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 0b1bb5d28101cbb3fa798f100c618cb17f1632ef.
+Result of `nixpkgs-review pr 204613` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.elmax
+- python310Packages.elmax-api
+- python39Packages.elmax-api
