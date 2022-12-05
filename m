@@ -1,74 +1,168 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kicad-unstable: 2022-09-18 -> 2022-12-19
-Date: Mon, 05 Dec 2022 02:44:14 +0000
-Message-ID: <204583.patch.c67f940b1604@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kicad: bunch of cleanup
+Date: Mon, 05 Dec 2022 02:44:15 +0000
+Message-ID: <204583.patch.7dfc85e530ab@nixpkgs.nixlore.dev>
 In-Reply-To: <204583@nixpkgs.nixlore.dev>
 References: <204583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204583/commits/c67f940b16041c8c3a39d99c68e156ad17d21bb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204583/commits/7dfc85e530abc93cbf5977cae9c59e2dfa23362c
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-includes a fix for parallel builds sometimes failing
+add patch to ensure writability of created projects
+  (upstream issue 12941)
 
-disables test
-  reenabled in next commit which works around the specific failure
+disable the qa_eeschema test as it fails to find the ngspice lib
+  which allows re-enabling tests as a whole on unstable
+  there is a patch for this, but it still fails with something else...
+  (upstream issue 12491)
+  and remove ngspice workaround that doesn't work anymore
+
+set meta.mainProgram
+  since for kicad-unstable, the binary isn't called kicad-unstable
 ---
- .../science/electronics/kicad/base.nix        |  2 +-
- .../science/electronics/kicad/versions.nix    | 20 +++++++++----------
- 2 files changed, 11 insertions(+), 11 deletions(-)
+ .../science/electronics/kicad/base.nix        | 18 ++++---
+ .../science/electronics/kicad/default.nix     |  5 +-
+ .../science/electronics/kicad/writable.patch  | 49 +++++++++++++++++++
+ 3 files changed, 64 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/applications/science/electronics/kicad/writable.patch
 
 diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
-index 91834642681d..5a257e26d262 100644
+index 5a257e26d262..d7250db07b49 100644
 --- a/pkgs/applications/science/electronics/kicad/base.nix
 +++ b/pkgs/applications/science/electronics/kicad/base.nix
-@@ -169,7 +169,7 @@ stdenv.mkDerivation rec {
-   preInstallCheck = optionals (withNgspice) [ "export LD_LIBRARY_PATH=${libngspice}/lib" ];
+@@ -33,6 +33,7 @@
+ , dbus
+ , at-spi2-core
+ , libXtst
++, pcre2
+ 
+ , swig4
+ , python
+@@ -67,6 +68,11 @@ stdenv.mkDerivation rec {
+ 
+   src = kicadSrc;
+ 
++  patches = [
++    # upstream issue 12941 (attempted to upstream, but appreciably unacceptable)
++    ./writable.patch
++  ];
++
+   # tagged releases don't have "unknown"
+   # kicad nightlies use git describe --dirty
+   # nix removes .git, so its approximated here
+@@ -114,6 +120,9 @@ stdenv.mkDerivation rec {
+   ]
+   ++ optionals (!withPCM && stable) [
+     "-DKICAD_PCM=OFF"
++  ]
++  ++ optionals (!stable) [ # upstream issue 12491
++    "-DCMAKE_CTEST_ARGUMENTS='--exclude-regex;qa_eeschema'"
+   ];
+ 
+   nativeBuildInputs = [
+@@ -136,6 +145,7 @@ stdenv.mkDerivation rec {
+     dbus
+     at-spi2-core
+     libXtst
++    pcre2
+   ];
+ 
+   buildInputs = [
+@@ -162,14 +172,10 @@ stdenv.mkDerivation rec {
+   ++ optional (withScripting) wxPython
+   ++ optional (withNgspice) libngspice
+   ++ optional (withOCC) opencascade-occt
+-  ++ optional (debug) valgrind
+-  ;
+-
+-  # started becoming necessary halfway into 2022, not sure what changed to break a test...
+-  preInstallCheck = optionals (withNgspice) [ "export LD_LIBRARY_PATH=${libngspice}/lib" ];
++  ++ optional (debug) valgrind;
  
    # debug builds fail all but the python test
--  doInstallCheck = !debug;
-+  doInstallCheck = !(!stable || debug);
+-  doInstallCheck = !(!stable || debug);
++  doInstallCheck = !(debug);
    installCheckTarget = "test";
  
    dontStrip = debug;
-diff --git a/pkgs/applications/science/electronics/kicad/versions.nix b/pkgs/applications/science/electronics/kicad/versions.nix
-index 737a819e8477..cfc3144d9020 100644
---- a/pkgs/applications/science/electronics/kicad/versions.nix
-+++ b/pkgs/applications/science/electronics/kicad/versions.nix
-@@ -25,23 +25,23 @@
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+index 1540e3bdb696..6aeb63d67114 100644
+--- a/pkgs/applications/science/electronics/kicad/default.nix
++++ b/pkgs/applications/science/electronics/kicad/default.nix
+@@ -138,8 +138,7 @@ stdenv.mkDerivation rec {
+     ++ optionals (withScripting)
+     [ python.pkgs.wrapPython ];
+ 
+-  # We are emulating wrapGAppsHook, along with other variables to the
+-  # wrapper
++  # We are emulating wrapGAppsHook, along with other variables to the wrapper
+   makeWrapperArgs = with passthru.libraries; [
+     "--prefix XDG_DATA_DIRS : ${base}/share"
+     "--prefix XDG_DATA_DIRS : ${hicolor-icon-theme}/share"
+@@ -231,5 +230,7 @@ stdenv.mkDerivation rec {
+     # as long as the base and libraries (minus 3d) are build,
+     # this wrapper does not need to get built
+     # the kicad-*small "packages" cause this to happen
++
++    mainProgram = "kicad";
    };
-   "kicad-unstable" = {
-     kicadVersion = {
--      version =			"2022-09-18";
-+      version =			"2022-12-19";
-       src = {
--        rev =			"0efc1149afed2af5b81e4555de4623217ece650f";
--        sha256 =		"19fqy8yvvl45izg5ynhch9r4gl4ncx0bz9s6n1x98bgzxkdyc14q";
-+        rev =			"a3a2e2e5b1981ebfbb60f1e8e40bd02625d33692";
-+        sha256 =		"1584n2gn68vdyzlm9805ln1bdgzf831j5l4v29z08dkbi2sl3rg0";
-       };
-     };
-     libVersion = {
--      version =			"2022-09-18";
-+      version =			"2022-12-19";
-       libSources = {
--        symbols.rev =		"879023fba005d23f285b6d052d9e6bcba1d754aa";
--        symbols.sha256 =	"1nxz8r3h3j62fs3s77lj27333fsj5c4i01n05lv0gqx36h28hqxk";
-+        symbols.rev =		"2fa69d6d1dce065f8d0998733f66d2cd7db31b9e";
-+        symbols.sha256 =	"1kp8v0q1pirpi4v485j5bg72jpnxglbpgxjxda6kvq8d2124pwlb";
-         templates.rev =		"ae2b46f8756d79379b90fec01d4fdde1ccfd73c1";
-         templates.sha256 =	"08zxh83fbygh1x2jhca8nrp3f9kihf7kmg65qmyp95wvps4p5h8v";
--        footprints.rev =	"b1dfe894de90b0063befc02b914dc9e2b47e3a62";
--        footprints.sha256 =	"06kn6c00wlnr33mks582xhadvkbbgmqhb4qc1wjfw264pavz7v7y";
--        packages3d.rev =	"45df600c5e3dd5113d62e6445115e7c37bdf362f";
--        packages3d.sha256 =	"0cnrg7mr3khpglviid1adk2ihs1qwj0r7l32z2vqsl8aidzbg9kr";
-+        footprints.rev =	"24671f7754c74dfa528e6b62ebef33b161aa4ab6";
-+        footprints.sha256 =	"1rs05n1wjb2w3x7xqkkijbdxyw3fj0fph8znvnsxp9bgwaaipd4h";
-+        packages3d.rev =	"7aeaa02a2e7438fbbe94a00ca321366a39dc1267";
-+        packages3d.sha256 =	"13wfcm7fgsgl3a0g00ra3v35c8wqw9yzgdiai54f1m77r2cr7bhp";
-       };
-     };
-   };
+ }
+diff --git a/pkgs/applications/science/electronics/kicad/writable.patch b/pkgs/applications/science/electronics/kicad/writable.patch
+new file mode 100644
+index 000000000000..a2969f26f43b
+--- /dev/null
++++ b/pkgs/applications/science/electronics/kicad/writable.patch
+@@ -0,0 +1,49 @@
++commit 6a72fd032405515e468797be91b5a6ebcbbb5fd8
++Author: Evils <evils.devils@protonmail.com>
++Date:   Wed Nov 23 19:49:13 2022 +0100
++
++    ensure new projects are writable
++
++diff --git a/kicad/kicad_manager_frame.cpp b/kicad/kicad_manager_frame.cpp
++index 7ee8090858..391514519c 100644
++--- a/kicad/kicad_manager_frame.cpp
+++++ b/kicad/kicad_manager_frame.cpp
++@@ -638,6 +638,12 @@ void KICAD_MANAGER_FRAME::CreateNewProject( const wxFileName& aProjectFileName,
++ 
++                 // wxFFile dtor will close the file
++             }
+++
+++            if( destFileName.IsOk() && !destFileName.IsFileWritable() )
+++            {
+++                destFileName.SetPermissions(0644);
+++            }
+++
++         }
++     }
++ 
++diff --git a/kicad/project_template.cpp b/kicad/project_template.cpp
++index bf951fcddb..2bef94326b 100644
++--- a/kicad/project_template.cpp
+++++ b/kicad/project_template.cpp
++@@ -282,6 +282,21 @@ bool PROJECT_TEMPLATE::CreateProject( wxFileName& aNewProjectPath, wxString* aEr
++ 
++             result = false;
++         }
+++	else if( !destFile.IsFileWritable() && !destFile.SetPermissions(0644) )
+++        {
+++            if( aErrorMsg )
+++            {
+++                if( !aErrorMsg->empty() )
+++                    *aErrorMsg += "\n";
+++
+++                wxString msg;
+++
+++                msg.Printf( _( "Cannot make file writable: '%s'." ), destFile.GetFullPath() );
+++                *aErrorMsg += msg;
+++            }
+++
+++            result = false;
+++	}
++     }
++ 
++     return result;
