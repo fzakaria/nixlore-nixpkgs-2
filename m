@@ -1,280 +1,55 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-kernels: 6.0.10 -> 6.0.11
-Date: Mon, 05 Dec 2022 19:25:15 +0000
-Message-ID: <204630.c1338017937@nixpkgs.nixlore.dev>
-In-Reply-To: <204630@nixpkgs.nixlore.dev>
-References: <204630@nixpkgs.nixlore.dev>
+Subject: btrfsutil Python module can't be imported
+Date: Mon, 05 Dec 2022 19:40:40 +0000
+Message-ID: <204672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204630#issuecomment-1338017937
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204672
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 204630` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+`btrfsutil` Python module, corresponding to the `btrfs-progs` package and exposing its functionality in Python programs, fails to import, despite being included in `sys.path`.
 
-  88 packages marked as broken and skipped:
+### Steps To Reproduce
+```console
+$ export NIX_PATH=nixpkgs=$(nix flake metadata --json github:nixos/nixpkgs/nixos-unstable | jq -r .path)
+$ nix-shell -p 'python3.withPackages (p: [p.btrfsutil])'
+this derivation will be built:
+  /nix/store/s4xrahq53rgw7mf85r0gq7qjnq3flnwl-python3-3.10.8-env.drv
+building '/nix/store/s4xrahq53rgw7mf85r0gq7qjnq3flnwl-python3-3.10.8-env.drv'...
+created 257 symlinks in user environment
+[nix-shell:~]$ python3 -c "import sys; print('PYTHONPATH:', sys.path); import os; print ('Packages installed via nix-shell:', os.listdir(sys.path[-1])); import btrfsutil; print(btrfsutil)"
+PYTHONPATH: ['', '/nix/store/zdba9frlxj2ba8ca095win3nphsiiqhb-python3-3.10.8/lib/python310.zip', '/nix/store/zdba9frlxj2ba8ca095win3nphsiiqhb-python3-3.10.8/lib/python3.10', '/nix/store/zdba9frlxj2ba8ca095win3nphsiiqhb-python3-3.10.8/lib/python3.10/lib-dynload', '/nix/store/zdba9frlxj2ba8ca095win3nphsiiqhb-python3-3.10.8/lib/python3.10/site-packages', '/nix/store/9fa8msi2328aax20a5g0s9ny2b395gza-python3-3.10.8-env/lib/python3.10/site-packages']
+Packages installed via nix-shell: ['README.txt', '__pycache__', '_sysconfigdata__linux_x86_64-linux-gnu.py', 'btrfsutil-6.0.2-py3.10-linux-x86_64.egg', 'sitecustomize.py']
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'btrfsutil'
+```
+### Expected behavior
+`btrfsutil` module is imported successfully.
 
-- linuxKernel.packages.linux_lqx.akvcam
-- linuxKernel.packages.linux_lqx.ax99100
-- linuxKernel.packages.linux_lqx.can-isotp
-- linuxKernel.packages.linux_lqx.intel-speed-select
-- linuxKernel.packages.linux_lqx.ixgbevf
-- linuxKernel.packages.linux_lqx.kvdo
-- linuxKernel.packages.linux_lqx.mwprocapture
-- linuxKernel.packages.linux_lqx.mxu11x0
-- linuxKernel.packages.linux_lqx.ndiswrapper
-- linuxKernel.packages.linux_lqx.nvidia_x11_legacy340
-- linuxKernel.packages.linux_lqx.nvidiabl
-- linuxKernel.packages.linux_lqx.openafs
-- linuxKernel.packages.linux_lqx.openafs_1_8
-- linuxKernel.packages.linux_lqx.phc-intel
-- linuxKernel.packages.linux_lqx.r8125
-- linuxKernel.packages.linux_lqx.r8168
-- linuxKernel.packages.linux_lqx.rtl8188eus-aircrack
-- linuxKernel.packages.linux_lqx.rtl8192eu
-- linuxKernel.packages.linux_lqx.rtl8723bs
-- linuxKernel.packages.linux_lqx.rtl88xxau-aircrack
-- linuxKernel.packages.linux_lqx.sch_cake
-- linuxKernel.packages.linux_lqx.tbs
-- linuxKernel.packages.linux_zen.akvcam
-- linuxKernel.packages.linux_zen.ax99100
-- linuxKernel.packages.linux_zen.can-isotp
-- linuxKernel.packages.linux_zen.intel-speed-select
-- linuxKernel.packages.linux_zen.ixgbevf
-- linuxKernel.packages.linux_zen.kvdo
-- linuxKernel.packages.linux_zen.mwprocapture
-- linuxKernel.packages.linux_zen.mxu11x0
-- linuxKernel.packages.linux_zen.ndiswrapper
-- linuxKernel.packages.linux_zen.nvidia_x11_legacy340
-- linuxKernel.packages.linux_zen.nvidiabl
-- linuxKernel.packages.linux_zen.openafs
-- linuxKernel.packages.linux_zen.openafs_1_8
-- linuxKernel.packages.linux_zen.phc-intel
-- linuxKernel.packages.linux_zen.r8125
-- linuxKernel.packages.linux_zen.r8168
-- linuxKernel.packages.linux_zen.rtl8188eus-aircrack
-- linuxKernel.packages.linux_zen.rtl8192eu
-- linuxKernel.packages.linux_zen.rtl8723bs
-- linuxKernel.packages.linux_zen.rtl88xxau-aircrack
-- linuxKernel.packages.linux_zen.sch_cake
-- linuxKernel.packages.linux_zen.tbs
-- linuxPackages_lqx.akvcam
-- linuxPackages_lqx.ax99100
-- linuxPackages_lqx.can-isotp
-- linuxPackages_lqx.intel-speed-select
-- linuxPackages_lqx.ixgbevf
-- linuxPackages_lqx.kvdo
-- linuxPackages_lqx.mwprocapture
-- linuxPackages_lqx.mxu11x0
-- linuxPackages_lqx.ndiswrapper
-- linuxPackages_lqx.nvidia_x11_legacy340
-- linuxPackages_lqx.nvidiabl
-- linuxPackages_lqx.openafs
-- linuxPackages_lqx.openafs_1_8
-- linuxPackages_lqx.phc-intel
-- linuxPackages_lqx.r8125
-- linuxPackages_lqx.r8168
-- linuxPackages_lqx.rtl8188eus-aircrack
-- linuxPackages_lqx.rtl8192eu
-- linuxPackages_lqx.rtl8723bs
-- linuxPackages_lqx.rtl88xxau-aircrack
-- linuxPackages_lqx.sch_cake
-- linuxPackages_lqx.tbs
-- linuxPackages_zen.akvcam
-- linuxPackages_zen.ax99100
-- linuxPackages_zen.can-isotp
-- linuxPackages_zen.intel-speed-select
-- linuxPackages_zen.ixgbevf
-- linuxPackages_zen.kvdo
-- linuxPackages_zen.mwprocapture
-- linuxPackages_zen.mxu11x0
-- linuxPackages_zen.ndiswrapper
-- linuxPackages_zen.nvidia_x11_legacy340
-- linuxPackages_zen.nvidiabl
-- linuxPackages_zen.openafs
-- linuxPackages_zen.openafs_1_8
-- linuxPackages_zen.phc-intel
-- linuxPackages_zen.r8125
-- linuxPackages_zen.r8168
-- linuxPackages_zen.rtl8188eus-aircrack
-- linuxPackages_zen.rtl8192eu
-- linuxPackages_zen.rtl8723bs
-- linuxPackages_zen.rtl88xxau-aircrack
-- linuxPackages_zen.sch_cake
-- linuxPackages_zen.tbs
+### Additional context
+n/a
 
-  10 packages failed to build:
+### Notify maintainers
 
-- linuxPackages_lqx.apfs (linuxKernel.packages.linux_lqx.apfs)
-- linuxPackages_lqx.evdi (linuxKernel.packages.linux_lqx.evdi)
-- linuxPackages_lqx.lttng-modules (linuxKernel.packages.linux_lqx.lttng-modules)
-- linuxPackages_lqx.rtl8723ds (linuxKernel.packages.linux_lqx.rtl8723ds)
-- linuxPackages_lqx.rtl8821ce (linuxKernel.packages.linux_lqx.rtl8821ce)
-- linuxPackages_zen.apfs (linuxKernel.packages.linux_zen.apfs)
-- linuxPackages_zen.evdi (linuxKernel.packages.linux_zen.evdi)
-- linuxPackages_zen.lttng-modules (linuxKernel.packages.linux_zen.lttng-modules)
-- linuxPackages_zen.rtl8723ds (linuxKernel.packages.linux_zen.rtl8723ds)
-- linuxPackages_zen.rtl8821ce (linuxKernel.packages.linux_zen.rtl8821ce)
+ - @7c6f434c (as maintainer)
+ - @lopsided98 (as the one who exposed the Python bindings)
 
-  158 packages built:
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.153, NixOS, 22.11 (Raccoon), 22.11.20221106.afe72b6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - nixpkgs: `/nix/store/jph5g9gb1ss2fdw095iafc0qcpw0fnqy-source`
+```
 
-- linuxPackages_lqx.kernel (linuxKernel.kernels.linux_lqx)
-- linuxPackages_zen.kernel (linuxKernel.kernels.linux_zen)
-- linuxPackages_lqx.acpi_call (linuxKernel.packages.linux_lqx.acpi_call)
-- linuxPackages_lqx.asus-ec-sensors (linuxKernel.packages.linux_lqx.asus-ec-sensors)
-- linuxPackages_lqx.asus-wmi-sensors (linuxKernel.packages.linux_lqx.asus-wmi-sensors)
-- linuxPackages_lqx.batman_adv (linuxKernel.packages.linux_lqx.batman_adv)
-- linuxPackages_lqx.bbswitch (linuxKernel.packages.linux_lqx.bbswitch)
-- linuxPackages_lqx.broadcom_sta (linuxKernel.packages.linux_lqx.broadcom_sta)
-- linuxPackages_lqx.chipsec (linuxKernel.packages.linux_lqx.chipsec)
-- linuxPackages_lqx.cpupower (linuxKernel.packages.linux_lqx.cpupower)
-- linuxPackages_lqx.cryptodev (linuxKernel.packages.linux_lqx.cryptodev)
-- linuxPackages_lqx.ddcci-driver (linuxKernel.packages.linux_lqx.ddcci-driver)
-- linuxPackages_lqx.dddvb (linuxKernel.packages.linux_lqx.dddvb)
-- linuxPackages_lqx.digimend (linuxKernel.packages.linux_lqx.digimend)
-- linuxPackages_lqx.dpdk (linuxKernel.packages.linux_lqx.dpdk)
-- linuxPackages_lqx.dpdk-kmods (linuxKernel.packages.linux_lqx.dpdk-kmods)
-- linuxPackages_lqx.ena (linuxKernel.packages.linux_lqx.ena)
-- linuxPackages_lqx.facetimehd (linuxKernel.packages.linux_lqx.facetimehd)
-- linuxPackages_lqx.fwts-efi-runtime (linuxKernel.packages.linux_lqx.fwts-efi-runtime)
-- linuxPackages_lqx.gcadapter-oc-kmod (linuxKernel.packages.linux_lqx.gcadapter-oc-kmod)
-- linuxPackages_lqx.hid-ite8291r3 (linuxKernel.packages.linux_lqx.hid-ite8291r3)
-- linuxPackages_lqx.hid-nintendo (linuxKernel.packages.linux_lqx.hid-nintendo)
-- linuxPackages_lqx.hyperv-daemons (linuxKernel.packages.linux_lqx.hyperv-daemons)
-- linuxPackages_lqx.isgx (linuxKernel.packages.linux_lqx.isgx)
-- linuxPackages_lqx.it87 (linuxKernel.packages.linux_lqx.it87)
-- linuxPackages_lqx.ithc (linuxKernel.packages.linux_lqx.ithc)
-- linuxPackages_lqx.jool (linuxKernel.packages.linux_lqx.jool)
-- linuxPackages_lqx.kvmfr (linuxKernel.packages.linux_lqx.kvmfr)
-- linuxPackages_lqx.liquidtux (linuxKernel.packages.linux_lqx.liquidtux)
-- linuxPackages_lqx.lkrg (linuxKernel.packages.linux_lqx.lkrg)
-- linuxPackages_lqx.mba6x_bl (linuxKernel.packages.linux_lqx.mba6x_bl)
-- linuxPackages_lqx.mbp2018-bridge-drv (linuxKernel.packages.linux_lqx.mbp2018-bridge-drv)
-- linuxPackages_lqx.netatop (linuxKernel.packages.linux_lqx.netatop)
-- linuxPackages_lqx.new-lg4ff (linuxKernel.packages.linux_lqx.new-lg4ff)
-- linuxPackages_lqx.nvidia_x11 (linuxKernel.packages.linux_lqx.nvidia_x11 ,linuxPackages_lqx.nvidia_x11_beta ,linuxPackages_lqx.nvidia_x11_production)
-- linuxPackages_lqx.nvidia_x11_beta_open (linuxKernel.packages.linux_lqx.nvidia_x11_beta_open ,linuxPackages_lqx.nvidia_x11_production_open ,linuxPackages_lqx.nvidia_x11_stable_open)
-- linuxPackages_lqx.nvidia_x11_legacy390 (linuxKernel.packages.linux_lqx.nvidia_x11_legacy390)
-- linuxPackages_lqx.nvidia_x11_legacy470 (linuxKernel.packages.linux_lqx.nvidia_x11_legacy470)
-- linuxPackages_lqx.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta)
-- linuxPackages_lqx.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta_open)
-- linuxPackages_lqx.openrazer (linuxKernel.packages.linux_lqx.openrazer)
-- linuxPackages_lqx.perf (linuxKernel.packages.linux_lqx.perf)
-- linuxPackages_lqx.ply (linuxKernel.packages.linux_lqx.ply)
-- linuxPackages_lqx.prl-tools (linuxKernel.packages.linux_lqx.prl-tools)
-- linuxPackages_lqx.qc71_laptop (linuxKernel.packages.linux_lqx.qc71_laptop)
-- linuxPackages_lqx.rr-zen_workaround (linuxKernel.packages.linux_lqx.rr-zen_workaround)
-- linuxPackages_lqx.rtl8189es (linuxKernel.packages.linux_lqx.rtl8189es)
-- linuxPackages_lqx.rtl8189fs (linuxKernel.packages.linux_lqx.rtl8189fs)
-- linuxPackages_lqx.rtl8812au (linuxKernel.packages.linux_lqx.rtl8812au)
-- linuxPackages_lqx.rtl8814au (linuxKernel.packages.linux_lqx.rtl8814au)
-- linuxPackages_lqx.rtl8821au (linuxKernel.packages.linux_lqx.rtl8821au)
-- linuxPackages_lqx.rtl8821cu (linuxKernel.packages.linux_lqx.rtl8821cu)
-- linuxPackages_lqx.rtl88x2bu (linuxKernel.packages.linux_lqx.rtl88x2bu)
-- linuxPackages_lqx.rtw88 (linuxPackages_lqx.rtlwifi_new)
-- linuxPackages_lqx.sysdig (linuxKernel.packages.linux_lqx.sysdig)
-- linuxPackages_lqx.system76 (linuxKernel.packages.linux_lqx.system76)
-- linuxPackages_lqx.system76-acpi (linuxKernel.packages.linux_lqx.system76-acpi)
-- linuxPackages_lqx.system76-io (linuxKernel.packages.linux_lqx.system76-io)
-- linuxPackages_lqx.systemtap (linuxKernel.packages.linux_lqx.systemtap)
-- linuxPackages_lqx.tmon (linuxKernel.packages.linux_lqx.tmon)
-- linuxPackages_lqx.tp_smapi (linuxKernel.packages.linux_lqx.tp_smapi)
-- linuxPackages_lqx.turbostat (linuxKernel.packages.linux_lqx.turbostat)
-- linuxPackages_lqx.tuxedo-keyboard (linuxKernel.packages.linux_lqx.tuxedo-keyboard)
-- linuxPackages_lqx.usbip (linuxKernel.packages.linux_lqx.usbip)
-- linuxPackages_lqx.v4l2loopback (linuxKernel.packages.linux_lqx.v4l2loopback)
-- linuxPackages_lqx.v86d (linuxKernel.packages.linux_lqx.v86d)
-- linuxPackages_lqx.veikk-linux-driver (linuxKernel.packages.linux_lqx.veikk-linux-driver)
-- linuxPackages_lqx.vendor-reset (linuxKernel.packages.linux_lqx.vendor-reset)
-- linuxPackages_lqx.vhba (linuxKernel.packages.linux_lqx.vhba)
-- linuxPackages_lqx.virtio_vmmci (linuxKernel.packages.linux_lqx.virtio_vmmci)
-- linuxPackages_lqx.virtualbox (linuxKernel.packages.linux_lqx.virtualbox)
-- linuxPackages_lqx.virtualboxGuestAdditions (linuxKernel.packages.linux_lqx.virtualboxGuestAdditions)
-- linuxPackages_lqx.vmm_clock (linuxKernel.packages.linux_lqx.vmm_clock)
-- linuxPackages_lqx.vmware (linuxKernel.packages.linux_lqx.vmware)
-- linuxPackages_lqx.x86_energy_perf_policy (linuxKernel.packages.linux_lqx.x86_energy_perf_policy)
-- linuxPackages_lqx.xone (linuxKernel.packages.linux_lqx.xone)
-- linuxPackages_lqx.xpadneo (linuxKernel.packages.linux_lqx.xpadneo)
-- linuxPackages_lqx.zenpower (linuxKernel.packages.linux_lqx.zenpower)
-- linuxPackages_lqx.zfs (linuxKernel.packages.linux_lqx.zfs ,linuxPackages_lqx.zfsStable)
-- linuxPackages_lqx.zfsUnstable (linuxKernel.packages.linux_lqx.zfsUnstable)
-- linuxPackages_zen.acpi_call (linuxKernel.packages.linux_zen.acpi_call)
-- linuxPackages_zen.asus-ec-sensors (linuxKernel.packages.linux_zen.asus-ec-sensors)
-- linuxPackages_zen.asus-wmi-sensors (linuxKernel.packages.linux_zen.asus-wmi-sensors)
-- linuxPackages_zen.batman_adv (linuxKernel.packages.linux_zen.batman_adv)
-- linuxPackages_zen.bbswitch (linuxKernel.packages.linux_zen.bbswitch)
-- linuxPackages_zen.broadcom_sta (linuxKernel.packages.linux_zen.broadcom_sta)
-- linuxPackages_zen.chipsec (linuxKernel.packages.linux_zen.chipsec)
-- linuxPackages_zen.cpupower (linuxKernel.packages.linux_zen.cpupower)
-- linuxPackages_zen.cryptodev (linuxKernel.packages.linux_zen.cryptodev)
-- linuxPackages_zen.ddcci-driver (linuxKernel.packages.linux_zen.ddcci-driver)
-- linuxPackages_zen.dddvb (linuxKernel.packages.linux_zen.dddvb)
-- linuxPackages_zen.digimend (linuxKernel.packages.linux_zen.digimend)
-- linuxPackages_zen.dpdk (linuxKernel.packages.linux_zen.dpdk)
-- linuxPackages_zen.dpdk-kmods (linuxKernel.packages.linux_zen.dpdk-kmods)
-- linuxPackages_zen.ena (linuxKernel.packages.linux_zen.ena)
-- linuxPackages_zen.facetimehd (linuxKernel.packages.linux_zen.facetimehd)
-- linuxPackages_zen.fwts-efi-runtime (linuxKernel.packages.linux_zen.fwts-efi-runtime)
-- linuxPackages_zen.gcadapter-oc-kmod (linuxKernel.packages.linux_zen.gcadapter-oc-kmod)
-- linuxPackages_zen.hid-ite8291r3 (linuxKernel.packages.linux_zen.hid-ite8291r3)
-- linuxPackages_zen.hid-nintendo (linuxKernel.packages.linux_zen.hid-nintendo)
-- linuxPackages_zen.hyperv-daemons (linuxKernel.packages.linux_zen.hyperv-daemons)
-- linuxPackages_zen.isgx (linuxKernel.packages.linux_zen.isgx)
-- linuxPackages_zen.it87 (linuxKernel.packages.linux_zen.it87)
-- linuxPackages_zen.ithc (linuxKernel.packages.linux_zen.ithc)
-- linuxPackages_zen.jool (linuxKernel.packages.linux_zen.jool)
-- linuxPackages_zen.kvmfr (linuxKernel.packages.linux_zen.kvmfr)
-- linuxPackages_zen.liquidtux (linuxKernel.packages.linux_zen.liquidtux)
-- linuxPackages_zen.lkrg (linuxKernel.packages.linux_zen.lkrg)
-- linuxPackages_zen.mba6x_bl (linuxKernel.packages.linux_zen.mba6x_bl)
-- linuxPackages_zen.mbp2018-bridge-drv (linuxKernel.packages.linux_zen.mbp2018-bridge-drv)
-- linuxPackages_zen.netatop (linuxKernel.packages.linux_zen.netatop)
-- linuxPackages_zen.new-lg4ff (linuxKernel.packages.linux_zen.new-lg4ff)
-- linuxPackages_zen.nvidia_x11 (linuxKernel.packages.linux_zen.nvidia_x11 ,linuxPackages_zen.nvidia_x11_beta ,linuxPackages_zen.nvidia_x11_production)
-- linuxPackages_zen.nvidia_x11_beta_open (linuxKernel.packages.linux_zen.nvidia_x11_beta_open ,linuxPackages_zen.nvidia_x11_production_open ,linuxPackages_zen.nvidia_x11_stable_open)
-- linuxPackages_zen.nvidia_x11_legacy390 (linuxKernel.packages.linux_zen.nvidia_x11_legacy390)
-- linuxPackages_zen.nvidia_x11_legacy470 (linuxKernel.packages.linux_zen.nvidia_x11_legacy470)
-- linuxPackages_zen.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta)
-- linuxPackages_zen.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open)
-- linuxPackages_zen.openrazer (linuxKernel.packages.linux_zen.openrazer)
-- linuxPackages_zen.perf (linuxKernel.packages.linux_zen.perf)
-- linuxPackages_zen.ply (linuxKernel.packages.linux_zen.ply)
-- linuxPackages_zen.prl-tools (linuxKernel.packages.linux_zen.prl-tools)
-- linuxPackages_zen.qc71_laptop (linuxKernel.packages.linux_zen.qc71_laptop)
-- linuxPackages_zen.rr-zen_workaround (linuxKernel.packages.linux_zen.rr-zen_workaround)
-- linuxPackages_zen.rtl8189es (linuxKernel.packages.linux_zen.rtl8189es)
-- linuxPackages_zen.rtl8189fs (linuxKernel.packages.linux_zen.rtl8189fs)
-- linuxPackages_zen.rtl8812au (linuxKernel.packages.linux_zen.rtl8812au)
-- linuxPackages_zen.rtl8814au (linuxKernel.packages.linux_zen.rtl8814au)
-- linuxPackages_zen.rtl8821au (linuxKernel.packages.linux_zen.rtl8821au)
-- linuxPackages_zen.rtl8821cu (linuxKernel.packages.linux_zen.rtl8821cu)
-- linuxPackages_zen.rtl88x2bu (linuxKernel.packages.linux_zen.rtl88x2bu)
-- linuxPackages_zen.rtw88 (linuxPackages_zen.rtlwifi_new)
-- linuxPackages_zen.sysdig (linuxKernel.packages.linux_zen.sysdig)
-- linuxPackages_zen.system76 (linuxKernel.packages.linux_zen.system76)
-- linuxPackages_zen.system76-acpi (linuxKernel.packages.linux_zen.system76-acpi)
-- linuxPackages_zen.system76-io (linuxKernel.packages.linux_zen.system76-io)
-- linuxPackages_zen.systemtap (linuxKernel.packages.linux_zen.systemtap)
-- linuxPackages_zen.tmon (linuxKernel.packages.linux_zen.tmon)
-- linuxPackages_zen.tp_smapi (linuxKernel.packages.linux_zen.tp_smapi)
-- linuxPackages_zen.turbostat (linuxKernel.packages.linux_zen.turbostat)
-- linuxPackages_zen.tuxedo-keyboard (linuxKernel.packages.linux_zen.tuxedo-keyboard)
-- linuxPackages_zen.usbip (linuxKernel.packages.linux_zen.usbip)
-- linuxPackages_zen.v4l2loopback (linuxKernel.packages.linux_zen.v4l2loopback)
-- linuxPackages_zen.v86d (linuxKernel.packages.linux_zen.v86d)
-- linuxPackages_zen.veikk-linux-driver (linuxKernel.packages.linux_zen.veikk-linux-driver)
-- linuxPackages_zen.vendor-reset (linuxKernel.packages.linux_zen.vendor-reset)
-- linuxPackages_zen.vhba (linuxKernel.packages.linux_zen.vhba)
-- linuxPackages_zen.virtio_vmmci (linuxKernel.packages.linux_zen.virtio_vmmci)
-- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
-- linuxPackages_zen.virtualboxGuestAdditions (linuxKernel.packages.linux_zen.virtualboxGuestAdditions)
-- linuxPackages_zen.vmm_clock (linuxKernel.packages.linux_zen.vmm_clock)
-- linuxPackages_zen.vmware (linuxKernel.packages.linux_zen.vmware)
-- linuxPackages_zen.x86_energy_perf_policy (linuxKernel.packages.linux_zen.x86_energy_perf_policy)
-- linuxPackages_zen.xone (linuxKernel.packages.linux_zen.xone)
-- linuxPackages_zen.xpadneo (linuxKernel.packages.linux_zen.xpadneo)
-- linuxPackages_zen.zenpower (linuxKernel.packages.linux_zen.zenpower)
-- linuxPackages_zen.zfs (linuxKernel.packages.linux_zen.zfs ,linuxPackages_zen.zfsStable)
-- linuxPackages_zen.zfsUnstable (linuxKernel.packages.linux_zen.zfsUnstable)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/204672
