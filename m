@@ -1,63 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Quodlibet cannot play WMA files
-Date: Mon, 05 Dec 2022 22:24:17 +0000
-Message-ID: <204695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilium-{desktop,server}: 0.56.2 -> 0.57.3
+Date: Mon, 05 Dec 2022 22:26:16 +0000
+Message-ID: <204680.c1338265861@nixpkgs.nixlore.dev>
+In-Reply-To: <204680@nixpkgs.nixlore.dev>
+References: <204680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204695
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204680#issuecomment-1338265861
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I have added a fix for #76567, that supersedes  #159673
 
-When trying to play WMA files, quodlibet throws an exception and shows a popup saying it can't play the file.
+This is based on a check added in https://github.com/zadam/trilium/commit/c11cf41f305018af76c4deea1c8695cdc4cc6610 avoiding having to unpack, patch and repack the electron asar archive.
 
-```
-E: 16.317: formats._misc.MusicFile: wave.py:268:_read_fmt_chunk: quodlibet.formats._misc.MutagenBug: unknown format: 2
-```
-
-### Steps to reproduce
-
-1. Install `quodlibet-full`
-2. Try to play a `.wma` file
-
-## Additional information
-
-Rythmbox had the same problem and it was solved by installing certain `gstreamer` plugins: https://github.com/NixOS/nixpkgs/pull/130118/files
-
--    gst_all_1.gst-plugins-good
--    gst_all_1.gst-plugins-bad
--    gst_all_1.gst-plugins-ugly
--    gst_all_1.gst-libav
-
-I have an override that fixes this
-
-```nix
-my-quodlibet = pkgs.quodlibet.overrideAttrs (finalAttrs: previousAttrs: {
-  buildInputs = previousAttrs.buildInputs ++ [
-      pkgs.gst_all_1.gst-libav
-  ];
-});
-```
-
-So specifically libav is missing.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.79, NixOS, 22.05 (Quokka), 22.05.4274.cf63ade6f74`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/204695
+As it's just a single `rm` in a postPatch hook I think it makes sense to review it in this PR together with the update, otherwise feel feel free to tell me if it should be split.
