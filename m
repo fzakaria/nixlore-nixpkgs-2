@@ -1,99 +1,39 @@
-From: "Greg Pfeil" <greg@technomadic.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkshell: refactor Bash snippet
-Date: Mon, 05 Dec 2022 08:47:35 +0000
-Message-ID: <204606.patch.6e7b1f76638f@nixpkgs.nixlore.dev>
-In-Reply-To: <204606@nixpkgs.nixlore.dev>
-References: <204606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.ttp-templates: 0.3.1 -> 0.3.2
+Date: Mon, 05 Dec 2022 08:48:51 +0000
+Message-ID: <204607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204606/commits/6e7b1f76638feb2e815d86b071941d974a2d740f
-X-GitHub-Login: sellout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204607
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve been using https://github.com/Fuuzetsu/shellcheck-nix-attributes on most of
-my derivations, and attaching it to one derived from `mkShell` resulted in
+###### Description of changes
 
-```
-shellcheck_buildPhase
+###### Things done
 
-In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 1:
-echo "------------------------------------------------------------" >>$out
-^-- SC2129 (style): Consider using { cmd1; cmd2; } >> file instead of individual redirects.
-                                                                      ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Did you mean:
-echo "------------------------------------------------------------" >>"$out"
-
-In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 2:
-echo " WARNING: the existence of this path is not guaranteed." >>$out
-                                                                 ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
-
-Did you mean:
-echo " WARNING: the existence of this path is not guaranteed." >>"$out"
-
-In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 3:
-echo " It is an internal implementation detail for pkgs.mkShell."   >>$out
-                                                                      ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
-
-Did you mean:
-echo " It is an internal implementation detail for pkgs.mkShell."   >>"$out"
-
-In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 4:
-echo "------------------------------------------------------------" >>$out
-                                                                      ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
-
-Did you mean:
-echo "------------------------------------------------------------" >>"$out"
-
-In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 5:
-echo >> $out
-        ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
-
-Did you mean:
-echo >> "$out"
-
-In /nix/store/8774inwznc87dwhac90winc9b5k6gmkb-nix-shell_shellcheck_buildPhase line 7:
-export >> $out
-          ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
-
-Did you mean:
-export >> "$out"
-
-For more information:
-  https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...
-  https://www.shellcheck.net/wiki/SC2129 -- Consider using { cmd1; cmd2; } >>...
-```
-——— https://garnix.io/build/qgxbameB
-
-This addresses the shellcheck complaints.
 ---
- pkgs/build-support/mkshell/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/build-support/mkshell/default.nix b/pkgs/build-support/mkshell/default.nix
-index e7552f434848..39b02a47141a 100644
---- a/pkgs/build-support/mkshell/default.nix
-+++ b/pkgs/build-support/mkshell/default.nix
-@@ -44,12 +44,13 @@ stdenv.mkDerivation ({
-   phases = [ "buildPhase" ];
- 
-   buildPhase = ''
--    echo "------------------------------------------------------------" >>$out
--    echo " WARNING: the existence of this path is not guaranteed." >>$out
--    echo " It is an internal implementation detail for pkgs.mkShell."   >>$out
--    echo "------------------------------------------------------------" >>$out
--    echo >> $out
--    # Record all build inputs as runtime dependencies
--    export >> $out
-+    { echo "------------------------------------------------------------";
-+      echo " WARNING: the existence of this path is not guaranteed.";
-+      echo " It is an internal implementation detail for pkgs.mkShell.";
-+      echo "------------------------------------------------------------";
-+      echo;
-+      # Record all build inputs as runtime dependencies
-+      export;
-+    } >> "$out"
-   '';
- } // rest)
+GitHub: https://github.com/NixOS/nixpkgs/pull/204607
+base-commit: 5b9b93b9be4234aaf9cd53e3247a927225095514
