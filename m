@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.aiogithubapi: 22.10.1 -> 22.12.2
-Date: Mon, 05 Dec 2022 23:21:06 +0000
-Message-ID: <204710.patch.0d36b2ab7c22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.aiogithubapi: add changelog to meta
+Date: Mon, 05 Dec 2022 23:21:07 +0000
+Message-ID: <204710.patch.2a9daf7668b1@nixpkgs.nixlore.dev>
 In-Reply-To: <204710@nixpkgs.nixlore.dev>
 References: <204710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204710/commits/0d36b2ab7c22c58a0b1d3d5ebde9663bbb43aa7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204710/commits/2a9daf7668b12876bc493485b1d4b7f8e7cf7158
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiogithubapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiogithubapi/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/aiogithubapi/default.nix b/pkgs/development/python-modules/aiogithubapi/default.nix
-index 051913ccce56..dccef34cacf1 100644
+index dccef34cacf1..283fd87c55fb 100644
 --- a/pkgs/development/python-modules/aiogithubapi/default.nix
 +++ b/pkgs/development/python-modules/aiogithubapi/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiogithubapi";
--  version = "22.10.1";
-+  version = "22.12.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ludeeus";
-     repo = pname;
--    rev = version;
--    hash = "sha256-ceBuqaMqqL6qwN52765MG4sLt+08hx2G9rUVNC7x6ik=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-j7ikJS6lcqr7K4fU/EL43lFlWtGvPT4V9JC2Iqhi0ec=";
+@@ -60,6 +60,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python client for the GitHub API";
+     homepage = "https://github.com/ludeeus/aiogithubapi";
++    changelog = "https://github.com/ludeeus/aiogithubapi/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
    };
- 
-   postPatch = ''
