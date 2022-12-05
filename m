@@ -1,33 +1,19 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/bazarr: remove unneeded timezone workaround
-Date: Mon, 05 Dec 2022 13:04:37 +0000
-Message-ID: <204634.patch.1f7f68b6fb39@nixpkgs.nixlore.dev>
-In-Reply-To: <204634@nixpkgs.nixlore.dev>
-References: <204634@nixpkgs.nixlore.dev>
+Subject: Re: tailscale: services.tailscale.loginServer && services.tailscale.preAuthKey && systemd.services.tailscale-autoconnect
+Date: Mon, 05 Dec 2022 13:15:48 +0000
+Message-ID: <204622.c1337320859@nixpkgs.nixlore.dev>
+In-Reply-To: <204622@nixpkgs.nixlore.dev>
+References: <204622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204634/commits/1f7f68b6fb39f94600630aff7e69262a37a1ad92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204622#issuecomment-1337320859
+X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue was fixed in bazarr-1.1.3.
----
- nixos/tests/bazarr.nix | 3 ---
- 1 file changed, 3 deletions(-)
+@Xe might also be interested in this (author of https://tailscale.com/blog/nixos-minecraft/, which is where I copied my first iteration of this).
 
-diff --git a/nixos/tests/bazarr.nix b/nixos/tests/bazarr.nix
-index 13b27bb530c0..2e49c958dd00 100644
---- a/nixos/tests/bazarr.nix
-+++ b/nixos/tests/bazarr.nix
-@@ -17,9 +17,6 @@ in
-         listenPort = port;
-       };
-       nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["unrar"];
--      # Workaround for https://github.com/morpheus65535/bazarr/issues/1983
--      # ("Crash when running without timezone info").
--      time.timeZone = "UTC";
-     };
- 
-   testScript = ''
+I think the extra flags option is needed, at least for me to find this useful ([my version](https://github.com/kradalby/dotfiles/blob/master/common/funcs/tailscale.nix#L56-L84)).
+
+Maybe changing the `sleep 2` to something that runs a loop on `$status = "Running"` with a timeout instead to make it a bit more robust/not depend on timing?
