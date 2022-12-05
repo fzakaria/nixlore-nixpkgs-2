@@ -1,43 +1,47 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "Solene Rapenne" <solene@perso.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] make openFirewall options to false for NixOS services
-Date: Mon, 05 Dec 2022 09:55:25 +0000
-Message-ID: <204618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/snapserver: openFirewall default to false
+Date: Mon, 05 Dec 2022 09:55:26 +0000
+Message-ID: <204618.patch.535c434fa831@nixpkgs.nixlore.dev>
+In-Reply-To: <204618@nixpkgs.nixlore.dev>
+References: <204618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204618/commits/535c434fa831cb5f6bc9018e4477589d8d5eea47
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-openFirewall should be set to false all the time, except for openssh, this avoids surprises to users who may not want to expose an enabled service without explicit consent.
-
-Pardon me for my rebase mistake in the previous PR involving 450 commits :pray:
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204618
-base-commit: 543070eafe8d5e86ebaa3095fd1e568db09b9b73
+ nixos/modules/services/audio/snapserver.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
+index fdc1f605bb32..2af42eeb3705 100644
+--- a/nixos/modules/services/audio/snapserver.nix
++++ b/nixos/modules/services/audio/snapserver.nix
+@@ -101,9 +101,7 @@ in {
+ 
+       openFirewall = mkOption {
+         type = types.bool;
+-        # Make the behavior consistent with other services. Set the default to
+-        # false and remove the accompanying warning after NixOS 22.05 is released.
+-        default = true;
++        default = false;
+         description = lib.mdDoc ''
+           Whether to automatically open the specified ports in the firewall.
+         '';
+@@ -279,12 +277,7 @@ in {
+       # https://github.com/badaix/snapcast/blob/98ac8b2fb7305084376607b59173ce4097c620d8/server/streamreader/stream_manager.cpp#L85
+       filter (w: w != "") (mapAttrsToList (k: v: if v.type == "spotify" then ''
+         services.snapserver.streams.${k}.type = "spotify" is deprecated, use services.snapserver.streams.${k}.type = "librespot" instead.
+-      '' else "") cfg.streams)
+-      # Remove this warning after NixOS 22.05 is released.
+-      ++ optional (options.services.snapserver.openFirewall.highestPrio >= (mkOptionDefault null).priority) ''
+-        services.snapserver.openFirewall will no longer default to true starting with NixOS 22.11.
+-        Enable it explicitly if you need to control Snapserver remotely.
+-      '';
++      '' else "") cfg.streams);
+ 
+     systemd.services.snapserver = {
+       after = [ "network.target" ];
