@@ -1,15 +1,17 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "Lillecarl" <Lillecarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow rpfilter spoofing on the trusted interfaces
-Date: Mon, 05 Dec 2022 17:56:52 +0000
-Message-ID: <203906.c1337858702@nixpkgs.nixlore.dev>
-In-Reply-To: <203906@nixpkgs.nixlore.dev>
-References: <203906@nixpkgs.nixlore.dev>
+Subject: Re: rocm-opencl-runtime: "Output limit exceeded" on Hydra
+Date: Mon, 05 Dec 2022 18:05:21 +0000
+Message-ID: <203949.c1337873157@nixpkgs.nixlore.dev>
+In-Reply-To: <203949@nixpkgs.nixlore.dev>
+References: <203949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203906#issuecomment-1337858702
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203949#issuecomment-1337873157
+X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh ffs, I'm sorry everyone. I fat-fingered `commit --amend` to remove the trailing spaces and then pushed it without realizing what I'd done.
+I'm building rocm-llvm-5.3.3 locally on my laptop right now, been thermal throttling for some good 30 minutes by now 😆 
+
+https://github.com/NixOS/nixpkgs/issues/159612 They're discussing raising hydra limits and making the Gnome ISO smaller here too. I see @vcunat is part of that conversation too.
