@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mailman: remove trailing slash from `/static` location
-Date: Mon, 05 Dec 2022 15:55:03 +0000
-Message-ID: <204269.c1337613353@nixpkgs.nixlore.dev>
-In-Reply-To: <204269@nixpkgs.nixlore.dev>
-References: <204269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-scarlett-gui: init at unstable-2022-08-11
+Date: Mon, 05 Dec 2022 16:16:12 +0000
+Message-ID: <204164.r1204848754@nixpkgs.nixlore.dev>
+In-Reply-To: <204164@nixpkgs.nixlore.dev>
+References: <204164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204269#issuecomment-1337613353
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204164#pullrequestreview-1204848754
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #204650 for `release-22.11`.
+Approved.
+
+Reviewed-by: muscaln <muscaln@users.noreply.github.com>
