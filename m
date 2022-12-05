@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyhamcrest: 2.0.3 -> 2.0.4
-Date: Mon, 05 Dec 2022 18:01:25 +0000
-Message-ID: <193652.merged.1670263285@nixpkgs.nixlore.dev>
-In-Reply-To: <193652@nixpkgs.nixlore.dev>
-References: <193652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.lifelines: init at 0.27.4
+Date: Mon, 05 Dec 2022 18:55:16 +0000
+Message-ID: <193990.c1337965655@nixpkgs.nixlore.dev>
+In-Reply-To: <193990@nixpkgs.nixlore.dev>
+References: <193990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193652
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193990#issuecomment-1337965655
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c96b7c69740951659c231b6bc358e12bc49b01da.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/713
