@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/mastodon: fix init db on remote postgresql
-Date: Mon, 05 Dec 2022 20:44:16 +0000
-Message-ID: <117126.rc1040077389@nixpkgs.nixlore.dev>
+Date: Mon, 05 Dec 2022 20:50:02 +0000
+Message-ID: <117126.rc1040082011@nixpkgs.nixlore.dev>
 In-Reply-To: <117126.rc1029693144@nixpkgs.nixlore.dev>
 References: <117126@nixpkgs.nixlore.dev> <117126.rc1029693144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#discussion_r1040077389
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#discussion_r1040082011
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      {
 > +        assertion = !databaseActuallyCreateLocally -> (cfg.database.passwordFile != null);
 
-Yeah it's a bit more complicated to configure, On my services I do it via `services.postgresql.authentication`. Also the PostgreSQL instance doesn't necessarily run NixOS at all. I still think that this assertion assumes too much.
+Delete these lines?
