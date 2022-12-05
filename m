@@ -1,55 +1,45 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "whiteley" <whiteley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: btrfsutil Python module can't be imported
-Date: Mon, 05 Dec 2022 19:40:40 +0000
-Message-ID: <204672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add linux-rt-5.15
+Date: Mon, 05 Dec 2022 19:43:16 +0000
+Message-ID: <204673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204672
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204673
+X-GitHub-Login: whiteley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`btrfsutil` Python module, corresponding to the `btrfs-progs` package and exposing its functionality in Python programs, fails to import, despite being included in `sys.path`.
+5.15 is the current stable rt kernel[^1]. I've defined it but I didn't change `stable` or `latest` since I assumed we'd want a testing period. I didn't see a pre-existing `next` or `testing` type label to use.
 
-### Steps To Reproduce
-```console
-$ export NIX_PATH=nixpkgs=$(nix flake metadata --json github:nixos/nixpkgs/nixos-unstable | jq -r .path)
-$ nix-shell -p 'python3.withPackages (p: [p.btrfsutil])'
-this derivation will be built:
-  /nix/store/s4xrahq53rgw7mf85r0gq7qjnq3flnwl-python3-3.10.8-env.drv
-building '/nix/store/s4xrahq53rgw7mf85r0gq7qjnq3flnwl-python3-3.10.8-env.drv'...
-created 257 symlinks in user environment
-[nix-shell:~]$ python3 -c "import sys; print('PYTHONPATH:', sys.path); import os; print ('Packages installed via nix-shell:', os.listdir(sys.path[-1])); import btrfsutil; print(btrfsutil)"
-PYTHONPATH: ['', '/nix/store/zdba9frlxj2ba8ca095win3nphsiiqhb-python3-3.10.8/lib/python310.zip', '/nix/store/zdba9frlxj2ba8ca095win3nphsiiqhb-python3-3.10.8/lib/python3.10', '/nix/store/zdba9frlxj2ba8ca095win3nphsiiqhb-python3-3.10.8/lib/python3.10/lib-dynload', '/nix/store/zdba9frlxj2ba8ca095win3nphsiiqhb-python3-3.10.8/lib/python3.10/site-packages', '/nix/store/9fa8msi2328aax20a5g0s9ny2b395gza-python3-3.10.8-env/lib/python3.10/site-packages']
-Packages installed via nix-shell: ['README.txt', '__pycache__', '_sysconfigdata__linux_x86_64-linux-gnu.py', 'btrfsutil-6.0.2-py3.10-linux-x86_64.egg', 'sitecustomize.py']
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-ModuleNotFoundError: No module named 'btrfsutil'
-```
-### Expected behavior
-`btrfsutil` module is imported successfully.
+[^1]: https://wiki.linuxfoundation.org/realtime/start
 
-### Additional context
-n/a
+###### Description of changes
 
-### Notify maintainers
+Ran `./update-rt.sh ./linux-rt-5.15.nix` and then updated `top-level` references.
 
- - @7c6f434c (as maintainer)
- - @lopsided98 (as the one who exposed the Python bindings)
+###### Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.153, NixOS, 22.11 (Raccoon), 22.11.20221106.afe72b6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - nixpkgs: `/nix/store/jph5g9gb1ss2fdw095iafc0qcpw0fnqy-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/204672
+GitHub: https://github.com/NixOS/nixpkgs/pull/204673
+base-commit: a5f661b80e4c163510a5013b585a040a5c7ef55e
