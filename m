@@ -1,15 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] gallery-dl: 1.24.0 -> 1.24.1
-Date: Mon, 05 Dec 2022 00:33:16 +0000
-Message-ID: <204557.merged.1670200396@nixpkgs.nixlore.dev>
-In-Reply-To: <204557@nixpkgs.nixlore.dev>
-References: <204557@nixpkgs.nixlore.dev>
+Subject: resilio config file generation fails when there are no secrets configured
+Date: Mon, 05 Dec 2022 00:35:18 +0000
+Message-ID: <204559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204557
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204559
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 40ce1516fe25c660afe763c03df648a14348c32f.
+### Describe the bug
+
+#125803 introduced storing secrets outside of the nix store, but does not handle the case where the webui manages all of the secrets, and `shadeFolders` is an empty list.
+```nix
+  createConfig = pkgs.writeShellScriptBin "create-resilio-config" ''                                                                                
+    ${pkgs.jq}/bin/jq \                                                  
+      '.shared_folders |= map(.secret = $ARGS.named[.dir])' \                                                                                       
+      ${                                                                                                                                            
+        lib.concatMapStringsSep " \\\n  "                                                                                                           
+        (entry: ''--arg '${entry.dir}' "$(cat '${entry.secretFile}')"'')                                                                            
+        sharedFoldersSecretFiles                                                                                                                    
+      } \                                                                                                                                           
+      <${configFile} \                                                   
+      >${runConfigPath}                                                  
+  '';                     
+```
+this will run `jq` with a null argument.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/204559
