@@ -1,17 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: disable systemd-oomd when enableUnifiedCgroupHierarchy is false
-Date: Mon, 05 Dec 2022 22:42:07 +0000
-Message-ID: <203596.c1338279418@nixpkgs.nixlore.dev>
-In-Reply-To: <203596@nixpkgs.nixlore.dev>
-References: <203596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: 0.0.6.2 -> 0.0.8
+Date: Tue, 06 Dec 2022 07:50:06 +0000
+Message-ID: <203979.rc1040608088@nixpkgs.nixlore.dev>
+In-Reply-To: <203979.rc1040093564@nixpkgs.nixlore.dev>
+References: <203979@nixpkgs.nixlore.dev> <203979.rc1040093564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203596#issuecomment-1338279418
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203979#discussion_r1040608088
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj: I see your point. I think I opted for this solution because it keeps user config more stable. (No need to have conditional on nixpkgs version.) But I wouldn't object to an assert.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -186,7 +186,7 @@ with pkgs;
+>    } ../build-support/setup-hooks/auto-patchelf.sh;
+>  
+>    appflowy = callPackage ../applications/office/appflowy {
+> -    openssl = openssl_1_1;
+> +    openssl = openssl_3;
 
-Related: I think the fact that `virtualisation.lxd` disables cgroupsv2 is also unexpected, we might want to revisit that (ref 30ccbe8eec38870db7fc6d1e7c173e92fb835c96, cc @Patryk27).
+For sure :sweat_smile:
