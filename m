@@ -1,17 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hugo: 0.107.0 -> 0.108.0
-Date: Tue, 06 Dec 2022 17:00:26 +0000
-Message-ID: <204792.r1206977972@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 17:00:27 +0000
+Message-ID: <204792.merged.1670346027@nixpkgs.nixlore.dev>
 In-Reply-To: <204792@nixpkgs.nixlore.dev>
 References: <204792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204792#pullrequestreview-1206977972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204792
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Merged into master as 751d1a5a5121b0ea94a470138a7991e58fbaebae.
