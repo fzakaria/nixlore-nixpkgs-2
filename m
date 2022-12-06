@@ -1,20 +1,48 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] matrix-synapse: 1.72.0 -> 1.73.0
-Date: Tue, 06 Dec 2022 17:19:59 +0000
-Message-ID: <204827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 1.72.0 -> 1.73.0
+Date: Tue, 06 Dec 2022 17:20:00 +0000
+Message-ID: <204827.patch.edbb1c4a673b@nixpkgs.nixlore.dev>
+In-Reply-To: <204827@nixpkgs.nixlore.dev>
+References: <204827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204827/commits/edbb1c4a673b0a09ea556f3ec39d1002bd714eb5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #204817.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+Signed-off-by: Sumner Evans <me@sumnerevans.com>
+(cherry picked from commit 33b48c1b650b21e7a8d7adefd31c395cea85e4d6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204827
-base-commit: 7e72265b08d4c60f414a0f3ab162e24648e84342
+ pkgs/servers/matrix-synapse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 27c2fe3069b8..b7a7c85bfc2f 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -11,20 +11,20 @@ in
+ with python3.pkgs;
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.72.0";
++  version = "1.73.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-LkzUrEXC+jonkEpAGIEDQhAKisrKNQB8/elchN/4YMU=";
++    hash = "sha256-Er5a+0Qyvm5V1ObWjDQ8fs+r/XB+4aRItJMqaz1VSqk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-AuQURcVaIoOYG9jh6QhPpXB0akASVWMYe4fA/376cwo=";
++    hash = "sha256-yU72e8OBnUtNdUI/crX7v2KRYHHHOY4Ga9CI3PJwais=";
+   };
+ 
+   postPatch = ''
