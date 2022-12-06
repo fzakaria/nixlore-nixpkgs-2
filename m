@@ -1,39 +1,45 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mu: 1.8.11 -> 1.8.13
-Date: Tue, 06 Dec 2022 08:47:35 +0000
-Message-ID: <204750.patch.59a1345b42da@nixpkgs.nixlore.dev>
-In-Reply-To: <204750@nixpkgs.nixlore.dev>
-References: <204750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qtwayland: drop unused xlibsWrapper
+Date: Tue, 06 Dec 2022 08:47:45 +0000
+Message-ID: <204689.c1338977932@nixpkgs.nixlore.dev>
+In-Reply-To: <204689@nixpkgs.nixlore.dev>
+References: <204689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204750/commits/59a1345b42dac8d93d3ec3b2d038e2be04fac66e
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204689#issuecomment-1338977932
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/djcb/mu/releases/tag/v1.8.13
----
- pkgs/tools/networking/mu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 204689` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
-index 0544b6d1ec11..8c09f1e430f6 100644
---- a/pkgs/tools/networking/mu/default.nix
-+++ b/pkgs/tools/networking/mu/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mu";
--  version = "1.8.11";
-+  version = "1.8.13";
- 
-   src = fetchFromGitHub {
-     owner = "djcb";
-     repo = "mu";
-     rev = "v${version}";
--    hash = "sha256-IEfwAAUqEGtN4vww0pfW7iuIY/U3eqzC+MJsqtossCw=";
-+    hash = "sha256-uXrJOBF3X8UF1ktTfAoYgzc0QBLvyzzGQVJVfs8tjng=";
-   };
- 
-   postPatch = ''
+  1 package marked as broken and skipped:
+
+- obs-studio-plugins.obs-hyperion
+
+  23 packages built:
+
+- beamerpresenter (beamerpresenter-mupdf)
+- beamerpresenter-poppler
+- calibre
+- cutemaze
+- obs-studio
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.wlrobs
+- prismlauncher
+- qMasterPassword
+- qt6.full (qt6Packages.full)
+- qt6.qtwayland (qt6Packages.qtwayland)
+- qutebrowser-qt6
+- stellarium
+- tdesktop
