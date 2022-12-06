@@ -1,25 +1,15 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Grafana Phlare
-Date: Tue, 06 Dec 2022 21:47:49 +0000
-Message-ID: <204869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] androidenv: use emulator from the path that makes it find qemu
+Date: Tue, 06 Dec 2022 21:49:02 +0000
+Message-ID: <204849.merged.1670363342@nixpkgs.nixlore.dev>
+In-Reply-To: <204849@nixpkgs.nixlore.dev>
+References: <204849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204869
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204849
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-[Grafana Phlare](https://github.com/grafana/phlare) is an open source database that provides fast, scalable, highly available, and efficient storage and querying of profiling data.
-
-**Metadata**
-
-* homepage URL: https://grafana.com/oss/phlare
-* source URL: https://github.com/grafana/phlare
-* license: AGPL-3.0
-* platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/204869
+Merged into release-22.05 as d881cf9fd64218a99a64a8bdae1272c3f94daea7.
