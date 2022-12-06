@@ -1,41 +1,94 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shadow: add tcb support
-Date: Tue, 06 Dec 2022 18:28:03 +0000
-Message-ID: <204836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shadow: add tcb support
+Date: Tue, 06 Dec 2022 18:28:04 +0000
+Message-ID: <204836.patch.0e32191623d9@nixpkgs.nixlore.dev>
+In-Reply-To: <204836@nixpkgs.nixlore.dev>
+References: <204836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204836/commits/0e32191623d9827d58b627a9cb0f2a37756c77ff
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add support alternative password shadowing scheme.
-Issue - https://github.com/NixOS/nixpkgs/issues/109457
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204836
-base-commit: 4804305f6e2a1b69be36dc021acfe8d416e32166
+ pkgs/os-specific/linux/shadow/default.nix     |  8 ++++--
+ .../linux/shadow/fix-install-with-tcb.patch   | 28 +++++++++++++++++++
+ 2 files changed, 34 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/shadow/fix-install-with-tcb.patch
+
+diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
+index 9ba8984bb032..96dfd3b4bd8f 100644
+--- a/pkgs/os-specific/linux/shadow/default.nix
++++ b/pkgs/os-specific/linux/shadow/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, nixosTests, fetchpatch, fetchFromGitHub, autoreconfHook, libxslt
+ , libxml2 , docbook_xml_dtd_45, docbook_xsl, itstool, flex, bison, runtimeShell
+ , libxcrypt, pam ? null, glibcCross ? null
++, withTcb ? stdenv.isLinux, tcb
+ }:
+ 
+ let
+@@ -24,7 +25,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ libxcrypt ]
+-    ++ lib.optional (pam != null && stdenv.isLinux) pam;
++    ++ lib.optional (pam != null && stdenv.isLinux) pam
++    ++ lib.optional withTcb tcb;
+   nativeBuildInputs = [autoreconfHook libxslt libxml2
+     docbook_xml_dtd_45 docbook_xsl flex bison itstool
+     ];
+@@ -34,6 +36,7 @@ stdenv.mkDerivation rec {
+     # Obtain XML resources from XML catalog (patch adapted from gtk-doc)
+     ./respect-xml-catalog-files-var.patch
+     ./runtime-shell.patch
++    ./fix-install-with-tcb.patch
+     # Fix HAVE_SHADOWGRP configure check
+     (fetchpatch {
+       url = "https://github.com/shadow-maint/shadow/commit/a281f241b592aec636d1b93a99e764499d68c7ef.patch";
+@@ -64,7 +67,8 @@ stdenv.mkDerivation rec {
+     "--with-group-name-max-length=32"
+     "--with-bcrypt"
+     "--with-yescrypt"
+-  ] ++ lib.optional (stdenv.hostPlatform.libc != "glibc") "--disable-nscd";
++  ] ++ lib.optional (stdenv.hostPlatform.libc != "glibc") "--disable-nscd"
++    ++ lib.optional withTcb "--with-tcb";
+ 
+   preBuild = lib.optionalString (stdenv.hostPlatform.libc == "glibc")
+     ''
+diff --git a/pkgs/os-specific/linux/shadow/fix-install-with-tcb.patch b/pkgs/os-specific/linux/shadow/fix-install-with-tcb.patch
+new file mode 100644
+index 000000000000..ff6166b92f1d
+--- /dev/null
++++ b/pkgs/os-specific/linux/shadow/fix-install-with-tcb.patch
+@@ -0,0 +1,28 @@
++diff --git a/src/Makefile.am b/src/Makefile.am
++index a1a2e4e..fa17f9d 100644
++--- a/src/Makefile.am
+++++ b/src/Makefile.am
++@@ -74,10 +74,6 @@ suidubins += newgidmap newuidmap
++ endif
++ endif
++ 
++-if WITH_TCB
++-shadowsgidubins = passwd
++-endif
++-
++ LDADD          = $(INTLLIBS) \
++ 		 $(top_builddir)/libmisc/libmisc.la \
++ 		 $(top_builddir)/lib/libshadow.la \
++@@ -146,12 +142,6 @@ install-am: all-am
++ 	set -e; for i in $(suidusbins); do \
++ 		chmod $(suidperms) $(DESTDIR)$(usbindir)/$$i; \
++ 	done
++-if WITH_TCB
++-	set -e; for i in $(shadowsgidubins); do \
++-		chown root:shadow $(DESTDIR)$(ubindir)/$$i; \
++-		chmod $(sgidperms) $(DESTDIR)$(ubindir)/$$i; \
++-	done
++-endif
++ if ENABLE_SUBIDS
++ if FCAPS
++ 	setcap cap_setuid+ep $(DESTDIR)$(ubindir)/newuidmap
