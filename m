@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpfr: 4.1.0 -> 4.1.1
-Date: Tue, 06 Dec 2022 19:45:37 +0000
-Message-ID: <201678.c1339919430@nixpkgs.nixlore.dev>
-In-Reply-To: <201678@nixpkgs.nixlore.dev>
-References: <201678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jetbrains: update IDEs to latest release
+Date: Tue, 06 Dec 2022 21:30:46 +0000
+Message-ID: <201931.c1340036352@nixpkgs.nixlore.dev>
+In-Reply-To: <201931@nixpkgs.nixlore.dev>
+References: <201931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201678#issuecomment-1339919430
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201931#issuecomment-1340036352
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like that hit staging too late, it's failing in nixos-unstable-small
+I get a 404 for ideaIU : https://download-cdn.jetbrains.com/idea/ideaIU-2022.3-no-jbr.tar.gz seems to be missing
