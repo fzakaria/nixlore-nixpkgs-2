@@ -1,27 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: Allow configuring sidekiq processes
-Date: Tue, 06 Dec 2022 14:56:22 +0000
-Message-ID: <202408.rc1041082412@nixpkgs.nixlore.dev>
-In-Reply-To: <202408.patch.f5470fefa9bf@nixpkgs.nixlore.dev>
-References: <202408@nixpkgs.nixlore.dev> <202408.patch.f5470fefa9bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] GNOME: more updates
+Date: Tue, 06 Dec 2022 15:14:29 +0000
+Message-ID: <202384.r1206786246@nixpkgs.nixlore.dev>
+In-Reply-To: <202384@nixpkgs.nixlore.dev>
+References: <202384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202408#discussion_r1041082412
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202384#pullrequestreview-1206786246
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -190,12 +223,53 @@ in {
-> [...]
->  
-> +      sidekiqProcesses = lib.mkOption {
-> +        description = lib.mdDoc "How many Sidekiq processes should be used to handle background jobs, and which job classes they handle.";
-> +        type = with lib.types; attrsOf (submodule {
-> +          options = {
-> +            jobClasses = lib.mkOption {
-> +              type = listOf (enum [ "default" "push" "pull" "mailers" "scheduler" "ingress" ]);
-> +              description = lib.mdDoc "If not empty, which job classes should be executed by this process. *Only one process should handle the 'scheduler' class.*";
+Approved.
 
-Upstream seems to be really cautious about only running one `scheduler` queue, maybe we can just enforce this in an assertion?
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
