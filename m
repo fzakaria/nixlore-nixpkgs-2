@@ -1,17 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "duament" <duament@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libint: expose tunable configuration options for integral generation
-Date: Tue, 06 Dec 2022 12:12:18 +0000
-Message-ID: <202658.r1206473901@nixpkgs.nixlore.dev>
-In-Reply-To: <202658@nixpkgs.nixlore.dev>
-References: <202658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{firewall, nat}: add a nftables based implementation
+Date: Tue, 06 Dec 2022 14:56:30 +0000
+Message-ID: <203011.c1339508415@nixpkgs.nixlore.dev>
+In-Reply-To: <203011@nixpkgs.nixlore.dev>
+References: <203011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202658#pullrequestreview-1206473901
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203011#issuecomment-1339508415
+X-GitHub-Login: duament
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It's now ready for testing. Both modules work fine on my machines.
 
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+Still need some tests for the port forwarding options.
