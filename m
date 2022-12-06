@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.docstring-to-markdown: 0.10 -> 0.11
-Date: Tue, 06 Dec 2022 06:57:24 +0000
-Message-ID: <204742.patch.3b94b2c03168@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.docstring-to-markdown: add changelog to meta
+Date: Tue, 06 Dec 2022 06:57:25 +0000
+Message-ID: <204742.patch.94b7282ce787@nixpkgs.nixlore.dev>
 In-Reply-To: <204742@nixpkgs.nixlore.dev>
 References: <204742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204742/commits/3b94b2c03168c5a0ec0cc45830002ee153bea1da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204742/commits/94b7282ce7879d696fbc126726037168650e7c94
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/docstring-to-markdown/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/docstring-to-markdown/default.nix       | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/docstring-to-markdown/default.nix b/pkgs/development/python-modules/docstring-to-markdown/default.nix
-index 432f77220adc..bae91d67d0f6 100644
+index bae91d67d0f6..9a17d19a9d14 100644
 --- a/pkgs/development/python-modules/docstring-to-markdown/default.nix
 +++ b/pkgs/development/python-modules/docstring-to-markdown/default.nix
-@@ -6,13 +6,13 @@
+@@ -2,17 +2,21 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "docstring-to-markdown";
--  version = "0.10";
-+  version = "0.11";
+   version = "0.11";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
      owner = "python-lsp";
      repo = pname;
--    rev = "v${version}";
--    sha256 = "0rflkbms94wkcypjcnz30bc4w4iww91h7sqq3j2b6ypzl4g48csa";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-4Jl1XJpxwbxGWxdF4bOerjHyzHCIHtrydklwwk1WGs4=";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-4Jl1XJpxwbxGWxdF4bOerjHyzHCIHtrydklwwk1WGs4=";
++    hash = "sha256-4Jl1XJpxwbxGWxdF4bOerjHyzHCIHtrydklwwk1WGs4=";
    };
  
    patches = [
+@@ -31,6 +35,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     homepage = "https://github.com/python-lsp/docstring-to-markdown";
+     description = "On the fly conversion of Python docstrings to markdown";
++    changelog = "https://github.com/python-lsp/docstring-to-markdown/releases/tag/v${version}";
+     license = licenses.lgpl2Plus;
+     maintainers = with maintainers; [ doronbehar ];
+   };
