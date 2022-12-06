@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aiogithubapi: 22.10.1 -> 22.12.2
-Date: Tue, 06 Dec 2022 07:55:48 +0000
-Message-ID: <204710.merged.1670313348@nixpkgs.nixlore.dev>
-In-Reply-To: <204710@nixpkgs.nixlore.dev>
-References: <204710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] amiri: 0.900 -> 1.000
+Date: Tue, 06 Dec 2022 07:56:27 +0000
+Message-ID: <204744.merged.1670313387@nixpkgs.nixlore.dev>
+In-Reply-To: <204744@nixpkgs.nixlore.dev>
+References: <204744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204710
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204744
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5687071462c34ad077bcd80c61cf6a4979771238.
+Merged into release-22.11 as d472122993f661ef18110ba97fb6e55588b50bc2.
