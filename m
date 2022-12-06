@@ -1,33 +1,42 @@
-From: "colin-arnott-xero" <colin-arnott-xero@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: podman: confusing reference to podman-mac-helper
-Date: Tue, 06 Dec 2022 22:57:21 +0000
-Message-ID: <204874.c1340123592@nixpkgs.nixlore.dev>
-In-Reply-To: <204874@nixpkgs.nixlore.dev>
-References: <204874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] containerd: 1.6.10 -> 1.6.12
+Date: Tue, 06 Dec 2022 23:02:35 +0000
+Message-ID: <204879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204874#issuecomment-1340123592
-X-GitHub-Login: colin-arnott-xero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204879
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No. Carrying patches has been discussed previously by the podman maintainers. See [#163015 (comment)](https://github.com/NixOS/nixpkgs/pull/163015#issuecomment-1100962295), most of it applies here.
+https://github.com/containerd/containerd/releases/tag/v1.6.11
+https://github.com/containerd/containerd/releases/tag/v1.6.12
 
-I concede your point, and am not pushing back, but this one feels like it is in a different class.
+###### Description of changes
 
-> IIRC it still hardcodes `/usr/local` in places.
+###### Things done
 
-yep, it does; see below.
- 
-> Yes, it's the path to the unwrapped binary.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-sure, but even I am unclear exactly how to get it into PATH; non-technical users are going to be lost.
-
-> Yeah guess that would work but fixing it upstream somehow would be better.
-
-what would be your proposed upstream fix? I cannot see a clean way for a tool like podman to keep around a launchctl plist that auto-retargets the correct binary in the `/nix/store`. This seems like binaries containing systemd service definitions.
-
-> How would it make things worse? I think we should probably add `podman-mac-helper` to the output and let a user choose whether to use a nix-darwin module (which I think is better but may not fit everyones workflow) or the builtin helper?
-
-`podman-mac-helper` does [some interesting things](https://github.com/containers/podman/blob/e4e7e41ce5f87987e70d4ef85c598bcc8fcb07f6/cmd/podman-mac-helper/install.go#L194) during the install, and I think it fundamentally violates expectations about nix and the store. We certainly include other things (say `pacman`) in the nixpkgs do this too, but I would wager users expect them to do that, where here the fact that podman is pinned to a terrifying old version will cause debugging hell?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204879
+base-commit: 79f07fb3f9babe790aa25d9dcb90c5b456d9c8a1
