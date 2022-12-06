@@ -1,27 +1,27 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/mastodon: fix init db on remote postgresql
-Date: Tue, 06 Dec 2022 07:25:32 +0000
-Message-ID: <117126.rc1040588536@nixpkgs.nixlore.dev>
-In-Reply-To: <117126.rc1029693144@nixpkgs.nixlore.dev>
-References: <117126@nixpkgs.nixlore.dev> <117126.rc1029693144@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 07:25:57 +0000
+Message-ID: <117126.rc1040589610@nixpkgs.nixlore.dev>
+In-Reply-To: <117126.rc1040118715@nixpkgs.nixlore.dev>
+References: <117126@nixpkgs.nixlore.dev> <117126.rc1040118715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#discussion_r1040588536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#discussion_r1040589610
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -465,7 +474,39 @@ in {
+> @@ -512,7 +537,9 @@ in {
 > [...]
-> +        assertion = !databaseActuallyCreateLocally -> (cfg.database.host != "/run/postgresql");
-> +        message = ''
-> +          <option>services.mastodon.database.host</option> needs to be set if
-> +            <option>services.mastodon.database.createLocally</option> is not enabled.
-> +        '';
-> +      }
-> +      {
-> +        assertion = !databaseActuallyCreateLocally -> (cfg.database.passwordFile != null);
+>          VAPID_PRIVATE_KEY="$(cat ${cfg.vapidPrivateKeyFile})"
+>          VAPID_PUBLIC_KEY="$(cat ${cfg.vapidPublicKeyFile})"
+> +      '' + (if cfg.database.passwordFile != null then ''
+>          DB_PASS="$(cat ${cfg.database.passwordFile})"
+> +      '' else "") + ''
+>        '' + (if cfg.smtp.authenticate then ''
+>          SMTP_PASSWORD="$(cat ${cfg.smtp.passwordFile})"
+>        '' else "") + ''
 
-Removed.
+Fixed.
