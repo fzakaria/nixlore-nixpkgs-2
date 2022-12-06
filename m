@@ -1,13 +1,13 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "zah" <zah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nimbus: init at 23.2.0
-Date: Tue, 06 Dec 2022 09:10:57 +0000
-Message-ID: <193216.rc1040688642@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 09:12:12 +0000
+Message-ID: <193216.rc1040690077@nixpkgs.nixlore.dev>
 In-Reply-To: <193216.rc1040082812@nixpkgs.nixlore.dev>
 References: <193216@nixpkgs.nixlore.dev> <193216.rc1040082812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r1040688642
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r1040690077
+X-GitHub-Login: zah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +  # WARNING: CPU optmizations that make binary not portable.
 > +  nativeBuild ? false
 
-We already set `nativeBuild` to `false` by default because we want to keep the build portable, but if someone wants to for the sake of local optimization they can rebuild with native optimizations enabled. I think that's a nice option to have.
+I'm the lead developer of Nimbus.
+
+The derivation here is already doing a reasonable thing by disabling `-march=native` by default. Our build scripts currently don't offer flags for enabling specific CPU features such as AVX, AVX2, etc. We can add some of these in the future. For now, the only option is to enable `-march=native`.
