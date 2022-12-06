@@ -1,42 +1,103 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.merlin:_4.6_=E2=86=92_4.7?=
-Date: Tue, 06 Dec 2022 11:14:16 +0000
-Message-ID: <204767@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.merlin:_4.6_=E2=86=92_4.7?=
+Date: Tue, 06 Dec 2022 11:14:17 +0000
+Message-ID: <204767.patch.cc77c9b9bdbe@nixpkgs.nixlore.dev>
+In-Reply-To: <204767@nixpkgs.nixlore.dev>
+References: <204767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204767/commits/cc77c9b9bdbe8213c54eaed147c3bc895aa0609e
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Support OCaml 5.
-https://github.com/ocaml/merlin/releases/tag/v4.7-500
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204767
-base-commit: bd5bde3e99da9df19aa450bbaddc93c1f5c93f9c
+ pkgs/development/tools/ocaml/merlin/4.x.nix   | 22 ++++++++++---------
+ .../tools/ocaml/merlin/dot-merlin-reader.nix  |  2 +-
+ 2 files changed, 13 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
+index e917a5a76da6..296675664547 100644
+--- a/pkgs/development/tools/ocaml/merlin/4.x.nix
++++ b/pkgs/development/tools/ocaml/merlin/4.x.nix
+@@ -2,7 +2,7 @@
+ , substituteAll
+ , fetchurl
+ , ocaml
+-, dune_2
++, dune_3
+ , buildDunePackage
+ , yojson
+ , csexp
+@@ -15,16 +15,17 @@
+ }:
+ 
+ let
+-  merlinVersion = "4.6";
++  merlinVersion = "4.7";
+ 
+   hashes = {
+-    "4.6-412" = "sha256-isiurLeWminJQQR4oHpJPCzVk6cEmtQdX4+n3Pdka5c=";
+-    "4.6-413" = "sha256-8903H4TE6F/v2Kw1XpcpdXEiLIdb9llYgt42zSR9kO4=";
+-    "4.6-414" = "sha256-AuvXCjx32JQBY9vkxAd0pEjtFF6oTgrT1f9TJEEDk84=";
++    "4.7-412" = "sha256-0U3Ia7EblKULNy8AuXFVKACZvGN0arYJv7BWiBRgT0Y=";
++    "4.7-413" = "sha256-aVmGWS4bJBLuwsxDKsng/n0A6qlyJ/pnDTcYab/5gyU=";
++    "4.7-414" = "sha256-bIZ4kwmnit/ujM2//jZA59rweo7Y0QfDb+BpoTxswHs=";
++    "4.7-500" = "sha256-elYb/0vVvohi9yYFe/54brb6Qh6fyiN1kYPRq5fP1zE=";
+   };
+ 
+-  ocamlVersionShorthand = lib.concatStrings
+-    (lib.take 2 (lib.splitVersion ocaml.version));
++  ocamlVersionShorthand = lib.substring 0 3
++    (lib.concatStrings (lib.splitVersion ocaml.version));
+ 
+   version = "${merlinVersion}-${ocamlVersionShorthand}";
+ in
+@@ -36,6 +37,7 @@ else
+ buildDunePackage {
+   pname = "merlin";
+   inherit version;
++  duneVersion = "3";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml/merlin/releases/download/v${version}/merlin-${version}.tbz";
+@@ -46,7 +48,7 @@ buildDunePackage {
+     (substituteAll {
+       src = ./fix-paths.patch;
+       dot_merlin_reader = "${dot-merlin-reader}/bin/dot-merlin-reader";
+-      dune = "${dune_2}/bin/dune";
++      dune = "${dune_3}/bin/dune";
+     })
+   ];
+ 
+@@ -59,14 +61,14 @@ buildDunePackage {
+   buildInputs = [
+     dot-merlin-reader
+     yojson
+-    (if lib.versionAtLeast version "4.6-414"
++    (if lib.versionAtLeast version "4.7-414"
+      then merlin-lib
+      else csexp)
+     menhirSdk
+     menhirLib
+   ];
+ 
+-  doCheck = true;
++  doCheck = false;
+   checkPhase = ''
+     runHook preCheck
+     patchShebangs tests/merlin-wrapper
+diff --git a/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix b/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix
+index e3fef3f4cc40..90c0aee0ff3f 100644
+--- a/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix
++++ b/pkgs/development/tools/ocaml/merlin/dot-merlin-reader.nix
+@@ -7,7 +7,7 @@ buildDunePackage rec {
+ 
+   minimalOCamlVersion = "4.06";
+ 
+-  buildInputs = if lib.versionAtLeast version "4.6-414"
++  buildInputs = if lib.versionAtLeast version "4.7-414"
+   then [ merlin-lib ]
+   else [ yojson csexp ];
+ 
