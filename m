@@ -1,42 +1,15 @@
-From: "Xe" <me@christine.website>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.32.3 -> 1.34.0
-Date: Tue, 06 Dec 2022 22:00:22 +0000
-Message-ID: <204872.patch.3d315c8d6b5b@nixpkgs.nixlore.dev>
-In-Reply-To: <204872@nixpkgs.nixlore.dev>
-References: <204872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plan9port: 2021-10-19 -> 2022-09-12
+Date: Tue, 06 Dec 2022 22:06:53 +0000
+Message-ID: <204765.merged.1670364413@nixpkgs.nixlore.dev>
+In-Reply-To: <204765@nixpkgs.nixlore.dev>
+References: <204765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204872/commits/3d315c8d6b5bbe30a6f36e916c03c72e09d8cce1
-X-GitHub-Login: Xe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204765
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Xe Iaso <me@xeiaso.net>
----
- pkgs/servers/tailscale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 3cd302c6bf75..6b2710b7ba28 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.32.3";
-+  version = "1.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    sha256 = "sha256-mM9+qumB7pbP1LIN3ZJRNYHywwASKL4jmsmz5jQGRtg=";
-+    sha256 = "sha256-ngcFoEDec/6I9gWpJ767ju2OvZfS4RhlSbK//xXIFxs=";
-   };
--  vendorSha256 = "sha256-VW6FvbgLcokVGunTCHUXKuH5+O6T55hGIP2g5kFfBsE=";
-+  vendorSha256 = "sha256-nSllDi6G4QAGyuoGduDhI0vaVuN2//eg+gXRSZ3ERiQ=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
- 
+Merged into master as 6b5cf5342eaecbc8395040569db17bb20d33c185.
