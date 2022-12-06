@@ -1,31 +1,15 @@
-From: "leo60228" <leo@60228.dev>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] latte-dock: use postInstall instead of fixupPhase
-Date: Tue, 06 Dec 2022 19:54:40 +0000
-Message-ID: <204842.patch.d3ce8f322ee6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: use postInstall instead of fixupPhase
+Date: Tue, 06 Dec 2022 19:57:09 +0000
+Message-ID: <204842.c1339931819@nixpkgs.nixlore.dev>
 In-Reply-To: <204842@nixpkgs.nixlore.dev>
 References: <204842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204842/commits/d3ce8f322ee63735e952bd09f47ddd97d357d15f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204842#issuecomment-1339931819
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/latte-dock/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/latte-dock/default.nix b/pkgs/applications/misc/latte-dock/default.nix
-index 7e48781f5c47..f232400fbfbf 100644
---- a/pkgs/applications/misc/latte-dock/default.nix
-+++ b/pkgs/applications/misc/latte-dock/default.nix
-@@ -22,7 +22,7 @@ mkDerivation rec {
-     ./0001-Disable-autostart.patch
-   ];
- 
--  fixupPhase = ''
-+  postInstall = ''
-     mkdir -p $out/etc/xdg/autostart
-     cp $out/share/applications/org.kde.latte-dock.desktop $out/etc/xdg/autostart
-   '';
+Even after this change, it still doesn't seem to work on Wayland, though it no longer crashes...
