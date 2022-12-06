@@ -1,13 +1,13 @@
-From: "arnetheduck" <arnetheduck@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nimbus: init at 23.2.0
-Date: Tue, 06 Dec 2022 13:00:33 +0000
-Message-ID: <193216.rc1040943915@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 16:27:49 +0000
+Message-ID: <193216.rc1041192598@nixpkgs.nixlore.dev>
 In-Reply-To: <193216.rc1040702711@nixpkgs.nixlore.dev>
 References: <193216@nixpkgs.nixlore.dev> <193216.rc1040702711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r1040943915
-X-GitHub-Login: arnetheduck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r1041192598
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  # WARNING: Version 1.6.10 is known to be stable.
 > +  makeFlags = makeTargets ++ [ "USE_SYSTEM_NIM=1" ];
 
-notably though, `nimbus` does not need `Nim` to be installed in order to run - not sure how it works in nix, but Nim is a compile-time-only dependency - ie in some ways, it's wasteful to keep it around on user systems.
+Indeed, it does appear that `nim_builder` puts `nim` in `nativeBuildInputs`:
+https://github.com/NixOS/nixpkgs/blob/19e4cd1f95fc6de85659776b9a65e84062ca74e7/pkgs/development/nim-packages/nim_builder/default.nix#L7
+So that is probably a good idea in our case as well.
