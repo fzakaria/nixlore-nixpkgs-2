@@ -1,28 +1,27 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] openjfx11: enableJavaFX by default
-Date: Tue, 06 Dec 2022 20:45:12 +0000
-Message-ID: <204852.patch.6d3a447785f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] openjfx12: enableJavaFX by default
+Date: Tue, 06 Dec 2022 20:45:13 +0000
+Message-ID: <204852.patch.4837c5f16a68@nixpkgs.nixlore.dev>
 In-Reply-To: <204852@nixpkgs.nixlore.dev>
 References: <204852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204852/commits/6d3a447785f880591c7b9761919c3405a3d17d06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204852/commits/4837c5f16a6867d237a9cb576db2a93a4983a48d
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/11.nix | 3 +--
- pkgs/top-level/all-packages.nix           | 4 +---
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/compilers/openjdk/12.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
-index 95abb373272c..820469ab8f15 100644
---- a/pkgs/development/compilers/openjdk/11.nix
-+++ b/pkgs/development/compilers/openjdk/11.nix
+diff --git a/pkgs/development/compilers/openjdk/12.nix b/pkgs/development/compilers/openjdk/12.nix
+index 60100a5ecc16..a8de9fe43ffc 100644
+--- a/pkgs/development/compilers/openjdk/12.nix
++++ b/pkgs/development/compilers/openjdk/12.nix
 @@ -4,8 +4,7 @@
- , libXcursor, libXrandr, fontconfig, openjdk11-bootstrap
+ , libXcursor, libXrandr, fontconfig, openjdk11, fetchpatch
  , setJavaClassPath
  , headless ? false
 -# disabled by default since openjfx11 depends on python2 (EOL)
@@ -30,19 +29,4 @@ index 95abb373272c..820469ab8f15 100644
 +, enableJavaFX ? openjfx.meta.available, openjfx
  , enableGnome2 ? true, gtk3, gnome_vfs, glib, GConf
  }:
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9e660c897750..c34a52652a19 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2788,9 +2788,7 @@ with pkgs;
- 
-   bcachefs-tools = callPackage ../tools/filesystems/bcachefs-tools { };
- 
--  bisq-desktop = callPackage ../applications/blockchains/bisq-desktop {
--    openjdk11 = openjdk11.override { enableJavaFX = true; };
--  };
-+  bisq-desktop = callPackage ../applications/blockchains/bisq-desktop { };
- 
-   bic = callPackage ../development/interpreters/bic { };
  
