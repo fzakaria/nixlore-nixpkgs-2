@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] python3Packages.django_4: 4.1.3 -> 4.1.4
-Date: Tue, 06 Dec 2022 14:42:40 +0000
-Message-ID: <204789.merged.1670337760@nixpkgs.nixlore.dev>
-In-Reply-To: <204789@nixpkgs.nixlore.dev>
-References: <204789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] vscode-extensions.streetsidesoftware.code-spell-checker: 2.11.1 -> 2.12.0
+Date: Tue, 06 Dec 2022 14:46:13 +0000
+Message-ID: <204772.merged.1670337973@nixpkgs.nixlore.dev>
+In-Reply-To: <204772@nixpkgs.nixlore.dev>
+References: <204772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204789
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204772
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as f2ef9ffcee6d8fb8837a80582d08e96bf2de25a3.
+Merged into release-22.11 as 2965f713715dea2d0122cb4c1b446c40e5f7f75f.
