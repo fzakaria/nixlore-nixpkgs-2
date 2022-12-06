@@ -1,17 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-22.11]: zfs: 2.1.6 -> 2.1.7
-Date: Tue, 06 Dec 2022 19:39:35 +0000
-Message-ID: <204659.c1339912539@nixpkgs.nixlore.dev>
-In-Reply-To: <204659@nixpkgs.nixlore.dev>
-References: <204659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.5.1 -> 0.6.0
+Date: Tue, 06 Dec 2022 19:39:48 +0000
+Message-ID: <204739.r1207203648@nixpkgs.nixlore.dev>
+In-Reply-To: <204739@nixpkgs.nixlore.dev>
+References: <204739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204659#issuecomment-1339912539
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204739#pullrequestreview-1207203648
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PetarKirov quoting hexa from the #dev:nixos.org matrix room:
+Approved.
 
-> with <500 rebuilds it can go into release-22.11
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
