@@ -1,34 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.rstcheck-core: 1.0.2 -> 1.0.3
-Date: Tue, 06 Dec 2022 18:24:37 +0000
-Message-ID: <204835.patch.e35206bd7c2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.rstcheck: 6.1.0 -> 6.1.1
+Date: Tue, 06 Dec 2022 18:24:38 +0000
+Message-ID: <204835.patch.0a3316ac0755@nixpkgs.nixlore.dev>
 In-Reply-To: <204835@nixpkgs.nixlore.dev>
 References: <204835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204835/commits/e35206bd7c2b1b089ea5e4abecbc52baf1645ef6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204835/commits/0a3316ac0755f5d385a9fd63ec25a887fe122003
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rstcheck/rstcheck-core/compare/refs/tags/v1.0.2...v1.0.3
+Diff: https://github.com/rstcheck/rstcheck/compare/refs/tags/v6.1.0...v6.1.1
 
-Changelog: https://github.com/rstcheck/rstcheck-core/blob/v1.0.3/CHANGELOG.md
+Changelog: https://github.com/rstcheck/rstcheck/blob/v6.1.1/CHANGELOG.md
 ---
- .../python-modules/rstcheck-core/default.nix           | 10 ++--------
+ pkgs/development/python-modules/rstcheck/default.nix | 10 ++--------
  1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rstcheck-core/default.nix b/pkgs/development/python-modules/rstcheck-core/default.nix
-index 48f117424c5c..31938569ca5a 100644
---- a/pkgs/development/python-modules/rstcheck-core/default.nix
-+++ b/pkgs/development/python-modules/rstcheck-core/default.nix
+diff --git a/pkgs/development/python-modules/rstcheck/default.nix b/pkgs/development/python-modules/rstcheck/default.nix
+index 533cdbb97efd..2f2ee962e89a 100644
+--- a/pkgs/development/python-modules/rstcheck/default.nix
++++ b/pkgs/development/python-modules/rstcheck/default.nix
 @@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "rstcheck-core";
--  version = "1.0.2";
-+  version = "1.0.3";
+   pname = "rstcheck";
+-  version = "6.1.0";
++  version = "6.1.1";
    format = "pyproject";
  
    disabled = pythonOlder "3.7";
@@ -36,21 +36,21 @@ index 48f117424c5c..31938569ca5a 100644
      owner = "rstcheck";
      repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-XNr+prK9VDP66ZaFvh3Qrx+eJs6mnVO8lvoMC/qrCLs=";
-+    hash = "sha256-9U+GhkwBr+f3yEe7McOxqPRUuTp9vP+3WT5wZ92n32w=";
+-    hash = "sha256-dw/KggiZpKaFZMcTIaSBUhR4oQsZI3iSmEj9Sy80wTs=";
++    hash = "sha256-6TpDzk0GjIn9AnWadwHoYRc3SNi9nBAM7GyKm338wH8=";
    };
  
    nativeBuildInputs = [
-@@ -45,12 +45,6 @@ buildPythonPackage rec {
+@@ -47,12 +47,6 @@ buildPythonPackage rec {
      pytestCheckHook
    ];
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace 'types-docutils = ">=0.18, <0.19"' 'types-docutils = ">=0.18"' \
--      --replace 'docutils = ">=0.7, <0.19"' 'docutils = ">=0.7"'
+-      --replace 'docutils = ">=0.7, <0.19"' 'docutils = ">=0.7"' \
+-      --replace 'types-docutils = ">=0.18, <0.19"' 'types-docutils = ">=0.18"'
 -  '';
 -
    pythonImportsCheck = [
-     "rstcheck_core"
+     "rstcheck"
    ];
