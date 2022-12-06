@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/mastodon: fix init db on remote postgresql
-Date: Tue, 06 Dec 2022 15:13:44 +0000
-Message-ID: <117126.rc1041103725@nixpkgs.nixlore.dev>
-In-Reply-To: <117126.patch.3479b8718269@nixpkgs.nixlore.dev>
-References: <117126@nixpkgs.nixlore.dev> <117126.patch.3479b8718269@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 15:30:40 +0000
+Message-ID: <117126.rc1041124389@nixpkgs.nixlore.dev>
+In-Reply-To: <117126.rc1041103725@nixpkgs.nixlore.dev>
+References: <117126@nixpkgs.nixlore.dev> <117126.rc1041103725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#discussion_r1041103725
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#discussion_r1041124389
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  client.fail("curl --fail https://mastodon.local/about")
 > +  server.succeed(mastodon-tootctl ip_blocks remove 192.168.0.0/16")
 
-```suggestion
-  server.succeed("mastodon-tootctl ip_blocks remove 192.168.0.0/16")
-```
-This makes the test fail currently
+Thanks, fixed.
