@@ -1,49 +1,29 @@
-From: "dearrrfish" <dearrrfish@users.noreply.github.com>
+From: "Shnatsel" <Shnatsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Same `pname` for `pkgs/tools/security/age/default.nix` and `pkgs/servers/sql/postgresql/ext/age.nix`
-Date: Tue, 06 Dec 2022 21:33:08 +0000
-Message-ID: <204865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] rustPlatform.buildRustPackage: build auditable binaries
+Date: Tue, 06 Dec 2022 21:34:15 +0000
+Message-ID: <204686.rc1041482262@nixpkgs.nixlore.dev>
+In-Reply-To: <204686.rc1040255300@nixpkgs.nixlore.dev>
+References: <204686@nixpkgs.nixlore.dev> <204686.rc1040255300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204865
-X-GitHub-Login: dearrrfish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686#discussion_r1041482262
+X-GitHub-Login: Shnatsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Same `pname` value of `age`  for following packages:
-- `pkgs/tools/security/age/default.nix` (an encryption tool)
-- `pkgs/servers/sql/postgresql/ext/age.nix` (a postgres extension)
+> diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
+> @@ -13,17 +13,19 @@ in rustPlatform.buildRustPackage rec {
+> [...]
+>    nativeBuildInputs = [ nasm cargo-c ];
+>    buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+>  
+>    checkType = "debug";
+>  
+>    postBuild = ''
+> -    cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
+> +    $cargoCommand cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
 
-### Steps To Reproduce
-1. Run `nix-env -i age` will always install postgres extension
+Using `cargo auditable` as a drop-in replacement for `cargo` is now possible on latest git, see here: https://github.com/rust-secure-code/cargo-auditable/issues/89#issuecomment-1340015022
 
-### Expected behavior
-1. Either prompt to choose between options or,
-2. Rename one of them
-
-### Screenshots
-N/A
-
-### Additional context
-https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+pname+%3D+%5C%22age%5C%22&type=code
-
-### Notify maintainers
-@danieldk
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.81, NixOS, 23.05 (Stoat), 23.05.20221203.61a8a98`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(mango): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/204865
+Let me know if it works for you. If so, I'll document it in more detail and ship a release.
