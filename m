@@ -1,24 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add `haskell.lib.incremental` utility
-Date: Tue, 06 Dec 2022 15:39:05 +0000
-Message-ID: <204020.rc1041134592@nixpkgs.nixlore.dev>
-In-Reply-To: <204020.rc1041120023@nixpkgs.nixlore.dev>
-References: <204020@nixpkgs.nixlore.dev> <204020.rc1041120023@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_4.0.0_=E2=86=92_?= =?utf-8?q?4.1.0?=
+Date: Tue, 06 Dec 2022 15:48:43 +0000
+Message-ID: <203625.merged.1670341723@nixpkgs.nixlore.dev>
+In-Reply-To: <203625@nixpkgs.nixlore.dev>
+References: <203625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204020#discussion_r1041134592
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203625
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -26,6 +26,7 @@ in
->  , doBenchmark ? false
->  , doHoogle ? true
->  , doHaddockQuickjump ? doHoogle && lib.versionAtLeast ghc.version "8.6"
-> +, doInstallDist ? false
-
-I think `incrementalBuildArtifacts` can definitely be shortened to at least `buildArtifacts` (since they don't necessarily need to be used for incremental builds) and it's still an accurate name.  The question is if that could be shortened even further to just `build` or `artifacts`.
-
-I would personally try to get away with shortening that to just `artifacts` since I believe that name has the right connotation: "artifacts" tends to mean historic byproducts that were ancillary to the final outcome (in both a programming context and non-programming context).  Also, the `build` in `buildArtifacts` seems superfluous since everything produced by a Nix derivation is part of a build of some sort.
+Merged into master as ea05022a19c2691da43c36d3b912a8c66fd274a2.
