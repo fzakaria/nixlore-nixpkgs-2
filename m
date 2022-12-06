@@ -1,15 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: 6.0.0 -> 6.0.1
-Date: Tue, 06 Dec 2022 14:39:00 +0000
-Message-ID: <204778.c1339485126@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 14:39:04 +0000
+Message-ID: <204778.c1339485220@nixpkgs.nixlore.dev>
 In-Reply-To: <204778@nixpkgs.nixlore.dev>
 References: <204778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204778#issuecomment-1339485126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204778#issuecomment-1339485220
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.05 with exitcode 1
+Git push to origin failed for release-22.11 with exitcode 1
