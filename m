@@ -1,44 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nearcore: 1.29.2 -> 1.29.3
-Date: Tue, 06 Dec 2022 14:15:13 +0000
-Message-ID: <204788.patch.2bbbc00e49a4@nixpkgs.nixlore.dev>
-In-Reply-To: <204788@nixpkgs.nixlore.dev>
-References: <204788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] python3Packages.django_4: 4.1.3 -> 4.1.4
+Date: Tue, 06 Dec 2022 14:16:27 +0000
+Message-ID: <204789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204788/commits/2bbbc00e49a44631f2ba7b6b66dfcfe80c01ab03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204789
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/nearcore/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #204783.
 
-diff --git a/pkgs/applications/blockchains/nearcore/default.nix b/pkgs/applications/blockchains/nearcore/default.nix
-index e484538f4168..44bfcc3a6e00 100644
---- a/pkgs/applications/blockchains/nearcore/default.nix
-+++ b/pkgs/applications/blockchains/nearcore/default.nix
-@@ -4,7 +4,7 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "nearcore";
--  version = "1.29.2";
-+  version = "1.29.3";
- 
-   # https://github.com/near/nearcore/tags
-   src = fetchFromGitHub {
-@@ -13,10 +13,10 @@ rustPlatform.buildRustPackage rec {
-     # there is also a branch for this version number, so we need to be explicit
-     rev = "refs/tags/${version}";
- 
--    sha256 = "sha256-dVju9emwTqNQCYST4HuwSWdafM0yxVS3JXXJqCdFEpc=";
-+    sha256 = "sha256-Qbpp+ITWVFbigWLdSDHAo5JhHejEN2FknRIjcpcS2wY=";
-   };
- 
--  cargoSha256 = "sha256-k/JzKbWn5M+H6w1UEv2APzZNBZOBYZY09keyCrXaGCM=";
-+  cargoSha256 = "sha256-GSgzJNpVGxbvGF6AtFQxGyev/9c8Roav1HBz0SCQyvw=";
-   cargoPatches = [ ./0001-make-near-test-contracts-optional.patch ];
- 
-   postPatch = ''
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204789
+base-commit: 6683dbadd5b3d50480fe2f9c75b2ecf4c6ff55f1
