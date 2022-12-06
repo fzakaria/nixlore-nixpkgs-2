@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Tue, 06 Dec 2022 14:53:25 +0000
-Message-ID: <201859.c1339504077@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] noto-fonts-lgc-plus: init at 20201206-phase3
+Date: Tue, 06 Dec 2022 18:53:44 +0000
+Message-ID: <201951.c1339827425@nixpkgs.nixlore.dev>
+In-Reply-To: <201951@nixpkgs.nixlore.dev>
+References: <201951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1339504077
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201951#issuecomment-1339827425
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding Cassandra, only the `cqlsh` command seems affected. This is fixed in Cassandra >=4, which is in master now, but for now users are still on 3 and need to do a major migration. I don't know the impact of this migration.
+@Mathnerd314 @emilazy what do you think about this revision of this PR?
