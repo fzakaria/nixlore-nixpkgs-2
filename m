@@ -1,27 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] rustPlatform.buildRustPackage: build auditable binaries
-Date: Tue, 06 Dec 2022 00:42:12 +0000
-Message-ID: <204686.rc1040266051@nixpkgs.nixlore.dev>
-In-Reply-To: <204686.rc1040255300@nixpkgs.nixlore.dev>
-References: <204686@nixpkgs.nixlore.dev> <204686.rc1040255300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] document Import From Derivation (IFD) policy
+Date: Tue, 06 Dec 2022 00:45:33 +0000
+Message-ID: <204626.rc1040268810@nixpkgs.nixlore.dev>
+In-Reply-To: <204626.patch.d9f9ead58a39@nixpkgs.nixlore.dev>
+References: <204626@nixpkgs.nixlore.dev> <204626.patch.d9f9ead58a39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686#discussion_r1040266051
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626#discussion_r1040268810
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
-> @@ -13,17 +13,19 @@ in rustPlatform.buildRustPackage rec {
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -670,3 +670,18 @@ stdenv.mkDerivation {
 > [...]
->    nativeBuildInputs = [ nasm cargo-c ];
->    buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
->  
->    checkType = "debug";
->  
->    postBuild = ''
-> -    cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
-> +    $cargoCommand cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
+> +### Import From Derivation {#ssec-import-from-derivation}
+> +
+> +Import From Derivation (IFD) is disallowed in Nixpkgs for performance reasons:
+> +[Hydra] evaluates the entire package set, and sequential builds during evalation would increase evaluation times to become impractical.
+> +
+> +[Hydra]: https://github.com/NixOS/hydra
+> +
+> +Import From Derivation can be worked around in some cases by checking light-weight intermediate build results, such as files containing dependency information, into version control and using them like regular sources.
 
-Another way to do it is just to add something like a `cargoAuditableHook` that sets `RUSTC_WORKSPACE_WRAPPER`
+```suggestion
+Import From Derivation can be worked around in some cases by committing what would otherwise be the IFD derivation output, and reading that instead.
+```
