@@ -1,39 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.strenum: add changelog to meta
-Date: Tue, 06 Dec 2022 18:29:22 +0000
-Message-ID: <204837.patch.af075348ac9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.strenum: 0.4.8 -> 0.4.9
+Date: Tue, 06 Dec 2022 18:29:23 +0000
+Message-ID: <204837.patch.8ea3439a66f7@nixpkgs.nixlore.dev>
 In-Reply-To: <204837@nixpkgs.nixlore.dev>
 References: <204837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204837/commits/af075348ac9a0d949075bcf659a0187907f308c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204837/commits/8ea3439a66f7ffc45b0f003f72d3be303029fa32
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/irgeek/StrEnum/compare/refs/tags/v0.4.8...v0.4.9
+
+Changelog: https://github.com/irgeek/StrEnum/releases/tag/v0.4.9
 ---
- pkgs/development/python-modules/strenum/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/strenum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/strenum/default.nix b/pkgs/development/python-modules/strenum/default.nix
-index d73b60906cc5..8592e14b483d 100644
+index 8592e14b483d..563f20f6f7d0 100644
 --- a/pkgs/development/python-modules/strenum/default.nix
 +++ b/pkgs/development/python-modules/strenum/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "strenum";
+-  version = "0.4.8";
++  version = "0.4.9";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
      owner = "irgeek";
      repo = "StrEnum";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-S64YfF+cbefXRWoeJK99ZPTiO9DUcDaT77hVQd7pKDk=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-S64YfF+cbefXRWoeJK99ZPTiO9DUcDaT77hVQd7pKDk=";
++    hash = "sha256-tElXpwyjrgTw9eHqGPgXakY+G9JXkBQYG7jSZSjv6P0=";
    };
  
-@@ -37,6 +37,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "MOdule for enum that inherits from str";
-     homepage = "https://github.com/irgeek/StrEnum";
-+    changelog = "https://github.com/irgeek/StrEnum/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+   postPatch = ''
