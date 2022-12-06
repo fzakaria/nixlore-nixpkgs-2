@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.db-dtypes: 1.0.4 -> 1.0.5
-Date: Tue, 06 Dec 2022 13:02:05 +0000
-Message-ID: <204777.patch.5c28d98e7ebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.db-dtypes: add changelog to meta
+Date: Tue, 06 Dec 2022 13:02:06 +0000
+Message-ID: <204777.patch.60626b67639c@nixpkgs.nixlore.dev>
 In-Reply-To: <204777@nixpkgs.nixlore.dev>
 References: <204777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204777/commits/5c28d98e7ebbbaf812293ec1bc21885e7272f4fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204777/commits/60626b67639c9c327abfc38df3e0faa19b0d586a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/db-dtypes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/db-dtypes/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/db-dtypes/default.nix b/pkgs/development/python-modules/db-dtypes/default.nix
-index 8efa6983150d..7d6c6f8820b4 100644
+index 7d6c6f8820b4..db9d6bde1614 100644
 --- a/pkgs/development/python-modules/db-dtypes/default.nix
 +++ b/pkgs/development/python-modules/db-dtypes/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "db-dtypes";
--  version = "1.0.4";
-+  version = "1.0.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "googleapis";
-     repo = "python-db-dtypes-pandas";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ilcVog6mhF83GVa68BppUzvKNRPdSDXla2MU6M2EzLg=";
-+    hash = "sha256-RlSze0e2NNHJ6kAbj9TX58MaEPutyjcLXIOYjpugO6o=";
+@@ -41,6 +41,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Pandas Data Types for SQL systems (BigQuery, Spanner)";
+     homepage = "https://github.com/googleapis/python-db-dtypes-pandas";
++    changelog = "https://github.com/googleapis/python-db-dtypes-pandas/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ SuperSandro2000 ];
    };
- 
-   propagatedBuildInputs = [
