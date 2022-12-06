@@ -1,23 +1,27 @@
-From: "shnarazk" <shnarazk@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbqn: add replxx option
-Date: Tue, 06 Dec 2022 13:26:08 +0000
-Message-ID: <203989.rc1040971155@nixpkgs.nixlore.dev>
-In-Reply-To: <203989.rc1037550874@nixpkgs.nixlore.dev>
-References: <203989@nixpkgs.nixlore.dev> <203989.rc1037550874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add `haskell.lib.incremental` utility
+Date: Tue, 06 Dec 2022 15:27:11 +0000
+Message-ID: <204020.rc1041120023@nixpkgs.nixlore.dev>
+In-Reply-To: <204020@nixpkgs.nixlore.dev>
+References: <204020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203989#discussion_r1040971155
-X-GitHub-Login: shnarazk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204020#discussion_r1041120023
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-> @@ -16,6 +17,13 @@ let
->      rev = "3df8ae563a626ff7ae0683643092f0c3bc2481e5";
->      hash = "sha256:0rh9qp1bdm9aa77l0kn9n4jdy08gl6l7898lncskxiq9id6xvyb8";
->    };
-> +  replxx-submodule = fetchFromGitHub {
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -26,6 +26,7 @@ in
+>  , doBenchmark ? false
+>  , doHoogle ? true
+>  , doHaddockQuickjump ? doHoogle && lib.versionAtLeast ghc.version "8.6"
+> +, doInstallDist ? false
 
-Ok, then I converted this draft to a PR with tiny changes.
-(But this request isn't so important now. I made a flake ^^)
+On first reading, I thought this flag was going to be about `sdist`.
+I've never understood why the directory is called `dist`. It is not for distributable files, although I can see a distant connection.
+
+So for the output name, which I believe we should try to standardize beyond just haskellPackages, I think we should find a distinct name that isn't as distorted, so as not to disturb users who expect "distributable" files in such an output. https://github.com/NixOS/nixpkgs/pull/167670 uses a derivation name suffix `incrementalBuildArtifacts` rather than an output name, but it is rather distended. Perhaps that name could be distilled into something shorter.
+
+(I hope my use of dist- words was not too distracting.)
