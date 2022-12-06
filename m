@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pt2-clone: 1.53.1 -> 1.54
-Date: Tue, 06 Dec 2022 17:30:06 +0000
-Message-ID: <204830.patch.890ce7d957e4@nixpkgs.nixlore.dev>
-In-Reply-To: <204830@nixpkgs.nixlore.dev>
-References: <204830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] matrix-synapse: 1.72.0 -> 1.73.0
+Date: Tue, 06 Dec 2022 17:32:19 +0000
+Message-ID: <204827.c1339730935@nixpkgs.nixlore.dev>
+In-Reply-To: <204827@nixpkgs.nixlore.dev>
+References: <204827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204830/commits/890ce7d957e4d288343a17bf2a0225872673514a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204827#issuecomment-1339730935
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pt2-clone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/pt2-clone/default.nix b/pkgs/applications/audio/pt2-clone/default.nix
-index bbabcb45187e..77695f968969 100644
---- a/pkgs/applications/audio/pt2-clone/default.nix
-+++ b/pkgs/applications/audio/pt2-clone/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pt2-clone";
--  version = "1.53.1";
-+  version = "1.54";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "pt2-clone";
-     rev = "v${version}";
--    sha256 = "sha256-7qBvv4D86uX8oqqJ+UDI+fbaG5g1+Zg1otuU9lqyTdo=";
-+    sha256 = "sha256-d/BUt6jqJmw2MnerbvvhuUWpTHgQr47XuSoFDXo7GEQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Tested on x86_64-linux and aarch64-linux. The rust bits fail to link on x86_64-darwin because it misses `libiconv`.
