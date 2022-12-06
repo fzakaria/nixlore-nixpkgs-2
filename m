@@ -1,22 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "shnarazk" <shnarazk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openjdk{11,12,13,14}: disable JavaFX by default
-Date: Tue, 06 Dec 2022 11:52:13 +0000
-Message-ID: <203958.c1339205056@nixpkgs.nixlore.dev>
-In-Reply-To: <203958@nixpkgs.nixlore.dev>
-References: <203958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbqn: add replxx option
+Date: Tue, 06 Dec 2022 13:26:08 +0000
+Message-ID: <203989.rc1040971155@nixpkgs.nixlore.dev>
+In-Reply-To: <203989.rc1037550874@nixpkgs.nixlore.dev>
+References: <203989@nixpkgs.nixlore.dev> <203989.rc1037550874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203958#issuecomment-1339205056
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203989#discussion_r1040971155
+X-GitHub-Login: shnarazk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here's the upstream unresolved issue: https://bugs.openjdk.org/browse/JDK-8230778
-> Another issue (https://bugs.openjdk.org/browse/JDK-8230779) claims that WebKit built with python3. I checked the openjdk/jfx repo (https://github.com/openjdk/jfx) and there's evidence of python3 support.
-> 
-> Is there a way to run a build with python3 to see what happens? I ask because doubt I can build javafx on my laptop.
+> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
+> @@ -16,6 +17,13 @@ let
+>      rev = "3df8ae563a626ff7ae0683643092f0c3bc2481e5";
+>      hash = "sha256:0rh9qp1bdm9aa77l0kn9n4jdy08gl6l7898lncskxiq9id6xvyb8";
+>    };
+> +  replxx-submodule = fetchFromGitHub {
 
-Only available for `openjfx17` (I checked).
-
-Maybe we can backport the patch, but I looked around and didn't find it.
+Ok, then I converted this draft to a PR with tiny changes.
+(But this request isn't so important now. I made a flake ^^)
