@@ -1,37 +1,43 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskellPackages.gi-xlib:_use_xorg.*_packages_di?= =?utf-8?q?rectly_instead_of_xlib=E2=80=A6?=
-Date: Tue, 06 Dec 2022 09:58:39 +0000
-Message-ID: <204751.c1339061594@nixpkgs.nixlore.dev>
-In-Reply-To: <204751@nixpkgs.nixlore.dev>
-References: <204751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wolfssl: fix hash
+Date: Tue, 06 Dec 2022 10:02:52 +0000
+Message-ID: <204756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204751#issuecomment-1339061594
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204756
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This file is generated automatically using `hackage2nix`.
+I decided to re-live my gentoo days, and have been trying to `nixos-rebuild switch` into `nixos-22.11` without using substituters. WolfSSL fails to build because of a hash mismatch.
 
-Oh, that was not obvious from commits to this file. The top-level comment also does not say what was used to generate the file. `cabal2nix` is a useful hint. Thanks.
+###### Description of changes
 
-> There we have to pick an attribute based on:
-> 
-> ```
->     pkgconfig-depends: x11 >= 1.6
-> ```
-> 
-> I suspect that `xlibsWrapper` is chosen, since a lot of packages declare `x11` when they want more than just `libX11`.
+The previous hash corresponded to wolfssl-5.5.2, but it looks like everyone was getting cache hits on the built outputs and nobody noticed.
 
-There are exactly 3 haskell packages that use `xlibsWrapers` in `nixpkgs`:  `gi-xlib`, `greenclip`, `gtk-traymanager`. Does not sound like a lot. At least `gi-xlib` just uses `libX11`. I'll have a look at the rest, but I don't expect anything different.
+###### Things done
 
-> If you care about this strongly, you can override this in `configuration-nix.nix` by way of passing `xorg.libX11` as `xlibsWrapper`.
-> 
-> This PR can't be merged as is, since the changes would be rolled back.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I'll have a look at `cabal2nix` to generate `libX11` depends.
-
-> The other question is, of course, why does this change matter?
-
-I don't think there is a use case for `xlibsWrapper` today at all apart from confusing people by it's very existence. I think it was added as a convenience package right after the modular `xorg` split to postpone fixing dependencies. https://github.com/NixOS/nixpkgs/issues/194054 has a few more examples of packages that pulled it in for no specific reason and cleaned up since.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204756
+base-commit: bad09cd10c343277b8e8a125d562e13154d03296
