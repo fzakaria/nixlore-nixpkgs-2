@@ -1,38 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-camera: 6.2.0 -> 6.2.1
-Date: Tue, 06 Dec 2022 11:01:29 +0000
-Message-ID: <204764.patch.fdaabfdb2207@nixpkgs.nixlore.dev>
-In-Reply-To: <204764@nixpkgs.nixlore.dev>
-References: <204764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] gnome-secrets: 6.5 -> 7.0
+Date: Tue, 06 Dec 2022 11:04:48 +0000
+Message-ID: <204655.merged.1670324688@nixpkgs.nixlore.dev>
+In-Reply-To: <204655@nixpkgs.nixlore.dev>
+References: <204655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204764/commits/fdaabfdb22076dd95a3341caf9e1d3a72c374133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204655
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/pantheon/apps/elementary-camera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-index 9682f17a8162..b967341c468c 100644
---- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-camera";
--  version = "6.2.0";
-+  version = "6.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "camera";
-     rev = version;
--    sha256 = "sha256-866Iky0GKQv2yUJVNY1McgXGeup5WqONN3gvoOlilGU=";
-+    sha256 = "sha256-ijzEMGXoH0gACem/3JaC/aOIaOQgP7Y7n48NgoDMKBk=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-22.11 as 6683dbadd5b3d50480fe2f9c75b2ecf4c6ff55f1.
