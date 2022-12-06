@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.strenum: 0.4.8 -> 0.4.9
-Date: Tue, 06 Dec 2022 18:29:23 +0000
-Message-ID: <204837.patch.8ea3439a66f7@nixpkgs.nixlore.dev>
-In-Reply-To: <204837@nixpkgs.nixlore.dev>
-References: <204837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmtc: 0.3.0 -> 0.3.1
+Date: Tue, 06 Dec 2022 18:31:43 +0000
+Message-ID: <204648.merged.1670351503@nixpkgs.nixlore.dev>
+In-Reply-To: <204648@nixpkgs.nixlore.dev>
+References: <204648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204837/commits/8ea3439a66f7ffc45b0f003f72d3be303029fa32
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204648
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/irgeek/StrEnum/compare/refs/tags/v0.4.8...v0.4.9
-
-Changelog: https://github.com/irgeek/StrEnum/releases/tag/v0.4.9
----
- pkgs/development/python-modules/strenum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/strenum/default.nix b/pkgs/development/python-modules/strenum/default.nix
-index 8592e14b483d..563f20f6f7d0 100644
---- a/pkgs/development/python-modules/strenum/default.nix
-+++ b/pkgs/development/python-modules/strenum/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "strenum";
--  version = "0.4.8";
-+  version = "0.4.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "irgeek";
-     repo = "StrEnum";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-S64YfF+cbefXRWoeJK99ZPTiO9DUcDaT77hVQd7pKDk=";
-+    hash = "sha256-tElXpwyjrgTw9eHqGPgXakY+G9JXkBQYG7jSZSjv6P0=";
-   };
- 
-   postPatch = ''
+Merged into master as 7a58092d48d539ae67f349534aa2580e3e7ecbc4.
