@@ -1,15 +1,17 @@
-From: "t-gebauer" <t-gebauer@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bumblebee: fix build with GCC 10
-Date: Tue, 06 Dec 2022 17:04:44 +0000
-Message-ID: <204671.c1339688829@nixpkgs.nixlore.dev>
-In-Reply-To: <204671@nixpkgs.nixlore.dev>
-References: <204671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: 2.14.1 -> 2.15.0
+Date: Tue, 06 Dec 2022 17:06:08 +0000
+Message-ID: <204800.r1206987187@nixpkgs.nixlore.dev>
+In-Reply-To: <204800@nixpkgs.nixlore.dev>
+References: <204800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204671#issuecomment-1339688829
-X-GitHub-Login: t-gebauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204800#pullrequestreview-1206987187
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As this fixes a broken package, a backport to release-22.11 would also be sensible, right?
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
