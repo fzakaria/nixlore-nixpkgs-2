@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mgmt, nex: init at unstable
-Date: Tue, 06 Dec 2022 08:41:47 +0000
-Message-ID: <198963.c1338971265@nixpkgs.nixlore.dev>
-In-Reply-To: <198963@nixpkgs.nixlore.dev>
-References: <198963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.327 -> 1.1.335
+Date: Tue, 06 Dec 2022 20:58:44 +0000
+Message-ID: <198719.closed.1670360324@nixpkgs.nixlore.dev>
+In-Reply-To: <198719@nixpkgs.nixlore.dev>
+References: <198719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198963#issuecomment-1338971265
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198719
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1518
+Closed without merging.
