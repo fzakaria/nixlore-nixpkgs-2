@@ -1,12 +1,12 @@
 From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nimbus: init at 23.2.0
-Date: Tue, 06 Dec 2022 16:29:27 +0000
-Message-ID: <193216.rc1041194420@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 16:40:45 +0000
+Message-ID: <193216.rc1041207724@nixpkgs.nixlore.dev>
 In-Reply-To: <193216.rc1040702711@nixpkgs.nixlore.dev>
 References: <193216@nixpkgs.nixlore.dev> <193216.rc1040702711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r1041194420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r1041207724
 X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,21 @@ Content-Transfer-Encoding: 8bit
 > +  # WARNING: Version 1.6.10 is known to be stable.
 > +  makeFlags = makeTargets ++ [ "USE_SYSTEM_NIM=1" ];
 
-As for asserting the hash, you mean the `src` hash added in `pkgs/top-level/all-packages.nix`? Sure, lets do that.
+Actually, I don't know if I can do that:
+```
+nix-repl> nim.src.sha256
+error: attribute 'src' missing
+
+       at «string»:1:1:
+
+            1| nim.src.sha256
+             | ^
+
+nix-repl> nim.nim.src.sha256
+error: attribute 'sha256' missing
+
+       at «string»:1:1:
+
+            1| nim.nim.src.sha256
+             | ^
+```
