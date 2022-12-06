@@ -1,43 +1,60 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinnamon.mint-artwork: 1.7.2 -> 1.7.3
-Date: Tue, 06 Dec 2022 16:01:43 +0000
-Message-ID: <204809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinnamon.mint-artwork: 1.7.2 -> 1.7.3
+Date: Tue, 06 Dec 2022 16:01:44 +0000
+Message-ID: <204809.patch.42748ee18fc1@nixpkgs.nixlore.dev>
+In-Reply-To: <204809@nixpkgs.nixlore.dev>
+References: <204809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204809/commits/42748ee18fc180405cd06e4a951633fce9d64154
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-1.7.3 changes the default greeter theme to Mint-Y-Aqua.
-
-*Yes, I am that random guy that [ask upstream to change this default](https://github.com/linuxmint/mint21.1-beta/issues?q=author%3Abobby285271) since the rest of the world is on Mint-Y-Aqua already: https://www.linuxmint.com/rel_vera_cinnamon_whatsnew.php* :upside_down_face:
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This changes the greeter theme to Mint-Y-Aqua.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204809
-base-commit: 1ad2011dde728298dd5711896313585e4f554225
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 4 ++--
+ pkgs/desktops/cinnamon/mint-artwork/default.nix          | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 8e6a44428fce..aaad1de5f87b 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -67,11 +67,11 @@ in
+ 
+         # Taken from mint-artwork.gschema.override
+         theme = mkIf (notExcluded pkgs.cinnamon.mint-themes) {
+-          name = mkDefault "Mint-X";
++          name = mkDefault "Mint-Y-Aqua";
+           package = mkDefault pkgs.cinnamon.mint-themes;
+         };
+         iconTheme = mkIf (notExcluded pkgs.cinnamon.mint-x-icons) {
+-          name = mkDefault "Mint-X-Dark";
++          name = mkDefault "Mint-Y-Aqua";
+           package = mkDefault pkgs.cinnamon.mint-x-icons;
+         };
+         cursorTheme = mkIf (notExcluded pkgs.cinnamon.mint-cursor-themes) {
+diff --git a/pkgs/desktops/cinnamon/mint-artwork/default.nix b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+index fab1c48578fb..490c4fa068f3 100644
+--- a/pkgs/desktops/cinnamon/mint-artwork/default.nix
++++ b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+@@ -7,14 +7,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mint-artwork";
+-  version = "1.7.2";
++  version = "1.7.3";
+ 
+   src = fetchurl {
+     urls = [
+       "http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
+-      "https://web.archive.org/web/20221203023403/http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
++      "https://web.archive.org/web/20221206154838/http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
+     ];
+-    hash = "sha256-I8gLWwwuXZkgc5zZ9QVkSarugcNWLFIz2mU1d4QqJRU=";
++    hash = "sha256-lusYlmTL71VTGSJFssuIZVu7xJMuZQ7wj2rMtO1lhZ8=";
+   };
+ 
+   nativeBuildInputs = [
