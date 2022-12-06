@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] rustPlatform.buildRustPackage: build auditable binaries
-Date: Tue, 06 Dec 2022 00:05:35 +0000
-Message-ID: <204686.c1338399174@nixpkgs.nixlore.dev>
-In-Reply-To: <204686@nixpkgs.nixlore.dev>
-References: <204686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qtbase: drop unused xlibsWrapper
+Date: Tue, 06 Dec 2022 00:22:36 +0000
+Message-ID: <204687.r1205526651@nixpkgs.nixlore.dev>
+In-Reply-To: <204687@nixpkgs.nixlore.dev>
+References: <204687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686#issuecomment-1338399174
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204687#pullrequestreview-1205526651
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe `mdbook` as well as it's in the `nix` build closure?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
