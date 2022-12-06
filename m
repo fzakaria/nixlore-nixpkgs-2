@@ -1,51 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.cryptolyzer: add changelog to meta
-Date: Tue, 06 Dec 2022 09:14:40 +0000
-Message-ID: <204755.patch.50979ec5d409@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.cryptoparser: add changelog to meta
+Date: Tue, 06 Dec 2022 09:14:41 +0000
+Message-ID: <204755.patch.2dc09b10844c@nixpkgs.nixlore.dev>
 In-Reply-To: <204755@nixpkgs.nixlore.dev>
 References: <204755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204755/commits/50979ec5d4093198ef9b9070026c02f33b09714b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204755/commits/2dc09b10844c780a8c5a0eca08515b057da2bea9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/cryptolyzer/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/cryptoparser/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cryptolyzer/default.nix b/pkgs/development/python-modules/cryptolyzer/default.nix
-index 2fd90b23bee0..406f6ef01829 100644
---- a/pkgs/development/python-modules/cryptolyzer/default.nix
-+++ b/pkgs/development/python-modules/cryptolyzer/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/cryptoparser/default.nix b/pkgs/development/python-modules/cryptoparser/default.nix
+index cfac7f20376e..de1d1e375344 100644
+--- a/pkgs/development/python-modules/cryptoparser/default.nix
++++ b/pkgs/development/python-modules/cryptoparser/default.nix
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+ 
    src = fetchPypi {
-     pname = "CryptoLyzer";
-     inherit version;
--    sha256 = "sha256-FbxSjKxhzlpj3IezuLCQvoeZMG1q+OE/yn5vB/XE1rI=";
-+    hash = "sha256-FbxSjKxhzlpj3IezuLCQvoeZMG1q+OE/yn5vB/XE1rI=";
+     inherit pname version;
+-    sha256 = "sha256-kJg8d1PoGIC0feefbJM8oyXcRyMGdg1wWkQUl/nSNCo=";
++    hash = "sha256-kJg8d1PoGIC0feefbJM8oyXcRyMGdg1wWkQUl/nSNCo=";
    };
  
    propagatedBuildInputs = [
-@@ -28,13 +28,17 @@ buildPythonPackage rec {
-     requests
+@@ -23,11 +23,14 @@ buildPythonPackage rec {
+     python-dateutil
    ];
  
--  doCheck = false; # Tests require networking
-+  # Tests require networking
-+  doCheck = false;
- 
--  pythonImportsCheck = [ "cryptolyzer" ];
+-  pythonImportsCheck = [ "cryptoparser" ];
 +  pythonImportsCheck = [
-+    "cryptolyzer"
++    "cryptoparser"
 +  ];
  
    meta = with lib; {
-     description = "Fast and flexible cryptographic protocol analyzer";
-     homepage = "https://gitlab.com/coroner/cryptolyzer";
-+    changelog = "https://gitlab.com/coroner/cryptolyzer/-/blob/v${version}/CHANGELOG.md";
+-    description = "Fast and flexible security protocol parser and generator";
++    description = "Security protocol parser and generator";
+     homepage = "https://gitlab.com/coroner/cryptoparser";
++    changelog = "https://gitlab.com/coroner/cryptoparser/-/blob/v${version}/CHANGELOG.md";
      license = licenses.mpl20;
      maintainers = with maintainers; [ kranzes ];
    };
