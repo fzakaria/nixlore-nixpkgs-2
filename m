@@ -1,45 +1,77 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lighthouse: 3.2.1 -> 3.3.0
-Date: Tue, 06 Dec 2022 20:52:51 +0000
-Message-ID: <204855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lighthouse: 3.2.1 -> 3.3.0
+Date: Tue, 06 Dec 2022 20:52:52 +0000
+Message-ID: <204855.patch.7f396d994c81@nixpkgs.nixlore.dev>
+In-Reply-To: <204855@nixpkgs.nixlore.dev>
+References: <204855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204855/commits/7f396d994c81b8f70954d61329b7db1c59b76727
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/sigp/lighthouse/releases/tag/v3.3.0
-
-This broke when Rust upgraded in https://github.com/NixOS/nixpkgs/pull/199664 and was tracked upstream in https://github.com/sigp/lighthouse/issues/3695. It's been fixed and released in v3.3.0.
-
-I do not know how to test this (other than that it builds on my aarch64-darwin machine), so I'm counting on tests and on any maintainers to help. Thank you, and sorry for any inconvenience.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204855
-base-commit: 7a886a3038fa9a69ca2d38eda047ac3dbbfdc382
+ pkgs/applications/blockchains/lighthouse/default.nix | 9 ++++++---
+ pkgs/top-level/all-packages.nix                      | 4 ++--
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/lighthouse/default.nix b/pkgs/applications/blockchains/lighthouse/default.nix
+index 3eebd80cb593..8b54cc093159 100644
+--- a/pkgs/applications/blockchains/lighthouse/default.nix
++++ b/pkgs/applications/blockchains/lighthouse/default.nix
+@@ -10,6 +10,7 @@
+ , protobuf
+ , rustPlatform
+ , Security
++, CoreFoundation
+ , stdenv
+ , testers
+ , unzip
+@@ -17,7 +18,7 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lighthouse";
+-  version = "3.2.1";
++  version = "3.3.0";
+ 
+   # lighthouse/common/deposit_contract/build.rs
+   depositContractSpecVersion = "0.12.1";
+@@ -27,10 +28,10 @@ rustPlatform.buildRustPackage rec {
+     owner = "sigp";
+     repo = "lighthouse";
+     rev = "v${version}";
+-    sha256 = "sha256-Aqc3kk1rquhLKNZDlEun4bQpKI4Nsk7+Wr7E2IkJQEs=";
++    hash = "sha256-py64CWY3k5Z2mm9WduJ4Fh7lQ8b3sF6iIFsYYjndU5I=";
+   };
+ 
+-  cargoSha256 = "sha256-wGEk7OfEmyeRW65kq5stvKCdnCjfssyXUmNWGkGq42M=";
++  cargoHash = "sha256-0gWTniLkhuPpgdUkE6gpF9uHYT6BeWWgH6Mu7KpFx9w=";
+ 
+   buildFeatures = [ "modern" "gnosis" ];
+ 
+@@ -38,6 +39,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     Security
++  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
++    CoreFoundation
+   ];
+ 
+   depositContractSpec = fetchurl {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 883df35fb01d..544e12504a57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36787,8 +36787,8 @@ with pkgs;
+ 
+   lguf-brightness = callPackage ../misc/lguf-brightness { };
+ 
+-  lighthouse = callPackage ../applications/blockchains/lighthouse {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++  lighthouse = darwin.apple_sdk_11_0.callPackage ../applications/blockchains/lighthouse {
++    inherit (darwin.apple_sdk_11_0.frameworks) CoreFoundation Security;
+   };
+ 
+   lilypond = callPackage ../misc/lilypond { guile = guile_1_8; };
