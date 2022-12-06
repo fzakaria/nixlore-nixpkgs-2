@@ -1,22 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefetch-npm-deps: bail upon seeing git dependencies with install scripts
-Date: Tue, 06 Dec 2022 23:11:29 +0000
-Message-ID: <204877.c1340139090@nixpkgs.nixlore.dev>
-In-Reply-To: <204877@nixpkgs.nixlore.dev>
-References: <204877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5-with-addons: fix not found liblua.so
+Date: Tue, 06 Dec 2022 23:19:13 +0000
+Message-ID: <204642.r1207497710@nixpkgs.nixlore.dev>
+In-Reply-To: <204642@nixpkgs.nixlore.dev>
+References: <204642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204877#issuecomment-1340139090
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204642#pullrequestreview-1207497710
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I should have ran the tests on the last commit before pushing... oops.
+Approved.
 
-So, as far as I know, there are some dependencies (like `node-sqlite3` here) where their install script runs fine. So, we have two options here:
+LGTM
 
-1. **Warn** instead of bailing
-2. **Bail**, but allow the user to say "I want to try to see if this dependency works," via an environment variable or something
-
-Would appreciate any thoughts on this.
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
