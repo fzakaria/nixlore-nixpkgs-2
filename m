@@ -1,30 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python310Packages.mlflow: add changelog to meta
-Date: Tue, 06 Dec 2022 20:30:37 +0000
-Message-ID: <204850.patch.706a7d1548fd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_053/100]_ocaml-ng.ocamlPackages=5F5=5F0:_5.0.0-=CE=B21_?= =?utf-8?q?=E2=86=92_5.0.0-=CE=B22?=
+Date: Tue, 06 Dec 2022 20:30:38 +0000
+Message-ID: <204850.patch.929771b9ed06@nixpkgs.nixlore.dev>
 In-Reply-To: <204850@nixpkgs.nixlore.dev>
 References: <204850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204850/commits/706a7d1548fd840bcdde73d9a715fecb5115ff63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204850/commits/929771b9ed06bc8405647267101fb75dec43cc03
 X-GitHub-Login: jhvst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mlflow/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/compilers/ocaml/5.0.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
-index 76faccebb6e4..375c56b6885a 100644
---- a/pkgs/development/python-modules/mlflow/default.nix
-+++ b/pkgs/development/python-modules/mlflow/default.nix
-@@ -81,6 +81,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Open source platform for the machine learning lifecycle";
-     homepage = "https://github.com/mlflow/mlflow";
-+    changelog = "https://github.com/mlflow/mlflow/blob/v${version}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ tbenst ];
+diff --git a/pkgs/development/compilers/ocaml/5.0.nix b/pkgs/development/compilers/ocaml/5.0.nix
+index a36b3e31a427..f469be56445b 100644
+--- a/pkgs/development/compilers/ocaml/5.0.nix
++++ b/pkgs/development/compilers/ocaml/5.0.nix
+@@ -1,9 +1,9 @@
+ import ./generic.nix {
+   major_version = "5";
+   minor_version = "0";
+-  patch_version = "0-beta1";
++  patch_version = "0-beta2";
+   src = fetchTarball {
+-    url = "https://caml.inria.fr/pub/distrib/ocaml-5.0/ocaml-5.0.0~beta1.tar.xz";
+-    sha256 = "sha256:1kwb53ra5qbwiiyrx5da7l5mqkjf0fr3rqgkrm3wr83l25scimj4";
++    url = "https://caml.inria.fr/pub/distrib/ocaml-5.0/ocaml-5.0.0~beta2.tar.xz";
++    sha256 = "sha256:1r76a3wadidca9306wkkcxdh5l0rk93pc6xmbs46cc1jfm6pgwas";
    };
+ }
