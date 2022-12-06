@@ -1,41 +1,54 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Pascal Wittmann" <pascal.wittmann@red6-es.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tennix: 1.1 -> 1.3.1
-Date: Tue, 06 Dec 2022 21:08:19 +0000
-Message-ID: <204859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tennix: 1.1 -> 1.3.1
+Date: Tue, 06 Dec 2022 21:08:20 +0000
+Message-ID: <204859.patch.431c28a4a6ae@nixpkgs.nixlore.dev>
+In-Reply-To: <204859@nixpkgs.nixlore.dev>
+References: <204859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204859/commits/431c28a4a6aefd4a8a549ad87cdb5a755d445652
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to latest version and get rid of Python2 dependency (see #201859).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204859
-base-commit: 87b127561505fac2e7d044c77e218ef50ce94faf
+ pkgs/games/tennix/default.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/games/tennix/default.nix b/pkgs/games/tennix/default.nix
+index 809ed7a146d0..bfcdb9c4c55d 100644
+--- a/pkgs/games/tennix/default.nix
++++ b/pkgs/games/tennix/default.nix
+@@ -1,20 +1,21 @@
+-{lib, stdenv, fetchurl, SDL, SDL_mixer, SDL_image, SDL_ttf, SDL_net, python2 } :
++{ lib, stdenv, fetchgit, which, SDL, SDL_mixer, SDL_image, SDL_ttf, SDL_net, python3 } :
+ 
+ stdenv.mkDerivation rec {
+   pname = "tennix";
+-  version = "1.1";
+-  src = fetchurl {
+-    url = "https://icculus.org/tennix/downloads/tennix-${version}.tar.gz";
+-    sha256 = "0np5kw1y7i0z0dsqx4r2nvmq86qj8hv3mmgavm3hxraqnds5z8cm";
++  version = "1.3.1";
++
++  src = fetchgit {
++    url = git://repo.or.cz/tennix.git;
++    rev = "refs/tags/tennix-${version}";
++    sha256 = "sha256-U5+S1jEeg+7gdM1++dln6ePTqxZu2Zt0oUrH3DIlkgk=";
+   };
+ 
+-  buildInputs = [ python2 SDL SDL_mixer SDL_image SDL_ttf SDL_net ];
++  nativeBuildInputs = [ which ];
+ 
+-  patches = [ ./fix_FTBFS.patch ];
++  buildInputs = [ python3 SDL SDL_mixer SDL_image SDL_ttf SDL_net ];
+ 
+-  preConfigure = ''
+-    makeFlags="PREFIX=$out"
+-    installFlags="PREFIX=$out install"
++  configurePhase = ''
++    ./configure --prefix $out
+   '';
+ 
+   meta = with lib; {
