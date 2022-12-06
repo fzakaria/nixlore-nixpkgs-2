@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dearrrfish" <dearrrfish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snappymail: 2.22.4 -> 2.22.6
-Date: Tue, 06 Dec 2022 21:39:48 +0000
-Message-ID: <204866.patch.5710f07f5a2b@nixpkgs.nixlore.dev>
-In-Reply-To: <204866@nixpkgs.nixlore.dev>
-References: <204866@nixpkgs.nixlore.dev>
+Subject: Re: Same `pname` for `pkgs/tools/security/age/default.nix` and `pkgs/servers/sql/postgresql/ext/age.nix`
+Date: Tue, 06 Dec 2022 21:43:14 +0000
+Message-ID: <204865.c1340049355@nixpkgs.nixlore.dev>
+In-Reply-To: <204865@nixpkgs.nixlore.dev>
+References: <204865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204866/commits/5710f07f5a2b09187847c6ea01c4c3f27813cb97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204865#issuecomment-1340049355
+X-GitHub-Login: dearrrfish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/snappymail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I will close this issue since I was told to use `nix-env -iA` over `nix-env -i`.
 
-diff --git a/pkgs/servers/snappymail/default.nix b/pkgs/servers/snappymail/default.nix
-index f9ac080a7fd6..7da5c489ded4 100644
---- a/pkgs/servers/snappymail/default.nix
-+++ b/pkgs/servers/snappymail/default.nix
-@@ -2,11 +2,11 @@
- , dataPath ? "/var/lib/snappymail" }:
- stdenv.mkDerivation rec {
-   pname = "snappymail";
--  version = "2.22.4";
-+  version = "2.22.6";
- 
-   src = fetchurl {
-     url = "https://github.com/the-djmaze/snappymail/releases/download/v${version}/snappymail-${version}.tar.gz";
--    sha256 = "sha256-SMuposSGpmJgfAXYu3YhYJWN7zxyxtAAuRI1IBibq5c=";
-+    sha256 = "sha256-B3ojd6Xd5qk6KL5JAnrp52XeW0xJ7z9VJQRPjVmPgv0=";
-   };
- 
-   sourceRoot = "snappymail";
+However, still think there would be better to have some sort of prompt for end user.
