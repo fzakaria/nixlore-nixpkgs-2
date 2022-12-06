@@ -1,41 +1,17 @@
-From: "dmarcoux" <dmarcoux@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: escript is not in $PATH
-Date: Tue, 06 Dec 2022 13:20:11 +0000
-Message-ID: <204781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/manual: document kernel backporting policy and implications of it
+Date: Tue, 06 Dec 2022 13:20:42 +0000
+Message-ID: <204780.r1206579913@nixpkgs.nixlore.dev>
+In-Reply-To: <204780@nixpkgs.nixlore.dev>
+References: <204780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204781
-X-GitHub-Login: dmarcoux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204780#pullrequestreview-1206579913
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After installing Erlang with `beam.packages.erlangR25`, `escript` is not in $PATH.
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `beam.packages.erlangR25`
-2. Try to execute `escript`, it's not in $PATH
-
-### Expected behavior
-I would expect `escript` to be in $PATH, so I could call it directly without having to provide the path from the Nix store.
-
-### Notify maintainers
-From _team.beam.members_:
-@ankhers @Br1ght0ne @DianaOlympos @gleber @happysalada @minijackson @yurrriq
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.80, NixOS, 22.11 (Raccoon), 22.11.466.596a8e828c5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/204781
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
