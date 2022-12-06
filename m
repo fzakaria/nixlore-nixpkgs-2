@@ -1,98 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linkchecker: modernize
-Date: Tue, 06 Dec 2022 10:43:02 +0000
-Message-ID: <204762.patch.915d9d054fb7@nixpkgs.nixlore.dev>
-In-Reply-To: <204762@nixpkgs.nixlore.dev>
-References: <204762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustplayer: init at unstable-2022-12-29
+Date: Tue, 06 Dec 2022 10:44:18 +0000
+Message-ID: <204763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204762/commits/915d9d054fb7ff9c1b03ea552a7044eb3d4a472a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204763
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- switch to pytestCheckHook
----
- pkgs/tools/networking/linkchecker/default.nix | 48 +++++++++++--------
- 1 file changed, 28 insertions(+), 20 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
-index 35766304bb56..b7ae9f00996a 100644
---- a/pkgs/tools/networking/linkchecker/default.nix
-+++ b/pkgs/tools/networking/linkchecker/default.nix
-@@ -1,16 +1,15 @@
--{ stdenv, lib, fetchFromGitHub, python3Packages, gettext }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, python3
-+, gettext
-+}:
- 
--let
--  pypkgs = python3Packages;
--
--in
--pypkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "linkchecker";
-   version = "10.2.1";
-   format = "pyproject";
- 
--  disabled = pypkgs.pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-@@ -20,9 +19,11 @@ pypkgs.buildPythonApplication rec {
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
--  nativeBuildInputs = [ gettext ];
-+  nativeBuildInputs = [
-+    gettext
-+  ];
- 
--  propagatedBuildInputs = with pypkgs; [
-+  propagatedBuildInputs = with python3.pkgs; [
-     argcomplete
-     beautifulsoup4
-     configargparse
-@@ -33,19 +34,26 @@ pypkgs.buildPythonApplication rec {
-     requests
-   ];
- 
--  checkInputs = with pypkgs; [
-+  checkInputs = with python3.pkgs; [
-     parameterized
--    pytest
-+    pytestCheckHook
-   ];
- 
--  # test_timeit2 is flakey, and depends sleep being precise to the milisecond
--  checkPhase = lib.optionalString stdenv.isDarwin ''
--    # network tests fails on darwin
--    rm tests/test_network.py tests/checker/test_http*.py tests/checker/test_content_allows_robots.py tests/checker/test_noproxy.py
--  '' + ''
--    pytest --ignore=tests/checker/{test_telnet,telnetserver}.py \
--      -k 'not TestLoginUrl and not test_timeit2'
--  '';
-+  disabledTests = [
-+    # test_timeit2 is flakey, and depends sleep being precise to the milisecond
-+    "TestLoginUrl"
-+    "test_timeit2"
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/checker/telnetserver.py"
-+    "tests/checker/test_telnet.py"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    "tests/checker/test_content_allows_robots.py"
-+    "tests/checker/test_http*.py"
-+    "tests/checker/test_noproxy.py"
-+    "tests/test_network.py"
-+  ];
- 
-   meta = with lib; {
-     description = "Check websites for broken links";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204763
+base-commit: b4fd387395d0124d936cfcde67ad08206b229b91
