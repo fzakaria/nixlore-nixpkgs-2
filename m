@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icewm: 3.2.2 -> 3.2.3
-Date: Tue, 06 Dec 2022 04:54:38 +0000
-Message-ID: <204733.patch.171610815f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <204733@nixpkgs.nixlore.dev>
-References: <204733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdds: Get source archives from gitlab
+Date: Tue, 06 Dec 2022 05:13:54 +0000
+Message-ID: <204729.rc1040478300@nixpkgs.nixlore.dev>
+In-Reply-To: <204729.rc1040421966@nixpkgs.nixlore.dev>
+References: <204729@nixpkgs.nixlore.dev> <204729.rc1040421966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204733/commits/171610815f4fc9f1bcf3b28ddfe0135f6631d792
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204729#discussion_r1040478300
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/icewm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/mdds/default.nix b/pkgs/development/libraries/mdds/default.nix
+> @@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+>    version = "2.0.2";
+>  
+>    src = fetchurl {
+> -    url = "https://kohei.us/files/${pname}/src/${pname}-${version}.tar.bz2";
+> +    url = "https://gitlab.com/${pname}/${pname}/-/archive/${version}/mdds-${version}.tar.bz2";
 
-diff --git a/pkgs/applications/window-managers/icewm/default.nix b/pkgs/applications/window-managers/icewm/default.nix
-index 07c45bbcc693..fe0c275b72e2 100644
---- a/pkgs/applications/window-managers/icewm/default.nix
-+++ b/pkgs/applications/window-managers/icewm/default.nix
-@@ -41,13 +41,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "icewm";
--  version = "3.2.2";
-+  version = "3.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "ice-wm";
-     repo = "icewm";
-     rev = finalAttrs.version;
--    hash = "sha256-tVbBV3eaZ9MUXlzriiOeEuzojI3GHNaXRBjdsQjXrzw=";
-+    hash = "sha256-cG+I7WMWboMNH6A0eKFI3evN16C5EGE127q+a/PBR5E=";
-   };
- 
-   nativeBuildInputs = [
+Looks like that's because you didn't update the hash and nix used the cached version of the release tarball instead of downloading the gitlab archive.
+
+I removed the hash and got a new hash of `sha256-ClttiGc3RmDpQWwztMtH4Vr1zo50KRyv+KT1aYNOESw=`, which gave me an identical directory compared to the `fetchFromGitHub` version. The new tarball shows up as `Source code` on gitlab too: https://gitlab.com/mdds/mdds/-/releases/2.0.2
