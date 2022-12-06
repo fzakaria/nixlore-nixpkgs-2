@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible-language-server: init at 1.0.2-next.0
-Date: Tue, 06 Dec 2022 08:18:43 +0000
-Message-ID: <204524.c1338946377@nixpkgs.nixlore.dev>
-In-Reply-To: <204524@nixpkgs.nixlore.dev>
-References: <204524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] pulseaudio: reference wrapped binaries in service files
+Date: Tue, 06 Dec 2022 08:40:23 +0000
+Message-ID: <204446.merged.1670316023@nixpkgs.nixlore.dev>
+In-Reply-To: <204446@nixpkgs.nixlore.dev>
+References: <204446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204524#issuecomment-1338946377
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204446
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this broke evaluation and is blocking `*-unstable*` channels (all 3): https://hydra.nixos.org/log/ivq96d98h26vk1nmidlrh8135i6zhkbz-nixpkgs-tarball-23.05pre432505.20902ee4d67.drv
-
-On a quick glance, `overrides.nix` keeps referencing stuff removed from `node-packages.nix`.
+Merged into release-22.11 as 6d3fc36c541ae715d43db5c1355890f39024b26f.
