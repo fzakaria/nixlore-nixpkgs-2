@@ -1,37 +1,77 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stdenv/check-meta: deep type checks
-Date: Tue, 06 Dec 2022 18:46:09 +0000
-Message-ID: <204840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] treewide: fix broken `meta` attributes
+Date: Tue, 06 Dec 2022 18:46:10 +0000
+Message-ID: <204840.patch.2c83122c1877@nixpkgs.nixlore.dev>
+In-Reply-To: <204840@nixpkgs.nixlore.dev>
+References: <204840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204840/commits/2c83122c1877b20728c8ae97faddbf2166f105cb
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check `meta` attributes deeply: `meta.maintainers = [ 42 ];` now results in an evaluation error if `checkMeta` is enabled. Adds a `lib.typeCheck` function that performs deep type checks.
-
-Prior context (optional): https://github.com/NixOS/nixpkgs/pull/6794#issuecomment-1003397767, https://github.com/NixOS/nixpkgs/pull/191171, https://github.com/NixOS/nixos-search/issues/391
-
-**Note: this does NOT set `checkMeta` to `true` by default, it only changes what happens when it is.**
-
-I used the following command (extracted from OfBorg) to run the checks:
-```sh
-nix-env --json -f '<nixpkgs>' -I nixpkgs=. --arg config '{
-  checkMeta = true;
-  handleEvalIssue = reason: msg:
-    if builtins.elem reason ["unknown-meta" "broken-outputs"] then abort msg else true;
-}' -qa --out-path --meta > /dev/null
-```
-EDIT: this is not enough as it does not recurse into attrsets, I'd have to use OfBorg's [outpaths.nix](https://github.com/NixOS/ofborg/blob/released/ofborg/src/outpaths.nix) but my computer doesn't have enough memory...
-
-It would be nice to abstract this into a script somewhere in nixpkgs, so that people can run it locally without needing OfBorg (and OfBorg can then just call it). Where should it go? `maintainers/scripts`? `nixpkgs-basic-release-checks.nix`?
-
-I've left a few TODOs in the code, they don't have to be addressed in this PR (but they could).
-
-Ping everyone remotely involved, feel free to ignore if you're not interested: @piegamesde @Profpatsch @sternenseemann @roberth @tazjin @SuperSandro2000 @7c6f434c @mweinelt @amjoseph-nixpkgs @K900
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204840
-base-commit: 94747ae8369bbc86984166d6ef7542b6371a015e
+ pkgs/applications/misc/keepass-plugins/otpkeyprov/default.nix | 2 +-
+ pkgs/games/quake3/quake3e/default.nix                         | 2 +-
+ pkgs/os-specific/linux/kernel/linux-rpi.nix                   | 4 ++--
+ pkgs/tools/security/onlykey-agent/default.nix                 | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/keepass-plugins/otpkeyprov/default.nix b/pkgs/applications/misc/keepass-plugins/otpkeyprov/default.nix
+index 780de142c5fd..abed55d91593 100644
+--- a/pkgs/applications/misc/keepass-plugins/otpkeyprov/default.nix
++++ b/pkgs/applications/misc/keepass-plugins/otpkeyprov/default.nix
+@@ -17,7 +17,7 @@ let
+       homepage    = "https://keepass.info/plugins.html#otpkeyprov";
+       platforms   = with lib.platforms; linux;
+       license     = lib.licenses.gpl2;
+-      maintainers = [ lib.maintainers.ente ];
++      maintainers = [ lib.maintainers.Enteee ];
+     };
+ 
+     pluginFilename = "OtpKeyProv.plgx";
+diff --git a/pkgs/games/quake3/quake3e/default.nix b/pkgs/games/quake3/quake3e/default.nix
+index 5303d679be17..0c57c97bbe90 100644
+--- a/pkgs/games/quake3/quake3e/default.nix
++++ b/pkgs/games/quake3/quake3e/default.nix
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ pmiddend ];
+-    badPlatforms = [ platforms.aarch64 ];
++    badPlatforms = platforms.aarch64;
+     # never built on aarch64-linux since first introduction in nixpkgs
+     broken = stdenv.isLinux && stdenv.isAarch64;
+   };
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index ef742be0de84..cd0db1f1eff2 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -41,10 +41,10 @@ lib.overrideDerivation (buildLinux (args // {
+   '';
+ 
+   extraMeta = if (rpiVersion < 3) then {
+-    platforms = with lib.platforms; [ arm ];
++    platforms = with lib.platforms; arm;
+     hydraPlatforms = [];
+   } else {
+-    platforms = with lib.platforms; [ arm aarch64 ];
++    platforms = with lib.platforms; arm ++ aarch64;
+     hydraPlatforms = [ "aarch64-linux" ];
+   };
+ } // (args.argsOverride or {}))) (oldAttrs: {
+diff --git a/pkgs/tools/security/onlykey-agent/default.nix b/pkgs/tools/security/onlykey-agent/default.nix
+index 8be0971f964e..86095191973f 100644
+--- a/pkgs/tools/security/onlykey-agent/default.nix
++++ b/pkgs/tools/security/onlykey-agent/default.nix
+@@ -38,7 +38,7 @@ let
+     meta = oa.meta // {
+       description = "Using OnlyKey as hardware SSH and GPG agent";
+       homepage = "https://github.com/trustcrypto/onlykey-agent/tree/ledger";
+-      maintainers = with maintainers; [ kalbasit ];
++      maintainers = with lib.maintainers; [ kalbasit ];
+     };
+   });
+ in
