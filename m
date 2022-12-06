@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] matrix-synapse: 1.72.0 -> 1.73.0
-Date: Tue, 06 Dec 2022 18:07:26 +0000
-Message-ID: <204828.merged.1670350046@nixpkgs.nixlore.dev>
-In-Reply-To: <204828@nixpkgs.nixlore.dev>
-References: <204828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.cryptoparser: 0.8.0 -> 0.8.2, python310Packages.cryptolyzer: 0.8.1 -> 0.8.2
+Date: Tue, 06 Dec 2022 18:08:44 +0000
+Message-ID: <204755.merged.1670350124@nixpkgs.nixlore.dev>
+In-Reply-To: <204755@nixpkgs.nixlore.dev>
+References: <204755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204828
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204755
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 6c35c9e4ab9fc1e4732b424724db3fcbe632bf86.
+Merged into master as 93706c0f1ad4f793f99327a45b7435e1c6cbc18b.
