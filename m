@@ -1,43 +1,15 @@
-From: "kilianar" <mail@kilianar.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.107.0 -> 0.108.0
-Date: Tue, 06 Dec 2022 14:42:33 +0000
-Message-ID: <204792.patch.ddc33509516c@nixpkgs.nixlore.dev>
-In-Reply-To: <204792@nixpkgs.nixlore.dev>
-References: <204792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] python3Packages.django_4: 4.1.3 -> 4.1.4
+Date: Tue, 06 Dec 2022 14:42:40 +0000
+Message-ID: <204789.merged.1670337760@nixpkgs.nixlore.dev>
+In-Reply-To: <204789@nixpkgs.nixlore.dev>
+References: <204789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204792/commits/ddc33509516c5e3b1a3e5099dfde07c94c032ba3
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204789
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gohugoio/hugo/releases/tag/v0.108.0
----
- pkgs/applications/misc/hugo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index bfe380275899..a92a6801ba90 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.107.0";
-+  version = "0.108.0";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8Ru1T6GSz5TfMxFvUU2QgpiWNLJK+ky723qc3flrDIw=";
-+    sha256 = "sha256-MbpBGqu7IwQCf9DjSfIDi25ZGJYTI6xxSk9wPWxychw=";
-   };
- 
--  vendorSha256 = "sha256-92QLkSUrwMEZ/8pIeOj4KKtC47oN+ITxJnpp7Fb0Z10=";
-+  vendorSha256 = "sha256-qFqSpQExz4u1ngjpt2Li6dk/qz4DCKEY9IcFFCna5is=";
- 
-   doCheck = false;
- 
+Merged into release-22.11 as f2ef9ffcee6d8fb8837a80582d08e96bf2de25a3.
