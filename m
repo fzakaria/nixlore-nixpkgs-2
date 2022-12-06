@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] python3Packages.django_4: 4.1.3 -> 4.1.4
-Date: Tue, 06 Dec 2022 14:28:06 +0000
-Message-ID: <204789.c1339470993@nixpkgs.nixlore.dev>
-In-Reply-To: <204789@nixpkgs.nixlore.dev>
-References: <204789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 6.0.0 -> 6.0.1
+Date: Tue, 06 Dec 2022 14:31:04 +0000
+Message-ID: <204778.merged.1670337064@nixpkgs.nixlore.dev>
+In-Reply-To: <204778@nixpkgs.nixlore.dev>
+References: <204778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204789#issuecomment-1339470993
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204778
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test netbox paperless
+Merged into master as 545527179ae6f314a904c653fccefa570412dd38.
