@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plan9port: 2021-10-19 -> 2022-09-12
-Date: Tue, 06 Dec 2022 22:06:53 +0000
-Message-ID: <204765.merged.1670364413@nixpkgs.nixlore.dev>
-In-Reply-To: <204765@nixpkgs.nixlore.dev>
-References: <204765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.32.3 -> 1.34.0
+Date: Tue, 06 Dec 2022 22:10:25 +0000
+Message-ID: <204872.r1207409205@nixpkgs.nixlore.dev>
+In-Reply-To: <204872@nixpkgs.nixlore.dev>
+References: <204872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204765
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204872#pullrequestreview-1207409205
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b5cf5342eaecbc8395040569db17bb20d33c185.
+Approved.
+
+Reviewed-by: danderson <danderson@users.noreply.github.com>
