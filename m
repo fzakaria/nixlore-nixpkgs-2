@@ -1,58 +1,33 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: installer iso not booting on some cpus due to glibc bug
-Date: Tue, 06 Dec 2022 01:41:04 +0000
-Message-ID: <204721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] rustPlatform.buildRustPackage: build auditable binaries
+Date: Tue, 06 Dec 2022 01:45:37 +0000
+Message-ID: <204686.rc1040337172@nixpkgs.nixlore.dev>
+In-Reply-To: <204686.rc1040255300@nixpkgs.nixlore.dev>
+References: <204686@nixpkgs.nixlore.dev> <204686.rc1040255300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204721
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686#discussion_r1040337172
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically systems with AVX but without BMI2
+> diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
+> @@ -13,17 +13,19 @@ in rustPlatform.buildRustPackage rec {
+> [...]
+>    nativeBuildInputs = [ nasm cargo-c ];
+>    buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+>  
+>    checkType = "debug";
+>  
+>    postBuild = ''
+> -    cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
+> +    $cargoCommand cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
 
-Same as this debian bug:
-https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1019855
+> Due to the complexity of this, I think it is worth a separate issue once this is merged
 
-They solved it by pulling the latest stable 2.35 patches:
-https://salsa.debian.org/glibc-team/glibc/-/commit/751bcc1071fd7ca6352e00ab51936ea1c50180be
+That's fine but I do think it's something that should be resolved before `auditable` is made the default.
 
-https://sourceware.org/git/?p=glibc.git;a=history;f=sysdeps/x86_64;hb=refs/heads/release/2.35/master
+`$cargoCommand` in an "extra" step like it is here isn't too bad but much easier for everyone if people don't need to know about it.
 
-For NixOS, one workaround is to install a NixOS system to a usb drive with microcode updates enabled, and use that for the installation. This is because for this series of CPUs (Haswell, 3rd/4th gen) the BMI2 instructions are added via a microcode update.
-
-Rebuilding the iso with this overlay also works, but this is a mass-rebuild:
-```nix
-{ modulesPath, pkgs, ... }:
-
-{
-  imports = [
-    (modulesPath + "/installer/cd-dvd/installation-cd-minimal.nix")
-  ];
-
-  nixpkgs.overlays = [
-    (final: prev: {
-      glibc = prev.glibc.overrideAttrs (oldAttrs: {
-        version = "2.35-220";
-        patches = oldAttrs.patches ++ [
-          ./glibc-2.35-163-to-220.diff
-        ];
-      });
-    })
-  ];
-}
-```
-
-The diff is produced like this:
-
-```
-git clone https://sourceware.org/git/glibc.git
-cd glibc
-git checkout e7019eeeb5f9eb3bab956fb1ecfc867bf257bc9d
-git show --minimal --reverse 0e5b239f45992e4b54c6f946ecb0c410afc8bb08.. > glibc-2.35-163-to-220.diff
-```
-Where `e7019eeeb5f9eb3bab956fb1ecfc867bf257bc9d` corresponds to 2.35-220 and `0e5b239f45992e4b54c6f946ecb0c410afc8bb08` corresponds to 2.35-163 (our previous state).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/204721
+Should also mean that it works without changes for packages that have cmake, make, meson, etc build systems calling `cargo`.
