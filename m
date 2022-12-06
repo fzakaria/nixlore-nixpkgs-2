@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtwitch: init at 2.6.0
-Date: Tue, 06 Dec 2022 08:41:49 +0000
-Message-ID: <200148.c1338971294@nixpkgs.nixlore.dev>
-In-Reply-To: <200148@nixpkgs.nixlore.dev>
-References: <200148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] heroic: Add optional Wine dependencies
+Date: Tue, 06 Dec 2022 09:15:03 +0000
+Message-ID: <200076.merged.1670318103@nixpkgs.nixlore.dev>
+In-Reply-To: <200076@nixpkgs.nixlore.dev>
+References: <200076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200148#issuecomment-1338971294
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200076
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1518
+Merged into master as a46e7989c9ed80b77bbaf2080f4aa460c651ddf9.
