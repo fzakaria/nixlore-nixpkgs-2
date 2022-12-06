@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.qtbase: drop unused xlibsWrapper
-Date: Tue, 06 Dec 2022 00:22:36 +0000
-Message-ID: <204687.r1205526651@nixpkgs.nixlore.dev>
-In-Reply-To: <204687@nixpkgs.nixlore.dev>
-References: <204687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] rustPlatform.buildRustPackage: build auditable binaries
+Date: Tue, 06 Dec 2022 00:23:25 +0000
+Message-ID: <204686.rc1040255300@nixpkgs.nixlore.dev>
+In-Reply-To: <204686.patch.a6137b73f965@nixpkgs.nixlore.dev>
+References: <204686@nixpkgs.nixlore.dev> <204686.patch.a6137b73f965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204687#pullrequestreview-1205526651
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686#discussion_r1040255300
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
+> @@ -13,17 +13,19 @@ in rustPlatform.buildRustPackage rec {
+> [...]
+>    nativeBuildInputs = [ nasm cargo-c ];
+>    buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+>  
+>    checkType = "debug";
+>  
+>    postBuild = ''
+> -    cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
+> +    $cargoCommand cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Doesn't need to happen in this PR but any way we could avoid needing to do this? i.e wrap `cargo-auditable` as `cargo` or something like that?
