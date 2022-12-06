@@ -1,69 +1,42 @@
-From: "jkozak" <jkozak@users.noreply.github.com>
+From: "damianoognissanti" <damianoognissanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: userscripts in qutebrowser don't see full python environment
-Date: Tue, 06 Dec 2022 08:56:53 +0000
-Message-ID: <204752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcamera: 0.0.1 -> 0.0.2
+Date: Tue, 06 Dec 2022 08:57:31 +0000
+Message-ID: <204753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204752
-X-GitHub-Login: jkozak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204753
+X-GitHub-Login: damianoognissanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A python userscript for `qutebrowser` does not have access to the full set of packages.
+libcamera 0.0.2 has been released
+https://git.libcamera.org/libcamera/libcamera.git/commit/?id=2b1e1cd1ab12ae951fdb320968972c5c5f783e70
 
-### Steps To Reproduce
-1. create a userscript `~/.local/share/qutebrowser/userscripts/readability` containing
-```python
-!/usr/bin/env python3
+###### Description of changes
 
-import sys;print(sys.path)
+###### Things done
 
-import codecs, os
-from readability.readability import Document
-
-tmpfile=os.path.expanduser('~/.local/share/qutebrowser/userscripts/readability.html')
-if not os.path.exists(os.path.dirname(tmpfile)):
-    os.makedirs(os.path.dirname(tmpfile))
-
-with codecs.open(os.environ['QUTE_HTML'], 'r', 'utf-8') as source:
-    doc = Document(source.read())
-    content = doc.summary().replace('<html>', '<html><head><title>%s</title></head>' % doc.title())
-
-    with codecs.open(tmpfile, 'w', 'utf-8') as target:
-        target.write('<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />')
-        target.write(content)
-
-    with open(os.environ['QUTE_FIFO'], 'w') as fifo:
-        fifo.write('open -t %s' % tmpfile)
-```2. install the `python310Packages.readability-lxml` package
-3. invoke this userscript by the `qutebrowser` command
-```
-:spawn --userscript readability
-```
-4. this fails, examining the output with the `:process` command shows that the `readability` module was not found
-5. invoking the script from the CLI also fails (unsurprisingly!) but it does find the module.
-6. comparing the sys.path from the CLI run and the `qutebrowser` run shows that the latter is missing the path element `python3-3.10.8-env/lib/python3.10/site-packages` which does indeed contain the `readability-lxml` module.
-
-### Expected behavior
-userscript to be correctly invoked
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-jia:~$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.81, NixOS, 22.11 (Raccoon), 22.11.598.2d10e73416e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(jk): `""`
- - channels(root): `"nixos-22.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/204752
+GitHub: https://github.com/NixOS/nixpkgs/pull/204753
+base-commit: 5b18bcaf8121d01897855ae0ef373f9df5d78300
