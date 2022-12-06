@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add `haskell.lib.incremental` utility
-Date: Tue, 06 Dec 2022 15:27:11 +0000
-Message-ID: <204020.rc1041120023@nixpkgs.nixlore.dev>
-In-Reply-To: <204020@nixpkgs.nixlore.dev>
-References: <204020@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 15:39:05 +0000
+Message-ID: <204020.rc1041134592@nixpkgs.nixlore.dev>
+In-Reply-To: <204020.rc1041120023@nixpkgs.nixlore.dev>
+References: <204020@nixpkgs.nixlore.dev> <204020.rc1041120023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204020#discussion_r1041120023
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204020#discussion_r1041134592
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,9 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  , doHaddockQuickjump ? doHoogle && lib.versionAtLeast ghc.version "8.6"
 > +, doInstallDist ? false
 
-On first reading, I thought this flag was going to be about `sdist`.
-I've never understood why the directory is called `dist`. It is not for distributable files, although I can see a distant connection.
+I think `incrementalBuildArtifacts` can definitely be shortened to at least `buildArtifacts` (since they don't necessarily need to be used for incremental builds) and it's still an accurate name.  The question is if that could be shortened even further to just `build` or `artifacts`.
 
-So for the output name, which I believe we should try to standardize beyond just haskellPackages, I think we should find a distinct name that isn't as distorted, so as not to disturb users who expect "distributable" files in such an output. https://github.com/NixOS/nixpkgs/pull/167670 uses a derivation name suffix `incrementalBuildArtifacts` rather than an output name, but it is rather distended. Perhaps that name could be distilled into something shorter.
-
-(I hope my use of dist- words was not too distracting.)
+I would personally try to get away with shortening that to just `artifacts` since I believe that name has the right connotation: "artifacts" tends to mean historic byproducts that were ancillary to the final outcome (in both a programming context and non-programming context).  Also, the `build` in `buildArtifacts` seems superfluous since everything produced by a Nix derivation is part of a build of some sort.
