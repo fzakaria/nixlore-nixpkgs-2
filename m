@@ -1,45 +1,115 @@
-From: "binarydigitz01" <binarydigitz01@users.noreply.github.com>
+From: "binarydigitz01" <binarydigitz01@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] airshipper: 0.7.0 -> 0.10.0
-Date: Tue, 06 Dec 2022 02:55:42 +0000
-Message-ID: <204725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] airshipper: 0.7.0 -> 0.10.0 https://gitlab.com/veloren/airshipper/-/blob/v0.10.0/CHANGELOG.md
+Date: Tue, 06 Dec 2022 02:55:43 +0000
+Message-ID: <204725.patch.33ec7bf54fcf@nixpkgs.nixlore.dev>
+In-Reply-To: <204725@nixpkgs.nixlore.dev>
+References: <204725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204725/commits/33ec7bf54fcfc506353ad877273ea857c172c4df
 X-GitHub-Login: binarydigitz01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…lob/v0.10.0/CHANGELOG.md
-
-###### Description of changes
-
-Changelog: https://gitlab.com/veloren/airshipper/-/blob/v0.10.0/CHANGELOG.md
-
-###### Things done
-
-Some assets files were changed, so I needed to change them, and add compilation support for rust unstable features.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204725
-base-commit: 1b33417f69610f1e9e9a031e412e6ddf24990375
+ pkgs/games/airshipper/default.nix | 59 +++++++++++++++++++++++--------
+ 1 file changed, 45 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/games/airshipper/default.nix b/pkgs/games/airshipper/default.nix
+index 4fc37b0ca25c..227de62b4734 100644
+--- a/pkgs/games/airshipper/default.nix
++++ b/pkgs/games/airshipper/default.nix
+@@ -12,30 +12,58 @@
+ , libXrandr
+ , libXi
+ , libXcursor
++, udev
++, alsa-lib
++, stdenv
++, libxcb
+ , pkg-config
+ , makeWrapper
++, writeShellScript
++, patchelf
+ }:
+-
+-rustPlatform.buildRustPackage rec {
++let
++  version = "0.10.0";
++  # Patch for airshipper to install veloren
++  patch = let
++    runtimeLibs = [
++      udev
++      alsa-lib
++      stdenv.cc.cc.lib
++      libxkbcommon
++      libxcb
++      libX11
++      libXcursor
++      libXrandr
++      libXi
++      vulkan-loader
++      libGL
++    ];
++  in
++    writeShellScript "patch" ''
++      echo "making binaries executable"
++      chmod +x {veloren-voxygen,veloren-server-cli}
++      echo "patching dynamic linkers"
++      ${patchelf}/bin/patchelf \
++        --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" \
++        veloren-server-cli
++      ${patchelf}/bin/patchelf \
++        --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" \
++        --set-rpath "${lib.makeLibraryPath runtimeLibs}" \
++        veloren-voxygen
++  '';
++in
++rustPlatform.buildRustPackage {
+   pname = "airshipper";
+-  version = "0.7.0";
++  inherit version;
+ 
+   src = fetchFromGitLab {
+     owner = "Veloren";
+     repo = "airshipper";
+     rev = "v${version}";
+-    sha256 = "sha256-nOE9ZNHxLEAnMkuBSpxmeq3DxkRIlcoase6AxU+eFug=";
++    sha256 = "sha256-5zP1Ye1fJNQp8eWKwdxLqBr4qzBfWEEBsJ9s7+8idL4=";
+   };
+ 
+-  patches = [
+-    # this *should* be merged in time for the release following 0.7.0
+-    (fetchpatch {
+-      url = "https://github.com/veloren/Airshipper/commit/97fc986ab4cbf59f2c764f647710f19db86031b4.patch";
+-      hash = "sha256-Sg5et+yP6Z44wV/t9zqKLpg1C0cq6rV+3WrzAH4Za3U=";
+-    })
+-  ];
+-
+-  cargoSha256 = "sha256-s3seKVEhXyOVlt3a8cubzRWoB4SVQpdCmq12y0FpDUw=";
++  cargoSha256 = "sha256-oksJYuuHdfP5mMQ+zYHH5SgD6YUK+zE3+AY90ZzHRUU=";
+ 
+   buildInputs = [
+     openssl
+@@ -49,9 +77,11 @@ rustPlatform.buildRustPackage rec {
+   ];
+   nativeBuildInputs = [ pkg-config makeWrapper ];
+ 
++  RUSTC_BOOTSTRAP = 1; # We need rust unstable features
++
+   postInstall = ''
+     install -Dm444 -t "$out/share/applications" "client/assets/net.veloren.airshipper.desktop"
+-    install -Dm444    "client/assets/logo.ico"  "$out/share/icons/net.veloren.airshipper.ico"
++    install -Dm444    "client/assets/net.veloren.airshipper.png"  "$out/share/icons/net.veloren.airshipper.png"
+   '';
+ 
+   postFixup =
+@@ -70,6 +100,7 @@ rustPlatform.buildRustPackage rec {
+     in
+     ''
+       patchelf --set-rpath "${libPath}" "$out/bin/airshipper"
++      wrapProgram "$out/bin/airshipper" --set VELOREN_PATCHER "${patch}"
+     '';
+ 
+   doCheck = false;
