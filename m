@@ -1,34 +1,15 @@
-From: "Jack Kelly" <jack@jackkelly.name>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: fix hash
-Date: Tue, 06 Dec 2022 10:02:53 +0000
-Message-ID: <204756.patch.9adcaceb2c40@nixpkgs.nixlore.dev>
-In-Reply-To: <204756@nixpkgs.nixlore.dev>
-References: <204756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] terraform-providers: update 2022-12-06
+Date: Tue, 06 Dec 2022 10:04:52 +0000
+Message-ID: <204726.merged.1670321092@nixpkgs.nixlore.dev>
+In-Reply-To: <204726@nixpkgs.nixlore.dev>
+References: <204726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204756/commits/9adcaceb2c408baa4e3721375dc26eff01936d6a
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204726
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous hash corresponded to wolfssl-5.5.2, but it looks like
-everyone was getting cache hits on the built outputs and nobody
-noticed.
----
- pkgs/development/libraries/wolfssl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
-index 580af7235e05..e61a6f6c3931 100644
---- a/pkgs/development/libraries/wolfssl/default.nix
-+++ b/pkgs/development/libraries/wolfssl/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     rev = "v${version}-stable";
--    hash = "sha256-d8DDyEsK35WK7c0udZI5HxQLO+mbod8hlbSoa3IWWS0=";
-+    hash = "sha256-36L7kZ9Dqp3pDjodqELBdSBFwrf+GnRP7KNFYrRUCuU=";
-   };
- 
-   postPatch = ''
+Merged into master as bd5bde3e99da9df19aa450bbaddc93c1f5c93f9c.
