@@ -1,8 +1,8 @@
 From: "luxus" <luxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netbird: 0.11.3 -> 0.11.4
-Date: Tue, 06 Dec 2022 21:08:56 +0000
-Message-ID: <204854.reopened.1670360936@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 21:09:45 +0000
+Message-ID: <204854.closed.1670360985@nixpkgs.nixlore.dev>
 In-Reply-To: <204854@nixpkgs.nixlore.dev>
 References: <204854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
