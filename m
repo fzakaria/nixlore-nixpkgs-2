@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zbar: fix build on darwin
-Date: Tue, 06 Dec 2022 01:56:38 +0000
-Message-ID: <204698.merged.1670291798@nixpkgs.nixlore.dev>
-In-Reply-To: <204698@nixpkgs.nixlore.dev>
-References: <204698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-22.11]: zfs: 2.1.6 -> 2.1.7
+Date: Tue, 06 Dec 2022 02:02:36 +0000
+Message-ID: <204659.c1338622110@nixpkgs.nixlore.dev>
+In-Reply-To: <204659@nixpkgs.nixlore.dev>
+References: <204659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204698
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204659#issuecomment-1338622110
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 477580bb20c442c151297fb8202e7a386b8b5228.
+@ofborg test zfs
