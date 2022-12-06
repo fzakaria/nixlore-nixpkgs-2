@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linkchecker: 10.2.0 -> 10.2.1
-Date: Tue, 06 Dec 2022 10:43:00 +0000
-Message-ID: <204762.patch.163c9aefd065@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linkchecker: add changelog to meta
+Date: Tue, 06 Dec 2022 10:43:01 +0000
+Message-ID: <204762.patch.5c1b0ff5ccdf@nixpkgs.nixlore.dev>
 In-Reply-To: <204762@nixpkgs.nixlore.dev>
 References: <204762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204762/commits/163c9aefd065b2d27503b18d5acfae11e58666d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204762/commits/5c1b0ff5ccdf6a6911811e8eaadacf41b89593d9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/linkchecker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/linkchecker/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
-index 1facde5bc792..1e998573ffc9 100644
+index 1e998573ffc9..35766304bb56 100644
 --- a/pkgs/tools/networking/linkchecker/default.nix
 +++ b/pkgs/tools/networking/linkchecker/default.nix
-@@ -6,7 +6,7 @@ let
- in
- pypkgs.buildPythonApplication rec {
-   pname = "linkchecker";
--  version = "10.2.0";
-+  version = "10.2.1";
-   format = "pyproject";
- 
-   disabled = pypkgs.pythonOlder "3.7";
-@@ -14,8 +14,8 @@ pypkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "v" + version;
--    hash = "sha256-wMiKS14fX5mkY1OwxQPFKm7i4WMFQKg3tdZZqD0g0Rw=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-z7Qp74cai8GfsxB4n9dSCWQepp0/4PimFiRJQBaVSoo=";
+@@ -50,7 +50,8 @@ pypkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Check websites for broken links";
+     homepage = "https://linkcheck.github.io/linkchecker/";
+-    license = licenses.gpl2;
++    changelog = "https://github.com/linkchecker/linkchecker/releases/tag/v${version}";
++    license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ peterhoeg tweber ];
    };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ }
