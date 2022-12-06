@@ -1,24 +1,19 @@
-From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Read It Later - Wallabag Client for desktop
-Date: Tue, 06 Dec 2022 15:03:43 +0000
-Message-ID: <204794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorflow: fix on x86_64-darwin
+Date: Tue, 06 Dec 2022 15:08:16 +0000
+Message-ID: <204743.c1339525231@nixpkgs.nixlore.dev>
+In-Reply-To: <204743@nixpkgs.nixlore.dev>
+References: <204743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204794
-X-GitHub-Login: Birdthatcantfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204743#issuecomment-1339525231
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Wallabag Client for desktop.
+Result of `nixpkgs-review pr 204743` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  1 package built:
 
-* homepage URL:  https://gitlab.gnome.org/World/read-it-later
-* source URL: https://gitlab.gnome.org/World/read-it-later
-* license: gpl3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/204794
+- python3Packages.tensorflow
