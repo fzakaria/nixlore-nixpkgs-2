@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emptty: init at 0.9.0
-Date: Tue, 06 Dec 2022 08:41:52 +0000
-Message-ID: <203179.c1338971362@nixpkgs.nixlore.dev>
-In-Reply-To: <203179@nixpkgs.nixlore.dev>
-References: <203179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-11-28
+Date: Tue, 06 Dec 2022 11:37:30 +0000
+Message-ID: <203426.merged.1670326650@nixpkgs.nixlore.dev>
+In-Reply-To: <203426@nixpkgs.nixlore.dev>
+References: <203426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203179#issuecomment-1338971362
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203426
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1518
+Merged into master as 089fb184207c4092392cc7f2d1918ca3bf40b305.
