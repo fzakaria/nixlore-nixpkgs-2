@@ -1,24 +1,20 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-with-addons: fix not found liblua.so
-Date: Tue, 06 Dec 2022 11:46:11 +0000
-Message-ID: <204642.rc1040868771@nixpkgs.nixlore.dev>
-In-Reply-To: <204642.patch.6ea6e3ca2916@nixpkgs.nixlore.dev>
-References: <204642@nixpkgs.nixlore.dev> <204642.patch.6ea6e3ca2916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.11] mesa: 22.2.3 -> 22.2.4
+Date: Tue, 06 Dec 2022 11:47:41 +0000
+Message-ID: <204770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204642#discussion_r1040868771
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204770
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-> @@ -1,4 +1,6 @@
-> -{ symlinkJoin, makeWrapper, fcitx5, fcitx5-lua, fcitx5-configtool, fcitx5-qt, fcitx5-gtk, addons ? [] }:
-> +{ lib, symlinkJoin, makeWrapper, fcitx5, fcitx5-lua, fcitx5-configtool, fcitx5-qt, fcitx5-gtk, addons ? [ ] }:
+Bot-based backport to `staging-22.11`, triggered by a label in #203408.
 
-```suggestion
-{ lib, symlinkJoin, makeWrapper, fcitx5, fcitx5-configtool, fcitx5-qt, fcitx5-gtk, addons ? [ ] }:
-```
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-fcitx5-lua is an optional addon. I don't suggest adding it as a dependency directly.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204770
+base-commit: 64638e1810065f17a76e979ac8d06ec69b902268
