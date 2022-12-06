@@ -1,55 +1,42 @@
-From: "colin-arnott-xero" <colin-arnott-xero@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: podman: confusing reference to podman-mac-helper
-Date: Tue, 06 Dec 2022 22:16:04 +0000
-Message-ID: <204874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liblapack: fix cross-compilation
+Date: Tue, 06 Dec 2022 22:25:07 +0000
+Message-ID: <204875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204874
-X-GitHub-Login: colin-arnott-xero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204875
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-podman suggests you use a non-existant binary.
+###### Description of changes
 
-### Steps To Reproduce
-steps to reproduce the behavior:
-```console
-[user@localhost:~]$ podman init --now
-...
+3.11 now attempts to run host platform binaries at build time by default. Fortunately, this can be easily disabled. These binaries test certain compiler behaviors and are for informational purposes only. Apparently, they cause problems with GCC 12 as well and therefore will likely be disabled by default in the next release, see: https://github.com/Reference-LAPACK/lapack/issues/757
 
-The system helper service is not installed; the default Docker API socket
-address can't be used by podman. If you would like to install it run the
-following commands:
+###### Things done
 
-	sudo /nix/store/yplbfq96nwb894s12ghmwjk618f7q92a-podman-4.3.1/bin/podman-mac-helper install
-	podman machine stop default; podman machine start default
-
-...
-```
-### Expected behavior
-should we try and patch out [these lines](https://github.com/containers/podman/blob/e4e7e41ce5f87987e70d4ef85c598bcc8fcb07f6/pkg/machine/qemu/machine.go#L1509-11) to prevent new user confusion?
-
-### Additional context
-we could also try and include `podman-mac-helper`, but it seems like it would make things worse, and the right solution is a nix-darwin module?
-
-### Notify maintainers
-@marsam @adisbladis @saschagrunert @vdemeester @zowoq
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 22.1.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(user): `"darwin, home-manager"`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/x070biyjfvlvkf7qpypmfspxzy9a3y3n-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] armv6l-linux (cross)
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/204874
+GitHub: https://github.com/NixOS/nixpkgs/pull/204875
+base-commit: 151aba4b267f8ac1f33132b72ed25ce242bf0df5
