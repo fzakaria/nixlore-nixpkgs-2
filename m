@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] isabelle: Use prebuilt z3
-Date: Tue, 06 Dec 2022 19:57:53 +0000
-Message-ID: <204330.c1339932515@nixpkgs.nixlore.dev>
-In-Reply-To: <204330@nixpkgs.nixlore.dev>
-References: <204330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mame: refactor
+Date: Tue, 06 Dec 2022 20:11:40 +0000
+Message-ID: <204370.c1339948192@nixpkgs.nixlore.dev>
+In-Reply-To: <204370@nixpkgs.nixlore.dev>
+References: <204370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204330#issuecomment-1339932515
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204370#issuecomment-1339948192
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, but that did not work in the past either. And without being able to debug locally, I can't really fix that
+Forgot about this PR, will review soon :eyes:.
