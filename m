@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] pulseaudio: reference wrapped binaries in service files
-Date: Tue, 06 Dec 2022 08:40:23 +0000
-Message-ID: <204446.merged.1670316023@nixpkgs.nixlore.dev>
-In-Reply-To: <204446@nixpkgs.nixlore.dev>
-References: <204446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proj: 9.1.0 -> 9.1.1
+Date: Tue, 06 Dec 2022 09:41:34 +0000
+Message-ID: <204148.c1339042012@nixpkgs.nixlore.dev>
+In-Reply-To: <204148@nixpkgs.nixlore.dev>
+References: <204148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204446
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204148#issuecomment-1339042012
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 6d3fc36c541ae715d43db5c1355890f39024b26f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgs-review-running-out-of-memory/23766/1
