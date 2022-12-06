@@ -1,85 +1,41 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "wackbyte" <wackbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zee: fix for rust 1.65
-Date: Tue, 06 Dec 2022 21:19:27 +0000
-Message-ID: <204862.patch.671172a6a7bc@nixpkgs.nixlore.dev>
-In-Reply-To: <204862@nixpkgs.nixlore.dev>
-References: <204862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imgbrd-grabber: fix build
+Date: Tue, 06 Dec 2022 21:24:05 +0000
+Message-ID: <204863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204862/commits/671172a6a7bc0ef5738f95548cbaab7cca6acc38
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204863
+X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/zee/default.nix     |  9 ++++--
- .../zee/update-ropey-for-rust-1.65.diff       | 28 +++++++++++++++++++
- 2 files changed, 35 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/editors/zee/update-ropey-for-rust-1.65.diff
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/zee/default.nix b/pkgs/applications/editors/zee/default.nix
-index 9442044a1697..8de11fd5d59c 100644
---- a/pkgs/applications/editors/zee/default.nix
-+++ b/pkgs/applications/editors/zee/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, stdenv, Security }:
-+{ lib, rustPlatform, fetchFromGitHub, fetchpatch, pkg-config, openssl, stdenv, Security }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zee";
-@@ -11,6 +11,11 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-/9SogKOaXdFDB+e0//lrenTTbfmXqNFGr23L+6Pnm8w=";
-   };
- 
-+  cargoPatches = [
-+    # fixed upstream but unreleased
-+    ./update-ropey-for-rust-1.65.diff
-+  ];
-+
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
-@@ -20,7 +25,7 @@ rustPlatform.buildRustPackage rec {
-   # see https://github.com/zee-editor/zee#syntax-highlighting
-   ZEE_DISABLE_GRAMMAR_BUILD=1;
- 
--  cargoSha256 = "sha256-mbqI1csnU95VWgax4GjIxB+nhMtmpaeJ8QQ3qb0hY4c=";
-+  cargoHash = "sha256-fBBjtjM7AnyAL6EOFstL4h6yS+UoLgxck6Mc0tJcXaI=";
- 
-   meta = with lib; {
-     description = "A modern text editor for the terminal written in Rust";
-diff --git a/pkgs/applications/editors/zee/update-ropey-for-rust-1.65.diff b/pkgs/applications/editors/zee/update-ropey-for-rust-1.65.diff
-new file mode 100644
-index 000000000000..edc3f6baa4b7
---- /dev/null
-+++ b/pkgs/applications/editors/zee/update-ropey-for-rust-1.65.diff
-@@ -0,0 +1,28 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+index 7159c28..0fa43c2 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -1248,9 +1248,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "ropey"
-+-version = "1.4.1"
-++version = "1.5.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "fa0dd9b26e2a102b33d400b7b7d196c81a4014eb96eda90b1c5b48d7215d9633"
-++checksum = "bbd22239fafefc42138ca5da064f3c17726a80d2379d817a3521240e78dd0064"
-+ dependencies = [
-+  "smallvec",
-+  "str_indices",
-+@@ -1408,9 +1408,9 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
-+ 
-+ [[package]]
-+ name = "str_indices"
-+-version = "0.3.2"
-++version = "0.4.0"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "adfad63a1b47951101cd667a85b2959a62910cf03f814fff25df89c460b873f8"
-++checksum = "9d9199fa80c817e074620be84374a520062ebac833f358d74b37060ce4a0f2c0"
-+ 
-+ [[package]]
-+ name = "strsim"
+TypeScript v7.9.3 ([updated in this commit](https://github.com/NixOS/nixpkgs/commit/3a5e1d626cea9459a8e4ce65ef1ba77bbeef61e9)) seems to have introduced a new compilation error, causing the build to fail. This patch is a simple workaround until it is updated upstream.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204863
+base-commit: 09b51c9ed87e1b1081cd8283bb289e6e91cf1107
