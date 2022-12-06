@@ -1,19 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airshipper: 0.7.0 -> 0.10.0
-Date: Tue, 06 Dec 2022 05:47:01 +0000
-Message-ID: <204725.r1205875113@nixpkgs.nixlore.dev>
-In-Reply-To: <204725@nixpkgs.nixlore.dev>
-References: <204725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdds: Get source archives from gitlab
+Date: Tue, 06 Dec 2022 05:47:35 +0000
+Message-ID: <204729.rc1040503231@nixpkgs.nixlore.dev>
+In-Reply-To: <204729.rc1040421966@nixpkgs.nixlore.dev>
+References: <204729@nixpkgs.nixlore.dev> <204729.rc1040421966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204725#pullrequestreview-1205875113
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204729#discussion_r1040503231
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/mdds/default.nix b/pkgs/development/libraries/mdds/default.nix
+> @@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+>    version = "2.0.2";
+>  
+>    src = fetchurl {
+> -    url = "https://kohei.us/files/${pname}/src/${pname}-${version}.tar.bz2";
+> +    url = "https://gitlab.com/${pname}/${pname}/-/archive/${version}/mdds-${version}.tar.bz2";
 
-I was getting errors when I was trying to install veloren, we might need to package the patcher as well: https://github.com/veloren/Airshipper/blob/636405c81aee19d1103a6973b16922ac60804b01/flake.nix#L107
-
-I will hand this to @yusdacra
+Disregard, I had things backwards in my head.
