@@ -1,33 +1,15 @@
-From: "wackbyte" <wackbyte@pm.me>
+From: "PetarKirov" <PetarKirov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.eamodio.gitlens: 2022.11.2204 -> 2022.12.604
-Date: Tue, 06 Dec 2022 16:17:24 +0000
-Message-ID: <204813.patch.ff7b380d8ec0@nixpkgs.nixlore.dev>
-In-Reply-To: <204813@nixpkgs.nixlore.dev>
-References: <204813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-22.11]: zfs: 2.1.6 -> 2.1.7
+Date: Tue, 06 Dec 2022 16:18:01 +0000
+Message-ID: <204659.c1339623122@nixpkgs.nixlore.dev>
+In-Reply-To: <204659@nixpkgs.nixlore.dev>
+References: <204659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204813/commits/ff7b380d8ec06798278e651a064edb063c7e8169
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204659#issuecomment-1339623122
+X-GitHub-Login: PetarKirov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 897c957fe4bb..6bb6db618ad0 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -891,8 +891,8 @@ let
-         mktplcRef = {
-           name = "gitlens";
-           publisher = "eamodio";
--          version = "2022.11.2204";
--          sha256 = "0npr9fymfjnrq7xvfj6fdc04lysz28qncf9r8syv0w9873f3695h";
-+          version = "2022.12.604";
-+          sha256 = "sha256-yfqGITviASp5ZDEJA+zyVz1LpPWV4FM/4fU4eq52Xng=";
-         };
-         meta = with lib; {
-           changelog = "https://marketplace.visualstudio.com/items/eamodio.gitlens/changelog";
+@SuperSandro2000 is this PR ready for merging? Are there any blockers for that?
