@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mockery: 2.14.1 -> 2.15.0
-Date: Tue, 06 Dec 2022 17:06:10 +0000
-Message-ID: <204800.merged.1670346370@nixpkgs.nixlore.dev>
-In-Reply-To: <204800@nixpkgs.nixlore.dev>
-References: <204800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: remove reference to deltachat-desktop in overrides
+Date: Tue, 06 Dec 2022 17:07:22 +0000
+Message-ID: <204776.c1339692736@nixpkgs.nixlore.dev>
+In-Reply-To: <204776@nixpkgs.nixlore.dev>
+References: <204776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204800
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204776#issuecomment-1339692736
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6695650be1f1f90ac5eb2500ca228dd967e8b8f.
+Sorry about that!
