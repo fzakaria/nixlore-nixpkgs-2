@@ -1,115 +1,106 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.openrazer: 3.3.0 -> 3.5.1
-Date: Tue, 06 Dec 2022 01:22:28 +0000
-Message-ID: <204716.patch.e2c79b3e4a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <204716@nixpkgs.nixlore.dev>
-References: <204716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qtbase: drop unused xlibsWrapper
+Date: Tue, 06 Dec 2022 01:22:40 +0000
+Message-ID: <204687.c1338535817@nixpkgs.nixlore.dev>
+In-Reply-To: <204687@nixpkgs.nixlore.dev>
+References: <204687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204716/commits/e2c79b3e4a2d9e9ef4072417be10a8faf888d081
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204687#issuecomment-1338535817
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openrazer/openrazer/compare/v3.3.0...v3.5.1
----
- .../python-modules/openrazer/common.nix       |  6 ++++--
- .../python-modules/openrazer/daemon.nix       | 21 +++++++++++--------
- .../python-modules/openrazer/pylib.nix        |  5 ++++-
- 3 files changed, 20 insertions(+), 12 deletions(-)
+Result of `nixpkgs-review pr 204687` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/openrazer/common.nix b/pkgs/development/python-modules/openrazer/common.nix
-index 2f413a46d6c9..4d0fa4ed18b9 100644
---- a/pkgs/development/python-modules/openrazer/common.nix
-+++ b/pkgs/development/python-modules/openrazer/common.nix
-@@ -1,13 +1,15 @@
- { lib
- , fetchFromGitHub
- }: rec {
--  version = "3.3.0";
-+  version = "3.5.1";
-+
-   src = fetchFromGitHub {
-     owner = "openrazer";
-     repo = "openrazer";
-     rev = "v${version}";
--    sha256 = "1lw2cpj2xzwcsn5igrqj3f6m2v5n6zp1xa9vv3j9f9r2fbb48jcl";
-+    sha256 = "sha256-6YU2tl17LpDZe9pQ1a+B2SGIhqGdwME3Db6umVz7RLc=";
-   };
-+
-   meta = with lib; {
-     homepage = "https://openrazer.github.io/";
-     license = licenses.gpl2Only;
-diff --git a/pkgs/development/python-modules/openrazer/daemon.nix b/pkgs/development/python-modules/openrazer/daemon.nix
-index 4c551bc7150f..31fbdc462682 100644
---- a/pkgs/development/python-modules/openrazer/daemon.nix
-+++ b/pkgs/development/python-modules/openrazer/daemon.nix
-@@ -16,13 +16,21 @@
- let
-   common = import ./common.nix { inherit lib fetchFromGitHub; };
- in
--buildPythonPackage (common // rec {
-+buildPythonPackage (common // {
-   pname = "openrazer_daemon";
- 
-   disabled = !isPy3k;
- 
-   outputs = [ "out" "man" ];
- 
-+  prePatch = ''
-+    cd daemon
-+  '';
-+
-+  postPatch = ''
-+    substituteInPlace openrazer_daemon/daemon.py --replace "plugdev" "openrazer"
-+  '';
-+
-   nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
- 
-   propagatedBuildInputs = [
-@@ -35,18 +43,13 @@ buildPythonPackage (common // rec {
-     setproctitle
-   ];
- 
--  prePatch = ''
--    cd daemon
--  '';
--
--  postPatch = ''
--    substituteInPlace openrazer_daemon/daemon.py --replace "plugdev" "openrazer"
--  '';
--
-   postBuild = ''
-     DESTDIR="$out" PREFIX="" make install manpages
-   '';
- 
-+  # no tests run
-+  doCheck = false;
-+
-   meta = common.meta // {
-     description = "An entirely open source user-space daemon that allows you to manage your Razer peripherals on GNU/Linux";
-   };
-diff --git a/pkgs/development/python-modules/openrazer/pylib.nix b/pkgs/development/python-modules/openrazer/pylib.nix
-index fb83d64c5020..257fb589ba7b 100644
---- a/pkgs/development/python-modules/openrazer/pylib.nix
-+++ b/pkgs/development/python-modules/openrazer/pylib.nix
-@@ -9,7 +9,7 @@
- let
-   common = import ./common.nix { inherit lib fetchFromGitHub; };
- in
--buildPythonPackage (common // rec {
-+buildPythonPackage (common // {
-   pname = "openrazer";
- 
-   sourceRoot = "source/pylib";
-@@ -20,6 +20,9 @@ buildPythonPackage (common // rec {
-     openrazer-daemon
-   ];
- 
-+  # no tests run
-+  doCheck = false;
-+
-   meta = common.meta // {
-     description = "An entirely open source Python library that allows you to manage your Razer peripherals on GNU/Linux";
-   };
+  1 package marked as broken and skipped:
+
+- obs-studio-plugins.obs-hyperion
+
+  84 packages built:
+
+- beamerpresenter (beamerpresenter-mupdf)
+- beamerpresenter-poppler
+- calcmysky
+- calibre
+- cudaPackages.nsight_compute
+- cutemaze
+- duckstation
+- fcitx5-chinese-addons
+- fcitx5-configtool
+- fcitx5-unikey
+- fcitx5-with-addons
+- gpxsee-qt6
+- jami-client
+- ladybird
+- libsForQt5.fcitx5-qt (plasma5Packages.fcitx5-qt)
+- maestral-gui
+- mozillavpn
+- obs-studio
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.wlrobs
+- pokefinder
+- prismlauncher
+- python310Packages.pyqt6
+- python310Packages.pyqt6-webengine
+- python39Packages.pyqt6
+- python39Packages.pyqt6-webengine
+- qMasterPassword
+- qmmp
+- qt6.full (qt6Packages.full)
+- qt6.qmake (qt6Packages.qmake)
+- qt6.qt3d (qt6Packages.qt3d)
+- qt6.qt5compat (qt6Packages.qt5compat)
+- qt6.qtbase (qt6Packages.qtbase)
+- qt6.qtcharts (qt6Packages.qtcharts)
+- qt6.qtconnectivity (qt6Packages.qtconnectivity)
+- qt6.qtdatavis3d (qt6Packages.qtdatavis3d)
+- qt6.qtdeclarative (qt6Packages.qtdeclarative)
+- qt6.qtdoc (qt6Packages.qtdoc)
+- qt6.qthttpserver (qt6Packages.qthttpserver)
+- qt6.qtimageformats (qt6Packages.qtimageformats)
+- qt6.qtlanguageserver (qt6Packages.qtlanguageserver)
+- qt6.qtlottie (qt6Packages.qtlottie)
+- qt6.qtmultimedia (qt6Packages.qtmultimedia)
+- qt6.qtnetworkauth (qt6Packages.qtnetworkauth)
+- qt6.qtpositioning (qt6Packages.qtpositioning)
+- qt6.qtquick3d (qt6Packages.qtquick3d)
+- qt6.qtquick3dphysics (qt6Packages.qtquick3dphysics)
+- qt6.qtquicktimeline (qt6Packages.qtquicktimeline)
+- qt6.qtremoteobjects (qt6Packages.qtremoteobjects)
+- qt6.qtscxml (qt6Packages.qtscxml)
+- qt6.qtsensors (qt6Packages.qtsensors)
+- qt6.qtserialbus (qt6Packages.qtserialbus)
+- qt6.qtserialport (qt6Packages.qtserialport)
+- qt6.qtshadertools (qt6Packages.qtshadertools)
+- qt6.qtspeech (qt6Packages.qtspeech)
+- qt6.qtsvg (qt6Packages.qtsvg)
+- qt6.qttools (qt6Packages.qttools)
+- qt6.qttranslations (qt6Packages.qttranslations)
+- qt6.qtvirtualkeyboard (qt6Packages.qtvirtualkeyboard)
+- qt6.qtwayland (qt6Packages.qtwayland)
+- qt6.qtwebchannel (qt6Packages.qtwebchannel)
+- qt6.qtwebengine (qt6Packages.qtwebengine)
+- qt6.qtwebsockets (qt6Packages.qtwebsockets)
+- qt6.qtwebview (qt6Packages.qtwebview)
+- qt6Packages.kcoreaddons
+- qt6Packages.poppler
+- qt6Packages.qtpbfimageplugin
+- qt6Packages.quazip
+- qt6Packages.qxlsx
+- qutebrowser-qt6
+- retext
+- stellarium
+- tdesktop
+- zeal-qt6
+- zint
