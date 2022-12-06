@@ -1,41 +1,71 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "Elliot" <hack00mind@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v2raya: init at 2.0.0
-Date: Tue, 06 Dec 2022 15:51:27 +0000
-Message-ID: <204807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v2raya: init at 2.0.0
+Date: Tue, 06 Dec 2022 15:51:28 +0000
+Message-ID: <204807.patch.08d651764f59@nixpkgs.nixlore.dev>
+In-Reply-To: <204807@nixpkgs.nixlore.dev>
+References: <204807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204807/commits/08d651764f5955acd3800c65bff4934762dd2f41
 X-GitHub-Login: Eliot00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Update nixos/modules/services/networking/v2raya.nix
 
-Closes #158554
+Co-authored-by: zendo <linzway@qq.com>
 
-###### Things done
+Update nixos/modules/services/networking/v2raya.nix
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Co-authored-by: zendo <linzway@qq.com>
 
+Update pkgs/tools/networking/v2raya/default.nix
+
+Co-authored-by: zendo <linzway@qq.com>
+
+Update pkgs/tools/networking/v2raya/default.nix
+
+Co-authored-by: zendo <linzway@qq.com>
+
+Update nixos/modules/services/networking/v2raya.nix
+
+Co-authored-by: zendo <linzway@qq.com>
+
+Update pkgs/tools/networking/v2raya/default.nix
+
+Co-authored-by: zendo <linzway@qq.com>
+
+Update nixos/modules/services/networking/v2raya.nix
+
+Co-authored-by: zendo <linzway@qq.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204807
-base-commit: bee0009e1e704fdeaf56ee9f1999e2e56b29c831
+ .../from_md/release-notes/rl-2305.section.xml |     8 +
+ .../manual/release-notes/rl-2305.section.md   |     2 +
+ nixos/modules/module-list.nix                 |     1 +
+ nixos/modules/services/networking/v2raya.nix  |    39 +
+ pkgs/tools/networking/v2raya/default.nix      |    71 +
+ pkgs/tools/networking/v2raya/package.json     |    52 +
+ pkgs/tools/networking/v2raya/yarn.lock        |  9381 ++++++++++++++
+ pkgs/tools/networking/v2raya/yarn.nix         | 10101 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               |     2 +
+ 9 files changed, 19657 insertions(+)
+ create mode 100644 nixos/modules/services/networking/v2raya.nix
+ create mode 100644 pkgs/tools/networking/v2raya/default.nix
+ create mode 100644 pkgs/tools/networking/v2raya/package.json
+ create mode 100644 pkgs/tools/networking/v2raya/yarn.lock
+ create mode 100644 pkgs/tools/networking/v2raya/yarn.nix
+
+[nixlore: this patch is 878425 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+diff --git a/nixos/modules/services/networking/v2raya.nix b/nixos/modules/services/networking/v2raya.nix
+diff --git a/pkgs/tools/networking/v2raya/default.nix b/pkgs/tools/networking/v2raya/default.nix
+diff --git a/pkgs/tools/networking/v2raya/package.json b/pkgs/tools/networking/v2raya/package.json
+diff --git a/pkgs/tools/networking/v2raya/yarn.lock b/pkgs/tools/networking/v2raya/yarn.lock
+diff --git a/pkgs/tools/networking/v2raya/yarn.nix b/pkgs/tools/networking/v2raya/yarn.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/08d651764f5955acd3800c65bff4934762dd2f41.patch
