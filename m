@@ -1,126 +1,39 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shadow: cleanup
-Date: Tue, 06 Dec 2022 18:28:05 +0000
-Message-ID: <204836.patch.05046655d84f@nixpkgs.nixlore.dev>
-In-Reply-To: <204836@nixpkgs.nixlore.dev>
-References: <204836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.strenum: 0.4.8 -> 0.4.9
+Date: Tue, 06 Dec 2022 18:29:21 +0000
+Message-ID: <204837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204836/commits/05046655d84faf0fc6031bf78a384160050a3fc0
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204837
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/shadow/default.nix | 71 ++++++++++++-----------
- 1 file changed, 37 insertions(+), 34 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
-index 96dfd3b4bd8f..2d0e60716290 100644
---- a/pkgs/os-specific/linux/shadow/default.nix
-+++ b/pkgs/os-specific/linux/shadow/default.nix
-@@ -1,14 +1,16 @@
--{ lib, stdenv, nixosTests, fetchpatch, fetchFromGitHub, autoreconfHook, libxslt
--, libxml2 , docbook_xml_dtd_45, docbook_xsl, itstool, flex, bison, runtimeShell
--, libxcrypt, pam ? null, glibcCross ? null
-+{ lib, stdenv, fetchFromGitHub
-+, runtimeShell, nixosTests, fetchpatch
-+, autoreconfHook, bison, flex
-+, docbook_xml_dtd_45, docbook_xsl
-+, itstool , libxml2, libxslt
-+, libxcrypt
-+, glibcCross ? null
-+, pam ? null
- , withTcb ? stdenv.isLinux, tcb
- }:
--
- let
--
-   glibc =
--    if stdenv.hostPlatform != stdenv.buildPlatform
--    then glibcCross
-+    if stdenv.hostPlatform != stdenv.buildPlatform then glibcCross
-     else assert stdenv.hostPlatform.libc == "glibc"; stdenv.cc.libc;
- 
- in
-@@ -24,12 +26,19 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-L54DhdBYthfB9436t/XWXiqKhW7rfd0GLS7pYGB32rA=";
-   };
- 
-+  outputs = [ "out" "su" "dev" "man" ];
-+
-+  RUNTIME_SHELL = runtimeShell;
-+
-+  nativeBuildInputs = [
-+    autoreconfHook bison flex
-+    docbook_xml_dtd_45 docbook_xsl
-+    itstool libxml2 libxslt
-+  ];
-+
-   buildInputs = [ libxcrypt ]
-     ++ lib.optional (pam != null && stdenv.isLinux) pam
-     ++ lib.optional withTcb tcb;
--  nativeBuildInputs = [autoreconfHook libxslt libxml2
--    docbook_xml_dtd_45 docbook_xsl flex bison itstool
--    ];
- 
-   patches = [
-     ./keep-path.patch
-@@ -44,16 +53,10 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  RUNTIME_SHELL = runtimeShell;
--
-   # The nix daemon often forbids even creating set[ug]id files.
--  postPatch =
--    ''sed 's/^\(s[ug]idperms\) = [0-9]755/\1 = 0755/' -i src/Makefile.am
--    '';
--
--  outputs = [ "out" "su" "dev" "man" ];
--
--  enableParallelBuilding = true;
-+  postPatch = ''
-+    sed 's/^\(s[ug]idperms\) = [0-9]755/\1 = 0755/' -i src/Makefile.am
-+  '';
- 
-   # Assume System V `setpgrp (void)', which is the default on GNU variants
-   # (`AC_FUNC_SETPGRP' is not cross-compilation capable.)
-@@ -70,21 +73,21 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optional (stdenv.hostPlatform.libc != "glibc") "--disable-nscd"
-     ++ lib.optional withTcb "--with-tcb";
- 
--  preBuild = lib.optionalString (stdenv.hostPlatform.libc == "glibc")
--    ''
--      substituteInPlace lib/nscd.c --replace /usr/sbin/nscd ${glibc.bin}/bin/nscd
--    '';
--
--  postInstall =
--    ''
--      # Don't install ‘groups’, since coreutils already provides it.
--      rm $out/bin/groups
--      rm $man/share/man/man1/groups.*
--
--      # Move the su binary into the su package
--      mkdir -p $su/bin
--      mv $out/bin/su $su/bin
--    '';
-+  preBuild = lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
-+    substituteInPlace lib/nscd.c --replace /usr/sbin/nscd ${glibc.bin}/bin/nscd
-+  '';
-+
-+  postInstall = ''
-+    # Don't install ‘groups’, since coreutils already provides it.
-+    rm $out/bin/groups
-+    rm $man/share/man/man1/groups.*
-+
-+    # Move the su binary into the su package
-+    mkdir -p $su/bin
-+    mv $out/bin/su $su/bin
-+  '';
-+
-+  enableParallelBuilding = true;
- 
-   disallowedReferences = lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) stdenv.shellPackage;
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204837
+base-commit: 9de04e9c8c18e1ca8ab5afa2922013b53fe6d5ef
