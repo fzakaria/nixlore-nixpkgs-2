@@ -1,30 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nimbus: init at 23.2.0
-Date: Tue, 06 Dec 2022 21:08:41 +0000
-Message-ID: <193216.rc1041461376@nixpkgs.nixlore.dev>
-In-Reply-To: <193216.rc1040082812@nixpkgs.nixlore.dev>
-References: <193216@nixpkgs.nixlore.dev> <193216.rc1040082812@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 21:10:47 +0000
+Message-ID: <193216.rc1041463101@nixpkgs.nixlore.dev>
+In-Reply-To: <193216.rc1040085985@nixpkgs.nixlore.dev>
+References: <193216@nixpkgs.nixlore.dev> <193216.rc1040085985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r1041461376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r1041463101
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/nimbus/default.nix b/pkgs/applications/blockchains/nimbus/default.nix
-> @@ -0,0 +1,64 @@
-> +{
-> +  stdenv, fetchgit, lib, nim, which, writeScriptBin,
-> +  # Options: nimbus_light_client, nimbus_validator_client, nimbus_signing_node
-> +  makeTargets ? [ "nimbus_beacon_node" ],
-> +  # WARNING: CPU optmizations that make binary not portable.
-> +  nativeBuild ? false
+> diff --git a/nixos/modules/services/blockchain/nimbus/beacon-node.xml b/nixos/modules/services/blockchain/nimbus/beacon-node.xml
+> @@ -0,0 +1,61 @@
+> +<chapter xmlns="http://docbook.org/ns/docbook"
 
-We should turn -march=native off by default but add something like
-```
-lib.optionalString (stdenv.hostPlatform ? gcc.arch) ''
-  -march=${stdenv.hostPlatform.gcc.arch}
-''
-```
-to enable -march when nix is told to optimize software for a specific platform.
+https://github.com/NixOS/nixpkgs/blob/master/doc/contributing/contributing-to-documentation.chapter.md
