@@ -1,25 +1,21 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "O8888" <O8888@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bluetooth: add input and network service configs
-Date: Tue, 06 Dec 2022 15:42:50 +0000
-Message-ID: <204653.rc1041139177@nixpkgs.nixlore.dev>
-In-Reply-To: <204653.patch.1d61d168a6fe@nixpkgs.nixlore.dev>
-References: <204653@nixpkgs.nixlore.dev> <204653.patch.1d61d168a6fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5-with-addons: fix not found liblua.so
+Date: Tue, 06 Dec 2022 15:43:05 +0000
+Message-ID: <204642.c1339573892@nixpkgs.nixlore.dev>
+In-Reply-To: <204642@nixpkgs.nixlore.dev>
+References: <204642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204653#discussion_r1041139177
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204642#issuecomment-1339573892
+X-GitHub-Login: O8888
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
-> @@ -86,6 +109,10 @@ in
->      environment.systemPackages = [ package ]
->        ++ optional cfg.hsphfpd.enable pkgs.hsphfpd;
->  
-> +    environment.etc."bluetooth/input.conf".source =
-> +      cfgFmt.generate "input.conf" (recursiveUpdate defaults cfg.input);
-> +    environment.etc."bluetooth/network.conf".source =
-> +      cfgFmt.generate "network.conf" (recursiveUpdate defaults cfg.network);
-
-`defaults` here refers to `main.conf` defaults (see the beginning of the file)
+i attempt to patch the libluaaddonloader.so, but it seems that it's not work
+```nix
+postFixup = ''
+   patchelf $out/lib/fcitx5/libluaaddonloader.so \
+        --add-rpath ${makeLibraryPath [lua]}
+'';
+```
