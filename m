@@ -1,19 +1,17 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refurb: 1.7.0 -> 1.8.0
-Date: Tue, 06 Dec 2022 22:10:29 +0000
-Message-ID: <204833.r1207409278@nixpkgs.nixlore.dev>
-In-Reply-To: <204833@nixpkgs.nixlore.dev>
-References: <204833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ea: init at 0.2.1
+Date: Tue, 06 Dec 2022 22:10:58 +0000
+Message-ID: <204816.c1340076417@nixpkgs.nixlore.dev>
+In-Reply-To: <204816@nixpkgs.nixlore.dev>
+References: <204816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204833#pullrequestreview-1207409278
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204816#issuecomment-1340076417
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Builds and runs on x86_64 linux
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1520
