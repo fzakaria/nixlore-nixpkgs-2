@@ -1,45 +1,25 @@
-From: "figsoda" <figsoda@pm.me>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff: 0.0.132 -> 0.0.165
-Date: Tue, 06 Dec 2022 15:38:14 +0000
-Message-ID: <204804.patch.bf4e03d60afa@nixpkgs.nixlore.dev>
-In-Reply-To: <204804@nixpkgs.nixlore.dev>
-References: <204804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bluetooth: add input and network service configs
+Date: Tue, 06 Dec 2022 15:42:50 +0000
+Message-ID: <204653.rc1041139177@nixpkgs.nixlore.dev>
+In-Reply-To: <204653.patch.1d61d168a6fe@nixpkgs.nixlore.dev>
+References: <204653@nixpkgs.nixlore.dev> <204653.patch.1d61d168a6fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204804/commits/bf4e03d60afacd31cb99a2242f2f5faaee70d101
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204653#discussion_r1041139177
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/charliermarsh/ruff/compare/v0.0.132...v0.0.165
+> diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
+> @@ -86,6 +109,10 @@ in
+>      environment.systemPackages = [ package ]
+>        ++ optional cfg.hsphfpd.enable pkgs.hsphfpd;
+>  
+> +    environment.etc."bluetooth/input.conf".source =
+> +      cfgFmt.generate "input.conf" (recursiveUpdate defaults cfg.input);
+> +    environment.etc."bluetooth/network.conf".source =
+> +      cfgFmt.generate "network.conf" (recursiveUpdate defaults cfg.network);
 
-Changelog: https://github.com/charliermarsh/ruff/releases/tag/v0.0.165
----
- pkgs/development/tools/ruff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index dcf13834a51f..5afee4e069ce 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.132";
-+  version = "0.0.165";
- 
-   src = fetchFromGitHub {
-     owner = "charliermarsh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-0UcZBGD1l2hP8VH0tdNKY/SiXVTPLL0/eZpOwYnUgPs=";
-+    sha256 = "sha256-McbLVoYujMNFoZg4rOZW1GNzUYymZHEohNEntOnaP1M=";
-   };
- 
--  cargoSha256 = "sha256-DlSSzFf2AludfAKrXSsI/V0K2ZjCy/ehZd3ULe3fjK4=";
-+  cargoSha256 = "sha256-2YczpduILH3gSXCEG2w2n1yG4bqox4MMViZJcEFNRtw=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+`defaults` here refers to `main.conf` defaults (see the beginning of the file)
