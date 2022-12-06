@@ -1,13 +1,13 @@
-From: "zah" <zah@users.noreply.github.com>
+From: "arnetheduck" <arnetheduck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nimbus: init at 23.2.0
-Date: Tue, 06 Dec 2022 12:54:34 +0000
-Message-ID: <193216.rc1040938267@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 12:58:52 +0000
+Message-ID: <193216.rc1040942341@nixpkgs.nixlore.dev>
 In-Reply-To: <193216.rc1040702711@nixpkgs.nixlore.dev>
 References: <193216@nixpkgs.nixlore.dev> <193216.rc1040702711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r1040938267
-X-GitHub-Login: zah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r1040942341
+X-GitHub-Login: arnetheduck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # WARNING: Version 1.6.10 is known to be stable.
 > +  makeFlags = makeTargets ++ [ "USE_SYSTEM_NIM=1" ];
 
-I recommended to @jakubgs to follow this approach as it is indeed the Nix-friendly way to construct the package.
+sure - the approach is fine as long as the `assert` above is changed to use the hash - ie the objective is to ensure that the exact same nim version is used (ie comparing version number is borderline useless) - I imagine it would read the hash from the submodule and compare it against whatever was used to produce the nim package.
