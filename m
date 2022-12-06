@@ -1,27 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-public-api: 0.24.0 -> 0.24.1
-Date: Tue, 06 Dec 2022 09:34:26 +0000
-Message-ID: <204667.rc1040717017@nixpkgs.nixlore.dev>
-In-Reply-To: <204667.rc1040153599@nixpkgs.nixlore.dev>
-References: <204667@nixpkgs.nixlore.dev> <204667.rc1040153599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbmuxd2: init at unstable-2022-02-07
+Date: Tue, 06 Dec 2022 09:52:25 +0000
+Message-ID: <204644.c1339054418@nixpkgs.nixlore.dev>
+In-Reply-To: <204644@nixpkgs.nixlore.dev>
+References: <204644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204667#discussion_r1040717017
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204644#issuecomment-1339054418
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
-> @@ -8,11 +8,11 @@
-> [...]
->  
->    src = fetchCrate {
->      inherit pname version;
-> -    sha256 = "sha256-6PAOyZmaqsHHyzS9sI591tnAi3/kwRlQR4K4iZJmR5Q=";
-> +    sha256 = "sha256-xXwJ6MXnSgqIQ5IuqfDm/TUXgkppKCPG3TB7veza/H8=";
->    };
->  
->    cargoSha256 = "sha256-wWSVpWmD1ZItXgH5q0u16oBQ+d4wKjg+pvt/ZlgiWBg=";
+> Can you give some context for why there's two versions of usbmuxd and why we need each?
 
-?
+Thank you for asking. The `usbmuxd` project seems a bit outdated and discontinued and I'm having some issues using it (have to restart the service several times before pairing and tethering is possible with my iPhone). These seem to be known issues which haven't been fixed yet.
+There are third party projects like https://github.com/palera1n/palera1n which recommend using `usbmuxd2` in favor of `usbmuxd` because of these issues.
+I'm going to check it if it is working better for me and might want to push it into nixpkgs.
