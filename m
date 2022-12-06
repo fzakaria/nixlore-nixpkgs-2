@@ -1,43 +1,112 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nailgun: split into client and server
-Date: Tue, 06 Dec 2022 04:24:18 +0000
-Message-ID: <204732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nailgun: split into client and server
+Date: Tue, 06 Dec 2022 04:24:19 +0000
+Message-ID: <204732.patch.3c70b00f18e9@nixpkgs.nixlore.dev>
+In-Reply-To: <204732@nixpkgs.nixlore.dev>
+References: <204732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204732/commits/3c70b00f18e907547a7e7e118cc2e55d1509a8e0
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This makes it possible to use the extremely small nailgun client without downloading 500 MB of JDK.
-
-The `nailgun` attribute path still contains symlinks to both client and server; the new attribute paths `nailgun.client` and `nailgun.server` can be used to be more selective.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204732
-base-commit: 5fab9cd6a90eb89925e5849377600b918732b056
+ pkgs/development/tools/nailgun/default.nix | 73 +++++++++++++++-------
+ 1 file changed, 51 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/tools/nailgun/default.nix b/pkgs/development/tools/nailgun/default.nix
+index d5799b599a2a..2d8b075a685c 100644
+--- a/pkgs/development/tools/nailgun/default.nix
++++ b/pkgs/development/tools/nailgun/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchMavenArtifact, fetchFromGitHub, jre, makeWrapper }:
++{ lib, stdenv, stdenvNoCC, fetchMavenArtifact, fetchFromGitHub, jre, makeWrapper, symlinkJoin }:
+ 
+ let
+   version = "1.0.0";
+@@ -8,33 +8,62 @@ let
+     inherit version;
+     sha256 = "1mk8pv0g2xg9m0gsb96plbh6mc24xrlyrmnqac5mlbl4637l4q95";
+   };
+-in
+-stdenv.mkDerivation {
+-  pname = "nailgun";
+-  inherit version;
+ 
+-  src = fetchFromGitHub {
+-    owner = "facebook";
+-    repo = "nailgun";
+-    rev = "nailgun-all-v${version}";
+-    sha256 = "1syyk4ss5vq1zf0ma00svn56lal53ffpikgqgzngzbwyksnfdlh6";
++  commonMeta = {
++    license = lib.licenses.asl20;
++    homepage = "http://www.martiansoftware.com/nailgun/";
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ ];
++  };
++
++  server = stdenvNoCC.mkDerivation {
++    pname = "nailgun-server";
++    inherit version;
++
++    nativeBuildInputs = [ makeWrapper ];
++
++    dontUnpack = true;
++    installPhase = ''
++      runHook preInstall
++
++      makeWrapper ${jre}/bin/java $out/bin/ng-server \
++        --add-flags '-classpath ${nailgun-server.jar}:$CLASSPATH com.facebook.nailgun.NGServer'
++
++      runHook postInstall
++    '';
++
++    meta = commonMeta // {
++      description = "Server for running Java programs from the command line without incurring the JVM startup overhead";
++      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    };
+   };
+ 
+-  makeFlags = [ "PREFIX=$(out)" ];
++  client = stdenv.mkDerivation {
++    pname = "nailgun-client";
++    inherit version;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++    src = fetchFromGitHub {
++      owner = "facebook";
++      repo = "nailgun";
++      rev = "nailgun-all-v${version}";
++      sha256 = "1syyk4ss5vq1zf0ma00svn56lal53ffpikgqgzngzbwyksnfdlh6";
++    };
+ 
+-  postInstall = ''
+-    makeWrapper ${jre}/bin/java $out/bin/ng-server \
+-      --add-flags '-classpath ${nailgun-server.jar}:$CLASSPATH com.facebook.nailgun.NGServer'
+-  '';
++    makeFlags = [ "PREFIX=$(out)" ];
+ 
+-  meta = with lib; {
++    meta = commonMeta // {
++      description = "Client for running Java programs from the command line without incurring the JVM startup overhead";
++    };
++  };
++in
++symlinkJoin rec {
++  pname = "nailgun";
++  inherit client server version;
++
++  name = "${pname}-${version}";
++  paths = [ client server ];
++
++  meta = commonMeta // {
+     description = "Client, protocol, and server for running Java programs from the command line without incurring the JVM startup overhead";
+-    homepage = "http://www.martiansoftware.com/nailgun/";
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    license = licenses.asl20;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ ];
+   };
+ }
