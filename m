@@ -1,29 +1,27 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] document Import From Derivation (IFD) policy
-Date: Tue, 06 Dec 2022 00:45:33 +0000
-Message-ID: <204626.rc1040268810@nixpkgs.nixlore.dev>
-In-Reply-To: <204626.patch.d9f9ead58a39@nixpkgs.nixlore.dev>
-References: <204626@nixpkgs.nixlore.dev> <204626.patch.d9f9ead58a39@nixpkgs.nixlore.dev>
+Date: Tue, 06 Dec 2022 00:46:53 +0000
+Message-ID: <204626.rc1040269369@nixpkgs.nixlore.dev>
+In-Reply-To: <204626.patch.db1a83aaa4e5@nixpkgs.nixlore.dev>
+References: <204626@nixpkgs.nixlore.dev> <204626.patch.db1a83aaa4e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626#discussion_r1040268810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626#discussion_r1040269369
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-> @@ -670,3 +670,18 @@ stdenv.mkDerivation {
-> [...]
-> +### Import From Derivation {#ssec-import-from-derivation}
-> +
-> +Import From Derivation (IFD) is disallowed in Nixpkgs for performance reasons:
-> +[Hydra] evaluates the entire package set, and sequential builds during evalation would increase evaluation times to become impractical.
-> +
-> +[Hydra]: https://github.com/NixOS/hydra
-> +
-> +Import From Derivation can be worked around in some cases by checking light-weight intermediate build results, such as files containing dependency information, into version control and using them like regular sources.
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -330,21 +330,25 @@ mkYarnPackage rec {
+>    - The `echo 9` steps comes from this answer: <https://stackoverflow.com/a/49139496>
+>    - Exporting the headers in `npm_config_nodedir` comes from this issue: <https://github.com/nodejs/node-gyp/issues/1191#issuecomment-301243919>
+> 
+> -## Outside of nixpkgs {#javascript-outside-nixpkgs}
+> +## Outside of Nixpkgs {#javascript-outside-nixpkgs}
 
 ```suggestion
-Import From Derivation can be worked around in some cases by committing what would otherwise be the IFD derivation output, and reading that instead.
+## Outside Nixpkgs {#javascript-outside-nixpkgs}
 ```
+
+(picking nits, but as in not necessarily attached to the outer surface of Nixpkgs)
