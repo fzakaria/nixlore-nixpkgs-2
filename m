@@ -1,34 +1,31 @@
-From: "LoveIsGrief" <loveisgrief@tuta.io>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quodlibet: Add WMA support
-Date: Tue, 06 Dec 2022 22:40:37 +0000
-Message-ID: <204878.patch.2b191a3bd4f9@nixpkgs.nixlore.dev>
-In-Reply-To: <204878@nixpkgs.nixlore.dev>
-References: <204878@nixpkgs.nixlore.dev>
+Subject: Re: podman: confusing reference to podman-mac-helper
+Date: Tue, 06 Dec 2022 22:41:53 +0000
+Message-ID: <204874.c1340110145@nixpkgs.nixlore.dev>
+In-Reply-To: <204874@nixpkgs.nixlore.dev>
+References: <204874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204878/commits/2b191a3bd4f96d2aec1f901d585c83b1c378a632
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204874#issuecomment-1340110145
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue already popped up with rhythmbox and this is the application of
- the solution from https://github.com/NixOS/nixpkgs/pull/130118/files
+>  should we try and patch
 
-Related to NixOS/nixpkgs#204695
----
- pkgs/applications/audio/quodlibet/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+No. Carrying patches has been discussed previously by the podman maintainers. See https://github.com/NixOS/nixpkgs/pull/163015#issuecomment-1100962295, most of it applies here.
 
-diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index aacc584c5b84..b57f4a4986ce 100644
---- a/pkgs/applications/audio/quodlibet/default.nix
-+++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -97,6 +97,7 @@ python3.pkgs.buildPythonApplication rec {
-     gst-plugins-base
-     gstreamer
-   ] ++ lib.optionals (withGstPlugins) [
-+    gst-libav
-     gst-plugins-bad
-     gst-plugins-good
-     gst-plugins-ugly
+> we could also try and include podman-mac-helper
+
+https://github.com/NixOS/nixpkgs/blob/6c319982430f0dd934b42e9759cf4c8a45ff6f2d/pkgs/applications/virtualization/podman/default.nix#L51-L53
+
+IIRC it still hardcodes `/usr/local` in places.
+
+> but it seems like it would make things worse
+
+Yes, it's the path to the unwrapped binary.
+
+> and the right solution is a nix-darwin module?
+
+Yeah guess that would work but fixing it upstream somehow would be better.
