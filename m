@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] bumblebee: fix build with GCC 10
-Date: Tue, 06 Dec 2022 18:06:01 +0000
-Message-ID: <204824.merged.1670349961@nixpkgs.nixlore.dev>
-In-Reply-To: <204824@nixpkgs.nixlore.dev>
-References: <204824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] matrix-synapse: 1.72.0 -> 1.73.0
+Date: Tue, 06 Dec 2022 18:07:26 +0000
+Message-ID: <204828.merged.1670350046@nixpkgs.nixlore.dev>
+In-Reply-To: <204828@nixpkgs.nixlore.dev>
+References: <204828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204824
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204828
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 18ac8f0e02e4a243b46c2dfd0914d907d344f1c5.
+Merged into release-22.11 as 6c35c9e4ab9fc1e4732b424724db3fcbe632bf86.
