@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.psrpcore: 0.1.2 -> 0.2.0
-Date: Tue, 06 Dec 2022 18:12:57 +0000
-Message-ID: <204834.patch.d334c899ccb2@nixpkgs.nixlore.dev>
-In-Reply-To: <204834@nixpkgs.nixlore.dev>
-References: <204834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: Distrust TrustCor root certificates
+Date: Tue, 06 Dec 2022 18:13:31 +0000
+Message-ID: <204795.c1339780913@nixpkgs.nixlore.dev>
+In-Reply-To: <204795@nixpkgs.nixlore.dev>
+References: <204795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204834/commits/d334c899ccb243bceee8ff488db3e7f829777383
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204795#issuecomment-1339780913
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jborean93/psrpcore/compare/refs/tags/v0.1.2...v0.2.0
-
-Changelog: https://github.com/jborean93/psrpcore/blob/v0.2.0/CHANGELOG.md
----
- pkgs/development/python-modules/psrpcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/psrpcore/default.nix b/pkgs/development/python-modules/psrpcore/default.nix
-index 94d714f51f57..09c624bbdc1d 100644
---- a/pkgs/development/python-modules/psrpcore/default.nix
-+++ b/pkgs/development/python-modules/psrpcore/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "psrpcore";
--  version = "0.1.2";
-+  version = "0.2.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "jborean93";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-f1NGE+wSgi8yqBicZZRfUqzinsqazuIaoAje2y+dK1w=";
-+    hash = "sha256-uX99BsQn1Ckl+2Lt4I0EMZLTKeDrX0mtSc9w5aFpvxQ=";
-   };
- 
-   propagatedBuildInputs = [
+No code changes in the last commit, just fixed the commit message.
