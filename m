@@ -1,38 +1,17 @@
-From: "luxus" <luxuspur@gmail.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.11.3 -> 0.11.4
-Date: Tue, 06 Dec 2022 21:12:25 +0000
-Message-ID: <204860.patch.9dcf9cf5b639@nixpkgs.nixlore.dev>
-In-Reply-To: <204860@nixpkgs.nixlore.dev>
-References: <204860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighthouse: 3.2.1 -> 3.3.0
+Date: Tue, 06 Dec 2022 21:12:51 +0000
+Message-ID: <204855.r1207332944@nixpkgs.nixlore.dev>
+In-Reply-To: <204855@nixpkgs.nixlore.dev>
+References: <204855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204860/commits/9dcf9cf5b63918edb3a78d2dacda23d5bcb67611
-X-GitHub-Login: luxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204855#pullrequestreview-1207332944
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 5f87a407bb02..80897a13679e 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -14,13 +14,13 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.11.3";
-+  version = "0.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZHDHTHi8NPXlLiLNkXh8k15C0DQ8pRMTo2kXkCbOc2o=";
-+    sha256 = "sha256-2luUuCRcFkoUqPCXHBn1g4T6TxmSzzhDESlFSetowsA=";
-   };
- 
-   vendorSha256 = "sha256-TfHBvcG3e+yjifPVo0ZgcvLvD16fni4m71nCr4cCBD4=";
+Reviewed-by: centromere <centromere@users.noreply.github.com>
