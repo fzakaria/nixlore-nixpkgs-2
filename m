@@ -1,23 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdds: Get source archives from gitlab
-Date: Tue, 06 Dec 2022 03:51:22 +0000
-Message-ID: <204729.rc1040421966@nixpkgs.nixlore.dev>
-In-Reply-To: <204729.patch.39c3060564f0@nixpkgs.nixlore.dev>
-References: <204729@nixpkgs.nixlore.dev> <204729.patch.39c3060564f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airshipper: 0.7.0 -> 0.10.0
+Date: Tue, 06 Dec 2022 03:52:39 +0000
+Message-ID: <204725.c1338702920@nixpkgs.nixlore.dev>
+In-Reply-To: <204725@nixpkgs.nixlore.dev>
+References: <204725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204729#discussion_r1040421966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204725#issuecomment-1338702920
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mdds/default.nix b/pkgs/development/libraries/mdds/default.nix
-> @@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
->    version = "2.0.2";
->  
->    src = fetchurl {
-> -    url = "https://kohei.us/files/${pname}/src/${pname}-${version}.tar.bz2";
-> +    url = "https://gitlab.com/${pname}/${pname}/-/archive/${version}/mdds-${version}.tar.bz2";
+backporting nixos-unstable is not needed since things from master automatically get merged into that channel
 
-`fetchFromGitLab` might be preferred here
+If you meant to say the `release-` branches, feel free to do so, there is a bot for it as well and I can label it for you
