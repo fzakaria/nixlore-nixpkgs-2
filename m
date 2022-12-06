@@ -1,117 +1,77 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "TheOddler" <TheOddler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc/manual: add chapter on VA-API
-Date: Tue, 06 Dec 2022 13:47:50 +0000
-Message-ID: <204785.patch.7df3e9ec5b1e@nixpkgs.nixlore.dev>
-In-Reply-To: <204785@nixpkgs.nixlore.dev>
-References: <204785@nixpkgs.nixlore.dev>
+Subject: Bottles: Downloaded file [runtime.tar.gz] looks corrupted.
+Date: Tue, 06 Dec 2022 13:52:59 +0000
+Message-ID: <204786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204785/commits/7df3e9ec5b1e10032dbb57d0a455e10e146bfad6
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204786
+X-GitHub-Login: TheOddler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/configuration/gpu-accel.chapter.md | 34 +++++++++++++++
- .../configuration/gpu-accel.chapter.xml       | 42 +++++++++++++++++++
- 2 files changed, 76 insertions(+)
+### Describe the bug
 
-diff --git a/nixos/doc/manual/configuration/gpu-accel.chapter.md b/nixos/doc/manual/configuration/gpu-accel.chapter.md
-index 835cbad55485..aa41e25e56f3 100644
---- a/nixos/doc/manual/configuration/gpu-accel.chapter.md
-+++ b/nixos/doc/manual/configuration/gpu-accel.chapter.md
-@@ -159,6 +159,40 @@ environment.variables.VK_ICD_FILENAMES =
-   "/run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json";
- ```
- 
-+## VA-API {#sec-gpu-accel-va-api}
-+
-+[VA-API (Video Acceleration API)](https://www.intel.com/content/www/us/en/developer/articles/technical/linuxmedia-vaapi.html)
-+is an open-source library and API specification, which provides access to
-+graphics hardware acceleration capabilities for video processing.
-+
-+VA-API drivers are loaded by `libva`. The version in nixpkgs is built to search
-+the opengl driver path, so drivers can be installed in
-+[](#opt-hardware.opengl.extraPackages).
-+
-+VA-API can be tested using:
-+
-+```ShellSession
-+$ nix-shell -p libva-utils --run vainfo
-+```
-+
-+### Intel {#sec-gpu-accel-va-api-intel}
-+
-+Modern Intel GPUs use the iHD driver, which can be installed with:
-+
-+```nix
-+hardware.opengl.extraPackages = [
-+  intel-media-driver
-+];
-+```
-+
-+Older Intel GPUs use the i965 driver, which can be installed with:
-+
-+```nix
-+hardware.opengl.extraPackages = [
-+  vaapiIntel
-+];
-+```
-+
- ## Common issues {#sec-gpu-accel-common-issues}
- 
- ### User permissions {#sec-gpu-accel-common-issues-permissions}
-diff --git a/nixos/doc/manual/from_md/configuration/gpu-accel.chapter.xml b/nixos/doc/manual/from_md/configuration/gpu-accel.chapter.xml
-index cc559a1933d9..90d2c17e12ef 100644
---- a/nixos/doc/manual/from_md/configuration/gpu-accel.chapter.xml
-+++ b/nixos/doc/manual/from_md/configuration/gpu-accel.chapter.xml
-@@ -177,6 +177,48 @@ environment.variables.AMD_VULKAN_ICD = &quot;RADV&quot;;
- # Or
- environment.variables.VK_ICD_FILENAMES =
-   &quot;/run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json&quot;;
-+</programlisting>
-+    </section>
-+  </section>
-+  <section xml:id="sec-gpu-accel-va-api">
-+    <title>VA-API</title>
-+    <para>
-+      <link xlink:href="https://www.intel.com/content/www/us/en/developer/articles/technical/linuxmedia-vaapi.html">VA-API
-+      (Video Acceleration API)</link> is an open-source library and API
-+      specification, which provides access to graphics hardware
-+      acceleration capabilities for video processing.
-+    </para>
-+    <para>
-+      VA-API drivers are loaded by <literal>libva</literal>. The version
-+      in nixpkgs is built to search the opengl driver path, so drivers
-+      can be installed in
-+      <xref linkend="opt-hardware.opengl.extraPackages" />.
-+    </para>
-+    <para>
-+      VA-API can be tested using:
-+    </para>
-+    <programlisting>
-+$ nix-shell -p libva-utils --run vainfo
-+</programlisting>
-+    <section xml:id="sec-gpu-accel-va-api-intel">
-+      <title>Intel</title>
-+      <para>
-+        Modern Intel GPUs use the iHD driver, which can be installed
-+        with:
-+      </para>
-+      <programlisting language="bash">
-+hardware.opengl.extraPackages = [
-+  intel-media-driver
-+];
-+</programlisting>
-+      <para>
-+        Older Intel GPUs use the i965 driver, which can be installed
-+        with:
-+      </para>
-+      <programlisting language="bash">
-+hardware.opengl.extraPackages = [
-+  vaapiIntel
-+];
- </programlisting>
-     </section>
-   </section>
+When using [Bottles](https://usebottles.com/) at first startup it tries to download some runtime, but seems to fail.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `bottles`
+2. Start it
+3. Click next, next, install
+4. It's stuck at "Downloading" forever
+
+### Expected behavior
+
+It actually downloads the required runtime.
+
+### Screenshots
+
+![image](https://user-images.githubusercontent.com/1831376/205929419-f1c90552-5843-44c0-902d-b18f3c2d5a60.png)
+
+When running `bottles` through the console I can see some additional info, and it shows:
+```
+13:48:04 (ERROR) Source cksum: [1747a350e92bd1e82d4d4e8ae617deeb] downloaded: [c68c5c8df840a5c70bcfec32514e3af0] 
+13:48:08 (ERROR) Removing corrupted file [runtime.tar.gz]. 
+13:48:12 (ERROR) Extraction failed! Archive ends earlier than expected. 
+13:48:16 (WARNING) No runtime found. 
+13:48:19 (INFO) Installing component: [runtime-0.5]. 
+Downloading runtime.tar.gz: 100% [==================================================>
+
+13:48:23 (INFO) Renaming [runtime.tar.gz] to [runtime.tar.gz]. 
+13:48:23 (ERROR) Downloaded file [runtime.tar.gz] looks corrupted. 
+13:48:27 (ERROR) Source cksum: [1747a350e92bd1e82d4d4e8ae617deeb] downloaded: [c68c5c8df840a5c70bcfec32514e3af0] 
+13:48:30 (ERROR) Removing corrupted file [runtime.tar.gz]. 
+13:48:34 (ERROR) Extraction failed! Archive ends earlier than expected. 
+13:48:38 (WARNING) No runtime found. 
+13:48:42 (INFO) Installing component: [runtime-0.5]. 
+Downloading runtime.tar.gz: 100% [==================================================>
+
+13:48:46 (INFO) Renaming [runtime.tar.gz] to [runtime.tar.gz]. 
+13:48:46 (ERROR) Downloaded file [runtime.tar.gz] looks corrupted. 
+...
+```
+This repeats forever.
+
+### Additional context
+
+Nothing, I think?
+
+### Notify maintainers
+
+@psydvl @SCOTT-HAMILTON
+
+### Metadata
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.80, NixOS, 22.11 (Raccoon), 22.11.466.596a8e828c5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/204786
