@@ -1,41 +1,117 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc/manual: add chapter on VA-API
-Date: Tue, 06 Dec 2022 13:47:49 +0000
-Message-ID: <204785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc/manual: add chapter on VA-API
+Date: Tue, 06 Dec 2022 13:47:50 +0000
+Message-ID: <204785.patch.7df3e9ec5b1e@nixpkgs.nixlore.dev>
+In-Reply-To: <204785@nixpkgs.nixlore.dev>
+References: <204785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204785/commits/7df3e9ec5b1e10032dbb57d0a455e10e146bfad6
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I just got va-api working on my laptop, and it wasn't very obvious which package contained the driver, so I thought I'd add it to the docs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204785
-base-commit: 1c9ffcf70786f0966982ce0fc76ec05df2e1dec2
+ .../manual/configuration/gpu-accel.chapter.md | 34 +++++++++++++++
+ .../configuration/gpu-accel.chapter.xml       | 42 +++++++++++++++++++
+ 2 files changed, 76 insertions(+)
+
+diff --git a/nixos/doc/manual/configuration/gpu-accel.chapter.md b/nixos/doc/manual/configuration/gpu-accel.chapter.md
+index 835cbad55485..aa41e25e56f3 100644
+--- a/nixos/doc/manual/configuration/gpu-accel.chapter.md
++++ b/nixos/doc/manual/configuration/gpu-accel.chapter.md
+@@ -159,6 +159,40 @@ environment.variables.VK_ICD_FILENAMES =
+   "/run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json";
+ ```
+ 
++## VA-API {#sec-gpu-accel-va-api}
++
++[VA-API (Video Acceleration API)](https://www.intel.com/content/www/us/en/developer/articles/technical/linuxmedia-vaapi.html)
++is an open-source library and API specification, which provides access to
++graphics hardware acceleration capabilities for video processing.
++
++VA-API drivers are loaded by `libva`. The version in nixpkgs is built to search
++the opengl driver path, so drivers can be installed in
++[](#opt-hardware.opengl.extraPackages).
++
++VA-API can be tested using:
++
++```ShellSession
++$ nix-shell -p libva-utils --run vainfo
++```
++
++### Intel {#sec-gpu-accel-va-api-intel}
++
++Modern Intel GPUs use the iHD driver, which can be installed with:
++
++```nix
++hardware.opengl.extraPackages = [
++  intel-media-driver
++];
++```
++
++Older Intel GPUs use the i965 driver, which can be installed with:
++
++```nix
++hardware.opengl.extraPackages = [
++  vaapiIntel
++];
++```
++
+ ## Common issues {#sec-gpu-accel-common-issues}
+ 
+ ### User permissions {#sec-gpu-accel-common-issues-permissions}
+diff --git a/nixos/doc/manual/from_md/configuration/gpu-accel.chapter.xml b/nixos/doc/manual/from_md/configuration/gpu-accel.chapter.xml
+index cc559a1933d9..90d2c17e12ef 100644
+--- a/nixos/doc/manual/from_md/configuration/gpu-accel.chapter.xml
++++ b/nixos/doc/manual/from_md/configuration/gpu-accel.chapter.xml
+@@ -177,6 +177,48 @@ environment.variables.AMD_VULKAN_ICD = &quot;RADV&quot;;
+ # Or
+ environment.variables.VK_ICD_FILENAMES =
+   &quot;/run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json&quot;;
++</programlisting>
++    </section>
++  </section>
++  <section xml:id="sec-gpu-accel-va-api">
++    <title>VA-API</title>
++    <para>
++      <link xlink:href="https://www.intel.com/content/www/us/en/developer/articles/technical/linuxmedia-vaapi.html">VA-API
++      (Video Acceleration API)</link> is an open-source library and API
++      specification, which provides access to graphics hardware
++      acceleration capabilities for video processing.
++    </para>
++    <para>
++      VA-API drivers are loaded by <literal>libva</literal>. The version
++      in nixpkgs is built to search the opengl driver path, so drivers
++      can be installed in
++      <xref linkend="opt-hardware.opengl.extraPackages" />.
++    </para>
++    <para>
++      VA-API can be tested using:
++    </para>
++    <programlisting>
++$ nix-shell -p libva-utils --run vainfo
++</programlisting>
++    <section xml:id="sec-gpu-accel-va-api-intel">
++      <title>Intel</title>
++      <para>
++        Modern Intel GPUs use the iHD driver, which can be installed
++        with:
++      </para>
++      <programlisting language="bash">
++hardware.opengl.extraPackages = [
++  intel-media-driver
++];
++</programlisting>
++      <para>
++        Older Intel GPUs use the i965 driver, which can be installed
++        with:
++      </para>
++      <programlisting language="bash">
++hardware.opengl.extraPackages = [
++  vaapiIntel
++];
+ </programlisting>
+     </section>
+   </section>
