@@ -1,17 +1,29 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "vivlim" <vivlim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] GNOME: more updates
-Date: Tue, 06 Dec 2022 15:14:29 +0000
-Message-ID: <202384.r1206786246@nixpkgs.nixlore.dev>
-In-Reply-To: <202384@nixpkgs.nixlore.dev>
-References: <202384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: Allow configuring sidekiq processes
+Date: Tue, 06 Dec 2022 18:11:49 +0000
+Message-ID: <202408.rc1041301654@nixpkgs.nixlore.dev>
+In-Reply-To: <202408.rc1039901320@nixpkgs.nixlore.dev>
+References: <202408@nixpkgs.nixlore.dev> <202408.rc1039901320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202384#pullrequestreview-1206786246
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202408#discussion_r1041301654
+X-GitHub-Login: vivlim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -190,12 +223,53 @@ in {
+> [...]
+> +        default = {
+> +          all = {
+> +            jobClasses = [ ];
+> +            threads = null;
+> +          };
+> +        };
+> +        example = {
+> +          all = {
 
-Reviewed-by: amaxine <amaxine@users.noreply.github.com>
+yep, exactly 👍
+
+i'll have a go at updating the `jobClasses` description to be explicit that it runs all the queues if it's empty.
