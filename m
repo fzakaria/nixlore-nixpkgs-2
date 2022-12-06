@@ -1,25 +1,23 @@
-From: "Ahptt" <Ahptt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request for support of popular Minecraft launcher "PrismLauncher"
-Date: Tue, 06 Dec 2022 23:36:12 +0000
-Message-ID: <204880@nixpkgs.nixlore.dev>
+Subject: Re: podman: confusing reference to podman-mac-helper
+Date: Tue, 06 Dec 2022 23:45:31 +0000
+Message-ID: <204874.c1340165957@nixpkgs.nixlore.dev>
+In-Reply-To: <204874@nixpkgs.nixlore.dev>
+References: <204874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204880
-X-GitHub-Login: Ahptt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204874#issuecomment-1340165957
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**PrismLauncher is a custom launcher for Minecraft that allows you to easily manage multiple installations of Minecraft at once**
+> this one feels like it is in a different class.
 
-**I'm on a custom build of Debian and am loving the Nix installer. I noticed there wasn't a package for this wonderful program, and was curious if anyone was willing to maintain one for this program.**
+Yeah, that's fair. If it's just removing those couple of lines I guess we can live with that.
 
-_The Github page has a makedeb installer, but currently it isn't working, and it would be really nice to have a more efficient way to install. Thanks to anyone willing! Your work is much appreciated._
+> what would be your proposed upstream fix ... 
 
-* homepage URL: https://prismlauncher.org/
-* source URL: https://github.com/PrismLauncher/PrismLauncher
-* license: GPL-3.0
-* platforms: Linux
+I did have a couple of ideas but can't find were I kept note of them. 
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/204880
+TBH after upstream started publishing `.pkg` installers and the `podman-desktop` app I didn't really have much hope that they'd be willing to accommodate us. Also means anything we do to hack/patch around it is that much more fraught.
