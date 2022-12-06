@@ -1,42 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: security/wrappers: add subfolder
-Date: Tue, 06 Dec 2022 11:20:55 +0000
-Message-ID: <204768@nixpkgs.nixlore.dev>
+Subject: Re: installer iso not booting on some cpus due to glibc bug
+Date: Tue, 06 Dec 2022 11:23:58 +0000
+Message-ID: <204721.c1339176766@nixpkgs.nixlore.dev>
+In-Reply-To: <204721@nixpkgs.nixlore.dev>
+References: <204721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204768
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204721#issuecomment-1339176766
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we add the ability to put file in a subfolder with ability to change permissions?
+A temporary fix without rebuilds would be via `system.replaceRuntimeDependencies`, I suppose.  EDIT: or 22.05 release in the meantime, as I expect it shouldn't be affected and it's still supported for a few weeks.
 
-Example:
-```nix
-  security.wrappers = {
-    tcb_chkpwd = {
-      setgid = true;
-      owner = "root";
-      group = "shadow";
-      source = "${pkgs.tcb}/libexec/chkpwd/tcb_chkpwd";
-      subfolder = {
-        name = "chkpwd";
-        owner = "root";
-        group = "shadow";
-        permissions = "u=rwx,g=x,o="
-      };
-    };
-  };
-```
-
-Result:
-```
-drwx--x--- 2 root chkpwd    60 Dec  6 11:14 /run/wrappers/bin/chkpwd
--rwx--s--x 1 root shadow 17064 Dec  6 08:39 /run/wrappers/bin/chkpwd/tcb_chkpwd
-```
-
-cc @Mic92
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/204768
+Real fix (taking more time, `staging` etc.): most likely update glibc to latest 2.35.x and somehow resolve the `.twisted` regression (and possibly others), and then backport to 22.11 as well.
