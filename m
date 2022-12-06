@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-compliance: 1.2.11 -> 1.3.34
-Date: Tue, 06 Dec 2022 21:17:43 +0000
-Message-ID: <204861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-compliance: 1.2.11 -> 1.3.34
+Date: Tue, 06 Dec 2022 21:17:44 +0000
+Message-ID: <204861.patch.bc9510f2a18b@nixpkgs.nixlore.dev>
+In-Reply-To: <204861@nixpkgs.nixlore.dev>
+References: <204861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204861/commits/bc9510f2a18b58f004abf695ab9d4b6fa7af8642
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,98 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/terraform-compliance/cli/compare/refs/tags/1.2.11...1.3.34
 
 Changelog: https://github.com/terraform-compliance/cli/releases/tag/1.3.34
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204861
-base-commit: 87b127561505fac2e7d044c77e218ef50ce94faf
+ .../cluster/terraform-compliance/default.nix  | 59 +++++++++----------
+ 1 file changed, 28 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-compliance/default.nix b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
+index b386aeb7421c..590abb80acef 100644
+--- a/pkgs/applications/networking/cluster/terraform-compliance/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
+@@ -1,48 +1,31 @@
+ { lib
+-, gitpython
+-, buildPythonApplication
+-, emoji
+ , fetchFromGitHub
+-, filetype
+-, ipython
+-, junit-xml
+-, lxml
+-, mock
+-, netaddr
+-, pytestCheckHook
+-, radish-bdd
+-, semver
++, python3
+ }:
+ 
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "terraform-compliance";
+-  version = "1.2.11";
++  version = "1.3.34";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+-    owner = "eerkunt";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "161mszmxqp3wypnda48ama2mmq8yjilkxahwc1mxjwzy1n19sn7v";
++    owner = "terraform-compliance";
++    repo = "cli";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-1TFLpBwkpMMdiJJfVvDXlJg4SXWQ8VV605wMFGU+InQ=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "IPython==7.16.1" "IPython"
++      --replace "IPython==7.16.1" "IPython" \
++      --replace "diskcache==5.1.0" "diskcache>=5.1.0"
+   '';
+ 
+-  checkInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  disabledTests = [
+-    "test_which_success"
+-    "test_readable_plan_file_is_not_json"
+-  ];
+-
+-  propagatedBuildInputs = [
+-    gitpython
++  propagatedBuildInputs = with python3.pkgs; [
++    diskcache
+     emoji
+     filetype
++    gitpython
+     ipython
+     junit-xml
+     lxml
+@@ -52,9 +35,23 @@ buildPythonApplication rec {
+     semver
+   ];
+ 
++  checkInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    "test_which_success"
++    "test_readable_plan_file_is_not_json"
++  ];
++
++  pythonImportsCheck = [
++    "terraform_compliance"
++  ];
++
+   meta = with lib; {
+     description = "BDD test framework for terraform";
+-    homepage = "https://github.com/eerkunt/terraform-compliance";
++    homepage = "https://github.com/terraform-compliance/cli";
++    changelog = "https://github.com/terraform-compliance/cli/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ kalbasit ];
+   };
