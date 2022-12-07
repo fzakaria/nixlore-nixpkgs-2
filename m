@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Wed, 07 Dec 2022 21:50:57 +0000
-Message-ID: <175649.c1341640459@nixpkgs.nixlore.dev>
+Date: Wed, 07 Dec 2022 21:52:49 +0000
+Message-ID: <175649.c1341642084@nixpkgs.nixlore.dev>
 In-Reply-To: <175649@nixpkgs.nixlore.dev>
 References: <175649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1341640459
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1341642084
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the env stuff required for structuredAttrs? I am not sure if we should expand the scope with that too much. Just having it as optional feature and not using it would be enough IMO, no?
-
-it appears that when structuredAttrs true then no variables will be exported and instead they will all be local variables
+Hmm, that's not really ideal. Does that mean all things need to be converted to env before this works properly at all? 🤔🤨
