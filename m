@@ -1,42 +1,38 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] lndhub-go: 0.10.0 -> 0.11.0
-Date: Wed, 07 Dec 2022 14:26:26 +0000
-Message-ID: <204998.patch.073dfc7bbe8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] libplctag: 2.5.4 -> 2.5.5
+Date: Wed, 07 Dec 2022 14:26:27 +0000
+Message-ID: <204998.patch.8f0b76f57919@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/073dfc7bbe8c1294a65d685f250bbe65303cde3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/8f0b76f57919091db76d1b2398928f118ae33dc1
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/lndhub-go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libplctag/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/lndhub-go/default.nix b/pkgs/applications/blockchains/lndhub-go/default.nix
-index a563703c6bcb..74f0d4f9f7bf 100644
---- a/pkgs/applications/blockchains/lndhub-go/default.nix
-+++ b/pkgs/applications/blockchains/lndhub-go/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/libraries/libplctag/default.nix b/pkgs/development/libraries/libplctag/default.nix
+index df209993bb10..de71d021d015 100644
+--- a/pkgs/development/libraries/libplctag/default.nix
++++ b/pkgs/development/libraries/libplctag/default.nix
+@@ -6,13 +6,13 @@
  
- buildGoModule rec {
-   pname = "lndhub-go";
--  version = "0.10.0";
-+  version = "0.11.0";
+ stdenv.mkDerivation rec {
+   pname = "libplctag";
+-  version = "2.5.4";
++  version = "2.5.5";
  
    src = fetchFromGitHub {
-     owner = "getAlby";
-     repo = "lndhub.go";
-     rev = "${version}";
--    sha256 = "sha256-f/CkmO0KHupmi4XZDWRbvesLnYIxT6DlThgX3S/kdJ8=";
-+    sha256 = "sha256-UGrIj/0ysU4i6PQVkuIeyGdKNCMa9LxikaIPhSKGvaQ=";
+     owner = "libplctag";
+     repo = "libplctag";
+     rev = "v${version}";
+-    sha256 = "sha256-RQlT+G0aSHHETyJaWKhGFdBLSv0qoZsavggv/ubeSQA=";
++    sha256 = "sha256-eWtQaYUWZNQYQOUXnbUfjrtpoO6CnNJ8WjlowA49sG0=";
    };
  
--  vendorSha256 = "sha256-SWQudULFRMrKmxY6ZgH0NL8d6UPxowQnovhRx+209D4=";
-+  vendorSha256 = "sha256-AiRbUSgMoU8nTzis/7H9HRW2/xZxXFf39JipRbukeiA=";
- 
-   doCheck = false; # tests require networking
- 
+   nativeBuildInputs = [ cmake ];
