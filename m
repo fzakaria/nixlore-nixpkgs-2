@@ -1,37 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python310Packages.pytest-random-order: 1.0.4 -> 1.1.0
-Date: Wed, 07 Dec 2022 22:18:20 +0000
-Message-ID: <205051.patch.54d25e092d69@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] tdesktop: 4.3.4 -> 4.4.0
+Date: Wed, 07 Dec 2022 22:18:21 +0000
+Message-ID: <205051.patch.2f1fc707d0ab@nixpkgs.nixlore.dev>
 In-Reply-To: <205051@nixpkgs.nixlore.dev>
 References: <205051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/54d25e092d690e4d8f749b35cf90f9318ef017c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/2f1fc707d0ab4ceedb4458df3e2579425777cf61
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-random-order/default.nix            | 4 ++--
+ .../instant-messengers/telegram/tdesktop/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-random-order/default.nix b/pkgs/development/python-modules/pytest-random-order/default.nix
-index d95af8651f34..223024fe6451 100644
---- a/pkgs/development/python-modules/pytest-random-order/default.nix
-+++ b/pkgs/development/python-modules/pytest-random-order/default.nix
-@@ -6,12 +6,12 @@
- }:
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index ca89b0d5fcf3..2d6c032a6950 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -75,7 +75,7 @@ let
+ in
+ env.mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "4.3.4";
++  version = "4.4.0";
+   # Note: Update via pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
  
- buildPythonPackage rec {
--  version = "1.0.4";
-+  version = "1.1.0";
-   pname = "pytest-random-order";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6b2159342a4c8c10855bc4fc6d65ee890fc614cb2b4ff688979b008a82a0ff52";
-+    sha256 = "sha256-2+beu5NTp6+YTMnt2+s1d91Nu8wVKaeePSH2jtm0VgU=";
+   # Telegram-Desktop with submodules
+@@ -84,7 +84,7 @@ env.mkDerivation rec {
+     repo = "tdesktop";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "0x18m48k6abpbfgavjad5sg3mf3j0kfmyayyvkqxr31viw8kq6m5";
++    sha256 = "0dgdwb4x67ynj62r81r0slivff8klawgc0y647603pc0szaacj03";
    };
  
-   disabled = pythonOlder "3.5";
+   postPatch = ''
