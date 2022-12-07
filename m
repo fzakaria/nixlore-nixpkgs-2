@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Documentation: add vmTools
-Date: Wed, 07 Dec 2022 22:11:06 +0000
-Message-ID: <197247.rc1042732262@nixpkgs.nixlore.dev>
+Date: Wed, 07 Dec 2022 22:12:16 +0000
+Message-ID: <197247.rc1042733070@nixpkgs.nixlore.dev>
 In-Reply-To: <197247.patch.a6c19474bd52@nixpkgs.nixlore.dev>
 References: <197247@nixpkgs.nixlore.dev> <197247.patch.a6c19474bd52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197247#discussion_r1042732262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197247#discussion_r1042733070
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,26 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,116 @@
 > [...]
 > +
+> +```nix
+> +# Create a script for running a Fedora 27 VM
+> +makeImageTestScript diskImages.fedora27x86_64
 > +
-> +
-> +## `vmTools.runInLinuxImage` {#vm-tools-runInLinuxImage}
-> +
-> +Like [](#vm-tools-runInLinuxVM), but run the build not using the `stdenv` from the Nix store, but using the tools
-> +provided by `/bin`, `/usr/bin`, etc. from the specified filesystem image, which typically is a filesystem containing a
-> +non-NixOS Linux distribution.
+> +# Create a script for running an Ubuntu 20.04 VM
+> +makeImageTestScript diskImages.ubuntu2004x86_64
+> +```
 
-```suggestion
-[FHS](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard)-based Linux distribution.
+As above.
+
+````suggestion
+Create a script for running a Fedora 27 VM:
+
+```nix
+makeImageTestScript diskImages.fedora27x86_64
 ```
 
-[I think we should avoid the term *non-NixOS*.](https://discourse.nixos.org/t/should-we-give-a-name-to-nix-on-non-nixos/21020/3)
+Create a script for running an Ubuntu 20.04 VM:
+
+```nix
+makeImageTestScript diskImages.ubuntu2004x86_64
+```
+````
