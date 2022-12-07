@@ -1,36 +1,15 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] matplotlib: Use ghostscript_headless
-Date: Wed, 07 Dec 2022 11:32:12 +0000
-Message-ID: <204977.patch.64c6e21de5a3@nixpkgs.nixlore.dev>
-In-Reply-To: <204977@nixpkgs.nixlore.dev>
-References: <204977@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-22.11]_ocamlPackages.camlzip:?= =?utf-8?q?_1.10_=E2=86=92_1.11?=
+Date: Wed, 07 Dec 2022 11:44:14 +0000
+Message-ID: <204968.merged.1670413454@nixpkgs.nixlore.dev>
+In-Reply-To: <204968@nixpkgs.nixlore.dev>
+References: <204968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204977/commits/64c6e21de5a3eb05303912eec356d9e1b6727119
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204968
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-matplotlib does not seem to use ghostscript in its graphical /
-interactive capacity, based on quick scan through the docs and
-github code search.
-
-If this needs to be reverted, please state the graphical use case
-in a comment, so we don't make this mistake again.
----
- pkgs/top-level/python-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99221acb73b1..705d12f26414 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5594,6 +5594,7 @@ self: super: with self; {
-   matplotlib = callPackage ../development/python-modules/matplotlib {
-     stdenv = if stdenv.isDarwin then pkgs.clangStdenv else pkgs.stdenv;
-     inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
-+    ghostscript = pkgs.ghostscript_headless;
-   };
- 
-   matplotlib-inline = callPackage ../development/python-modules/matplotlib-inline { };
+Merged into release-22.11 as 98b14bdc332fef2ab24ba1fcfa2d98141b3d7af7.
