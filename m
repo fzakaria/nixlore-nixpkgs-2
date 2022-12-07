@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cryptonite: fix compilation with avx
-Date: Wed, 07 Dec 2022 22:02:42 +0000
-Message-ID: <204239.c1341650788@nixpkgs.nixlore.dev>
-In-Reply-To: <204239@nixpkgs.nixlore.dev>
-References: <204239@nixpkgs.nixlore.dev>
+Subject: Re: github-runner: working directory out of memory
+Date: Wed, 07 Dec 2022 22:23:46 +0000
+Message-ID: <204503.c1341671956@nixpkgs.nixlore.dev>
+In-Reply-To: <204503@nixpkgs.nixlore.dev>
+References: <204503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204239#issuecomment-1341650788
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204503#issuecomment-1341671956
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, but the quoted commit message confirms the fix and the maintainers are usually a bit slow to respond and I don't really want to wait potentially multiple weeks.
+I guess standard installs avoid this by using the `/home` directory. Maybe we should just document how increase size instead of adding another option?
