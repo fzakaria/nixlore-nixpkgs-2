@@ -1,15 +1,19 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #196389 from fgaz/yaup/init
-Date: Wed, 07 Dec 2022 14:27:13 +0000
-Message-ID: <204998.patch.25482dc47ac9@nixpkgs.nixlore.dev>
-In-Reply-To: <204998@nixpkgs.nixlore.dev>
-References: <204998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carlito: Use stdenv.mkDerivation
+Date: Wed, 07 Dec 2022 14:28:01 +0000
+Message-ID: <204734.c1341047606@nixpkgs.nixlore.dev>
+In-Reply-To: <204734@nixpkgs.nixlore.dev>
+References: <204734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/25482dc47ac94b329c9335eb343e3ec4cde1251c
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204734#issuecomment-1341047606
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 25482dc47ac94b329c9335eb343e3ec4cde1251c is a merge and has no patch of its own.]
+> Disagree. `fetchzip` now splices the `postFetch` argument into its own `postFetch` and if it changes interface again, we won't know until someone tries to rebuild (because nobody would think to check the hash of its callers).
+> 
+> I could rewrite it to use `runCommandNoCC` or something instead?
+
+Yeah, another behaviour change would break this again.
