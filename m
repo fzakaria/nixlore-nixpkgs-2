@@ -1,30 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv/check-meta: deep type checks
-Date: Wed, 07 Dec 2022 15:39:10 +0000
-Message-ID: <204840.rc1042365554@nixpkgs.nixlore.dev>
-In-Reply-To: <204840.rc1041371967@nixpkgs.nixlore.dev>
-References: <204840@nixpkgs.nixlore.dev> <204840.rc1041371967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] document Import From Derivation (IFD) policy
+Date: Wed, 07 Dec 2022 15:41:34 +0000
+Message-ID: <204626.rc1042369270@nixpkgs.nixlore.dev>
+In-Reply-To: <204626.rc1040268810@nixpkgs.nixlore.dev>
+References: <204626@nixpkgs.nixlore.dev> <204626.rc1040268810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204840#discussion_r1042365554
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626#discussion_r1042369270
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -772,6 +772,17 @@ rec {
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -670,3 +670,18 @@ stdenv.mkDerivation {
 > [...]
-> +     Note that calling `type.check` is not enough: see `mkOptionType`'s documentation.
-> +  */
-> +  typeCheck = type: value: let
-> +    merged = mergeDefinitions [ ] type [
-> +      { file = unknownModule; inherit value; }
-> +    ];
-> +    eval = builtins.tryEval (builtins.deepSeq merged.mergedValue null);
-> +  in eval.success;
+> +### Import From Derivation {#ssec-import-from-derivation}
+> +
+> +Import From Derivation (IFD) is disallowed in Nixpkgs for performance reasons:
+> +[Hydra] evaluates the entire package set, and sequential builds during evalation would increase evaluation times to become impractical.
+> +
+> +[Hydra]: https://github.com/NixOS/hydra
+> +
+> +Import From Derivation can be worked around in some cases by checking light-weight intermediate build results, such as files containing dependency information, into version control and using them like regular sources.
 
-I don't know.
+Right. I was just stumbling over just saying "commit", because that's jargon and [appears to be non-grammatical](https://dictionary.cambridge.org/dictionary/english/commit) without a target.
 
-Maybe it should be something like `typeChecking = { value, pos ? builtins.unsafeGetAttrPos "value" args }@args: .....`?
-That keeps it fairly simple and gives a source location fairly reliably.
+```suggestion
+Import From Derivation can be worked around in some cases by committing generated intermediate files to version control and reading those instead.
+```
