@@ -1,36 +1,52 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "Yestin L. Harrison" <yestin@ylh.io>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_044/100]_terraform-providers.kubernetes:_2.16.0_?= =?utf-8?q?=E2=86=92_2.16.1?=
-Date: Wed, 07 Dec 2022 14:26:17 +0000
-Message-ID: <204998.patch.bd5bde3e99da@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] plan9port: 2021-10-19 -> 2022-09-12
+Date: Wed, 07 Dec 2022 14:26:18 +0000
+Message-ID: <204998.patch.a335198d4dbd@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/bd5bde3e99da9df19aa450bbaddc93c1f5c93f9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/a335198d4dbd036980b1b8f324a0f2c9e6f4c9a9
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+the new version stamps out further path-related annoyances, though
+it does require explicitly giving PLAN9_TARGET during buildPhase
+(everything moves to $out during installPhase anyway, where
+./INSTALL works it out unassisted).
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/system/plan9port/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index fd2e3cf5ca59..578b2fa49a0d 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -643,11 +643,11 @@
-     "vendorHash": "sha256-lXQHo66b9X0jZhoF+5Ix5qewQGyI82VPJ7gGzc2CHao="
-   },
-   "kubernetes": {
--    "hash": "sha256-hWFC8VBbM3BRGrX1Y45Znd/W3klYy/7aS7JbbKN7EUg=",
-+    "hash": "sha256-aKGcKmnlYxNS7SrFW2SouRQUXYy339qHrDtQMXGD4DE=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/kubernetes",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-kubernetes",
--    "rev": "v2.16.0",
-+    "rev": "v2.16.1",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
+index 3e52d10a240b..b4a277eeec4e 100644
+--- a/pkgs/tools/system/plan9port/default.nix
++++ b/pkgs/tools/system/plan9port/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "plan9port";
+-  version = "2021-10-19";
++  version = "2022-09-12";
+ 
+   src = fetchFromGitHub {
+     owner = "9fans";
+     repo = pname;
+-    rev = "d0d440860f2000a1560abb3f593cdc325fcead4c";
+-    hash = "sha256-2aYXqPGwrReyFPrLDtEjgQd/RJjpOfI3ge/tDocYpRQ=";
++    rev = "ffbdd1aa20c8a20a8e9dcd3cec644b6dfa3c6acb";
++    hash = "sha256-Lq5B4VYUetkHwhFX2EaLr33wR1aLIiVn8OBobxjFt7I=";
+   };
+ 
+   postPatch = ''
+@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = ''
+     runHook preBuild
+-    ./INSTALL -b
++    PLAN9_TARGET=$out/plan9 ./INSTALL -b
+     runHook postBuild
+   '';
+ 
