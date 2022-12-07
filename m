@@ -1,56 +1,46 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mpv: inline lib
-Date: Wed, 07 Dec 2022 21:45:42 +0000
-Message-ID: <205046.patch.6821ff041ac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] wbg: use lib.mesonEnable
+Date: Wed, 07 Dec 2022 21:45:43 +0000
+Message-ID: <205046.patch.939606a99ce0@nixpkgs.nixlore.dev>
 In-Reply-To: <205046@nixpkgs.nixlore.dev>
 References: <205046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205046/commits/6821ff041ac691bd2afd97d4ebef0392b723b937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205046/commits/939606a99ce0eaf217d047302885ae14aea605d2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/default.nix | 26 ++++++++++++-------------
- 1 file changed, 12 insertions(+), 14 deletions(-)
+ pkgs/applications/misc/wbg/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 88204a47365a..71fd52f35d88 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -99,21 +99,19 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/misc/wbg/default.nix b/pkgs/applications/misc/wbg/default.nix
+index 0febd846e024..d5f95961f37e 100644
+--- a/pkgs/applications/misc/wbg/default.nix
++++ b/pkgs/applications/misc/wbg/default.nix
+@@ -16,12 +16,6 @@
+ , libjpeg
+ }:
  
-   NIX_LDFLAGS = lib.optionalString x11Support "-lX11 -lXext ";
+-let
+-  # Courtesy of sternenseemann and FRidh, commit c9a7fdfcfb420be8e0179214d0d91a34f5974c54
+-  mesonFeatureFlag = feature: flag:
+-    "-D${feature}=${if flag then "enabled" else "disabled"}";
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "wbg";
+   version = "1.0.2";
+@@ -52,8 +46,8 @@ stdenv.mkDerivation rec {
+   mesonBuildType = "release";
  
--  mesonFlags = let
--    inherit (lib) mesonOption mesonBool mesonEnable;
--  in [
--    (mesonOption "default_library" "shared")
--    (mesonBool "libmpv" true)
--    (mesonEnable "libarchive" archiveSupport)
--    (mesonEnable "manpage-build" true)
--    (mesonEnable "cdda" cddaSupport)
--    (mesonEnable "dvbin" dvbinSupport)
--    (mesonEnable "dvdnav" dvdnavSupport)
--    (mesonEnable "openal" openalSupport)
--    (mesonEnable "sdl2" sdl2Support)
-+  mesonFlags = [
-+    (lib.mesonOption "default_library" "shared")
-+    (lib.mesonBool "libmpv" true)
-+    (lib.mesonEnable "libarchive" archiveSupport)
-+    (lib.mesonEnable "manpage-build" true)
-+    (lib.mesonEnable "cdda" cddaSupport)
-+    (lib.mesonEnable "dvbin" dvbinSupport)
-+    (lib.mesonEnable "dvdnav" dvdnavSupport)
-+    (lib.mesonEnable "openal" openalSupport)
-+    (lib.mesonEnable "sdl2" sdl2Support)
-     # Disable whilst Swift isn't supported
--    (mesonEnable "swift-build" swiftSupport)
--    (mesonEnable "macos-cocoa-cb" swiftSupport)
-+    (lib.mesonEnable "swift-build" swiftSupport)
-+    (lib.mesonEnable "macos-cocoa-cb" swiftSupport)
+   mesonFlags = [
+-    (mesonFeatureFlag "png" enablePNG)
+-    (mesonFeatureFlag "jpeg" enableJPEG)
++    (lib.mesonEnable "png" enablePNG)
++    (lib.mesonEnable "jpeg" enableJPEG)
    ];
  
-   mesonAutoFeatures = "auto";
+   meta = with lib; {
