@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smatch: 1.72 -> 1.73
-Date: Wed, 07 Dec 2022 12:27:41 +0000
-Message-ID: <204974.c1340896243@nixpkgs.nixlore.dev>
-In-Reply-To: <204974@nixpkgs.nixlore.dev>
-References: <204974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspg: 5.6.0 -> 5.6.4
+Date: Wed, 07 Dec 2022 12:28:05 +0000
+Message-ID: <204829.merged.1670416085@nixpkgs.nixlore.dev>
+In-Reply-To: <204829@nixpkgs.nixlore.dev>
+References: <204829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204974#issuecomment-1340896243
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204829
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #204981 for `release-22.11`.
+Merged into master as b7a352ed1e74cd51a4d521d21eb32db0a821596d.
