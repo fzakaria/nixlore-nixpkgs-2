@@ -1,30 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.google-cloud-logging: add changelog to meta
-Date: Wed, 07 Dec 2022 08:57:51 +0000
-Message-ID: <204957.patch.e6e229954f1e@nixpkgs.nixlore.dev>
-In-Reply-To: <204957@nixpkgs.nixlore.dev>
-References: <204957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openjfx11: 11.0.3+1 -> 11.0.11+1, openjdk{11,12,13,14}: enableJavaFX by default
+Date: Wed, 07 Dec 2022 09:00:03 +0000
+Message-ID: <204852.c1340610927@nixpkgs.nixlore.dev>
+In-Reply-To: <204852@nixpkgs.nixlore.dev>
+References: <204852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204957/commits/e6e229954f1e8cf0334e3644c09bc2d3abdc33ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204852#issuecomment-1340610927
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-logging/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+One thing that may reduce the impact of the security issues is just disable WebKit from `openjfx` by default. At least the few packages that I tested doesn't seem to use it, and being as big as WebKit is this is a major source of security issues.
 
-diff --git a/pkgs/development/python-modules/google-cloud-logging/default.nix b/pkgs/development/python-modules/google-cloud-logging/default.nix
-index b0b1bf167f25..2fb93c8a73d1 100644
---- a/pkgs/development/python-modules/google-cloud-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-logging/default.nix
-@@ -68,6 +68,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Stackdriver Logging API client library";
-     homepage = "https://github.com/googleapis/python-logging";
-+    changelog = "https://github.com/googleapis/python-logging/blob/v${version}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ SuperSandro2000 ];
-   };
+What do you think @fabianhjr? If I do so I will do for all `openjfk` derivations since they are also out of date.
