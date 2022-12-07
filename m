@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ken-matsui" <ken-matsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] poac: init at 0.4.1
-Date: Wed, 07 Dec 2022 04:35:09 +0000
-Message-ID: <178258.rc1041747196@nixpkgs.nixlore.dev>
-In-Reply-To: <178258.patch.d0745d7b3b17@nixpkgs.nixlore.dev>
-References: <178258@nixpkgs.nixlore.dev> <178258.patch.d0745d7b3b17@nixpkgs.nixlore.dev>
+Date: Wed, 07 Dec 2022 15:56:05 +0000
+Message-ID: <178258.rc1042387469@nixpkgs.nixlore.dev>
+In-Reply-To: <178258.rc1041747196@nixpkgs.nixlore.dev>
+References: <178258@nixpkgs.nixlore.dev> <178258.rc1041747196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178258#discussion_r1041747196
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178258#discussion_r1042387469
+X-GitHub-Login: ken-matsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  ninja = fetchFromGitHub {
 
-Now I'm a bit afraid. There is a huge vendoring occurring here.
+Ok. Let me just create nixpkgs of them.
