@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python37: 3.7.15 -> 3.7.16; python38: 3.8.15 -> 3.8.16; python311: 3.11.0 -> 3.11.1
-Date: Wed, 07 Dec 2022 15:15:40 +0000
-Message-ID: <204893.merged.1670426140@nixpkgs.nixlore.dev>
-In-Reply-To: <204893@nixpkgs.nixlore.dev>
-References: <204893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] d2: 0.0.13 -> 0.1.0
+Date: Wed, 07 Dec 2022 15:17:45 +0000
+Message-ID: <204990.r1208613516@nixpkgs.nixlore.dev>
+In-Reply-To: <204990@nixpkgs.nixlore.dev>
+References: <204990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204893
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204990#pullrequestreview-1208613516
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1678fd28d9e8d7b20f57ab61ba580f0e2038c86.
+Approved.
+
+LGTM.
+
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
