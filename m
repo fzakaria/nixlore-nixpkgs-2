@@ -1,17 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prefetch-npm-deps: bail upon seeing git dependencies with install scripts
-Date: Wed, 07 Dec 2022 19:30:03 +0000
-Message-ID: <204877.c1341485675@nixpkgs.nixlore.dev>
-In-Reply-To: <204877@nixpkgs.nixlore.dev>
-References: <204877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: 3.2.1 -> 3.2.2
+Date: Wed, 07 Dec 2022 19:33:01 +0000
+Message-ID: <205025.merged.1670441581@nixpkgs.nixlore.dev>
+In-Reply-To: <205025@nixpkgs.nixlore.dev>
+References: <205025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204877#issuecomment-1341485675
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205025
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is an example of a dependency that it breaks for?
-
-https://github.com/mongodb-js/electron-notarize, depended on by https://github.com/mongodb-js/mongosh.
+Merged into master as 11c344d8645ac89b3087bcc922c0761256adf1e3.
