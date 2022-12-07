@@ -1,98 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] linkchecker: modernize
-Date: Wed, 07 Dec 2022 22:17:46 +0000
-Message-ID: <205051.patch.915d9d054fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] httplz: fix for rust 1.65
+Date: Wed, 07 Dec 2022 22:17:47 +0000
+Message-ID: <205051.patch.abbfe517bd5c@nixpkgs.nixlore.dev>
 In-Reply-To: <205051@nixpkgs.nixlore.dev>
 References: <205051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/915d9d054fb7ff9c1b03ea552a7044eb3d4a472a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/abbfe517bd5c0c15ee5957dd3dbc11d0803d1226
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- switch to pytestCheckHook
 ---
- pkgs/tools/networking/linkchecker/default.nix | 48 +++++++++++--------
- 1 file changed, 28 insertions(+), 20 deletions(-)
+ pkgs/tools/networking/httplz/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
-index 35766304bb56..b7ae9f00996a 100644
---- a/pkgs/tools/networking/linkchecker/default.nix
-+++ b/pkgs/tools/networking/linkchecker/default.nix
-@@ -1,16 +1,15 @@
--{ stdenv, lib, fetchFromGitHub, python3Packages, gettext }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, python3
-+, gettext
-+}:
+diff --git a/pkgs/tools/networking/httplz/default.nix b/pkgs/tools/networking/httplz/default.nix
+index f02623329c3e..d32792149974 100644
+--- a/pkgs/tools/networking/httplz/default.nix
++++ b/pkgs/tools/networking/httplz/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , rustPlatform
+ , fetchCrate
++, fetchpatch
+ , installShellFiles
+ , makeWrapper
+ , pkg-config
+@@ -21,6 +22,15 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-+nCqMTLrBYNQvoKo1PzkyzRCkKdlE88+NYoJcIlAJts=";
+   };
  
--let
--  pypkgs = python3Packages;
--
--in
--pypkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "linkchecker";
-   version = "10.2.1";
-   format = "pyproject";
- 
--  disabled = pypkgs.pythonOlder "3.7";
--
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-@@ -20,9 +19,11 @@ pypkgs.buildPythonApplication rec {
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
--  nativeBuildInputs = [ gettext ];
-+  nativeBuildInputs = [
-+    gettext
-+  ];
- 
--  propagatedBuildInputs = with pypkgs; [
-+  propagatedBuildInputs = with python3.pkgs; [
-     argcomplete
-     beautifulsoup4
-     configargparse
-@@ -33,19 +34,26 @@ pypkgs.buildPythonApplication rec {
-     requests
-   ];
- 
--  checkInputs = with pypkgs; [
-+  checkInputs = with python3.pkgs; [
-     parameterized
--    pytest
-+    pytestCheckHook
-   ];
- 
--  # test_timeit2 is flakey, and depends sleep being precise to the milisecond
--  checkPhase = lib.optionalString stdenv.isDarwin ''
--    # network tests fails on darwin
--    rm tests/test_network.py tests/checker/test_http*.py tests/checker/test_content_allows_robots.py tests/checker/test_noproxy.py
--  '' + ''
--    pytest --ignore=tests/checker/{test_telnet,telnetserver}.py \
--      -k 'not TestLoginUrl and not test_timeit2'
--  '';
-+  disabledTests = [
-+    # test_timeit2 is flakey, and depends sleep being precise to the milisecond
-+    "TestLoginUrl"
-+    "test_timeit2"
++  patches = [
++    # https://github.com/thecoshman/http/pull/151
++    (fetchpatch {
++      name = "fix-rust-1.65-compile.patch";
++      url = "https://github.com/thecoshman/http/commit/6e4c8e97cce09d0d18d4936f90aa643659d813fc.patch";
++      hash = "sha256-mXclXfp2Nzq6Pr9VFmxiOzECGZEQRNOAcXoKhiOyuFs=";
++    })
 +  ];
 +
-+  disabledTestPaths = [
-+    "tests/checker/telnetserver.py"
-+    "tests/checker/test_telnet.py"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    "tests/checker/test_content_allows_robots.py"
-+    "tests/checker/test_http*.py"
-+    "tests/checker/test_noproxy.py"
-+    "tests/test_network.py"
-+  ];
+   cargoSha256 = "sha256-odiVIfNJPpagoASnYvdOosHXa37gbQM8Zmvtnao0pAs=";
  
-   meta = with lib; {
-     description = "Check websites for broken links";
+   nativeBuildInputs = [
