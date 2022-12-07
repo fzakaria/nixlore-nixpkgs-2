@@ -1,51 +1,20 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] netavark: 1.3.0 -> 1.4.0
-Date: Wed, 07 Dec 2022 23:42:28 +0000
-Message-ID: <205063.patch.c4c17019894e@nixpkgs.nixlore.dev>
-In-Reply-To: <205063@nixpkgs.nixlore.dev>
-References: <205063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] php82: 8.2.0-rc7 -> 8.2.0
+Date: Wed, 07 Dec 2022 23:44:17 +0000
+Message-ID: <205064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205063/commits/c4c17019894eee0388b37d62baecedbb4c243dce
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205064
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/netavark/releases/tag/v1.4.0
----
- pkgs/tools/networking/netavark/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #204989.
 
-diff --git a/pkgs/tools/networking/netavark/default.nix b/pkgs/tools/networking/netavark/default.nix
-index 0bfe7f974e8d..fbd0a8119c51 100644
---- a/pkgs/tools/networking/netavark/default.nix
-+++ b/pkgs/tools/networking/netavark/default.nix
-@@ -7,22 +7,22 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "netavark";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5LczayUgIJ2mcSiHKadegzTM8PvejAD0lhUlXO4Js30=";
-+    sha256 = "sha256-nG+HTwF3v8FUK2SE+I312Ec5y6YPShS9si9Pc2SG1jc=";
-   };
- 
--  cargoHash = "sha256-gBdhdJD5EkkYNdpTNq+spySaoWnWViy9+bXTL7ps4PE=";
-+  cargoHash = "sha256-szIG1udBCZj18sN3IiQtOuR8qw/xWhTMgb/n4lyTwvs=";
- 
-   nativeBuildInputs = [ installShellFiles mandown ];
- 
-   postBuild = ''
--    make -C docs
--    installManPage docs/*.1
-+    make -C docs netavark.1
-+    installManPage docs/netavark.1
-   '';
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205064
+base-commit: eefde5fef6560c2067d851b40b48edd0d436c77a
