@@ -1,86 +1,91 @@
-From: "Bas Alberts" <bas@anti.computer>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] update codeql to version 2.11.4, fix java paths
-Date: Wed, 07 Dec 2022 02:30:19 +0000
-Message-ID: <204913.patch.ccea03e89cd6@nixpkgs.nixlore.dev>
-In-Reply-To: <204913@nixpkgs.nixlore.dev>
-References: <204913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37: 3.7.15 -> 3.7.16; python38: 3.8.15 -> 3.8.16; python311: 3.11.0 -> 3.11.1
+Date: Wed, 07 Dec 2022 02:33:59 +0000
+Message-ID: <204893.c1340292272@nixpkgs.nixlore.dev>
+In-Reply-To: <204893@nixpkgs.nixlore.dev>
+References: <204893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204913/commits/ccea03e89cd63aec05f8c47acc77bff5ef100d90
-X-GitHub-Login: anticomputer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204893#issuecomment-1340292272
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is both a functionality fix and a version update. The current
-package is broken beyond the superficial use cases of the codeql
-cli package. The current package does NOT allow you to create
-databases because it does not account for the language extractors
-and how they are invoked.
+Result of `nixpkgs-review pr 204893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Many of the codeql extractors use CODEQL_DIST + CODEQL_PLATFORM to
-resolve java home, so to be able to create databases, we want to make
-sure that they point somewhere sane/usable since we can not autopatch
-the codeql packaged java dist, but we DO want to patch the extractors
-as well as the builders which are ELF binaries for the most part.
+  43 packages marked as broken and skipped:
 
-This commit replaces the embedded codeql java interpreter, which is
-not NixOS compatible, with the NixOS jdk11 version entirely via a
-symlink in the codeql operating environment.
----
- .../tools/analysis/codeql/default.nix         | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+- apmplanner2
+- brewtarget
+- calligra
+- cb2bib
+- fontmatrix
+- foxitreader
+- goldendict
+- kexi
+- libsForQt5.full
+- libsForQt5.kreport
+- libsForQt5.qt5.full
+- libsForQt5.qt5.qtwebkit
+- libsForQt5.qtwebkit
+- libsForQt5.qtwebkit-plugins
+- lsd2dsl
+- mendeley
+- minizincide
+- nixnote2
+- odoo
+- openboard
+- openmodelica.combined
+- openmodelica.omedit
+- openmodelica.omshell
+- plasma5Packages.full
+- plasma5Packages.kreport
+- plasma5Packages.qt5.full
+- plasma5Packages.qt5.qtwebkit
+- plasma5Packages.qtwebkit
+- plasma5Packages.qtwebkit-plugins
+- python310Packages.pyqt5_with_qtwebkit
+- python39Packages.pyqt5_with_qtwebkit
+- qgis
+- qgis-ltr
+- qlandkartegt
+- qt5.full
+- qt5.qtwebkit
+- qt5Full
+- quiterss
+- scudcloud
+- smtube
+- swift-im
+- trojita
+- wkhtmltopdf
 
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index 27f758f39b5a..14dc64132b05 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -1,8 +1,8 @@
--{ lib, stdenv, fetchzip, zlib, xorg, freetype, jdk11, curl }:
-+{ lib, stdenv, fetchzip, zlib, xorg, freetype, jdk11, curl, autoPatchelfHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.11.0";
-+  version = "2.11.4";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -10,9 +10,12 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    sha256 = "sha256-nY31/coUnBNkKg10SOd64sBBkV44g+eIXyKIrPq1IWU=";
-+    sha256 = "sha256-XOWB0kgulgPZWaT0eWBjUsn/RQEtnx3aEeHG63Rmoj8=";
-   };
- 
-+  # needed until codeql/csharp/tools/linux64/libcoreclrtraceptprovider.so updates its liblttng-ust dependency from liblttng-ust.so.0 to liblttng-ust.so.1
-+  autoPatchelfIgnoreMissingDeps=true;
-+
-   nativeBuildInputs = [
-     zlib
-     xorg.libX11
-@@ -24,6 +27,7 @@ stdenv.mkDerivation rec {
-     jdk11
-     stdenv.cc.cc.lib
-     curl
-+    autoPatchelfHook
-   ];
- 
-   installPhase = ''
-@@ -34,7 +38,14 @@ stdenv.mkDerivation rec {
- 
-     ln -sf $out/codeql/tools/linux64/lib64trace.so $out/codeql/tools/linux64/libtrace.so
- 
--    sed -i 's%\$CODEQL_DIST/tools/\$CODEQL_PLATFORM/java%\${jdk11}%g' $out/codeql/codeql
-+    # many of the codeql extractors use CODEQL_DIST + CODEQL_PLATFORM to
-+    # resolve java home, so to be able to create databases, we want to make
-+    # sure that they point somewhere sane/usable since we can not autopatch
-+    # the codeql packaged java dist, but we DO want to patch the extractors
-+    # as well as the builders which are ELF binaries for the most part
-+
-+    rm -rf $out/codeql/tools/linux64/java
-+    ln -s ${jdk11} $out/codeql/tools/linux64/java
- 
-     ln -s $out/codeql/codeql $out/bin/
-   '';
+  1 package failed to build:
+
+- unrpa
+
+  23 packages built:
+
+- aflplusplus
+- blackmagic
+- edgetx
+- gcc-arm-embedded (gcc-arm-embedded-11)
+- google-cloud-sdk-gce
+- google-compute-engine
+- grab-site
+- klipper-firmware
+- klipper-flash
+- numworks-epsilon
+- opentx
+- osmscout-server
+- proxmark3-rrg
+- python311
+- python37
+- python37Full
+- python38
+- python38Full
+- qmk
+- quisk
+- sapling
+- sumo
+- valhalla
