@@ -1,27 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] document Import From Derivation (IFD) policy
-Date: Wed, 07 Dec 2022 13:32:14 +0000
-Message-ID: <204626.rc1042209629@nixpkgs.nixlore.dev>
-In-Reply-To: <204626.rc1039846504@nixpkgs.nixlore.dev>
-References: <204626@nixpkgs.nixlore.dev> <204626.rc1039846504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airshipper: 0.7.0 -> 0.10.0
+Date: Wed, 07 Dec 2022 13:32:24 +0000
+Message-ID: <204725.c1340974227@nixpkgs.nixlore.dev>
+In-Reply-To: <204725@nixpkgs.nixlore.dev>
+References: <204725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626#discussion_r1042209629
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204725#issuecomment-1340974227
+X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -330,21 +330,25 @@ mkYarnPackage rec {
-> [...]
-> 
-> -## Outside of nixpkgs {#javascript-outside-nixpkgs}
-> +## Outside of Nixpkgs {#javascript-outside-nixpkgs}
-> 
-> -There are some other options available that can't be used inside nixpkgs. Those other options are written in Nix. Importing them in nixpkgs will require moving the source code into nixpkgs. Using [Import From Derivation](https://nixos.wiki/wiki/Import_From_Derivation) is not allowed in Hydra at present. If you are packaging something outside nixpkgs, those can be considered
-> +There are some other tools available, which are written in the Nix language.
-> +These that can't be used inside Nixpkgs because they require [Import From Derivation](#ssec-import-from-derivation), which is not allowed in Nixpkgs.
-> +Using them in Nixpkgs requires checking the intermediate build results into version control.
-
-Yes, that is exactly what the blurb is trying to say. If the message doesn't come across I'm happy to accept suggestions.
+We need to add the patcher here since Airshipper doesn't bundle a Nix expression for patching anymore (better for us). You can just copy the patcher from the flake and use it here I believe (https://gitlab.com/veloren/airshipper/-/blob/master/flake.nix#L40-57). And wrap the airshipper binary so that `VELOREN_PATCHER` is set to the patcher script.
