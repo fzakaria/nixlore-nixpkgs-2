@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openafs: Fix incorrectly required and inverted withNcurses parameter
-Date: Wed, 07 Dec 2022 13:14:16 +0000
-Message-ID: <204971.merged.1670418856@nixpkgs.nixlore.dev>
-In-Reply-To: <204971@nixpkgs.nixlore.dev>
-References: <204971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bugfix: fix broken java paths in codeql environment and update to v2.11.4
+Date: Wed, 07 Dec 2022 13:17:31 +0000
+Message-ID: <204913.r1208401568@nixpkgs.nixlore.dev>
+In-Reply-To: <204913@nixpkgs.nixlore.dev>
+References: <204913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204971
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204913#pullrequestreview-1208401568
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5e342b8cf9298b7f7a3e10f051f012c459c40b1.
+Approved.
+
+LGTM
+
+Reviewed-by: jollheef <jollheef@users.noreply.github.com>
