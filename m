@@ -1,41 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpython: Update meta and add changelog url
-Date: Wed, 07 Dec 2022 01:40:43 +0000
-Message-ID: <204903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpython: Update meta and add changelog url
+Date: Wed, 07 Dec 2022 01:40:44 +0000
+Message-ID: <204903.patch.6dcc133aae40@nixpkgs.nixlore.dev>
+In-Reply-To: <204903@nixpkgs.nixlore.dev>
+References: <204903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204903/commits/6dcc133aae403994eb5941f0655a0d4f702fb06d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make it easier to programatically retrieve the changelog url.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204903
-base-commit: d1678fd28d9e8d7b20f57ab61ba580f0e2038c86
+ .../interpreters/python/cpython/default.nix            | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 8fbcd7027ae9..d6e8f935380c 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -507,7 +507,15 @@ in with passthru; stdenv.mkDerivation {
+   enableParallelBuilding = true;
+ 
+   meta = {
+-    homepage = "http://python.org";
++    homepage = "https://www.python.org";
++    changelog = let
++      majorMinor = lib.versions.majorMinor version;
++      dashedVersion = lib.replaceStrings [ "." "a" ] [ "-" "-alpha-" ] version;
++    in
++      if sourceVersion.suffix == "" then
++        "https://docs.python.org/release/${version}/whatsnew/changelog.html"
++      else
++        "https://docs.python.org/${majorMinor}/whatsnew/changelog.html#python-${dashedVersion}";
+     description = "A high-level dynamically-typed programming language";
+     longDescription = ''
+       Python is a remarkably powerful dynamic programming language that
