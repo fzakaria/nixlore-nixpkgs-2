@@ -1,36 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.knack: 0.10.0 -> 0.10.1
-Date: Wed, 07 Dec 2022 20:04:42 +0000
-Message-ID: <205030.patch.b38c5c97a9b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.knack: add changelog to meta
+Date: Wed, 07 Dec 2022 20:04:43 +0000
+Message-ID: <205030.patch.3807ffe101e2@nixpkgs.nixlore.dev>
 In-Reply-To: <205030@nixpkgs.nixlore.dev>
 References: <205030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205030/commits/b38c5c97a9b4c35820d3cf9e2cdd75afec60d805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205030/commits/3807ffe101e2c40b75b4e64079dbc81f6ebf52c5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/knack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/knack/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/knack/default.nix b/pkgs/development/python-modules/knack/default.nix
-index 2e3808db8561..9f1e77efac28 100644
+index 9f1e77efac28..a5fa8a644ce8 100644
 --- a/pkgs/development/python-modules/knack/default.nix
 +++ b/pkgs/development/python-modules/knack/default.nix
-@@ -15,11 +15,11 @@
- 
- buildPythonPackage rec {
-   pname = "knack";
--  version = "0.10.0";
-+  version = "0.10.1";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-ExkPqV1MIbzgS0vuItak4/sZqTtpmbHRBL0CxHZwbCg=";
-+    sha256 = "sha256-xXKBKCl+bSaXkQhc+Wwv/fzvWM+DxjSly5LrA7KSmDg=";
+-    sha256 = "sha256-xXKBKCl+bSaXkQhc+Wwv/fzvWM+DxjSly5LrA7KSmDg=";
++    hash = "sha256-xXKBKCl+bSaXkQhc+Wwv/fzvWM+DxjSly5LrA7KSmDg=";
    };
  
    propagatedBuildInputs = [
+@@ -45,6 +45,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     homepage = "https://github.com/microsoft/knack";
+     description = "A Command-Line Interface framework";
++    changelog = "https://github.com/microsoft/knack/blob/v${version}/HISTORY.rst";
+     platforms = platforms.all;
+     license = licenses.mit;
+     maintainers = with maintainers; [ jonringer ];
