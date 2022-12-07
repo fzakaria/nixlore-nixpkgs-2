@@ -1,15 +1,15 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-jdk: add JCEF support
-Date: Wed, 07 Dec 2022 11:27:04 +0000
-Message-ID: <196738.c1340830933@nixpkgs.nixlore.dev>
-In-Reply-To: <196738@nixpkgs.nixlore.dev>
-References: <196738@nixpkgs.nixlore.dev>
+Subject: Re: Since systemd-251.3 mdadm doesn't start at boot time
+Date: Wed, 07 Dec 2022 12:16:03 +0000
+Message-ID: <196800.c1340883214@nixpkgs.nixlore.dev>
+In-Reply-To: <196800@nixpkgs.nixlore.dev>
+References: <196800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196738#issuecomment-1340830933
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196800#issuecomment-1340883214
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this still happen on the main branch, without jcef? Can you diff the logs with/without jcef and show me the result?
+@mmarx That works, thanks! I also tested with ``/dev/disk/by-id/md-uuid-...`` and that actually works as well.
