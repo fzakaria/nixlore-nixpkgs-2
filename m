@@ -1,49 +1,96 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "LoveIsGrief" <loveisgrief@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logseq: Fix publishing graph
-Date: Wed, 07 Dec 2022 23:13:28 +0000
-Message-ID: <205057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logseq: Fix publishing graph
+Date: Wed, 07 Dec 2022 23:13:29 +0000
+Message-ID: <205057.patch.7db6808335f5@nixpkgs.nixlore.dev>
+In-Reply-To: <205057@nixpkgs.nixlore.dev>
+References: <205057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205057/commits/7db6808335f5307f94f0f49d73669e565f526f46
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Related to https://github.com/logseq/logseq/issues/6880
 
-Logseq publishes graphs by copying application assets into a folder and then the graph files (+/- some operations). In a normal linux distribution the application asset directories are rw but only by root. On nix, the directories are read-only, which leads to the copied directories also being ro and logseq failing
+Logseq publishes graphs by copying application assets into a folder and then the graph files (+/- some operations).
+In a normal linux distribution the application asset directories are rw but only by root.
+On nix, the directories are read-only, which leads to the copied directories also being ro and logseq failing
  to copy the graph files into the target.
 
 A fix from the logseq team isn't forthcoming (yet?), so we circumvent the entire ro issue by using
  run-appimage, which extracts the appimage into a user-writeable directory.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Fixes #199035
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205057
-base-commit: 5ca339e596962f9366155de458b5e78e1cf29ace
+ pkgs/applications/misc/logseq/default.nix | 25 ++++++++---------------
+ pkgs/top-level/all-packages.nix           |  4 +---
+ 2 files changed, 10 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
+index ea855f3d30be..9a9db9d70f94 100644
+--- a/pkgs/applications/misc/logseq/default.nix
++++ b/pkgs/applications/misc/logseq/default.nix
+@@ -2,8 +2,8 @@
+ , stdenv
+ , fetchurl
+ , appimageTools
++, appimage-run
+ , makeWrapper
+-, electron
+ , git
+ }:
+ 
+@@ -30,30 +30,23 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/bin $out/share/${pname} $out/share/applications
+-    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
++    mkdir -p $out/bin $out/share/${pname} $out/share/applications $out/share/${pname}/resources/app/icons
++    cp -a ${appimageContents}/resources/app/icons/logseq.png $out/share/${pname}/resources/app/icons/logseq.png
+     cp -a ${appimageContents}/Logseq.desktop $out/share/applications/${pname}.desktop
+ 
+-    # remove the `git` in `dugite` because we want the `git` in `nixpkgs`
+-    chmod +w -R $out/share/${pname}/resources/app/node_modules/dugite/git
+-    chmod +w $out/share/${pname}/resources/app/node_modules/dugite
+-    rm -rf $out/share/${pname}/resources/app/node_modules/dugite/git
+-    chmod -w $out/share/${pname}/resources/app/node_modules/dugite
++    # set the env "LOCAL_GIT_DIRECTORY" for dugite so that we can use the git in nixpkgs
++    makeWrapper ${appimage-run}/bin/appimage-run $out/bin/logseq \
++      --set "LOCAL_GIT_DIRECTORY" ${git} \
++      --add-flags ${src}
+ 
++    # Make the desktop entry run the app using appimage-run
+     substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace Exec=Logseq Exec=${pname} \
++      --replace Exec=Logseq "Exec=$out/bin/logseq" \
+       --replace Icon=Logseq Icon=$out/share/${pname}/resources/app/icons/logseq.png
+ 
+     runHook postInstall
+   '';
+ 
+-  postFixup = ''
+-    # set the env "LOCAL_GIT_DIRECTORY" for dugite so that we can use the git in nixpkgs
+-    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
+-      --set "LOCAL_GIT_DIRECTORY" ${git} \
+-      --add-flags $out/share/${pname}/resources/app
+-  '';
+-
+   passthru.updateScript = ./update.sh;
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bf00bf10fc8b..cf5ea79356d5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2487,9 +2487,7 @@ with pkgs;
+ 
+   lilo = callPackage ../tools/misc/lilo { };
+ 
+-  logseq = callPackage ../applications/misc/logseq {
+-    electron = electron_20;
+-  };
++  logseq = callPackage ../applications/misc/logseq { };
+ 
+   natls = callPackage ../tools/misc/natls { };
+ 
