@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwg-look: init at 0.1.2
-Date: Sun, 04 Dec 2022 05:13:07 +0000
-Message-ID: <169251.c1336324337@nixpkgs.nixlore.dev>
-In-Reply-To: <169251@nixpkgs.nixlore.dev>
-References: <169251@nixpkgs.nixlore.dev>
+Subject: Re: rpl 1.10: ModuleNotFoundError: No module named 'chardet'
+Date: Wed, 07 Dec 2022 03:21:18 +0000
+Message-ID: <169473.c1340320159@nixpkgs.nixlore.dev>
+In-Reply-To: <169473@nixpkgs.nixlore.dev>
+References: <169473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169251#issuecomment-1336324337
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169473#issuecomment-1340320159
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:sob: https://github.com/golang/go/issues/9887
+I can reproduce as well.
