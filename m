@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] NetBox avoid usage of base dir for dynamic content, fix LDAP configuration
-Date: Wed, 07 Dec 2022 15:28:31 +0000
-Message-ID: <203734.c1341134880@nixpkgs.nixlore.dev>
-In-Reply-To: <203734@nixpkgs.nixlore.dev>
-References: <203734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python{27,310}Packages.unittest2: remove
+Date: Wed, 07 Dec 2022 22:26:01 +0000
+Message-ID: <203986.c1341674058@nixpkgs.nixlore.dev>
+In-Reply-To: <203986@nixpkgs.nixlore.dev>
+References: <203986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203734#issuecomment-1341134880
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203986#issuecomment-1341674058
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/716
+🤦 I forgot which branch this was on and messed up pushing. Sorry!
