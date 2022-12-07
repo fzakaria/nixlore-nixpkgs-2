@@ -1,51 +1,42 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: IPMITool 1.8.19 update breaks IANA registry loading
-Date: Wed, 07 Dec 2022 04:02:41 +0000
-Message-ID: <204926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flake8-bugbear: 22.10.27 -> 22.12.6
+Date: Wed, 07 Dec 2022 04:04:46 +0000
+Message-ID: <204927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204926
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204927
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Since #201171, `ipmitool` will search for the IANA registry file `enterprise-numbers`:
-```c
-openat(AT_FDCWD, "/root/.local/usr/share/misc/enterprise-numbers", O_RDONLY) = -1 ENOENT (No such file or directory)
-openat(AT_FDCWD, "/nix/store/xi0xpcb1mxfj5rc07r15br2hww1fkfh5-ipmitool-1.8.19/share/misc/enterprise-numbers", O_RDONLY) = -1 ENOENT (No such file or directory)
-```
-These calls are not present in the previous version. However, this file is not present in the nix package, and so the tool complains on every use.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install ipmitool 1.8.19
-2. Run a command such as `sudo ipmitool sdr`
-3. See that the first line of the output is: `IANA PEN registry open failed: No such file or directory`
+Release notes: https://github.com/PyCQA/flake8-bugbear/releases/tag/22.12.6
+diff: https://github.com/PyCQA/flake8-bugbear/compare/22.10.27...22.12.6
 
-### Expected behavior
-The behavior shown before this update, or the lack of the above line.
+###### Things done
 
-### Additional context
-The registry file is available at https://www.iana.org/assignments/enterprise-numbers.txt ([license](https://www.iana.org/help/licensing-terms)). Downloading it to the first location checked above (`/root/.local/usr/share/misc/enterprise-numbers`) works as a temporary fix, though the file should really be packaged with the tool instead.
-
-### Notify maintainers
-@fpletz
-
-### Metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"                                                                                                                                                   
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.60, NixOS, 22.11 (Raccoon), 22.11.656.52e3e80afff`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos-22.11, unstable"`
- - channels(***): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/204926
+GitHub: https://github.com/NixOS/nixpkgs/pull/204927
+base-commit: 9c879bacaffa974bcbeb60de15b0cb55ef3832a2
