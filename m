@@ -1,19 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrade pulumi-bin to 3.48.0
-Date: Wed, 07 Dec 2022 22:47:41 +0000
-Message-ID: <204325.r1209226151@nixpkgs.nixlore.dev>
-In-Reply-To: <204325@nixpkgs.nixlore.dev>
-References: <204325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cryptonite: fix compilation with avx
+Date: Wed, 07 Dec 2022 22:49:48 +0000
+Message-ID: <204239.c1341698578@nixpkgs.nixlore.dev>
+In-Reply-To: <204239@nixpkgs.nixlore.dev>
+References: <204239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204325#pullrequestreview-1209226151
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204239#issuecomment-1341698578
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I don't feel comfortable merging a change to a widely-used crypto library in Haskell without at least the upstream maintainer commenting on it (especially for a use-case that most users won't be affected by).
 
-Changes looks OK but can you please update your commit message to `pulumi-bin: 3.46.0 -> 3.48.0`?
-
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
+Although cryptonite is somewhat known for having slow reviews of PRs, so I can understand your frustration...
