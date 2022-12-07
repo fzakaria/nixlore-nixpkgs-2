@@ -1,39 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.asysocks: add changelog to meta
-Date: Wed, 07 Dec 2022 09:44:33 +0000
-Message-ID: <204962.patch.313e187226c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.asysocks: 0.2.2 -> 0.2.3
+Date: Wed, 07 Dec 2022 09:44:34 +0000
+Message-ID: <204962.patch.01f1aa21dcd3@nixpkgs.nixlore.dev>
 In-Reply-To: <204962@nixpkgs.nixlore.dev>
 References: <204962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204962/commits/313e187226c7c46c32f0178e79e448015480b8e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204962/commits/01f1aa21dcd35917d42ba5b20a9c57f57d29ab0f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/skelsec/asysocks/releases/tag/0.2.3
 ---
- pkgs/development/python-modules/asysocks/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/asysocks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/asysocks/default.nix b/pkgs/development/python-modules/asysocks/default.nix
-index e4f5f8758b1c..3943bb2f466d 100644
+index 3943bb2f466d..863a2fd5417f 100644
 --- a/pkgs/development/python-modules/asysocks/default.nix
 +++ b/pkgs/development/python-modules/asysocks/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
+@@ -7,14 +7,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "asysocks";
+-  version = "0.2.2";
++  version = "0.2.3";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-rhqML/w8Hp8xZogjc2ZD+Y9C9c/w1e4X7WNoFaLz9Ps=";
-+    hash = "sha256-rhqML/w8Hp8xZogjc2ZD+Y9C9c/w1e4X7WNoFaLz9Ps=";
+-    hash = "sha256-rhqML/w8Hp8xZogjc2ZD+Y9C9c/w1e4X7WNoFaLz9Ps=";
++    hash = "sha256-JHGkQmxt/29GRnVS/GLU1g5Yc+q6voKNOh3n3LfcfcY=";
    };
  
    propagatedBuildInputs = [
-@@ -31,6 +31,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python Socks4/5 client and server library";
-     homepage = "https://github.com/skelsec/asysocks";
-+    changelog = "https://github.com/skelsec/asysocks/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
