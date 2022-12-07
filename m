@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing-discovery: 1.22.1 -> 1.22.2
-Date: Wed, 07 Dec 2022 00:49:23 +0000
-Message-ID: <204896.patch.d1fe7d048918@nixpkgs.nixlore.dev>
-In-Reply-To: <204896@nixpkgs.nixlore.dev>
-References: <204896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openjfx11: 11.0.3+1 -> 11.0.11+1, openjdk{11,12,13,14}: enableJavaFX by default
+Date: Wed, 07 Dec 2022 00:50:56 +0000
+Message-ID: <204852.c1340222496@nixpkgs.nixlore.dev>
+In-Reply-To: <204852@nixpkgs.nixlore.dev>
+References: <204852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204896/commits/d1fe7d048918058a0b45310992b9641083440e11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204852#issuecomment-1340222496
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Seems to be 2019-04-13 (11.0.3+1) → 2021-01-27 (11.0.11+1)
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 4bfe3efec121..297520dcb923 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -4,16 +4,16 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.22.1";
-+      version = "1.22.2";
- 
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         rev = "v${version}";
--        hash = "sha256-XndTMPO1lN6bsjeHbvrZ+i4VwaKoUOcWOfbVQ2E7/eo=";
-+        hash = "sha256-t1JIkUjSEshSm3Zi5Ck8IOmTv2tC0dUYyJvlKua/BcI=";
-       };
- 
--      vendorSha256 = "sha256-ZxA05K5zKmQIm2R525DNXpGXqwM33j3PCuPN5d2qcj8=";
-+      vendorSha256 = "sha256-UdzWD8I8ulPBXdF5wZQ7hQoVO9Bnj18Gw5t4wqolSPA=";
- 
-       doCheck = false;
- 
+Log: https://hg.openjdk.java.net/openjfx/11-dev/rt
+
+-----
+
+https://openjdk.org/groups/vulnerability/advisories/
+
+Particularly this merge request should help with the following advisories:
+
+- https://openjdk.org/groups/vulnerability/advisories/2020-04-14
+- https://openjdk.org/groups/vulnerability/advisories/2020-07-14
+
+Potentially not patched:
+
+- https://openjdk.org/groups/vulnerability/advisories/2021-10-19 ([CVE-2021-3517](https://nvd.nist.gov/vuln/detail/CVE-2021-3517) and [CVE-2021-3522](https://nvd.nist.gov/vuln/detail/CVE-2021-3522))
