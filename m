@@ -1,26 +1,22 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: add recommended brotli settings
-Date: Tue, 06 Dec 2022 12:28:22 +0000
-Message-ID: <188002.rc1040912042@nixpkgs.nixlore.dev>
-In-Reply-To: <188002.rc1038982655@nixpkgs.nixlore.dev>
-References: <188002@nixpkgs.nixlore.dev> <188002.rc1038982655@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_remove_null_overwrites,_fix_tsm_packag?= =?utf-8?q?e_name,_move_openafs=5F1=E2=80=A6?=
+Date: Wed, 07 Dec 2022 10:37:08 +0000
+Message-ID: <187862.rc1042040445@nixpkgs.nixlore.dev>
+In-Reply-To: <187862.patch.cc7deb7e4a1b@nixpkgs.nixlore.dev>
+References: <187862@nixpkgs.nixlore.dev> <187862.patch.cc7deb7e4a1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002#discussion_r1040912042
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187862#discussion_r1042040445
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -422,6 +469,14 @@ in
->          '';
->        };
->  
-> +      recommendedBrotliSettings = mkOption {
-> +        default = false;
-> +        type = types.bool;
-> +        description = lib.mdDoc ''
-> +          Enable recommended brotli settings.
+> diff --git a/pkgs/servers/openafs/1.8/default.nix b/pkgs/servers/openafs/1.8/default.nix
+> @@ -18,8 +18,10 @@
+>  , withDevdoc ? false
+>  , doxygen
+>  , dblatex # Extra developer documentation
+> +, withNcurses
 
-Updated description.
+This is now a required parameter, and shouldn’t be.
