@@ -1,15 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: little cleanup
-Date: Wed, 07 Dec 2022 13:38:58 +0000
-Message-ID: <204848.c1340982937@nixpkgs.nixlore.dev>
-In-Reply-To: <204848@nixpkgs.nixlore.dev>
-References: <204848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: loose squash merging rules
+Date: Wed, 07 Dec 2022 13:40:17 +0000
+Message-ID: <204988.rc1042219098@nixpkgs.nixlore.dev>
+In-Reply-To: <204988.patch.d06a71651e4b@nixpkgs.nixlore.dev>
+References: <204988@nixpkgs.nixlore.dev> <204988.patch.d06a71651e4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204848#issuecomment-1340982937
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204988#discussion_r1042219098
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mass rebuild; please target staging.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -53,9 +53,9 @@ In addition to writing properly formatted commit messages, it's important to inc
+> [...]
+>  Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
+>  
+> -We prefer not to use the "squash merge" feature in nixpkgs: in order to keep as much information as possible in the commit history, we expect pull requests to consist of self-contained commits as described above.
+> -This means that, after addressing review comments and before the PR is merged, you will sometimes need to rewrite your branch's history and then force-push it with `git push --force-with-lease`.
+> -Useful commands to be comfortable with are `git commit --amend`, `git commit --fixup` and `git rebase -i` (and don't forget that git lets you define aliases!).
+> +Pull requests should not be squash merged in order to keep complete commit messages and gpg signatures intact and must not when this guide requires multiple commits. 
+> +This means that, when addressing review comments in order to keep the pull request in an always mergable status, you will sometimes need to rewrite your branch's history and then force-push it with `git push --force-with-lease`.
+> +Useful git commands that can help a lot with this are `git commit --patch --amend` and `git rebase --interactive @~3`. For more details consult the git manpages.
+
+```suggestion
+Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
+This means that, when addressing review comments in order to keep the pull request in an always mergeable status, you will sometimes need to rewrite your branch's history and then force-push it with `git push --force-with-lease`.
+Useful git commands that can help a lot with this are `git commit --patch --amend` and `git rebase --interactive @~3`. For more details consult the git man pages.
+```
