@@ -1,39 +1,59 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] d2: 0.0.13 -> 0.1.0
-Date: Wed, 07 Dec 2022 14:00:13 +0000
-Message-ID: <204990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] d2: 0.0.13 -> 0.1.0
+Date: Wed, 07 Dec 2022 14:00:14 +0000
+Message-ID: <204990.patch.b2e02be35b2a@nixpkgs.nixlore.dev>
+In-Reply-To: <204990@nixpkgs.nixlore.dev>
+References: <204990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204990/commits/b2e02be35b2a9ac87f998f51fc130176e6322110
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204990
-base-commit: acb964a35c044a65a3fa215afc3b890a47fc0d39
+ pkgs/tools/text/d2/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/text/d2/default.nix b/pkgs/tools/text/d2/default.nix
+index 3d7774c029ad..6fa5e64e3023 100644
+--- a/pkgs/tools/text/d2/default.nix
++++ b/pkgs/tools/text/d2/default.nix
+@@ -2,20 +2,22 @@
+ , buildGoModule
+ , fetchFromGitHub
+ , installShellFiles
++, testers
++, d2
+ }:
+ 
+ buildGoModule rec {
+   pname = "d2";
+-  version = "0.0.13";
++  version = "0.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "terrastruct";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-2abGQmgwqxWFk7NScdgfEjRYZF2rw8kxTKRwcl2LRg0=";
++    hash = "sha256-QRgHmQOrw1ZdZffjVnqY3epNkVvCNtR06fyQgKVXoRk=";
+   };
+ 
+-  vendorSha256 = "sha256-/BEl4UqOL4Ux7I2eubNH2YGGl4DxntpI5WN9ggvYu80=";
++  vendorHash = "sha256-SO3ZeAJu4XOPDlJ2gUSYFPNG8RcOHfCsn2RKPT+FZy4=";
+ 
+   ldflags = [
+     "-s"
+@@ -29,7 +31,9 @@ buildGoModule rec {
+     installManPage ci/release/template/man/d2.1
+   '';
+ 
+-  subPackages = [ "cmd/d2" ];
++  subPackages = [ "." ];
++
++  passthru.tests.version = testers.testVersion { package = d2; };
+ 
+   meta = with lib; {
+     description = "A modern diagram scripting language that turns text to diagrams";
