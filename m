@@ -1,63 +1,48 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.camlzip:_1.10_=E2=86=92_1.11?=
-Date: Wed, 07 Dec 2022 10:26:40 +0000
-Message-ID: <204968.patch.14e35db6fd0b@nixpkgs.nixlore.dev>
-In-Reply-To: <204968@nixpkgs.nixlore.dev>
-References: <204968@nixpkgs.nixlore.dev>
+Subject: After upgrading to 22.11 (nix flakes), nvidia in sync mode leads to notebook screen turned off
+Date: Wed, 07 Dec 2022 10:33:58 +0000
+Message-ID: <204969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204968/commits/14e35db6fd0b68ab23c1617dcdf86175c08a50e8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204969
+X-GitHub-Login: moritzschaefer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 206578fe3723968c4eb735318d59e21e82e9da3c)
----
- .../ocaml-modules/camlzip/default.nix         | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/ocaml-modules/camlzip/default.nix b/pkgs/development/ocaml-modules/camlzip/default.nix
-index caf3e7a63f0d..761453739e29 100644
---- a/pkgs/development/ocaml-modules/camlzip/default.nix
-+++ b/pkgs/development/ocaml-modules/camlzip/default.nix
-@@ -1,17 +1,24 @@
- {lib, stdenv, fetchurl, zlib, ocaml, findlib}:
- 
- let
--  param =
--    if lib.versionAtLeast ocaml.version "4.02"
--    then {
--      version = "1.10";
--      url = "https://github.com/xavierleroy/camlzip/archive/rel110.tar.gz";
--      sha256 = "X0YcczaQ3lFeJEiTIgjSSZ1zi32KFMtmZsP0FFpyfbI=";
-+  common = {
-       patches = [];
-       postPatchInit = ''
-         cp META-zip META-camlzip
-         echo 'directory="../zip"' >> META-camlzip
-       '';
-+  };
-+  param =
-+    if lib.versionAtLeast ocaml.version "4.07"
-+    then common // {
-+      version = "1.11";
-+      url = "https://github.com/xavierleroy/camlzip/archive/rel111.tar.gz";
-+      sha256 = "sha256-/7vF3j4cE9wOWScjdtIy0u3pGzJ1UQY9R/3bdPHV7Tc=";
-+    } else if lib.versionAtLeast ocaml.version "4.02"
-+    then common // {
-+      version = "1.10";
-+      url = "https://github.com/xavierleroy/camlzip/archive/rel110.tar.gz";
-+      sha256 = "X0YcczaQ3lFeJEiTIgjSSZ1zi32KFMtmZsP0FFpyfbI=";
-     } else {
-       version = "1.05";
-       download_id = "1037";
-@@ -25,7 +32,7 @@ let
- in
- 
- stdenv.mkDerivation {
--  pname = "camlzip";
-+  pname = "ocaml${ocaml.version}-camlzip";
-   version = param.version;
- 
-   src = fetchurl {
+Previously, I was able to use both my laptop and an external screen using nvidia sync mode (hardware.nvidia.prime.sync.enable = lib.mkForce true;).
+
+After upgrading to 22.11, when using sync-mode, my notebook screen turns off completely (black screen, no backlighting) during boot/X-Server startup, while the external monitor works fine. Consequently, `xrandr` does not list my notebook screen (usually eDP-1) in this setting.
+
+I tried booting with the external screen plugged in and plugged off, but in neither case the notebook screen remains on. 
+
+Note: I have a muxless GPU, which complicates the whole process from the start (see this PR https://github.com/NixOS/nixpkgs/pull/165188)
+
+
+### Additional context
+
+I have a muxless Nvidia GPU (Thinkpad X1 Extreme Gen. 4), which complicates the whole process from the start (see this PR https://github.com/NixOS/nixpkgs/pull/165188)
+
+
+### Notify maintainers
+@GoogleBot42 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[I] moritz@mopad ~> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.81, NixOS, 22.11 (Raccoon), 22.11.20221203.2d10e73`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos-22.05"`
+ - channels(moritz): `"nixos-22.05"`
+ - nixpkgs: `/nix/store/ki9ncarill7zk1dcfxhmkzsgkc1vy425-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/204969
