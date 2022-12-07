@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Many font derivations broken due to fetchzip interface change
-Date: Wed, 07 Dec 2022 14:28:14 +0000
-Message-ID: <204925.c1341047905@nixpkgs.nixlore.dev>
-In-Reply-To: <204925@nixpkgs.nixlore.dev>
-References: <204925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/make-options-doc: pretty-print literals
+Date: Wed, 07 Dec 2022 14:29:19 +0000
+Message-ID: <204996.r1208522219@nixpkgs.nixlore.dev>
+In-Reply-To: <204996@nixpkgs.nixlore.dev>
+References: <204996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204925#issuecomment-1341047905
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204996#pullrequestreview-1208522219
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll do a sprint to convert them all to mkDerivation
+Approved.
 
-Please use stdenvNoCC
-
-Also while we are at it we should probably also do the other fonts in a second sprint.
+Reviewed-by: domenkozar <domenkozar@users.noreply.github.com>
