@@ -1,17 +1,20 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cryptonite: fix compilation with avx
-Date: Wed, 07 Dec 2022 22:49:48 +0000
-Message-ID: <204239.c1341698578@nixpkgs.nixlore.dev>
-In-Reply-To: <204239@nixpkgs.nixlore.dev>
-References: <204239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Issue template improvements
+Date: Wed, 07 Dec 2022 23:50:59 +0000
+Message-ID: <204460.rc1042790141@nixpkgs.nixlore.dev>
+In-Reply-To: <204460.patch.550700773091@nixpkgs.nixlore.dev>
+References: <204460@nixpkgs.nixlore.dev> <204460.patch.550700773091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204239#issuecomment-1341698578
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204460#discussion_r1042790141
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't feel comfortable merging a change to a widely-used crypto library in Haskell without at least the upstream maintainer commenting on it (especially for a use-case that most users won't be affected by).
+> diff --git a/.github/ISSUE_TEMPLATE/missing_documentation.md b/.github/ISSUE_TEMPLATE/missing_documentation.md
+> @@ -11,6 +11,10 @@ assignees: ''
+> 
+> +## Proposal
 
-Although cryptonite is somewhat known for having slow reviews of PRs, so I can understand your frustration...
+Not sure about that one. I put the proposal to the end to nudge people to read the checklist first.
