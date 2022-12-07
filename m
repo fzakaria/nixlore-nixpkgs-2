@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312: 3.12.0a2 -> 3.12.0a3
-Date: Wed, 07 Dec 2022 15:43:57 +0000
-Message-ID: <204900.merged.1670427837@nixpkgs.nixlore.dev>
-In-Reply-To: <204900@nixpkgs.nixlore.dev>
-References: <204900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] document Import From Derivation (IFD) policy
+Date: Wed, 07 Dec 2022 15:44:08 +0000
+Message-ID: <204626.rc1042372348@nixpkgs.nixlore.dev>
+In-Reply-To: <204626.rc1040268810@nixpkgs.nixlore.dev>
+References: <204626@nixpkgs.nixlore.dev> <204626.rc1040268810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204900
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626#discussion_r1042372348
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 73474b9dd861ef504d91c324aa1bf60a5e3967e2.
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -670,3 +670,18 @@ stdenv.mkDerivation {
+> [...]
+> +### Import From Derivation {#ssec-import-from-derivation}
+> +
+> +Import From Derivation (IFD) is disallowed in Nixpkgs for performance reasons:
+> +[Hydra] evaluates the entire package set, and sequential builds during evalation would increase evaluation times to become impractical.
+> +
+> +[Hydra]: https://github.com/NixOS/hydra
+> +
+> +Import From Derivation can be worked around in some cases by checking light-weight intermediate build results, such as files containing dependency information, into version control and using them like regular sources.
+
+LGTM!
+
+Explaining commit as jargon shows your commitment to accessibility. :heart:
