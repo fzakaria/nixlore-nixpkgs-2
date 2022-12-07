@@ -1,33 +1,15 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] vscode-extensions.streetsidesoftware.code-spell-checker: 2.11.1 -> 2.12.0
-Date: Wed, 07 Dec 2022 14:26:22 +0000
-Message-ID: <204998.patch.5970c7ff1dfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] Merge pull request #204514 from kilianar/portfolio-0.59.5
+Date: Wed, 07 Dec 2022 14:26:23 +0000
+Message-ID: <204998.patch.dc412439e497@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/5970c7ff1dfc662348cf2aa75c5d4ff685ce2d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/dc412439e497c60edcde8ca9fa17d47f1e66810f
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 36ce6758aed3..897c957fe4bb 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2544,8 +2544,8 @@ let
-         mktplcRef = {
-           name = "code-spell-checker";
-           publisher = "streetsidesoftware";
--          version = "2.11.1";
--          sha256 = "sha256-o6Se+xpqwrdJIMnVE/HaDGIoDqZkeX0nTGHa8GjaqVQ=";
-+          version = "2.12.0";
-+          sha256 = "sha256-Dhd0QVWdCCvdGKuu8OB4KrBS0XUHWLzRSyreAf7sGLU=";
-         };
-         meta = with lib; {
-           changelog = "https://marketplace.visualstudio.com/items/streetsidesoftware.code-spell-checker/changelog";
+[nixlore: commit dc412439e497c60edcde8ca9fa17d47f1e66810f is a merge and has no patch of its own.]
