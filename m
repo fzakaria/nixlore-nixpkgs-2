@@ -1,48 +1,50 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] example-robot-data, python3Packages.example-robot-data: init at 4.0.3
-Date: Wed, 07 Dec 2022 23:53:11 +0000
-Message-ID: <205067.patch.2192f88c20c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] crocoddyl, python3Packages.crocoddyl: init at 1.9.0
+Date: Wed, 07 Dec 2022 23:53:12 +0000
+Message-ID: <205067.patch.561083d21b85@nixpkgs.nixlore.dev>
 In-Reply-To: <205067@nixpkgs.nixlore.dev>
 References: <205067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205067/commits/2192f88c20c2b23a6f22de5ba3cc2589554174f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205067/commits/561083d21b8599eb966adc91471892eefde5ef3b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/example-robot-data/default.nix  | 42 +++++++++++++++++++
+ .../libraries/crocoddyl/default.nix           | 49 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  5 +++
- 3 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/libraries/example-robot-data/default.nix
+ pkgs/top-level/python-packages.nix            |  5 ++
+ 3 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/libraries/crocoddyl/default.nix
 
-diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
+diff --git a/pkgs/development/libraries/crocoddyl/default.nix b/pkgs/development/libraries/crocoddyl/default.nix
 new file mode 100644
-index 000000000000..08a650dbca00
+index 000000000000..2a8267f9d6b9
 --- /dev/null
-+++ b/pkgs/development/libraries/example-robot-data/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/libraries/crocoddyl/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, cmake
++, example-robot-data
++, pinocchio
 +, pythonSupport ? false
 +, python3Packages
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "example-robot-data";
-+  version = "4.0.3";
++  pname = "crocoddyl";
++  version = "1.9.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "Gepetto";
++    owner = "loco-3d";
 +    repo = pname;
 +    rev = "v${version}";
++    sha256 = "sha256-IQ+8ZZXVTTRFa4uGetpylRab4P9MSTU2YtytYA3z6ys=";
 +    fetchSubmodules = true;
-+    sha256 = "sha256-rxVyka8tcF/CmGTVNyh3FPR1LVa6JOAN+9zjElgqCak=";
 +  };
 +
 +  strictDeps = true;
@@ -51,48 +53,53 @@ index 000000000000..08a650dbca00
 +    cmake
 +  ];
 +
-+  buildInputs = lib.optionals pythonSupport [
++  propagatedBuildInputs = lib.optionals (!pythonSupport) [
++    example-robot-data
++    pinocchio
++  ] ++ lib.optionals pythonSupport [
++    python3Packages.example-robot-data
 +    python3Packages.pinocchio
 +  ];
 +
 +  cmakeFlags = lib.optionals (!pythonSupport) [
++    "-DBUILD_EXAMPLES=OFF"
 +    "-DBUILD_PYTHON_INTERFACE=OFF"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Set of robot URDFs for benchmarking and developed examples.";
-+    homepage = "https://github.com/Gepetto/example-robot-data";
++    description = "Crocoddyl optimal control library";
++    homepage = "https://github.com/loco-3d/crocoddyl";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ wegank ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 80dd4024c6bb..8e19b89830fc 100644
+index 8e19b89830fc..04c40e085ced 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18936,6 +18936,8 @@ with pkgs;
+@@ -18765,6 +18765,8 @@ with pkgs;
  
-   liberasurecode = callPackage ../applications/misc/liberasurecode { };
+   croaring = callPackage ../development/libraries/croaring { };
  
-+  example-robot-data = callPackage ../development/libraries/example-robot-data { };
++  crocoddyl = callPackage ../development/libraries/crocoddyl { };
 +
-   exiv2 = callPackage ../development/libraries/exiv2 { };
+   crossguid = callPackage ../development/libraries/crossguid { };
  
-   expat = callPackage ../development/libraries/expat { };
+   cryptopp = callPackage ../development/libraries/crypto++ { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 25ac0ad1ab2e..b6c075eb6c91 100644
+index b6c075eb6c91..b1f39f29ce88 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3058,6 +3058,11 @@ self: super: with self; {
+@@ -2020,6 +2020,11 @@ self: super: with self; {
  
-   ewmh = callPackage ../development/python-modules/ewmh { };
+   criticality-score = callPackage ../development/python-modules/criticality-score { };
  
-+  example-robot-data = toPythonModule (pkgs.example-robot-data.override {
++  crocoddyl = toPythonModule (callPackage ../development/libraries/crocoddyl {
 +    pythonSupport = true;
 +    python3Packages = self;
 +  });
 +
-   exdown = callPackage ../development/python-modules/exdown { };
+   cron-descriptor = callPackage ../development/python-modules/cron-descriptor { };
  
-   exceptiongroup = callPackage ../development/python-modules/exceptiongroup { };
+   croniter = callPackage ../development/python-modules/croniter { };
