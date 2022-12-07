@@ -1,41 +1,72 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "Masanori Ogino" <167209+omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iay: init at 0.4.0
-Date: Wed, 07 Dec 2022 04:35:20 +0000
-Message-ID: <204936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iay: init at 0.4.0
+Date: Wed, 07 Dec 2022 04:35:21 +0000
+Message-ID: <204936.patch.40c04f518a8f@nixpkgs.nixlore.dev>
+In-Reply-To: <204936@nixpkgs.nixlore.dev>
+References: <204936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204936/commits/40c04f518a8f227e68d3f8c1370636155427b174
 X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+iay is a tool to configure a shell prompt. It supports bash and zsh.
 
-This adds [iay](https://github.com/aaqaishtyaq/iay), an utility program for shell prompt configuration.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Masanori Ogino <167209+omasanori@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204936
-base-commit: 23493afbe6b699a12bb4df4cf7805aaffa28e54f
+ pkgs/tools/misc/iay/default.nix | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/misc/iay/default.nix
+
+diff --git a/pkgs/tools/misc/iay/default.nix b/pkgs/tools/misc/iay/default.nix
+new file mode 100644
+index 000000000000..1858ce5ece77
+--- /dev/null
++++ b/pkgs/tools/misc/iay/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, rustPlatform
++, fetchCrate
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "iay";
++  version = "0.4.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-xp+9WmzvuYf7vfNGTc/ZQ/fF8UsprS3S1SBHPYX/5fg=";
++  };
++
++  cargoSha256 = "sha256-SMqiwM6LrXXjV4Mb2BY9WbeKKPkxiYxPyZ4aepVIAqU=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  meta = with lib; {
++    description = "Minimalistic shell prompt";
++    homepage = "https://github.com/aaqaishtyaq/iay";
++    license = licenses.mit;
++    maintainers = with maintainers; [ omasanori ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 708d1aaf2dd8..7bd39ec71fd6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1397,6 +1397,8 @@ with pkgs;
+ 
+   httm = callPackage ../tools/filesystems/httm { };
+ 
++  iay = callPackage ../tools/misc/iay { };
++
+   kanata = callPackage ../tools/system/kanata { };
+ 
+   kanata-with-cmd = kanata.override { withCmd = true; };
