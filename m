@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] libplctag: 2.5.4 -> 2.5.5
-Date: Wed, 07 Dec 2022 14:26:27 +0000
-Message-ID: <204998.patch.8f0b76f57919@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] Merge pull request #204756 from endgame/wolfssl-hash
+Date: Wed, 07 Dec 2022 14:26:28 +0000
+Message-ID: <204998.patch.6c7e76ea91c8@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/8f0b76f57919091db76d1b2398928f118ae33dc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/6c7e76ea91c8e0b99f96b1052c5bdda0b67830f3
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libplctag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libplctag/default.nix b/pkgs/development/libraries/libplctag/default.nix
-index df209993bb10..de71d021d015 100644
---- a/pkgs/development/libraries/libplctag/default.nix
-+++ b/pkgs/development/libraries/libplctag/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libplctag";
--  version = "2.5.4";
-+  version = "2.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "libplctag";
-     repo = "libplctag";
-     rev = "v${version}";
--    sha256 = "sha256-RQlT+G0aSHHETyJaWKhGFdBLSv0qoZsavggv/ubeSQA=";
-+    sha256 = "sha256-eWtQaYUWZNQYQOUXnbUfjrtpoO6CnNJ8WjlowA49sG0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+[nixlore: commit 6c7e76ea91c8e0b99f96b1052c5bdda0b67830f3 is a merge and has no patch of its own.]
