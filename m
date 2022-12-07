@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] icewm: 3.2.2 -> 3.2.3
-Date: Wed, 07 Dec 2022 14:25:39 +0000
-Message-ID: <204998.patch.171610815f4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] imagemagick: 7.1.0-52 -> 7.1.0-53
+Date: Wed, 07 Dec 2022 14:25:40 +0000
+Message-ID: <204998.patch.faef21d3dbd3@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/171610815f4fc9f1bcf3b28ddfe0135f6631d792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/faef21d3dbd3ffee3d06ac9e1ffbf63325e80a32
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/icewm/default.nix | 4 ++--
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/icewm/default.nix b/pkgs/applications/window-managers/icewm/default.nix
-index 07c45bbcc693..fe0c275b72e2 100644
---- a/pkgs/applications/window-managers/icewm/default.nix
-+++ b/pkgs/applications/window-managers/icewm/default.nix
-@@ -41,13 +41,13 @@
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 44397108f245..5de210fcad25 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -46,13 +46,13 @@ in
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "icewm";
--  version = "3.2.2";
-+  version = "3.2.3";
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "7.1.0-52";
++  version = "7.1.0-53";
  
    src = fetchFromGitHub {
-     owner = "ice-wm";
-     repo = "icewm";
-     rev = finalAttrs.version;
--    hash = "sha256-tVbBV3eaZ9MUXlzriiOeEuzojI3GHNaXRBjdsQjXrzw=";
-+    hash = "sha256-cG+I7WMWboMNH6A0eKFI3evN16C5EGE127q+a/PBR5E=";
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     rev = version;
+-    hash = "sha256-GV71O4cHUKJ7+6u4T+vdaFz5q2SpZVDCfEAbfz0s6f4=";
++    hash = "sha256-U111mor498zAyoYKqCerb9cnxUUOlXKYPfaIzKxZiUM=";
    };
  
-   nativeBuildInputs = [
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
