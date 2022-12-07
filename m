@@ -1,70 +1,31 @@
-From: "Jack Kelly" <jack@jackkelly.name>
+From: "Yoan Tournade" <y@yoantournade.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] carlito: Use stdenvNoCC.mkDerivation
-Date: Wed, 07 Dec 2022 22:18:04 +0000
-Message-ID: <205051.patch.ad8edb6259e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] Add BORG_RSH entry under an environment option
+Date: Wed, 07 Dec 2022 22:18:05 +0000
+Message-ID: <205051.patch.4c915f1d1abf@nixpkgs.nixlore.dev>
 In-Reply-To: <205051@nixpkgs.nixlore.dev>
 References: <205051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/ad8edb6259e0cf510691a4c48abed8546967d310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/4c915f1d1abf0f33c98c3b437004c699f9d52a03
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-carlito used to call `fetchzip` directly, and the fact that it was a
-fixed-output derivation meant nobody noticed that:
-
-1. the derivation no longer built from source (due to changes in
-   `fetchzip`), and
-
-2. the updated fontconfig xml never got used.
 ---
- pkgs/data/fonts/carlito/default.nix | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ nixos/modules/services/backup/borgbackup.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/data/fonts/carlito/default.nix b/pkgs/data/fonts/carlito/default.nix
-index 1de2e9afc0f9..0ecd3f85c693 100644
---- a/pkgs/data/fonts/carlito/default.nix
-+++ b/pkgs/data/fonts/carlito/default.nix
-@@ -1,22 +1,21 @@
--{ lib, fetchzip }:
-+{ lib, fetchzip, stdenvNoCC }:
- 
--let
-+stdenvNoCC.mkDerivation rec {
-+  pname = "carlito";
-   version = "20130920";
--in fetchzip {
--  name = "carlito-${version}";
- 
--  url = "https://commondatastorage.googleapis.com/chromeos-localmirror/distfiles/crosextrafonts-carlito-${version}.tar.gz";
-+  src = fetchzip {
-+    url = "https://commondatastorage.googleapis.com/chromeos-localmirror/distfiles/crosextrafonts-carlito-${version}.tar.gz";
-+    sha256 = "sha256-OGDO5WoF7OmiRdLRRrIXMzg276Pgeq1L3Offcl0W2jg=";
-+  };
- 
--  postFetch = ''
--    tar -xzvf $downloadedFile --strip-components=1
-+  installPhase = ''
-     mkdir -p $out/etc/fonts/conf.d
-     mkdir -p $out/share/fonts/truetype
--    cp -v *.ttf $out/share/fonts/truetype
-+    cp -v $src/*.ttf $out/share/fonts/truetype
-     cp -v ${./calibri-alias.conf} $out/etc/fonts/conf.d/30-calibri.conf
-   '';
- 
--  sha256 = "0d72zy6kdmxgpi63r3yvi3jh1hb7lvlgv8hgd4ag0x10dz18mbzv";
--
-   meta = with lib; {
-     # This font doesn't appear to have any official web site but this
-     # one provides some good information and samples.
-@@ -25,7 +24,7 @@ in fetchzip {
-     longDescription = ''
-       Carlito is a free font that is metric-compatible with the
-       Microsoft Calibri font. The font is designed by Łukasz Dziedzic
--      of the tyPoland foundry and based his Lato font.
-+      of the tyPoland foundry and based upon his Lato font.
-     '';
-     license = licenses.ofl;
-     platforms = platforms.all;
+diff --git a/nixos/modules/services/backup/borgbackup.xml b/nixos/modules/services/backup/borgbackup.xml
+index 8f623c936568..f38064f86775 100644
+--- a/nixos/modules/services/backup/borgbackup.xml
++++ b/nixos/modules/services/backup/borgbackup.xml
+@@ -179,7 +179,7 @@ sudo borg init --encryption=repokey-blake2  \
+           mode = "repokey-blake2";
+           passCommand = "cat /run/keys/borgbackup_passphrase";
+         };
+-        BORG_RSH = "ssh -i /run/keys/id_ed25519_borgbase";
++        environment = { BORG_RSH = "ssh -i /run/keys/id_ed25519_borgbase"; };
+         compression = "auto,lzma";
+         startAt = "daily";
+     };
