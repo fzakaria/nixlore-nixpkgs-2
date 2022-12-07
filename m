@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] nushell: 0.72.0 -> 0.72.1
-Date: Wed, 07 Dec 2022 14:26:53 +0000
-Message-ID: <204998.patch.399214a1386a@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python310Packages.losant-rest: 1.16.6 -> 1.17.0
+Date: Wed, 07 Dec 2022 14:26:54 +0000
+Message-ID: <204998.patch.5f93de0fc764@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/399214a1386a3d7fff137e0aafcac52f2a8822c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/5f93de0fc764a94b6569d8a72bc7443c00919e84
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/Losant/losant-rest-python/compare/v1.16.6...v1.17.0
 ---
- pkgs/shells/nushell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/losant-rest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 432cbfe9ac9f..8c33839a83cf 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -24,16 +24,16 @@
+diff --git a/pkgs/development/python-modules/losant-rest/default.nix b/pkgs/development/python-modules/losant-rest/default.nix
+index 0e80ef1da88b..0054d8916362 100644
+--- a/pkgs/development/python-modules/losant-rest/default.nix
++++ b/pkgs/development/python-modules/losant-rest/default.nix
+@@ -9,7 +9,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "nushell";
--  version = "0.72.0";
-+  version = "0.72.1";
+ buildPythonPackage rec {
+   pname = "losant-rest";
+-  version = "1.16.6";
++  version = "1.17.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-CWFG3ltSWwUPz+cVXUL0RaDxmm1A3Ie0BUBFFZfR9Mc=";
-+    sha256 = "sha256-OVJr+usN+47yBHFAy94rIVlU2F+Klo6xdrV2MwUoKUE=";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "Losant";
+     repo = "losant-rest-python";
+     rev = "v${version}";
+-    sha256 = "sha256-x8a2W64zLDi8r7d8B7GYCwWtSAB3BH+Sprbw+Xr7mH4=";
++    hash = "sha256-nR7ZKKpqiCrQbXsS+znmNht1OvcYL6hSQxHMcJ+/yKA=";
    };
  
--  cargoSha256 = "sha256-VgE14440BumaL/wZz1ONjIK1nsJWaPlvy7M0R+ojb9A=";
-+  cargoSha256 = "sha256-v6mPr+gOT64rKYuog+hS7/AqUZDailoOBXX3Sfeo+sk=";
- 
-   # enable pkg-config feature of zstd
-   cargoPatches = [ ./zstd-pkg-config.patch ];
+   propagatedBuildInputs = [
