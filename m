@@ -1,54 +1,39 @@
-From: "Yestin L. Harrison" <yestin@ylh.io>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: prepare for swift on darwin
-Date: Wed, 07 Dec 2022 12:04:51 +0000
-Message-ID: <204979.patch.fb5fc42ae815@nixpkgs.nixlore.dev>
-In-Reply-To: <204979@nixpkgs.nixlore.dev>
-References: <204979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xplr: 0.20.0 -> 0.20.1
+Date: Wed, 07 Dec 2022 12:11:52 +0000
+Message-ID: <204980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204979/commits/fb5fc42ae815c55c6c09b31bd051f7116d3c107c
-X-GitHub-Login: ylh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204980
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix         | 2 +-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 11203b62df57..20c609cda90f 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -18,6 +18,7 @@
- , libuchardet
- , libiconv
- , CoreFoundation, Cocoa, CoreAudio, MediaPlayer
-+, AVFoundation, CoreMedia
- , xcbuild
- 
- , waylandSupport ? stdenv.isLinux
-@@ -169,7 +170,8 @@ in stdenv.mkDerivation rec {
-     ++ lib.optionals zimgSupport        [ zimg ]
-     ++ lib.optionals stdenv.isLinux     [ nv-codec-headers ]
-     ++ lib.optionals stdenv.isDarwin    [ libiconv ]
--    ++ lib.optionals stdenv.isDarwin    [ CoreFoundation Cocoa CoreAudio MediaPlayer ];
-+    ++ lib.optionals stdenv.isDarwin    [ CoreFoundation Cocoa CoreAudio MediaPlayer ]
-+    ++ lib.optionals (stdenv.isDarwin && swiftSupport) [ AVFoundation CoreMedia ];
- 
-   postBuild = lib.optionalString stdenv.isDarwin ''
-     pushd .. # Must be run from the source dir because it uses relative paths
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 883df35fb01d..d4e55c023217 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30680,7 +30680,7 @@ with pkgs;
- 
-   mpv-unwrapped = callPackage ../applications/video/mpv {
-     inherit lua;
--    inherit (darwin.apple_sdk.frameworks) CoreFoundation Cocoa CoreAudio MediaPlayer;
-+    inherit (darwin.apple_sdk.frameworks) CoreFoundation Cocoa CoreAudio MediaPlayer AVFoundation CoreMedia;
-   };
- 
-   # Wraps without trigerring a rebuild
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204980
+base-commit: 3bfac2f6c9876bf4ad759263f2db099ac46a994a
