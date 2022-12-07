@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.chat-downloader: 0.2.2 -> 0.2.3
-Date: Wed, 07 Dec 2022 11:22:07 +0000
-Message-ID: <204975.r1208242499@nixpkgs.nixlore.dev>
-In-Reply-To: <204975@nixpkgs.nixlore.dev>
-References: <204975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno: 1.8.2 -> 1.8.3
+Date: Wed, 07 Dec 2022 11:23:40 +0000
+Message-ID: <204746.merged.1670412220@nixpkgs.nixlore.dev>
+In-Reply-To: <204746@nixpkgs.nixlore.dev>
+References: <204746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204975#pullrequestreview-1208242499
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204746
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 944f7c20572df0d637d74e713b19d67fab404bd9.
