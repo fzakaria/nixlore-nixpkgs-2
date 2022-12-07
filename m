@@ -1,17 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php82: 8.2.0-rc7 -> 8.2.0
-Date: Wed, 07 Dec 2022 14:07:52 +0000
-Message-ID: <204989.r1208484299@nixpkgs.nixlore.dev>
-In-Reply-To: <204989@nixpkgs.nixlore.dev>
-References: <204989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] latte-dock: use postInstall instead of fixupPhase
+Date: Wed, 07 Dec 2022 14:08:27 +0000
+Message-ID: <204994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204989#pullrequestreview-1208484299
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204994
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #204842.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204994
+base-commit: 799e7055b35897675cc021eaae5f1d51798cf6bf
