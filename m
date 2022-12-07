@@ -1,53 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Timo Gebauer" <t-gebauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python310Packages.docstring-to-markdown: add changelog to meta
-Date: Wed, 07 Dec 2022 14:25:56 +0000
-Message-ID: <204998.patch.94b7282ce787@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] bumblebee: fix build with GCC 10
+Date: Wed, 07 Dec 2022 14:25:57 +0000
+Message-ID: <204998.patch.eba17ee3be8d@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/94b7282ce7879d696fbc126726037168650e7c94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/eba17ee3be8d487dead9e3014d55811463b0db9a
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Patch from bumblebee develop branch:
+https://github.com/Bumblebee-Project/Bumblebee/pull/1071
 ---
- .../python-modules/docstring-to-markdown/default.nix       | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/tools/X11/bumblebee/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docstring-to-markdown/default.nix b/pkgs/development/python-modules/docstring-to-markdown/default.nix
-index bae91d67d0f6..9a17d19a9d14 100644
---- a/pkgs/development/python-modules/docstring-to-markdown/default.nix
-+++ b/pkgs/development/python-modules/docstring-to-markdown/default.nix
-@@ -2,17 +2,21 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "docstring-to-markdown";
-   version = "0.11";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "python-lsp";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-4Jl1XJpxwbxGWxdF4bOerjHyzHCIHtrydklwwk1WGs4=";
-+    hash = "sha256-4Jl1XJpxwbxGWxdF4bOerjHyzHCIHtrydklwwk1WGs4=";
+diff --git a/pkgs/tools/X11/bumblebee/default.nix b/pkgs/tools/X11/bumblebee/default.nix
+index 914972d91aa7..0415489bd765 100644
+--- a/pkgs/tools/X11/bumblebee/default.nix
++++ b/pkgs/tools/X11/bumblebee/default.nix
+@@ -52,6 +52,10 @@ let
+     url = "https://github.com/Bumblebee-Project/Bumblebee/commit/deceb14cdf2c90ff64ebd1010a674305464587da.patch";
+     sha256 = "00c05i5lxz7vdbv445ncxac490vbl5g9w3vy3gd71qw1f0si8vwh";
    };
++  gcc10Patch = fetchpatch {
++    url = "https://github.com/Bumblebee-Project/Bumblebee/commit/f94a118a88cd76e2dbea33d735bd53cf54b486a1.patch";
++    hash = "sha256-3b5tLoMrGYSdg9Hz5bh0c44VIrbSZrY56JpWEyU/Pik=";
++  };
  
-   patches = [
-@@ -31,6 +35,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     homepage = "https://github.com/python-lsp/docstring-to-markdown";
-     description = "On the fly conversion of Python docstrings to markdown";
-+    changelog = "https://github.com/python-lsp/docstring-to-markdown/releases/tag/v${version}";
-     license = licenses.lgpl2Plus;
-     maintainers = with maintainers; [ doronbehar ];
+ in stdenv.mkDerivation rec {
+   pname = "bumblebee";
+@@ -67,6 +71,7 @@ in stdenv.mkDerivation rec {
+ 
+     modprobePatch
+     libkmodPatch
++    gcc10Patch
+   ];
+ 
+   # By default we don't want to use a display device
+@@ -137,8 +142,5 @@ in stdenv.mkDerivation rec {
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ abbradar ];
+     platforms = platforms.linux;
+-    # linking fails with multiple error of type:
+-    # multiple definition of `bb_pm_method_string'; src/module.o:(.bss+0x0): first defined here
+-    broken = true; # Added 03-08-2022
    };
+ }
