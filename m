@@ -1,23 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: bump
-Date: Wed, 07 Dec 2022 16:56:19 +0000
-Message-ID: <204853.r1208790624@nixpkgs.nixlore.dev>
-In-Reply-To: <204853@nixpkgs.nixlore.dev>
-References: <204853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-22.11] python39: 3.9.15 -> 3.9.16; python310: 3.10.8 -> 3.10.9
+Date: Wed, 07 Dec 2022 17:01:35 +0000
+Message-ID: <205021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204853#pullrequestreview-1208790624
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205021
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-22.11`, triggered by a label in #204902.
 
-They all seem to use `fetchSubmodules`, the hash mismatch is probably introduced by `fetchgit`
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Are you on macos? I'm not sure what other sanitation we can do since `leaveDotGit` is true
-
-anyways, changes lgtm, we can worry about the hash mismatches later
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205021
+base-commit: c371b50dc9b61e7f0ab4b9547f18f914a21f5d46
