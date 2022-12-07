@@ -1,38 +1,33 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "datafoo" <34766150+datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] pantheon.elementary-camera: 6.2.0 -> 6.2.1
-Date: Wed, 07 Dec 2022 14:26:21 +0000
-Message-ID: <204998.patch.fdaabfdb2207@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] vscode-extensions.streetsidesoftware.code-spell-checker: 2.11.1 -> 2.12.0
+Date: Wed, 07 Dec 2022 14:26:22 +0000
+Message-ID: <204998.patch.5970c7ff1dfc@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/fdaabfdb22076dd95a3341caf9e1d3a72c374133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/5970c7ff1dfc662348cf2aa75c5d4ff685ce2d6e
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/apps/elementary-camera/default.nix | 4 ++--
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-index 9682f17a8162..b967341c468c 100644
---- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-camera";
--  version = "6.2.0";
-+  version = "6.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "camera";
-     rev = version;
--    sha256 = "sha256-866Iky0GKQv2yUJVNY1McgXGeup5WqONN3gvoOlilGU=";
-+    sha256 = "sha256-ijzEMGXoH0gACem/3JaC/aOIaOQgP7Y7n48NgoDMKBk=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 36ce6758aed3..897c957fe4bb 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2544,8 +2544,8 @@ let
+         mktplcRef = {
+           name = "code-spell-checker";
+           publisher = "streetsidesoftware";
+-          version = "2.11.1";
+-          sha256 = "sha256-o6Se+xpqwrdJIMnVE/HaDGIoDqZkeX0nTGHa8GjaqVQ=";
++          version = "2.12.0";
++          sha256 = "sha256-Dhd0QVWdCCvdGKuu8OB4KrBS0XUHWLzRSyreAf7sGLU=";
+         };
+         meta = with lib; {
+           changelog = "https://marketplace.visualstudio.com/items/streetsidesoftware.code-spell-checker/changelog";
