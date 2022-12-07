@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hugegraph: init at 1.0.0
-Date: Wed, 07 Dec 2022 01:16:29 +0000
-Message-ID: <200756.rc1041649487@nixpkgs.nixlore.dev>
+Date: Wed, 07 Dec 2022 10:49:04 +0000
+Message-ID: <200756.rc1042052509@nixpkgs.nixlore.dev>
 In-Reply-To: <200756.rc1038655067@nixpkgs.nixlore.dev>
 References: <200756@nixpkgs.nixlore.dev> <200756.rc1038655067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200756#discussion_r1041649487
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200756#discussion_r1042052509
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = janusgraph-unwrapped;
 
-> But I figured, since an official binary release exists, we might as well use it; if the source build ever breaks, the binary release will keep working.
+I see. Thanks for the explanation.
 
-This is not the distro spirit we want to follow. If we can compile something feasible from  from source then we should do it and don't need to offer a binary variant. We always have the cache backing us up and people can always download the binary from upstream.
+Unfortunately, JanusGraph fails to build on the v0.6.2 tag, with some Java errors. I did some cursory digging around the dependencies to see if they were out of sync, to no avail. I'm not sure if patching an already outdated build is a good use of our time and effort at this point.
 
-We also do not normally differentiate packages between NixOS and none NixOS, packages should behave and be build the same way to keep things unified.
+But I still think it is valuable to offer the latest official release. Would it be better if I called the from-binary package `janusgraph-bin`?
