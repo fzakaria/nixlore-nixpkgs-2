@@ -1,86 +1,70 @@
-From: "wackbyte" <wackbyte@pm.me>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] tarmac: init at 0.7.0
-Date: Wed, 07 Dec 2022 22:18:03 +0000
-Message-ID: <205051.patch.65c34b12c280@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] carlito: Use stdenvNoCC.mkDerivation
+Date: Wed, 07 Dec 2022 22:18:04 +0000
+Message-ID: <205051.patch.ad8edb6259e0@nixpkgs.nixlore.dev>
 In-Reply-To: <205051@nixpkgs.nixlore.dev>
 References: <205051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/65c34b12c280b55800aca52c527f698f66bf4fd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/ad8edb6259e0cf510691a4c48abed8546967d310
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/tarmac/default.nix | 45 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  4 ++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/tools/tarmac/default.nix
+carlito used to call `fetchzip` directly, and the fact that it was a
+fixed-output derivation meant nobody noticed that:
 
-diff --git a/pkgs/development/tools/tarmac/default.nix b/pkgs/development/tools/tarmac/default.nix
-new file mode 100644
-index 000000000000..15e5ecfe10a8
---- /dev/null
-+++ b/pkgs/development/tools/tarmac/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, pkg-config
-+, openssl_1_1
-+, Security
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "tarmac";
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Roblox";
-+    repo = "tarmac";
-+    rev = "v${version}";
-+    sha256 = "sha256-O6qrAzGiAxiE56kpuvH/jDKHRXxHZ2SlDL5nwOOd4EU=";
-+  };
-+
-+  cargoSha256 = "sha256-QnpowYv/TBXjPHK8z6KAzN3gSsfNOf9POybqsyugeWc=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl_1_1
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    Security
-+  ];
-+
-+  meta = with lib; {
-+    description = "Resource compiler and asset manager for Roblox";
-+    longDescription = ''
-+      Tarmac is a resource compiler and asset manager for Roblox projects.
-+      It helps enable hermetic place builds when used with tools like Rojo.
-+    '';
-+    homepage = "https://github.com/Roblox/tarmac";
-+    downloadPage = "https://github.com/Roblox/tarmac/releases/tag/v${version}";
-+    changelog = "https://github.com/Roblox/tarmac/raw/v${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ wackbyte ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be195deb849b..30f2b8521ee9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18097,6 +18097,10 @@ with pkgs;
+1. the derivation no longer built from source (due to changes in
+   `fetchzip`), and
+
+2. the updated fontconfig xml never got used.
+---
+ pkgs/data/fonts/carlito/default.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/data/fonts/carlito/default.nix b/pkgs/data/fonts/carlito/default.nix
+index 1de2e9afc0f9..0ecd3f85c693 100644
+--- a/pkgs/data/fonts/carlito/default.nix
++++ b/pkgs/data/fonts/carlito/default.nix
+@@ -1,22 +1,21 @@
+-{ lib, fetchzip }:
++{ lib, fetchzip, stdenvNoCC }:
  
-   taoup = callPackage ../tools/misc/taoup { };
+-let
++stdenvNoCC.mkDerivation rec {
++  pname = "carlito";
+   version = "20130920";
+-in fetchzip {
+-  name = "carlito-${version}";
  
-+  tarmac = callPackage ../development/tools/tarmac {
-+    inherit (darwin.apple_sdk.frameworks) Security;
+-  url = "https://commondatastorage.googleapis.com/chromeos-localmirror/distfiles/crosextrafonts-carlito-${version}.tar.gz";
++  src = fetchzip {
++    url = "https://commondatastorage.googleapis.com/chromeos-localmirror/distfiles/crosextrafonts-carlito-${version}.tar.gz";
++    sha256 = "sha256-OGDO5WoF7OmiRdLRRrIXMzg276Pgeq1L3Offcl0W2jg=";
 +  };
-+
-   tcptrack = callPackage ../development/tools/misc/tcptrack { };
  
-   teensyduino = arduino-core.override { withGui = true; withTeensyduino = true; };
+-  postFetch = ''
+-    tar -xzvf $downloadedFile --strip-components=1
++  installPhase = ''
+     mkdir -p $out/etc/fonts/conf.d
+     mkdir -p $out/share/fonts/truetype
+-    cp -v *.ttf $out/share/fonts/truetype
++    cp -v $src/*.ttf $out/share/fonts/truetype
+     cp -v ${./calibri-alias.conf} $out/etc/fonts/conf.d/30-calibri.conf
+   '';
+ 
+-  sha256 = "0d72zy6kdmxgpi63r3yvi3jh1hb7lvlgv8hgd4ag0x10dz18mbzv";
+-
+   meta = with lib; {
+     # This font doesn't appear to have any official web site but this
+     # one provides some good information and samples.
+@@ -25,7 +24,7 @@ in fetchzip {
+     longDescription = ''
+       Carlito is a free font that is metric-compatible with the
+       Microsoft Calibri font. The font is designed by Łukasz Dziedzic
+-      of the tyPoland foundry and based his Lato font.
++      of the tyPoland foundry and based upon his Lato font.
+     '';
+     license = licenses.ofl;
+     platforms = platforms.all;
