@@ -1,62 +1,23 @@
-From: "Gabriel Arazas" <foo.dogsquared@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dasel: 1.27.3 -> 2.0.2
-Date: Wed, 07 Dec 2022 02:16:05 +0000
-Message-ID: <204909.patch.2d919c1060f2@nixpkgs.nixlore.dev>
-In-Reply-To: <204909@nixpkgs.nixlore.dev>
-References: <204909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crosvm: warn that NIX_CFLAGS_COMPILE will break the build
+Date: Wed, 07 Dec 2022 02:18:29 +0000
+Message-ID: <204694.c1340282375@nixpkgs.nixlore.dev>
+In-Reply-To: <204694@nixpkgs.nixlore.dev>
+References: <204694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204909/commits/2d919c1060f200e79ef896afbd993910a4ac79fd
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204694#issuecomment-1340282375
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dasel/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+I found the root cause: upstream stopped shipping the `.policy` files with the source.
 
-diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-index e14aa6ece57e..172187eedb4b 100644
---- a/pkgs/applications/misc/dasel/default.nix
-+++ b/pkgs/applications/misc/dasel/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "dasel";
--  version = "1.27.3";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "TomWright";
-     repo = "dasel";
-     rev = "v${version}";
--    sha256 = "sha256-VrdjP9HlaBg8GY+2HPkQDwqJsoFtzTMz9QtQxhrUdxw=";
-+    sha256 = "sha256-VdOXmhfgDzMyspoCFQl64obpQph14XZxR0Nas+crelA=";
-   };
- 
--  vendorSha256 = "sha256-zli9SEBU6n0JusAquqb9+O2W4yPZS7zmC5PCebVSeIA=";
-+  vendorSha256 = "sha256-GO5Vg8zsXfjMBzRDC1/s/SYpviKUf59JB14vauKVFcE=";
- 
-   ldflags = [
-     "-s" "-w" "-X github.com/tomwright/dasel/internal.Version=${version}"
-@@ -22,13 +22,15 @@ buildGoModule rec {
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
--    if [[ "$("$out/bin/${pname}" --version)" == "${pname} version ${version}" ]]; then
--      echo "" | $out/bin/dasel put object -p yaml -t string -t int "my.favourites" colour=red number=3 | grep -q red
--      echo '${pname} smoke check passed'
-+    runHook preInstallCheck
-+    if [[ $($out/bin/dasel --version) == "dasel version ${version}" ]]; then
-+      echo '{ "my": { "favourites": { "colour": "blue" } } }' \
-+        | $out/bin/dasel put -t json -r json -t string -v "red" "my.favourites.colour" \
-+        | grep "red"
-     else
--      echo '${pname} smoke check failed'
-       return 1
-     fi
-+    runHook postInstallCheck
-   '';
- 
-   meta = with lib; {
+Generating the `.policy` files at build time meand that this package uses both `gcc` (mostly) and `clang` (in `build.rs`, to generate the `constants.json` file by running some python scripts on the LLVM IR).  This is the only package I know of that uses both.
+
+GCC and Clang disagree on what names to use for a lot of the ARM-specific flags, so I maintain two sets of flags and pick one or the other based on which C compiler a package uses.  Unfortunately Nixpkgs doesn't seem to provide any way to indicate that certain flags in `NIX_CFLAGS_COMPILE` are gcc-only or clang-only.
+
+Ugh.
+
+PS it is unreasonably difficult to get `cargo` to not discard the stderr from subprocesses of `build.rs`. :frowning_face:
