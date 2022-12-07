@@ -1,32 +1,20 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/borgbackup: fix newline escaping with optional arguments
-Date: Wed, 07 Dec 2022 11:12:18 +0000
-Message-ID: <204976.patch.75e0609a001e@nixpkgs.nixlore.dev>
-In-Reply-To: <204976@nixpkgs.nixlore.dev>
-References: <204976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.chat-downloader: 0.2.2 -> 0.2.3
+Date: Wed, 07 Dec 2022 11:21:28 +0000
+Message-ID: <204975.c1340824850@nixpkgs.nixlore.dev>
+In-Reply-To: <204975@nixpkgs.nixlore.dev>
+References: <204975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204976/commits/75e0609a001e6c12ca7ecfa72c4d290eb4ebc73c
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204975#issuecomment-1340824850
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The newline must always be escaped, otherwise `extraPruneArgs` will be treated as a separate command if `prune.prefix` is unset.
----
- nixos/modules/services/backup/borgbackup.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 204975` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 7ccb17073f6f..ea1d393c7b02 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -58,7 +58,7 @@ let
-   '' + optionalString (cfg.prune.keep != { }) ''
-     borg prune $extraArgs \
-       ${mkKeepArgs cfg} \
--      ${optionalString (cfg.prune.prefix != null) "--glob-archives ${escapeShellArg "${cfg.prune.prefix}*"} \\"}
-+      ${optionalString (cfg.prune.prefix != null) "--glob-archives ${escapeShellArg "${cfg.prune.prefix}*"}"} \
-       $extraPruneArgs
-     ${cfg.postPrune}
-   '';
+  2 packages built:
+
+- python310Packages.chat-downloader
+- python39Packages.chat-downloader
