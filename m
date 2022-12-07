@@ -1,50 +1,24 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick6: 6.9.12-26 -> 6.9.12-68
-Date: Wed, 07 Dec 2022 21:34:45 +0000
-Message-ID: <205045.patch.a1f5263a86bc@nixpkgs.nixlore.dev>
-In-Reply-To: <205045@nixpkgs.nixlore.dev>
-References: <205045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgbrd-grabber: fix build
+Date: Wed, 07 Dec 2022 21:38:47 +0000
+Message-ID: <204863.rc1042708606@nixpkgs.nixlore.dev>
+In-Reply-To: <204863.patch.9a6d3fa43c34@nixpkgs.nixlore.dev>
+References: <204863@nixpkgs.nixlore.dev> <204863.patch.9a6d3fa43c34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205045/commits/a1f5263a86bc057901208398ae08252c5c974f78
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204863#discussion_r1042708606
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-1114, CVE-2022-1115, CVE-2022-3213, CVE-2022-32545, CVE-2022-32546 and CVE-2022-32547.
+> diff --git a/pkgs/applications/graphics/imgbrd-grabber/default.nix b/pkgs/applications/graphics/imgbrd-grabber/default.nix
+> @@ -48,6 +48,11 @@ stdenv.mkDerivation rec {
+>  
+>    extraOutputsToLink = [ "doc" ];
+>  
+> +  patches = [
+> +    # fix a compilation error that was added in a recent version of TypeScript
+> +    ./remove-unnecessary-conditional.patch
 
-https://github.com/ImageMagick/Website6/blob/91af8aa460a43f8a3bb2be22922a8c35efbe8388/ChangeLog.md
----
- pkgs/applications/graphics/ImageMagick/6.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
-index d0b76706dc92..e09de1b25023 100644
---- a/pkgs/applications/graphics/ImageMagick/6.x.nix
-+++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
-@@ -35,13 +35,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "6.9.12-26";
-+  version = "6.9.12-68";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick6";
-     rev = version;
--    sha256 = "sha256-oNorY/93jk1v5BS1T3wqctXuzV4o8JlyZtHnsNYmO4U=";
-+    sha256 = "sha256-slQcA0cblxtG/1DiJx5swUh7Kfwgz5HG70eqJFLaQJI=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
-@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optional libXtSupport libXt
-     ++ lib.optional libwebpSupport libwebp;
- 
--  doCheck = false; # fails 6 out of 76 tests
-+  doCheck = false; # fails 2 out of 76 tests
- 
-   postInstall = ''
-     (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
+It has been upstreamed, please `fetchpatch` this commit: https://github.com/Bionus/imgbrd-grabber/commit/21a06657831fa4026a5ac7bbd879dc7ac13cb278
