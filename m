@@ -1,40 +1,76 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-feedback: 6.1.1 -> 6.1.2
-Date: Wed, 07 Dec 2022 03:06:04 +0000
-Message-ID: <204919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-feedback: 6.1.1 -> 6.1.2
+Date: Wed, 07 Dec 2022 03:06:05 +0000
+Message-ID: <204919.patch.9545b42ba4d0@nixpkgs.nixlore.dev>
+In-Reply-To: <204919@nixpkgs.nixlore.dev>
+References: <204919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204919/commits/9545b42ba4d043c5866247af967dfd228da04c49
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/NixOS/nixpkgs/issues/170361
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204919
-base-commit: 8890f3b893ac6fc61723c4fab26294d4040071f9
+ .../apps/elementary-feedback/default.nix      |  4 +--
+ .../fix-metadata-path.patch                   | 27 ++++++++++---------
+ 2 files changed, 17 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix b/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
+index 6c6113e6be92..532159cd7060 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-feedback";
+-  version = "6.1.1";
++  version = "6.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "feedback";
+     rev = version;
+-    sha256 = "sha256-YLYHaFQAAeSt25xHF7xDJWhw+rbH9SpzoRoXaYP42jg=";
++    sha256 = "sha256-vZTc6n7SHtHTCmC/RsCibVHcj67ksbghDosHBZfOIHM=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/desktops/pantheon/apps/elementary-feedback/fix-metadata-path.patch b/pkgs/desktops/pantheon/apps/elementary-feedback/fix-metadata-path.patch
+index 20676937e0a7..cc56b7e0d035 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-feedback/fix-metadata-path.patch
++++ b/pkgs/desktops/pantheon/apps/elementary-feedback/fix-metadata-path.patch
+@@ -1,17 +1,20 @@
+ diff --git a/src/MainWindow.vala b/src/MainWindow.vala
+-index 6fee9d3..b0eb28c 100644
++index 14b0701..13638a5 100644
+ --- a/src/MainWindow.vala
+ +++ b/src/MainWindow.vala
+-@@ -89,6 +89,12 @@ public class Feedback.MainWindow : Gtk.ApplicationWindow {
++@@ -82,6 +82,7 @@ public class Feedback.MainWindow : Gtk.ApplicationWindow {
++             AppStream.PoolFlags.LOAD_FLATPAK |
++             AppStream.PoolFlags.RESOLVE_ADDONS
++         );
+++        appstream_pool.add_extra_data_location ("/run/current-system/sw/share/metainfo/", AppStream.FormatStyle.METAINFO);
++ #else
++         appstream_pool.clear_metadata_locations ();
++         // flatpak's appstream files exists only inside they sandbox
++@@ -89,6 +90,7 @@ public class Feedback.MainWindow : Gtk.ApplicationWindow {
++         foreach (var app in app_entries) {
++             appstream_pool.add_metadata_location (appdata_dir.printf (app));
++         }
+++        appstream_pool.add_metadata_location ("/run/current-system/sw/share/metainfo/");
+  #endif
+-             }
+  
+-+#if HAS_APPSTREAM_0_15
+-+            appstream_pool.add_extra_data_location ("/run/current-system/sw/share/metainfo/", AppStream.FormatStyle.METAINFO);
+-+#else
+-+            appstream_pool.add_metadata_location ("/run/current-system/sw/share/metainfo/");
+-+#endif
+-+
+-             // flatpak's appstream files exists only inside they sandbox
+-             unowned var appdata_dir = "/var/lib/flatpak/app/%s/current/active/files/share/appdata";
+-             foreach (var app in app_entries) {
++         try {
