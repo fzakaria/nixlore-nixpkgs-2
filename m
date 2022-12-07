@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/hardware/printers: stop cupsd when unneeded
-Date: Wed, 07 Dec 2022 15:12:36 +0000
-Message-ID: <203454.c1341111625@nixpkgs.nixlore.dev>
-In-Reply-To: <203454@nixpkgs.nixlore.dev>
-References: <203454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] offpunk: 1.6 -> 1.7.1
+Date: Wed, 07 Dec 2022 16:11:54 +0000
+Message-ID: <203508.merged.1670429514@nixpkgs.nixlore.dev>
+In-Reply-To: <203508@nixpkgs.nixlore.dev>
+References: <203508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203454#issuecomment-1341111625
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203508
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I figured it out: there's a dumb "stateless" mode that just wipes all cups directories on starting the service. I tried a bunch of hacks, including wrapping cupsd and hijacking `sd_notify` communication, to try to set up the printers during socket activation, but it's not possible. With the stateless mode the service must be left running, as it currently does.
+Merged into master as f6a0924bd650d4d39ddf214e8fef052c610eec60.
