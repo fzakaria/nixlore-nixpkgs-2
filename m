@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-22.11]_ocamlPackages.js=5Fof?= =?utf-8?q?=5Focaml:_4.0.0_=E2=86=92_4.1.0?=
-Date: Wed, 07 Dec 2022 10:18:14 +0000
-Message-ID: <204808.merged.1670408294@nixpkgs.nixlore.dev>
-In-Reply-To: <204808@nixpkgs.nixlore.dev>
-References: <204808@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_ocamlPackages.camlzip:_1.1?= =?utf-8?q?0_=E2=86=92_1.11?=
+Date: Wed, 07 Dec 2022 10:26:39 +0000
+Message-ID: <204968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204808
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204968
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 6b5cc7b7be9937fa8c0ef13937bb26a317f37f93.
+Bot-based backport to `release-22.11`, triggered by a label in #203738.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/204968
+base-commit: 6b5cc7b7be9937fa8c0ef13937bb26a317f37f93
