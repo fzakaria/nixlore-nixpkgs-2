@@ -1,41 +1,50 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] signal-desktop: 6.0.0 -> 6.0.1
-Date: Wed, 07 Dec 2022 14:26:35 +0000
-Message-ID: <204998.patch.cb7184812c10@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] nixos/cassandra: Refactor: extract version variables
+Date: Wed, 07 Dec 2022 14:26:36 +0000
+Message-ID: <204998.patch.90b1c9fa10b4@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/cb7184812c10c6de62defcf2ffedfba25bc2b316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/90b1c9fa10b42d04bff36a6163c2421fbc78a352
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/signalapp/Signal-Desktop/releases/tag/v6.0.1
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/databases/cassandra.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index a71cad3224af..cb7801d3896b 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/nixos/modules/services/databases/cassandra.nix b/nixos/modules/services/databases/cassandra.nix
+index 7556dbfc7b84..b9c4222eb938 100644
+--- a/nixos/modules/services/databases/cassandra.nix
++++ b/nixos/modules/services/databases/cassandra.nix
+@@ -19,6 +19,9 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "6.0.0"; # Please backport all updates to the stable channel.
-+  version = "6.0.1"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   cfg = config.services.cassandra;
  
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "sha256-aJLsRxxpLWKl0Y/91uR56nIUUOALd572LtXpqXGTXSg=";
-+    sha256 = "sha256-7Cojhz3wBPd/13uVg2MgJXvR9QMPZcwBibk/sCrRMAE=";
-   };
++  atLeast3 = versionAtLeast cfg.package.version "3";
++  atLeast3_11 = versionAtLeast cfg.package.version "3.11";
++
+   defaultUser = "cassandra";
  
-   nativeBuildInputs = [
+   cassandraConfig = flip recursiveUpdate cfg.extraConfig (
+@@ -39,7 +42,7 @@ let
+           parameters = [{ seeds = concatStringsSep "," cfg.seedAddresses; }];
+         }
+       ];
+-    } // optionalAttrs (versionAtLeast cfg.package.version "3") {
++    } // optionalAttrs atLeast3 {
+       hints_directory = "${cfg.homeDir}/hints";
+     }
+   );
+@@ -435,7 +438,7 @@ in
+     jmxRolesFile = mkOption {
+       type = types.nullOr types.path;
+       default =
+-        if versionAtLeast cfg.package.version "3.11"
++        if atLeast3_11
+         then pkgs.writeText "jmx-roles-file" defaultJmxRolesFile
+         else null;
+       defaultText = literalMD ''generated configuration file if version is at least 3.11, otherwise `null`'';
