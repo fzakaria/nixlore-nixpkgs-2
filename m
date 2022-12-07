@@ -1,44 +1,38 @@
 From: "Lucas Franceschino" <lucas.franceschino@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fstar: add update script
-Date: Wed, 07 Dec 2022 15:11:32 +0000
-Message-ID: <205004.patch.a75ad0fe380f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fstar: 2022.01.15 -> 2022.11.19
+Date: Wed, 07 Dec 2022 15:11:33 +0000
+Message-ID: <205004.patch.f961c2b582b9@nixpkgs.nixlore.dev>
 In-Reply-To: <205004@nixpkgs.nixlore.dev>
 References: <205004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205004/commits/a75ad0fe380f16d5a962cf64174b89b0c6593527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205004/commits/f961c2b582b933c4f3a5a505236f5968025aa6f6
 X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/fstar/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/fstar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/fstar/default.nix b/pkgs/development/compilers/fstar/default.nix
-index a269edd6668a..020cacad6717 100644
+index 020cacad6717..e38f416b261b 100644
 --- a/pkgs/development/compilers/fstar/default.nix
 +++ b/pkgs/development/compilers/fstar/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, z3, ocamlPackages, makeWrapper, installShellFiles }:
-+{ lib, stdenv, writeScript, fetchFromGitHub, z3, ocamlPackages, makeWrapper, installShellFiles }:
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
    pname = "fstar";
-@@ -61,6 +61,15 @@ stdenv.mkDerivation rec {
-     installShellCompletion --zsh --name _fstar.exe .completion/zsh/__fstar.exe
-   '';
+-  version = "2022.01.15";
++  version = "2022.11.19";
  
-+  passthru.updateScript = writeScript "update-fstar" ''
-+      #!/usr/bin/env nix-shell
-+      #!nix-shell -i bash -p git gnugrep common-updater-scripts
-+      set -eu -o pipefail
-+
-+      version="$(git ls-remote --tags git@github.com:FStarLang/FStar.git | grep -Po 'v\K\d{4}\.\d{2}\.\d{2}' | sort | tail -n1)"
-+      update-source-version fstar "$version"
-+  '';
-+
-   meta = with lib; {
-     description = "ML-like functional programming language aimed at program verification";
-     homepage = "https://www.fstar-lang.org";
+   src = fetchFromGitHub {
+     owner = "FStarLang";
+     repo = "FStar";
+     rev = "v${version}";
+-    sha256 = "sha256-bK3McF/wTjT9q6luihPaEXjx7Lu6+ZbQ9G61Mc4KoB0=";
++    sha256 = "sha256-IJMzRi335RbK8mEXQaF1UDPC0JVi6zSqcz6RS874m3Q=";
+   };
+ 
+   strictDeps = true;
