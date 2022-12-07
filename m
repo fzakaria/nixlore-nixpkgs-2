@@ -1,19 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trilium-{desktop,server}: 0.56.2 -> 0.57.3
-Date: Wed, 07 Dec 2022 15:04:09 +0000
-Message-ID: <204680.r1208587430@nixpkgs.nixlore.dev>
-In-Reply-To: <204680@nixpkgs.nixlore.dev>
-References: <204680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] openssl: clean up configure script decision
+Date: Wed, 07 Dec 2022 15:05:38 +0000
+Message-ID: <205002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204680#pullrequestreview-1208587430
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205002
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #204165.
 
-Thanks for the update and the fix! I can confirm that it works.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205002
+base-commit: d5ee42a6fcd235c6261a6d4888c83f792619e205
