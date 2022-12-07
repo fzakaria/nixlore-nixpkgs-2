@@ -1,27 +1,28 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package-request: rebased and soapbox
-Date: Wed, 07 Dec 2022 05:16:11 +0000
-Message-ID: <204937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] rustPlatform.buildRustPackage: build auditable binaries
+Date: Wed, 07 Dec 2022 05:26:03 +0000
+Message-ID: <204686.rc1041773168@nixpkgs.nixlore.dev>
+In-Reply-To: <204686.rc1040255300@nixpkgs.nixlore.dev>
+References: <204686@nixpkgs.nixlore.dev> <204686.rc1040255300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204937
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686#discussion_r1041773168
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-rebased and soapbox are the more up-to-date and ActivityPub compliant forks of Pleroma's frontend and backend, which are already in Nixpkgs in `pkgs/servers/pleroma/default.nix`
+> diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
+> @@ -13,17 +13,19 @@ in rustPlatform.buildRustPackage rec {
+> [...]
+>    nativeBuildInputs = [ nasm cargo-c ];
+>    buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+>  
+>    checkType = "debug";
+>  
+>    postBuild = ''
+> -    cargo cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
+> +    $cargoCommand cbuild --release --frozen --prefix=${placeholder "out"} --target ${rustTargetPlatformSpec}
 
-- https://gitlab.com/soapbox-pub/rebased
-- https://gitlab.com/soapbox-pub/soapbox
-
-**Metadata**
-
-* homepage URL: https://gitlab.com/soapbox-pub
-* source URL: https://gitlab.com/soapbox-pub
-* license: AGPL-3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/204937
+@Shnatsel thanks for all the work on cargo-auditable!
+It works. I wasn't able to use an alias since `cargoBuildHook` uses `env`, which doesn't pick up aliases, but a shell script wrapper does the job
