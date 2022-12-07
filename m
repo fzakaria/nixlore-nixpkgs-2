@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_make-symlinks-relative:_fix_no_such_file_or_dir?= =?utf-8?q?ectory_if_output_is_cr=E2=80=A6?=
-Date: Wed, 07 Dec 2022 19:27:48 +0000
-Message-ID: <204692.c1341483155@nixpkgs.nixlore.dev>
-In-Reply-To: <204692@nixpkgs.nixlore.dev>
-References: <204692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.5.3 -> 2.5.4
+Date: Wed, 07 Dec 2022 19:28:26 +0000
+Message-ID: <205020.r1208997953@nixpkgs.nixlore.dev>
+In-Reply-To: <205020@nixpkgs.nixlore.dev>
+References: <205020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204692#issuecomment-1341483155
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205020#pullrequestreview-1208997953
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir anymore questions or do you think this is ready to merge?
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
