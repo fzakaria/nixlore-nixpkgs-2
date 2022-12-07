@@ -1,33 +1,33 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] openjdk14: remove since it is EOL
-Date: Wed, 07 Dec 2022 15:56:32 +0000
-Message-ID: <205012.patch.026790af93c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] openjdk15: remove since it is EOL
+Date: Wed, 07 Dec 2022 15:56:33 +0000
+Message-ID: <205012.patch.fe0dbfe1115c@nixpkgs.nixlore.dev>
 In-Reply-To: <205012@nixpkgs.nixlore.dev>
 References: <205012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205012/commits/026790af93c4d457f3740f5e6d90503d42cacbeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205012/commits/fe0dbfe1115c3d2ea6bd5ab78b494a906d62d658
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/14.nix | 160 ----------------------
+ pkgs/development/compilers/openjdk/15.nix | 160 ----------------------
  pkgs/top-level/java-packages.nix          |   5 +-
  2 files changed, 1 insertion(+), 164 deletions(-)
- delete mode 100644 pkgs/development/compilers/openjdk/14.nix
+ delete mode 100644 pkgs/development/compilers/openjdk/15.nix
 
-diff --git a/pkgs/development/compilers/openjdk/14.nix b/pkgs/development/compilers/openjdk/14.nix
+diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
 deleted file mode 100644
-index 1381b0995a76..000000000000
---- a/pkgs/development/compilers/openjdk/14.nix
+index 6ea1d0b1dd31..000000000000
+--- a/pkgs/development/compilers/openjdk/15.nix
 +++ /dev/null
 @@ -1,160 +0,0 @@
 -{ stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
 -, zip, perl, cups, freetype, harfbuzz, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
 -, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
--, libXcursor, libXrandr, fontconfig, openjdk14-bootstrap
+-, libXcursor, libXrandr, fontconfig, openjdk15-bootstrap
 -, setJavaClassPath
 -, headless ? false
 -, enableJavaFX ? openjfx.meta.available, openjfx
@@ -35,8 +35,8 @@ index 1381b0995a76..000000000000
 -}:
 -
 -let
--  major = "14";
--  update = ".0.2";
+-  major = "15";
+-  update = ".0.1";
 -  build = "-ga";
 -
 -  openjdk = stdenv.mkDerivation rec {
@@ -45,14 +45,14 @@ index 1381b0995a76..000000000000
 -
 -    src = fetchurl {
 -      url = "https://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
--      sha256 = "1s1pc6ihzf0awp4hbaqfxmbica0hnrg8nr7s0yd2hfn7nan8xmf3";
+-      sha256 = "1h8n5figc9q0k9p8b0qggyhvqagvxanfih1lj5j492c74cd1mx1l";
 -    };
 -
--    nativeBuildInputs = [ pkg-config autoconf unzip ];
+-    nativeBuildInputs = [ pkg-config autoconf unzip zip file which ];
 -    buildInputs = [
--      cpio file which zip perl zlib cups freetype harfbuzz alsa-lib libjpeg giflib
+-      cpio perl zlib cups freetype harfbuzz alsa-lib libjpeg giflib
 -      libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
--      libXi libXinerama libXcursor libXrandr fontconfig openjdk14-bootstrap
+-      libXi libXinerama libXcursor libXrandr fontconfig openjdk15-bootstrap
 -    ] ++ lib.optionals (!headless && enableGnome2) [
 -      gtk3 gnome_vfs GConf glib
 -    ];
@@ -80,7 +80,7 @@ index 1381b0995a76..000000000000
 -    '';
 -
 -    configureFlags = [
--      "--with-boot-jdk=${openjdk14-bootstrap.home}"
+-      "--with-boot-jdk=${openjdk15-bootstrap.home}"
 -      "--with-version-pre="
 -      "--enable-unlimited-crypto"
 -      "--with-native-debug-symbols=internal"
@@ -173,7 +173,7 @@ index 1381b0995a76..000000000000
 -      done
 -    '';
 -
--    disallowedReferences = [ openjdk14-bootstrap ];
+-    disallowedReferences = [ openjdk15-bootstrap ];
 -
 -    meta = import ./meta.nix lib version;
 -
@@ -185,18 +185,18 @@ index 1381b0995a76..000000000000
 -  };
 -in openjdk
 diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
-index a04d4acc1d1a..d0466ca5ce6e 100644
+index d0466ca5ce6e..98c5c840fa70 100644
 --- a/pkgs/top-level/java-packages.nix
 +++ b/pkgs/top-level/java-packages.nix
-@@ -158,10 +158,7 @@ in {
+@@ -160,10 +160,7 @@ in {
  
-     openjdk13 = throw "openjdk13 was removed since it is EOL"; # added 2022-12-07
+     openjdk14 = throw "openjdk14 was removed since it is EOL"; # added 2022-12-07
  
--    openjdk14 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/14.nix {
--      inherit openjdk14-bootstrap;
--      openjfx = openjfx11;
+-    openjdk15 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/15.nix {
+-      inherit openjdk15-bootstrap;
+-      openjfx = openjfx15;
 -    };
-+    openjdk14 = throw "openjdk14 was removed since it is EOL"; # added 2022-12-07
++    openjdk15 = throw "openjdk15 was removed since it is EOL"; # added 2022-12-07
  
-     openjdk15 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/15.nix {
-       inherit openjdk15-bootstrap;
+     openjdk16 = mkOpenjdk
+       ../development/compilers/openjdk/16.nix
