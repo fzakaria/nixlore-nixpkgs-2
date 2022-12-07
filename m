@@ -1,25 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_rocm-related:_5.3.3_=E2=86=92_5.4.0?=
-Date: Wed, 07 Dec 2022 17:18:55 +0000
-Message-ID: <204378.rc1042481735@nixpkgs.nixlore.dev>
-In-Reply-To: <204378.rc1040115477@nixpkgs.nixlore.dev>
-References: <204378@nixpkgs.nixlore.dev> <204378.rc1040115477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] palemoon: 31.4.0 -> 31.4.1.1
+Date: Wed, 07 Dec 2022 18:55:46 +0000
+Message-ID: <204345.merged.1670439346@nixpkgs.nixlore.dev>
+In-Reply-To: <204345@nixpkgs.nixlore.dev>
+References: <204345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204378#discussion_r1042481735
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204345
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hipcub/default.nix b/pkgs/development/libraries/hipcub/default.nix
-> @@ -16,9 +16,12 @@
->  }:
->  
->  # CUB can also be used as a backend instead of rocPRIM.
-> -stdenv.mkDerivation (finalAttrs: {
-> +let
-> +  srcOwner = "ROCmSoftwarePlatform";
-> +  srcRepo = "hipCUB";
-
-cc @SuperSandro2000
+Merged into release-22.05 as 009093a2e1673a9d8d9e66c21f8de9a9ad064d85.
