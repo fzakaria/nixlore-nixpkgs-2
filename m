@@ -1,63 +1,39 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: clean up configure script decision
-Date: Wed, 07 Dec 2022 15:05:39 +0000
-Message-ID: <205002.patch.1e382ae13ccd@nixpkgs.nixlore.dev>
-In-Reply-To: <205002@nixpkgs.nixlore.dev>
-References: <205002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: 2.9.5 -> 2.9.6
+Date: Wed, 07 Dec 2022 15:11:26 +0000
+Message-ID: <205003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205002/commits/1e382ae13ccd0a30fc65d9bc21afb20deda6fb36
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205003
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also fixes the build for big-endian MIPS systems.
+###### Description of changes
 
-(cherry picked from commit b7d5205f1af90562599d48244c109a12736cf389)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../development/libraries/openssl/default.nix | 22 ++++++++-----------
- 1 file changed, 9 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 35ce5345d6a6..e2bceb1f4eae 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -85,28 +85,24 @@ let
-         x86_64-linux = "./Configure linux-x86_64";
-         x86_64-solaris = "./Configure solaris64-x86_64-gcc";
-         riscv64-linux = "./Configure linux64-riscv64";
--        mipsel-linux = "./Configure linux-mips32";
--        mips64el-linux =
--          if stdenv.hostPlatform.isMips64n64
--          then "./Configure linux64-mips64"
--          else if stdenv.hostPlatform.isMips64n32
--          then "./Configure linux-mips64"
--          else throw "unsupported ABI for ${stdenv.hostPlatform.system}";
-       }.${stdenv.hostPlatform.system} or (
-         if stdenv.hostPlatform == stdenv.buildPlatform
-           then "./config"
--        else if stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isx86_64
--          then "./Configure BSD-x86_64"
--        else if stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isx86_32
--          then "./Configure BSD-x86" + lib.optionalString (stdenv.hostPlatform.parsed.kernel.execFormat.name == "elf") "-elf"
-         else if stdenv.hostPlatform.isBSD
--          then "./Configure BSD-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-+          then if stdenv.hostPlatform.isx86_64 then "./Configure BSD-x86_64"
-+          else if stdenv.hostPlatform.isx86_32
-+            then "./Configure BSD-x86" + lib.optionalString (stdenv.hostPlatform.parsed.kernel.execFormat.name == "elf") "-elf"
-+          else "./Configure BSD-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-         else if stdenv.hostPlatform.isMinGW
-           then "./Configure mingw${lib.optionalString
-                                      (stdenv.hostPlatform.parsed.cpu.bits != 32)
-                                      (toString stdenv.hostPlatform.parsed.cpu.bits)}"
-         else if stdenv.hostPlatform.isLinux
--          then "./Configure linux-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-+          then if stdenv.hostPlatform.isx86_64 then "./Configure linux-x86_64"
-+          else if stdenv.hostPlatform.isMips32 then "./Configure linux-mips32"
-+          else if stdenv.hostPlatform.isMips64n32 then "./Configure linux-mips64"
-+          else if stdenv.hostPlatform.isMips64n64 then "./Configure linux64-mips64"
-+          else "./Configure linux-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-         else if stdenv.hostPlatform.isiOS
-           then "./Configure ios${toString stdenv.hostPlatform.parsed.cpu.bits}-cross"
-         else
+GitHub: https://github.com/NixOS/nixpkgs/pull/205003
+base-commit: edc730d7c2b3b1b10e46c29772ed046271fe86d9
