@@ -1,19 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suil: remove qt4 support
-Date: Wed, 07 Dec 2022 19:26:48 +0000
-Message-ID: <204904.r1208995898@nixpkgs.nixlore.dev>
-In-Reply-To: <204904@nixpkgs.nixlore.dev>
-References: <204904@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_make-symlinks-relative:_fix_no_such_file_or_dir?= =?utf-8?q?ectory_if_output_is_cr=E2=80=A6?=
+Date: Wed, 07 Dec 2022 19:27:48 +0000
+Message-ID: <204692.c1341483155@nixpkgs.nixlore.dev>
+In-Reply-To: <204692@nixpkgs.nixlore.dev>
+References: <204692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204904#pullrequestreview-1208995898
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204692#issuecomment-1341483155
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks basically like https://github.com/NixOS/nixpkgs/pull/174634/commits/74ea518bae4c890a07bdb5798801a6075cff40d4
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+@andir anymore questions or do you think this is ready to merge?
