@@ -1,15 +1,27 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2022-10-31 -> 2022-12-05
-Date: Wed, 07 Dec 2022 13:18:27 +0000
-Message-ID: <204819.merged.1670419107@nixpkgs.nixlore.dev>
-In-Reply-To: <204819@nixpkgs.nixlore.dev>
-References: <204819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] document Import From Derivation (IFD) policy
+Date: Wed, 07 Dec 2022 13:20:23 +0000
+Message-ID: <204626.rc1042194765@nixpkgs.nixlore.dev>
+In-Reply-To: <204626.rc1039846504@nixpkgs.nixlore.dev>
+References: <204626@nixpkgs.nixlore.dev> <204626.rc1039846504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626#discussion_r1042194765
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d37a3efd4a063ef506e7df547e3869679e27f02f.
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -330,21 +330,25 @@ mkYarnPackage rec {
+> [...]
+> 
+> -## Outside of nixpkgs {#javascript-outside-nixpkgs}
+> +## Outside of Nixpkgs {#javascript-outside-nixpkgs}
+> 
+> -There are some other options available that can't be used inside nixpkgs. Those other options are written in Nix. Importing them in nixpkgs will require moving the source code into nixpkgs. Using [Import From Derivation](https://nixos.wiki/wiki/Import_From_Derivation) is not allowed in Hydra at present. If you are packaging something outside nixpkgs, those can be considered
+> +There are some other tools available, which are written in the Nix language.
+> +These that can't be used inside Nixpkgs because they require [Import From Derivation](#ssec-import-from-derivation), which is not allowed in Nixpkgs.
+> +Using them in Nixpkgs requires checking the intermediate build results into version control.
+
+IIUC both libraries are written in nix and you can't use them without ifd in nixokgs
