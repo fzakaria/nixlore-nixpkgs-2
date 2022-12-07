@@ -1,17 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: Update meta and add changelog url
-Date: Wed, 07 Dec 2022 15:21:51 +0000
-Message-ID: <204903.c1341125535@nixpkgs.nixlore.dev>
-In-Reply-To: <204903@nixpkgs.nixlore.dev>
-References: <204903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.05] python37: 3.7.15 -> 3.7.16; python38: 3.8.15 -> 3.8.16; python311: 3.11.0 -> 3.11.1
+Date: Wed, 07 Dec 2022 15:22:30 +0000
+Message-ID: <205006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204903#issuecomment-1341125535
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205006
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-repl> map (x: x.meta.changelog) [ python37 python38 python39 python310 python311 python312 ]  
-[ "https://docs.python.org/3.7/whatsnew/changelog.html#python-3-7-15-final" "https://docs.python.org/3.8/whatsnew/changelog.html#python-3-8-15-final" "https://docs.python.org/3.9/whatsnew/changelog.html#python-3-9-15-final" "https://docs.python.org/3.10/whatsnew/changelog.html#python-3-10-8-final" "https://docs.python.org/3.11/whatsnew/changelog.html#python-3-11-0-final" "https://docs.python.org/3.12/whatsnew/changelog.html#python-3-12-0-alpha-3" ]
+Bot-based backport to `release-22.05`, triggered by a label in #204893.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205006
+base-commit: fc3dcc9c900c14df41df74c9756c70e9022a334d
