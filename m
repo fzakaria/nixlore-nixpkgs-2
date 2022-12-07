@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.knack: 0.10.0 -> 0.10.1
-Date: Wed, 07 Dec 2022 23:55:13 +0000
-Message-ID: <205030.r1209275314@nixpkgs.nixlore.dev>
-In-Reply-To: <205030@nixpkgs.nixlore.dev>
-References: <205030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-22.11] python39: 3.9.15 -> 3.9.16; python310: 3.10.8 -> 3.10.9
+Date: Wed, 07 Dec 2022 23:59:34 +0000
+Message-ID: <205021.merged.1670457574@nixpkgs.nixlore.dev>
+In-Reply-To: <205021@nixpkgs.nixlore.dev>
+References: <205021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205030#pullrequestreview-1209275314
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205021
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into staging-22.11 as fb8349b50e15445cc5f7d01bebf2552a54f4e946.
