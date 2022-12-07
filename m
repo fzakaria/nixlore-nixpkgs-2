@@ -1,33 +1,33 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] openjdk12: remove since it is EOL
-Date: Wed, 07 Dec 2022 15:56:30 +0000
-Message-ID: <205012.patch.fdad031a5b89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] openjdk13: remove since it is EOL
+Date: Wed, 07 Dec 2022 15:56:31 +0000
+Message-ID: <205012.patch.f05352d62397@nixpkgs.nixlore.dev>
 In-Reply-To: <205012@nixpkgs.nixlore.dev>
 References: <205012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205012/commits/fdad031a5b896987116e8cad04166cf0d712de78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205012/commits/f05352d623979b5ed8db214c59cd293a79a876c1
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/12.nix | 164 ----------------------
- pkgs/top-level/java-packages.nix          |   6 +-
- 2 files changed, 1 insertion(+), 169 deletions(-)
- delete mode 100644 pkgs/development/compilers/openjdk/12.nix
+ pkgs/development/compilers/openjdk/13.nix | 164 ----------------------
+ pkgs/top-level/java-packages.nix          |   5 +-
+ 2 files changed, 1 insertion(+), 168 deletions(-)
+ delete mode 100644 pkgs/development/compilers/openjdk/13.nix
 
-diff --git a/pkgs/development/compilers/openjdk/12.nix b/pkgs/development/compilers/openjdk/12.nix
+diff --git a/pkgs/development/compilers/openjdk/13.nix b/pkgs/development/compilers/openjdk/13.nix
 deleted file mode 100644
-index a8de9fe43ffc..000000000000
---- a/pkgs/development/compilers/openjdk/12.nix
+index 5b7e87b0ef3a..000000000000
+--- a/pkgs/development/compilers/openjdk/13.nix
 +++ /dev/null
 @@ -1,164 +0,0 @@
 -{ stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
 -, zip, perl, cups, freetype, harfbuzz, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
 -, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
--, libXcursor, libXrandr, fontconfig, openjdk11, fetchpatch
+-, libXcursor, libXrandr, fontconfig, openjdk13-bootstrap, fetchpatch
 -, setJavaClassPath
 -, headless ? false
 -, enableJavaFX ? openjfx.meta.available, openjfx
@@ -35,24 +35,24 @@ index a8de9fe43ffc..000000000000
 -}:
 -
 -let
--  major = "12";
+-  major = "13";
 -  update = ".0.2";
--  build = "ga";
+-  build = "-ga";
 -
 -  openjdk = stdenv.mkDerivation rec {
 -    pname = "openjdk" + lib.optionalString headless "-headless";
--    version = "${major}${update}-${build}";
+-    version = "${major}${update}${build}";
 -
 -    src = fetchurl {
 -      url = "http://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
--      sha256 = "1ndlxmikyy298z7lqpr1bd0zxq7yx6xidj8y3c8mw9m9fy64h9c7";
+-      sha256 = "1871ziss7ny19rw8f7bay5vznmhpqbfi4ihn3yygs06wyxhm0zmv";
 -    };
 -
 -    nativeBuildInputs = [ pkg-config autoconf unzip ];
 -    buildInputs = [
 -      cpio file which zip perl zlib cups freetype harfbuzz alsa-lib libjpeg giflib
 -      libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
--      libXi libXinerama libXcursor libXrandr fontconfig openjdk11
+-      libXi libXinerama libXcursor libXrandr fontconfig openjdk13-bootstrap
 -    ] ++ lib.optionals (!headless && enableGnome2) [
 -      gtk3 gnome_vfs GConf glib
 -    ];
@@ -61,7 +61,7 @@ index a8de9fe43ffc..000000000000
 -      ./fix-java-home-jdk10.patch
 -      ./read-truststore-from-env-jdk10.patch
 -      ./currency-date-range-jdk10.patch
--      ./increase-javadoc-heap.patch
+-      ./increase-javadoc-heap-jdk13.patch
 -      # -Wformat etc. are stricter in newer gccs, per
 -      # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79677
 -      # so grab the work-around from
@@ -76,7 +76,7 @@ index a8de9fe43ffc..000000000000
 -        sha256 = "0ja84kih5wkjn58pml53s59qnavb1z92dc88cbgw7vcyqwc1gs0h";
 -      })
 -    ] ++ lib.optionals (!headless && enableGnome2) [
--      ./swing-use-gtk-jdk10.patch
+-      ./swing-use-gtk-jdk13.patch
 -    ];
 -
 -    prePatch = ''
@@ -85,7 +85,7 @@ index a8de9fe43ffc..000000000000
 -    '';
 -
 -    configureFlags = [
--      "--with-boot-jdk=${openjdk11.home}"
+-      "--with-boot-jdk=${openjdk13-bootstrap.home}"
 -      "--with-version-pre="
 -      "--enable-unlimited-crypto"
 -      "--with-native-debug-symbols=internal"
@@ -103,13 +103,13 @@ index a8de9fe43ffc..000000000000
 -
 -    separateDebugInfo = true;
 -
--    NIX_CFLAGS_COMPILE = [ "-Wno-error" ];
+-    NIX_CFLAGS_COMPILE = "-Wno-error";
 -
--    NIX_LDFLAGS = lib.optionals (!headless) [
+-    NIX_LDFLAGS = toString (lib.optionals (!headless) [
 -      "-lfontconfig" "-lcups" "-lXinerama" "-lXrandr" "-lmagic"
 -    ] ++ lib.optionals (!headless && enableGnome2) [
 -      "-lgtk-3" "-lgio-2.0" "-lgnomevfs-2" "-lgconf-2"
--    ];
+-    ]);
 -
 -    # -j flag is explicitly rejected by the build system:
 -    #     Error: 'make -jN' is not supported, use 'make JOBS=N'
@@ -177,7 +177,7 @@ index a8de9fe43ffc..000000000000
 -      done
 -    '';
 -
--    disallowedReferences = [ openjdk11 ];
+-    disallowedReferences = [ openjdk13-bootstrap ];
 -
 -    meta = import ./meta.nix lib version;
 -
@@ -189,19 +189,18 @@ index a8de9fe43ffc..000000000000
 -  };
 -in openjdk
 diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
-index 769549847309..6e7754359293 100644
+index 6e7754359293..a04d4acc1d1a 100644
 --- a/pkgs/top-level/java-packages.nix
 +++ b/pkgs/top-level/java-packages.nix
-@@ -154,11 +154,7 @@ in {
-       ../development/compilers/openjdk/darwin/11.nix
-       { openjfx = openjfx11; };
+@@ -156,10 +156,7 @@ in {
  
--    openjdk12 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/12.nix {
--        /* build segfaults with gcc9 or newer, so use gcc8 like Debian does */
--        stdenv = gcc8Stdenv;
--        openjfx = openjfx11;
+     openjdk12 = throw "openjdk12 was removed since it is EOL"; # added 2022-12-07
+ 
+-    openjdk13 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/13.nix {
+-      inherit openjdk13-bootstrap;
+-      openjfx = openjfx11;
 -    };
-+    openjdk12 = throw "openjdk12 was removed since it is EOL"; # added 2022-12-07
++    openjdk13 = throw "openjdk13 was removed since it is EOL"; # added 2022-12-07
  
-     openjdk13 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/13.nix {
-       inherit openjdk13-bootstrap;
+     openjdk14 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/14.nix {
+       inherit openjdk14-bootstrap;
