@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] linkchecker: 10.2.0 -> 10.2.1
-Date: Wed, 07 Dec 2022 14:26:20 +0000
-Message-ID: <204998.patch.163c9aefd065@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] pantheon.elementary-camera: 6.2.0 -> 6.2.1
+Date: Wed, 07 Dec 2022 14:26:21 +0000
+Message-ID: <204998.patch.fdaabfdb2207@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/163c9aefd065b2d27503b18d5acfae11e58666d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/fdaabfdb22076dd95a3341caf9e1d3a72c374133
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/linkchecker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-camera/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
-index 1facde5bc792..1e998573ffc9 100644
---- a/pkgs/tools/networking/linkchecker/default.nix
-+++ b/pkgs/tools/networking/linkchecker/default.nix
-@@ -6,7 +6,7 @@ let
- in
- pypkgs.buildPythonApplication rec {
-   pname = "linkchecker";
--  version = "10.2.0";
-+  version = "10.2.1";
-   format = "pyproject";
+diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+index 9682f17a8162..b967341c468c 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+@@ -19,13 +19,13 @@
  
-   disabled = pypkgs.pythonOlder "3.7";
-@@ -14,8 +14,8 @@ pypkgs.buildPythonApplication rec {
+ stdenv.mkDerivation rec {
+   pname = "elementary-camera";
+-  version = "6.2.0";
++  version = "6.2.1";
+ 
    src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "v" + version;
--    hash = "sha256-wMiKS14fX5mkY1OwxQPFKm7i4WMFQKg3tdZZqD0g0Rw=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-z7Qp74cai8GfsxB4n9dSCWQepp0/4PimFiRJQBaVSoo=";
+     owner = "elementary";
+     repo = "camera";
+     rev = version;
+-    sha256 = "sha256-866Iky0GKQv2yUJVNY1McgXGeup5WqONN3gvoOlilGU=";
++    sha256 = "sha256-ijzEMGXoH0gACem/3JaC/aOIaOQgP7Y7n48NgoDMKBk=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   nativeBuildInputs = [
