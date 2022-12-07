@@ -1,61 +1,47 @@
-From: "Winter" <winter@winter.cafe>
+From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] vscode: don't fixup on darwin
-Date: Wed, 07 Dec 2022 20:50:10 +0000
-Message-ID: <205038.patch.f881644bd027@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] vscode: 1.72.2 -> 1.73.0
+Date: Wed, 07 Dec 2022 20:50:11 +0000
+Message-ID: <205038.patch.99a8e825a750@nixpkgs.nixlore.dev>
 In-Reply-To: <205038@nixpkgs.nixlore.dev>
 References: <205038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205038/commits/f881644bd027d1c3b2f09beee9bb7705850d223a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205038/commits/99a8e825a750a2fe77c22b4fe230683308b780a8
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Editing the `code` binary within the app bundle causes the bundle's signature to be invalidated, which prevents launching starting with macOS Ventura, because VS Code is notarized.
-
-See https://eclecticlight.co/2022/06/17/app-security-changes-coming-in-ventura/ for more information.
-
-(cherry picked from commit b29b81e458554168c45ad02a399b4d6f53a79f24)
+(cherry picked from commit a5c98493efb79119dd9aaa19d93d373f42c4eda3)
 ---
- pkgs/applications/editors/vscode/generic.nix | 3 ++-
- pkgs/applications/editors/vscode/vscode.nix  | 5 +++++
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/applications/editors/vscode/vscode.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index b4731b5701c9..e759be62ff1f 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -13,6 +13,7 @@
- # Attributes inherit from specific versions
- , version, src, meta, sourceRoot
- , executableName, longName, shortName, pname, updateScript
-+, dontFixup ? false
- # sourceExecutableName is the name of the binary in the source archive, over
- # which we have no control
- , sourceExecutableName ? executableName
-@@ -22,7 +23,7 @@ let
-   inherit (stdenv.hostPlatform) system;
-   unwrapped = stdenv.mkDerivation {
- 
--    inherit pname version src sourceRoot;
-+    inherit pname version src sourceRoot dontFixup;
- 
-     passthru = {
-       inherit executableName longName tests updateScript;
 diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index ea5cf98d1538..4a35659a93e5 100644
+index 4a35659a93e5..d17bbc7fe2bf 100644
 --- a/pkgs/applications/editors/vscode/vscode.nix
 +++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -42,6 +42,11 @@ in
+@@ -15,17 +15,17 @@ let
+   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
  
-     updateScript = ./update-vscode.sh;
+   sha256 = {
+-    x86_64-linux = "0cf6zlwslii30877p5vb0varxs6ai5r1g9wxx1b45yrmp7rvda91";
+-    x86_64-darwin = "0j9kb7j2rvrgc2dzxhi1nzs78lzhpkfk3gcqcq84hcsga0n59y03";
+-    aarch64-linux = "1bf2kvnd2pz2sk26bq1wm868bvvmrg338ipysmryilhk0l490vcx";
+-    aarch64-darwin = "1rwwrzabxgw2wryi6rp8sc1jqps54p7a3cjpn4q94kds8rk5j0qn";
+-    armv7l-linux = "0p2kwfq74lz43vpfh90xfrqsz7nwgcjsvqwkifkchp1m3xnil742";
++    x86_64-linux = "1dcp6r78kaq3wzcw7dfra59kfpdzqy9qnlyp1ywayxh610ryjyfc";
++    x86_64-darwin = "0ypxjh5z0v83y0wb22m942qqlvx5df7k4dk8ip9wqd4p7h8540q8";
++    aarch64-linux = "1qq4zg0j3rpx06cqaic7a1x7ckk5wf8w1gp5y8hwhvkym4s8g4i7";
++    aarch64-darwin = "18hrsvr7hgmlpi64dbk581i516my6c5zwz6g8awp4fhxilk0wbrg";
++    armv7l-linux = "1y357ci4gllxg26m5qdv9652i5rra5vj972l7kdnxiimfgm6h83b";
+   }.${system} or throwSystem;
+ in
+   callPackage ./generic.nix rec {
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.72.2";
++    version = "1.73.0";
+     pname = "vscode";
  
-+    # Editing the `code` binary within the app bundle causes the bundle's signature
-+    # to be invalidated, which prevents launching starting with macOS Ventura, because VS Code is notarized.
-+    # See https://eclecticlight.co/2022/06/17/app-security-changes-coming-in-ventura/ for more information.
-+    dontFixup = stdenv.isDarwin;
-+
-     meta = with lib; {
-       description = ''
-         Open source source code editor developed by Microsoft for Windows,
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
