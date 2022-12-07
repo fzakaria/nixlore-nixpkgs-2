@@ -1,46 +1,42 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Xe" <me@christine.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] httplz: fix for rust 1.65
-Date: Wed, 07 Dec 2022 22:17:47 +0000
-Message-ID: <205051.patch.abbfe517bd5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] tailscale: 1.32.3 -> 1.34.0
+Date: Wed, 07 Dec 2022 22:17:48 +0000
+Message-ID: <205051.patch.3d315c8d6b5b@nixpkgs.nixlore.dev>
 In-Reply-To: <205051@nixpkgs.nixlore.dev>
 References: <205051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/abbfe517bd5c0c15ee5957dd3dbc11d0803d1226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/3d315c8d6b5bbe30a6f36e916c03c72e09d8cce1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Xe Iaso <me@xeiaso.net>
 ---
- pkgs/tools/networking/httplz/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/servers/tailscale/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/httplz/default.nix b/pkgs/tools/networking/httplz/default.nix
-index f02623329c3e..d32792149974 100644
---- a/pkgs/tools/networking/httplz/default.nix
-+++ b/pkgs/tools/networking/httplz/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , rustPlatform
- , fetchCrate
-+, fetchpatch
- , installShellFiles
- , makeWrapper
- , pkg-config
-@@ -21,6 +22,15 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-+nCqMTLrBYNQvoKo1PzkyzRCkKdlE88+NYoJcIlAJts=";
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 3cd302c6bf75..6b2710b7ba28 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -2,15 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.32.3";
++  version = "1.34.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    sha256 = "sha256-mM9+qumB7pbP1LIN3ZJRNYHywwASKL4jmsmz5jQGRtg=";
++    sha256 = "sha256-ngcFoEDec/6I9gWpJ767ju2OvZfS4RhlSbK//xXIFxs=";
    };
+-  vendorSha256 = "sha256-VW6FvbgLcokVGunTCHUXKuH5+O6T55hGIP2g5kFfBsE=";
++  vendorSha256 = "sha256-nSllDi6G4QAGyuoGduDhI0vaVuN2//eg+gXRSZ3ERiQ=";
  
-+  patches = [
-+    # https://github.com/thecoshman/http/pull/151
-+    (fetchpatch {
-+      name = "fix-rust-1.65-compile.patch";
-+      url = "https://github.com/thecoshman/http/commit/6e4c8e97cce09d0d18d4936f90aa643659d813fc.patch";
-+      hash = "sha256-mXclXfp2Nzq6Pr9VFmxiOzECGZEQRNOAcXoKhiOyuFs=";
-+    })
-+  ];
-+
-   cargoSha256 = "sha256-odiVIfNJPpagoASnYvdOosHXa37gbQM8Zmvtnao0pAs=";
+   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
  
-   nativeBuildInputs = [
