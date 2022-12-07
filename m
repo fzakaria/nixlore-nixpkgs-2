@@ -1,54 +1,42 @@
-From: "Mathieu Post" <mathieupost@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] go-mockery: 2.14.1 -> 2.15.0
-Date: Wed, 07 Dec 2022 14:26:52 +0000
-Message-ID: <204998.patch.baefb0bfd850@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] nushell: 0.72.0 -> 0.72.1
+Date: Wed, 07 Dec 2022 14:26:53 +0000
+Message-ID: <204998.patch.399214a1386a@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/baefb0bfd8503f3e89016a9c3ca76036a1a20883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/399214a1386a3d7fff137e0aafcac52f2a8822c6
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/go-mockery/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix               | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/shells/nushell/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/go-mockery/default.nix b/pkgs/development/tools/go-mockery/default.nix
-index a1b406ff8666..3b7911c20fe3 100644
---- a/pkgs/development/tools/go-mockery/default.nix
-+++ b/pkgs/development/tools/go-mockery/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index 432cbfe9ac9f..8c33839a83cf 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -24,16 +24,16 @@
  
- buildGoModule rec {
-   pname = "go-mockery";
--  version = "2.14.1";
-+  version = "2.15.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell";
+-  version = "0.72.0";
++  version = "0.72.1";
  
    src = fetchFromGitHub {
-     owner = "vektra";
-     repo = "mockery";
-     rev = "v${version}";
--    sha256 = "sha256-FgDjuiBFzOaT8GlJYI7xNfxC9uhyZtBAIBFXZgW0BDU=";
-+    sha256 = "sha256-RowVdrpUQdoxgJCrg9rzaF/7ZA09SKzjsVrzQb5wzR8=";
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-CWFG3ltSWwUPz+cVXUL0RaDxmm1A3Ie0BUBFFZfR9Mc=";
++    sha256 = "sha256-OVJr+usN+47yBHFAy94rIVlU2F+Klo6xdrV2MwUoKUE=";
    };
  
-   preCheck = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 54de60646995..c17634e7b69c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25698,9 +25698,7 @@ with pkgs;
+-  cargoSha256 = "sha256-VgE14440BumaL/wZz1ONjIK1nsJWaPlvy7M0R+ojb9A=";
++  cargoSha256 = "sha256-v6mPr+gOT64rKYuog+hS7/AqUZDailoOBXX3Sfeo+sk=";
  
-   go-migrate = callPackage ../development/tools/go-migrate { };
- 
--  go-mockery = callPackage ../development/tools/go-mockery {
--    buildGoModule = buildGo118Module; # tests fail with 1.19
--  };
-+  go-mockery = callPackage ../development/tools/go-mockery { };
- 
-   gomacro = callPackage ../development/tools/gomacro { };
- 
+   # enable pkg-config feature of zstd
+   cargoPatches = [ ./zstd-pkg-config.patch ];
