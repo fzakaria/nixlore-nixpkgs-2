@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] lefthook: 1.2.3 -> 1.2.4
-Date: Wed, 07 Dec 2022 14:26:25 +0000
-Message-ID: <204998.patch.b135e0ef732d@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] lndhub-go: 0.10.0 -> 0.11.0
+Date: Wed, 07 Dec 2022 14:26:26 +0000
+Message-ID: <204998.patch.073dfc7bbe8c@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/b135e0ef732d572894cb59c2022d394368ba9895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/073dfc7bbe8c1294a65d685f250bbe65303cde3d
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/lefthook/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/lndhub-go/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/lefthook/default.nix b/pkgs/applications/version-management/git-and-tools/lefthook/default.nix
-index e73d4de6dc41..38d6d740c83c 100644
---- a/pkgs/applications/version-management/git-and-tools/lefthook/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/lefthook/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/blockchains/lndhub-go/default.nix b/pkgs/applications/blockchains/lndhub-go/default.nix
+index a563703c6bcb..74f0d4f9f7bf 100644
+--- a/pkgs/applications/blockchains/lndhub-go/default.nix
++++ b/pkgs/applications/blockchains/lndhub-go/default.nix
+@@ -7,16 +7,16 @@
  
  buildGoModule rec {
-   pname = "lefthook";
--  version = "1.2.3";
-+  version = "1.2.4";
+   pname = "lndhub-go";
+-  version = "0.10.0";
++  version = "0.11.0";
  
    src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "evilmartians";
-     repo = "lefthook";
--    sha256 = "sha256-tns/JUOYlgG+oiFACnXlCwHBF4enctV4GPlpEZCM/nM=";
-+    sha256 = "sha256-Z6j/Y8b9lq2nYS5Ki8iJoDsG3l5M6RylfDqQL7WrwNg=";
+     owner = "getAlby";
+     repo = "lndhub.go";
+     rev = "${version}";
+-    sha256 = "sha256-f/CkmO0KHupmi4XZDWRbvesLnYIxT6DlThgX3S/kdJ8=";
++    sha256 = "sha256-UGrIj/0ysU4i6PQVkuIeyGdKNCMa9LxikaIPhSKGvaQ=";
    };
  
-   vendorSha256 = "sha256-sBcgt2YsV9RQhSjPN6N54tRk7nNvcOVhPEsEP+0Dtco=";
+-  vendorSha256 = "sha256-SWQudULFRMrKmxY6ZgH0NL8d6UPxowQnovhRx+209D4=";
++  vendorSha256 = "sha256-AiRbUSgMoU8nTzis/7H9HRW2/xZxXFf39JipRbukeiA=";
+ 
+   doCheck = false; # tests require networking
+ 
