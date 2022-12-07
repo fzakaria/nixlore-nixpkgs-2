@@ -1,33 +1,33 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] openjdk15: remove since it is EOL
-Date: Wed, 07 Dec 2022 15:56:33 +0000
-Message-ID: <205012.patch.fe0dbfe1115c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] openjdk16: remove since it is EOL
+Date: Wed, 07 Dec 2022 15:56:34 +0000
+Message-ID: <205012.patch.9a6605bbbd1f@nixpkgs.nixlore.dev>
 In-Reply-To: <205012@nixpkgs.nixlore.dev>
 References: <205012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205012/commits/fe0dbfe1115c3d2ea6bd5ab78b494a906d62d658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205012/commits/9a6605bbbd1f9a393b472b89578ca4a0f381d351
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/15.nix | 160 ----------------------
- pkgs/top-level/java-packages.nix          |   5 +-
- 2 files changed, 1 insertion(+), 164 deletions(-)
- delete mode 100644 pkgs/development/compilers/openjdk/15.nix
+ pkgs/development/compilers/openjdk/16.nix | 167 ----------------------
+ pkgs/top-level/java-packages.nix          |   8 +-
+ 2 files changed, 1 insertion(+), 174 deletions(-)
+ delete mode 100644 pkgs/development/compilers/openjdk/16.nix
 
-diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
+diff --git a/pkgs/development/compilers/openjdk/16.nix b/pkgs/development/compilers/openjdk/16.nix
 deleted file mode 100644
-index 6ea1d0b1dd31..000000000000
---- a/pkgs/development/compilers/openjdk/15.nix
+index 0e1911bb1a70..000000000000
+--- a/pkgs/development/compilers/openjdk/16.nix
 +++ /dev/null
-@@ -1,160 +0,0 @@
--{ stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
--, zip, perl, cups, freetype, harfbuzz, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
--, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
--, libXcursor, libXrandr, fontconfig, openjdk15-bootstrap
+@@ -1,167 +0,0 @@
+-{ stdenv, lib, fetchurl, fetchFromGitHub, bash, pkg-config, autoconf, cpio
+-, file, which, unzip, zip, perl, cups, freetype, harfbuzz, alsa-lib, libjpeg, giflib
+-, libpng, zlib, lcms2, libX11, libICE, libXrender, libXext, libXt, libXtst
+-, libXi, libXinerama, libXcursor, libXrandr, fontconfig, openjdk16-bootstrap
 -, setJavaClassPath
 -, headless ? false
 -, enableJavaFX ? openjfx.meta.available, openjfx
@@ -35,24 +35,28 @@ index 6ea1d0b1dd31..000000000000
 -}:
 -
 -let
--  major = "15";
--  update = ".0.1";
--  build = "-ga";
+-  version = {
+-    feature = "16";
+-    interim = "0";
+-    build = "36";
+-  };
 -
--  openjdk = stdenv.mkDerivation rec {
+-  openjdk = stdenv.mkDerivation {
 -    pname = "openjdk" + lib.optionalString headless "-headless";
--    version = "${major}${update}${build}";
+-    version = "${version.feature}+${version.build}";
 -
--    src = fetchurl {
--      url = "https://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
--      sha256 = "1h8n5figc9q0k9p8b0qggyhvqagvxanfih1lj5j492c74cd1mx1l";
+-    src = fetchFromGitHub {
+-      owner = "openjdk";
+-      repo = "jdk${version.feature}u";
+-      rev = "jdk-${version.feature}+${version.build}";
+-      sha256 = "165nr15dqfcxzsl5z95g4iklln4rlfkgdigdma576mx8813ldi44";
 -    };
 -
--    nativeBuildInputs = [ pkg-config autoconf unzip zip file which ];
+-    nativeBuildInputs = [ pkg-config autoconf unzip ];
 -    buildInputs = [
--      cpio perl zlib cups freetype harfbuzz alsa-lib libjpeg giflib
+-      cpio file which zip perl zlib cups freetype harfbuzz alsa-lib libjpeg giflib
 -      libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
--      libXi libXinerama libXcursor libXrandr fontconfig openjdk15-bootstrap
+-      libXi libXinerama libXcursor libXrandr fontconfig openjdk16-bootstrap
 -    ] ++ lib.optionals (!headless && enableGnome2) [
 -      gtk3 gnome_vfs GConf glib
 -    ];
@@ -70,6 +74,7 @@ index 6ea1d0b1dd31..000000000000
 -        url = "https://src.fedoraproject.org/rpms/java-openjdk/raw/06c001c7d87f2e9fe4fedeef2d993bcd5d7afa2a/f/rh1673833-remove_removal_of_wformat_during_test_compilation.patch";
 -        sha256 = "082lmc30x64x583vqq00c8y0wqih3y4r0mp1c4bqq36l22qv6b6r";
 -      })
+-      ./fix-glibc-2.34.patch
 -    ] ++ lib.optionals (!headless && enableGnome2) [
 -      ./swing-use-gtk-jdk13.patch
 -    ];
@@ -80,7 +85,9 @@ index 6ea1d0b1dd31..000000000000
 -    '';
 -
 -    configureFlags = [
--      "--with-boot-jdk=${openjdk15-bootstrap.home}"
+-      "--with-boot-jdk=${openjdk16-bootstrap.home}"
+-      "--with-version-build=${version.build}"
+-      "--with-version-opt=nixos"
 -      "--with-version-pre="
 -      "--enable-unlimited-crypto"
 -      "--with-native-debug-symbols=internal"
@@ -173,9 +180,9 @@ index 6ea1d0b1dd31..000000000000
 -      done
 -    '';
 -
--    disallowedReferences = [ openjdk15-bootstrap ];
+-    disallowedReferences = [ openjdk16-bootstrap ];
 -
--    meta = import ./meta.nix lib version;
+-    meta = import ./meta.nix lib version.feature;
 -
 -    passthru = {
 -      architecture = "";
@@ -185,18 +192,21 @@ index 6ea1d0b1dd31..000000000000
 -  };
 -in openjdk
 diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
-index d0466ca5ce6e..98c5c840fa70 100644
+index 98c5c840fa70..fd58fa7a9dc1 100644
 --- a/pkgs/top-level/java-packages.nix
 +++ b/pkgs/top-level/java-packages.nix
-@@ -160,10 +160,7 @@ in {
+@@ -162,13 +162,7 @@ in {
  
-     openjdk14 = throw "openjdk14 was removed since it is EOL"; # added 2022-12-07
+     openjdk15 = throw "openjdk15 was removed since it is EOL"; # added 2022-12-07
  
--    openjdk15 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/15.nix {
--      inherit openjdk15-bootstrap;
--      openjfx = openjfx15;
--    };
-+    openjdk15 = throw "openjdk15 was removed since it is EOL"; # added 2022-12-07
+-    openjdk16 = mkOpenjdk
+-      ../development/compilers/openjdk/16.nix
+-      ../development/compilers/openjdk/darwin/16.nix
+-      {
+-        inherit openjdk16-bootstrap;
+-        openjfx = openjfx15;
+-      };
++    openjdk16 = throw "openjdk16 was removed since it is EOL"; # added 2022-12-07
  
-     openjdk16 = mkOpenjdk
-       ../development/compilers/openjdk/16.nix
+     openjdk17 = mkOpenjdk
+       ../development/compilers/openjdk/17.nix
