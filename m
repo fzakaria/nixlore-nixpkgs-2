@@ -1,34 +1,55 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ghostscript_headless: init
-Date: Wed, 07 Dec 2022 11:32:10 +0000
-Message-ID: <204977.patch.e1b4c1f7bdf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] texlive: Use ghostscriptX -> ghostscript_headless
+Date: Wed, 07 Dec 2022 11:32:11 +0000
+Message-ID: <204977.patch.d896fa5370e4@nixpkgs.nixlore.dev>
 In-Reply-To: <204977@nixpkgs.nixlore.dev>
 References: <204977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204977/commits/e1b4c1f7bdf9a568c034839998a2dd37671ded5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204977/commits/d896fa5370e423b5d7dd5b51ffb12620c5da813e
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+The code and typical use case suggest that ghostscript is not used
+graphically. Removing this dependency reduces the build closure of
+many tools that use texlive for documentation.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 734cb670af49..e9b4d188a1da 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36639,6 +36639,11 @@ with pkgs;
-     x11Support = true;
+If this needs to be reverted, please state the graphical use case
+in a comment, so we don't make this mistake again.
+---
+ pkgs/tools/typesetting/tex/texlive/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index e58bdde501a6..180897e0bce2 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -3,7 +3,7 @@
+   - current html: https://nixos.org/nixpkgs/manual/#sec-language-texlive
+ */
+ { stdenv, lib, fetchurl, runCommand, writeText, buildEnv
+-, callPackage, ghostscriptX, harfbuzz
++, callPackage, ghostscript_headless, harfbuzz
+ , makeWrapper, python3, ruby, perl, gnused, gnugrep, coreutils
+ , libfaketime
+ , useFixedHashes ? true
+@@ -12,7 +12,7 @@
+ let
+   # various binaries (compiled)
+   bin = callPackage ./bin.nix {
+-    ghostscript = ghostscriptX;
++    ghostscript = ghostscript_headless;
+     harfbuzz = harfbuzz.override {
+       withIcu = true; withGraphite2 = true;
+     };
+@@ -25,7 +25,7 @@ let
+   combine = import ./combine.nix {
+     inherit bin combinePkgs buildEnv lib makeWrapper writeText
+       stdenv python3 ruby perl gnused gnugrep coreutils libfaketime;
+-    ghostscript = ghostscriptX; # could be without X, probably, but we use X above
++    ghostscript = ghostscript_headless;
    };
  
-+  ghostscript_headless = ghostscript.override {
-+    cupsSupport = false;
-+    x11Support = false;
-+  };
-+
-   glava = callPackage ../applications/misc/glava {};
- 
-   gnuk = callPackage ../misc/gnuk {
+   # the set of TeX Live packages, collections, and schemes; using upstream naming
