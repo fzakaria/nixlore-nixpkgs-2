@@ -1,52 +1,15 @@
-From: "Timo Gebauer" <t-gebauer@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] bumblebee: fix build with GCC 10
-Date: Wed, 07 Dec 2022 14:25:57 +0000
-Message-ID: <204998.patch.eba17ee3be8d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_025/100]_Merge_pull_request_#204705_from_SuperSandro2000?= =?utf-8?q?/python310Packages.pyt=E2=80=A6?=
+Date: Wed, 07 Dec 2022 14:25:58 +0000
+Message-ID: <204998.patch.02e3ffb2b016@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/eba17ee3be8d487dead9e3014d55811463b0db9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/02e3ffb2b016aec2e872c159b137f0cb65f442fd
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch from bumblebee develop branch:
-https://github.com/Bumblebee-Project/Bumblebee/pull/1071
----
- pkgs/tools/X11/bumblebee/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/X11/bumblebee/default.nix b/pkgs/tools/X11/bumblebee/default.nix
-index 914972d91aa7..0415489bd765 100644
---- a/pkgs/tools/X11/bumblebee/default.nix
-+++ b/pkgs/tools/X11/bumblebee/default.nix
-@@ -52,6 +52,10 @@ let
-     url = "https://github.com/Bumblebee-Project/Bumblebee/commit/deceb14cdf2c90ff64ebd1010a674305464587da.patch";
-     sha256 = "00c05i5lxz7vdbv445ncxac490vbl5g9w3vy3gd71qw1f0si8vwh";
-   };
-+  gcc10Patch = fetchpatch {
-+    url = "https://github.com/Bumblebee-Project/Bumblebee/commit/f94a118a88cd76e2dbea33d735bd53cf54b486a1.patch";
-+    hash = "sha256-3b5tLoMrGYSdg9Hz5bh0c44VIrbSZrY56JpWEyU/Pik=";
-+  };
- 
- in stdenv.mkDerivation rec {
-   pname = "bumblebee";
-@@ -67,6 +71,7 @@ in stdenv.mkDerivation rec {
- 
-     modprobePatch
-     libkmodPatch
-+    gcc10Patch
-   ];
- 
-   # By default we don't want to use a display device
-@@ -137,8 +142,5 @@ in stdenv.mkDerivation rec {
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ abbradar ];
-     platforms = platforms.linux;
--    # linking fails with multiple error of type:
--    # multiple definition of `bb_pm_method_string'; src/module.o:(.bss+0x0): first defined here
--    broken = true; # Added 03-08-2022
-   };
- }
+[nixlore: commit 02e3ffb2b016aec2e872c159b137f0cb65f442fd is a merge and has no patch of its own.]
