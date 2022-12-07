@@ -1,57 +1,50 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick6: 6.9.12-26 -> 6.9.12-68
-Date: Wed, 07 Dec 2022 21:34:44 +0000
-Message-ID: <205045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick6: 6.9.12-26 -> 6.9.12-68
+Date: Wed, 07 Dec 2022 21:34:45 +0000
+Message-ID: <205045.patch.a1f5263a86bc@nixpkgs.nixlore.dev>
+In-Reply-To: <205045@nixpkgs.nixlore.dev>
+References: <205045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205045/commits/a1f5263a86bc057901208398ae08252c5c974f78
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Fixes CVE-2022-1114, CVE-2022-1115, CVE-2022-3213, CVE-2022-32545, CVE-2022-32546 and CVE-2022-32547.
 
 https://github.com/ImageMagick/Website6/blob/91af8aa460a43f8a3bb2be22922a8c35efbe8388/ChangeLog.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built:
-
-- cataract
-- cataract-unstable
-- hackneyed
-- imagemagick6
-- imagemagick6Big
-- imagemagick6_light
-- pfstools
-- rss-glx
-- xastir
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205045
-base-commit: 375144242dadf2227c32d772a9f3c21f865e73dc
+ pkgs/applications/graphics/ImageMagick/6.x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
+index d0b76706dc92..e09de1b25023 100644
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
++++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
+@@ -35,13 +35,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "6.9.12-26";
++  version = "6.9.12-68";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick6";
+     rev = version;
+-    sha256 = "sha256-oNorY/93jk1v5BS1T3wqctXuzV4o8JlyZtHnsNYmO4U=";
++    sha256 = "sha256-slQcA0cblxtG/1DiJx5swUh7Kfwgz5HG70eqJFLaQJI=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional libXtSupport libXt
+     ++ lib.optional libwebpSupport libwebp;
+ 
+-  doCheck = false; # fails 6 out of 76 tests
++  doCheck = false; # fails 2 out of 76 tests
+ 
+   postInstall = ''
+     (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
