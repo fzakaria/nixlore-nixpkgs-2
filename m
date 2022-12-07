@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: duplicity: Setting B2 credentials in `targetUrl` property without logging them to systemd
-Date: Mon, 31 Oct 2022 13:10:43 +0000
-Message-ID: <127844.c1297066702@nixpkgs.nixlore.dev>
-In-Reply-To: <127844@nixpkgs.nixlore.dev>
-References: <127844@nixpkgs.nixlore.dev>
+Subject: Re: emacsMacport: build fails on aarch64-darwin
+Date: Wed, 07 Dec 2022 14:25:53 +0000
+Message-ID: <127902.c1341044752@nixpkgs.nixlore.dev>
+In-Reply-To: <127902@nixpkgs.nixlore.dev>
+References: <127902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127844#issuecomment-1297066702
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127902#issuecomment-1341044752
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you consider the rest of the URL secret, the limitation is then in duplicity, and I think the current module is not limiting. I'm inclined to close this issue, unless you disagree.
+Anyone made any progress on this?
