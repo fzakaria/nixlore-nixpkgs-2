@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] open-vm-tools: 12.1.0 -> 12.1.5
-Date: Wed, 07 Dec 2022 08:39:59 +0000
-Message-ID: <204955.patch.323a96b0de30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] open-vm-tools: add changelog to meta
+Date: Wed, 07 Dec 2022 08:40:00 +0000
+Message-ID: <204955.patch.04348a3103fc@nixpkgs.nixlore.dev>
 In-Reply-To: <204955@nixpkgs.nixlore.dev>
 References: <204955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204955/commits/323a96b0de30bf0f627ab30468dd4c46e1735b61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204955/commits/04348a3103fc2ea4757e97919fb302979cf6655d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f10b493aa59baba06e05013e5a0cbdb7d0d9cdc1)
+(cherry picked from commit e28c015ba2f16c5d3062ddb98de27e52866cffc4)
 ---
- pkgs/applications/virtualization/open-vm-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/open-vm-tools/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-index 66c6086aed03..fa8c3a6bca3d 100644
+index fa8c3a6bca3d..b060c6290493 100644
 --- a/pkgs/applications/virtualization/open-vm-tools/default.nix
 +++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
-@@ -41,13 +41,13 @@
+@@ -137,6 +137,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "open-vm-tools";
--  version = "12.1.0";
-+  version = "12.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "vmware";
-     repo = "open-vm-tools";
-     rev = "stable-${version}";
--    hash = "sha256-PgrLu0Bm9Vom5WNl43312QFWKojdXDAGn3Nvj4hzPrQ=";
-+    hash = "sha256-CffJg29qM9ex1RAq5t2dE/GX8ud9TylQbYiwBkh8nxE=";
-   };
- 
-   sourceRoot = "${src.name}/open-vm-tools";
+   meta = with lib; {
+     homepage = "https://github.com/vmware/open-vm-tools";
++    changelog = "https://github.com/vmware/open-vm-tools/releases/tag/stable-${version}";
+     description = "Set of tools for VMWare guests to improve host-guest interaction";
+     longDescription = ''
+       A set of services and modules that enable several features in VMware products for
