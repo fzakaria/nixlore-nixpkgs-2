@@ -1,41 +1,85 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "wackbyte" <wackbyte@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lutris: 0.5.11 -> 0.5.12
-Date: Wed, 07 Dec 2022 00:19:00 +0000
-Message-ID: <204888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lutris: 0.5.11 -> 0.5.12
+Date: Wed, 07 Dec 2022 00:19:01 +0000
+Message-ID: <204888.patch.0fe2967175d0@nixpkgs.nixlore.dev>
+In-Reply-To: <204888@nixpkgs.nixlore.dev>
+References: <204888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204888/commits/0fe2967175d0060b8f2fce8eda7c58d566e64fb2
 X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog](https://github.com/lutris/lutris/releases/tag/v0.5.12)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204888
-base-commit: 35be6085dc6a0032f21f8ba7dad41de1e7aa516e
+ pkgs/applications/misc/lutris/default.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+index f60c478c6824..f8836f2802c3 100644
+--- a/pkgs/applications/misc/lutris/default.nix
++++ b/pkgs/applications/misc/lutris/default.nix
+@@ -22,16 +22,16 @@
+ , flake8
+ 
+   # python dependencies
++, certifi
+ , dbus-python
+ , distro
+ , evdev
+ , lxml
+ , pillow
+ , pygobject3
++, pypresence
+ , pyyaml
+ , requests
+-, keyring
+-, python-magic
+ 
+   # commands that lutris needs
+ , xrandr
+@@ -84,13 +84,13 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "lutris-original";
+-  version = "0.5.11";
++  version = "0.5.12";
+ 
+   src = fetchFromGitHub {
+     owner = "lutris";
+     repo = "lutris";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-D2qMKYmi5TC8jEAECcz2V0rUrmp5kjXJ5qyW6C4re3w=";
++    sha256 = "sha256-rsiXm7L/M85ot6NrTyy//lMRFlLPJYve9y6Erg9Ugxg=";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook ];
+@@ -104,20 +104,20 @@ buildPythonApplication rec {
+     libnotify
+     pango
+     webkitgtk
+-    python-magic
+   ] ++ gstDeps;
+ 
++  # See `install_requires` in https://github.com/lutris/lutris/blob/master/setup.py
+   propagatedBuildInputs = [
+-    evdev
++    certifi
++    dbus-python
+     distro
++    evdev
+     lxml
+-    pyyaml
++    pillow
+     pygobject3
++    pypresence
++    pyyaml
+     requests
+-    pillow
+-    dbus-python
+-    keyring
+-    python-magic
+   ];
+ 
+   postPatch = ''
