@@ -1,41 +1,71 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jove: 4.17.4.6 -> 4.17.4.7
-Date: Wed, 07 Dec 2022 00:37:00 +0000
-Message-ID: <204895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jove: 4.17.4.6 -> 4.17.4.7
+Date: Wed, 07 Dec 2022 00:37:01 +0000
+Message-ID: <204895.patch.16097d4a4151@nixpkgs.nixlore.dev>
+In-Reply-To: <204895@nixpkgs.nixlore.dev>
+References: <204895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204895/commits/16097d4a4151f9b8b468b060185c590f972e71e5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/204738
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204895
-base-commit: 94624fb168d05704c76aef1cc6d1fdd4ef1d7106
+ pkgs/applications/editors/jove/default.nix | 25 +++++++++++++---------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/editors/jove/default.nix b/pkgs/applications/editors/jove/default.nix
+index 2fd28714481c..01a428a9fd68 100644
+--- a/pkgs/applications/editors/jove/default.nix
++++ b/pkgs/applications/editors/jove/default.nix
+@@ -1,21 +1,24 @@
+-{ lib, stdenv, fetchFromGitHub
++{ lib
++, stdenv
++, fetchFromGitHub
+ , groff
+-, ncurses
+ , makeWrapper
+-} :
++, ncurses
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "jove";
+-  version = "4.17.4.6";
++  version = "4.17.4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "jonmacs";
+     repo = "jove";
+-    rev = version;
+-    sha256 = "sha256-UCjqF0i43TSvtG5uxb2SA/F9oGBeo/WdEVJlrSSHV8g=";
++    rev = finalAttrs.version;
++    sha256 = "sha256-a8amp8JAI25XIeL8MzvJEAvv6B0oIaQvUOQlAaS3PeI=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
++
+   buildInputs = [
+     groff
+     ncurses
+@@ -34,11 +37,13 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Jonathan's Own Version of Emacs";
+     homepage = "https://github.com/jonmacs/jove";
++    description = "Jonathan's Own Version of Emacs";
++    changelog = "https://github.com/jonmacs/jove/releases/tag/${finalAttrs.version}";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
+-    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/jove.x86_64-darwin
++    # never built on Hydra: https://hydra.nixos.org/job/nixpkgs/trunk/jove.x86_64-darwin
++    broken = stdenv.isDarwin;
+   };
+-}
++})
