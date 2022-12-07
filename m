@@ -1,42 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] teler: 1.2.2 -> 2.0.0-dev.2
-Date: Wed, 07 Dec 2022 22:18:28 +0000
-Message-ID: <205051.patch.560b0c5bcdff@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] terraform-ls: 0.30.0 -> 0.30.1
+Date: Wed, 07 Dec 2022 22:18:29 +0000
+Message-ID: <205051.patch.6d3c59f1dbb8@nixpkgs.nixlore.dev>
 In-Reply-To: <205051@nixpkgs.nixlore.dev>
 References: <205051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/560b0c5bcdff582b50a99b903b9f3ef06d6dd8f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205051/commits/6d3c59f1dbb8ceae3100f9ff02ba357fb3b382ae
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/teler/default.nix | 6 +++---
+ pkgs/development/tools/misc/terraform-ls/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/teler/default.nix b/pkgs/tools/security/teler/default.nix
-index ffcab3a41877..6ff1f450e2a0 100644
---- a/pkgs/tools/security/teler/default.nix
-+++ b/pkgs/tools/security/teler/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/tools/misc/terraform-ls/default.nix b/pkgs/development/tools/misc/terraform-ls/default.nix
+index 0148cbb7f97c..175f2b016e33 100644
+--- a/pkgs/development/tools/misc/terraform-ls/default.nix
++++ b/pkgs/development/tools/misc/terraform-ls/default.nix
+@@ -2,15 +2,15 @@
  
  buildGoModule rec {
-   pname = "teler";
--  version = "1.2.2";
-+  version = "2.0.0-dev.2";
+   pname = "terraform-ls";
+-  version = "0.30.0";
++  version = "0.30.1";
  
    src = fetchFromGitHub {
-     owner = "kitabisa";
-     repo = "teler";
+     owner = "hashicorp";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-i4106PtoCJt5CY9ahczZYe9GufBkaZS+9Peh0IY9r1M=";
-+    sha256 = "sha256-GlpQBmJ7HSKPFieM7E5NOnqGlUjQv9Ywe6XF5QIi+c4=";
+-    sha256 = "sha256-CyWOXyJ9c7gf+WznU1SLX7tEM1f95015w9ePVwZ7GJU=";
++    sha256 = "sha256-enPnj4/p83hQkVv821MGyGipgEmVo12IZzy/3y8UprQ=";
    };
+-  vendorSha256 = "sha256-UYFw9srf4FcF2XGIfsJQsRapEwcOHql59rKeKUnXPLo=";
++  vendorSha256 = "sha256-U3zslBDVz5nvhNgcn5L84hSUolf7XFCuh7zMZxyW/gQ=";
  
--  vendorSha256 = "sha256-TQjwPem+RMuoF5T02CL/CTvBS6W7Q786gTvYUFIvxjE=";
-+  vendorSha256 = "sha256-g2YBMyLDGQZKxDBcZ1mca16jxODnJzcmMfFivBn6SdE=";
+   ldflags = [ "-s" "-w" "-X main.version=v${version}" "-X main.prerelease=" ];
  
-   ldflags = [
-     "-s" "-w" "-X ktbs.dev/teler/common.Version=${version}"
