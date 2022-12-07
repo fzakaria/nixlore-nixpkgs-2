@@ -1,41 +1,33 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "wackbyte" <wackbyte@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] cargo-public-api: 0.24.0 -> 0.24.1
-Date: Wed, 07 Dec 2022 14:27:01 +0000
-Message-ID: <204998.patch.3a3900f6700a@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] vscode-extensions.eamodio.gitlens: 2022.11.2204 -> 2022.12.604
+Date: Wed, 07 Dec 2022 14:27:02 +0000
+Message-ID: <204998.patch.ff7b380d8ec0@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/3a3900f6700abb38f9c16b7fe5162c1fef94e9f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/ff7b380d8ec06798278e651a064edb063c7e8169
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-public-api/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
-index 4bc23ae141d0..d5627993e298 100644
---- a/pkgs/development/tools/rust/cargo-public-api/default.nix
-+++ b/pkgs/development/tools/rust/cargo-public-api/default.nix
-@@ -8,14 +8,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-public-api";
--  version = "0.24.0";
-+  version = "0.24.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-6PAOyZmaqsHHyzS9sI591tnAi3/kwRlQR4K4iZJmR5Q=";
-+    sha256 = "sha256-xXwJ6MXnSgqIQ5IuqfDm/TUXgkppKCPG3TB7veza/H8=";
-   };
- 
--  cargoSha256 = "sha256-wWSVpWmD1ZItXgH5q0u16oBQ+d4wKjg+pvt/ZlgiWBg=";
-+  cargoSha256 = "sha256-1sSvK8oZspIxDcMAl2MyAQzuijAxj1kpiZf1QwwyYDs=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 897c957fe4bb..6bb6db618ad0 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -891,8 +891,8 @@ let
+         mktplcRef = {
+           name = "gitlens";
+           publisher = "eamodio";
+-          version = "2022.11.2204";
+-          sha256 = "0npr9fymfjnrq7xvfj6fdc04lysz28qncf9r8syv0w9873f3695h";
++          version = "2022.12.604";
++          sha256 = "sha256-yfqGITviASp5ZDEJA+zyVz1LpPWV4FM/4fU4eq52Xng=";
+         };
+         meta = with lib; {
+           changelog = "https://marketplace.visualstudio.com/items/eamodio.gitlens/changelog";
