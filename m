@@ -1,126 +1,96 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "colin-arnott-xero" <colin-arnott-xero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.btrfsutil: build separately from btrfs-progs
-Date: Wed, 07 Dec 2022 00:08:58 +0000
-Message-ID: <204884.patch.e21aa200b5d9@nixpkgs.nixlore.dev>
-In-Reply-To: <204884@nixpkgs.nixlore.dev>
-References: <204884@nixpkgs.nixlore.dev>
+Subject: newman: does not provide binary
+Date: Wed, 07 Dec 2022 00:09:12 +0000
+Message-ID: <204885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204884/commits/e21aa200b5d988d0bf359579740904f4f108940a
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204885
+X-GitHub-Login: colin-arnott-xero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btrfs-progs was installing its Python bindings as an egg, which doesn't work
-with Nix. It turns out that there is no real benefit to building the Python
-bindings as part of the btrfs-progs package. Instead, we can just package them
-separately, and use nixpkgs' normal Python packaging support to install them as
-a wheel. This fixes the bindings and reduces closure sizes.
----
- .../python-modules/btrfsutil/default.nix      | 26 +++++++++++++++++++
- .../tools/filesystems/btrfs-progs/default.nix | 16 +++++-------
- pkgs/top-level/python-packages.nix            |  2 +-
- 3 files changed, 33 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/development/python-modules/btrfsutil/default.nix
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```console
+[user@localhost:~]$ nix run nixpkgs#newman -- --help
+error: unable to execute '/nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/bin/node_newman': No such file or directory
 
-diff --git a/pkgs/development/python-modules/btrfsutil/default.nix b/pkgs/development/python-modules/btrfsutil/default.nix
-new file mode 100644
-index 000000000000..d529ec09c705
---- /dev/null
-+++ b/pkgs/development/python-modules/btrfsutil/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, btrfs-progs
-+}:
-+buildPythonPackage {
-+  pname = "btrfsutil";
-+  inherit (btrfs-progs) version src;
-+  format = "setuptools";
-+
-+  buildInputs = [ btrfs-progs ];
-+
-+  preConfigure = ''
-+    cd libbtrfsutil/python
-+  '';
-+
-+  # No tests
-+  doCheck = false;
-+  pythonImportsCheck = [ "btrfsutil" ];
-+
-+  meta = with lib; {
-+    description = "Library for managing Btrfs filesystems";
-+    homepage = "https://btrfs.wiki.kernel.org/";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ raskin lopsided98 ];
-+  };
-+}
-diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
-index ee1bea9c29ef..e01ee2a8cf47 100644
---- a/pkgs/tools/filesystems/btrfs-progs/default.nix
-+++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
-@@ -1,11 +1,10 @@
- { lib, stdenv, fetchurl
--, pkg-config, python3, sphinx
-+, pkg-config, sphinx
- , zstd
- , acl, attr, e2fsprogs, libuuid, lzo, udev, zlib
- , runCommand, btrfs-progs
- , gitUpdater
- , udevSupport ? true
--, enablePython ? true
- }:
- 
- stdenv.mkDerivation rec {
-@@ -19,13 +18,11 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     pkg-config
--  ] ++ lib.optionals enablePython [
--    python3 python3.pkgs.setuptools
-   ] ++ [
-     sphinx
-   ];
- 
--  buildInputs = [ acl attr e2fsprogs libuuid lzo python3 udev zlib zstd ];
-+  buildInputs = [ acl attr e2fsprogs libuuid lzo udev zlib zstd ];
- 
-   # gcc bug with -O1 on ARM with gcc 4.8
-   # This should be fine on all platforms so apply universally
-@@ -35,18 +32,17 @@ stdenv.mkDerivation rec {
-     install -v -m 444 -D btrfs-completion $out/share/bash-completion/completions/btrfs
-   '';
- 
--  configureFlags = lib.optionals stdenv.hostPlatform.isMusl [
--    "--disable-backtrace"
--  ] ++ lib.optionals (!enablePython) [
-+  configureFlags = [
-+    # Built separately, see python3Packages.btrfsutil
-     "--disable-python"
-+  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
-+    "--disable-backtrace"
-   ] ++ lib.optionals (!udevSupport) [
-     "--disable-libudev"
-   ];
- 
-   makeFlags = [ "udevruledir=$(out)/lib/udev/rules.d" ];
- 
--  installFlags = lib.optionals enablePython [ "install_python" ];
--
-   enableParallelBuilding = true;
- 
-   passthru.tests = {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ae0f7f102ab..0c9581df4966 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1430,7 +1430,7 @@ self: super: with self; {
- 
-   btrfs = callPackage ../development/python-modules/btrfs { };
- 
--  btrfsutil = toPythonModule (pkgs.btrfs-progs.override { python3 = self.python; });
-+  btrfsutil = callPackage ../development/python-modules/btrfsutil { };
- 
-   btsocket = callPackage ../development/python-modules/btsocket { };
- 
+[user@localhost:~]$ nix shell nixpkgs#newman
+
+[user@localhost:~]$ ls /nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/bin
+ls: cannot access '/nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/bin': No such file or directory
+
+```
+### Expected behavior
+```console
+Usage: newman [options] [command]
+
+Options:
+  -v, --version               output the version number
+  -h, --help                  display help for command
+
+Commands:
+  run [options] <collection>  Initiate a Postman Collection run from a given
+                              URL or path
+
+To get available options for a command:
+  newman <command> -h
+```
+### Additional context
+poking around the output, it does look like we package up the node module, however `lib/node_modules/newman/bin/newman.js
+` cannot be invoked directly either
+```console
+[user@localhost:~]$ /nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/bin/newman.js
+node:internal/modules/cjs/loader:998
+  throw err;
+  ^
+
+Error: Cannot find module 'lru-cache'
+Require stack:
+- /nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/node_modules/semver/classes/range.js
+- /nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/node_modules/semver/classes/comparator.js
+- /nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/node_modules/semver/index.js
+- /nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/lib/node-version-check/index.js
+- /nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/bin/newman.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:995:15)
+    at Module._load (node:internal/modules/cjs/loader:841:27)
+    at Module.require (node:internal/modules/cjs/loader:1061:19)
+    at require (node:internal/modules/cjs/helpers:103:18)
+    at Object.<anonymous> (/nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/node_modules/semver/classes/range.js:187:13)
+    at Module._compile (node:internal/modules/cjs/loader:1159:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1213:10)
+    at Module.load (node:internal/modules/cjs/loader:1037:32)
+    at Module._load (node:internal/modules/cjs/loader:878:12)
+    at Module.require (node:internal/modules/cjs/loader:1061:19) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/node_modules/semver/classes/range.js',
+    '/nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/node_modules/semver/classes/comparator.js',
+    '/nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/node_modules/semver/index.js',
+    '/nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/lib/node-version-check/index.js',
+    '/nix/store/s638nslzfa1bq4qpki4ggb4s3p3z1kam-node_newman-5.2.2/lib/node_modules/newman/bin/newman.js'
+  ]
+}
+
+Node.js v18.12.1
+```
+### Notify maintainers
+@freezeboy
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.1.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(colin.arnott): `"darwin, home-manager"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/x070biyjfvlvkf7qpypmfspxzy9a3y3n-source`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/204885
