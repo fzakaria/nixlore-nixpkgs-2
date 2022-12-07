@@ -1,132 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins: bump
-Date: Wed, 07 Dec 2022 03:52:14 +0000
-Message-ID: <204853.c1340335633@nixpkgs.nixlore.dev>
+Date: Wed, 07 Dec 2022 03:52:33 +0000
+Message-ID: <204853.c1340335767@nixpkgs.nixlore.dev>
 In-Reply-To: <204853@nixpkgs.nixlore.dev>
 References: <204853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204853#issuecomment-1340335633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204853#issuecomment-1340335767
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 204853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages failed to build:
-
-- vimPlugins.YouCompleteMe
-- vimPlugins.editorconfig-vim
-- vimPlugins.flake8-vim
-- vimPlugins.python-mode
-- vimPlugins.tabnine-vim
-
-  106 packages built:
-
-- vimPlugins.LeaderF
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.ale
-- vimPlugins.aurora
-- vimPlugins.barbar-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.bufdelete-nvim
-- vimPlugins.calendar-vim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.chad
-- vimPlugins.cmp-conjure
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.cmp-vimwiki-tags
-- vimPlugins.coc-nvim
-- vimPlugins.codi-vim
-- vimPlugins.command-t
-- vimPlugins.completion-treesitter
-- vimPlugins.copilot-vim
-- vimPlugins.coq-artifacts
-- vimPlugins.coq-thirdparty
-- vimPlugins.coq_nvim
-- vimPlugins.diffview-nvim
-- vimPlugins.dracula-nvim
-- vimPlugins.dressing-nvim
-- vimPlugins.everforest
-- vimPlugins.feline-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.friendly-snippets
-- vimPlugins.fuzzy-nvim
-- vimPlugins.gentoo-syntax
-- vimPlugins.gruvbox-nvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.hotpot-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lsp-inlayhints-nvim
-- vimPlugins.lsp-overloads-nvim
-- vimPlugins.lsp_signature-nvim
-- vimPlugins.luasnip
-- vimPlugins.mini-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neoformat
-- vimPlugins.neogit
-- vimPlugins.neorg
-- vimPlugins.neotest
-- vimPlugins.nginx-vim
-- vimPlugins.nightfox-nvim
-- vimPlugins.noice-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-hlslens
-- vimPlugins.nvim-jdtls
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-scrollview
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.octo-nvim
-- vimPlugins.packer-nvim
-- vimPlugins.purescript-vim
-- vimPlugins.refactoring-nvim
-- vimPlugins.registers-nvim
-- vimPlugins.rose-pine
-- vimPlugins.ssr
-- vimPlugins.ssr-nvim
-- vimPlugins.tcomment_vim
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-dap-nvim
-- vimPlugins.telescope-file-browser-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.tokyonight-nvim
-- vimPlugins.treesj
-- vimPlugins.urlview-nvim
-- vimPlugins.vim-clap
-- vimPlugins.vim-codefmt
-- vimPlugins.vim-dadbod
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-lsp
-- vimPlugins.vim-matchup
-- vimPlugins.vim-obsession
-- vimPlugins.vim-sensible
-- vimPlugins.vim-tmux-navigator
-- vimPlugins.vim-xkbswitch
-- vimPlugins.vimtex
-- vimPlugins.vimwiki
-- vimPlugins.zk-nvim
+also nvim-treesitter grammars are not updated for some reason
