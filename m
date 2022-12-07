@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.gamble: 0.10 -> 0.11
-Date: Wed, 07 Dec 2022 09:58:28 +0000
-Message-ID: <204941.r1208117777@nixpkgs.nixlore.dev>
-In-Reply-To: <204941@nixpkgs.nixlore.dev>
-References: <204941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-random-order: 1.0.4 -> 1.1.0
+Date: Wed, 07 Dec 2022 09:58:39 +0000
+Message-ID: <204901.merged.1670407119@nixpkgs.nixlore.dev>
+In-Reply-To: <204901@nixpkgs.nixlore.dev>
+References: <204901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204941#pullrequestreview-1208117777
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204901
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 684507da63f5e8f62850cac6895e9cd766c6486d.
