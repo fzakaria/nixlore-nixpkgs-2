@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] doc: add hint about lib.fakeSha256 to go section
-Date: Wed, 07 Dec 2022 16:06:44 +0000
-Message-ID: <204132.rc1042400782@nixpkgs.nixlore.dev>
-In-Reply-To: <204132.patch.36a47d6b9ab3@nixpkgs.nixlore.dev>
-References: <204132@nixpkgs.nixlore.dev> <204132.patch.36a47d6b9ab3@nixpkgs.nixlore.dev>
+Date: Wed, 07 Dec 2022 16:51:06 +0000
+Message-ID: <204132.rc1042452108@nixpkgs.nixlore.dev>
+In-Reply-To: <204132.rc1042400782@nixpkgs.nixlore.dev>
+References: <204132@nixpkgs.nixlore.dev> <204132.rc1042400782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204132#discussion_r1042400782
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204132#discussion_r1042452108
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  To avoid updating this field when dependencies change, run `go mod vendor` in your source repo and set `vendorHash = null;`  
 > +  To obtain the actual hash, set `vendorHash = lib.fakeSha256;` and run the build ([more details here](https://nixos.org/manual/nixpkgs/stable/#sec-source-hashes)).
 
-This should be an anchor instead of a url.
-
-https://github.com/NixOS/nixpkgs/pull/205015
+You're absolutely right, I overlooked that. Could you make a follow-up PR to fix that?
