@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linkchecker: 10.2.0 -> 10.2.1
-Date: Wed, 07 Dec 2022 09:35:00 +0000
-Message-ID: <204762.c1340655887@nixpkgs.nixlore.dev>
-In-Reply-To: <204762@nixpkgs.nixlore.dev>
-References: <204762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.btrfsutil: build separately from btrfs-progs
+Date: Wed, 07 Dec 2022 09:35:07 +0000
+Message-ID: <204884.c1340656035@nixpkgs.nixlore.dev>
+In-Reply-To: <204884@nixpkgs.nixlore.dev>
+References: <204884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204762#issuecomment-1340655887
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204884#issuecomment-1340656035
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 204762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- linkchecker
-- styx
+Hmm, did aarch64 build run out of RAM, I wonder.
