@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-update: 11.1.0 -> 11.1.1
-Date: Wed, 07 Dec 2022 23:04:06 +0000
-Message-ID: <205040.merged.1670454246@nixpkgs.nixlore.dev>
-In-Reply-To: <205040@nixpkgs.nixlore.dev>
-References: <205040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: remove global with lib
+Date: Wed, 07 Dec 2022 23:08:04 +0000
+Message-ID: <204898.merged.1670454484@nixpkgs.nixlore.dev>
+In-Reply-To: <204898@nixpkgs.nixlore.dev>
+References: <204898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205040
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204898
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79f07fb3f9babe790aa25d9dcb90c5b456d9c8a1.
+Merged into master as 5108c96e98d38658e3f8668b5a96461df3c03382.
