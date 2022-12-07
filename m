@@ -1,44 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegraf: 1.24.3 -> 1.24.4
-Date: Wed, 07 Dec 2022 01:15:19 +0000
-Message-ID: <204899.patch.f1311ba90c35@nixpkgs.nixlore.dev>
-In-Reply-To: <204899@nixpkgs.nixlore.dev>
-References: <204899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release: build iso_minimal_new_kernel for stable
+Date: Wed, 07 Dec 2022 01:18:23 +0000
+Message-ID: <204773.c1340243021@nixpkgs.nixlore.dev>
+In-Reply-To: <204773@nixpkgs.nixlore.dev>
+References: <204773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204899/commits/f1311ba90c358ded9eef10f7fcca259666adb372
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204773#issuecomment-1340243021
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/telegraf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+See previous discussions (I'm aware of)
 
-diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
-index 464e04a29257..715e8da0b753 100644
---- a/pkgs/servers/monitoring/telegraf/default.nix
-+++ b/pkgs/servers/monitoring/telegraf/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "telegraf";
--  version = "1.24.3";
-+  version = "1.24.4";
- 
-   excludedPackages = "test";
- 
-@@ -12,10 +12,10 @@ buildGoModule rec {
-     owner = "influxdata";
-     repo = "telegraf";
-     rev = "v${version}";
--    sha256 = "sha256-3KQJRapgl36+QwWHjh+nri3FcFtXhre7l3XN8Oj9t+0=";
-+    sha256 = "sha256-GlbkCT85gbQehN2SgWY0WNSQ1FbpgZKBpqm6ImlWASk=";
-   };
- 
--  vendorSha256 = "sha256-0PQYnJKDR/CtZviy0FXvVja7fvcvY+BH8zQXiGdKqRg=";
-+  vendorSha256 = "sha256-sBCUs9m04bdkeAIRCJ2Esw68JJIsyVNcoZ3W1WrNKJ4=";
-   proxyVendor = true;
- 
-   ldflags = [
+ - https://github.com/NixOS/nixpkgs/pull/59863
+ - https://github.com/NixOS/nixpkgs/issues/189184
+ - https://github.com/NixOS/nixpkgs/issues/161296
+
+Tangentially related
+
+ - https://github.com/NixOS/nixos-homepage/issues/747#issuecomment-950378595
+
+
+Missing: discussions in chat rooms about how it was deemed undesirable to remove the `zfs` feature from the `new_kernel` iso. I have a solution I proposed here, but it seems it is either being unseen, ignored or undesirable.
+
+ - https://github.com/NixOS/nixpkgs/pull/59863#issuecomment-932789533
