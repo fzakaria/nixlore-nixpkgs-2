@@ -1,33 +1,33 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] openjdk13: remove since it is EOL
-Date: Wed, 07 Dec 2022 15:56:31 +0000
-Message-ID: <205012.patch.f05352d62397@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] openjdk14: remove since it is EOL
+Date: Wed, 07 Dec 2022 15:56:32 +0000
+Message-ID: <205012.patch.026790af93c4@nixpkgs.nixlore.dev>
 In-Reply-To: <205012@nixpkgs.nixlore.dev>
 References: <205012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205012/commits/f05352d623979b5ed8db214c59cd293a79a876c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205012/commits/026790af93c4d457f3740f5e6d90503d42cacbeb
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/13.nix | 164 ----------------------
+ pkgs/development/compilers/openjdk/14.nix | 160 ----------------------
  pkgs/top-level/java-packages.nix          |   5 +-
- 2 files changed, 1 insertion(+), 168 deletions(-)
- delete mode 100644 pkgs/development/compilers/openjdk/13.nix
+ 2 files changed, 1 insertion(+), 164 deletions(-)
+ delete mode 100644 pkgs/development/compilers/openjdk/14.nix
 
-diff --git a/pkgs/development/compilers/openjdk/13.nix b/pkgs/development/compilers/openjdk/13.nix
+diff --git a/pkgs/development/compilers/openjdk/14.nix b/pkgs/development/compilers/openjdk/14.nix
 deleted file mode 100644
-index 5b7e87b0ef3a..000000000000
---- a/pkgs/development/compilers/openjdk/13.nix
+index 1381b0995a76..000000000000
+--- a/pkgs/development/compilers/openjdk/14.nix
 +++ /dev/null
-@@ -1,164 +0,0 @@
+@@ -1,160 +0,0 @@
 -{ stdenv, lib, fetchurl, bash, pkg-config, autoconf, cpio, file, which, unzip
 -, zip, perl, cups, freetype, harfbuzz, alsa-lib, libjpeg, giflib, libpng, zlib, lcms2
 -, libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama
--, libXcursor, libXrandr, fontconfig, openjdk13-bootstrap, fetchpatch
+-, libXcursor, libXrandr, fontconfig, openjdk14-bootstrap
 -, setJavaClassPath
 -, headless ? false
 -, enableJavaFX ? openjfx.meta.available, openjfx
@@ -35,7 +35,7 @@ index 5b7e87b0ef3a..000000000000
 -}:
 -
 -let
--  major = "13";
+-  major = "14";
 -  update = ".0.2";
 -  build = "-ga";
 -
@@ -44,15 +44,15 @@ index 5b7e87b0ef3a..000000000000
 -    version = "${major}${update}${build}";
 -
 -    src = fetchurl {
--      url = "http://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
--      sha256 = "1871ziss7ny19rw8f7bay5vznmhpqbfi4ihn3yygs06wyxhm0zmv";
+-      url = "https://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
+-      sha256 = "1s1pc6ihzf0awp4hbaqfxmbica0hnrg8nr7s0yd2hfn7nan8xmf3";
 -    };
 -
 -    nativeBuildInputs = [ pkg-config autoconf unzip ];
 -    buildInputs = [
 -      cpio file which zip perl zlib cups freetype harfbuzz alsa-lib libjpeg giflib
 -      libpng zlib lcms2 libX11 libICE libXrender libXext libXtst libXt libXtst
--      libXi libXinerama libXcursor libXrandr fontconfig openjdk13-bootstrap
+-      libXi libXinerama libXcursor libXrandr fontconfig openjdk14-bootstrap
 -    ] ++ lib.optionals (!headless && enableGnome2) [
 -      gtk3 gnome_vfs GConf glib
 -    ];
@@ -70,11 +70,6 @@ index 5b7e87b0ef3a..000000000000
 -        url = "https://src.fedoraproject.org/rpms/java-openjdk/raw/06c001c7d87f2e9fe4fedeef2d993bcd5d7afa2a/f/rh1673833-remove_removal_of_wformat_during_test_compilation.patch";
 -        sha256 = "082lmc30x64x583vqq00c8y0wqih3y4r0mp1c4bqq36l22qv6b6r";
 -      })
--      # Fix gnumake 4.3 incompatibility
--      (fetchpatch {
--        url = "https://github.com/openjdk/panama-foreign/commit/af5c725b8109ce83fc04ef0f8bf6aaf0b50c0441.patch";
--        sha256 = "0ja84kih5wkjn58pml53s59qnavb1z92dc88cbgw7vcyqwc1gs0h";
--      })
 -    ] ++ lib.optionals (!headless && enableGnome2) [
 -      ./swing-use-gtk-jdk13.patch
 -    ];
@@ -85,7 +80,7 @@ index 5b7e87b0ef3a..000000000000
 -    '';
 -
 -    configureFlags = [
--      "--with-boot-jdk=${openjdk13-bootstrap.home}"
+-      "--with-boot-jdk=${openjdk14-bootstrap.home}"
 -      "--with-version-pre="
 -      "--enable-unlimited-crypto"
 -      "--with-native-debug-symbols=internal"
@@ -131,6 +126,7 @@ index 5b7e87b0ef3a..000000000000
 -      mkdir -p $out/share
 -      ln -s $out/lib/openjdk/include $out/include
 -      ln -s $out/lib/openjdk/man $out/share/man
+-      ln -s $out/lib/openjdk/lib/src.zip $out/lib/src.zip
 -
 -      # jni.h expects jni_md.h to be in the header search path.
 -      ln -s $out/include/linux/*_md.h $out/include/
@@ -177,7 +173,7 @@ index 5b7e87b0ef3a..000000000000
 -      done
 -    '';
 -
--    disallowedReferences = [ openjdk13-bootstrap ];
+-    disallowedReferences = [ openjdk14-bootstrap ];
 -
 -    meta = import ./meta.nix lib version;
 -
@@ -189,18 +185,18 @@ index 5b7e87b0ef3a..000000000000
 -  };
 -in openjdk
 diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
-index 6e7754359293..a04d4acc1d1a 100644
+index a04d4acc1d1a..d0466ca5ce6e 100644
 --- a/pkgs/top-level/java-packages.nix
 +++ b/pkgs/top-level/java-packages.nix
-@@ -156,10 +156,7 @@ in {
+@@ -158,10 +158,7 @@ in {
  
-     openjdk12 = throw "openjdk12 was removed since it is EOL"; # added 2022-12-07
+     openjdk13 = throw "openjdk13 was removed since it is EOL"; # added 2022-12-07
  
--    openjdk13 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/13.nix {
--      inherit openjdk13-bootstrap;
+-    openjdk14 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/14.nix {
+-      inherit openjdk14-bootstrap;
 -      openjfx = openjfx11;
 -    };
-+    openjdk13 = throw "openjdk13 was removed since it is EOL"; # added 2022-12-07
++    openjdk14 = throw "openjdk14 was removed since it is EOL"; # added 2022-12-07
  
-     openjdk14 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/14.nix {
-       inherit openjdk14-bootstrap;
+     openjdk15 = mkOpenjdkLinuxOnly ../development/compilers/openjdk/15.nix {
+       inherit openjdk15-bootstrap;
