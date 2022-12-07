@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python310Packages.db-dtypes: 1.0.4 -> 1.0.5
-Date: Wed, 07 Dec 2022 14:26:34 +0000
-Message-ID: <204998.patch.5c28d98e7ebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] signal-desktop: 6.0.0 -> 6.0.1
+Date: Wed, 07 Dec 2022 14:26:35 +0000
+Message-ID: <204998.patch.cb7184812c10@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/5c28d98e7ebbbaf812293ec1bc21885e7272f4fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/cb7184812c10c6de62defcf2ffedfba25bc2b316
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/signalapp/Signal-Desktop/releases/tag/v6.0.1
 ---
- pkgs/development/python-modules/db-dtypes/default.nix | 4 ++--
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/db-dtypes/default.nix b/pkgs/development/python-modules/db-dtypes/default.nix
-index 8efa6983150d..7d6c6f8820b4 100644
---- a/pkgs/development/python-modules/db-dtypes/default.nix
-+++ b/pkgs/development/python-modules/db-dtypes/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index a71cad3224af..cb7801d3896b 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -9,7 +9,7 @@
  
- buildPythonPackage rec {
-   pname = "db-dtypes";
--  version = "1.0.4";
-+  version = "1.0.5";
-   format = "setuptools";
+ stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "6.0.0"; # Please backport all updates to the stable channel.
++  version = "6.0.1"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "googleapis";
-     repo = "python-db-dtypes-pandas";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ilcVog6mhF83GVa68BppUzvKNRPdSDXla2MU6M2EzLg=";
-+    hash = "sha256-RlSze0e2NNHJ6kAbj9TX58MaEPutyjcLXIOYjpugO6o=";
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "sha256-aJLsRxxpLWKl0Y/91uR56nIUUOALd572LtXpqXGTXSg=";
++    sha256 = "sha256-7Cojhz3wBPd/13uVg2MgJXvR9QMPZcwBibk/sCrRMAE=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
