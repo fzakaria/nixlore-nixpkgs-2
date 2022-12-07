@@ -1,34 +1,42 @@
-From: "Monson Shao" <holymonson@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] dufs: skip may-fail tests
-Date: Wed, 07 Dec 2022 14:26:19 +0000
-Message-ID: <204998.patch.f9badabc3c16@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] linkchecker: 10.2.0 -> 10.2.1
+Date: Wed, 07 Dec 2022 14:26:20 +0000
+Message-ID: <204998.patch.163c9aefd065@nixpkgs.nixlore.dev>
 In-Reply-To: <204998@nixpkgs.nixlore.dev>
 References: <204998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/f9badabc3c16aa2ad69d3997840846fe644bba38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204998/commits/163c9aefd065b2d27503b18d5acfae11e58666d3
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/dufs/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/networking/linkchecker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/http/dufs/default.nix b/pkgs/servers/http/dufs/default.nix
-index e162a42863a5..af02b7199610 100644
---- a/pkgs/servers/http/dufs/default.nix
-+++ b/pkgs/servers/http/dufs/default.nix
-@@ -23,6 +23,11 @@ rustPlatform.buildRustPackage rec {
-     Security
-   ];
+diff --git a/pkgs/tools/networking/linkchecker/default.nix b/pkgs/tools/networking/linkchecker/default.nix
+index 1facde5bc792..1e998573ffc9 100644
+--- a/pkgs/tools/networking/linkchecker/default.nix
++++ b/pkgs/tools/networking/linkchecker/default.nix
+@@ -6,7 +6,7 @@ let
+ in
+ pypkgs.buildPythonApplication rec {
+   pname = "linkchecker";
+-  version = "10.2.0";
++  version = "10.2.1";
+   format = "pyproject";
  
-+  checkFlags = [
-+    # tests depend on network interface, may fail with virtual IPs.
-+    "--skip=validate_printed_urls"
-+  ];
-+
-   meta = with lib; {
-     description = "A file server that supports static serving, uploading, searching, accessing control, webdav";
-     homepage = "https://github.com/sigoden/dufs";
+   disabled = pypkgs.pythonOlder "3.7";
+@@ -14,8 +14,8 @@ pypkgs.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = "v" + version;
+-    hash = "sha256-wMiKS14fX5mkY1OwxQPFKm7i4WMFQKg3tdZZqD0g0Rw=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-z7Qp74cai8GfsxB4n9dSCWQepp0/4PimFiRJQBaVSoo=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
