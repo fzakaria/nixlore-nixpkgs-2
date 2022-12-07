@@ -1,19 +1,19 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "kouyk" <kouyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noto-fonts-lgc-plus: init at 20201206-phase3
-Date: Wed, 07 Dec 2022 05:40:14 +0000
-Message-ID: <201951.r1207795772@nixpkgs.nixlore.dev>
-In-Reply-To: <201951@nixpkgs.nixlore.dev>
-References: <201951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jetbrains: update IDEs to latest release
+Date: Wed, 07 Dec 2022 09:31:33 +0000
+Message-ID: <201931.c1340649526@nixpkgs.nixlore.dev>
+In-Reply-To: <201931@nixpkgs.nixlore.dev>
+References: <201931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201951#pullrequestreview-1207795772
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201931#issuecomment-1340649526
+X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @dritter It was unable to find `Gateway.app`. this diff makes it able to find it:
 
-Looks good to me.
+It was related to the product name, JetBrains hasn't been very consistent with their naming conventions especially for the EAP channel for Gateway. I suppose the product is somewhat stable and they have since pushed a recent version to release channel. I've switched to that to sidestep the naming issues, keeping inline with the rest of the IDEs to use the release channel.
 
-Reviewed-by: Mathnerd314 <Mathnerd314@users.noreply.github.com>
+Do test it again on aarch64-darwin and let me know if it works.
