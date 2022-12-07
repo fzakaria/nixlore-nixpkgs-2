@@ -1,29 +1,25 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: add hint about lib.fakeSha256 to go section
-Date: Wed, 07 Dec 2022 16:52:58 +0000
-Message-ID: <204132.rc1042454130@nixpkgs.nixlore.dev>
-In-Reply-To: <204132.rc1042400782@nixpkgs.nixlore.dev>
-References: <204132@nixpkgs.nixlore.dev> <204132.rc1042400782@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_rocm-related:_5.3.3_=E2=86=92_5.4.0?=
+Date: Wed, 07 Dec 2022 17:18:55 +0000
+Message-ID: <204378.rc1042481735@nixpkgs.nixlore.dev>
+In-Reply-To: <204378.rc1040115477@nixpkgs.nixlore.dev>
+References: <204378@nixpkgs.nixlore.dev> <204378.rc1040115477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204132#discussion_r1042454130
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204378#discussion_r1042481735
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-> @@ -11,7 +11,13 @@ The function `buildGoModule` builds Go programs managed with Go modules. It buil
-> [...]
-> -- `vendorHash`: is the hash of the output of the intermediate fetcher derivation. `vendorHash` can also take `null` as an input. When `null` is used as a value, rather than fetching the dependencies and vendoring them, we use the vendoring included within the source repo. If you'd like to not have to update this field on dependency changes, run `go mod vendor` in your source repo and set `vendorHash = null;`
-> +- `vendorHash`: is the hash of the output of the intermediate fetcher derivation.
-> +
-> +  `vendorHash` can also be set to `null`.
-> +  In that case, rather than fetching the dependencies and vendoring them, the dependencies vendored in the source repo will be used.
-> +
-> +  To avoid updating this field when dependencies change, run `go mod vendor` in your source repo and set `vendorHash = null;`  
-> +  To obtain the actual hash, set `vendorHash = lib.fakeSha256;` and run the build ([more details here](https://nixos.org/manual/nixpkgs/stable/#sec-source-hashes)).
+> diff --git a/pkgs/development/libraries/hipcub/default.nix b/pkgs/development/libraries/hipcub/default.nix
+> @@ -16,9 +16,12 @@
+>  }:
+>  
+>  # CUB can also be used as a backend instead of rocPRIM.
+> -stdenv.mkDerivation (finalAttrs: {
+> +let
+> +  srcOwner = "ROCmSoftwarePlatform";
+> +  srcRepo = "hipCUB";
 
-> Could you make a follow-up PR to fix that?
-
-Already done.
+cc @SuperSandro2000
