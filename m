@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wxFormBuilder fails to build, ld: framework not found Cocoa
-Date: Wed, 07 Dec 2022 19:50:28 +0000
-Message-ID: <204760.c1341507438@nixpkgs.nixlore.dev>
-In-Reply-To: <204760@nixpkgs.nixlore.dev>
-References: <204760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mbedtls_3: init at 3.2.1
+Date: Wed, 07 Dec 2022 19:54:45 +0000
+Message-ID: <204658.c1341511791@nixpkgs.nixlore.dev>
+In-Reply-To: <204658@nixpkgs.nixlore.dev>
+References: <204658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204760#issuecomment-1341507438
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204658#issuecomment-1341511791
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding wxFormBuilder to Hydra in #204856, so we don't need to build it locally.
+`nixpkgs-review` also reveals no new failures, aarch64-linux (from before merge conflict)
