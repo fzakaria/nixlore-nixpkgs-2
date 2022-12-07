@@ -1,45 +1,34 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ghostscript_headless: init
-Date: Wed, 07 Dec 2022 11:32:09 +0000
-Message-ID: <204977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ghostscript_headless: init
+Date: Wed, 07 Dec 2022 11:32:10 +0000
+Message-ID: <204977.patch.e1b4c1f7bdf9@nixpkgs.nixlore.dev>
+In-Reply-To: <204977@nixpkgs.nixlore.dev>
+References: <204977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204977/commits/e1b4c1f7bdf9a568c034839998a2dd37671ded5d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This reduces the build closure of many derivations that don't already need user interface or printing libraries.
-
-I'm not 100% confident that a graphical ghostscript isn't necessary, but it is highly likely, and this seems to be the only way to find out. I've checked the project documentation and nixpkgs git blame for clues.
-
-I'm not doing this through the NixOS no-x-libs overlay, because this should improve many packages that have no business having graphical libraries in their build closure, saving many rebuilds, regardless of whether the user wants to optimize for a non-graphical system configuration.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/204977
-base-commit: 36cec7c971740f9cca074df043fe35c14a162736
+ pkgs/top-level/all-packages.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 734cb670af49..e9b4d188a1da 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36639,6 +36639,11 @@ with pkgs;
+     x11Support = true;
+   };
+ 
++  ghostscript_headless = ghostscript.override {
++    cupsSupport = false;
++    x11Support = false;
++  };
++
+   glava = callPackage ../applications/misc/glava {};
+ 
+   gnuk = callPackage ../misc/gnuk {
