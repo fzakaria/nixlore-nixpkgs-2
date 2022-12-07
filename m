@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: 22.08.1 -> 22.12
-Date: Wed, 07 Dec 2022 15:14:06 +0000
-Message-ID: <204931.merged.1670426046@nixpkgs.nixlore.dev>
-In-Reply-To: <204931@nixpkgs.nixlore.dev>
-References: <204931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37: 3.7.15 -> 3.7.16; python38: 3.8.15 -> 3.8.16; python311: 3.11.0 -> 3.11.1
+Date: Wed, 07 Dec 2022 15:15:40 +0000
+Message-ID: <204893.merged.1670426140@nixpkgs.nixlore.dev>
+In-Reply-To: <204893@nixpkgs.nixlore.dev>
+References: <204893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204893
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71a7e0ea4ebaedf330bfdfe7261ab2b93a868a6c.
+Merged into master as d1678fd28d9e8d7b20f57ab61ba580f0e2038c86.
