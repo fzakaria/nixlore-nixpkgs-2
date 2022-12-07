@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.gsd: 2.6.1 -> 2.7.0
-Date: Wed, 07 Dec 2022 09:59:24 +0000
-Message-ID: <204963.patch.7573f54a369d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.gsd: add changelog to meta
+Date: Wed, 07 Dec 2022 09:59:25 +0000
+Message-ID: <204963.patch.244fbec48a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <204963@nixpkgs.nixlore.dev>
 References: <204963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204963/commits/7573f54a369d785cae3c9d37359aa88edee22cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204963/commits/244fbec48a6be5e3ca442017abb85b8bd82c40a5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gsd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/gsd/default.nix b/pkgs/development/python-modules/gsd/default.nix
-index ab64a78c103f..82b5a5f2dfe1 100644
+index 82b5a5f2dfe1..a2543ae227bd 100644
 --- a/pkgs/development/python-modules/gsd/default.nix
 +++ b/pkgs/development/python-modules/gsd/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "gsd";
--  version = "2.6.1";
-+  version = "2.7.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "glotzerlab";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-vQutfkSilfgRHuu/THWMG6bmkT1eKlAAniQM4DP8mqI=";
-+    hash = "sha256-drzmlHfU2ut3o7JASvFbEcf6OVtWa8kAyzpeDV5iGlc=";
+@@ -49,6 +49,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "General simulation data file format";
+     homepage = "https://github.com/glotzerlab/gsd";
++    changelog = "https://github.com/glotzerlab/gsd/blob/v${version}/CHANGELOG.rst";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ costrouc ];
    };
- 
-   nativeBuildInputs = [
