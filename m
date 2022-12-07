@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.google-cloud-spanner: 3.23.0 -> 3.24.0
-Date: Wed, 07 Dec 2022 09:07:01 +0000
-Message-ID: <204958.patch.06c50df6fad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.google-cloud-spanner: add changelog to meta
+Date: Wed, 07 Dec 2022 09:07:02 +0000
+Message-ID: <204958.patch.fdca9d18daf1@nixpkgs.nixlore.dev>
 In-Reply-To: <204958@nixpkgs.nixlore.dev>
 References: <204958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204958/commits/06c50df6fad4b2943647cca031a45712d9755af7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204958/commits/fdca9d18daf15c8c46176479ba0ff8c42966ebfa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-spanner/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/google-cloud-spanner/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-index 8272416b29f2..ff8d7e968315 100644
+index ff8d7e968315..2704b357004c 100644
 --- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-spanner";
--  version = "3.23.0";
-+  version = "3.24.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1RHzpCRYU2dUxZLa+zzopHd+xfnq7eWF6HDIkVk+2NY=";
-+    hash = "sha256-Ko/9gfcR7BBX+U60vlWgdh4d1xptUJRRyWmAGq6a4/E=";
+@@ -69,6 +69,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Cloud Spanner API client library";
+     homepage = "https://github.com/googleapis/python-spanner";
++    changelog = "https://github.com/googleapis/python-spanner/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ SuperSandro2000 ];
    };
- 
-   propagatedBuildInputs = [
