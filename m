@@ -1,43 +1,57 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sccache: 0.3.1 -> 0.3.3
-Date: Wed, 07 Dec 2022 14:42:10 +0000
-Message-ID: <205000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sccache: 0.3.1 -> 0.3.2, add figsoda as a maintainer
+Date: Wed, 07 Dec 2022 14:42:11 +0000
+Message-ID: <205000.patch.bfc2e400eb3d@nixpkgs.nixlore.dev>
+In-Reply-To: <205000@nixpkgs.nixlore.dev>
+References: <205000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205000/commits/bfc2e400eb3d5525415c7091fd6c9aa3d3a3354a
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mozilla/sccache/compare/v0.3.1...v0.3.3
+Diff: https://github.com/mozilla/sccache/compare/v0.3.1...v0.3.2
 
-Changelog: https://github.com/mozilla/sccache/releases/tag/v0.3.3
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/mozilla/sccache/releases/tag/v0.3.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205000
-base-commit: 1f9f4af65647d2bf0dd972855b42c86be8f81b81
+ pkgs/development/tools/misc/sccache/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
+index 9879768086ac..79d26e02d121 100644
+--- a/pkgs/development/tools/misc/sccache/default.nix
++++ b/pkgs/development/tools/misc/sccache/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config, openssl, Security }:
++{ lib, fetchFromGitHub, rustPlatform, pkg-config, openssl, stdenv, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  version = "0.3.1";
++  version = "0.3.2";
+   pname = "sccache";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "sccache";
+     rev = "v${version}";
+-    sha256 = "sha256-SjGtFkFyHJRnFg3QwXksrV+T08oku80vcivLzFWt94g=";
++    sha256 = "sha256-QUW5jNkSXk4Q2/G8J1aa9R8ty1T74G3KUWs3LsqX/8M=";
+   };
+ 
+-  cargoSha256 = "sha256-cd/4otvrneOqntBzNZP1/RY0jg/NYeugiblr1tatITI=";
++  cargoSha256 = "sha256-T2hopyz920nX3qT3b//cbb7IxOz6jeeI+6gYiwPp72I=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
+@@ -26,7 +26,8 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Ccache with Cloud Storage";
+     homepage = "https://github.com/mozilla/sccache";
+-    maintainers = with maintainers; [ doronbehar ];
++    changelog = "https://github.com/mozilla/sccache/releases/tag/v${version}";
++    maintainers = with maintainers; [ doronbehar figsoda ];
+     license = licenses.asl20;
+   };
+ }
