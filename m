@@ -1,41 +1,15 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php82: 8.2.0-rc7 -> 8.2.0
-Date: Wed, 07 Dec 2022 13:40:27 +0000
-Message-ID: <204989.patch.d7cf24f2fad9@nixpkgs.nixlore.dev>
-In-Reply-To: <204989@nixpkgs.nixlore.dev>
-References: <204989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: bump
+Date: Wed, 07 Dec 2022 13:42:00 +0000
+Message-ID: <204853.c1340986483@nixpkgs.nixlore.dev>
+In-Reply-To: <204853@nixpkgs.nixlore.dev>
+References: <204853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204989/commits/d7cf24f2fad97b023384946681b32082151aebdc
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204853#issuecomment-1340986483
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/8.2.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
-
-diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
-index 6ea49852a40e..1ac48d7f0575 100644
---- a/pkgs/development/interpreters/php/8.2.nix
-+++ b/pkgs/development/interpreters/php/8.2.nix
-@@ -1,17 +1,9 @@
- { callPackage, lib, stdenv, fetchurl, ... }@_args:
- 
- let
--  hash = "sha256-MSBENMUl+F5k9manZvYjRDY3YWsYToZSQU9hmhJ8Xvc=";
--
-   base = callPackage ./generic.nix (_args // {
-     version = "8.2.0";
--    phpAttrsOverrides = attrs: attrs // {
--      src = fetchurl {
--        url = "https://downloads.php.net/~pierrick/php-8.2.0RC7.tar.xz";
--        inherit hash;
--      };
--    };
--    inherit hash;
-+    hash = "sha256-G/T8pmP5PZ4LSQm9bq4Fg6HOOD5/Bd8Sbyjycvof1Ro=";
-   });
- 
- in
+The update script is half broken and unreliable.
