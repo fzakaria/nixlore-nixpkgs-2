@@ -1,15 +1,17 @@
-From: "ck3mp3r" <ck3mp3r@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Adding ability to set image architecture when creating OCI images using DockerTools
-Date: Wed, 07 Dec 2022 11:02:52 +0000
-Message-ID: <201902.c1340798863@nixpkgs.nixlore.dev>
+Date: Wed, 07 Dec 2022 13:00:57 +0000
+Message-ID: <201902.r1208374989@nixpkgs.nixlore.dev>
 In-Reply-To: <201902@nixpkgs.nixlore.dev>
 References: <201902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201902#issuecomment-1340798863
-X-GitHub-Login: ck3mp3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201902#pullrequestreview-1208374989
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All I want for Christmas is for this PR to be merged 😂
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
