@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia drivers fail to install
-Date: Thu, 08 Dec 2022 10:48:15 +0000
-Message-ID: <205125.c1342517242@nixpkgs.nixlore.dev>
-In-Reply-To: <205125@nixpkgs.nixlore.dev>
-References: <205125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] home-assistant: 2022.11.5 -> 2022.12.0
+Date: Thu, 08 Dec 2022 10:53:00 +0000
+Message-ID: <205071.merged.1670496780@nixpkgs.nixlore.dev>
+In-Reply-To: <205071@nixpkgs.nixlore.dev>
+References: <205071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205125#issuecomment-1342517242
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205071
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`linuxPackages_5_15.nvidiaPackages.production` builds for me on nixpkgs commit `5528350186a`, failed to reproduce the build failure.
+Merged into master as 286fb727a0b42b06a9c6c5caf52d0c680c5c5265.
