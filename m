@@ -1,27 +1,19 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/usbmuxd: Ability to change package
-Date: Thu, 08 Dec 2022 20:45:38 +0000
-Message-ID: <204964.rc1043809337@nixpkgs.nixlore.dev>
-In-Reply-To: <204964.patch.505e7270d2a5@nixpkgs.nixlore.dev>
-References: <204964@nixpkgs.nixlore.dev> <204964.patch.505e7270d2a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.05] libredwg: 0.12.4 -> 0.12.5
+Date: Thu, 08 Dec 2022 21:54:50 +0000
+Message-ID: <204991.r1210831777@nixpkgs.nixlore.dev>
+In-Reply-To: <204991@nixpkgs.nixlore.dev>
+References: <204991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204964#discussion_r1043809337
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204991#pullrequestreview-1210831777
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/usbmuxd.nix b/nixos/modules/services/hardware/usbmuxd.nix
-> @@ -39,6 +40,15 @@ in
-> [...]
->        '';
->      };
-> +
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = pkgs.usbmuxd;
-> +      defaultText = literalExpression "pkgs.usbmuxd";
-> +      description = lib.mdDoc "Which package to use for the usbuxd daemon.";
+Approved.
 
-Typo usbuxd
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64-linux
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
