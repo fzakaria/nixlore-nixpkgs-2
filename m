@@ -1,45 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/29] python3Packages.hass-nabucasa: 0.56.0 -> 0.61.0
-Date: Thu, 08 Dec 2022 00:16:11 +0000
-Message-ID: <205071.patch.fa4f8b6b8736@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/29] python3Packages.nettigo-air-monitor: 1.4.2 -> 1.5.0
+Date: Thu, 08 Dec 2022 00:16:12 +0000
+Message-ID: <205071.patch.294b532b4435@nixpkgs.nixlore.dev>
 In-Reply-To: <205071@nixpkgs.nixlore.dev>
 References: <205071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205071/commits/fa4f8b6b8736fd5aff318729b82b23f127424ff7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205071/commits/294b532b4435434171d3ba3010272e2bae640e56
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nabucasa/hass-nabucasa/compare/0.56.0...0.61.0
+https://github.com/bieniu/nettigo-air-monitor/releases/tag/1.5.0
 ---
- pkgs/development/python-modules/hass-nabucasa/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../python-modules/nettigo-air-monitor/default.nix        | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index a1c07368c0de..375e975d969a 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -15,19 +15,18 @@
+diff --git a/pkgs/development/python-modules/nettigo-air-monitor/default.nix b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
+index 3ae81a4afed6..de424d8afdf9 100644
+--- a/pkgs/development/python-modules/nettigo-air-monitor/default.nix
++++ b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
+@@ -5,6 +5,7 @@
+ , dacite
+ , fetchFromGitHub
+ , aqipy-atmotech
++, orjson
+ , pytest-asyncio
+ , pytest-error-for-skips
+ , pytestCheckHook
+@@ -13,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "hass-nabucasa";
--  version = "0.56.0";
-+  version = "0.61.0";
+   pname = "nettigo-air-monitor";
+-  version = "1.4.2";
++  version = "1.5.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "nabucasa";
+   disabled = pythonOlder "3.8";
+@@ -22,13 +23,14 @@ buildPythonPackage rec {
+     owner = "bieniu";
      repo = pname;
      rev = version;
--    sha256 = "sha256-IgDOugHr4fCD9o3QQY5w/ibjak/d56R31KgQAbjUkkI=";
-+    sha256 = "sha256-KG2eCwGZWVtepJQdsSwFziWsT1AbV6rYWRIO/I/CR8g=";
+-    hash = "sha256-UbknJ+dX+4kzfe6/gg/Nj1Ay8YXtIRj203B6NkhGVys=";
++    hash = "sha256-84cd869k+JZZpjBBoHH2AyIo8ixJzVgpLLRBV4cMNKA=";
    };
  
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "acme==" "acme>=" \
--      --replace "cryptography>=2.8,<38.0" "cryptography" \
-       --replace "pycognito==" "pycognito>=" \
-       --replace "snitun==" "snitun>=" \
-   '';
+   propagatedBuildInputs = [
+     aiohttp
+-    dacite
+     aqipy-atmotech
++    dacite
++    orjson
+   ];
+ 
+   checkInputs = [
