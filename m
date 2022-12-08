@@ -1,17 +1,29 @@
-From: "wildsebastian" <wildsebastian@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.patiencediff: 0.2.9 -> 0.2.10
-Date: Thu, 08 Dec 2022 16:13:21 +0000
-Message-ID: <205136.r1210359213@nixpkgs.nixlore.dev>
-In-Reply-To: <205136@nixpkgs.nixlore.dev>
-References: <205136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libwebsockets: use multiple outputs
+Date: Thu, 08 Dec 2022 16:19:38 +0000
+Message-ID: <205146.c1342971670@nixpkgs.nixlore.dev>
+In-Reply-To: <205146@nixpkgs.nixlore.dev>
+References: <205146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205136#pullrequestreview-1210359213
-X-GitHub-Login: wildsebastian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205146#issuecomment-1342971670
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wildsebastian <wildsebastian@users.noreply.github.com>
+  11 packages built:
+
+- ardour
+- ardour_6
+- collectd
+- domoticz
+- driftnet
+- janus-gateway
+- kismet
+- libwebsockets
+- mosquitto
+- ttyd
+- vhs
