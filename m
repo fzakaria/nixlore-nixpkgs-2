@@ -1,29 +1,23 @@
 From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Mesa 22.3.1
-Date: Thu, 08 Dec 2022 14:38:35 +0000
-Message-ID: <204125.rc1043427905@nixpkgs.nixlore.dev>
-In-Reply-To: <204125.patch.804a0f037d4e@nixpkgs.nixlore.dev>
-References: <204125@nixpkgs.nixlore.dev> <204125.patch.804a0f037d4e@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2022 16:30:26 +0000
+Message-ID: <204125.r1210191581@nixpkgs.nixlore.dev>
+In-Reply-To: <204125@nixpkgs.nixlore.dev>
+References: <204125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#discussion_r1043427905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#pullrequestreview-1210191581
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20241,7 +20241,9 @@ with pkgs;
->  
->    libcint = callPackage ../development/libraries/libcint { };
->  
-> -  libclc = callPackage ../development/libraries/libclc { };
-> +  libclc = callPackage ../development/libraries/libclc {
-> +    llvmPackages = llvmPackages_latest;
+Have you tested rusticl with luxmark?
 
-Does it make sense to?:
-
-```suggestion
-    llvmPackages = llvmPackages_latest;
-    spirv-llvm-translator = spirv-llvm-translator_14;
+I rebased my overlay with yours' mesa + 22.3 branch. When I have `/run/opengl-drivers/etc/OpenCL/vendors/rusticl.icd` it crashes with:
+```console
+mesa: CommandLine Error: Option 'limited-coverage-experimental' registered more than once!
+LLVM ERROR: inconsistency in registered CommandLine options
 ```
+
+Otherwise, it works.
