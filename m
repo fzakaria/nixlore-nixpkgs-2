@@ -1,15 +1,15 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dnsmasq: Use attrs instead of plain text config
-Date: Thu, 08 Dec 2022 22:47:09 +0000
-Message-ID: <196837.merged.1670539629@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2022 22:48:14 +0000
+Message-ID: <196837.c1343472087@nixpkgs.nixlore.dev>
 In-Reply-To: <196837@nixpkgs.nixlore.dev>
 References: <196837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196837#issuecomment-1343472087
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 022c7d777adf09ba2a6a9288d2b232e73b802ee8.
+Thank you a lot @KoviRobi ! (indeed, I miss spring!)
