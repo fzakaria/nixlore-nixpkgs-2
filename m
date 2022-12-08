@@ -1,19 +1,15 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dnsmasq: Use attrs instead of plain text config
-Date: Wed, 07 Dec 2022 23:48:04 +0000
-Message-ID: <196837.c1341762333@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2022 22:47:09 +0000
+Message-ID: <196837.merged.1670539629@nixpkgs.nixlore.dev>
 In-Reply-To: <196837@nixpkgs.nixlore.dev>
 References: <196837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196837#issuecomment-1341762333
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196837
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like that didn't work? Let's try that again
-
-@ofborg test schleuder dnscrypt-proxy2
-
-EDIT: Ah looks like ofborg doesn't leave comments anymore
+Merged into master as 022c7d777adf09ba2a6a9288d2b232e73b802ee8.
