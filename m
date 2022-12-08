@@ -1,43 +1,51 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mdbook-admonish: 1.7.0 -> 1.8.0
-Date: Thu, 08 Dec 2022 08:02:13 +0000
-Message-ID: <205113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mdbook-admonish: 1.7.0 -> 1.8.0
+Date: Thu, 08 Dec 2022 08:02:14 +0000
+Message-ID: <205113.patch.b43f5f88dc3b@nixpkgs.nixlore.dev>
+In-Reply-To: <205113@nixpkgs.nixlore.dev>
+References: <205113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205113/commits/b43f5f88dc3b3e0f12ce448b2e8add4cf5ed0a4e
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumps of dependencies, minor changes
-https://github.com/tommilligan/mdbook-admonish/releases/tag/v1.8.0
-https://github.com/tommilligan/mdbook-admonish/compare/v1.7.0...v1.8.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205113
-base-commit: 92b4f173803f65531e066321934e7d1ee7eb5090
+ pkgs/tools/text/mdbook-admonish/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/text/mdbook-admonish/default.nix b/pkgs/tools/text/mdbook-admonish/default.nix
+index c7303fc2fd84..6f83659334c1 100644
+--- a/pkgs/tools/text/mdbook-admonish/default.nix
++++ b/pkgs/tools/text/mdbook-admonish/default.nix
+@@ -2,25 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook-admonish";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tommilligan";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-AGOq05NevkRU8qHsJIWd2WfZ4i7w/wexf6c0fUAaoLg=";
++    hash = "sha256-jo5kR1fzSRQq8fvblJaK3IEHfxeN7h0ZdT6vvPBXTXM=";
+   };
+ 
+-  cargoPatches = [
+-    # https://github.com/tommilligan/mdbook-admonish/pull/33
+-    (fetchpatch {
+-      name = "update-mdbook-for-rust-1.64.patch";
+-      url = "https://github.com/tommilligan/mdbook-admonish/commit/650123645b18a3f8ed170738c7c1813315095ed9.patch";
+-      hash = "sha256-8LMk+Dgz9k0g9fbGGC0X2byyJtfDDgvdGxO06mD6GDI=";
+-    })
+-  ];
+-
+-  cargoHash = "sha256-5PWfze00/mWmzYqP5M1pAPt+SuknpU9dc0B7RSikuTE=";
++  cargoHash = "sha256-N0zkdaVWas9jK9IXn9T85s18mNTjoEl8OUF2HA2CuHg=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
