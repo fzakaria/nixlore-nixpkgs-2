@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.5.6 -> 3.5.9
-Date: Thu, 08 Dec 2022 18:15:09 +0000
-Message-ID: <205160.patch.e2285fc91065@nixpkgs.nixlore.dev>
-In-Reply-To: <205160@nixpkgs.nixlore.dev>
-References: <205160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hunspellDicts.pt-pt + hunspellDicts.pt-br: init at 6.3.0.4
+Date: Thu, 08 Dec 2022 18:15:24 +0000
+Message-ID: <205144.c1343123788@nixpkgs.nixlore.dev>
+In-Reply-To: <205144@nixpkgs.nixlore.dev>
+References: <205144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205160/commits/e2285fc910659048755feb8174176934e62683a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205144#issuecomment-1343123788
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Under this:
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 90193971cd75..30d6666c05dc 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -5,7 +5,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.5.6";
-+  version = "3.5.9";
-   format = "pyproject";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-@@ -13,7 +13,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "flexget";
-     repo = "flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-MO/BwlgSAt9rZC+kELdjJm6F15MJJPpvn412CndvqXk=";
-+    hash = "sha256-oxWN+gFjy/Kf447SBiD7oUTA9+JhmtQ2oaAMQESsGUs=";
-   };
- 
-   postPatch = ''
+https://github.com/NixOS/nixpkgs/blob/d4ec6e6fe530445d4877f997368588966eb5e8c2/pkgs/development/libraries/hunspell/dictionaries.nix#L268
+
+add
+
+```
+ , maintainers ? with maintainers; [ vlaci ]
+```
+
+Then modify
+
+https://github.com/NixOS/nixpkgs/blob/d4ec6e6fe530445d4877f997368588966eb5e8c2/pkgs/development/libraries/hunspell/dictionaries.nix#L287
+
+to
+
+```
+maintainers = maintainers;
+```
