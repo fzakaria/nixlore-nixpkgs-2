@@ -1,42 +1,27 @@
-From: "William" <31864305+baduhai@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Fixing maintainers for mkDictFromLibreOffice
-Date: Thu, 08 Dec 2022 15:14:48 +0000
-Message-ID: <205144.patch.9cde46f952ee@nixpkgs.nixlore.dev>
-In-Reply-To: <205144@nixpkgs.nixlore.dev>
-References: <205144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.certifi: Update and use system ca-bundle
+Date: Thu, 08 Dec 2022 15:16:30 +0000
+Message-ID: <205127.rc1043470141@nixpkgs.nixlore.dev>
+In-Reply-To: <205127.rc1043411127@nixpkgs.nixlore.dev>
+References: <205127@nixpkgs.nixlore.dev> <205127.rc1043411127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205144/commits/9cde46f952ee588215b79d107ff9c9daef644903
-X-GitHub-Login: baduhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205127#discussion_r1043470141
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hunspell/dictionaries.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+> @@ -1,23 +1,30 @@
+> [...]
+> -    hash = "sha256-B6LO6AfG9cfpyNI7hj3VjmGTFsrrIkDYO4gPMkZY74w=";
+> +    hash = "sha256-r6TJ6YGL0cygz+F6g6wiqBfBa/QKhynZ92C6lHTZ2rI=";
+>    };
+>  
+> +  postPatch = ''
+> +    # Use our systemwide ca-bundle
+> +    substituteInPlace certifi/core.py \
+> +      --replace "return _CACERT_PATH" 'return "${cacert}/etc/ssl/certs/ca-bundle.crt"'
 
-diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
-index 42457fddbd6d..5ac059c14764 100644
---- a/pkgs/development/libraries/hunspell/dictionaries.nix
-+++ b/pkgs/development/libraries/hunspell/dictionaries.nix
-@@ -266,7 +266,7 @@ let
-     , license
-     , readmeFile ? "README_${dictFileName}.txt"
-     , sourceRoot ? dictFileName
--    , maintainers ? with maintainers; [ vlaci ]
-+    , maintainers ? with lib.maintainers; [ vlaci ]
-     }:
-     mkDict rec {
-       pname = "hunspell-dict-${shortName}-libreoffice";
-@@ -284,9 +284,8 @@ let
-       meta = with lib; {
-         homepage = "https://wiki.documentfoundation.org/Development/Dictionaries";
-         description = "Hunspell dictionary for ${shortDescription} from LibreOffice";
--        license = license;
--        maintainers = maintainers;
-         platforms = platforms.all;
-+        inherit license maintainers;
-       };
-     };
- 
+Updated the patch and also readded support for `NIX_SSL_CERT_FILE`. PTAL.
