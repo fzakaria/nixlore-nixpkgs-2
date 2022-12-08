@@ -1,15 +1,19 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 20220823 -> unstable-2022-12-07
-Date: Thu, 08 Dec 2022 23:42:00 +0000
-Message-ID: <205093.merged.1670542920@nixpkgs.nixlore.dev>
-In-Reply-To: <205093@nixpkgs.nixlore.dev>
-References: <205093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecopcr: 0.8.0 -> 1.0.1
+Date: Thu, 08 Dec 2022 23:43:39 +0000
+Message-ID: <205095.c1343536860@nixpkgs.nixlore.dev>
+In-Reply-To: <205095@nixpkgs.nixlore.dev>
+References: <205095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205095#issuecomment-1343536860
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a89dd71c4dc74f73718861cb21a78c1b71cacfb6.
+Result of `nixpkgs-review pr 205095` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ecopcr
