@@ -1,43 +1,64 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.1
-Date: Thu, 08 Dec 2022 09:30:08 +0000
-Message-ID: <205123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.1
+Date: Thu, 08 Dec 2022 09:30:09 +0000
+Message-ID: <205123.patch.b5bbf9c1ab18@nixpkgs.nixlore.dev>
+In-Reply-To: <205123@nixpkgs.nixlore.dev>
+References: <205123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123/commits/b5bbf9c1ab18384c39ef71de94efbd6c4eec9bbb
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Big bump from the 2020 patched version to the recently released 0.9.1 - https://github.com/prometheus-community/smartctl_exporter/releases
-
-Based on #199773. I've fully tested it on my env with and without the devices specified. As a followup to @mweinelt comment https://github.com/NixOS/nixpkgs/pull/199773#issuecomment-1306243317 - here is an upstream fix you've faced https://github.com/prometheus-community/smartctl_exporter/pull/93
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+All patches were already merged in upstream and part of the release.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205123
-base-commit: 23493afbe6b699a12bb4df4cf7805aaffa28e54f
+ .../prometheus/smartctl-exporter/default.nix  | 24 ++++---------------
+ 1 file changed, 4 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix b/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix
+index 21ccb8178c34..40642b28ce8d 100644
+--- a/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix
++++ b/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix
+@@ -1,36 +1,20 @@
+ { lib
+ , fetchFromGitHub
+-, fetchpatch
+ , buildGoModule
+ }:
+ 
+ buildGoModule rec {
+   pname = "smartctl_exporter";
+-  version = "unstable-2020-11-14";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "prometheus-community";
+     repo = pname;
+-    rev = "e27581d56ad80340fb076d3ce22cef337ed76679";
+-    sha256 = "sha256-iWaFDjVLBIAA9zGe0utbuvmEdA3R5lge0iCh3j2JfE8=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-fc1NZ5QwzR/jJkeaDm5PMT4wBFFlqZOXKTJMBJWKJJ8=";
+   };
+ 
+-  patches = [
+-    # Fixes out of range panic (https://github.com/prometheus-community/smartctl_exporter/issues/19)
+-    (fetchpatch {
+-      url = "https://github.com/prometheus-community/smartctl_exporter/commit/15575301a8e2fe5802a8c066c6fa9765d50b8cfa.patch";
+-      sha256 = "sha256-HLUrGXNz3uKpuQBUgQBSw6EGbGl23hQnimTGl64M5bQ=";
+-    })
+-    # Fix validation on empty smartctl response (https://github.com/prometheus-community/smartctl_exporter/pull/31)
+-    (fetchpatch {
+-      url = "https://github.com/prometheus-community/smartctl_exporter/commit/744b4e5f6a46e029d31d5aa46642e85f429c2cfa.patch";
+-      sha256 = "sha256-MgLtYR1SpM6XrZQQ3AgQRmNF3OnaBCqXMJRV9BOzKPc=";
+-    })
+-    # Fixes missing metrics if outside of query interval (https://github.com/prometheus-community/smartctl_exporter/pull/18)
+-    ./0001-Return-the-cached-value-if-it-s-not-time-to-scan-aga.patch
+-  ];
+-
+-  vendorSha256 = "1xhrzkfm2p20k7prgdfax4408g4qpa4wbxigmcmfz7kjg2zi88ld";
++  vendorSha256 = "sha256-lQKuT5dzjDHFpRSmcXpKD1RJDlEv+0kcxENkv3mT4FU=";
+ 
+   meta = with lib; {
+     description = "Export smartctl statistics for Prometheus";
