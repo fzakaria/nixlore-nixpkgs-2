@@ -1,20 +1,51 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] imagemagick6: 6.9.12-26 -> 6.9.12-68
-Date: Thu, 08 Dec 2022 00:36:06 +0000
-Message-ID: <205077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick6: 6.9.12-26 -> 6.9.12-68
+Date: Thu, 08 Dec 2022 00:36:07 +0000
+Message-ID: <205077.patch.df2f5ffc30b4@nixpkgs.nixlore.dev>
+In-Reply-To: <205077@nixpkgs.nixlore.dev>
+References: <205077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205077/commits/df2f5ffc30b4670725c27dad854fe3d34e611284
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #205045.
+Fixes CVE-2022-1114, CVE-2022-1115, CVE-2022-3213, CVE-2022-32545, CVE-2022-32546 and CVE-2022-32547.
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+https://github.com/ImageMagick/Website6/blob/91af8aa460a43f8a3bb2be22922a8c35efbe8388/ChangeLog.md
+(cherry picked from commit a1f5263a86bc057901208398ae08252c5c974f78)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205077
-base-commit: 009093a2e1673a9d8d9e66c21f8de9a9ad064d85
+ pkgs/applications/graphics/ImageMagick/6.x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
+index 032af6cf6144..f628466d6da3 100644
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
++++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
+@@ -16,13 +16,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "6.9.12-26";
++  version = "6.9.12-68";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick6";
+     rev = version;
+-    sha256 = "sha256-oNorY/93jk1v5BS1T3wqctXuzV4o8JlyZtHnsNYmO4U=";
++    sha256 = "sha256-slQcA0cblxtG/1DiJx5swUh7Kfwgz5HG70eqJFLaQJI=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+       [ libX11 libXext libXt libwebp ]
+     ;
+ 
+-  doCheck = false; # fails 6 out of 76 tests
++  doCheck = false; # fails 2 out of 76 tests
+ 
+   postInstall = ''
+     (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
