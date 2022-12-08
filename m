@@ -1,26 +1,17 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: patched rox-filer from jun7
-Date: Thu, 08 Dec 2022 05:28:07 +0000
-Message-ID: <205105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: Add new relabel_configs actions
+Date: Thu, 08 Dec 2022 05:40:10 +0000
+Message-ID: <205060.r1209487759@nixpkgs.nixlore.dev>
+In-Reply-To: <205060@nixpkgs.nixlore.dev>
+References: <205060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205105
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205060#pullrequestreview-1209487759
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-rox-filer is a RISC OS like file manager that is very lightweight. The original is already packaged, but there is a version that has over 1000 commits of patches and updates, which I would like to have packaged in nixpkgs.
-@proteansec packaged the original version in 2016
-maybe we could actually update the rox-filer package, idk
+Approved.
 
-**Metadata**
-
-* homepage URL: https://github.com/jun7/rox-filer
-* source URL: https://github.com/jun7/rox-filer/tree/stable
-* license: gpl2+
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/205105
+Reviewed-by: Frostman <Frostman@users.noreply.github.com>
