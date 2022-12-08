@@ -1,55 +1,50 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/prometheus.exporters.smartctl: use cli args instead of config
-Date: Thu, 08 Dec 2022 09:30:13 +0000
-Message-ID: <205123.patch.a49feed2551d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/prometheus.exporters.smartctl: Simplify DeviceAllow logic
+Date: Thu, 08 Dec 2022 09:30:14 +0000
+Message-ID: <205123.patch.fdcc9e8202c9@nixpkgs.nixlore.dev>
 In-Reply-To: <205123@nixpkgs.nixlore.dev>
 References: <205123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123/commits/a49feed2551dd918c0fcd121276edd322cc34948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123/commits/fdcc9e8202c95eed45cd673afa880171330bb1a9
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Config support was dropped and replaced with CLI args
+Setting up the DeviceAllow list with explicitly configured devices was a
+nice idea, but sometimes a configured device (`/dev/nvme0n1` an NVMe
+namespace) has a parent device (`/dev/nvme0`) that smartctl needs to
+access to query metrics.
+
+Falling back to the block and character definitions is probably a valid
+fallback.
 ---
- .../prometheus/exporters/smartctl.nix          | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ .../monitoring/prometheus/exporters/smartctl.nix   | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
 diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-index df424ede6066..302b1d5202cd 100644
+index 302b1d5202cd..0c5648c14149 100644
 --- a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
 +++ b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-@@ -4,16 +4,12 @@ with lib;
- 
- let
-   cfg = config.services.prometheus.exporters.smartctl;
--  format = pkgs.formats.yaml {};
--  configFile = format.generate "smartctl-exporter.yml" {
--    smartctl_exporter = {
--      bind_to = "${cfg.listenAddress}:${toString cfg.port}";
--      url_path = "/metrics";
--      smartctl_location = "${pkgs.smartmontools}/bin/smartctl";
--      collect_not_more_than_period = cfg.maxInterval;
--      devices = cfg.devices;
--    };
--  };
-+  args = concatStrings [
-+    "--web.listen-address=\"${cfg.listenAddress}:${toString cfg.port}\" "
-+    "--smartctl.path=\"${pkgs.smartmontools}/bin/smartctl\" "
-+    "--smartctl.interval=\"${cfg.maxInterval}\" "
-+    "${concatMapStringsSep " " (device: "--smartctl.device=${device}") cfg.devices}"
-+  ];
- in {
-   port = 9633;
- 
-@@ -60,7 +56,7 @@ in {
-         ]
-       );
+@@ -46,15 +46,11 @@ in {
+         "CAP_SYS_ADMIN"
+       ];
+       DevicePolicy = "closed";
+-      DeviceAllow = lib.mkOverride 50 (
+-        if cfg.devices != [] then
+-          cfg.devices
+-        else [
+-          "block-blkext rw"
+-          "block-sd rw"
+-          "char-nvme rw"
+-        ]
+-      );
++      DeviceAllow = lib.mkOverride 50 [
++        "block-blkext rw"
++        "block-sd rw"
++        "char-nvme rw"
++      ];
        ExecStart = ''
--        ${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter -config ${configFile}
-+        ${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter ${args}
+         ${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter ${args}
        '';
-       PrivateDevices = lib.mkForce false;
-       ProtectProc = "invisible";
