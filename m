@@ -1,29 +1,15 @@
-From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] citations: init at 0.5.1
-Date: Thu, 08 Dec 2022 15:36:28 +0000
-Message-ID: <202605.rc1043498326@nixpkgs.nixlore.dev>
-In-Reply-To: <202605.rc1043327357@nixpkgs.nixlore.dev>
-References: <202605@nixpkgs.nixlore.dev> <202605.rc1043327357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libint: expose tunable configuration options for integral generation
+Date: Thu, 08 Dec 2022 15:40:26 +0000
+Message-ID: <202658.c1342920530@nixpkgs.nixlore.dev>
+In-Reply-To: <202658@nixpkgs.nixlore.dev>
+References: <202658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202605#discussion_r1043498326
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202658#issuecomment-1342920530
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/citations/default.nix b/pkgs/applications/misc/citations/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    rustPlatform.rust.cargo
-> +    rustPlatform.rust.rustc
-> +    wrapGAppsHook
-> +    meson
-> +  ];
-> +
-> +  buildInputs =
-> +    [ desktop-file-utils glib gtk4 gtksourceview5 libadwaita poppler ];
-
-Nice Project.
-
-Y this was the default doom emacs auto formatting of nix files.
+@SuperSandro2000 ofBorg has relatively short timeout. It should be no problem on Hydra though. The build now should be on the order of about 2 hours.
