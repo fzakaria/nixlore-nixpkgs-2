@@ -1,25 +1,173 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Martchus" <Martchus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libbpf: make libbpf_1 the default libbpf
-Date: Wed, 07 Dec 2022 22:10:22 +0000
-Message-ID: <199830.rc1042731781@nixpkgs.nixlore.dev>
-In-Reply-To: <199830.rc1040278333@nixpkgs.nixlore.dev>
-References: <199830@nixpkgs.nixlore.dev> <199830.rc1040278333@nixpkgs.nixlore.dev>
+Subject: Re: syncthingtray: error loading plasmoid's QML
+Date: Thu, 08 Dec 2022 17:25:08 +0000
+Message-ID: <199596.c1343055115@nixpkgs.nixlore.dev>
+In-Reply-To: <199596@nixpkgs.nixlore.dev>
+References: <199596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199830#discussion_r1042731781
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199596#issuecomment-1343055115
+X-GitHub-Login: Martchus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16763,23 +16762,21 @@ with pkgs;
->  
->    bump = callPackage ../development/tools/github/bump { };
->  
-> -  libbpf_1 = callPackage ../os-specific/linux/libbpf { };
-> +  libbpf = callPackage ../os-specific/linux/libbpf { };
-> +  # backwards compatibility for a while, 2022-11
-> +  libbpf_1 = libbpf;
+According to the initially reported issue description it is indeed the Plasmoid that's causing problems here. On Plasma the Plasmoid is supposedly the preferred UI. So the goal should be to fix it. If you nevertheless want to use the `syncthingtray` executable instead you can do that of course as well. Then you can simply disable the Plasmoid by removing it from all panels/screen as usual. If the Plasmoid is shown as part of Plasma's system tray Plasmoid, you can disable it via the settings of the system tray Plasmoid.
 
-that is exactly what aliases.nix is doing. It will be reverted after the next release to a throw and then eventually is removed.
+To fix the actual issue of the Plasmoid: Supposedly a file is missing in the package. The full list of files to be contained by the package should currently look like this:
+
+```
+syncthingtray usr/
+syncthingtray usr/bin/
+syncthingtray usr/bin/syncthingctl
+syncthingtray usr/bin/syncthingtray
+syncthingtray usr/include/
+syncthingtray usr/include/syncthingconnector/
+syncthingtray usr/include/syncthingconnector/global.h
+syncthingtray usr/include/syncthingconnector/qstringhash.h
+syncthingtray usr/include/syncthingconnector/syncthingcompletion.h
+syncthingtray usr/include/syncthingconnector/syncthingconfig.h
+syncthingtray usr/include/syncthingconnector/syncthingconnection.h
+syncthingtray usr/include/syncthingconnector/syncthingconnectionsettings.h
+syncthingtray usr/include/syncthingconnector/syncthingconnectionstatus.h
+syncthingtray usr/include/syncthingconnector/syncthingdev.h
+syncthingtray usr/include/syncthingconnector/syncthingdir.h
+syncthingtray usr/include/syncthingconnector/syncthingnotifier.h
+syncthingtray usr/include/syncthingconnector/syncthingprocess.h
+syncthingtray usr/include/syncthingconnector/syncthingservice.h
+syncthingtray usr/include/syncthingconnector/utils.h
+syncthingtray usr/include/syncthingconnector/version.h
+syncthingtray usr/include/syncthingmodel/
+syncthingtray usr/include/syncthingmodel/colors.h
+syncthingtray usr/include/syncthingmodel/global.h
+syncthingtray usr/include/syncthingmodel/syncthingdevicemodel.h
+syncthingtray usr/include/syncthingmodel/syncthingdirectorymodel.h
+syncthingtray usr/include/syncthingmodel/syncthingdownloadmodel.h
+syncthingtray usr/include/syncthingmodel/syncthingicons.h
+syncthingtray usr/include/syncthingmodel/syncthingmodel.h
+syncthingtray usr/include/syncthingmodel/syncthingrecentchangesmodel.h
+syncthingtray usr/include/syncthingmodel/syncthingsortfiltermodel.h
+syncthingtray usr/include/syncthingmodel/syncthingstatuscomputionmodel.h
+syncthingtray usr/include/syncthingmodel/syncthingstatusselectionmodel.h
+syncthingtray usr/include/syncthingmodel/version.h
+syncthingtray usr/include/syncthingwidgets/
+syncthingtray usr/include/syncthingwidgets/global.h
+syncthingtray usr/include/syncthingwidgets/misc/
+syncthingtray usr/include/syncthingwidgets/misc/dbusstatusnotifier.h
+syncthingtray usr/include/syncthingwidgets/misc/direrrorsdialog.h
+syncthingtray usr/include/syncthingwidgets/misc/internalerror.h
+syncthingtray usr/include/syncthingwidgets/misc/internalerrorsdialog.h
+syncthingtray usr/include/syncthingwidgets/misc/otherdialogs.h
+syncthingtray usr/include/syncthingwidgets/misc/statusinfo.h
+syncthingtray usr/include/syncthingwidgets/misc/syncthingkiller.h
+syncthingtray usr/include/syncthingwidgets/misc/syncthinglauncher.h
+syncthingtray usr/include/syncthingwidgets/misc/textviewdialog.h
+syncthingtray usr/include/syncthingwidgets/settings/
+syncthingtray usr/include/syncthingwidgets/settings/settings.h
+syncthingtray usr/include/syncthingwidgets/settings/settingsdialog.h
+syncthingtray usr/include/syncthingwidgets/settings/wizard.h
+syncthingtray usr/include/syncthingwidgets/version.h
+syncthingtray usr/include/syncthingwidgets/webview/
+syncthingtray usr/include/syncthingwidgets/webview/webpage.h
+syncthingtray usr/include/syncthingwidgets/webview/webviewdialog.h
+syncthingtray usr/lib/
+syncthingtray usr/lib/libsyncthingconnector.so
+syncthingtray usr/lib/libsyncthingconnector.so.1.3.1
+syncthingtray usr/lib/libsyncthingconnector.so.4
+syncthingtray usr/lib/libsyncthingmodel.so
+syncthingtray usr/lib/libsyncthingmodel.so.1.3.1
+syncthingtray usr/lib/libsyncthingmodel.so.4
+syncthingtray usr/lib/libsyncthingwidgets.so
+syncthingtray usr/lib/libsyncthingwidgets.so.1.3.1
+syncthingtray usr/lib/libsyncthingwidgets.so.4
+syncthingtray usr/lib/pkgconfig/
+syncthingtray usr/lib/pkgconfig/syncthingconnector.pc
+syncthingtray usr/lib/pkgconfig/syncthingfileitemaction.pc
+syncthingtray usr/lib/pkgconfig/syncthingmodel.pc
+syncthingtray usr/lib/pkgconfig/syncthingplasmoid.pc
+syncthingtray usr/lib/pkgconfig/syncthingwidgets.pc
+syncthingtray usr/lib/qt/
+syncthingtray usr/lib/qt/plugins/
+syncthingtray usr/lib/qt/plugins/libsyncthingfileitemaction.so
+syncthingtray usr/lib/qt/plugins/plasma/
+syncthingtray usr/lib/qt/plugins/plasma/applets/
+syncthingtray usr/lib/qt/plugins/plasma/applets/libsyncthingplasmoid.so
+syncthingtray usr/share/
+syncthingtray usr/share/applications/
+syncthingtray usr/share/applications/syncthingtray.desktop
+syncthingtray usr/share/bash-completion/
+syncthingtray usr/share/bash-completion/completions/
+syncthingtray usr/share/bash-completion/completions/syncthingctl
+syncthingtray usr/share/bash-completion/completions/syncthingtray
+syncthingtray usr/share/icons/
+syncthingtray usr/share/icons/hicolor/
+syncthingtray usr/share/icons/hicolor/scalable/
+syncthingtray usr/share/icons/hicolor/scalable/apps/
+syncthingtray usr/share/icons/hicolor/scalable/apps/syncthingtray.svg
+syncthingtray usr/share/kservices5/
+syncthingtray usr/share/kservices5/plasma-applet-martchus.syncthingplasmoid.desktop
+syncthingtray usr/share/kservices5/syncthingfileitemaction.desktop
+syncthingtray usr/share/metainfo/
+syncthingtray usr/share/metainfo/syncthingfileitemaction.appdata.xml
+syncthingtray usr/share/metainfo/syncthingplasmoid.appdata.xml
+syncthingtray usr/share/metainfo/syncthingtray.appdata.xml
+syncthingtray usr/share/plasma/
+syncthingtray usr/share/plasma/plasmoids/
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/CompactRepresentation.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/DetailItem.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/DetailView.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/DevicesPage.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/DirectoriesPage.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/DownloadsPage.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/FullRepresentation.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/IconLabel.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/RecentChangesPage.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/StatisticsView.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/TabButton.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/TinyButton.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/ToolBar.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/ToolButton.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/ToolTipTrigger.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/ToolTipView.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/TopLevelItem.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/TopLevelView.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/contents/ui/main.qml
+syncthingtray usr/share/plasma/plasmoids/martchus.syncthingplasmoid/metadata.desktop
+syncthingtray usr/share/syncthingconnector/
+syncthingtray usr/share/syncthingconnector/cmake/
+syncthingtray usr/share/syncthingconnector/cmake/syncthingconnectorConfig.cmake
+syncthingtray usr/share/syncthingconnector/cmake/syncthingconnectorConfigVersion.cmake
+syncthingtray usr/share/syncthingconnector/cmake/syncthingconnectorTargets-release.cmake
+syncthingtray usr/share/syncthingconnector/cmake/syncthingconnectorTargets.cmake
+syncthingtray usr/share/syncthingfileitemaction/
+syncthingtray usr/share/syncthingfileitemaction/cmake/
+syncthingtray usr/share/syncthingfileitemaction/cmake/syncthingfileitemactionConfig.cmake
+syncthingtray usr/share/syncthingfileitemaction/cmake/syncthingfileitemactionConfigVersion.cmake
+syncthingtray usr/share/syncthingfileitemaction/cmake/syncthingfileitemactionTargets-release.cmake
+syncthingtray usr/share/syncthingfileitemaction/cmake/syncthingfileitemactionTargets.cmake
+syncthingtray usr/share/syncthingmodel/
+syncthingtray usr/share/syncthingmodel/cmake/
+syncthingtray usr/share/syncthingmodel/cmake/syncthingmodelConfig.cmake
+syncthingtray usr/share/syncthingmodel/cmake/syncthingmodelConfigVersion.cmake
+syncthingtray usr/share/syncthingmodel/cmake/syncthingmodelTargets-release.cmake
+syncthingtray usr/share/syncthingmodel/cmake/syncthingmodelTargets.cmake
+syncthingtray usr/share/syncthingplasmoid/
+syncthingtray usr/share/syncthingplasmoid/cmake/
+syncthingtray usr/share/syncthingplasmoid/cmake/syncthingplasmoidConfig.cmake
+syncthingtray usr/share/syncthingplasmoid/cmake/syncthingplasmoidConfigVersion.cmake
+syncthingtray usr/share/syncthingplasmoid/cmake/syncthingplasmoidTargets-release.cmake
+syncthingtray usr/share/syncthingplasmoid/cmake/syncthingplasmoidTargets.cmake
+syncthingtray usr/share/syncthingwidgets/
+syncthingtray usr/share/syncthingwidgets/cmake/
+syncthingtray usr/share/syncthingwidgets/cmake/syncthingwidgetsConfig.cmake
+syncthingtray usr/share/syncthingwidgets/cmake/syncthingwidgetsConfigVersion.cmake
+syncthingtray usr/share/syncthingwidgets/cmake/syncthingwidgetsTargets-release.cmake
+syncthingtray usr/share/syncthingwidgets/cmake/syncthingwidgetsTargets.cmake
+```
+
+Of course the exact paths depend on your install prefix and paths of your Qt and Plasma installation.
+
+Maybe something is not missing but installed to the wrong directory. Did the Plasmoid (*not* the stand-alone executable) ever work with your packaging? If it did then I'd try to compare the last working package with the first bad.
