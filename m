@@ -1,104 +1,26 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.requests: rely on patched certifi
-Date: Thu, 08 Dec 2022 11:44:37 +0000
-Message-ID: <205127.patch.8456141e25c6@nixpkgs.nixlore.dev>
-In-Reply-To: <205127@nixpkgs.nixlore.dev>
-References: <205127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-calculator: 2.0.0 -> 2.0.1
+Date: Thu, 08 Dec 2022 12:00:14 +0000
+Message-ID: <205094.c1342620676@nixpkgs.nixlore.dev>
+In-Reply-To: <205094@nixpkgs.nixlore.dev>
+References: <205094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205127/commits/8456141e25c6b2cc293ed6b147c2a0a2d01c2d0a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205094#issuecomment-1342620676
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The where() function in certifi has been patched to allow more consumers
-of the certifi package to use the system ca-bundle.
----
- ...-Nix-default-CA-bundles-over-certifi.patch | 60 -------------------
- .../python-modules/requests/default.nix       |  5 --
- 2 files changed, 65 deletions(-)
- delete mode 100644 pkgs/development/python-modules/requests/0001-Prefer-NixOS-Nix-default-CA-bundles-over-certifi.patch
+#### [pantheon.elementary-calculator](https://github.com/elementary/calculator): [2.0.0 → 2.0.1](https://github.com/elementary/calculator/compare/2.0.0...2.0.1)
 
-diff --git a/pkgs/development/python-modules/requests/0001-Prefer-NixOS-Nix-default-CA-bundles-over-certifi.patch b/pkgs/development/python-modules/requests/0001-Prefer-NixOS-Nix-default-CA-bundles-over-certifi.patch
-deleted file mode 100644
-index de6a4b5c1b57..000000000000
---- a/pkgs/development/python-modules/requests/0001-Prefer-NixOS-Nix-default-CA-bundles-over-certifi.patch
-+++ /dev/null
-@@ -1,60 +0,0 @@
--From b36083efafec5a3c1c5864cd0b62367ddf3856ae Mon Sep 17 00:00:00 2001
--From: Keshav Kini <keshav.kini@gmail.com>
--Date: Sun, 16 May 2021 20:35:24 -0700
--Subject: [PATCH] Prefer NixOS/Nix default CA bundles over certifi
--
--Normally, requests gets its default CA bundle from the certifi
--package.  On NixOS and when using Nix on non-NixOS platforms, we would
--rather default to using our own certificate bundles controlled by the
--Nix/NixOS user.
--
--This commit overrides requests.certs.where(), which previously was
--just aliased to certifi.where(), so that now it does the following:
--
--- When run by Nix on non-NixOS, the environment variable
--  $NIX_SSL_CERT_FILE will point to the CA bundle we're using, so we
--  use that.
--
--- When running on NixOS, the CA bundle we're using has the static path
--  /etc/ssl/certs/ca-certificates.crt , so we use that.
--
--- Otherwise, we fall back to the original behavior of using certifi's
--  CA bundle.  Higher in the call stack, users of requests can also
--  explicitly specify a CA bundle to use, which overrides all this
--  logic.
-----
-- requests/certs.py | 18 +++++++++++++++++-
-- 1 file changed, 17 insertions(+), 1 deletion(-)
--
--diff --git a/requests/certs.py b/requests/certs.py
--index d1a378d7..faf462b7 100644
----- a/requests/certs.py
--+++ b/requests/certs.py
--@@ -12,7 +12,23 @@ If you are packaging Requests, e.g., for a Linux distribution or a managed
-- environment, you can change the definition of where() to return a separately
-- packaged CA bundle.
-- """
---from certifi import where
--+
--+import os
--+
--+import certifi
--+
--+
--+def where():
--+    nix_ssl_cert_file = os.getenv("NIX_SSL_CERT_FILE")
--+    if nix_ssl_cert_file and os.path.exists(nix_ssl_cert_file):
--+        return nix_ssl_cert_file
--+
--+    nixos_ca_bundle = "/etc/ssl/certs/ca-certificates.crt"
--+    if os.path.exists(nixos_ca_bundle):
--+        return nixos_ca_bundle
--+
--+    return certifi.where()
--+
-- 
-- if __name__ == '__main__':
--     print(where())
---- 
--2.31.1
--
-diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-index 5eab25fa3e15..d7230c532eb2 100644
---- a/pkgs/development/python-modules/requests/default.nix
-+++ b/pkgs/development/python-modules/requests/default.nix
-@@ -27,11 +27,6 @@ buildPythonPackage rec {
-     hash = "sha256-fFWZsQL+3apmHIJsVqtP7ii/0X9avKHrvj5/GdfJeYM=";
-   };
- 
--  patches = [
--    # Use the default NixOS CA bundle from the certifi package
--    ./0001-Prefer-NixOS-Nix-default-CA-bundles-over-certifi.patch
--  ];
--
-   propagatedBuildInputs = [
-     brotlicffi
-     certifi
+- [x] [`Update Gettext Action`](https://github.com/elementary/calculator/commit/47432b3ec2815e143f45cb34f83dc41245b9d453)
+- [x] [`Update io.elementary.calculator.appdata.xml.in`](https://github.com/elementary/calculator/commit/f0384ee6fee18de8d2eebb472772628e769fc08a)
+- [x] [`Redesign app icon (#232)`](https://github.com/elementary/calculator/commit/e20c6c204a70327f00904c6d1fa97c0d87d95c12)
+- [x] [`Update Flatpak runtime to 7.1 (#233)`](https://github.com/elementary/calculator/commit/72b5214b9e9d0561ef8a279a13cd77b330a7371e)
+- [x] [`Changed HeaderBar Style to Granite.STYLE_CLASS_FLAT (#213)`](https://github.com/elementary/calculator/commit/e1529855097f4af2d44311e0ee31bdf4e7b33917)
+- [x] [`Update io.elementary.calculator.appdata.xml.in`](https://github.com/elementary/calculator/commit/2deca6e5f937528b133fc92aa133e5f8ac502fd0)
+- [x] [`Release 2.0.1 (#230)`](https://github.com/elementary/calculator/commit/c998066a2a3af0f96a5a8c3c8366012563056194)
+  - Tags: `2.0.1`
+  - Files: `meson.build`
+- [ ] [`Update screenshots (#234)`](https://github.com/elementary/calculator/commit/ca382d8723e3a31b08dc6e30036154eae595efd1)
