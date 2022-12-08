@@ -1,21 +1,15 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgbrd-grabber: fix build
-Date: Thu, 08 Dec 2022 14:52:47 +0000
-Message-ID: <204863.c1342854297@nixpkgs.nixlore.dev>
-In-Reply-To: <204863@nixpkgs.nixlore.dev>
-References: <204863@nixpkgs.nixlore.dev>
+Subject: Re: escript is not in $PATH
+Date: Thu, 08 Dec 2022 15:13:09 +0000
+Message-ID: <204781.c1342882952@nixpkgs.nixlore.dev>
+In-Reply-To: <204781@nixpkgs.nixlore.dev>
+References: <204781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204863#issuecomment-1342854297
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204781#issuecomment-1342882952
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should set
-```nix
-preBuild = ''
-  export HOME=$TMPDIR
-'';
-```
-to fix the darwin builds
+ErlangR25.elixir will only install elixir, you have to install erlang as well with just erlangR25 (i think , not 100% sure , its been a long time since i looked at this )
