@@ -1,17 +1,19 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 6.1-rc3 -> 6.1-rc8
-Date: Thu, 08 Dec 2022 15:15:35 +0000
-Message-ID: <204934.r1210254351@nixpkgs.nixlore.dev>
-In-Reply-To: <204934@nixpkgs.nixlore.dev>
-References: <204934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sccache: 0.3.1 -> 0.3.3
+Date: Thu, 08 Dec 2022 15:25:14 +0000
+Message-ID: <205000.rc1043480914@nixpkgs.nixlore.dev>
+In-Reply-To: <205000.rc1043113168@nixpkgs.nixlore.dev>
+References: <205000@nixpkgs.nixlore.dev> <205000.rc1043113168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204934#pullrequestreview-1210254351
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205000#discussion_r1043480914
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/sccache/default.nix b/pkgs/development/tools/misc/sccache/default.nix
+> @@ -1,17 +1,17 @@
+> -{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config, openssl, Security }:
 
-Reviewed-by: aacebedo <aacebedo@users.noreply.github.com>
+The [documented convention](https://nixos.org/manual/nixpkgs/unstable/#sec-syntax) is to sort in the order used with the exception of lib
