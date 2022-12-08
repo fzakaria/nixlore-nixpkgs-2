@@ -1,50 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/prometheus.exporters.smartctl: Simplify DeviceAllow logic
-Date: Thu, 08 Dec 2022 09:30:14 +0000
-Message-ID: <205123.patch.fdcc9e8202c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/tests/prometheus-exporters.smartctl: update test script
+Date: Thu, 08 Dec 2022 09:30:15 +0000
+Message-ID: <205123.patch.c7fbae128947@nixpkgs.nixlore.dev>
 In-Reply-To: <205123@nixpkgs.nixlore.dev>
 References: <205123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123/commits/fdcc9e8202c95eed45cd673afa880171330bb1a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123/commits/c7fbae128947d4c656e40386c2ab5c4337f03ecd
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting up the DeviceAllow list with explicitly configured devices was a
-nice idea, but sometimes a configured device (`/dev/nvme0n1` an NVMe
-namespace) has a parent device (`/dev/nvme0`) that smartctl needs to
-access to query metrics.
+We can't actually get metrics for a virtual disk drive so the exporter
+fails to start with 0.9.x.
 
-Falling back to the block and character definitions is probably a valid
-fallback.
+Instead let's just make sure it said that /dev/vda was unavailable.
 ---
- .../monitoring/prometheus/exporters/smartctl.nix   | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ nixos/tests/prometheus-exporters.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-index 302b1d5202cd..0c5648c14149 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-@@ -46,15 +46,11 @@ in {
-         "CAP_SYS_ADMIN"
-       ];
-       DevicePolicy = "closed";
--      DeviceAllow = lib.mkOverride 50 (
--        if cfg.devices != [] then
--          cfg.devices
--        else [
--          "block-blkext rw"
--          "block-sd rw"
--          "char-nvme rw"
--        ]
--      );
-+      DeviceAllow = lib.mkOverride 50 [
-+        "block-blkext rw"
-+        "block-sd rw"
-+        "char-nvme rw"
-+      ];
-       ExecStart = ''
-         ${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter ${args}
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index cdf666378fa3..8b40d7e41c00 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -1086,13 +1086,8 @@ let
+         ];
+       };
+       exporterTest = ''
+-        wait_for_unit("prometheus-smartctl-exporter.service")
+-        wait_for_open_port(9633)
+         wait_until_succeeds(
+-          "curl -sSf 'localhost:9633/metrics'"
+-        )
+-        wait_until_succeeds(
+-            'journalctl -eu prometheus-smartctl-exporter.service -o cat | grep "/dev/vda: Unable to detect device type"'
++            'journalctl -eu prometheus-smartctl-exporter.service -o cat | grep "Device unavailable"'
+         )
        '';
+     };
