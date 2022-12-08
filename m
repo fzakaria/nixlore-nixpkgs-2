@@ -1,58 +1,39 @@
-From: "cakmakb" <cakmakb@users.noreply.github.com>
+From: "kadel" <kadel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nvidia drivers fail to install
-Date: Thu, 08 Dec 2022 10:05:22 +0000
-Message-ID: <205125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] crc: 2.6.0 -> 2.11.0
+Date: Thu, 08 Dec 2022 10:28:20 +0000
+Message-ID: <205126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205125
-X-GitHub-Login: cakmakb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205126
+X-GitHub-Login: kadel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-- Add this into configuration.nix:
-```console
-nixpkgs.config.allowUnfree = true;
-services.xserver.videoDrivers = [ "nvidia" ];
-hardware.opengl.enable = true;
-hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.production;
-```
-- execute: sudo nixos-rebuild switch 
+###### Description of changes
 
-### Expected behavior
-Successfull installation of nvidia drivers
+###### Things done
 
-### Build log
-[Link](https://gist.github.com/cakmakb/cc5acbd09f9a6550eade9f9364c118a5)
-
-### Hardware
-- HP Zbook G6 17
-- CPU: Intel Xeon e-2286m
-- GPU: Nvidia Quadro RTX 5000
-
-### Additional context
-- Tested with hybrid graphics on/off
-- Tested with Kernels 4.19, 5.15, 6.0
-- Nvidia drivers 515-520 worked before on Pop_Os!/EndeavourOS on Kernels 5.1x, 5.19, 6.0
-- I tried stable, production, latest, beta, vulkan_beta and even legacy_470 without success. The examples here used production. 
-- Tested different USB drives and even a DVD as installation media.
-- Booted into a live session from the install media, inserted the lines above into configuration.nix and tried to rebuild. On an older Laptop with a Nvidia card the driver is installed successfully, but not on this machine.
-- If I boot with kernel parameter "acpi=off" the installation is successful!
-- After installation with acpi=off and removal of the kernel parameter the nvidia driver is in a working condition
-
-### Metadata
-```console
-[cakmakb@hpZbook17:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.81, NixOS, 22.11 (Raccoon), 22.11.691.5528350186a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(cakmakb): `""`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/205125
+GitHub: https://github.com/NixOS/nixpkgs/pull/205126
+base-commit: 8c7d471cb71fa26ac03099a31e0f0422bebb49ab
