@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] multipath-tools: 0.8.3 -> 0.9.3
-Date: Thu, 08 Dec 2022 20:50:17 +0000
-Message-ID: <199710.c1343336028@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2022 21:53:40 +0000
+Message-ID: <199710.c1343420975@nixpkgs.nixlore.dev>
 In-Reply-To: <199710@nixpkgs.nixlore.dev>
 References: <199710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199710#issuecomment-1343336028
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199710#issuecomment-1343420975
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this broke the test/module, because `multipath_dir` was dropped.
+So this _double_-broke the nixos test on unstable? Hard to avoid really...
