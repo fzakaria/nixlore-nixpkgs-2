@@ -1,39 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/29] python3Packages.pyvesync: 2.0.4 -> 2.1.1
-Date: Thu, 08 Dec 2022 00:16:17 +0000
-Message-ID: <205071.patch.0843740e4e69@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/29] python3Packages.sense-energy: 0.10.4 -> 0.11.0
+Date: Thu, 08 Dec 2022 00:16:18 +0000
+Message-ID: <205071.patch.f34cfe42a3fb@nixpkgs.nixlore.dev>
 In-Reply-To: <205071@nixpkgs.nixlore.dev>
 References: <205071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205071/commits/0843740e4e69d42b5ae731bb92fed096e66f9d27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205071/commits/f34cfe42a3fb510d6fc966947806c39bd35ee2b5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/scottbonline/sense/releases/tag/0.11.0
 ---
- pkgs/development/python-modules/pyvesync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sense-energy/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
-index 19d8fee57ef4..58cb26d1e9bb 100644
---- a/pkgs/development/python-modules/pyvesync/default.nix
-+++ b/pkgs/development/python-modules/pyvesync/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/sense-energy/default.nix b/pkgs/development/python-modules/sense-energy/default.nix
+index b3f2d6955709..22e7b4897e0a 100644
+--- a/pkgs/development/python-modules/sense-energy/default.nix
++++ b/pkgs/development/python-modules/sense-energy/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "pyvesync";
--  version = "2.0.4";
-+  version = "2.1.1";
+   pname = "sense-energy";
+-  version = "0.10.4";
++  version = "0.11.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-1Svz/9ZS5ynr88/We1fa+H1IGdC5ljUa4M5O8X+muX4=";
-+    sha256 = "sha256-ulYOzCIpHkL/2nQExomoV4mLkU6e0ns4MHxEbjCPGrQ=";
+   disabled = pythonOlder "3.7";
+@@ -19,9 +19,13 @@ buildPythonPackage rec {
+     owner = "scottbonline";
+     repo = "sense";
+     rev = version;
+-    hash = "sha256-yflI17lLZMXXB0ye+jz3VWWMdZtcBTwbg8deA4ENmWw=";
++    hash = "sha256-QX8CPf3o0IaAhjWYeUjDoAgktNrh/sSRjFhOweAxxco=";
    };
  
++  postPatch = ''
++    sed -i '/download_url/d' setup.py
++  '';
++
    propagatedBuildInputs = [
+     aiohttp
+     requests
