@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.28.182 -> 4.29.149
-Date: Thu, 08 Dec 2022 21:52:04 +0000
-Message-ID: <201103.merged.1670536324@nixpkgs.nixlore.dev>
-In-Reply-To: <201103@nixpkgs.nixlore.dev>
-References: <201103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: 5.65 -> 5.66
+Date: Thu, 08 Dec 2022 23:05:19 +0000
+Message-ID: <201149.merged.1670540719@nixpkgs.nixlore.dev>
+In-Reply-To: <201149@nixpkgs.nixlore.dev>
+References: <201149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201103
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201149
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b8752bb65f7d0ecae44d9e9c68268e840e15324.
+Merged into staging as ce0f61b350e44e86929651e6aef30b0fca151475.
