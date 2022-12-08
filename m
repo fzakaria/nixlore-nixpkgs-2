@@ -1,63 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.1
-Date: Thu, 08 Dec 2022 18:55:56 +0000
-Message-ID: <205123.c1343188806@nixpkgs.nixlore.dev>
-In-Reply-To: <205123@nixpkgs.nixlore.dev>
-References: <205123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prometheus-smartctl-exporter: fix nvme scanning
+Date: Thu, 08 Dec 2022 18:57:22 +0000
+Message-ID: <205165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123#issuecomment-1343188806
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205165
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh. Now it stopped working for me again and I don't get why.
+As discussed a few times, it seems to be the only way to make smartctl work for NVMe devices and so enabling it when smartctl exporter is enabled.
 
-```nix
-  services.prometheus.exporters.smartctl = {
-    enable = true;
-    devices = [
-      "/dev/nvme0n1"
-      "/dev/nvme1n1"
-    ];
-  };
-```
+https://github.com/NixOS/nixpkgs/commit/12c26aca1fd55ab99f831bedc865a626eee39f80
 
-```
-ExecStart=/nix/store/2z8xfw2kz732kmz8halkmc8fgln3h93s-smartctl_exporter-0.9.1/bin/smartctl_exporter --web.listen-address="0.0.0.0:9633" --smartctl.path="/nix/store/d0v92myqqng697x4r6fdsvf6rcq930xz-smartmontools-7.3/bin/smartctl" --smartctl.interval="60s" --smartctl.device=/dev/nvme0n1 --smartctl.device=/dev/nvme1n1
-```
+It's independent of #205123 and compatible with both versions
 
-```
-❯ ls -la /dev/nvme?n?
-brw-rw---- 1 root disk 259, 0  6. Dez 23:05 /dev/nvme0n1
-brw-rw---- 1 root disk 259, 2  6. Dez 20:53 /dev/nvme1n1
-```
+Not the most elegant way to handle it, would be happy to learn a better way
 
-```
-Dez 08 19:53:20 gaia systemd[1]: Started prometheus-smartctl-exporter.service.
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.948Z caller=main.go:90 level=info msg="Starting smartctl_exporter" version="(version=0.9.1, branch=, revision=)"
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.948Z caller=main.go:91 level=info msg="Build context" build_context="(go=go1.19.3, user=, date=)"
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.958Z caller=main.go:112 level=warn msg="Device unavailable" name=/dev/nvme0n1
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.958Z caller=main.go:112 level=warn msg="Device unavailable" name=/dev/nvme1n1
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.958Z caller=main.go:119 level=info msg="No devices specified, trying to load them automatically"
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.967Z caller=readjson.go:69 level=warn msg="S.M.A.R.T. output reading" err="exit status 2"
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.967Z caller=readjson.go:123 level=error msg="Device open failed, device did not return an IDENTIFY DEVICE structure, or device is in a low-power mode"
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.967Z caller=readjson.go:155 level=error msg="Smartctl open device: /dev/nvme0 failed: Permission denied"
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.977Z caller=readjson.go:69 level=warn msg="S.M.A.R.T. output reading" err="exit status 2"
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.977Z caller=readjson.go:123 level=error msg="Device open failed, device did not return an IDENTIFY DEVICE structure, or device is in a low-power mode"
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.977Z caller=readjson.go:155 level=error msg="Smartctl open device: /dev/nvme1 failed: Permission denied"
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.977Z caller=tls_config.go:232 level=info msg="Listening on" address=[::]:9633
-Dez 08 19:53:20 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:20.977Z caller=tls_config.go:235 level=info msg="TLS is disabled." http2=false address=[::]:9633
-Dez 08 19:53:26 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:26.776Z caller=readjson.go:69 level=warn msg="S.M.A.R.T. output reading" err="exit status 2"
-Dez 08 19:53:26 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:26.776Z caller=readjson.go:123 level=error msg="Device open failed, device did not return an IDENTIFY DEVICE structure, or device is in a low-power mode"
-Dez 08 19:53:26 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:26.776Z caller=readjson.go:155 level=error msg="Smartctl open device: /dev/nvme0 failed: Permission denied"
-Dez 08 19:53:26 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:26.793Z caller=readjson.go:69 level=warn msg="S.M.A.R.T. output reading" err="exit status 2"
-Dez 08 19:53:26 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:26.793Z caller=readjson.go:123 level=error msg="Device open failed, device did not return an IDENTIFY DEVICE structure, or device is in a low-power mode"
-Dez 08 19:53:26 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:26.793Z caller=readjson.go:155 level=error msg="Smartctl open device: /dev/nvme1 failed: Permission denied"
-Dez 08 19:53:31 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:31.034Z caller=readjson.go:69 level=warn msg="S.M.A.R.T. output reading" err="exit status 2"
-Dez 08 19:53:31 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:31.034Z caller=readjson.go:123 level=error msg="Device open failed, device did not return an IDENTIFY DEVICE structure, or device is in a low-power mode"
-Dez 08 19:53:31 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:31.034Z caller=readjson.go:155 level=error msg="Smartctl open device: /dev/nvme0 failed: Permission denied"
-Dez 08 19:53:31 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:31.044Z caller=readjson.go:69 level=warn msg="S.M.A.R.T. output reading" err="exit status 2"
-Dez 08 19:53:31 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:31.044Z caller=readjson.go:123 level=error msg="Device open failed, device did not return an IDENTIFY DEVICE structure, or device is in a low-power mode"
-Dez 08 19:53:31 gaia smartctl_exporter[2336395]: ts=2022-12-08T18:53:31.044Z caller=readjson.go:155 level=error msg="Smartctl open device: /dev/nvme1 failed: Permission denied"
+P.S. I've tested it multiple time in a VM and it seems to be working correctly
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205165
+base-commit: 6ddd81bf116f33f66d1a72747bb75bd3e30d3e61
