@@ -1,67 +1,15 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sosreport: 4.3 -> 4.4
-Date: Thu, 08 Dec 2022 13:49:43 +0000
-Message-ID: <205134.patch.0df169a62a58@nixpkgs.nixlore.dev>
-In-Reply-To: <205134@nixpkgs.nixlore.dev>
-References: <205134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexyl: 0.11.0 -> 0.12.0, add figsoda to maintainers
+Date: Thu, 08 Dec 2022 13:50:19 +0000
+Message-ID: <205081.merged.1670507419@nixpkgs.nixlore.dev>
+In-Reply-To: <205081@nixpkgs.nixlore.dev>
+References: <205081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205134/commits/0df169a62a587a93f7231361cfe6897af85bf4c3
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205081
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../logging/sosreport/default.nix             | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/applications/logging/sosreport/default.nix b/pkgs/applications/logging/sosreport/default.nix
-index eb4f812767ad..8f4d06939f01 100644
---- a/pkgs/applications/logging/sosreport/default.nix
-+++ b/pkgs/applications/logging/sosreport/default.nix
-@@ -1,36 +1,33 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , gettext
-+, magic
- , pexpect
-+, pyyaml
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "sosreport";
--  version = "4.3";
-+  version = "4.4";
- 
-   src = fetchFromGitHub {
-     owner = "sosreport";
-     repo = "sos";
-     rev = version;
--    sha256 = "sha256-fLEYRRQap7xqSyUU9MAV8cxxYKydHjn8J147VTXSf78=";
-+    sha256 = "sha256-xbL/4CmDnygiL/u3Jsa6fAkO4YfklDzuFMsxSGy1Ra4=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # fix sos --help
--      url = "https://github.com/sosreport/sos/commit/ac4eb48fa35c13b99ada41540831412480babf8d.patch";
--      sha256 = "sha256-6ZRoDDZN2KkHTXOKuHTAquB/HTIUppodmx83WxxYFP0=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     gettext
-   ];
- 
-   propagatedBuildInputs = [
-+    magic
-     pexpect
-+    pyyaml
-+    setuptools
-   ];
- 
-   # requires avocado-framework 94.0, latest version as of writing is 96.0
+Merged into master as 4f482d0a6e65fb8769f384549448c7a4751556dc.
