@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskellPackages.gi-xlib:_use_xorg.*_packages_di?= =?utf-8?q?rectly_instead_of_xlib=E2=80=A6?=
-Date: Thu, 08 Dec 2022 22:50:31 +0000
-Message-ID: <204751.closed.1670539831@nixpkgs.nixlore.dev>
-In-Reply-To: <204751@nixpkgs.nixlore.dev>
-References: <204751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yosys: 0.23 -> 0.24
+Date: Thu, 08 Dec 2022 23:10:31 +0000
+Message-ID: <204832.r1210899941@nixpkgs.nixlore.dev>
+In-Reply-To: <204832@nixpkgs.nixlore.dev>
+References: <204832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204751
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204832#pullrequestreview-1210899941
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
