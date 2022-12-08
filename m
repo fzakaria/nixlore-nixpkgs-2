@@ -1,31 +1,21 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Wed, 07 Dec 2022 22:40:21 +0000
-Message-ID: <175649.c1341687569@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2022 00:01:22 +0000
+Message-ID: <175649.c1341774637@nixpkgs.nixlore.dev>
 In-Reply-To: <175649@nixpkgs.nixlore.dev>
 References: <175649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1341687569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1341774637
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-something that checks for unsubstituted template variables would be good ( these `@gettextNeedsLdflags@`)
-it will make the migrations much easier
-
-quick `grep -E`/`rg` pattern `'@(.*?)@'`
-
-a good regex would not match 
-![image](https://user-images.githubusercontent.com/56650223/206316559-300a6259-da26-4798-85e3-67ee9bef2845.png)
-and 
-![image](https://user-images.githubusercontent.com/56650223/206316590-5a71cb67-ff51-445f-bab8-d609ca588b9e.png)
-
-
-EDIT:
-doesn't match either of those
+the gcc's need fixes for structuredAttrs (probably just moving stuff to the env attrset)
 ```
-rg '@(?!.*[\[\/\.])(\S+?)@' --pcre2
+gcc> ../../gcc-11.3.0/gcc/lto-compress.c:34:10: fatal error: zlib.h: No such file or directory
+gcc>    34 | #include <zlib.h>
+gcc>       |          ^~~~~~~~
 ```
-https://regex101.com/r/ehLlVD/1
+that's a bit of a bigger job so let's do it in a separate pr
