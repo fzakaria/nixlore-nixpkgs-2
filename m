@@ -1,42 +1,58 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "Ian-Woo Kim" <ianwookim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ogdf: 2020.02 -> 2022.02
-Date: Thu, 08 Dec 2022 18:28:11 +0000
-Message-ID: <205164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ogdf: version up 2022.02.
+Date: Thu, 08 Dec 2022 18:28:12 +0000
+Message-ID: <205164.patch.550ec3fe315c@nixpkgs.nixlore.dev>
+In-Reply-To: <205164@nixpkgs.nixlore.dev>
+References: <205164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205164/commits/550ec3fe315c1950b6495732d294ee6840d9e4db
 X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade version and  removed unnecessary hardening customization.
-Tested locally on x86_64-linux, x86_64-darwin and aarch64-darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205164
-base-commit: 492690e9234df8ccb0afa1abdb1e795823104558
+ pkgs/development/libraries/ogdf/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/ogdf/default.nix b/pkgs/development/libraries/ogdf/default.nix
+index bee64afd2900..d1f1f54ec01b 100644
+--- a/pkgs/development/libraries/ogdf/default.nix
++++ b/pkgs/development/libraries/ogdf/default.nix
+@@ -2,31 +2,25 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ogdf";
+-  version = "2020.02";
++  version = "2022.02";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = "catalpa-202002";
+-    sha256 = "0drrs8zh1097i5c60z9g658vs9k1iinkav8crlwk722ihfm1vxqd";
++    rev = "dogwood-202202";
++    sha256 = "sha256-zkQ6sS0EUmiigv3T7To+tG3XbFbR3XEbFo15oQ0bWf0=";
+   };
+ 
+   nativeBuildInputs = [ cmake doxygen ];
+ 
+   cmakeFlags = [ "-DCMAKE_CXX_FLAGS=-fPIC" ];
+ 
+-  # Without disabling hardening for format, the build fails with
+-  # the following error.
+-  #> /build/source/src/coin/CoinUtils/CoinMessageHandler.cpp:766:35: error: format not a string literal and no format arguments [-Werror=format-security]
+-  #> 766 |      sprintf(messageOut_,format_+2);
+-  hardeningDisable = [ "format" ];
+-
+   meta = with lib; {
+     description = "Open Graph Drawing Framework/Open Graph algorithms and Data structure Framework";
+     homepage = "http://www.ogdf.net";
+     license = licenses.gpl2;
+     maintainers = [ maintainers.ianwookim ];
+-    platforms = platforms.i686 ++ platforms.x86_64;
++    platforms = platforms.all;
+     longDescription = ''
+       OGDF stands both for Open Graph Drawing Framework (the original name) and
+       Open Graph algorithms and Data structures Framework.
