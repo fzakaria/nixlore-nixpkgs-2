@@ -1,31 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Thu, 08 Dec 2022 22:01:34 +0000
-Message-ID: <205190.rc1043865353@nixpkgs.nixlore.dev>
-In-Reply-To: <205190.r1210819282@nixpkgs.nixlore.dev>
-References: <205190@nixpkgs.nixlore.dev> <205190.r1210819282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] drawio: 20.3.0 -> 20.6.1
+Date: Thu, 08 Dec 2022 22:01:41 +0000
+Message-ID: <205192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1043865353
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205192
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path-design.md b/lib/path-design.md
-> @@ -0,0 +1,177 @@
-> [...]
-> +Context: Relative paths can have `..` components, which refer to the parent directory
-> +
-> +Decision: `..` path components in relative paths are not supported, nor as inputs nor as outputs.
-> +
-> +
-> +Arguments
-> +
-> +- :heavy_plus_sign: It requires resolving symlinks to have proper behavior, since e.g. `foo/..` would not be the same as `.` if `foo` is a symlink.
+Bot-based backport to `release-22.11`, triggered by a label in #205175.
 
-```suggestion
-- :heavy_plus_sign: If we'd want symlinks to behave according to the "physical" interpretation, it requires resolving symlinks, since e.g. `foo/..` would not be the same as `.` if `foo` is a symlink.
-  - :heavy_plus_sign: The "logical" interpretation is also valid, and is used by some software. It is simpler and therefore perhaps more secure.
-  - :heavy_plus_sign: Mixing both models can lead to surprises.
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205192
+base-commit: 1e66c9ebcb4176bc38782ad33069ca4fb4a32bff
