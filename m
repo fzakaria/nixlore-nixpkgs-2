@@ -1,27 +1,17 @@
-From: "cakmakb" <cakmakb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia drivers fail to install
-Date: Thu, 08 Dec 2022 11:02:11 +0000
-Message-ID: <205125.c1342537947@nixpkgs.nixlore.dev>
-In-Reply-To: <205125@nixpkgs.nixlore.dev>
-References: <205125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.1
+Date: Thu, 08 Dec 2022 11:02:26 +0000
+Message-ID: <205123.r1209885784@nixpkgs.nixlore.dev>
+In-Reply-To: <205123@nixpkgs.nixlore.dev>
+References: <205123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205125#issuecomment-1342537947
-X-GitHub-Login: cakmakb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123#pullrequestreview-1209885784
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your reply! 
+Thanks, that's looking great, and it works on my desktop where the previous PR did not.
 
-It doesn't make sense for me either but thats just what happens. If I boot the same installation media on my old Schenker Laptop copy
-
-```console
-# NVIDIA drivers are unfree.
-  nixpkgs.config.allowUnfree = true;
-
-  services.xserver.videoDrivers = [ "nvidia" ];
-  hardware.opengl.enable = true;
-```
-
-from the [Wiki](https://nixos.wiki/wiki/Nvidia) it works. If I do exactly the same on the HP it fails.
+There is still the issue that auto-discovery fails to interact with bare NVMe devices, but you seem to have already found the udev rule to resolve that. So I wonder whether we want to include it in the module.
