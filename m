@@ -1,19 +1,23 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adguardhome: 0.107.19 -> 0.107.20
-Date: Thu, 08 Dec 2022 23:06:16 +0000
-Message-ID: <205197.r1210896750@nixpkgs.nixlore.dev>
-In-Reply-To: <205197@nixpkgs.nixlore.dev>
-References: <205197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pip-requirements-parser: 31.2.0 -> 32.0.0
+Date: Thu, 08 Dec 2022 23:08:00 +0000
+Message-ID: <205216.c1343489593@nixpkgs.nixlore.dev>
+In-Reply-To: <205216@nixpkgs.nixlore.dev>
+References: <205216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205197#pullrequestreview-1210896750
-X-GitHub-Login: numkem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205216#issuecomment-1343489593
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 205216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  5 packages built:
 
-Reviewed-by: numkem <numkem@users.noreply.github.com>
+- pip-audit
+- python310Packages.pip-requirements-parser
+- python310Packages.scancode-toolkit
+- python39Packages.pip-requirements-parser
+- python39Packages.scancode-toolkit
