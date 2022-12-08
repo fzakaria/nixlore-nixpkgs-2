@@ -1,117 +1,60 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glibc: revert one patch from those added in parent commit
-Date: Thu, 08 Dec 2022 13:39:42 +0000
-Message-ID: <205133.patch.5dffcba8fe7b@nixpkgs.nixlore.dev>
-In-Reply-To: <205133@nixpkgs.nixlore.dev>
-References: <205133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sosreport: 4.3 -> 4.4
+Date: Thu, 08 Dec 2022 13:49:42 +0000
+Message-ID: <205134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205133/commits/5dffcba8fe7bd664d0da16dbe2a155a674ab9088
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205134
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now.  It causes issues in python3Packages.twisted testsuite,
-so maybe it's buggy.  The tests might be buggy instead, but so far
-we've had no report of the issues that are to be fixed by the patch.
-https://github.com/NixOS/nixpkgs/pull/201805#issuecomment-1342735635
----
- pkgs/development/libraries/glibc/common.nix   |  3 +
- .../libraries/glibc/revert-mktime.patch       | 73 +++++++++++++++++++
- 2 files changed, 76 insertions(+)
- create mode 100644 pkgs/development/libraries/glibc/revert-mktime.patch
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 88b101ced703..61c0c92d5280 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -72,6 +72,9 @@ stdenv.mkDerivation ({
-        */
-       ./2.35-master.patch.gz
- 
-+      /* Revert this patch contained in the previous bundle.  For now, until we know more. */
-+      ./revert-mktime.patch
-+
-       /* Allow NixOS and Nix to handle the locale-archive. */
-       ./nix-locale-archive.patch
- 
-diff --git a/pkgs/development/libraries/glibc/revert-mktime.patch b/pkgs/development/libraries/glibc/revert-mktime.patch
-new file mode 100644
-index 000000000000..d691213e8657
---- /dev/null
-+++ b/pkgs/development/libraries/glibc/revert-mktime.patch
-@@ -0,0 +1,73 @@
-+commit f6d4c1ac648c4ff8baad94500df0bb13108a4f79
-+Author: Paul Eggert <eggert@cs.ucla.edu>
-+Date:   Thu Sep 8 20:08:32 2022 -0500
-+
-+    REVERT: mktime: improve heuristic for ca-1986 Indiana DST
-+    
-+    This patch syncs mktime.c from Gnulib, fixing a
-+    problem reported by Mark Krenz <https://bugs.gnu.org/48085>,
-+    and it should fix BZ#29035 too.
-+    * time/mktime.c (__mktime_internal): Be more generous about
-+    accepting arguments with the wrong value of tm_isdst, by falling
-+    back to a one-hour DST difference if we find no nearby DST that is
-+    unusual.  This fixes a problem where "1986-04-28 00:00 EDT" was
-+    rejected when TZ="America/Indianapolis" because the nearest DST
-+    timestamp occurred in 1970, a temporal distance too great for the
-+    old heuristic.  This also also narrows the search a bit, which
-+    is a minor performance win.
-+    
-+    (cherry picked from commit 83859e1115269cf56d21669361d4ddbe2687831c)
-+
-+diff --git b/time/mktime.c a/time/mktime.c
-+index e9a6006710..494c89bf54 100644
-+--- b/time/mktime.c
-++++ a/time/mktime.c
-+@@ -429,13 +429,8 @@ __mktime_internal (struct tm *tp,
-+ 	 time with the right value, and use its UTC offset.
-+ 
-+ 	 Heuristic: probe the adjacent timestamps in both directions,
-+-	 looking for the desired isdst.  If none is found within a
-+-	 reasonable duration bound, assume a one-hour DST difference.
-+-	 This should work for all real time zone histories in the tz
-+-	 database.  */
-+-
-+-      /* +1 if we wanted standard time but got DST, -1 if the reverse.  */
-+-      int dst_difference = (isdst == 0) - (tm.tm_isdst == 0);
-++	 looking for the desired isdst.  This should work for all real
-++	 time zone histories in the tz database.  */
-+ 
-+       /* Distance between probes when looking for a DST boundary.  In
-+ 	 tzdata2003a, the shortest period of DST is 601200 seconds
-+@@ -446,14 +441,12 @@ __mktime_internal (struct tm *tp,
-+ 	 periods when probing.  */
-+       int stride = 601200;
-+ 
-+-      /* In TZDB 2021e, the longest period of DST (or of non-DST), in
-+-	 which the DST (or adjacent DST) difference is not one hour,
-+-	 is 457243209 seconds: e.g., America/Cambridge_Bay with leap
-+-	 seconds, starting 1965-10-31 00:00 in a switch from
-+-	 double-daylight time (-05) to standard time (-07), and
-+-	 continuing to 1980-04-27 02:00 in a switch from standard time
-+-	 (-07) to daylight time (-06).  */
-+-      int duration_max = 457243209;
-++      /* The longest period of DST in tzdata2003a is 536454000 seconds
-++	 (e.g., America/Jujuy starting 1946-10-01 01:00).  The longest
-++	 period of non-DST is much longer, but it makes no real sense
-++	 to search for more than a year of non-DST, so use the DST
-++	 max.  */
-++      int duration_max = 536454000;
-+ 
-+       /* Search in both directions, so the maximum distance is half
-+ 	 the duration; add the stride to avoid off-by-1 problems.  */
-+@@ -490,11 +483,6 @@ __mktime_internal (struct tm *tp,
-+ 	      }
-+ 	  }
-+ 
-+-      /* No unusual DST offset was found nearby.  Assume one-hour DST.  */
-+-      t += 60 * 60 * dst_difference;
-+-      if (mktime_min <= t && t <= mktime_max && convert_time (convert, t, &tm))
-+-	goto offset_found;
-+-
-+       __set_errno (EOVERFLOW);
-+       return -1;
-+     }
+Release notes: https://github.com/sosreport/sos/releases/tag/4.4
+
+`sudo sos report` 4.3 didn't work for me, with:
+```
+Traceback (most recent call last):
+  File "/nix/store/ylhmxwzggdcx36ypf8a3plfb0dx3zngp-python3.10-sosreport-4.3/bin/.sos-wrapped", line 23, in <module>
+    sos.execute()
+  File "/nix/store/ylhmxwzggdcx36ypf8a3plfb0dx3zngp-python3.10-sosreport-4.3/lib/python3.10/site-packages/sos/__init__.py", line 188, in execute
+    self._component.execute()
+  File "/nix/store/ylhmxwzggdcx36ypf8a3plfb0dx3zngp-python3.10-sosreport-4.3/lib/python3.10/site-packages/sos/report/__init__.py", line 1587, in execute
+    self.batch()
+  File "/nix/store/ylhmxwzggdcx36ypf8a3plfb0dx3zngp-python3.10-sosreport-4.3/lib/python3.10/site-packages/sos/report/__init__.py", line 1002, in batch
+    msg = self.policy.get_msg()
+  File "/nix/store/ylhmxwzggdcx36ypf8a3plfb0dx3zngp-python3.10-sosreport-4.3/lib/python3.10/site-packages/sos/policies/__init__.py", line 608, in get_msg
+    return self.msg % {'distro': self.system}
+KeyError: 'vendor'
+```
+4.4 doesn't seem to have this issue.
+
+I'm wondering if it would be nice to have a `sosreportFull` package, which would bring some of the used tools to sos' `$PATH`, since NixOS systems usually don't have a lot of system tools installed globally.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205134
+base-commit: 51da41321776c59c5915c8c835efe0738a4fe1f2
