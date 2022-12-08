@@ -1,23 +1,15 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.1
-Date: Thu, 08 Dec 2022 18:17:19 +0000
-Message-ID: <205123.rc1043679159@nixpkgs.nixlore.dev>
-In-Reply-To: <205123.rc1043225409@nixpkgs.nixlore.dev>
-References: <205123@nixpkgs.nixlore.dev> <205123.rc1043225409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] crocoddyl: init at 1.9.0
+Date: Thu, 08 Dec 2022 18:18:42 +0000
+Message-ID: <205067.c1343131824@nixpkgs.nixlore.dev>
+In-Reply-To: <205067@nixpkgs.nixlore.dev>
+References: <205067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123#discussion_r1043679159
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205067#issuecomment-1343131824
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-> @@ -60,7 +51,7 @@ in {
->          ]
->        );
->        ExecStart = ''
-> -        ${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter -config ${configFile}
-> +        ${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter --web.listen-address="${cfg.listenAddress}:${toString cfg.port}" --smartctl.path="${pkgs.smartmontools}/bin/smartctl" --smartctl.interval="${cfg.maxInterval}" ${deviceArgs}
-
-Seems like it's impossible to set a path here b/c of the exporter module structure...
+@ofborg build python3Packages.crocoddyl
