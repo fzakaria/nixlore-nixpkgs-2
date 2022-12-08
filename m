@@ -1,51 +1,43 @@
-From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <muscaln@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vlc: 3.0.17.3 -> 3.0.18
-Date: Thu, 08 Dec 2022 22:21:57 +0000
-Message-ID: <205195.patch.96d9e2d7684a@nixpkgs.nixlore.dev>
-In-Reply-To: <205195@nixpkgs.nixlore.dev>
-References: <205195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.simplisafe-python: 2022.11.2 -> 2022.12.0
+Date: Thu, 08 Dec 2022 22:22:01 +0000
+Message-ID: <205196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205195/commits/96d9e2d7684af0e642df086085306504cf5ba8fe
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205196
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 795fc6368245a7c0bc050396ab22a88af416248a)
----
- pkgs/applications/video/vlc/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+Diff: https://github.com/bachya/simplisafe-python/compare/refs/tags/2022.11.2...2022.12.0
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index 700730a57fc9..10e916bb82f7 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -82,11 +82,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "${optionalString onlyLibVLC "lib"}vlc";
--  version = "3.0.17.3";
-+  version = "3.0.18";
- 
-   src = fetchurl {
-     url = "http://get.videolan.org/vlc/${version}/vlc-${version}.tar.xz";
--    sha256 = "sha256-b36Q74lz0x2W3mTbgXFz40UVCClxepQISxu4MhzeIBQ=";
-+    sha256 = "sha256-VwlEOcNl2KqLm0H6MIDMDu8r7+YCW7XO9yKszGJa7ew=";
-   };
- 
-   # VLC uses a *ton* of libraries for various pieces of functionality, many of
-@@ -187,12 +187,8 @@ stdenv.mkDerivation rec {
-   BUILDCC = "${stdenv.cc}/bin/gcc";
- 
-   patches = [
--    # patches to build with recent live555
-+    # patch to build with recent live555
-     # upstream issue: https://code.videolan.org/videolan/vlc/-/issues/25473
--    (fetchpatch {
--      url = "https://code.videolan.org/videolan/vlc/uploads/3c84ea58d7b94d7a8d354eaffe4b7d55/0001-Get-addr-by-ref.-from-getConnectionEndpointAddress.patch";
--      sha256 = "171d3qjl9a4dm13sqig3ra8s2zcr76wfnqz4ba4asg139cyc1axd";
--    })
-     (fetchpatch {
-       url = "https://code.videolan.org/videolan/vlc/uploads/eb1c313d2d499b8a777314f789794f9d/0001-Add-lssl-and-lcrypto-to-liblive555_plugin_la_LIBADD.patch";
-       sha256 = "0kyi8q2zn2ww148ngbia9c7qjgdrijf4jlvxyxgrj29cb5iy1kda";
+Changelog: https://github.com/bachya/simplisafe-python/releases/tag/2022.12.0
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205196
+base-commit: 4845b1016953e0c3b5c52e8c0314d633254bb4ae
