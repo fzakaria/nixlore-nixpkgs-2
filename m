@@ -1,15 +1,15 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: norminette (42 schools)
-Date: Thu, 08 Dec 2022 19:14:30 +0000
-Message-ID: <205010.c1343220809@nixpkgs.nixlore.dev>
-In-Reply-To: <205010@nixpkgs.nixlore.dev>
-References: <205010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sccache: 0.3.1 -> 0.3.3
+Date: Thu, 08 Dec 2022 19:25:14 +0000
+Message-ID: <205000.c1343247346@nixpkgs.nixlore.dev>
+In-Reply-To: <205000@nixpkgs.nixlore.dev>
+References: <205000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205010#issuecomment-1343220809
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205000#issuecomment-1343247346
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, I recently stopped using nix. So I won't be able to create the package, test it or maintain it.
+~~I can't reproduce the ofborg failure~~ ofborg was just choking a bit
