@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.knack: 0.10.0 -> 0.10.1
-Date: Thu, 08 Dec 2022 09:41:11 +0000
-Message-ID: <205030.merged.1670492471@nixpkgs.nixlore.dev>
-In-Reply-To: <205030@nixpkgs.nixlore.dev>
-References: <205030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker: drop sqlite compat patch
+Date: Thu, 08 Dec 2022 09:44:31 +0000
+Message-ID: <204882.merged.1670492671@nixpkgs.nixlore.dev>
+In-Reply-To: <204882@nixpkgs.nixlore.dev>
+References: <204882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205030
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204882
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27ff7c7bda965a8f7d36b40a96a3a9d4a39a1872.
+Merged into staging as 72b1b627debe617a69ff6a14ac38eeea01c06f60.
