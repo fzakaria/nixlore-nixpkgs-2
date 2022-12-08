@@ -1,45 +1,27 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] kalendar: fix missing dependencies
-Date: Thu, 08 Dec 2022 16:08:59 +0000
-Message-ID: <205149.patch.f15577cd3f92@nixpkgs.nixlore.dev>
-In-Reply-To: <205149@nixpkgs.nixlore.dev>
-References: <205149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kde-gear: 22.08.3 -> 22.12.0
+Date: Thu, 08 Dec 2022 16:10:12 +0000
+Message-ID: <205149.rc1043535723@nixpkgs.nixlore.dev>
+In-Reply-To: <205149.patch.6bed08d6ed4c@nixpkgs.nixlore.dev>
+References: <205149@nixpkgs.nixlore.dev> <205149.patch.6bed08d6ed4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205149/commits/f15577cd3f92b1969f59fe9ac1cceda30d83fca0
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205149#discussion_r1043535723
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kalendar.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/applications/kde/srcs.nix b/pkgs/applications/kde/srcs.nix
+> @@ -4,1867 +4,1875 @@
+> [...]
+> -      sha256 = "1q668vd237wf7nd5sjygnkbygbj6qwbc9j0l3pgpbd51r220jh04";
+> -      name = "cervisia-22.08.3.tar.xz";
+> +      url = "${mirror}/stable/release-service/22.12.0/src/cervisia-22.12.0.tar.xz";
+> +      sha256 = "16ravvkkj2n4ca0mv44h9bmywls6qmd12y09rbqi612p5baxcm4g";
+> +      name = "cervisia-22.12.0.tar.xz";
+> +    };
+> +  };
+> +  colord-kde = {
 
-diff --git a/pkgs/applications/kde/kalendar.nix b/pkgs/applications/kde/kalendar.nix
-index a762d605a32b..eb5649a32252 100644
---- a/pkgs/applications/kde/kalendar.nix
-+++ b/pkgs/applications/kde/kalendar.nix
-@@ -35,6 +35,10 @@
- , akonadi-contacts
- , akonadi-calendar-tools
- , kdepim-runtime
-+, gpgme
-+, pimcommon
-+, mailcommon
-+, messagelib
- }:
- 
- mkDerivation rec {
-@@ -76,6 +80,11 @@ mkDerivation rec {
-     akonadi-contacts
-     akonadi-calendar-tools
-     kdepim-runtime
-+
-+    gpgme
-+    pimcommon
-+    mailcommon
-+    messagelib
-   ];
- 
-   propagatedUserEnvPkgs = [ akonadi kdepim-runtime akonadi-search ];
+New package, I wonder where this is used.
