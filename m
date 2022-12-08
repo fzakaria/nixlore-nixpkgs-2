@@ -1,22 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudioServerWrapper: inherit meta from rstudio
-Date: Thu, 08 Dec 2022 16:39:06 +0000
-Message-ID: <205122.c1342995271@nixpkgs.nixlore.dev>
-In-Reply-To: <205122@nixpkgs.nixlore.dev>
-References: <205122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raspberrypiWirelessFirmware: symlinks for Zero 2W
+Date: Thu, 08 Dec 2022 16:39:11 +0000
+Message-ID: <205143.r1210399857@nixpkgs.nixlore.dev>
+In-Reply-To: <205143@nixpkgs.nixlore.dev>
+References: <205143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205122#issuecomment-1342995271
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205143#pullrequestreview-1210399857
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like not ready yet
-```
-nix run .\#rstudioServerWrapper 
-error: unable to execute '/nix/store/ykzzr4a6gz711qwymqvl17szj1qc1hnz-RStudio-2022.07.1+554-wrapper/bin/rstudio-server': No such file or directory
-nixpkgs on  nixos-unstable via 🐍 took 2m30s 
-✖1 ❯ ls /nix/store/ykzzr4a6gz711qwymqvl17szj1qc1hnz-RStudio-2022.07.1+554-wrapper/bin/rstudio
-ls: cannot access '/nix/store/ykzzr4a6gz711qwymqvl17szj1qc1hnz-RStudio-2022.07.1+554-wrapper/bin/rstudio': No such file or directory
-```
+Changes requested.
+
+It looks like the latest upstream version [already has the symlinks](https://github.com/RPi-Distro/firmware-nonfree/blob/bullseye/debian/config/brcm80211/brcm/brcmfmac43436-sdio.raspberrypi%2Cmodel-zero-2-w.bin), so can we just update it?
+
+Also, why is there a bunch of whitespace followed by a pipe at the end of each line?
