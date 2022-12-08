@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] erlang: fix build
-Date: Thu, 08 Dec 2022 13:33:45 +0000
-Message-ID: <205129.c1342745750@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2022 13:36:28 +0000
+Message-ID: <205129.r1210091109@nixpkgs.nixlore.dev>
 In-Reply-To: <205129@nixpkgs.nixlore.dev>
 References: <205129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205129#issuecomment-1342745750
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205129#pullrequestreview-1210091109
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#204781
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
