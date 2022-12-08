@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-builder: 7.11.11 -> 7.12.0
-Date: Thu, 08 Dec 2022 13:15:24 +0000
-Message-ID: <205124.merged.1670505324@nixpkgs.nixlore.dev>
-In-Reply-To: <205124@nixpkgs.nixlore.dev>
-References: <205124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: fix build
+Date: Thu, 08 Dec 2022 13:16:01 +0000
+Message-ID: <205129.c1342722063@nixpkgs.nixlore.dev>
+In-Reply-To: <205129@nixpkgs.nixlore.dev>
+References: <205129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205124
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205129#issuecomment-1342722063
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d15d43bb8b4048126279dc470d8f72d61fbdc9f5.
+#205084
