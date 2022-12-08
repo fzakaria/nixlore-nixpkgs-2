@@ -1,43 +1,73 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chirp: 20220823 -> unstable-2022-12-07
-Date: Thu, 08 Dec 2022 03:21:24 +0000
-Message-ID: <205093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chirp: 20220823 -> unstable-2022-12-07
+Date: Thu, 08 Dec 2022 03:21:25 +0000
+Message-ID: <205093.patch.2e77af64e99f@nixpkgs.nixlore.dev>
+In-Reply-To: <205093@nixpkgs.nixlore.dev>
+References: <205093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205093/commits/2e77af64e99fd00a7d21f45cd7e3bbe3bde89baa
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Similar with #204489, but switching to the Python 3 branch instead.
-
-#201859
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205093
-base-commit: c6f0383bc5fc475c868adb9ae174627f761557fc
+ pkgs/applications/radio/chirp/default.nix | 37 ++++++++++++++++-------
+ 1 file changed, 26 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/radio/chirp/default.nix b/pkgs/applications/radio/chirp/default.nix
+index 95d33d6f1eec..e73f438f76b8 100644
+--- a/pkgs/applications/radio/chirp/default.nix
++++ b/pkgs/applications/radio/chirp/default.nix
+@@ -1,24 +1,39 @@
+ { lib
+-, fetchurl
+-, python2
++, fetchFromGitHub
++, python3
++, unstableGitUpdater
+ }:
+-python2.pkgs.buildPythonApplication rec {
+-  pname = "chirp-daily";
+-  version = "20220823";
+ 
+-  src = fetchurl {
+-    url = "https://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-V+8HQAYU2XjOYeku0XEHqkY4m0XjiUBxM61QcupnlVM=";
++python3.pkgs.buildPythonApplication rec {
++  pname = "chirp";
++  version = "unstable-2022-12-07";
++
++  src = fetchFromGitHub {
++    owner = "kk7ds";
++    repo = "chirp";
++    rev = "dc0c98d22423b496faf0a86296a6ec0bb3b3e11a";
++    hash = "sha256-z0xD11CB7Vt8k0dPXE+E5ZD9XAFwWNxjnUs25/Gd7zI=";
+   };
+ 
+-  propagatedBuildInputs = with python2.pkgs; [
+-    pygtk pyserial libxml2 future
++  propagatedBuildInputs = with python3.pkgs; [
++    future
++    pyserial
++    requests
++    six
++    wxPython_4_2
+   ];
+ 
++  # "running build_ext" fails with no output
++  doCheck = false;
++
++  passthru.updateScript = unstableGitUpdater {
++    branch = "py3";
++  };
++
+   meta = with lib; {
+     description = "A free, open-source tool for programming your amateur radio";
+     homepage = "https://chirp.danplanet.com/";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+   };
+ }
