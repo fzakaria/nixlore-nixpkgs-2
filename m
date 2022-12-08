@@ -1,18 +1,27 @@
-From: "josqu4red" <josqu4red@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: add Librecomputer CC custom build
-Date: Thu, 08 Dec 2022 08:56:33 +0000
-Message-ID: <200863.c1342291729@nixpkgs.nixlore.dev>
-In-Reply-To: <200863@nixpkgs.nixlore.dev>
-References: <200863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo: init at 1.7.0
+Date: Thu, 08 Dec 2022 09:11:03 +0000
+Message-ID: <200788.rc1043098679@nixpkgs.nixlore.dev>
+In-Reply-To: <200788.patch.d76127f9fef3@nixpkgs.nixlore.dev>
+References: <200788@nixpkgs.nixlore.dev> <200788.patch.d76127f9fef3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200863#issuecomment-1342291729
-X-GitHub-Login: josqu4red
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200788#discussion_r1043098679
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, to rephrase what was said elsewhere, you are saying that this mainline U-Boot build booted a fedora iso fine?
+> diff --git a/pkgs/tools/misc/turbo/default.nix b/pkgs/tools/misc/turbo/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    sha256 = "csapIeVB0FrLnmtUmLrRe8y54xmK50X30CV476DXEZI=";
+> +  };
+> +
+> +  modRoot = "cli";
+> +
+> +  vendorSha256 = "Kx/CLFv23h2TmGe8Jwu+S3QcONfqeHk2fCW1na75c0s=";
+> +
+> +  nativeBuildInputs = [
 
-Yes indeed!
-I'll look further into the Nixos image part when I have some time.
+buildInputs
