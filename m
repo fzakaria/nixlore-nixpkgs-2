@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Adding ability to set image architecture when creating OCI images using DockerTools
-Date: Thu, 08 Dec 2022 13:34:48 +0000
-Message-ID: <201902.c1342747099@nixpkgs.nixlore.dev>
-In-Reply-To: <201902@nixpkgs.nixlore.dev>
-References: <201902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.35-163 -> 2.35-218
+Date: Thu, 08 Dec 2022 13:40:08 +0000
+Message-ID: <201805.c1342753869@nixpkgs.nixlore.dev>
+In-Reply-To: <201805@nixpkgs.nixlore.dev>
+References: <201805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201902#issuecomment-1342747099
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201805#issuecomment-1342753869
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've fixed an eval error, but the test still fails. Could you have a look?
+https://github.com/NixOS/nixpkgs/pull/205133
