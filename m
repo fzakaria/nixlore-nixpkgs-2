@@ -1,23 +1,21 @@
-From: "auchter" <auchter@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypiWirelessFirmware: symlinks for Zero 2W
-Date: Thu, 08 Dec 2022 19:39:16 +0000
-Message-ID: <205143.c1343262128@nixpkgs.nixlore.dev>
-In-Reply-To: <205143@nixpkgs.nixlore.dev>
-References: <205143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mypy-boto3-*: init at 1.26.0.post1
+Date: Thu, 08 Dec 2022 19:45:34 +0000
+Message-ID: <205103.c1343267958@nixpkgs.nixlore.dev>
+In-Reply-To: <205103@nixpkgs.nixlore.dev>
+References: <205103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205143#issuecomment-1343262128
-X-GitHub-Login: auchter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205103#issuecomment-1343267958
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like the latest upstream version [already has the symlinks](https://github.com/RPi-Distro/firmware-nonfree/blob/bullseye/debian/config/brcm80211/brcm/brcmfmac43436-sdio.raspberrypi%2Cmodel-zero-2-w.bin), so can we just update it?
+> We need a very good reason to add those 300+ packages because it is nice to have it does not cut it here.
 
-While those symlinks point to the same file, the names are different than the ones in this PR (`brcmfmac43436` vs `brcmfmac43430b0`). 
+OK, I've cut it down to just [the ones I'm using](https://github.com/linz/geostore/blob/a88250565928c7b61cc65065b6fd44f6e0aae9f8/pyproject.toml#L107), and which would help with [replacing poetry2nix with just Nix in that project](https://github.com/linz/geostore/issues/2423).
 
-The driver's [firmware mapping](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c?h=v5.15.81#n620) doesn't mention 43436 at all. From looking at [the patch that added this entry](https://lore.kernel.org/all/20210804231308.576071-1-mike.rudenko@gmail.com/), it seems like the vendor's naming is a bit inconsistent.
+> Also generating nix code with bash is not doing nix justice. We can generate those packages in a subset from json file in a tiny fraction of the code proposed here.
 
-> Also, why is there a bunch of whitespace followed by a pipe at the end of each line?
-
-Whoops, that's from copy-pasting from another vim window. Thanks for catching that: it didn't break my build, and due to the pipe at the end it didn't trigger git-diff's red highlighting of trailing whitespace.
+I've removed the offending script.
