@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] dotnet: improve rid handling
-Date: Thu, 08 Dec 2022 16:31:08 +0000
-Message-ID: <194276.rc1043558031@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2022 17:08:49 +0000
+Message-ID: <194276.rc1043597374@nixpkgs.nixlore.dev>
 In-Reply-To: <194276.rc1043020145@nixpkgs.nixlore.dev>
 References: <194276@nixpkgs.nixlore.dev> <194276.rc1043020145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276#discussion_r1043558031
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276#discussion_r1043597374
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,7 @@ Content-Transfer-Encoding: 8bit
 >  , selfContainedBuild ? false
 > +, useAppHost ? true
 
-I'm working on source-builds for some packages, and I needed to disable it for newtonsoft-json (at least certain versions):
+I don't see any benefit for us to build .NET packages from source.
 
-https://github.com/corngood/nixpkgs/commit/7cd787f64163f7aa9f3eabfaa9226002c8b05cc3
+Are any other development environment's packages build by us? I don't see this with node ones at least (and Rust ones are always build from source but not directly by us).
+What would the benefits of building it ourselves be, other than increasing maintenance cost even more?
