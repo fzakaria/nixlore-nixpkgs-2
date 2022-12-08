@@ -1,17 +1,15 @@
-From: "collinarnett" <collinarnett@users.noreply.github.com>
+From: "dgw" <dgw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi device tree overlays do not apply on 21.05
-Date: Tue, 02 Aug 2022 20:14:08 +0000
-Message-ID: <125354.c1203169850@nixpkgs.nixlore.dev>
-In-Reply-To: <125354@nixpkgs.nixlore.dev>
-References: <125354@nixpkgs.nixlore.dev>
+Subject: Re: 21.05 changes python 3 `pip install --editable .` to not produce the `site.py` inside the `PIP_PREFIX` which results in package not being found
+Date: Thu, 08 Dec 2022 20:13:33 +0000
+Message-ID: <125167.c1343299815@nixpkgs.nixlore.dev>
+In-Reply-To: <125167@nixpkgs.nixlore.dev>
+References: <125167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125354#issuecomment-1203169850
-X-GitHub-Login: collinarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125167#issuecomment-1343299815
+X-GitHub-Login: dgw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just wanted to chime in with my experience on the same topic. In my case I just want to use an i2s hat which seems straight forward enough; however I was getting the same FTD_OVERLAY error as everyone else here.
-
-I documented my experience here https://discourse.nixos.org/t/fdt-err-notfound-when-trying-to-apply-device-tree-overlay-on-raspberry-pi-4/19650
+Sounds like #108525
