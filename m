@@ -1,43 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "skyfmmf" <skyfmmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.intellifire4py: 2.2.1 -> 2.2.2
-Date: Thu, 08 Dec 2022 23:18:16 +0000
-Message-ID: <205219.patch.e301d9585fb6@nixpkgs.nixlore.dev>
-In-Reply-To: <205219@nixpkgs.nixlore.dev>
-References: <205219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stgit: 1.5 -> 2.3.0
+Date: Thu, 08 Dec 2022 23:19:09 +0000
+Message-ID: <205220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205219/commits/e301d9585fb6b5189c235394d320efd95f6b5e39
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205220
+X-GitHub-Login: skyfmmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jeeftor/intellifire4py/compare/refs/tags/2.2.1...2.2.2
 
-Changelog: https://github.com/jeeftor/intellifire4py/blob/2.2.2/CHANGELOG
+###### Description of changes
+
+Version 2 of stgit was rewritten in Rust but in general offers the same feature set. We therefore do not require a Python build environment anymore but a Rust one. However, we overwrite the default build, check and install phases to use the Makefiles provided by stgit. In addition, the following changes are necessary:
+
+- stgit now requires libcurl
+- perl is required during build (to build docs correctly) and during check (to run the extensive test suite)
+
+Changelog for v2.0.0: https://github.com/stacked-git/stgit/releases/tag/v2.0.0
+Changelog for v2.3.0: https://github.com/stacked-git/stgit/releases/tag/v2.3.0
+List of changelogs v2.0.0...v2.3.0: https://stacked-git.github.io/changelog/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable: (checkPhase runs the extensive test suite and I tested a few commands locally)
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage) (nothing depends on stgit)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/intellifire4py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/intellifire4py/default.nix b/pkgs/development/python-modules/intellifire4py/default.nix
-index 9e07ce770cb0..f17af2b24fa5 100644
---- a/pkgs/development/python-modules/intellifire4py/default.nix
-+++ b/pkgs/development/python-modules/intellifire4py/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "intellifire4py";
--  version = "2.2.1";
-+  version = "2.2.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "jeeftor";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-dn5814eRZ9456Fn7blf1UzXPii4dXu3sjoXBV7CmwSs=";
-+    hash = "sha256-iqlKfpnETLqQwy5sNcK2x/TgmuN2hCfYoHEFK2WWVXI=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/205220
+base-commit: 359e1136a6c194df41172ad5b189dcb9b0c88e71
