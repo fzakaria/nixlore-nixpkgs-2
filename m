@@ -1,45 +1,15 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 108.0.5359.95 -> 108.0.5359.99
-Date: Thu, 08 Dec 2022 22:36:01 +0000
-Message-ID: <205205.patch.02371f21a17a@nixpkgs.nixlore.dev>
-In-Reply-To: <205205@nixpkgs.nixlore.dev>
-References: <205205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 108.0.5359.95 -> 108.0.5359.99
+Date: Thu, 08 Dec 2022 22:36:03 +0000
+Message-ID: <205117.c1343463577@nixpkgs.nixlore.dev>
+In-Reply-To: <205117@nixpkgs.nixlore.dev>
+References: <205117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205205/commits/02371f21a17ab25b84d58536018b219a9c970779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205117#issuecomment-1343463577
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3f7c8b2b9699b6d4be1f29d32feab9d01455e573)
----
- .../networking/browsers/chromium/upstream-info.json       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 4b5ca7d959de..a823fbf78152 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,8 +45,8 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "108.0.5359.95",
--    "sha256": "1b3r2yl8qkp8k0kq5yi0a1xsmglniqn3v318fhx0k12cagrgbd5b",
-+    "version": "108.0.5359.99",
-+    "sha256": "0v5ynal3s28s4f9s4s95hblnjxiy6498qmk04s0vf2ixqwi7rivn",
-     "sha256bin64": null,
-     "deps": {
-       "gn": {
-@@ -56,8 +56,8 @@
-         "sha256": "1rhadb6qk867jafr85x2m3asis3jv7x06blhmad2d296p26d5w6x"
-       },
-       "ungoogled-patches": {
--        "rev": "108.0.5359.95-1",
--        "sha256": "0fl95hw6ll0g4lrccfxhhnkz3plqm003z09dz8dr6ycx5x3vqk0b"
-+        "rev": "108.0.5359.99-1",
-+        "sha256": "0qibibgi54mdwmmcmz613qk9mgjczspvq09bz5m0wpkxbx7hla0i"
-       }
-     }
-   }
+Successfully created backport PR #205205 for `release-22.11`.
