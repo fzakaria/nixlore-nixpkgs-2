@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: systemd-homed support
-Date: Thu, 08 Dec 2022 10:36:15 +0000
-Message-ID: <205121.c1342499354@nixpkgs.nixlore.dev>
-In-Reply-To: <205121@nixpkgs.nixlore.dev>
-References: <205121@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia drivers fail to install
+Date: Thu, 08 Dec 2022 10:42:07 +0000
+Message-ID: <205125.c1342507979@nixpkgs.nixlore.dev>
+In-Reply-To: <205125@nixpkgs.nixlore.dev>
+References: <205125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205121#issuecomment-1342499354
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205125#issuecomment-1342507979
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR! However, this needs to target staging due to the amount of rebuilds. Can this be rebased on staging? (Please check the contribution guideline on how to rebase this on staging without causing a mass ping)
+The build process should not be affected by your graphic settings and kernel parameters as it is executed in the nix sandbox, the phenomenon you described does not make sense to me.
