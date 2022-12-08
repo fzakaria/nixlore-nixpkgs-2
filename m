@@ -1,15 +1,23 @@
-From: "voidzero" <voidzero@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mcfly is not just for bash
-Date: Thu, 08 Dec 2022 13:15:24 +0000
-Message-ID: <204018.c1342721160@nixpkgs.nixlore.dev>
-In-Reply-To: <204018@nixpkgs.nixlore.dev>
-References: <204018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: don't fixup on darwin
+Date: Thu, 08 Dec 2022 13:18:05 +0000
+Message-ID: <204015.rc1043343621@nixpkgs.nixlore.dev>
+In-Reply-To: <204015.rc1043060481@nixpkgs.nixlore.dev>
+References: <204015@nixpkgs.nixlore.dev> <204015.rc1043060481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204018#issuecomment-1342721160
-X-GitHub-Login: voidzero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204015#discussion_r1043343621
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Much thanks. 🌞
+> diff --git a/pkgs/applications/misc/1password-gui/darwin.nix b/pkgs/applications/misc/1password-gui/darwin.nix
+> @@ -18,4 +18,6 @@ stdenv.mkDerivation {
+>      mkdir -p $out/Applications
+>      cp -r *.app $out/Applications
+>    '';
+> +
+> +  dontFixup = true;
+
+Done. Sorry again for the force-push...
