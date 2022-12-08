@@ -1,27 +1,15 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-whisper-cpp: init at 1.0.4
-Date: Thu, 08 Dec 2022 18:02:57 +0000
-Message-ID: <205008.rc1043664462@nixpkgs.nixlore.dev>
-In-Reply-To: <205008.rc1042829219@nixpkgs.nixlore.dev>
-References: <205008@nixpkgs.nixlore.dev> <205008.rc1042829219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_testing: 6.1-rc3 -> 6.1-rc8
+Date: Thu, 08 Dec 2022 18:03:16 +0000
+Message-ID: <204934.merged.1670522596@nixpkgs.nixlore.dev>
+In-Reply-To: <204934@nixpkgs.nixlore.dev>
+References: <204934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205008#discussion_r1043664462
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204934
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    sha256 = "sha256-hPRwjyARaJIjW6YSC7PdPgyao96lSHd5JGEtBLLM+Rg=";
-> +  };
-> +
-> +  patches = [ ./download-models.patch ];
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  buildInputs = [ SDL2 ];
-
-If I knew how ofborg worked, I might wonder that, too…
+Merged into master as d4ec6e6fe530445d4877f997368588966eb5e8c2.
