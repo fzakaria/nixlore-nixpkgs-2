@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cve: 1.1.0 -> 1.2.0
-Date: Thu, 08 Dec 2022 03:55:47 +0000
-Message-ID: <205090.merged.1670471747@nixpkgs.nixlore.dev>
-In-Reply-To: <205090@nixpkgs.nixlore.dev>
-References: <205090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcv-rack: 2.2.0 -> 2.2.1
+Date: Thu, 08 Dec 2022 03:56:42 +0000
+Message-ID: <205099.c1341956543@nixpkgs.nixlore.dev>
+In-Reply-To: <205099@nixpkgs.nixlore.dev>
+References: <205099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205090
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205099#issuecomment-1341956543
+X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a633586bb44b1931fadd81af085cc542872b67b5.
+@nathyong, @jpotier, heads up for this very minor VCV Rack update.
