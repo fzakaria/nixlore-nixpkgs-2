@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sccache: 0.3.1 -> 0.3.3
-Date: Thu, 08 Dec 2022 19:25:14 +0000
-Message-ID: <205000.c1343247346@nixpkgs.nixlore.dev>
-In-Reply-To: <205000@nixpkgs.nixlore.dev>
-References: <205000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapoursynth: 60 -> 61
+Date: Thu, 08 Dec 2022 19:43:56 +0000
+Message-ID: <204947.r1210672239@nixpkgs.nixlore.dev>
+In-Reply-To: <204947@nixpkgs.nixlore.dev>
+References: <204947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205000#issuecomment-1343247346
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204947#pullrequestreview-1210672239
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I can't reproduce the ofborg failure~~ ofborg was just choking a bit
+Approved.
+
+Looks good. I tested `vapoursynth.withPlugins`, `vapoursynth-editor` and integration with mpv.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
