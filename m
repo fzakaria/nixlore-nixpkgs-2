@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysocketw: fix build on darwin
-Date: Thu, 08 Dec 2022 18:40:25 +0000
-Message-ID: <204576.c1343173099@nixpkgs.nixlore.dev>
-In-Reply-To: <204576@nixpkgs.nixlore.dev>
-References: <204576@nixpkgs.nixlore.dev>
+Subject: Re: norminette (42 schools)
+Date: Thu, 08 Dec 2022 18:43:36 +0000
+Message-ID: <205010.c1343176281@nixpkgs.nixlore.dev>
+In-Reply-To: <205010@nixpkgs.nixlore.dev>
+References: <205010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204576#issuecomment-1343173099
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205010#issuecomment-1343176281
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1525
+@lightdiscord Would you like to do the PR?
