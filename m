@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.systemd: fix build
-Date: Thu, 08 Dec 2022 12:25:53 +0000
-Message-ID: <204221.merged.1670502353@nixpkgs.nixlore.dev>
-In-Reply-To: <204221@nixpkgs.nixlore.dev>
-References: <204221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings: simplify `splitString`
+Date: Thu, 08 Dec 2022 12:30:50 +0000
+Message-ID: <204087.merged.1670502650@nixpkgs.nixlore.dev>
+In-Reply-To: <204087@nixpkgs.nixlore.dev>
+References: <204087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204221
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204087
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee89367a3d9f21a46be9132f22e19ecb3c80260c.
+Merged into master as 22af649d146f4bbb369534981d4956b93570af09.
