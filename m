@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cve: 1.1.0 -> 1.2.0
-Date: Thu, 08 Dec 2022 02:56:08 +0000
-Message-ID: <205090.patch.4e9abf3af4e9@nixpkgs.nixlore.dev>
-In-Reply-To: <205090@nixpkgs.nixlore.dev>
-References: <205090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btanks: python2 -> python3
+Date: Thu, 08 Dec 2022 03:07:28 +0000
+Message-ID: <205089.rc1042878707@nixpkgs.nixlore.dev>
+In-Reply-To: <205089.patch.3193b7c81035@nixpkgs.nixlore.dev>
+References: <205089@nixpkgs.nixlore.dev> <205089.patch.3193b7c81035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205090/commits/4e9abf3af4e9cd5850027bd66b88abfc89a36d2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205089#discussion_r1042878707
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cvelib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/btanks/default.nix b/pkgs/games/btanks/default.nix
+> @@ -32,6 +32,14 @@ stdenv.mkDerivation rec {
+>        url = "https://salsa.debian.org/games-team/btanks/raw/master/debian/patches/pow10f.patch";
+>        sha256 = "1h45790v2dpdbccfn6lwfgl8782q54i14cz9gpipkaghcka4y0g9";
+>      })
+> +    (fetchpatch {
+> +      url = "https://salsa.debian.org/games-team/btanks/-/raw/debian/0.9.8083-9/debian/patches/python3.patch";
+> +      sha256 = "sha256-JpK409Myi8mxQaunmLFKKh1NKvKLXpNHHsDvRee8OoQ=";
 
-diff --git a/pkgs/development/python-modules/cvelib/default.nix b/pkgs/development/python-modules/cvelib/default.nix
-index 49b5c7590691..8bdcb400b96f 100644
---- a/pkgs/development/python-modules/cvelib/default.nix
-+++ b/pkgs/development/python-modules/cvelib/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "cvelib";
--  version = "1.1.0";
-+  version = "1.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "RedHatProductSecurity";
-     repo = "cvelib";
-     rev = "tags/${version}";
--    hash = "sha256-MZzCTUleEddIlZBRhxD8ZgaWAOFcpa5hvNuIjrBJRzk=";
-+    hash = "sha256-8qlXwEbgLRZ1qYtBJ1c0nv6qfIOW5zAK9eOS+n+afWQ=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = "v${version}";
+```suggestion
+      hash = "sha256-JpK409Myi8mxQaunmLFKKh1NKvKLXpNHHsDvRee8OoQ=";
+```
