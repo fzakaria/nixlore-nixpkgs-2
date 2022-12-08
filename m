@@ -1,45 +1,110 @@
-From: "alaviss" <alaviss@users.noreply.github.com>
+From: "Leorize" <leorize+oss@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos: systemd-homed support
-Date: Thu, 08 Dec 2022 08:59:26 +0000
-Message-ID: <205121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/systemd/userdbd: add method to enable service
+Date: Thu, 08 Dec 2022 08:59:27 +0000
+Message-ID: <205121.patch.0cc87ab90190@nixpkgs.nixlore.dev>
+In-Reply-To: <205121@nixpkgs.nixlore.dev>
+References: <205121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205121/commits/0cc87ab901909ae949d22caf071e446bed83e47a
 X-GitHub-Login: alaviss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #91243 #79263
-
-This change involves two new modules, one for `userdbd` and another for `homed`.
-
-I've been daily driving this for awhile, and I can verify that it works with `fprintd` as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is recommended to enable in conjunction with systemd-homed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205121
-base-commit: 9e9020450da095db7d5a8e90031fcd401bc59166
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/system/boot/systemd/userdbd.nix | 18 +++++++++++
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/systemd-userdbd.nix               | 32 +++++++++++++++++++
+ 4 files changed, 52 insertions(+)
+ create mode 100644 nixos/modules/system/boot/systemd/userdbd.nix
+ create mode 100644 nixos/tests/systemd-userdbd.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9faa58409b19..587cb2319e97 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1275,6 +1275,7 @@
+   ./system/boot/systemd/shutdown.nix
+   ./system/boot/systemd/tmpfiles.nix
+   ./system/boot/systemd/user.nix
++  ./system/boot/systemd/userdbd.nix
+   ./system/boot/timesyncd.nix
+   ./system/boot/tmp.nix
+   ./system/boot/uvesafb.nix
+diff --git a/nixos/modules/system/boot/systemd/userdbd.nix b/nixos/modules/system/boot/systemd/userdbd.nix
+new file mode 100644
+index 000000000000..994aa3ca3b8c
+--- /dev/null
++++ b/nixos/modules/system/boot/systemd/userdbd.nix
+@@ -0,0 +1,18 @@
++{ config, lib, ... }:
++
++let
++  cfg = config.services.userdbd;
++in
++{
++  options.services.userdbd.enable = lib.mkEnableOption (lib.mdDoc ''
++    Enables the systemd JSON user/group record lookup service
++  '');
++  config = lib.mkIf cfg.enable {
++    systemd.additionalUpstreamSystemUnits = [
++      "systemd-userdbd.socket"
++      "systemd-userdbd.service"
++    ];
++
++    systemd.sockets.systemd-userdbd.wantedBy = [ "sockets.target" ];
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 895cbe4290dc..31243f59bb98 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -636,6 +636,7 @@ in {
+   systemd-shutdown = handleTest ./systemd-shutdown.nix {};
+   systemd-timesyncd = handleTest ./systemd-timesyncd.nix {};
+   systemd-misc = handleTest ./systemd-misc.nix {};
++  systemd-userdbd = handleTest ./systemd-userdbd.nix {};
+   tandoor-recipes = handleTest ./tandoor-recipes.nix {};
+   taskserver = handleTest ./taskserver.nix {};
+   tayga = handleTest ./tayga.nix {};
+diff --git a/nixos/tests/systemd-userdbd.nix b/nixos/tests/systemd-userdbd.nix
+new file mode 100644
+index 000000000000..5d0233ffd9fb
+--- /dev/null
++++ b/nixos/tests/systemd-userdbd.nix
+@@ -0,0 +1,32 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }: {
++  name = "systemd-userdbd";
++  nodes.machine = { config, pkgs, ... }: {
++    services.userdbd.enable = true;
++
++    users.users.test-user-nss = {
++      isNormalUser = true;
++    };
++
++    environment.etc."userdb/test-user-dropin.user".text = builtins.toJSON {
++      userName = "test-user-dropin";
++    };
++
++    environment.systemPackages = with pkgs; [ libvarlink ];
++  };
++  testScript = ''
++    import json
++    from shlex import quote
++
++    def getUserRecord(name):
++      Interface = "unix:/run/systemd/userdb/io.systemd.Multiplexer/io.systemd.UserDatabase"
++      payload = json.dumps({
++        "service": "io.systemd.Multiplexer",
++        "userName": name
++      })
++      return json.loads(machine.succeed(f"varlink call {Interface}.GetUserRecord {quote(payload)}"))
++
++    machine.wait_for_unit("systemd-userdbd.socket")
++    getUserRecord("test-user-nss")
++    getUserRecord("test-user-dropin")
++  '';
++})
