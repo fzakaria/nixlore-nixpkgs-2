@@ -1,19 +1,27 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "baduhai" <baduhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypiWirelessFirmware: symlinks for Zero 2W
-Date: Thu, 08 Dec 2022 16:39:11 +0000
-Message-ID: <205143.r1210399857@nixpkgs.nixlore.dev>
-In-Reply-To: <205143@nixpkgs.nixlore.dev>
-References: <205143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hunspellDicts.pt-pt + hunspellDicts.pt-br: init at 6.3.0.4
+Date: Thu, 08 Dec 2022 16:41:56 +0000
+Message-ID: <205144.rc1043569694@nixpkgs.nixlore.dev>
+In-Reply-To: <205144.rc1043515837@nixpkgs.nixlore.dev>
+References: <205144@nixpkgs.nixlore.dev> <205144.rc1043515837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205143#pullrequestreview-1210399857
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205144#discussion_r1043569694
+X-GitHub-Login: baduhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
+> @@ -878,4 +878,26 @@ rec {
+> [...]
+> +  pt_BR = pt-br;
+> +  pt-br = mkDictFromLibreOffice {
+> +    shortName = "pt-br";
+> +    dictFileName = "pt_BR";
+> +    readmeFile = "README_pt_BR.txt";
+> +    shortDescription = "Brazilian Portuguese (Brazil)";
+> +    license = with lib.licenses; [ lgpl3 ];
+> +    maintainers = with maintainers; [ baduhai ];
 
-It looks like the latest upstream version [already has the symlinks](https://github.com/RPi-Distro/firmware-nonfree/blob/bullseye/debian/config/brcm80211/brcm/brcmfmac43436-sdio.raspberrypi%2Cmodel-zero-2-w.bin), so can we just update it?
-
-Also, why is there a bunch of whitespace followed by a pipe at the end of each line?
+I had changed this in my local brach, but never committed.
