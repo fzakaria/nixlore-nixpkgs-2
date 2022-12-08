@@ -1,43 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.life360: 5.3.0 -> 5.4.0
-Date: Thu, 08 Dec 2022 23:10:12 +0000
-Message-ID: <205218.patch.32c3d4e6f8bf@nixpkgs.nixlore.dev>
-In-Reply-To: <205218@nixpkgs.nixlore.dev>
-References: <205218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.msgspec: 0.9.1 -> 0.10.1
+Date: Thu, 08 Dec 2022 23:10:21 +0000
+Message-ID: <205217.c1343491903@nixpkgs.nixlore.dev>
+In-Reply-To: <205217@nixpkgs.nixlore.dev>
+References: <205217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205218/commits/32c3d4e6f8bf75cab2a7eb3c066235a4890c5e39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205217#issuecomment-1343491903
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pnbruckner/life360/compare/refs/tags/v5.3.0...v5.4.0
+Result of `nixpkgs-review pr 205217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/pnbruckner/life360/releases/tag/v5.4.0
----
- pkgs/development/python-modules/life360/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  3 packages built:
 
-diff --git a/pkgs/development/python-modules/life360/default.nix b/pkgs/development/python-modules/life360/default.nix
-index ffbea7a93e2d..64eb6499afb4 100644
---- a/pkgs/development/python-modules/life360/default.nix
-+++ b/pkgs/development/python-modules/life360/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "life360";
--  version = "5.3.0";
-+  version = "5.4.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "pnbruckner";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GacesPWPTuIIZel4OARWW13OYflYFNf4Jxh9I8ms7s0=";
-+    hash = "sha256-AY3TW6gpKST2uxxpmtlLz+qP18yJHyOk6XdA5yGJBEg=";
-   };
- 
-   propagatedBuildInputs = [
+- gallia
+- python310Packages.msgspec
+- python39Packages.msgspec
