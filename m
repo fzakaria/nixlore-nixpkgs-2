@@ -1,20 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ruuvitag-ble: init at 0.1.1
-Date: Wed, 07 Dec 2022 23:55:18 +0000
-Message-ID: <205066.c1341769224@nixpkgs.nixlore.dev>
-In-Reply-To: <205066@nixpkgs.nixlore.dev>
-References: <205066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport staging-22.05] python39: 3.9.15 -> 3.9.16; python310: 3.10.8 -> 3.10.9
+Date: Thu, 08 Dec 2022 00:04:53 +0000
+Message-ID: <205068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205066#issuecomment-1341769224
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205068
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `staging-22.05`, triggered by a label in #204902.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python310Packages.ruuvitag-ble
-- python39Packages.ruuvitag-ble
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205068
+base-commit: c06590856d06d574cb563f1514a0cd24b07a7598
