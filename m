@@ -1,15 +1,18 @@
-From: "ekimber" <ekimber@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq-desktop: Add UI scale option
-Date: Thu, 08 Dec 2022 16:52:34 +0000
-Message-ID: <205153.c1343012008@nixpkgs.nixlore.dev>
-In-Reply-To: <205153@nixpkgs.nixlore.dev>
-References: <205153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudioServerWrapper: inherit meta from rstudio
+Date: Thu, 08 Dec 2022 16:52:55 +0000
+Message-ID: <205122.c1343012509@nixpkgs.nixlore.dev>
+In-Reply-To: <205122@nixpkgs.nixlore.dev>
+References: <205122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205153#issuecomment-1343012008
-X-GitHub-Login: ekimber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205122#issuecomment-1343012509
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emmanuelrosa Does this change make sense? I find that I can't really use the app without scaling
+when building `rstudio-server` the binary is called `rstudio-server` : 
+lrwxrwxrwx 1 root root 33 1970-01-01  rstudio-server -> ../lib/rstudio/bin/rstudio-server
+but building rstudioServerWrapper, we get:
+`rserver` and `rsession` executables, which ones are correct
