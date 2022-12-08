@@ -1,17 +1,32 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Syncthing: device ID has trailing '\n' when read with builtins.readFile
-Date: Thu, 08 Dec 2022 16:36:29 +0000
-Message-ID: <204891.c1342992253@nixpkgs.nixlore.dev>
-In-Reply-To: <204891@nixpkgs.nixlore.dev>
-References: <204891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iay: init at 0.4.0
+Date: Thu, 08 Dec 2022 16:47:18 +0000
+Message-ID: <204936.rc1043575123@nixpkgs.nixlore.dev>
+In-Reply-To: <204936.rc1043558321@nixpkgs.nixlore.dev>
+References: <204936@nixpkgs.nixlore.dev> <204936.rc1043558321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204891#issuecomment-1342992253
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204936#discussion_r1043575123
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adam-gaia: No worries.
+> diff --git a/pkgs/tools/misc/iay/default.nix b/pkgs/tools/misc/iay/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  cargoSha256 = "sha256-SMqiwM6LrXXjV4Mb2BY9WbeKKPkxiYxPyZ4aepVIAqU=";
+> +
+> +  meta = with lib; {
+> +    description = "Minimalistic shell prompt";
+> +    homepage = "https://github.com/aaqaishtyaq/iay";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ omasanori ];
+> +  };
 
-If you think it's good/safe to let the nixos module trim trailing newline by default in the syncthing module, you can always create a PR.
+Darwin builds with
+```nix
+buildInputs = lib.optionals stdenv.isDarwin [
+  darwin.apple_sdk.frameworks.Security
+];
+```
