@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.knack: 0.10.0 -> 0.10.1
-Date: Thu, 08 Dec 2022 00:03:58 +0000
-Message-ID: <205030.c1341777451@nixpkgs.nixlore.dev>
-In-Reply-To: <205030@nixpkgs.nixlore.dev>
-References: <205030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39: 3.9.15 -> 3.9.16; python310: 3.10.8 -> 3.10.9
+Date: Thu, 08 Dec 2022 00:04:55 +0000
+Message-ID: <204902.c1341778325@nixpkgs.nixlore.dev>
+In-Reply-To: <204902@nixpkgs.nixlore.dev>
+References: <204902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205030#issuecomment-1341777451
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204902#issuecomment-1341778325
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- dvc-with-remotes
-- python310Packages.knack
-- python39Packages.knack
+Successfully created backport PR #205068 for `staging-22.05`.
