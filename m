@@ -1,43 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/29] python3Packages.bluetooth-auto-recovery: 0.5.1 -> 0.5.4
-Date: Thu, 08 Dec 2022 00:16:10 +0000
-Message-ID: <205071.patch.64a7798f23c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/29] python3Packages.hass-nabucasa: 0.56.0 -> 0.61.0
+Date: Thu, 08 Dec 2022 00:16:11 +0000
+Message-ID: <205071.patch.fa4f8b6b8736@nixpkgs.nixlore.dev>
 In-Reply-To: <205071@nixpkgs.nixlore.dev>
 References: <205071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205071/commits/64a7798f23c60ed6a97ec5bb89f26b814693ce4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205071/commits/fa4f8b6b8736fd5aff318729b82b23f127424ff7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/compare/refs/tags/v0.5.1...v0.5.4
-
-Changelog: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/blob/v0.5.4/CHANGELOG.md
+Diff: https://github.com/nabucasa/hass-nabucasa/compare/0.56.0...0.61.0
 ---
- .../python-modules/bluetooth-auto-recovery/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hass-nabucasa/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-index a4353a19204f..3a673c9c264b 100644
---- a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index a1c07368c0de..375e975d969a 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -15,19 +15,18 @@
  
  buildPythonPackage rec {
-   pname = "bluetooth-auto-recovery";
--  version = "0.5.1";
-+  version = "0.5.4";
-   format = "pyproject";
+   pname = "hass-nabucasa";
+-  version = "0.56.0";
++  version = "0.61.0";
  
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
+   src = fetchFromGitHub {
+     owner = "nabucasa";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-LvLav3OCud1EZe3JXvjbuuKU9xtd6ywrx6pZLLP0N/A=";
-+    hash = "sha256-C3CO4nqKVTjD07QturJNeg0GLx2N9cbsBatXcehJLRs=";
+     rev = version;
+-    sha256 = "sha256-IgDOugHr4fCD9o3QQY5w/ibjak/d56R31KgQAbjUkkI=";
++    sha256 = "sha256-KG2eCwGZWVtepJQdsSwFziWsT1AbV6rYWRIO/I/CR8g=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace "acme==" "acme>=" \
+-      --replace "cryptography>=2.8,<38.0" "cryptography" \
+       --replace "pycognito==" "pycognito>=" \
+       --replace "snitun==" "snitun>=" \
+   '';
