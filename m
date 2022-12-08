@@ -1,41 +1,54 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Alexandre Acebedo" <alexandre.acebedo@qorvo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: 5.4.2753.47 -> 5.6.2867.36
-Date: Thu, 08 Dec 2022 22:24:37 +0000
-Message-ID: <205198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: 5.4.2753.47 -> 5.6.2867.36
+Date: Thu, 08 Dec 2022 22:24:38 +0000
+Message-ID: <205198.patch.3093131bac9f@nixpkgs.nixlore.dev>
+In-Reply-To: <205198@nixpkgs.nixlore.dev>
+References: <205198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205198/commits/3093131bac9f239a654654ed8863f1e81cfd35dc
 X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated vivaldi and added a flag to force the dark mode (it solves some UI glitches with dark themes)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+also add a forceDarkMode boolean to solve issue for dark theme.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205198
-base-commit: cdbc22750162ac9077ba9f57bd73a2ba2ae7d372
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index 53c01b977e4e..435b5c4fe5dc 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -11,6 +11,7 @@
+ , isSnapshot ? false
+ , proprietaryCodecs ? false, vivaldi-ffmpeg-codecs ? null
+ , enableWidevine ? false, vivaldi-widevine ? null
++, forceDarkMode ? false
+ , commandLineArgs ? ""
+ , pulseSupport ? stdenv.isLinux, libpulseaudio
+ }:
+@@ -20,11 +21,11 @@ let
+   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
+ in stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "5.4.2753.47";
++  version = "5.6.2867.36";
+ 
+   src = fetchurl {
+     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}-1_amd64.deb";
+-    sha256 = "1p155mcrmfz395yajxa6fqjk1paac216kim26i3r56wah5329gmr";
++    sha256 = "sha256-dTXppRn/bl+HYVzqyrKBXb2YAaw0lRJkwAeukalv3a4=d";
+   };
+ 
+   unpackPhase = ''
+@@ -79,7 +80,7 @@ in stdenv.mkDerivation rec {
+     substituteInPlace "$out"/share/applications/*.desktop \
+       --replace /usr/bin/${vivaldiName} "$out"/bin/vivaldi
+     substituteInPlace "$out"/share/applications/*.desktop \
+-      --replace vivaldi-stable vivaldi
++      --replace vivaldi-stable "vivaldi ${lib.optionalString forceDarkMode "--force-dark-mode"}"
+     local d
+     for d in 16 22 24 32 48 64 128 256; do
+       mkdir -p "$out"/share/icons/hicolor/''${d}x''${d}/apps
