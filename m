@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] linuxKernel.kernels: update
-Date: Thu, 08 Dec 2022 17:39:30 +0000
-Message-ID: <205155.merged.1670521170@nixpkgs.nixlore.dev>
-In-Reply-To: <205155@nixpkgs.nixlore.dev>
-References: <205155@nixpkgs.nixlore.dev>
+Subject: Re: mpv regression: vaapi hwdec disabled with vo=gpu|gpu-next
+Date: Thu, 08 Dec 2022 17:41:08 +0000
+Message-ID: <205139.c1343073131@nixpkgs.nixlore.dev>
+In-Reply-To: <205139@nixpkgs.nixlore.dev>
+References: <205139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205155
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205139#issuecomment-1343073131
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1531d427d9e750c2d6dd1999a5f7a949a749c121.
+> Sorry for wasting your time :S
+
+Reporting a bug is not a waste of time. Don't be afraid of reporting them.
