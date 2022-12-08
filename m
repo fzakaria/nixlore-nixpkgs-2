@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.callHackage is invalidated when all-cabal-hashes change
-Date: Thu, 08 Dec 2022 00:03:23 +0000
-Message-ID: <194751.closed.1670457803@nixpkgs.nixlore.dev>
-In-Reply-To: <194751@nixpkgs.nixlore.dev>
-References: <194751@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.8.1_=E2=86=92_1.8.9pre1?=
+Date: Thu, 08 Dec 2022 09:49:36 +0000
+Message-ID: <194701.c1342395453@nixpkgs.nixlore.dev>
+In-Reply-To: <194701@nixpkgs.nixlore.dev>
+References: <194701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194751
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194701#issuecomment-1342395453
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@andersk Are you still interested in this PR?
