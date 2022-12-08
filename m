@@ -1,45 +1,27 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ruff: 0.0.170 -> 0.0.171
-Date: Thu, 08 Dec 2022 18:01:17 +0000
-Message-ID: <205158.patch.55af78e7df3a@nixpkgs.nixlore.dev>
-In-Reply-To: <205158@nixpkgs.nixlore.dev>
-References: <205158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.1
+Date: Thu, 08 Dec 2022 18:04:00 +0000
+Message-ID: <205123.rc1043665316@nixpkgs.nixlore.dev>
+In-Reply-To: <205123.rc1043587024@nixpkgs.nixlore.dev>
+References: <205123@nixpkgs.nixlore.dev> <205123.rc1043587024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205158/commits/55af78e7df3a0139ac6a510bf0f8458446ae01ff
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123#discussion_r1043665316
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/charliermarsh/ruff/compare/v0.0.170...v0.0.171
+> diff --git a/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix b/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix
+> @@ -24,7 +24,12 @@ buildGoModule rec {
+> [...]
+> 
+>    meta = with lib; {
+> -    description = "Export smartctl statistics for Prometheus";
+> +    description = ''
+> +      Export smartctl statistics for Prometheus
+> +
+> +      To fix permissions for scanning NVMe devices, add a similar udev rule to <literal>services.udev.extraRules</literal>:
+> +      <literal>SUBSYSTEM=="nvme", KERNEL=="nvme[0-9]*", GROUP="disk"</literal>
 
-Changelog: https://github.com/charliermarsh/ruff/releases/tag/v0.0.171
----
- pkgs/development/tools/ruff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index ef1c0e3f28fc..6fb47035f0a8 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.170";
-+  version = "0.0.171";
- 
-   src = fetchFromGitHub {
-     owner = "charliermarsh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5i8bB9glU7kq7HMK/nFa83RDtJEDk1NXm5M4ZP1gCs8=";
-+    sha256 = "sha256-2aqpQo7U17wqQ/YUMreOOKkcVWiKHAdFAUL/6HP6zN8=";
-   };
- 
--  cargoSha256 = "sha256-faPbyESECcA+sM8hPfrNR0jpZjVVf8frKpGnv8LdUuc=";
-+  cargoSha256 = "sha256-N/WoPc2BxujqE/OSp9RWS7dBHGKxIixtBqwDwR3p6TM=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+I'll create a separate PR to discover options if you don't mind
