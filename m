@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmbootstrap: 1.50.0 -> 1.50.1
-Date: Thu, 08 Dec 2022 08:31:53 +0000
-Message-ID: <204182.merged.1670488313@nixpkgs.nixlore.dev>
-In-Reply-To: <204182@nixpkgs.nixlore.dev>
-References: <204182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdbook: 0.4.21 -> 0.4.22
+Date: Thu, 08 Dec 2022 09:05:30 +0000
+Message-ID: <204423.c1342304431@nixpkgs.nixlore.dev>
+In-Reply-To: <204423@nixpkgs.nixlore.dev>
+References: <204423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204182
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204423#issuecomment-1342304431
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e50858afba8396af18f2a2681208a1e5835a83c.
+@fabaff I would be interested in the reasoning as well
