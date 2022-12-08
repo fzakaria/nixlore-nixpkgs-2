@@ -1,25 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.1
-Date: Thu, 08 Dec 2022 17:05:39 +0000
-Message-ID: <205123.rc1043594536@nixpkgs.nixlore.dev>
-In-Reply-To: <205123.rc1043225409@nixpkgs.nixlore.dev>
-References: <205123@nixpkgs.nixlore.dev> <205123.rc1043225409@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2022 17:11:26 +0000
+Message-ID: <205123.rc1043599914@nixpkgs.nixlore.dev>
+In-Reply-To: <205123.rc1043587024@nixpkgs.nixlore.dev>
+References: <205123@nixpkgs.nixlore.dev> <205123.rc1043587024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123#discussion_r1043594536
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205123#discussion_r1043599914
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-> @@ -60,7 +51,7 @@ in {
->          ]
->        );
->        ExecStart = ''
-> -        ${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter -config ${configFile}
-> +        ${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter --web.listen-address="${cfg.listenAddress}:${toString cfg.port}" --smartctl.path="${pkgs.smartmontools}/bin/smartctl" --smartctl.interval="${cfg.maxInterval}" ${deviceArgs}
+> diff --git a/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix b/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix
+> @@ -24,7 +24,12 @@ buildGoModule rec {
+> [...]
+> 
+>    meta = with lib; {
+> -    description = "Export smartctl statistics for Prometheus";
+> +    description = ''
+> +      Export smartctl statistics for Prometheus
+> +
+> +      To fix permissions for scanning NVMe devices, add a similar udev rule to <literal>services.udev.extraRules</literal>:
+> +      <literal>SUBSYSTEM=="nvme", KERNEL=="nvme[0-9]*", GROUP="disk"</literal>
 
-I was wondering if it would pick it up from PATH when we just pass `--smartctl.path=smartctl`.
-
-Also throwing prometheus-smartctl-exporter into the path list would certainly shorten this a bit.
+Ok, that makes sense. I'm honestly not sure how to add it correctly...
