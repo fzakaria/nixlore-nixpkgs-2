@@ -1,30 +1,32 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang: fix build
-Date: Thu, 08 Dec 2022 12:46:03 +0000
-Message-ID: <205129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang: fix build
+Date: Thu, 08 Dec 2022 12:46:04 +0000
+Message-ID: <205129.patch.bf4694455b4e@nixpkgs.nixlore.dev>
+In-Reply-To: <205129@nixpkgs.nixlore.dev>
+References: <205129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205129/commits/bf4694455b4e0eed45598891fca20741293e1047
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building Erlang (at nixpkgs master) fails for `x86_64-linux` with:
-
-`ln: failed to create symbolic link '/nix/store/f766s9cfzi89wf1wwly2qs1yjg592nmr-erlang-24.3.4.5/bin/escript': File exists`
-
-![image](https://user-images.githubusercontent.com/5861043/206451708-43e5ef03-ff74-4303-961f-4a4590ee024b.png)
-
-Logs: [erlang.log](https://github.com/NixOS/nixpkgs/files/10185555/erlang.log)
-
-By removing: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/erlang/generic-builder.nix#L140-L142
-Just works.
-
-I lack context on why this line is there. So I'm just proposing this change to know what you guys think. (And to fix Erlang build for master.)
-
-Thanks in advance for the review.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205129
-base-commit: a0ba4fa973847f2c8a5632af834fcce66bf55cb0
+ pkgs/development/interpreters/erlang/generic-builder.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index de904ba58d5f..bdfca31d7f7f 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -137,9 +137,6 @@ stdenv.mkDerivation ({
+ 
+   postInstall = ''
+     ln -s $out/lib/erlang/lib/erl_interface*/bin/erl_call $out/bin/erl_call
+-  '' + (lib.optionalString stdenv.isLinux ''
+-    ln -s $out/lib/erlang/bin/escript $out/bin/escript
+-  '') + ''
+ 
+     ${postInstall}
+   '';
