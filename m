@@ -1,21 +1,19 @@
-From: "nialov" <nialov@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitmux: inti at 0.7.10
-Date: Mon, 05 Dec 2022 21:19:11 +0000
-Message-ID: <154304.c1338180653@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2022 11:32:54 +0000
+Message-ID: <154304.c1342578242@nixpkgs.nixlore.dev>
 In-Reply-To: <154304@nixpkgs.nixlore.dev>
 References: <154304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154304#issuecomment-1338180653
-X-GitHub-Login: nialov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154304#issuecomment-1342578242
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay. Changes:
--  Changed from `testVersion` input to `testers.testVersion`. Should fix error reported by onny.
--  Rebased onto current `master`.
--  Updated package version to `0.7.10` (latest release).
--  Changed parent directory for the package to `pkgs/applications/version-management/git-and-tools`. 
- 
-Hopefully the changes are appropriate. No radical change in functionality as far as I am aware.
+Result of `nixpkgs-review pr 154304` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gitmux
