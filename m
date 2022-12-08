@@ -1,40 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cakmakb" <cakmakb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mypy-boto3-builder: 7.11.11 -> 7.12.0
-Date: Thu, 08 Dec 2022 09:50:01 +0000
-Message-ID: <205124.patch.513871da5c2d@nixpkgs.nixlore.dev>
-In-Reply-To: <205124@nixpkgs.nixlore.dev>
-References: <205124@nixpkgs.nixlore.dev>
+Subject: Nvidia drivers fail to install
+Date: Thu, 08 Dec 2022 10:05:22 +0000
+Message-ID: <205125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205124/commits/513871da5c2dd00b1abe90085afb74b6ee759275
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205125
+X-GitHub-Login: cakmakb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/mypy-boto3-builder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+- Add this into configuration.nix:
+```console
+nixpkgs.config.allowUnfree = true;
+services.xserver.videoDrivers = [ "nvidia" ];
+hardware.opengl.enable = true;
+hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.production;
+```
+- execute: sudo nixos-rebuild switch 
 
-diff --git a/pkgs/development/python-modules/mypy-boto3-builder/default.nix b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-index 00be47cf8207..9ae495cf55e2 100644
---- a/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "mypy-boto3-builder";
--  version = "7.11.11";
-+  version = "7.12.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "youtype";
-     repo = "mypy_boto3_builder";
-     rev = "refs/tags/${version}";
--    hash = "sha256-4iyh/oXuYsdtqEf1Dh4Z3y8AHWiS1TmimO5HUwsHrHA=";
-+    hash = "sha256-YmWQZvSABE0IKvISJWeB0rYryZ9FNTCgS7/lE2/sO04=";
-   };
- 
-   nativeBuildInputs = [
+### Expected behavior
+Successfull installation of nvidia drivers
+
+### Build log
+[Link](https://gist.github.com/cakmakb/cc5acbd09f9a6550eade9f9364c118a5)
+
+### Hardware
+- HP Zbook G6 17
+- CPU: Intel Xeon e-2286m
+- GPU: Nvidia Quadro RTX 5000
+
+### Additional context
+- Tested with hybrid graphics on/off
+- Tested with Kernels 4.19, 5.15, 6.0
+- Nvidia drivers 515-520 worked before on Pop_Os!/EndeavourOS on Kernels 5.1x, 5.19, 6.0
+- I tried stable, production, latest, beta, vulkan_beta and even legacy_470 without success. The examples here used production. 
+- Tested different USB drives and even a DVD as installation media.
+- Booted into a live session from the install media, inserted the lines above into configuration.nix and tried to rebuild. On an older Laptop with a Nvidia card the driver is installed successfully, but not on this machine.
+- If I boot with kernel parameter "acpi=off" the installation is successful!
+- After installation with acpi=off and removal of the kernel parameter the nvidia driver is in a working condition
+
+### Metadata
+```console
+[cakmakb@hpZbook17:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.81, NixOS, 22.11 (Raccoon), 22.11.691.5528350186a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(cakmakb): `""`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/205125
