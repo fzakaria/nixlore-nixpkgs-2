@@ -1,12 +1,12 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cacert: 3.83 -> 3.86
-Date: Thu, 08 Dec 2022 23:23:50 +0000
-Message-ID: <205221.patch.e5212aaa67b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nss_latest: 3.85 -> 3.86
+Date: Thu, 08 Dec 2022 23:23:51 +0000
+Message-ID: <205221.patch.c13ed541dbd0@nixpkgs.nixlore.dev>
 In-Reply-To: <205221@nixpkgs.nixlore.dev>
 References: <205221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205221/commits/e5212aaa67b7ac0bf70714efbe7309800f565b9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205221/commits/c13ed541dbd016b9132de3ba55f88b5b1b626d3b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/NqCkaX216zY/m/QAUPTaBWCgAJ
 ---
- pkgs/data/misc/cacert/default.nix | 4 ++--
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
-index 521d7433b17d..2ae33c049bd2 100644
---- a/pkgs/data/misc/cacert/default.nix
-+++ b/pkgs/data/misc/cacert/default.nix
-@@ -30,7 +30,7 @@ let
-   ]));
-   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 56d6c0e47103..72c86bf41a81 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,6 +5,6 @@
+ #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
  
--  srcVersion = "3.83";
-+  srcVersion = "3.86";
-   version = if nssOverride != null then nssOverride.version else srcVersion;
-   meta = with lib; {
-     homepage = "https://curl.haxx.se/docs/caextract.html";
-@@ -45,7 +45,7 @@ let
- 
-     src = if nssOverride != null then nssOverride.src else fetchurl {
-       url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings ["."] ["_"] version}_RTM/src/nss-${version}.tar.gz";
--      sha256 = "sha256-qyPqZ/lkCQuLc8gKZ0CCVxw25fTrqSBXrGSMnB3vASg=";
-+      sha256 = "sha256-PzhfxoZHa7uoEQNfpoIbVCR11VdHsYwgwiHU1mVzuXU=";
-     };
- 
-     dontBuild = true;
+ import ./generic.nix {
+-  version = "3.85";
+-  hash = "sha256-r9nWRRCxFU3rvWyrNXHp/2SjNziY4DSD5Mhc2toT0pc=";
++  version = "3.86";
++  hash = "sha256-PzhfxoZHa7uoEQNfpoIbVCR11VdHsYwgwiHU1mVzuXU=";
+ }
