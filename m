@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.certifi: Update and use system ca-bundle
-Date: Thu, 08 Dec 2022 14:24:59 +0000
-Message-ID: <205127.rc1043412647@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2022 14:25:47 +0000
+Message-ID: <205127.rc1043413708@nixpkgs.nixlore.dev>
 In-Reply-To: <205127.rc1043411127@nixpkgs.nixlore.dev>
 References: <205127@nixpkgs.nixlore.dev> <205127.rc1043411127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205127#discussion_r1043412647
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205127#discussion_r1043413708
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace certifi/core.py \
 > +      --replace "return _CACERT_PATH" 'return "${cacert}/etc/ssl/certs/ca-bundle.crt"'
 
-Good idea.
+Also codewise maybe replacing https://github.com/certifi/python-certifi/blob/2022.12.07/certifi/core.py#L14-L15 would be cleaner
