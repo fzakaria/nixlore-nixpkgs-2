@@ -1,15 +1,17 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-whisper-cpp: init at 1.0.4
-Date: Thu, 08 Dec 2022 18:05:08 +0000
-Message-ID: <205008.c1343101521@nixpkgs.nixlore.dev>
-In-Reply-To: <205008@nixpkgs.nixlore.dev>
-References: <205008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysocketw: fix build on darwin
+Date: Thu, 08 Dec 2022 18:40:25 +0000
+Message-ID: <204576.c1343173099@nixpkgs.nixlore.dev>
+In-Reply-To: <204576@nixpkgs.nixlore.dev>
+References: <204576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205008#issuecomment-1343101521
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204576#issuecomment-1343173099
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of 855d07c this builds on aarch64-darwin
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1525
