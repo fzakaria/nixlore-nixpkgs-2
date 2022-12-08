@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_make-symlinks-relative:_fix_no_such_file_or_dir?= =?utf-8?q?ectory_if_output_is_cr=E2=80=A6?=
-Date: Thu, 08 Dec 2022 17:56:09 +0000
-Message-ID: <204692.c1343090365@nixpkgs.nixlore.dev>
-In-Reply-To: <204692@nixpkgs.nixlore.dev>
-References: <204692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper-cpp: init at 1.0.4
+Date: Thu, 08 Dec 2022 18:02:57 +0000
+Message-ID: <205008.rc1043664462@nixpkgs.nixlore.dev>
+In-Reply-To: <205008.rc1042829219@nixpkgs.nixlore.dev>
+References: <205008@nixpkgs.nixlore.dev> <205008.rc1042829219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204692#issuecomment-1343090365
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205008#discussion_r1043664462
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sway zsh
+> diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    sha256 = "sha256-hPRwjyARaJIjW6YSC7PdPgyao96lSHd5JGEtBLLM+Rg=";
+> +  };
+> +
+> +  patches = [ ./download-models.patch ];
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  buildInputs = [ SDL2 ];
+
+If I knew how ofborg worked, I might wonder that, too…
