@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.xiaomi-ble: 0.11.0 -> 0.12.2
-Date: Thu, 08 Dec 2022 23:21:36 +0000
-Message-ID: <204433.merged.1670541696@nixpkgs.nixlore.dev>
-In-Reply-To: <204433@nixpkgs.nixlore.dev>
-References: <204433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 20220823 -> 20221203
+Date: Thu, 08 Dec 2022 23:42:35 +0000
+Message-ID: <204489.c1343534634@nixpkgs.nixlore.dev>
+In-Reply-To: <204489@nixpkgs.nixlore.dev>
+References: <204489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204433
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204489#issuecomment-1343534634
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8092296dd5ef47039580e850525eafe3e067e50.
+Merged this one instead, that migrated to Python 3 branch: https://github.com/NixOS/nixpkgs/pull/205093
