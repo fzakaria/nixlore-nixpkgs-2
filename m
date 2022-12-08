@@ -1,62 +1,89 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.dependency-injector: add changelog to meta
-Date: Thu, 08 Dec 2022 12:26:01 +0000
-Message-ID: <205128.patch.64421f1a3b0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.dependency-injector: add optional-dependencies
+Date: Thu, 08 Dec 2022 12:26:02 +0000
+Message-ID: <205128.patch.413c0f01226a@nixpkgs.nixlore.dev>
 In-Reply-To: <205128@nixpkgs.nixlore.dev>
 References: <205128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205128/commits/64421f1a3b0d3922be4c29fd8df84f580b809721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205128/commits/413c0f01226a735436c9cb80cb8ca13838f46064
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
 ---
- .../python-modules/dependency-injector/default.nix    | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ .../dependency-injector/default.nix           | 38 +++++++++++++++----
+ 1 file changed, 30 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dependency-injector/default.nix b/pkgs/development/python-modules/dependency-injector/default.nix
-index 936e8d97b3c6..525ae48d8587 100644
+index 525ae48d8587..98acaaba4094 100644
 --- a/pkgs/development/python-modules/dependency-injector/default.nix
 +++ b/pkgs/development/python-modules/dependency-injector/default.nix
-@@ -12,17 +12,21 @@
+@@ -7,12 +7,13 @@
+ , httpx
+ , mypy-boto3-s3
+ , numpy
+-, scipy
+ , pydantic
++, pytest-asyncio
  , pytestCheckHook
- , pyyaml
- , six
 +, pythonOlder
+ , pyyaml
++, scipy
+ , six
+-, pythonOlder
  }:
  
  buildPythonPackage rec {
-   pname = "dependency-injector";
-   version = "4.40.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "ets-labs";
-     repo = "python-dependency-injector";
-     rev = version;
--    sha256 = "sha256-lcgPFdAgLmv7ILL2VVfqtGSw96aUfPv9oiOhksRtF3k=";
-+    hash = "sha256-lcgPFdAgLmv7ILL2VVfqtGSw96aUfPv9oiOhksRtF3k=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -42,11 +46,14 @@ buildPythonPackage rec {
-     pyyaml
+@@ -33,23 +34,44 @@ buildPythonPackage rec {
+     six
    ];
  
--  pythonImportsCheck = [ "dependency_injector" ];
-+  pythonImportsCheck = [
-+    "dependency_injector"
-+  ];
++  passthru.optional-dependencies = {
++    aiohttp = [
++      aiohttp
++    ];
++    pydantic = [
++      pydantic
++    ];
++    flask = [
++      flask
++    ];
++    yaml = [
++      pyyaml
++    ];
++  };
++
+   checkInputs = [
+-    aiohttp
+     fastapi
+-    flask
+     httpx
+     mypy-boto3-s3
+     numpy
+-    pydantic
+-    scipy
++    pytest-asyncio
+     pytestCheckHook
+-    pyyaml
+-  ];
++    scipy
++  ] ++ passthru.optional-dependencies.aiohttp
++  ++ passthru.optional-dependencies.pydantic
++  ++ passthru.optional-dependencies.yaml
++  ++ passthru.optional-dependencies.flask;
  
+   pythonImportsCheck = [
+     "dependency_injector"
+   ];
+ 
++  disabledTestPaths = [
++    # Exclude tests for EOL Python releases
++    "tests/unit/ext/test_aiohttp_py35.py"
++    "tests/unit/wiring/test_*_py36.py"
++  ];
++
    meta = with lib; {
      description = "Dependency injection microframework for Python";
      homepage = "https://github.com/ets-labs/python-dependency-injector";
-+    changelog = "https://github.com/ets-labs/python-dependency-injector/blob/${version}/docs/main/changelog.rst";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ gerschtli ];
-   };
