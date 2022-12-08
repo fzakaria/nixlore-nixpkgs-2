@@ -1,43 +1,61 @@
-From: "gdinh" <gdinh@users.noreply.github.com>
+From: "Grace Dinh" <git@contact.dinh.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goku: 0.5.2 -> 0.6.0, fix deps, add aarch64
-Date: Thu, 08 Dec 2022 20:33:28 +0000
-Message-ID: <205182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goku: 0.5.2 -> 0.6.0, fix deps, add aarch64
+Date: Thu, 08 Dec 2022 20:33:29 +0000
+Message-ID: <205182.patch.d8b19108efad@nixpkgs.nixlore.dev>
+In-Reply-To: <205182@nixpkgs.nixlore.dev>
+References: <205182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205182/commits/d8b19108efad3992384606dd9afda5cadf195ea1
 X-GitHub-Login: gdinh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Version bump
-- Add missing dependency on Joker (program would crash before if Joker was not installed via brew)
-- Add aarch64-specific version
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205182
-base-commit: bf608a9b2fc7287ed4abb17e865fd23bc166c8f5
+ pkgs/os-specific/darwin/goku/default.nix | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/goku/default.nix b/pkgs/os-specific/darwin/goku/default.nix
+index af70aaccc464..13aadfce2404 100644
+--- a/pkgs/os-specific/darwin/goku/default.nix
++++ b/pkgs/os-specific/darwin/goku/default.nix
+@@ -2,22 +2,32 @@
+ , stdenv
+ , fetchurl
+ , unzip
++, joker
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "goku";
+-  version = "0.5.2";
++  version = "0.6.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/yqrashawn/GokuRakuJoudo/releases/download/v${version}/goku.zip";
+-    sha256 = "506eccdabedc68c112778b13ded65099327267c2e3fd488916e3a340bc312954";
+-  };
++  src = if stdenv.isAarch64 then
++    fetchurl {
++      url = "https://github.com/yqrashawn/GokuRakuJoudo/releases/download/v${version}/goku-arm.zip";
++      hash = "sha256-TIoda2kDckK1FBLAmKudsDs3LXO4J0KWiAD2JlFb4rk=";
++    }
++    else fetchurl {
++      url = "https://github.com/yqrashawn/GokuRakuJoudo/releases/download/v${version}/goku.zip";
++      hash = "sha256-8HdIwtpzR6O2WCbMYIJ6PHcM27Xmb+4Tc5Fmjl0dABQ=";
++    };
+ 
+   nativeBuildInputs = [
+     unzip
+   ];
+ 
+-  sourceRoot = ".";
++  buildInputs = [
++    joker
++  ];
++
++  sourceRoot = if stdenv.isAarch64 then "goku" else ".";
+ 
+   installPhase = ''
+     chmod +x goku
