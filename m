@@ -1,49 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] python3Packages.pyrainbird: 0.6.2 -> 0.6.3
-Date: Thu, 08 Dec 2022 00:16:14 +0000
-Message-ID: <205071.patch.adffebab3298@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] python3Packages.pytibber: 0.26.3 -> 0.26.4
+Date: Thu, 08 Dec 2022 00:16:15 +0000
+Message-ID: <205071.patch.f8f4b61b67fa@nixpkgs.nixlore.dev>
 In-Reply-To: <205071@nixpkgs.nixlore.dev>
 References: <205071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205071/commits/adffebab3298b80230f4ba34203562616bb6e17b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205071/commits/f8f4b61b67fab19c6a40f9733ba7487f7b246f1a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jbarrancos/pyrainbird/compare/0.6.2...0.6.3
----
- pkgs/development/python-modules/pyrainbird/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Diff: https://github.com/Danielhiversen/pyTibber/compare/refs/tags/0.26.3...0.26.4
 
-diff --git a/pkgs/development/python-modules/pyrainbird/default.nix b/pkgs/development/python-modules/pyrainbird/default.nix
-index 5035f7c1a369..5461dc44523a 100644
---- a/pkgs/development/python-modules/pyrainbird/default.nix
-+++ b/pkgs/development/python-modules/pyrainbird/default.nix
-@@ -13,7 +13,7 @@
+Changelog: https://github.com/Danielhiversen/pyTibber/releases/tag/0.26.4
+---
+ pkgs/development/python-modules/pytibber/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
+index 2f7614e5bb57..a4047483eb63 100644
+--- a/pkgs/development/python-modules/pytibber/default.nix
++++ b/pkgs/development/python-modules/pytibber/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "pyrainbird";
--  version = "0.6.2";
-+  version = "0.6.3";
+   pname = "pytibber";
+-  version = "0.26.3";
++  version = "0.26.4";
    format = "setuptools";
  
    disabled = pythonOlder "3.9";
-@@ -22,12 +22,15 @@ buildPythonPackage rec {
-     owner = "jbarrancos";
-     repo = pname;
-     rev = version;
--    hash = "sha256-MikJDW5Fo2DNpn9/Hyc1ecIIMEwE8GD5LKpka2t7aCk=";
-+    hash = "sha256-yGUBCs1IxbGKBo21gExFIqDawM2EHlO+jiRqonEUnPk=";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pyTibber";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-4yDV6tH1XSWZfcjCJ/3r4hl1n4Sbgc3x7YPE6GOfA3Y=";
++    hash = "sha256-R++vsJ2CJwPxG/32qam/LRj7GUj3obh9z20xXNMAnQ4=";
    };
- 
-   postPatch = ''
-     substituteInPlace pytest.ini \
-       --replace "--cov=pyrainbird --cov-report=term-missing" ""
-+
-+    substituteInPlace setup.cfg \
-+      --replace "pycryptodome>=3.16.0" "pycryptodome"
-   '';
  
    propagatedBuildInputs = [
