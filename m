@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimUtils.packdir: only include python3 if needed
-Date: Thu, 08 Dec 2022 20:08:12 +0000
-Message-ID: <204128.merged.1670530092@nixpkgs.nixlore.dev>
-In-Reply-To: <204128@nixpkgs.nixlore.dev>
-References: <204128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc: 3.0.17.3 -> 3.0.18
+Date: Thu, 08 Dec 2022 20:10:18 +0000
+Message-ID: <204058.c1343296771@nixpkgs.nixlore.dev>
+In-Reply-To: <204058@nixpkgs.nixlore.dev>
+References: <204058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204128
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204058#issuecomment-1343296771
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de2e3ca3c815baa08f95ed3d92ad9821b4fce774.
+Includes the fix for CVE-2022-41325.
+
+https://www.videolan.org/security/sb-vlc3018.html
