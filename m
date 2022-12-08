@@ -1,18 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: warn that NIX_CFLAGS_COMPILE will break the build
-Date: Thu, 08 Dec 2022 03:13:16 +0000
-Message-ID: <204694.c1341927446@nixpkgs.nixlore.dev>
-In-Reply-To: <204694@nixpkgs.nixlore.dev>
-References: <204694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: add Darwin support
+Date: Thu, 08 Dec 2022 05:01:34 +0000
+Message-ID: <204995.c1342044300@nixpkgs.nixlore.dev>
+In-Reply-To: <204995@nixpkgs.nixlore.dev>
+References: <204995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204694#issuecomment-1341927446
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204995#issuecomment-1342044300
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case anybody stumbles across this, the fix is in:
+Result of `nixpkgs-review pr 204995` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-* https://github.com/NixOS/nixpkgs/pull/205086
-* https://github.com/NixOS/nixpkgs/pull/205091
+  1 package built:
+
+- grafana-agent
+
+Additionally manually tested on M1 MacBook Pro - it works fine
