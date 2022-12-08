@@ -1,77 +1,41 @@
-From: "PedroAntunes178" <PedroAntunes178@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fail to build RISC-V GNU Compiler Toolchain in NixOS;
-Date: Thu, 08 Dec 2022 00:05:23 +0000
-Message-ID: <205069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nuclei: 2.7.9 -> 2.8.1
+Date: Thu, 08 Dec 2022 00:09:10 +0000
+Message-ID: <205070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205069
-X-GitHub-Login: PedroAntunes178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205070
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-- git clone git@github.com:PedroAntunes178/MyNixOS_conf.git
-- cd riscv-gnu-toolchain
-- nix-build default.nix  
+###### Description of changes
 
-### Build log
-```
-building
-/bin/sh: /build/source/scripts/march-to-cpu-opt: not found
-cd /build/source && \
-flock `git rev-parse --git-dir`/config git submodule init /build/source/gcc/ && \
-flock `git rev-parse --git-dir`/config git submodule update /build/source/gcc/
-error: pathspec '/build/source/gcc/' did not match any file(s) known to git
-make: *** [Makefile:282: /build/source/gcc/.git] Error 1
-error: builder for '/nix/store/7jfli9kxq4fnhl3w57xq84qcy012wlyy-riscv-gnu-toolchain-2022.11.23.drv' failed with exit code 2;
-       last 10 log lines:
-       > config.status: creating Makefile
-       > config.status: creating scripts/wrapper/awk/awk
-       > config.status: creating scripts/wrapper/sed/sed
-       > building
-       > /bin/sh: /build/source/scripts/march-to-cpu-opt: not found
-       > cd /build/source && \
-       > flock `git rev-parse --git-dir`/config git submodule init /build/source/gcc/ && \
-       > flock `git rev-parse --git-dir`/config git submodule update /build/source/gcc/
-       > error: pathspec '/build/source/gcc/' did not match any file(s) known to git
-       > make: *** [Makefile:282: /build/source/gcc/.git] Error 1
-       For full logs, run 'nix log /nix/store/7jfli9kxq4fnhl3w57xq84qcy012wlyy-riscv-gnu-toolchain-2022.11.23.drv'.
-```
+closes #204798
 
-### Additional context
-The error occurs when `git submodule init /build/source/gcc` is executed explicitly or by the riscv-gnu-toolchain Makefile.
-You can see the default.nix build script [here](https://github.com/PedroAntunes178/MyNixOS_conf/blob/main/riscv-gnu-toolchain/default.nix).
+###### Things done
 
-The build steps basically follow the steps explained in https://github.com/riscv-collab/riscv-gnu-toolchain to build the Newlib and the Linux cross-compiler. 
-
-I am not interested in using Nix cross-compiling RISC-V tools.  Since, while trying to use them, I have had linker problems in my project that I did not have while using the riscv-gnu-toolchain. Furthermore, there were problems of compatibility when I started using NixOS. Also with the NixOS cross-compiling tools I tried to do `riscv64-none-elf-gcc -print-multi-lib` and there was no output.
-
-Also, I started using Nix recently and moved to NixOS to force myself to learn Nix and the correct ways to use it. But to use it has my daily driver, having the riscv-gnu-toolchain is essential.
-
-### Notify maintainers
-I don't really know who to notify. Therefore, the people mention are because I think they could be able to help. 
-If you know someone else who could help, please mention them.
-Thank you.
-@Madouura 
-@NickCao
-@shlevy
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[pantunes@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.81, NixOS, 22.11 (Raccoon), 22.11.632.e169cf5b3b1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos-22.11"`
- - channels(pantunes): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/205069
+GitHub: https://github.com/NixOS/nixpkgs/pull/205070
+base-commit: 61286ffe8d018f21ec86353c2f8294f09752daa6
