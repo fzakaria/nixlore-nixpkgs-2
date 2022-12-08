@@ -1,27 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add proxyCache options
-Date: Thu, 08 Dec 2022 12:57:18 +0000
-Message-ID: <198314.rc1043324445@nixpkgs.nixlore.dev>
-In-Reply-To: <198314.rc1008936042@nixpkgs.nixlore.dev>
-References: <198314@nixpkgs.nixlore.dev> <198314.rc1008936042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] google-cloud-cpp: 1.38.0 -> 2.4.0
+Date: Thu, 08 Dec 2022 20:09:57 +0000
+Message-ID: <198469.merged.1670530197@nixpkgs.nixlore.dev>
+In-Reply-To: <198469@nixpkgs.nixlore.dev>
+References: <198469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198314#discussion_r1043324445
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198469
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -79,11 +79,11 @@ stdenv.mkDerivation {
-> [...]
-> -    "--http-fastcgi-temp-path=/var/cache/nginx/fastcgi"
-> -    "--http-uwsgi-temp-path=/var/cache/nginx/uwsgi"
-> -    "--http-scgi-temp-path=/var/cache/nginx/scgi"
-> +    "--http-client-body-temp-path=/tmp/nginx_client_body"
-> +    "--http-proxy-temp-path=/tmp/nginx_proxy"
-> +    "--http-fastcgi-temp-path=/tmp/nginx_fastcgi"
-> +    "--http-uwsgi-temp-path=/tmp/nginx_uwsgi"
-> +    "--http-scgi-temp-path=/tmp/nginx_scgi"
-
-@Izorkin this fixes my issue, thank you!
+Merged into master as 388b494f6baaa99df821314a957da0573c82e5e1.
