@@ -1,19 +1,19 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ligo: 0.55.0 -> 0.58.0
-Date: Thu, 08 Dec 2022 05:09:37 +0000
-Message-ID: <205005.c1342052063@nixpkgs.nixlore.dev>
-In-Reply-To: <205005@nixpkgs.nixlore.dev>
-References: <205005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] page: 4.1.0 -> 4.3.0
+Date: Thu, 08 Dec 2022 05:25:34 +0000
+Message-ID: <204815.r1209478773@nixpkgs.nixlore.dev>
+In-Reply-To: <204815@nixpkgs.nixlore.dev>
+References: <204815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205005#issuecomment-1342052063
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204815#pullrequestreview-1209478773
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205005` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM.
 
-- ligo
+Reviewed-by: s1341 <s1341@users.noreply.github.com>
