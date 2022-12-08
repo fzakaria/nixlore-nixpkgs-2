@@ -1,15 +1,17 @@
 From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coq_kernel: init at 1.6.0
-Date: Thu, 08 Dec 2022 02:57:24 +0000
-Message-ID: <171202.c1341913079@nixpkgs.nixlore.dev>
+Date: Thu, 08 Dec 2022 03:03:37 +0000
+Message-ID: <171202.c1341917449@nixpkgs.nixlore.dev>
 In-Reply-To: <171202@nixpkgs.nixlore.dev>
 References: <171202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171202#issuecomment-1341913079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171202#issuecomment-1341917449
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was actually looking at the metakernel breakage yesterday and realized `coq_jupyter` doesn't actually require it. Just removed it and rebased on master.
+> How would one go about adding coqPackages?
+
+I'm not sure, the manual seems to only describe how to add new ones. If you figure it out please lmk!
