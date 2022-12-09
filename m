@@ -1,38 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] Revert "Revert "python310Packages.h11: 0.13.0 -> 0.14.0""
-Date: Fri, 09 Dec 2022 09:45:29 +0000
-Message-ID: <205270.patch.8cef4f301163@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python310Packages.h11: add last regression from httpcore and wsproto to passthru.tests
+Date: Fri, 09 Dec 2022 09:45:30 +0000
+Message-ID: <205270.patch.30eeef2e792e@nixpkgs.nixlore.dev>
 In-Reply-To: <205270@nixpkgs.nixlore.dev>
 References: <205270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/8cef4f301163223f0712546c137ed1dccfc8d498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/30eeef2e792e7287727f9cc6a66e7bf4b17b287f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit acad0b3a098c9a3a5c6785356b034a496094373f.
 ---
- pkgs/development/python-modules/h11/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/h11/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/python-modules/h11/default.nix b/pkgs/development/python-modules/h11/default.nix
-index 98dd8eef6cbd..5e58310106ac 100644
+index 5e58310106ac..bb61c5310354 100644
 --- a/pkgs/development/python-modules/h11/default.nix
 +++ b/pkgs/development/python-modules/h11/default.nix
-@@ -7,12 +7,12 @@
+@@ -3,6 +3,8 @@
+ , fetchPypi
+ , pytestCheckHook
+ , pythonOlder
++, httpcore
++, wsproto
+ }:
  
  buildPythonPackage rec {
-   pname = "h11";
--  version = "0.13.0";
-+  version = "0.14.0";
-   disabled = pythonOlder "3.6";
+@@ -20,6 +22,10 @@ buildPythonPackage rec {
+   # Some of the tests use localhost networking.
+   __darwinAllowLocalNetworking = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-cIE8ETUIeiSKTTjMDhoBgf+rIYgUGpPq9WeUDDlX/wY=";
-+    sha256 = "sha256-jxn7vpnnJCD/NcALJ6NMuZN+kCqLgQ4siDAMbwo7aZ0=";
-   };
- 
-   checkInputs = [ pytestCheckHook ];
++  passthru.tests = {
++    inherit httpcore wsproto;
++  };
++
+   meta = with lib; {
+     description = "Pure-Python, bring-your-own-I/O implementation of HTTP/1.1";
+     homepage = "https://github.com/python-hyper/h11";
