@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 2.8.1 -> 2.8.2
-Date: Fri, 09 Dec 2022 09:04:21 +0000
-Message-ID: <205255.c1344034144@nixpkgs.nixlore.dev>
-In-Reply-To: <205255@nixpkgs.nixlore.dev>
-References: <205255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: fix -mtune= validation, add ARM, add fallbacks
+Date: Fri, 09 Dec 2022 09:05:22 +0000
+Message-ID: <205091.rc1044230825@nixpkgs.nixlore.dev>
+In-Reply-To: <205091.patch.fe0455776c64@nixpkgs.nixlore.dev>
+References: <205091@nixpkgs.nixlore.dev> <205091.patch.fe0455776c64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205255#issuecomment-1344034144
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205091#discussion_r1044230825
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -102,6 +102,51 @@ let
+> [...]
+> +       else if isClang then
+> +         {
+> +           cortex-a53             = versionAtLeast ccVersion "3.9"; # llvm dfc5d1
+> +         }.${tune} or false
+> +       else false)
+> +    else if targetPlatform.isPower then
+> +      # powerpc does not support -march
+> +      true
 
-  1 package built:
-
-- nuclei
+Does that mean PPC will accept all mtune flags? That doesn't seem right to me.
