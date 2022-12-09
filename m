@@ -1,19 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newman: 5.2.2 -> 5.3.2
-Date: Fri, 09 Dec 2022 16:56:01 +0000
-Message-ID: <204952.r1211949874@nixpkgs.nixlore.dev>
-In-Reply-To: <204952@nixpkgs.nixlore.dev>
-References: <204952@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_make-symlinks-relative:_fix_no_such_file_or_dir?= =?utf-8?q?ectory_if_output_is_cr=E2=80=A6?=
+Date: Fri, 09 Dec 2022 17:27:35 +0000
+Message-ID: <204692.c1344572434@nixpkgs.nixlore.dev>
+In-Reply-To: <204692@nixpkgs.nixlore.dev>
+References: <204692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204952#pullrequestreview-1211949874
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204692#issuecomment-1344572434
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and tested on aarch64-linux
-
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+Mention me if there are issues
