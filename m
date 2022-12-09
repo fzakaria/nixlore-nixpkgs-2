@@ -1,15 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] hydrus: 503 -> 519, switch to qt6
-Date: Thu, 08 Dec 2022 23:53:21 +0000
-Message-ID: <197991.c1343558601@nixpkgs.nixlore.dev>
-In-Reply-To: <197991@nixpkgs.nixlore.dev>
-References: <197991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modprobe: replace boot.isContainer with boot.modprobeConfig.enable
+Date: Fri, 09 Dec 2022 15:31:55 +0000
+Message-ID: <197922.c1344449318@nixpkgs.nixlore.dev>
+In-Reply-To: <197922@nixpkgs.nixlore.dev>
+References: <197922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197991#issuecomment-1343558601
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197922#issuecomment-1344449318
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has changed to prefer pyqt6 on macos over pyside6 (and historically the nixpkgs package has shared quirks with the macos version), so I've packaged pyqt6-charts and changed to qt6 now
+Successfully created backport PR #205319 for `release-22.11`.
