@@ -1,21 +1,17 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Hoverbear" <Hoverbear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support for Adminer Plugins
-Date: Fri, 09 Dec 2022 19:27:27 +0000
-Message-ID: <205359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow to override the https settings for mastodon
+Date: Fri, 09 Dec 2022 19:27:59 +0000
+Message-ID: <205358.r1212156284@nixpkgs.nixlore.dev>
+In-Reply-To: <205358@nixpkgs.nixlore.dev>
+References: <205358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205359
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205358#pullrequestreview-1212156284
+X-GitHub-Login: Hoverbear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The currently packaged Adminer cannot run with the default MySQL server. Adminer forbids login without password and has a plugin to reenable that.
+Approved.
 
-See https://www.adminer.org/en/password/
-
-So It would be nice to be able to add plugins to a adminer package
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/205359
+Reviewed-by: Hoverbear <Hoverbear@users.noreply.github.com>
