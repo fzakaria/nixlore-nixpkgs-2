@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_059/100]_Merge_pull_request_#203436_from_SuperSandro2000?= =?utf-8?q?/python310Packages.pyc=E2=80=A6?=
-Date: Fri, 09 Dec 2022 09:46:21 +0000
-Message-ID: <205270.patch.81f90efe9aa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] Merge pull request #203399 from SuperSandro2000/intel-graphics-compiler
+Date: Fri, 09 Dec 2022 09:46:22 +0000
+Message-ID: <205270.patch.07c8cfc59247@nixpkgs.nixlore.dev>
 In-Reply-To: <205270@nixpkgs.nixlore.dev>
 References: <205270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/81f90efe9aa16ea08d83e62d90c0d478eb3a1321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/07c8cfc59247e609275ff30c90ed8ddb1e027aff
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 81f90efe9aa16ea08d83e62d90c0d478eb3a1321 is a merge and has no patch of its own.]
+[nixlore: commit 07c8cfc59247e609275ff30c90ed8ddb1e027aff is a merge and has no patch of its own.]
