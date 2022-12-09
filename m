@@ -1,24 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Fri, 09 Dec 2022 13:59:00 +0000
-Message-ID: <175649.c1344341109@nixpkgs.nixlore.dev>
-In-Reply-To: <175649@nixpkgs.nixlore.dev>
-References: <175649@nixpkgs.nixlore.dev>
+Date: Fri, 09 Dec 2022 14:41:23 +0000
+Message-ID: <175649.rc1044518635@nixpkgs.nixlore.dev>
+In-Reply-To: <175649.rc1044218036@nixpkgs.nixlore.dev>
+References: <175649@nixpkgs.nixlore.dev> <175649.rc1044218036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1344341109
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#discussion_r1044518635
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> a fundamental blocker
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -990,6 +990,22 @@ Convenience function for `makeWrapper` that replaces `<\executable\>` with a wra
+> 
+>  If you will apply it multiple times, it will overwrite the wrapper file and you will end up with double wrapping, which should be avoided.
+> 
+> +### `prependToVar` \<variableToPrependTo\> \<elements\> {#fun-prependToVar}
+> +
+> +Prepends elements to a variable. For example:
 
-- [x] review
-  - this is a good change. It might break a build for someone, but t has been manually tested to the largest reasonable degree by building packages without the opt-in.
-- [x] tests :metal:  
-- [x] documentation
+My comment was about what the result looks like. The phrasing may not have made that clear.
 
-> is there anything fundamentally wrong
-
-Nothing that I could find. This gets my approval after the documentation suggestions are implemented.
+How the elements are passed should be noted as well though, as you suggested with `...`. These two are independent.
