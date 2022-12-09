@@ -1,39 +1,62 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python2Packages: remove some
-Date: Fri, 09 Dec 2022 20:28:17 +0000
-Message-ID: <205369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python2Packages.idna: remove
+Date: Fri, 09 Dec 2022 20:28:18 +0000
+Message-ID: <205369.patch.a9028840efd5@nixpkgs.nixlore.dev>
+In-Reply-To: <205369@nixpkgs.nixlore.dev>
+References: <205369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205369/commits/a9028840efd5e12dee4d151de47b10983a5d8e7f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205369
-base-commit: 41e1aed187c952ab0a2883adbe0a36aacfafbba4
+ .../python2-modules/idna/default.nix          | 23 -------------------
+ pkgs/top-level/python2-packages.nix           |  2 --
+ 2 files changed, 25 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/idna/default.nix
+
+diff --git a/pkgs/development/python2-modules/idna/default.nix b/pkgs/development/python2-modules/idna/default.nix
+deleted file mode 100644
+index 9a1c1dc271f1..000000000000
+--- a/pkgs/development/python2-modules/idna/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, pytestCheckHook
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "idna";
+-  version = "2.10";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "b307872f855b18632ce0c21c5e45be78c0ea7ae4c15c828c20788b26921eb3f6";
+-  };
+-
+-  checkInputs = [ pytestCheckHook ];
+-
+-  meta = {
+-    homepage = "https://github.com/kjd/idna/";
+-    description = "Internationalized Domain Names in Applications (IDNA)";
+-    license = lib.licenses.bsd3;
+-  };
+-}
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index 8e22a787dada..a7a095f0b5bd 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -25,8 +25,6 @@ with self; with super; {
+ 
+   hypothesis = callPackage ../development/python2-modules/hypothesis { };
+ 
+-  idna = callPackage ../development/python2-modules/idna { };
+-
+   importlib-metadata = callPackage ../development/python2-modules/importlib-metadata { };
+ 
+   jinja2 = callPackage ../development/python2-modules/jinja2 { };
