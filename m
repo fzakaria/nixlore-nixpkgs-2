@@ -1,63 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] tzdata: 2022f -> 2022g
-Date: Fri, 09 Dec 2022 09:46:03 +0000
-Message-ID: <205270.patch.947219042134@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] Merge staging-next into staging
+Date: Fri, 09 Dec 2022 09:46:04 +0000
+Message-ID: <205270.patch.6157af4bb9e8@nixpkgs.nixlore.dev>
 In-Reply-To: <205270@nixpkgs.nixlore.dev>
 References: <205270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/9472190421345df29e79b45c55b9bc5abb39f7bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/6157af4bb9e840e21812d739b62f9eae0cd2478b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mm.icann.org/pipermail/tz-announce/2022-November/000076.html
----
- pkgs/data/misc/tzdata/default.nix | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 1453b3899ef7..81f23c9a828f 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -1,17 +1,17 @@
--{ lib, stdenv, fetchurl, fetchpatch, buildPackages }:
-+{ lib, stdenv, fetchurl, buildPackages }:
- 
- stdenv.mkDerivation rec {
-   pname = "tzdata";
--  version = "2022f";
-+  version = "2022g";
- 
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
--      hash = "sha256-mZDXH2ddISVnuTH+iq4cq3An+J/vuKedgIppM6Z68AA=";
-+      hash = "sha256-RJHbgoGulKhNk55Ce92D3DifJnZNJ9mlxS14LBZ2RHg=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
--      hash = "sha256-5FQ+kPhPkfqCgJ6piTAFL9vBOIDIpiPuOk6qQvimTBU=";
-+      hash = "sha256-lhC7C5ZW/0BMNhpB8yhtpTBktUadhPAMnLIxTIYU2nQ=";
-     })
-   ];
- 
-@@ -19,17 +19,6 @@ stdenv.mkDerivation rec {
- 
-   patches = lib.optionals stdenv.hostPlatform.isWindows [
-     ./0001-Add-exe-extension-for-MS-Windows-binaries.patch
--  ] ++ [
--    (fetchpatch {
--      name = "fix-get-random-on-osx-1.patch";
--      url = "https://github.com/eggert/tz/commit/5db8b3ba4816ccb8f4ffeb84f05b99e87d3b1be6.patch";
--      hash = "sha256-FevGjiSahYwEjRUTvRY0Y6/jUO4YHiTlAAPixzEy5hw=";
--    })
--    (fetchpatch {
--      name = "fix-get-random-on-osx-2.patch";
--      url = "https://github.com/eggert/tz/commit/841183210311b1d4ffb4084bfde8fa8bdf3e6757.patch";
--      hash = "sha256-1tUTZBMT7V463P7eygpFS6/k5gTeeXumk5+V4gdKpEI=";
--    })
-   ];
- 
-   outputs = [ "out" "bin" "man" "dev" ];
+[nixlore: commit 6157af4bb9e840e21812d739b62f9eae0cd2478b is a merge and has no patch of its own.]
