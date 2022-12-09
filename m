@@ -1,30 +1,17 @@
-From: "YisuiDenghua" <YisuiDenghua@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/binfmt: Add support for using statically-linked QEMU
-Date: Tue, 29 Nov 2022 09:05:06 +0000
-Message-ID: <160802.rc1034473732@nixpkgs.nixlore.dev>
-In-Reply-To: <160802.patch.472b1d40db0d@nixpkgs.nixlore.dev>
-References: <160802@nixpkgs.nixlore.dev> <160802.patch.472b1d40db0d@nixpkgs.nixlore.dev>
+Subject: Re: Apps launched by xdg-open can misbehave when called from FHS envs or wrapped programs
+Date: Fri, 09 Dec 2022 03:15:33 +0000
+Message-ID: <160923.c1343789888@nixpkgs.nixlore.dev>
+In-Reply-To: <160923@nixpkgs.nixlore.dev>
+References: <160923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#discussion_r1034473732
-X-GitHub-Login: YisuiDenghua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160923#issuecomment-1343789888
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/user-static.nix b/pkgs/applications/virtualization/qemu/user-static.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    jackSupport = false;
-> +    pulseSupport = false;
-> +    smbdSupport = false;
-> +    seccompSupport = false;
-> +    uringSupport = false;
-> +    systemSupport = false;
-> +    ncursesSupport = false;
-> +    hostCpuTargets = qemuTargets;
+#197118 has been merged so `xdg.portal = { enable = true; xdgOpenUsePortal = true; }` should work around this issue.
 
-```suggestion
-    hostCpuTargets = qemuTargets;
-    numaSupport = false;
-```
+Please report here if it causes any new bugs or does not resolve your issue, along with your desktop environment and the app involved.
