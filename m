@@ -1,31 +1,32 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] x265: disable asm on riscv
-Date: Fri, 09 Dec 2022 09:46:36 +0000
-Message-ID: <205270.patch.ce512b678cac@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] cpython: Restore libxcrypt CFLAGS and LIBS in configureFlags
+Date: Fri, 09 Dec 2022 09:46:37 +0000
+Message-ID: <205270.patch.72231c917775@nixpkgs.nixlore.dev>
 In-Reply-To: <205270@nixpkgs.nixlore.dev>
 References: <205270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/ce512b678cac6d100b48e6dab90cae5626df08d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/72231c917775e59330199b46915d74cb2722e502
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/x265/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/interpreters/python/cpython/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
-index b4a7777b8911..7e81d8ff6115 100644
---- a/pkgs/development/libraries/x265/default.nix
-+++ b/pkgs/development/libraries/x265/default.nix
-@@ -34,6 +34,8 @@ let
-     (mkFlag ppaSupport "ENABLE_PPA")
-     (mkFlag vtuneSupport "ENABLE_VTUNE")
-     (mkFlag werrorSupport "WARNINGS_AS_ERRORS")
-+    # Potentially riscv cross could be fixed by providing the correct CMAKE_SYSTEM_PROCESSOR flag
-+    (mkFlag (!(isCross && stdenv.hostPlatform.isRiscV)) "ENABLE_ASSEMBLY")
-   ];
- 
-   cmakeStaticLibFlags = [
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 1c5564290cf5..fb6bffd2594f 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -308,6 +308,9 @@ in with passthru; stdenv.mkDerivation {
+     "--enable-loadable-sqlite-extensions"
+   ] ++ optionals (openssl' != null) [
+     "--with-openssl=${openssl'.dev}"
++  ] ++ optionals (libxcrypt != null) [
++    "CFLAGS=-I${libxcrypt}/include"
++    "LIBS=-L${libxcrypt}/lib"
+   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     "ac_cv_buggy_getaddrinfo=no"
+     # Assume little-endian IEEE 754 floating point when cross compiling
