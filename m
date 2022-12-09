@@ -1,39 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "SeungheonOh" <SeungheonOh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] transmission: fix build on aarch64-darwin
-Date: Fri, 09 Dec 2022 02:08:09 +0000
-Message-ID: <205230.patch.d5031db736b2@nixpkgs.nixlore.dev>
-In-Reply-To: <205230@nixpkgs.nixlore.dev>
-References: <205230@nixpkgs.nixlore.dev>
+Subject: Re: `prusa-slicer` fails to build
+Date: Fri, 09 Dec 2022 02:10:53 +0000
+Message-ID: <205215.c1343746247@nixpkgs.nixlore.dev>
+In-Reply-To: <205215@nixpkgs.nixlore.dev>
+References: <205215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205230/commits/d5031db736b2b4e9cdb40fd9bd86a19d3bb86f2e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205215#issuecomment-1343746247
+X-GitHub-Login: SeungheonOh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/transmission/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
-index 3cf59928ca90..2bb2967ec745 100644
---- a/pkgs/applications/networking/p2p/transmission/default.nix
-+++ b/pkgs/applications/networking/p2p/transmission/default.nix
-@@ -16,6 +16,7 @@
- , miniupnpc
- , dht
- , libnatpmp
-+, libiconv
-   # Build options
- , enableGTK3 ? false
- , gtk3
-@@ -93,7 +94,7 @@ in stdenv.mkDerivation {
-   ++ lib.optionals enableGTK3 [ gtk3 xorg.libpthreadstubs ]
-   ++ lib.optionals enableSystemd [ systemd ]
-   ++ lib.optionals stdenv.isLinux [ inotify-tools ]
--  ;
-+  ++ lib.optionals stdenv.isDarwin [ libiconv ];
- 
-   postInstall = ''
-     mkdir $apparmor
+Awesome. Thank you!
