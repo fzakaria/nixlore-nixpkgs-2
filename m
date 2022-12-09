@@ -1,44 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.certifi: propgate cacert for its setup-hook
-Date: Fri, 09 Dec 2022 12:33:29 +0000
-Message-ID: <205295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "python3Packages.sphinx: Fix tests after certifi patch"
+Date: Fri, 09 Dec 2022 12:33:30 +0000
+Message-ID: <205295.patch.8b9cf3b0ab48@nixpkgs.nixlore.dev>
+In-Reply-To: <205295@nixpkgs.nixlore.dev>
+References: <205295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205295/commits/8b9cf3b0ab48c5944567fc5124f00347434a8425
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For tests that require a working ca-bundle via certifi we need to setup
-`NIX_SSL_CERT_FILE`, which is kindly provided by cacerts setup-hook.
-
-This reverts commit 5313e0b.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 5313e0bdffbc1553f3f66cc719e47844d19373f1.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205295
-base-commit: 48b3a17dea28b0935d16a2bec7ab721cb438155e
+ pkgs/development/python-modules/sphinx/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index 5edfaa251515..5a27f04bd0ee 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -95,9 +95,6 @@ buildPythonPackage rec {
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
+-
+-    # Unset dummy cert file path set in stdenv, that confuses certifi
+-    unset NIX_SSL_CERT_FILE
+   '';
+ 
+   disabledTests = [
