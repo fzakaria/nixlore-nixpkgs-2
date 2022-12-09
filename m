@@ -1,17 +1,17 @@
-From: "KiruyaMomochi" <KiruyaMomochi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renderdoc: 1.22 -> 1.24
-Date: Fri, 09 Dec 2022 03:48:24 +0000
-Message-ID: <204552.r1211100761@nixpkgs.nixlore.dev>
-In-Reply-To: <204552@nixpkgs.nixlore.dev>
-References: <204552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proj: 9.1.0 -> 9.1.1
+Date: Fri, 09 Dec 2022 04:08:36 +0000
+Message-ID: <204148.c1343820038@nixpkgs.nixlore.dev>
+In-Reply-To: <204148@nixpkgs.nixlore.dev>
+References: <204148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204552#pullrequestreview-1211100761
-X-GitHub-Login: KiruyaMomochi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204148#issuecomment-1343820038
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @tomberek , why is qgis and qgis-ltr marked as broken ?
 
-Reviewed-by: KiruyaMomochi <KiruyaMomochi@users.noreply.github.com>
+Because qtwebkit is marked insecure.
