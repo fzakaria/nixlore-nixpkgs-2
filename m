@@ -1,80 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.six: run tests
-Date: Fri, 09 Dec 2022 19:21:20 +0000
-Message-ID: <205356.patch.ebff526067e1@nixpkgs.nixlore.dev>
-In-Reply-To: <205356@nixpkgs.nixlore.dev>
-References: <205356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Jffi 1.3.10
+Date: Fri, 09 Dec 2022 19:21:30 +0000
+Message-ID: <205357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205356/commits/ebff526067e14abf8e008792ed0e18c35d96cb17
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205357
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/six/default.nix            | 21 ++++++++++---------
- pkgs/top-level/python2-packages.nix           |  4 ++++
- 2 files changed, 15 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/six/default.nix b/pkgs/development/python-modules/six/default.nix
-index 24fe639211d1..61e6a178660d 100644
---- a/pkgs/development/python-modules/six/default.nix
-+++ b/pkgs/development/python-modules/six/default.nix
-@@ -1,30 +1,31 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, pytest
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "six";
-   version = "1.16.0";
- 
-+  format = "setuptools";
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "1e61c37477a1626458e36f7b1d82aa5c9b094fa4802892072e49de9c60c4c926";
-   };
- 
--  checkInputs = [ pytest ];
--
--  checkPhase = ''
--    py.test test_six.py
--  '';
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--  # To prevent infinite recursion with pytest
--  doCheck = false;
-+  pythonImportsCheck = [ "six" ];
- 
-   meta = {
--    description = "A Python 2 and 3 compatibility library";
--    homepage = "https://pypi.python.org/pypi/six/";
-+    changelog = "https://github.com/benjaminp/six/blob/${version}/CHANGES";
-+    description = "Python 2 and 3 compatibility library";
-+    homepage = "https://github.com/benjaminp/six";
-     license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-   };
- }
-diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 8e22a787dada..2c74d257d38b 100644
---- a/pkgs/top-level/python2-packages.nix
-+++ b/pkgs/top-level/python2-packages.nix
-@@ -79,6 +79,10 @@ with self; with super; {
- 
-   setuptools-scm = callPackage ../development/python2-modules/setuptools-scm { };
- 
-+  six = super.six.overridePythonAttrs (_: {
-+    doCheck = false;  # circular dependency with pytest
-+  });
-+
-   zeek = disabled super.zeek;
- 
-   zipp = callPackage ../development/python2-modules/zipp { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205357
+base-commit: 2ee8b6ee742ac90351fd63c3559f73bdb83e232f
