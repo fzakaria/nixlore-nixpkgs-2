@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cbmc: 5.71.0 -> 5.74.0
-Date: Fri, 09 Dec 2022 10:14:54 +0000
-Message-ID: <205274.patch.9aa633ca8c6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cbmc: mark as broken on aarch64-linux
+Date: Fri, 09 Dec 2022 10:14:55 +0000
+Message-ID: <205274.patch.60164ab87bb4@nixpkgs.nixlore.dev>
 In-Reply-To: <205274@nixpkgs.nixlore.dev>
 References: <205274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205274/commits/9aa633ca8c6a86a4628bafd56f0a2925d5591371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205274/commits/60164ab87bb4270ba6728690b5be03e988f48988
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream issue has no respond for a month and ofborg keeps reporting this failure.
 ---
- pkgs/applications/science/logic/cbmc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/logic/cbmc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/science/logic/cbmc/default.nix b/pkgs/applications/science/logic/cbmc/default.nix
-index ddee2351f6f3..3ca093471fb8 100644
+index 3ca093471fb8..4009761e8dc3 100644
 --- a/pkgs/applications/science/logic/cbmc/default.nix
 +++ b/pkgs/applications/science/logic/cbmc/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cbmc";
--  version = "5.71.0";
-+  version = "5.74.0";
- 
-   src = fetchFromGitHub {
-     owner = "diffblue";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-GApVmLTa1GsZNhwVW6R0KsNJOQH/2qP1CfR7VyP+o8I=";
-+    sha256 = "sha256-n4a/0Ak2psHDCXykVSPYavuIl22uq2ZP7LUcdSzg1ow=";
+@@ -78,5 +78,7 @@ stdenv.mkDerivation rec {
+     license = licenses.bsdOriginal;
+     maintainers = with maintainers; [ jiegec ];
+     platforms = platforms.unix;
++    # https://github.com/diffblue/cbmc/issues/7423
++    broken = stdenv.isLinux && stdenv.isAarch64;
    };
- 
-   nativeBuildInputs = [
+ }
