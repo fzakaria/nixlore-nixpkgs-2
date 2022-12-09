@@ -1,15 +1,27 @@
-From: "phantamanta44" <phantamanta44@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "noto-fonts-cjk: switch back to variable font"
-Date: Thu, 08 Dec 2022 23:10:33 +0000
-Message-ID: <174753.c1343492097@nixpkgs.nixlore.dev>
-In-Reply-To: <174753@nixpkgs.nixlore.dev>
-References: <174753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/64] qt4: remove
+Date: Fri, 09 Dec 2022 03:05:00 +0000
+Message-ID: <174634.rc1044050703@nixpkgs.nixlore.dev>
+In-Reply-To: <174634@nixpkgs.nixlore.dev>
+References: <174634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174753#issuecomment-1343492097
-X-GitHub-Login: phantamanta44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174634#discussion_r1044050703
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be merged into 22.11 as well? I've just bumped 22.05→22.11 and found that CJK fonts are suddenly failing to render in Discord again.
+> diff --git a/pkgs/development/lisp-modules-new/packages.nix b/pkgs/development/lisp-modules-new/packages.nix
+> @@ -341,96 +333,4 @@ let
+> [...]
+> -    nativeBuildInputs = [ pkgs.gfortran ];
+> -    nativeLibs = [ pkgs.openblas ];
+> -    patches = [ ./patches/magicl-dont-build-fortran-twice.patch ];
+> -  };
+> -
+> -  };
+> -
+>  in packages
+
+Missed a line here
