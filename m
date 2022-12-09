@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome.zenity: relax meta.platforms
-Date: Fri, 09 Dec 2022 19:23:10 +0000
-Message-ID: <205247.r1212130607@nixpkgs.nixlore.dev>
-In-Reply-To: <205247@nixpkgs.nixlore.dev>
-References: <205247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: 8.5.3 -> 8.6.0
+Date: Fri, 09 Dec 2022 19:24:25 +0000
+Message-ID: <205349.r1212135413@nixpkgs.nixlore.dev>
+In-Reply-To: <205349@nixpkgs.nixlore.dev>
+References: <205349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205247#pullrequestreview-1212130607
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205349#pullrequestreview-1212135413
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
