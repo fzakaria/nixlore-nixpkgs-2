@@ -1,18 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.certifi: Update and use system ca-bundle
-Date: Fri, 09 Dec 2022 11:04:16 +0000
-Message-ID: <205127.c1344162303@nixpkgs.nixlore.dev>
-In-Reply-To: <205127@nixpkgs.nixlore.dev>
-References: <205127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
+Date: Fri, 09 Dec 2022 11:07:56 +0000
+Message-ID: <205190.rc1044341431@nixpkgs.nixlore.dev>
+In-Reply-To: <205190.r1211379176@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev> <205190.r1211379176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205127#issuecomment-1344162303
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1044341431
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me elaborate.  My understanding of the current design:
-- TLS-related libs prefer not to have any CA certs in closure and during runtime default to OS's current bundle (impure... similarly to the impure changes to real date and servers on the internet)
-- in case certs are needed in tests (not common because they don't have internet access), they put `cacert` into inputs
-- I'd expect that `certifi` will be used similarly to `cacert`
+> diff --git a/lib/path-design.md b/lib/path-design.md
+> @@ -0,0 +1,177 @@
+> [...]
+> +Decision: `..` path components in relative paths are not supported, nor as inputs nor as outputs.
+> +
+> +
+> +Arguments
+> +
+> +- :heavy_plus_sign: It requires resolving symlinks to have proper behavior, since e.g. `foo/..` would not be the same as `.` if `foo` is a symlink.
+> +  - :heavy_plus_sign: We can't resolve symlinks without filesystem access
+> +  - :heavy_plus_sign: Nix also doesn't support reading symlinks at eval-time
+
+```suggestion
+  - :heavy_plus_sign: Nix also doesn't support reading symlinks at evaluation time
+```
