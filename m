@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adriconf: 2.5.0 -> 2.5.1
-Date: Fri, 09 Dec 2022 09:19:14 +0000
-Message-ID: <205266.patch.275d81fa91b7@nixpkgs.nixlore.dev>
-In-Reply-To: <205266@nixpkgs.nixlore.dev>
-References: <205266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spring: 105.0.1-1486-g8581792 -> 106.0
+Date: Fri, 09 Dec 2022 09:19:20 +0000
+Message-ID: <205214.rc1044243048@nixpkgs.nixlore.dev>
+In-Reply-To: <205214.patch.cde03e66796b@nixpkgs.nixlore.dev>
+References: <205214@nixpkgs.nixlore.dev> <205214.patch.cde03e66796b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205266/commits/275d81fa91b7dc84a2f54fb78dd0061daf23c4a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205214#discussion_r1044243048
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/adriconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/spring/default.nix b/pkgs/games/spring/default.nix
+> @@ -68,41 +56,37 @@ stdenv.mkDerivation rec {
+> [...]
+>    meta = with lib; {
+>      homepage = "https://springrts.com/";
+>      description = "A powerful real-time strategy (RTS) game engine";
+>      license = licenses.gpl2Plus;
+>      maintainers = with maintainers; [ qknight domenkozar sorki ];
+> -    platforms = [ "i686-linux" "x86_64-linux" ];
+> +    platforms = platforms.unix;
+> +    broken = with stdenv.hostPlatform; !isx86 || isDarwin;
 
-diff --git a/pkgs/tools/graphics/adriconf/default.nix b/pkgs/tools/graphics/adriconf/default.nix
-index a76eebf4938a..e7ae7c28194f 100644
---- a/pkgs/tools/graphics/adriconf/default.nix
-+++ b/pkgs/tools/graphics/adriconf/default.nix
-@@ -15,14 +15,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "adriconf";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "mesa";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-nxqrs8c1sRruZLwFwK/JfXQPfpEq08Pe2n7ojQkH3SM=";
-+    sha256 = "sha256-RhHmrjb5TvJnZ6R0aefqdmwMBpu4iTrxSHru7JAwrgs=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+```suggestion
+    platforms = [ "aarch64-linux" "x86_64-linux" ];
+```
