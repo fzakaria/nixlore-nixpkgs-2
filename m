@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpdscribble: Support more platforms
-Date: Fri, 09 Dec 2022 18:22:35 +0000
-Message-ID: <205130.c1344621978@nixpkgs.nixlore.dev>
-In-Reply-To: <205130@nixpkgs.nixlore.dev>
-References: <205130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-forgit: 22.11.0 -> 22.12.0
+Date: Fri, 09 Dec 2022 18:22:36 +0000
+Message-ID: <205148.c1344621993@nixpkgs.nixlore.dev>
+In-Reply-To: <205148@nixpkgs.nixlore.dev>
+References: <205148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205130#issuecomment-1344621978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205148#issuecomment-1344621993
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
