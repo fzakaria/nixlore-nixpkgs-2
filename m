@@ -1,22 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
-Date: Fri, 09 Dec 2022 03:04:26 +0000
-Message-ID: <198805.c1343781576@nixpkgs.nixlore.dev>
-In-Reply-To: <198805@nixpkgs.nixlore.dev>
-References: <198805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jekyll-favicon: Add to full Jekyll setup
+Date: Fri, 09 Dec 2022 09:57:36 +0000
+Message-ID: <198601.rc1044279277@nixpkgs.nixlore.dev>
+In-Reply-To: <198601.patch.f4c278ca0e79@nixpkgs.nixlore.dev>
+References: <198601@nixpkgs.nixlore.dev> <198601.patch.f4c278ca0e79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#issuecomment-1343781576
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198601#discussion_r1044279277
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Undefined symbols for architecture x86_64:
-  "testing::Matcher<std::__1::basic_string_view<char, std::__1::char_traits<char> > const&>::Matcher(char const*)", referenced from:
-      testing::internal::ElementsAreMatcherImpl<std::__1::vector<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::allocator<std::__1::basic_string_view<char, std::__1::char_traits<char> > > > const&>::ElementsAreMatcherImpl<std::__1::__wrap_iter<char const* const*> >(std::__1::__wrap_iter<char const* const*>, std::__1::__wrap_iter<char const* const*>) in array_test.cc.o
-      testing::internal::ElementsAreMatcherImpl<std::__1::vector<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::allocator<std::__1::basic_string_view<char, std::__1::char_traits<char> > > > const&>::ElementsAreMatcherImpl<std::__1::__wrap_iter<char const* const*> >(std::__1::__wrap_iter<char const* const*>, std::__1::__wrap_iter<char const* const*>) in array_binary_test.cc.o
-ld: symbol(s) not found for architecture x86_64
-clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-```
+> diff --git a/pkgs/applications/misc/jekyll/basic/Gemfile.lock b/pkgs/applications/misc/jekyll/basic/Gemfile.lock
+> @@ -101,4 +101,4 @@ DEPENDENCIES
+>    jemoji
+>  
+>  BUNDLED WITH
+> -   2.3.25
+> +   2.3.9
+
+We should just remove the bundled with section TBH
