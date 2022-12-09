@@ -1,42 +1,60 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python310Packages.h11: add last regression from httpcore and wsproto to passthru.tests
-Date: Fri, 09 Dec 2022 09:45:30 +0000
-Message-ID: <205270.patch.30eeef2e792e@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python310Packages.httpcore: 0.15.0 -> 0.16.2
+Date: Fri, 09 Dec 2022 09:45:31 +0000
+Message-ID: <205270.patch.f59a206a68f3@nixpkgs.nixlore.dev>
 In-Reply-To: <205270@nixpkgs.nixlore.dev>
 References: <205270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/30eeef2e792e7287727f9cc6a66e7bf4b17b287f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/f59a206a68f393388f8ba1feeae3d00af3f35fda
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/h11/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/httpcore/default.nix           | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/h11/default.nix b/pkgs/development/python-modules/h11/default.nix
-index 5e58310106ac..bb61c5310354 100644
---- a/pkgs/development/python-modules/h11/default.nix
-+++ b/pkgs/development/python-modules/h11/default.nix
-@@ -3,6 +3,8 @@
- , fetchPypi
- , pytestCheckHook
- , pythonOlder
-+, httpcore
-+, wsproto
- }:
+diff --git a/pkgs/development/python-modules/httpcore/default.nix b/pkgs/development/python-modules/httpcore/default.nix
+index 5016ece96f2f..61a3b8d73235 100644
+--- a/pkgs/development/python-modules/httpcore/default.nix
++++ b/pkgs/development/python-modules/httpcore/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-@@ -20,6 +22,10 @@ buildPythonPackage rec {
-   # Some of the tests use localhost networking.
-   __darwinAllowLocalNetworking = true;
+   pname = "httpcore";
+-  version = "0.15.0";
++  version = "0.16.2";
+   format = "setuptools";
  
-+  passthru.tests = {
-+    inherit httpcore wsproto;
-+  };
+   disabled = pythonOlder "3.7";
+@@ -26,14 +26,9 @@ buildPythonPackage rec {
+     owner = "encode";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-FF3Yzac9nkVcA5bHVOz2ymvOelSfJ0K6oU8UWpBDcmo=";
++    hash = "sha256-bwGZ/B0jlvc1BmXVTo7gMP6PJIQuCHclkHjKQCgMsyU=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "h11>=0.11,<0.13" "h11>=0.11,<0.14"
+-  '';
+-
+   propagatedBuildInputs = [
+     anyio
+     certifi
+@@ -63,6 +58,12 @@ buildPythonPackage rec {
+     "httpcore"
+   ];
+ 
++  preCheck = ''
++    # remove upstreams pytest flags which cause:
++    # httpcore.ConnectError: TLS/SSL connection has been closed (EOF) (_ssl.c:997)
++    rm setup.cfg
++  '';
 +
-   meta = with lib; {
-     description = "Pure-Python, bring-your-own-I/O implementation of HTTP/1.1";
-     homepage = "https://github.com/python-hyper/h11";
+   pytestFlagsArray = [
+     "--asyncio-mode=strict"
+   ];
