@@ -1,15 +1,15 @@
-From: "gdinh" <gdinh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goku: 0.5.2 -> 0.6.0, fix deps, add aarch64
-Date: Fri, 09 Dec 2022 01:44:59 +0000
-Message-ID: <205182.c1343727034@nixpkgs.nixlore.dev>
-In-Reply-To: <205182@nixpkgs.nixlore.dev>
-References: <205182@nixpkgs.nixlore.dev>
+Subject: Re: `prusa-slicer` fails to build
+Date: Fri, 09 Dec 2022 01:48:48 +0000
+Message-ID: <205215.c1343729335@nixpkgs.nixlore.dev>
+In-Reply-To: <205215@nixpkgs.nixlore.dev>
+References: <205215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205182#issuecomment-1343727034
-X-GitHub-Login: gdinh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205215#issuecomment-1343729335
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like directory structures of zips for arm and intel versions are different; just pushed fix.
+In my experience (#200567), within two or three weeks.
