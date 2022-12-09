@@ -1,107 +1,42 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "heijligen" <heijligen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rustdesk doesn't build
-Date: Fri, 09 Dec 2022 20:04:43 +0000
-Message-ID: <205366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cvc4: Use cmakeFlags
+Date: Fri, 09 Dec 2022 20:05:13 +0000
+Message-ID: <205367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205366
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205367
+X-GitHub-Login: heijligen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-build -A rustdesk`
+###### Description of changes
 
-### Build log
-```
-error: non-binding let on a synchronization lock
-   --> libs/hbb_common/src/config.rs:659:13
-    |
-659 |         let _ = CONFIG.read().unwrap(); // for lock
-    |             ^   ^^^^^^^^^^^^^^^^^^^^^^ this binding will immediately drop the value assigned to it
-    |             |
-    |             this lock is not assigned to a binding and is immediately dropped
-    |
-    = note: `#[deny(let_underscore_lock)]` on by default
-help: consider binding to an unused variable to avoid immediately dropping the value
-    |
-659 |         let _unused = CONFIG.read().unwrap(); // for lock
-    |             ~~~~~~~
-help: consider immediately dropping the value
-    |
-659 |         drop(CONFIG.read().unwrap()); // for lock
-    |         ~~~~~                      +
+cvc4 uses CMake to build but has still `configureFlags`. Migrate them to `cmakeFlags`.
+Add symfpu as dependency.
 
-error: non-binding let on a synchronization lock
-   --> libs/hbb_common/src/config.rs:670:13
-    |
-670 |         let _ = CONFIG.read().unwrap(); // for lock
-    |             ^   ^^^^^^^^^^^^^^^^^^^^^^ this binding will immediately drop the value assigned to it
-    |             |
-    |             this lock is not assigned to a binding and is immediately dropped
-    |
-help: consider binding to an unused variable to avoid immediately dropping the value
-    |
-670 |         let _unused = CONFIG.read().unwrap(); // for lock
-    |             ~~~~~~~
-help: consider immediately dropping the value
-    |
-670 |         drop(CONFIG.read().unwrap()); // for lock
-    |         ~~~~~                      +
+###### Things done
 
-error: non-binding let on a synchronization lock
-   --> libs/hbb_common/src/config.rs:811:13
-    |
-811 |         let _ = CONFIG.read().unwrap(); // for lock
-    |             ^   ^^^^^^^^^^^^^^^^^^^^^^ this binding will immediately drop the value assigned to it
-    |             |
-    |             this lock is not assigned to a binding and is immediately dropped
-    |
-help: consider binding to an unused variable to avoid immediately dropping the value
-    |
-811 |         let _unused = CONFIG.read().unwrap(); // for lock
-    |             ~~~~~~~
-help: consider immediately dropping the value
-    |
-811 |         drop(CONFIG.read().unwrap()); // for lock
-    |         ~~~~~                      +
-
-error: could not compile `hbb_common` due to 3 previous errors
-warning: build failed, waiting for other jobs to finish...
-error: could not compile `hbb_common` due to 3 previous errors
-error: builder for '/nix/store/4k3cq0i9jj34vn7r6hyjlwka6ys4qpxm-rustdesk-1.1.9.drv' failed with exit code 101;
-       last 10 log lines:
-       > 811 |         let _unused = CONFIG.read().unwrap(); // for lock
-       >     |             ~~~~~~~
-       > help: consider immediately dropping the value
-       >     |
-       > 811 |         drop(CONFIG.read().unwrap()); // for lock
-       >     |         ~~~~~                      +
-       >
-       > error: could not compile `hbb_common` due to 3 previous errors
-       > warning: build failed, waiting for other jobs to finish...
-       > error: could not compile `hbb_common` due to 3 previous errors
-       For full logs, run 'nix log /nix/store/4k3cq0i9jj34vn7r6hyjlwka6ys4qpxm-rustdesk-1.1.9.drv'.
-```
-### Additional context
-
-### Notify maintainers
-
-@leixb
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.81, NixOS, 23.05 (Stoat), 23.05.20221205.6e51c97`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixos-21.11pre299825.d8079260a30"`
- - nixpkgs: `/run/current-system/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/205366
+GitHub: https://github.com/NixOS/nixpkgs/pull/205367
+base-commit: 9949ac47709d2e2fb5dea19dbba4698b8d584f43
