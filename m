@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "millerjason" <millerjason@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proj: 9.1.0 -> 9.1.1
-Date: Fri, 09 Dec 2022 04:08:58 +0000
-Message-ID: <204148.merged.1670558938@nixpkgs.nixlore.dev>
-In-Reply-To: <204148@nixpkgs.nixlore.dev>
-References: <204148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-full: rename from vim_configurable
+Date: Fri, 09 Dec 2022 04:46:55 +0000
+Message-ID: <204438.r1211128265@nixpkgs.nixlore.dev>
+In-Reply-To: <204438@nixpkgs.nixlore.dev>
+References: <204438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204148
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204438#pullrequestreview-1211128265
+X-GitHub-Login: millerjason
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e27dd6814b95af1e93737e5defb50c3b0f017d87.
+Approved.
+
+Reviewed-by: millerjason <millerjason@users.noreply.github.com>
