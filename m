@@ -1,45 +1,23 @@
-From: "Thomas Heijligen" <src@posteo.de>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cvc4: Enable symfpu dependency
-Date: Fri, 09 Dec 2022 20:05:15 +0000
-Message-ID: <205367.patch.30f3b60e4d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <205367@nixpkgs.nixlore.dev>
-References: <205367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.six: run tests
+Date: Fri, 09 Dec 2022 20:06:09 +0000
+Message-ID: <205356.rc1044807160@nixpkgs.nixlore.dev>
+In-Reply-To: <205356.patch.ebff526067e1@nixpkgs.nixlore.dev>
+References: <205356@nixpkgs.nixlore.dev> <205356.patch.ebff526067e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205367/commits/30f3b60e4d0be80c5f3887c2271ecbe0285efdf6
-X-GitHub-Login: heijligen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205356#discussion_r1044807160
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/cvc4/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+> @@ -79,6 +79,10 @@ with self; with super; {
+>  
+>    setuptools-scm = callPackage ../development/python2-modules/setuptools-scm { };
+>  
+> +  six = super.six.overridePythonAttrs (_: {
+> +    doCheck = false;  # curcular dependency
 
-diff --git a/pkgs/applications/science/logic/cvc4/default.nix b/pkgs/applications/science/logic/cvc4/default.nix
-index 0951ccc17f7c..04682b7b8afc 100644
---- a/pkgs/applications/science/logic/cvc4/default.nix
-+++ b/pkgs/applications/science/logic/cvc4/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, cmake, cln, gmp, git, swig, pkg-config
--, readline, libantlr3c, boost, jdk, python3, antlr3_4
-+, readline, libantlr3c, boost, jdk, python3, antlr3_4, symfpu
- }:
- 
- stdenv.mkDerivation rec {
-@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config cmake ];
-   buildInputs = [ gmp git python3.pkgs.toml readline swig libantlr3c antlr3_4 boost jdk python3 ]
-     ++ lib.optionals (!stdenv.isDarwin) [ cln ];
-+  propagatedBuildInputs = [ symfpu ];
- 
-   prePatch = ''
-     patch -p1 -i ${./minisat-fenv.patch} -d src/prop/minisat
-@@ -31,6 +32,7 @@ stdenv.mkDerivation rec {
-     "-DBUILD_SWIG_BINDINGS_PYTHON=ON"
-     "-DENABLE_GPL=ON"
-     "-DUSE_READLINE=ON"
-+    "-DUSE_SYMFPU=ON"
-   ] ++  lib.optionals (!stdenv.isDarwin) [
-     "-DUSE_CLN=ON"
-   ];
+`curcular dependency` => `circular dependency with pytest`
