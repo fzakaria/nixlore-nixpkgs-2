@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.logilab_astng: remove
-Date: Fri, 09 Dec 2022 17:54:44 +0000
-Message-ID: <203703.c1344595238@nixpkgs.nixlore.dev>
-In-Reply-To: <203703@nixpkgs.nixlore.dev>
-References: <203703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] resholve: add usable (overridden) python27
+Date: Fri, 09 Dec 2022 17:55:07 +0000
+Message-ID: <204023.c1344596135@nixpkgs.nixlore.dev>
+In-Reply-To: <204023@nixpkgs.nixlore.dev>
+References: <204023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203703#issuecomment-1344595238
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204023#issuecomment-1344596135
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Looks like it broke msmtp (I'm on `aarch64-darwin`):
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1531
+```
+$ nix-env --install --attr nixpkgs.msmtp --dry-run
+(dry run; not doing anything)
+installing 'msmtp-1.8.22'
+error: pyyaml-6.0 not supported for interpreter python2.7
+(use '--show-trace' to show detailed location information)
+```
