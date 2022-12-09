@@ -1,25 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] rustPlatform.buildRustPackage: build auditable binaries
-Date: Fri, 09 Dec 2022 21:30:53 +0000
-Message-ID: <204686.rc1044856736@nixpkgs.nixlore.dev>
-In-Reply-To: <204686.rc1044803926@nixpkgs.nixlore.dev>
-References: <204686@nixpkgs.nixlore.dev> <204686.rc1044803926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbmuxd2: init at unstable-2022-02-07
+Date: Fri, 09 Dec 2022 21:32:12 +0000
+Message-ID: <204644.rc1044857420@nixpkgs.nixlore.dev>
+In-Reply-To: <204644.patch.5453971b64ed@nixpkgs.nixlore.dev>
+References: <204644@nixpkgs.nixlore.dev> <204644.patch.5453971b64ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686#discussion_r1044856736
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204644#discussion_r1044857420
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-> @@ -15,7 +15,7 @@
->  , rustPlatform
->  , rustc
->  , rust
-> -, cargo
-> +, cargo-auditable-cargo-wrapper
+> diff --git a/pkgs/tools/misc/usbmuxd2/default.nix b/pkgs/tools/misc/usbmuxd2/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  ];
+> +
+> +  makeFlags = [
+> +    "sbindir=${placeholder "out"}/bin"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/tihmstar/usbmuxd2";
 
-Making it consistent (opt-out) tree-wide would be better but I guess after `buildRustPackage` is covered there isn't that much left.
-
-Leave it for now and we can revisit this when auditable is made the default?
+I am a bit concerned because this alternate implementation hasn't had any commits in almost a year, but that might be fine if it's working more reliably.
