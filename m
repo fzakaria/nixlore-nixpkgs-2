@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.mkdocstrings-python: 0.8.0 -> 0.8.2
-Date: Fri, 09 Dec 2022 08:48:30 +0000
-Message-ID: <205261.patch.8fd94ca63237@nixpkgs.nixlore.dev>
-In-Reply-To: <205261@nixpkgs.nixlore.dev>
-References: <205261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] php82.extensions.xdebug: 3.2.0RC2 -> 3.2.0
+Date: Fri, 09 Dec 2022 08:48:47 +0000
+Message-ID: <205262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205261/commits/8fd94ca63237cf3b140cce8fb4b84488a1e3d31f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205262
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mkdocstrings/python/compare/0.8.0...0.8.2
+Bot-based backport to `release-22.11`, triggered by a label in #205180.
 
-Changelog: https://github.com/mkdocstrings/python/blob/0.8.2/CHANGELOG.md
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- .../python-modules/mkdocstrings-python/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-index bb713abd3e4c..8d05efbca088 100644
---- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocstrings-python";
--  version = "0.8.0";
-+  version = "0.8.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = "python";
-     rev = version;
--    hash = "sha256-KAVBK0ZR1R27cWH99DVOYNFWKa4ubBXzgM0hVpGRIpE=";
-+    hash = "sha256-TwvXH/n2do4GnkxStW8fk9MRm59t/eP0sOjGnl3fYkw=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/205262
+base-commit: 977d7d29a7a4dbf35fe80878d19e491076241411
