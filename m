@@ -1,39 +1,48 @@
-From: "actionshrimp" <actionshrimp@users.noreply.github.com>
+From: "Dave Aitken" <actionshrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] datadog-agent: fix error on startup due to go119 and ld path
-Date: Fri, 09 Dec 2022 09:21:15 +0000
-Message-ID: <205267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] datadog-agent: build with go118
+Date: Fri, 09 Dec 2022 09:21:16 +0000
+Message-ID: <205267.patch.5727fbea4a5b@nixpkgs.nixlore.dev>
+In-Reply-To: <205267@nixpkgs.nixlore.dev>
+References: <205267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205267/commits/5727fbea4a5beff4bede3f01a03e6087685c6737
 X-GitHub-Login: actionshrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+If using go119, the agent throws an error at startup:
 
-###### Things done
+```
+panic: Something in this program imports go4.org/unsafe/assume-no-moving-gc to declare that it assumes a non-moving garbage collector, but your version of go4.org/unsafe/assume-no-moving-gc hasn't been updated to assert that it's safe against the go1.19 runtime
+```
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I believe this needs a fix in the datadog package itself, similar to:
+https://github.com/DataDog/datadog-agent/pull/11455 but for go1.19
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205267
-base-commit: 588506f0214b62ee5f2b78a656f5c2daf0a77410
+ pkgs/tools/networking/dd-agent/datadog-agent.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+index 741ef0834223..f2013c4889ee 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , cmake
+-, buildGoModule
++, buildGo118Module
+ , makeWrapper
+ , fetchFromGitHub
+ , pythonPackages
+@@ -35,7 +35,7 @@ let
+     cmakeFlags = ["-DBUILD_DEMO=OFF" "-DDISABLE_PYTHON2=ON"];
+   };
+ 
+-in buildGoModule rec {
++in buildGo118Module rec {
+   pname = "datadog-agent";
+   inherit src version;
+ 
