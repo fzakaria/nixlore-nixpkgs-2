@@ -1,20 +1,57 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] nixos/modprobe: replace boot.isContainer with boot.modprobeConfig.enable
-Date: Fri, 09 Dec 2022 15:31:53 +0000
-Message-ID: <205319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/modprobe: replace boot.isContainer with boot.modprobeConfig.enable
+Date: Fri, 09 Dec 2022 15:31:54 +0000
+Message-ID: <205319.patch.75d547d1ee5a@nixpkgs.nixlore.dev>
+In-Reply-To: <205319@nixpkgs.nixlore.dev>
+References: <205319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205319/commits/75d547d1ee5ac1f7e087da3021747ed50e9e3f16
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #197922.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit f4d8e64bed05489cdb2af880644f1da4d0fe4eef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205319
-base-commit: 331a59eae61959a134e247447e5f437e21d2cd65
+ nixos/modules/system/boot/modprobe.nix            | 5 ++++-
+ nixos/modules/virtualisation/container-config.nix | 2 ++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/modprobe.nix b/nixos/modules/system/boot/modprobe.nix
+index c8ab3b0d8e4a..54bb7ea9ddd7 100644
+--- a/nixos/modules/system/boot/modprobe.nix
++++ b/nixos/modules/system/boot/modprobe.nix
+@@ -7,6 +7,9 @@ with lib;
+   ###### interface
+ 
+   options = {
++    boot.modprobeConfig.enable = mkEnableOption (lib.mdDoc "modprobe config. This is useful for systemds like containers which do not require a kernel.") // {
++      default = true;
++    };
+ 
+     boot.blacklistedKernelModules = mkOption {
+       type = types.listOf types.str;
+@@ -38,7 +41,7 @@ with lib;
+ 
+   ###### implementation
+ 
+-  config = mkIf (!config.boot.isContainer) {
++  config = mkIf config.boot.modprobeConfig.enable {
+ 
+     environment.etc."modprobe.d/ubuntu.conf".source = "${pkgs.kmod-blacklist-ubuntu}/modprobe.conf";
+ 
+diff --git a/nixos/modules/virtualisation/container-config.nix b/nixos/modules/virtualisation/container-config.nix
+index 09a2d9de040a..f17004b08408 100644
+--- a/nixos/modules/virtualisation/container-config.nix
++++ b/nixos/modules/virtualisation/container-config.nix
+@@ -8,7 +8,9 @@ with lib;
+ 
+     # Disable some features that are not useful in a container.
+ 
++    # containers don't have a kernel
+     boot.kernel.enable = false;
++    boot.modprobeConfig.enable = false;
+ 
+     console.enable = mkDefault false;
+ 
