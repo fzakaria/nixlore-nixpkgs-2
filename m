@@ -1,15 +1,29 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] datadog-agent: fix error on startup due to go119 and ld path
-Date: Fri, 09 Dec 2022 10:50:35 +0000
-Message-ID: <205267.merged.1670583035@nixpkgs.nixlore.dev>
-In-Reply-To: <205267@nixpkgs.nixlore.dev>
-References: <205267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
+Date: Fri, 09 Dec 2022 10:50:57 +0000
+Message-ID: <205190.rc1044327276@nixpkgs.nixlore.dev>
+In-Reply-To: <205190.r1211379176@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev> <205190.r1211379176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205267
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1044327276
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a32b6064c49199c4d42c7a3241ee1a520a51fe19.
+> diff --git a/lib/path-design.md b/lib/path-design.md
+> @@ -0,0 +1,177 @@
+> [...]
+> +
+> +Decision: Paths are represented as strings
+> +
+> +
+> +Arguments
+> +
+> +- :heavy_plus_sign: It's simpler for the end user, as one doesn't need to make sure the path is in a string representation before it can be used
+> +  - :heavy_plus_sign: Also `concatStringsSep "/"` might be used to turn a relative list path value into a string, which then breaks for `[]`
+
+```suggestion
+  - :heavy_plus_sign: Naively converting the list representation to a string with `concatStringsSep "/"` would break for `[]`, requiring library users to be more careful. Instead, the library should be safe to use by design.
+```
