@@ -1,25 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome.zenity: relax meta.platforms
-Date: Fri, 09 Dec 2022 09:13:04 +0000
-Message-ID: <205247.r1211340106@nixpkgs.nixlore.dev>
-In-Reply-To: <205247@nixpkgs.nixlore.dev>
-References: <205247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scummvm: fix build on aarch64-darwin
+Date: Fri, 09 Dec 2022 09:14:01 +0000
+Message-ID: <205238.merged.1670577241@nixpkgs.nixlore.dev>
+In-Reply-To: <205238@nixpkgs.nixlore.dev>
+References: <205238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205247#pullrequestreview-1211340106
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205238
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 205247` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gnome.zenity
-
-Runs for me.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into master as eed4d5c92f227b90f2beb1e7655c3c91388544b0.
