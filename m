@@ -1,27 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spring: 105.0.1-1486-g8581792 -> 106.0
-Date: Fri, 09 Dec 2022 17:23:11 +0000
-Message-ID: <205214.rc1044665633@nixpkgs.nixlore.dev>
-In-Reply-To: <205214.rc1044242000@nixpkgs.nixlore.dev>
-References: <205214@nixpkgs.nixlore.dev> <205214.rc1044242000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] or-tools: enable cross-compilation
+Date: Fri, 09 Dec 2022 17:23:27 +0000
+Message-ID: <205199.rc1044665800@nixpkgs.nixlore.dev>
+In-Reply-To: <205199.rc1044247729@nixpkgs.nixlore.dev>
+References: <205199@nixpkgs.nixlore.dev> <205199.rc1044247729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205214#discussion_r1044665633
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205199#discussion_r1044665800
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/spring/default.nix b/pkgs/games/spring/default.nix
-> @@ -1,63 +1,51 @@
-> [...]
-> +    url = "https://springrts.com/dl/buildbot/default/master/${version}/source/spring_${version}_src.tar.gz";
-> +    sha256 = "sha256-mSA4ioIv68NMEB72lYnwDb1QOuWr1VHwu4+grAoHlV0=";
->    };
+> diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
+> @@ -41,30 +41,38 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
 >  
-> -  # The cmake included module correcly finds nix's glew, however
-> -  # it has to be the bundled FindGLEW for headless or dedicated builds
->    prePatch = ''
-> +    patchShebangs .
+> +  # or-tools normally attempts to build Protobuf for the build platform when
+> +  # cross-compiling. Instead, just tell it where to find protoc.
+> +  postPatch = ''
+> +    echo "set(PROTOC_PRG $(type -p protoc))" > cmake/host.cmake
 
-A lot actually. Almost all shell scripts included have the wrong shebang.
+Hardcoding the path is problematic because we need the version of protoc (from build platform protobuf) to match the version of host platform protobuf. On 32-bit platforms, an older version of protobuf is currently used, and `python3Packages.protobuf` uses `propagatedNativeBuildInputs` to get the matching version of protoc in `PATH`, but if we used `buildPackages.protobuf`, we would get a newer version.
+
+If we just do `set(PROTOC_PRG protoc)`, then CMake interprets it as a target rather than a path.
+
+Lastly, if `type -p` fails, `PROTO_PRG` will be empty and the build will fail, so it won't really be a silent failure.
