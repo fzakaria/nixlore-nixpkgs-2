@@ -1,15 +1,27 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.configargparse: test YAMLConfigFileParser
-Date: Fri, 09 Dec 2022 19:07:20 +0000
-Message-ID: <204405.c1344664962@nixpkgs.nixlore.dev>
-In-Reply-To: <204405@nixpkgs.nixlore.dev>
-References: <204405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ffmpeg: merge ffmpeg and ffmpeg-full
+Date: Fri, 09 Dec 2022 21:08:54 +0000
+Message-ID: <204198.rc1044844518@nixpkgs.nixlore.dev>
+In-Reply-To: <204198@nixpkgs.nixlore.dev>
+References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204405#issuecomment-1344664962
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198#discussion_r1044844518
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobrik I'll try to look at folding a working configargparse into resholve's deps this evening
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -1,205 +1,704 @@
+> [...]
+> +  # satisfies all dependants in Nixpkgs
+> +, withMinimalDeps ? ffmpegVariant == "minimal" || withFullDeps
+> +
+> +  # Everything enabled; only guarded behind platform exclusivity or brokeness.
+> +  # If you need to depend on ffmpeg-full because ffmpeg is missing some feature
+> +  # your package needs, you should enable that feature in regular ffmpeg
+> +  # instead.
+> +, withFullDeps ? ffmpegVariant == "full"
+
+Please let me know whether this is a sane policy.
