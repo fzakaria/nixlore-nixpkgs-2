@@ -1,12 +1,12 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] trino-cli: 392 -> 403
-Date: Fri, 09 Dec 2022 10:46:45 +0000
-Message-ID: <205280.patch.585934ed1602@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trino-cli: reduce closure size by using headless JRE
+Date: Fri, 09 Dec 2022 10:46:46 +0000
+Message-ID: <205280.patch.9773732ddcc8@nixpkgs.nixlore.dev>
 In-Reply-To: <205280@nixpkgs.nixlore.dev>
 References: <205280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205280/commits/585934ed1602ff42f3d7ebb1e8e3a81483bb348a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205280/commits/9773732ddcc8c1eea13f4059ccedfbca25b17690
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/database/trino-cli/default.nix b/pkgs/development/tools/database/trino-cli/default.nix
-index d68786a9ee68..be4f9f07f48d 100644
+index be4f9f07f48d..42064b38916a 100644
 --- a/pkgs/development/tools/database/trino-cli/default.nix
 +++ b/pkgs/development/tools/database/trino-cli/default.nix
-@@ -2,7 +2,7 @@
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, jre, makeWrapper }:
++{ lib, stdenv, fetchurl, jre_headless, makeWrapper }:
  
  stdenv.mkDerivation rec {
    pname = "trino-cli";
--  version = "392";
-+  version = "403";
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
  
-   jarfilename = "${pname}-${version}-executable.jar";
+     install -D "$src" "$out/share/java/${jarfilename}"
  
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+-    makeWrapper ${jre}/bin/java $out/bin/trino \
++    makeWrapper ${jre_headless}/bin/java $out/bin/trino \
+       --add-flags "-jar $out/share/java/${jarfilename}"
  
-   src = fetchurl {
-     url = "mirror://maven/io/trino/${pname}/${version}/${jarfilename}";
--    sha256 = "sha256-yqTKXmcRgsSSr4KAZ2NV7FrCGIxCU/V14XFEZmUTj1s=";
-+    sha256 = "sha256-Yo7WQoY99gbXflcms0v3r9w+GXSNOP+CdKDnUZXEs8Q=";
-   };
- 
-   dontUnpack = true;
+     runHook postInstall
