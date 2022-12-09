@@ -1,43 +1,24 @@
-From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Freecad: cannot be called without required argument "gitpython"
-Date: Fri, 09 Dec 2022 13:05:21 +0000
-Message-ID: <205301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: use the same syntax than other packages
+Date: Fri, 09 Dec 2022 13:07:18 +0000
+Message-ID: <205300.rc1044437010@nixpkgs.nixlore.dev>
+In-Reply-To: <205300.patch.265399284d52@nixpkgs.nixlore.dev>
+References: <205300@nixpkgs.nixlore.dev> <205300.patch.265399284d52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205301
-X-GitHub-Login: MrTarantoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205300#discussion_r1044437010
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-sudo nixos-rebuild switch --upgrade
+> diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
+> @@ -539,7 +539,8 @@ let
+>        websocket-client = super.websocket-client.overridePythonAttrs(oldAttrs: rec {
+>          version = "1.3.1";
+>  
+> -        src = oldAttrs.src.override {
+> +        src = super.fetchPypi {
+> +          inherit (oldAttrs) pname;
 
-### Build log
-```
-error: Function called without required argument "gitpython" at /nix/store/v8cyxca406hl8yf95d6qqc6zdcm2jdaq-nixos/nixos/pkgs/applications/graphics/freecad/default.nix:7, did you mean "GitPython"?
-```
-### Additional context
-It seems to be commit 26d68b5350e4c5f6e283f153d43d19083a1df450 the problem.
-
-### Notify maintainers
-
-@viric @gebner @AndersonTorres
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.11, NixOS, 23.05 (Stoat), 23.05pre432338.6e51c97f1c8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixos"`
- - channels(goetz): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/205301
+other fix is use `hash = ` instead of `sha256 = ` but I favor homogenous syntax.
