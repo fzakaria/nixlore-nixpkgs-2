@@ -1,46 +1,31 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.h2: fix tests on python 3.11
-Date: Fri, 09 Dec 2022 22:48:14 +0000
-Message-ID: <205381.patch.b6346180fcd1@nixpkgs.nixlore.dev>
-In-Reply-To: <205381@nixpkgs.nixlore.dev>
-References: <205381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
+Date: Fri, 09 Dec 2022 22:49:44 +0000
+Message-ID: <205190.rc1044896475@nixpkgs.nixlore.dev>
+In-Reply-To: <205190.r1211379176@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev> <205190.r1211379176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205381/commits/b6346180fcd1e40b1fb9e39077796bc91cc45915
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1044896475
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/h2/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/lib/path.nix b/lib/path.nix
+> @@ -0,0 +1,174 @@
+> [...]
+> +  inherit (lib.generators)
+> +    toPretty
+> +    ;
+> +
+> +  pretty = toPretty { multiline = false; };
+> +
+> +  # Returns true if the value is a valid subpath string, otherwise throws an error
+> +  validSubpathString = value: errorPrefix:
 
-diff --git a/pkgs/development/python-modules/h2/default.nix b/pkgs/development/python-modules/h2/default.nix
-index 97ccb7b91206..c33a959d9e70 100644
---- a/pkgs/development/python-modules/h2/default.nix
-+++ b/pkgs/development/python-modules/h2/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchPypi
-+, fetchpatch
- , hpack
- , hyperframe
- , pytestCheckHook
-@@ -20,6 +21,15 @@ buildPythonPackage rec {
-     sha256 = "sha256-qDrKCPvnqst5/seIycC6yTY0NWDtnsGLgqE6EsKNKrs=";
-   };
- 
-+  patches = [
-+    # https://github.com/python-hyper/h2/pull/1274
-+    (fetchpatch {
-+      name = "fix-tests-in-python-3.11.patch";
-+      url = "https://github.com/python-hyper/h2/commit/8952c91606cd014720ccf202a25b5ee1fbed1591.patch";
-+      hash = "sha256-skAdAVHMZo1xJEqqKa6FOKPvoQQbGUgGsQjE11jIjtw=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     hpack
-     hyperframe
+This function works for relative paths in general as it doesn't go into components.
+
+```suggestion
+  isValidRelativePath = value: errorPrefix:
+```
