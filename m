@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delve: 1.9.1 -> 1.20.0
-Date: Fri, 09 Dec 2022 11:23:38 +0000
-Message-ID: <205285.patch.2320134ae234@nixpkgs.nixlore.dev>
-In-Reply-To: <205285@nixpkgs.nixlore.dev>
-References: <205285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] enable Multi-Gen LRU in the linux kernel config
+Date: Fri, 09 Dec 2022 11:23:44 +0000
+Message-ID: <205269.rc1044355221@nixpkgs.nixlore.dev>
+In-Reply-To: <205269.rc1044337053@nixpkgs.nixlore.dev>
+References: <205269@nixpkgs.nixlore.dev> <205269.rc1044337053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205285/commits/2320134ae23485cfb0ae7bc6c3be55657f3e4c2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205269#discussion_r1044355221
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/delve/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -930,6 +930,9 @@ let
+>  
+>        SCHED_CORE = whenAtLeast "5.14" yes;
+>  
+> +      CONFIG_LRU_GEN = { optional = true; tristate = whenAtLeast "6.1" "y"; };
+> +      CONFIG_LRU_GEN_ENABLED =  { optional = true; tristate = whenAtLeast "6.1" "y"; };
+> +
 
-diff --git a/pkgs/development/tools/delve/default.nix b/pkgs/development/tools/delve/default.nix
-index a66f32f6db0c..d8efaea3fde8 100644
---- a/pkgs/development/tools/delve/default.nix
-+++ b/pkgs/development/tools/delve/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "delve";
--  version = "1.9.1";
-+  version = "1.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "go-delve";
-     repo = "delve";
-     rev = "v${version}";
--    sha256 = "sha256-Ga+1xz7gsLoHA0G4UOiJf331hrBVoeB93Pjd0PyATB4=";
-+    sha256 = "sha256-1on1+YTuPCl/XfgfCB49thvqiN45IAHebP12gQlhzsE=";
-   };
- 
-   vendorSha256 = null;
+Options don't use `CONFIG_`  prefix.
+I'm not sure why other code has it same way as you have written, if you need it to be optional then it should rather be `whenAtLeast "6.1" (option yes)` or `option yes`, do that if this option isn't available on all kernel variations and will fail to build.
