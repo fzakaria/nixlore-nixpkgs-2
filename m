@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-kernels: 6.0.11 -> 6.0.12
-Date: Fri, 09 Dec 2022 14:56:08 +0000
-Message-ID: <205293.merged.1670597768@nixpkgs.nixlore.dev>
-In-Reply-To: <205293@nixpkgs.nixlore.dev>
-References: <205293@nixpkgs.nixlore.dev>
+Subject: Re: [vim-plugin request] vim-zettel
+Date: Fri, 09 Dec 2022 14:56:33 +0000
+Message-ID: <205167.c1344405662@nixpkgs.nixlore.dev>
+In-Reply-To: <205167@nixpkgs.nixlore.dev>
+References: <205167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205293
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205167#issuecomment-1344405662
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a816b05c7bf00104f7130a741fdc98a4ee77dc4.
+Working on this on #205178.
