@@ -1,15 +1,27 @@
-From: "Nokogiri" <Nokogiri@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] heroic: 2.4.3 -> 2.5.2
-Date: Fri, 09 Dec 2022 20:57:52 +0000
-Message-ID: <205347.c1344774299@nixpkgs.nixlore.dev>
-In-Reply-To: <205347@nixpkgs.nixlore.dev>
-References: <205347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
+Date: Fri, 09 Dec 2022 21:10:45 +0000
+Message-ID: <205190.rc1044845525@nixpkgs.nixlore.dev>
+In-Reply-To: <205190.rc1043858919@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev> <205190.rc1043858919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205347#issuecomment-1344774299
-X-GitHub-Login: Nokogiri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1044845525
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aidalgol i can't directly confirm if you need to logout and in again for the whole library to show up. I migrated back to nixos from archlinux, on which I used 2.5.0beta from the AUR and there I had to logout and login again. But not now as my homefolder remained and it didn't even seems to be a Problem that heroic 2.4.3 was using the 2.5.0 configs and logins.
+> diff --git a/lib/path-design.md b/lib/path-design.md
+> @@ -0,0 +1,177 @@
+> [...]
+> +
+> +
+> +### Parents
+> +[parents]: #parents
+> +
+> +Context: Relative paths can have `..` components, which refer to the parent directory
+> +
+> +Decision: `..` path components in relative paths are not supported, nor as inputs nor as outputs.
+
+Sounds good, I'm now calling it "subpath" instead of "relative path" everywhere
