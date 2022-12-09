@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libbpf: make libbpf_1 the default libbpf
-Date: Fri, 09 Dec 2022 08:37:22 +0000
-Message-ID: <199830.c1344009172@nixpkgs.nixlore.dev>
-In-Reply-To: <199830@nixpkgs.nixlore.dev>
-References: <199830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.websocket-client: 1.4.1 -> 1.4.2
+Date: Fri, 09 Dec 2022 13:12:26 +0000
+Message-ID: <199903.c1344295104@nixpkgs.nixlore.dev>
+In-Reply-To: <199903@nixpkgs.nixlore.dev>
+References: <199903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199830#issuecomment-1344009172
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199903#issuecomment-1344295104
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`suricata`: if someone's really interested, Fedora has a patch: https://src.fedoraproject.org/rpms/suricata/c/c25572cfe686821dffc38d174c7f5b1f7e16d854?branch=rawhide
+It will be nice to check possible "multiple hashes passed to fetchurl" issue when changing sha256 to hash :upside_down_face:
+
+https://github.com/NixOS/nixpkgs/pull/205300, https://github.com/NixOS/nixpkgs/pull/205287 (should fix the same package)
