@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aliyun-python-sdk-cdn: 3.7.8 -> 3.7.9
-Date: Fri, 09 Dec 2022 12:45:33 +0000
-Message-ID: <205298.patch.5eef70658111@nixpkgs.nixlore.dev>
-In-Reply-To: <205298@nixpkgs.nixlore.dev>
-References: <205298@nixpkgs.nixlore.dev>
+Subject: Re: Consider moving user supplied PipeWire config to a separate file.
+Date: Fri, 09 Dec 2022 12:46:43 +0000
+Message-ID: <205289.c1344268692@nixpkgs.nixlore.dev>
+In-Reply-To: <205289@nixpkgs.nixlore.dev>
+References: <205289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205298/commits/5eef706581119f8c13b4250a0393e18339475f62
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205289#issuecomment-1344268692
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aliyun/aliyun-openapi-python-sdk/blob/master/aliyun-python-sdk-cdn/ChangeLog.txt
----
- .../python-modules/aliyun-python-sdk-cdn/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+IIRC the problem isn't that the modules you specify are placed at the top of the list (while that would indeed also be a problem) but rather that the list you provide **completely replaces** the default list which includes among other things the pipewire core protocol module that *everything* else depends on. The workaround for this is to add all modules that are listed in the default config to your configuration.nix.
 
-diff --git a/pkgs/development/python-modules/aliyun-python-sdk-cdn/default.nix b/pkgs/development/python-modules/aliyun-python-sdk-cdn/default.nix
-index 72c91bcc8583..023afd0482c5 100644
---- a/pkgs/development/python-modules/aliyun-python-sdk-cdn/default.nix
-+++ b/pkgs/development/python-modules/aliyun-python-sdk-cdn/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "aliyun-python-sdk-cdn";
--  version = "3.7.8";
-+  version = "3.7.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-alZBTwrImneGNXRWCJy/EhDKWT3/sy4j6BB5fOML8ZA=";
-+    hash = "sha256-EdHsg/e9ANj191MVpFHJ1omMDwFx77BDrK7S+WxzUTI=";
-   };
- 
-   propagatedBuildInputs = [
+The reason why it works like this is a limitation in Nix: when merging attrsets, any lists will get replaced rather than joined. But even if that wasn't the case we'd want to have a way of removing things from the default config.
+
+I guess one way around it would be to introduce something like an `additionalDaemonModules` config option that specifies a list of modules to be appended to `services.pipewire.config.pipewire."context.modules"`. Personally I would not mind restructuring the pipewire module since the current state of it is very much a least effort conversion from the SPA- JSON config files.
