@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spring: 105.0.1-1486-g8581792 -> 106.0
-Date: Fri, 09 Dec 2022 09:18:09 +0000
-Message-ID: <205214.rc1044242000@nixpkgs.nixlore.dev>
-In-Reply-To: <205214.patch.cde03e66796b@nixpkgs.nixlore.dev>
-References: <205214@nixpkgs.nixlore.dev> <205214.patch.cde03e66796b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.mkdocstrings-python: 0.8.0 -> 0.8.2
+Date: Fri, 09 Dec 2022 09:18:40 +0000
+Message-ID: <205261.c1344052718@nixpkgs.nixlore.dev>
+In-Reply-To: <205261@nixpkgs.nixlore.dev>
+References: <205261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205214#discussion_r1044242000
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205261#issuecomment-1344052718
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/spring/default.nix b/pkgs/games/spring/default.nix
-> @@ -1,63 +1,51 @@
-> [...]
-> +    url = "https://springrts.com/dl/buildbot/default/master/${version}/source/spring_${version}_src.tar.gz";
-> +    sha256 = "sha256-mSA4ioIv68NMEB72lYnwDb1QOuWr1VHwu4+grAoHlV0=";
->    };
->  
-> -  # The cmake included module correcly finds nix's glew, however
-> -  # it has to be the bundled FindGLEW for headless or dedicated builds
->    prePatch = ''
-> +    patchShebangs .
+Result of `nixpkgs-review pr 205261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Which files exactly?
+  3 packages built:
+
+- netbox
+- python310Packages.mkdocstrings-python
+- python39Packages.mkdocstrings-python
