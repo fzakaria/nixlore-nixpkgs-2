@@ -1,17 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv regression: vaapi hwdec disabled with vo=gpu|gpu-next
-Date: Fri, 09 Dec 2022 12:44:12 +0000
-Message-ID: <205139.c1344266315@nixpkgs.nixlore.dev>
-In-Reply-To: <205139@nixpkgs.nixlore.dev>
-References: <205139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kde-gear: 22.08.3 -> 22.12.0
+Date: Fri, 09 Dec 2022 12:45:11 +0000
+Message-ID: <205149.c1344267279@nixpkgs.nixlore.dev>
+In-Reply-To: <205149@nixpkgs.nixlore.dev>
+References: <205149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205139#issuecomment-1344266315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205149#issuecomment-1344267279
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Reporting back on the issue, it seems that forcing the vulkan driver to radv (AMD_VULKAN_ICD="RADV") instead of amdvlk fixes the issue. Closing as it is unrelated to the packaging of mpv in nixpkgs.
+> Should I target another branch with this?
 
-that needs to be set via an environment variable I assume
+No, master is perfect.
+
+Why do we need the mlt bump? I rebuild my system yesterday with this and things worked for me.
