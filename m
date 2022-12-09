@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jmillerpdt" <jmillerpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: 20220726 -> 20220928
-Date: Fri, 09 Dec 2022 23:27:50 +0000
-Message-ID: <205223.merged.1670628470@nixpkgs.nixlore.dev>
-In-Reply-To: <205223@nixpkgs.nixlore.dev>
-References: <205223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cudaPackages: add cudaFlags
+Date: Fri, 09 Dec 2022 23:47:32 +0000
+Message-ID: <205351.rc1044916649@nixpkgs.nixlore.dev>
+In-Reply-To: <205351.rc1044813928@nixpkgs.nixlore.dev>
+References: <205351@nixpkgs.nixlore.dev> <205351.rc1044813928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205223
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205351#discussion_r1044916649
+X-GitHub-Login: jmillerpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c91e8857f5f036aa220c7e749255ac112665e985.
+> diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
+> @@ -2,11 +2,10 @@
+>  , opencv3, gtest, blas, gomp, llvmPackages, perl
+>  , cudaSupport ? config.cudaSupport or false, cudaPackages ? {}, nvidia_x11
+>  , cudnnSupport ? cudaSupport
+> -, cudaCapabilities ? [ "3.7" "5.0" "6.0" "7.0" "7.5" "8.0" "8.6" ]
+
+At first glance I liked this idea, but I'm struggling with the right way to implement it.
+
+- `cudaCapabilities` was inconsistently used ("5.0" vs "sm50" vs "compute50" vs "Maxwell").  So if I restore the original arguments then the overrides may also be different on a per-library basis.  That feels confusing and undesirable as an interface. Some of these even had their own local translation logic.
+- If I implement a consistent `cudaCapabilities` to all the libraries, I would need to locally use the mappers to translate them into the variants need for the builder tools.  I prefer this route, but it is less clean.
+
+But from a more practical standpoint, I cannot think of many real-world scenarios where you want your Tensorflow to be compiled for a different set of Cuda architectures than your Pytorch.  Is it really something we expect people to do?  If so, would an intermediate (for `overrideAttr`) be enough?
