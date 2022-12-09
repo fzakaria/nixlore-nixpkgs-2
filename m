@@ -1,31 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/minimal: disable fontconfig
-Date: Fri, 09 Dec 2022 15:10:54 +0000
-Message-ID: <205318.patch.0da0fdeb7eb2@nixpkgs.nixlore.dev>
-In-Reply-To: <205318@nixpkgs.nixlore.dev>
-References: <205318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adriconf: 2.5.0 -> 2.5.1
+Date: Fri, 09 Dec 2022 15:20:08 +0000
+Message-ID: <205266.r1211822652@nixpkgs.nixlore.dev>
+In-Reply-To: <205266@nixpkgs.nixlore.dev>
+References: <205266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205318/commits/0da0fdeb7eb259343f6c28f05583aada9fd21eff
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205266#pullrequestreview-1211822652
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/profiles/minimal.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
-index d319d386f035..11ae83cffadd 100644
---- a/nixos/modules/profiles/minimal.nix
-+++ b/nixos/modules/profiles/minimal.nix
-@@ -14,6 +14,8 @@
- 
-   documentation.nixos.enable = lib.mkDefault false;
- 
-+  fonts.fontconfig.enable = lib.mkDefault false;
-+
-   programs.command-not-found.enable = lib.mkDefault false;
- 
-   services.logrotate.enable = lib.mkDefault false;
+Reviewed-by: muscaln <muscaln@users.noreply.github.com>
