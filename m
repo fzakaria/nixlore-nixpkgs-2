@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spring: 105.0.1-1486-g8581792 -> 106.0
-Date: Fri, 09 Dec 2022 17:42:40 +0000
-Message-ID: <205214.c1344584952@nixpkgs.nixlore.dev>
-In-Reply-To: <205214@nixpkgs.nixlore.dev>
-References: <205214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] netflix: init
+Date: Fri, 09 Dec 2022 17:44:07 +0000
+Message-ID: <205332.merged.1670607847@nixpkgs.nixlore.dev>
+In-Reply-To: <205332@nixpkgs.nixlore.dev>
+References: <205332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205214#issuecomment-1344584952
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205332
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build spring springLobby
+Merged into release-22.11 as fd26d2bd8d0e4f3248a3cca0f405fb60117ab988.
