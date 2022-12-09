@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python310Packages.dbus-fast: 1.75.0 -> 1.80.0
-Date: Fri, 09 Dec 2022 11:59:53 +0000
-Message-ID: <205259.merged.1670587193@nixpkgs.nixlore.dev>
-In-Reply-To: <205259@nixpkgs.nixlore.dev>
-References: <205259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-22.05] linuxKernel.kernels: update
+Date: Fri, 09 Dec 2022 12:15:40 +0000
+Message-ID: <205173.merged.1670588140@nixpkgs.nixlore.dev>
+In-Reply-To: <205173@nixpkgs.nixlore.dev>
+References: <205173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205259
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205173
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaac4123e3e33e779af54361a244857d029a64dd.
+Merged into release-22.05 as 439cc33f416af44ddbced5cea55345f785a528f1.
