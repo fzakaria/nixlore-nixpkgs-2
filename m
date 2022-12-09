@@ -1,43 +1,59 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "Et7f3" <cadeaudeelie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azure-cli: use the same syntax than other packages
-Date: Fri, 09 Dec 2022 13:03:42 +0000
-Message-ID: <205300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-cli: use the same syntax than other packages
+Date: Fri, 09 Dec 2022 13:03:43 +0000
+Message-ID: <205300.patch.265399284d52@nixpkgs.nixlore.dev>
+In-Reply-To: <205300@nixpkgs.nixlore.dev>
+References: <205300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205300/commits/265399284d521dc052a29062767e7dea5d496adc
 X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-$ nix build .#azure-cli
-error: multiple hashes passed to fetchurl
-(use '--show-trace' to show detailed location information)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Et7f3 <cadeaudeelie@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205300
-base-commit: 906f39d0519b97486fa5cc7a2d27a85bbb31499e
+ pkgs/tools/admin/azure-cli/python-packages.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
+index 410748c952ed..8db4a6de1f4d 100644
+--- a/pkgs/tools/admin/azure-cli/python-packages.nix
++++ b/pkgs/tools/admin/azure-cli/python-packages.nix
+@@ -222,13 +222,8 @@ let
+       azure-mgmt-media = overrideAzureMgmtPackage super.azure-mgmt-media "9.0.0" "zip"
+         "sha256-TI7l8sSQ2QUgPqiE3Cu/F67Wna+KHbQS3fuIjOb95ZM=";
+ 
+-      azure-mgmt-msi = super.azure-mgmt-msi.overridePythonAttrs (old: rec {
+-        version = "6.0.1";
+-        src = old.src.override {
+-          inherit version;
+-          sha256 = "sha256-PPkQmUoBkJ8Su7h9G2/t8dVy/PT3uCYZjlf70fnY2vU=";
+-        };
+-      });
++      azure-mgmt-msi = overrideAzureMgmtPackage super.azure-mgmt-msi "6.0.1" "zip"
++        "sha256-PPkQmUoBkJ8Su7h9G2/t8dVy/PT3uCYZjlf70fnY2vU=";
+ 
+       azure-mgmt-privatedns = overrideAzureMgmtPackage super.azure-mgmt-privatedns "1.0.0" "zip"
+         "b60f16e43f7b291582c5f57bae1b083096d8303e9d9958e2c29227a55cc27c45";
+@@ -499,7 +494,8 @@ let
+       jsondiff = super.jsondiff.overridePythonAttrs(oldAttrs: rec {
+         version = "2.0.0";
+ 
+-        src = oldAttrs.src.override {
++        src = super.fetchPypi {
++          inherit (oldAttrs) pname;
+           inherit version;
+           sha256 = "sha256-J5WETvB17IorjThcTVn16kiwjnGA/OPLJ4e+DbALH7Q=";
+         };
+@@ -539,7 +535,8 @@ let
+       websocket-client = super.websocket-client.overridePythonAttrs(oldAttrs: rec {
+         version = "1.3.1";
+ 
+-        src = oldAttrs.src.override {
++        src = super.fetchPypi {
++          inherit (oldAttrs) pname;
+           inherit version;
+           hash = "sha256-YninUGU5VBgoP4h958O+r7OqaNraXKy+SyFOjSbaSZs=";
+         };
