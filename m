@@ -1,85 +1,76 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] python2Packages.botocore: remove
-Date: Fri, 09 Dec 2022 16:39:28 +0000
-Message-ID: <205329.patch.cb695919b20e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] python2Packages.pygments: remove
+Date: Fri, 09 Dec 2022 16:39:29 +0000
+Message-ID: <205329.patch.cf285d46cb34@nixpkgs.nixlore.dev>
 In-Reply-To: <205329@nixpkgs.nixlore.dev>
 References: <205329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205329/commits/cb695919b20e6af3c77e624cab994a76cadb69cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205329/commits/cf285d46cb34a83dd7f10883b7fda5a5a3e44df3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/botocore/default.nix      | 46 -------------------
+ .../python2-modules/Pygments/default.nix      | 37 -------------------
  pkgs/top-level/python2-packages.nix           |  2 -
- 2 files changed, 48 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/botocore/default.nix
+ 2 files changed, 39 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/Pygments/default.nix
 
-diff --git a/pkgs/development/python2-modules/botocore/default.nix b/pkgs/development/python2-modules/botocore/default.nix
+diff --git a/pkgs/development/python2-modules/Pygments/default.nix b/pkgs/development/python2-modules/Pygments/default.nix
 deleted file mode 100644
-index f23a10579c6e..000000000000
---- a/pkgs/development/python2-modules/botocore/default.nix
+index aa59c370d2e7..000000000000
+--- a/pkgs/development/python2-modules/Pygments/default.nix
 +++ /dev/null
-@@ -1,46 +0,0 @@
+@@ -1,37 +0,0 @@
 -{ lib
 -, buildPythonPackage
 -, fetchPypi
--, python-dateutil
--, jmespath
+-, fetchpatch
 -, docutils
--, simplejson
--, mock
--, nose
--, urllib3
 -}:
 -
 -buildPythonPackage rec {
--  pname = "botocore";
--  version = "1.20.97"; # N.B: if you change this, change boto3 and awscli to a matching version
+-  pname = "Pygments";
+-  version = "2.5.2";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "f7e119cf3e0f4a36100f0e983583afa91a84fb27c479a1716820aee4f2e190ab";
+-    sha256 = "98c8aa5a9f778fcd1026a17361ddaf7330d1b7c62ae97c3bb0ae73e0b9b6b0fe";
 -  };
 -
--  propagatedBuildInputs = [
--    python-dateutil
--    jmespath
--    docutils
--    simplejson
--    urllib3
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2021-27291.patch";
+-      url = "https://github.com/pygments/pygments/commit/2e7e8c4a7b318f4032493773732754e418279a14.patch";
+-      sha256 = "0ap7jgkmvkkzijabsgnfrwl376cjsxa4jmzvqysrkwpjq3q4rxpa";
+-      excludes = ["CHANGES"];
+-    })
 -  ];
 -
--  checkInputs = [ mock nose ];
+-  propagatedBuildInputs = [ docutils ];
 -
--  checkPhase = ''
--    nosetests -v
--  '';
--
--  # Network access
+-  # Circular dependency with sphinx
 -  doCheck = false;
 -
--  pythonImportsCheck = [ "botocore" ];
--
--  meta = with lib; {
--    homepage = "https://github.com/boto/botocore";
--    license = licenses.asl20;
--    description = "A low-level interface to a growing number of Amazon Web Services";
+-  meta = {
+-    homepage = "https://pygments.org/";
+-    description = "A generic syntax highlighter";
+-    license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 9c31ccf69173..b4cc16c7b22f 100644
+index b4cc16c7b22f..cbbcb053a53a 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -9,8 +9,6 @@ with self; with super; {
+@@ -56,8 +56,6 @@ with self; with super; {
+     inherit (pkgs.buildPackages) meson;
+   };
  
-   bootstrapped-pip = toPythonModule (callPackage ../development/python2-modules/bootstrapped-pip { });
- 
--  botocore = callPackage ../development/python2-modules/botocore {};
+-  pygments = callPackage ../development/python2-modules/Pygments { };
 -
-   certifi = callPackage ../development/python2-modules/certifi { };
- 
-   configparser = callPackage ../development/python2-modules/configparser { };
+   pygobject3 = callPackage ../development/python2-modules/pygobject {
+     inherit (pkgs) meson;
+   };
