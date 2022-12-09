@@ -1,41 +1,70 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Heitor Pascoal de Bittencourt" <heitorpbittencourt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-22.11] vimPlugins.vim-zettel: init at 2022-09-05
-Date: Fri, 09 Dec 2022 16:57:57 +0000
-Message-ID: <205333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-zettel: init at 2022-09-05
+Date: Fri, 09 Dec 2022 16:57:58 +0000
+Message-ID: <205333.patch.804f372b2ebe@nixpkgs.nixlore.dev>
+In-Reply-To: <205333@nixpkgs.nixlore.dev>
+References: <205333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205333/commits/804f372b2ebed8eb09fa31ada03cc5262a3c1ba8
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-backport of https://github.com/NixOS/nixpkgs/pull/205178
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205333
-base-commit: 331a59eae61959a134e247447e5f437e21d2cd65
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 9486403c9236..208eec194621 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -12897,6 +12897,18 @@ final: prev:
+     meta.homepage = "https://github.com/simonrw/vim-yapf/";
+   };
+ 
++  vim-zettel = buildVimPluginFrom2Nix {
++    pname = "vim-zettel";
++    version = "2022-09-05";
++    src = fetchFromGitHub {
++      owner = "michal-h21";
++      repo = "vim-zettel";
++      rev = "e38119f98c888b6fc700f97e363254ddafc950ba";
++      sha256 = "1a4rc7blj7lh318x8cgyyi9q3m5szdz2f1frn6yga5vqd9cyv877";
++    };
++    meta.homepage = "https://github.com/michal-h21/vim-zettel/";
++  };
++
+   vim2hs = buildVimPluginFrom2Nix {
+     pname = "vim2hs";
+     version = "2014-04-16";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index d821dea94917..5e56d8168ce1 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1243,6 +1243,10 @@ self: super: {
+     dependencies = with self; [ vimproc-vim ];
+   });
+ 
++  vim-zettel = super.vim-zettel.overrideAttrs (old: {
++    dependencies = with self; [ vimwiki fzf-vim ];
++  });
++
+   YankRing-vim = super.YankRing-vim.overrideAttrs (old: {
+     sourceRoot = ".";
+   });
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 291038bb6eb7..0ea8f13ae8c4 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1082,6 +1082,7 @@ https://github.com/lyokha/vim-xkbswitch/,,
+ https://github.com/mg979/vim-xtabline/,,
+ https://github.com/stephpy/vim-yaml/,,
+ https://github.com/mindriot101/vim-yapf/,,
++https://github.com/michal-h21/vim-zettel/,HEAD,
+ https://github.com/dag/vim2hs/,,
+ https://github.com/dominikduda/vim_current_word/,,
+ https://github.com/andrep/vimacs/,,
