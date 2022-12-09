@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-forgit: 22.11.0 -> 22.12.0
-Date: Fri, 09 Dec 2022 18:22:36 +0000
-Message-ID: <205148.c1344621993@nixpkgs.nixlore.dev>
-In-Reply-To: <205148@nixpkgs.nixlore.dev>
-References: <205148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] heroic: 2.4.3 -> 2.5.2
+Date: Fri, 09 Dec 2022 18:23:21 +0000
+Message-ID: <205347.c1344622590@nixpkgs.nixlore.dev>
+In-Reply-To: <205347@nixpkgs.nixlore.dev>
+References: <205347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205148#issuecomment-1344621993
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205347#issuecomment-1344622590
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1532
+@Nokogiri would you mind giving this a try?  I had to log out of the stores and log back in to get my library to show up properly, as the release notes for 2.5.1 mentioned may be necessary.
