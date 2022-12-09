@@ -1,15 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.vim-zettel: init at 2022-09-05
+Subject: Re: [PATCH 0/3] gnome.zenity: relax meta.platforms
 Date: Fri, 09 Dec 2022 16:58:38 +0000
-Message-ID: <205178.c1344538116@nixpkgs.nixlore.dev>
-In-Reply-To: <205178@nixpkgs.nixlore.dev>
-References: <205178@nixpkgs.nixlore.dev>
+Message-ID: <205247.rc1044647209@nixpkgs.nixlore.dev>
+In-Reply-To: <205247.rc1044633575@nixpkgs.nixlore.dev>
+References: <205247@nixpkgs.nixlore.dev> <205247.rc1044633575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205178#issuecomment-1344538116
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205247#discussion_r1044647209
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be automatically in unstable in a day or two, I opened https://github.com/NixOS/nixpkgs/pull/205333 to backport it to 22.11
+> diff --git a/pkgs/development/lua-modules/nfd/default.nix b/pkgs/development/lua-modules/nfd/default.nix
+> @@ -1,5 +1,5 @@
+> -{ fetchFromGitHub, buildLuarocksPackage, lua, pkg-config, lib
+> -, substituteAll, zenity }:
+> +{ stdenv, fetchFromGitHub, buildLuarocksPackage, lua, pkg-config, lib
+> +, substituteAll, zenity, darwin }:
+
+Force-pushed to adopt.
