@@ -1,66 +1,43 @@
-From: "Alyssa Ross" <alyssa.ross@unikie.com>
+From: "wfranzini" <wfranzini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] mesa-demos: fix build on Darwin
-Date: Fri, 09 Dec 2022 16:35:59 +0000
-Message-ID: <205327.patch.e79dbb918a26@nixpkgs.nixlore.dev>
-In-Reply-To: <205327@nixpkgs.nixlore.dev>
-References: <205327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: git-bug: 0.7.2 -> 0.8.0
+Date: Fri, 09 Dec 2022 16:38:51 +0000
+Message-ID: <205328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205327/commits/e79dbb918a261599e2e0bfc32548494681de1561
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205328
+X-GitHub-Login: wfranzini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/mesa-demos/default.nix | 23 ++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/graphics/mesa-demos/default.nix b/pkgs/tools/graphics/mesa-demos/default.nix
-index 11ca657ebfed..efc58c370736 100644
---- a/pkgs/tools/graphics/mesa-demos/default.nix
-+++ b/pkgs/tools/graphics/mesa-demos/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv, fetchurl, freeglut, glew, libGL, libGLU, libX11, libXext, mesa
-+{ lib, stdenv, fetchurl, fetchpatch
-+, freeglut, glew, libGL, libGLU, libX11, libXext, mesa
- , meson, ninja, pkg-config, wayland, wayland-protocols }:
- 
- stdenv.mkDerivation rec {
-@@ -13,21 +14,31 @@ stdenv.mkDerivation rec {
-   patches = [
-     # https://gitlab.freedesktop.org/mesa/demos/-/merge_requests/83
-     ./demos-data-dir.patch
-+
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/mesa/demos/-/commit/b6d183f9943a275990aef7f08773e54c597572e5.patch";
-+      sha256 = "4UdV+cxvNRqoT+Pdy0gkCPXJbhFr6CSCw/UOOB+rvuw=";
-+    })
-   ];
- 
-   buildInputs = [
--    freeglut glew libX11 libXext libGL libGLU mesa mesa.osmesa wayland
-+    freeglut glew libX11 libXext libGL libGLU mesa wayland
-     wayland-protocols
--  ];
-+  ] ++ lib.optional (mesa ? osmesa) mesa.osmesa ;
-   nativeBuildInputs = [ meson ninja pkg-config ];
- 
--  mesonFlags = [ "-Dwith-system-data-files=true" ];
-+  mesonFlags = [
-+    "-Degl=${if stdenv.isDarwin then "disabled" else "auto"}"
-+    "-Dlibdrm=${if mesa.libdrm == null then "disabled" else "enabled"}"
-+    "-Dosmesa=${if mesa ? osmesa then "enabled" else "disabled"}"
-+    "-Dwayland=${if wayland.withLibraries then "enabled" else "disabled"}"
-+    "-Dwith-system-data-files=true"
-+  ];
- 
-   meta = with lib; {
-+    inherit (mesa.meta) homepage platforms;
-     description = "Collection of demos and test programs for OpenGL and Mesa";
--    homepage = "https://www.mesa3d.org/";
-     license = licenses.mit;
--    platforms = platforms.linux;
-     maintainers = with maintainers; [ andersk ];
-   };
- }
+Package update:
+
+https://github.com/MichaelMure/git-bug/releases/tag/v0.8.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205328
+base-commit: 4ad0f129aede6b7d471fbefce6647d6bc7ce78f8
