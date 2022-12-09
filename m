@@ -1,15 +1,17 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: use the same syntax than other packages
-Date: Fri, 09 Dec 2022 15:33:32 +0000
-Message-ID: <205300.c1344450942@nixpkgs.nixlore.dev>
-In-Reply-To: <205300@nixpkgs.nixlore.dev>
-References: <205300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mypy-boto3-*: init at 1.26.0.post1
+Date: Fri, 09 Dec 2022 15:35:49 +0000
+Message-ID: <205103.c1344453241@nixpkgs.nixlore.dev>
+In-Reply-To: <205103@nixpkgs.nixlore.dev>
+References: <205103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205300#issuecomment-1344450942
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205103#issuecomment-1344453241
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed the commit to be more in sync with the title. Another advantage of this syntax is that original packages can change from sha256 to hash it will survive. So this version is more acceptable to land.
+If you need packages for your projects the best solution would be to maintain in your repository. Then you have full control over them and we don't mass bump them and break your things.
+
+Also I cannot recommend to replace pip, poetry and npm because nix uses them behind the back and for local development using them is way faster especially if you only want to try things.
