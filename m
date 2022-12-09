@@ -1,74 +1,107 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.trove-classifiers: init at 2022.12.1
-Date: Fri, 09 Dec 2022 21:26:22 +0000
-Message-ID: <205370.patch.9f362e54c0e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.poetry: 1.2.2 -> 1.3.0
+Date: Fri, 09 Dec 2022 21:26:23 +0000
+Message-ID: <205370.patch.49a487d96847@nixpkgs.nixlore.dev>
 In-Reply-To: <205370@nixpkgs.nixlore.dev>
 References: <205370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205370/commits/9f362e54c0e1a939e240131cdd47448ba464b1e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205370/commits/49a487d968471a4f4895cd5d2c8b98a4a7733f0c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/python-poetry/poetry/blob/1.3.0/CHANGELOG.md
 ---
- .../trove-classifiers/default.nix             | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/trove-classifiers/default.nix
+ .../python-modules/poetry/default.nix         | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trove-classifiers/default.nix b/pkgs/development/python-modules/trove-classifiers/default.nix
-new file mode 100644
-index 000000000000..4e87963e9e8d
---- /dev/null
-+++ b/pkgs/development/python-modules/trove-classifiers/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, calver
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "trove-classifiers";
-+  version = "2022.12.1";
-+
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "8eccd9c075038ef2ec73276e2422d0dbf4d632f9133f029632d0df35374caf77";
-+  };
-+
-+  nativeBuildInputs = [
-+    calver
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "trove_classifiers" ];
-+
-+  meta = {
-+    description = "Canonical source for classifiers on PyPI";
-+    homepage = "https://github.com/pypa/trove-classifiers";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a6af776befb0..6f6975540534 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11359,6 +11359,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
+index 8f62c3e6eb16..ea8281323e32 100644
+--- a/pkgs/development/python-modules/poetry/default.nix
++++ b/pkgs/development/python-modules/poetry/default.nix
+@@ -9,6 +9,7 @@
+ , deepdiff
+ , dulwich
+ , fetchFromGitHub
++, filelock
+ , flatdict
+ , html5lib
+ , httpretty
+@@ -33,7 +34,9 @@
+ , requests-toolbelt
+ , shellingham
+ , stdenv
++, tomli
+ , tomlkit
++, trove-classifiers
+ , urllib3
+ , virtualenv
+ , xattr
+@@ -41,7 +44,7 @@
  
-   troposphere = callPackage ../development/python-modules/troposphere { };
+ buildPythonPackage rec {
+   pname = "poetry";
+-  version = "1.2.2";
++  version = "1.3.0";
+   format = "pyproject";
  
-+  trove-classifiers = callPackage ../development/python-modules/trove-classifiers { };
-+
-   trueskill = callPackage ../development/python-modules/trueskill { };
+   disabled = pythonOlder "3.7";
+@@ -50,25 +53,19 @@ buildPythonPackage rec {
+     owner = "python-poetry";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-huIjLv1T42HEmePCQNJpKnNxJKdyD9MlEtc2WRPOjRE=";
++    hash = "sha256-e60lGOu/g3SahArQXUuW8nIFgReILF5/lPOfOn0qz5o=";
+   };
  
-   trustme = callPackage ../development/python-modules/trustme { };
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'crashtest = "^0.3.0"' 'crashtest = "*"' \
+-      --replace 'xattr = { version = "^0.9.7"' 'xattr = { version = "^0.10.0"'
+-  '';
+-
+   nativeBuildInputs = [
+     installShellFiles
+   ];
+ 
+   propagatedBuildInputs = [
+     cachecontrol
+-    cachy
+     cleo
+     crashtest
+     dulwich
++    filelock
+     html5lib
+     jsonschema
+     keyring
+@@ -82,9 +79,12 @@ buildPythonPackage rec {
+     requests-toolbelt
+     shellingham
+     tomlkit
++    trove-classifiers
+     virtualenv
+   ] ++ lib.optionals (stdenv.isDarwin) [
+     xattr
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
+   ] ++ lib.optionals (pythonOlder "3.10") [
+     importlib-metadata
+   ] ++ lib.optionals (pythonOlder "3.8") [
+@@ -99,6 +99,7 @@ buildPythonPackage rec {
+   '';
+ 
+   checkInputs = [
++    cachy
+     deepdiff
+     flatdict
+     pytestCheckHook
+@@ -143,6 +144,7 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/python-poetry/poetry/blob/${src.rev}/CHANGELOG.md";
+     homepage = "https://python-poetry.org/";
+     description = "Python dependency management and packaging made easy";
+     license = licenses.mit;
