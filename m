@@ -1,24 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: fix build on darwin
-Date: Fri, 09 Dec 2022 09:16:18 +0000
-Message-ID: <205243.rc1044240459@nixpkgs.nixlore.dev>
-In-Reply-To: <205243.patch.6be612f64b5c@nixpkgs.nixlore.dev>
-References: <205243@nixpkgs.nixlore.dev> <205243.patch.6be612f64b5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libwebsockets: use multiple outputs
+Date: Fri, 09 Dec 2022 09:17:07 +0000
+Message-ID: <205146.rc1044241133@nixpkgs.nixlore.dev>
+In-Reply-To: <205146.patch.7fb1be82f4e1@nixpkgs.nixlore.dev>
+References: <205146@nixpkgs.nixlore.dev> <205146.patch.7fb1be82f4e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205243#discussion_r1044240459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205146#discussion_r1044241133
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
-> @@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-7SuM7a8IIecAJ83QvJfUba/wArAEXywqL2HwVbeG8H4=";
->    };
+> diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
+> @@ -34,6 +36,11 @@ stdenv.mkDerivation rec {
+>    ++ lib.optional withExternalPoll "-DLWS_WITH_EXTERNAL_POLL=ON";
 >  
-> +  postPatch = ''
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace "CMAKE_INSTALL_NAME_DIR" "_"
+>    postInstall = ''
+> +    # Fix path that will be incorrect on move to "dev" output.
+> +    substituteInPlace \
+> +      "$out/lib/cmake/libwebsockets/LibwebsocketsTargets-release.cmake" \
+> +      --replace "\''${_IMPORT_PREFIX}" "$out"
 
-What does this change? Also this needs to go to staging.
+```suggestion
+    substituteInPlace "$out/lib/cmake/libwebsockets/LibwebsocketsTargets-release.cmake" \
+      --replace "\''${_IMPORT_PREFIX}" "$out"
+```
+
+Also we should rather fix the cmake file to use the correct variable.
