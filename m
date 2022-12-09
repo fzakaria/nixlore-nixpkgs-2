@@ -1,32 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] cpython: Restore libxcrypt CFLAGS and LIBS in configureFlags
-Date: Fri, 09 Dec 2022 09:46:37 +0000
-Message-ID: <205270.patch.72231c917775@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_076/100]_Merge_pull_request_#204180_from_mweinelt/cpytho?= =?utf-8?q?n-restore-libxcrypt-cf=E2=80=A6?=
+Date: Fri, 09 Dec 2022 09:46:38 +0000
+Message-ID: <205270.patch.2d7e0f330ae5@nixpkgs.nixlore.dev>
 In-Reply-To: <205270@nixpkgs.nixlore.dev>
 References: <205270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/72231c917775e59330199b46915d74cb2722e502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/2d7e0f330ae5b8da03033453b34a8aa437e5dc5b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/cpython/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 1c5564290cf5..fb6bffd2594f 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -308,6 +308,9 @@ in with passthru; stdenv.mkDerivation {
-     "--enable-loadable-sqlite-extensions"
-   ] ++ optionals (openssl' != null) [
-     "--with-openssl=${openssl'.dev}"
-+  ] ++ optionals (libxcrypt != null) [
-+    "CFLAGS=-I${libxcrypt}/include"
-+    "LIBS=-L${libxcrypt}/lib"
-   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "ac_cv_buggy_getaddrinfo=no"
-     # Assume little-endian IEEE 754 floating point when cross compiling
+[nixlore: commit 2d7e0f330ae5b8da03033453b34a8aa437e5dc5b is a merge and has no patch of its own.]
