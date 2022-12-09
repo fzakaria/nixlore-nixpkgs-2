@@ -1,33 +1,38 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] heroic: 2.4.3 -> 2.5.2
-Date: Fri, 09 Dec 2022 18:21:20 +0000
-Message-ID: <205347.patch.04ba2aaf83d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] legendary-gl: 0.20.30 -> 0.20.31
+Date: Fri, 09 Dec 2022 18:21:21 +0000
+Message-ID: <205347.patch.1ffa32b6c50d@nixpkgs.nixlore.dev>
 In-Reply-To: <205347@nixpkgs.nixlore.dev>
 References: <205347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205347/commits/04ba2aaf83d2c1663f8f94cdb79248b979bb6497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205347/commits/1ffa32b6c50d5867e16fc72573be6c6011dd0a66
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream changes to build system required changes to the postBuild and
-postInstall phases.
-
-Add passthru.updateScript for future updates.
 ---
- pkgs/games/heroic/default.nix  |    20 +-
- pkgs/games/heroic/package.json |    88 +-
- pkgs/games/heroic/yarn.lock    |  8448 ++++++----------------
- pkgs/games/heroic/yarn.nix     | 12056 +++++++++++--------------------
- 4 files changed, 6465 insertions(+), 14147 deletions(-)
+ pkgs/games/legendary-gl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[nixlore: this patch is 1456042 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
-diff --git a/pkgs/games/heroic/package.json b/pkgs/games/heroic/package.json
-diff --git a/pkgs/games/heroic/yarn.lock b/pkgs/games/heroic/yarn.lock
-diff --git a/pkgs/games/heroic/yarn.nix b/pkgs/games/heroic/yarn.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/04ba2aaf83d2c1663f8f94cdb79248b979bb6497.patch
+diff --git a/pkgs/games/legendary-gl/default.nix b/pkgs/games/legendary-gl/default.nix
+index b0247e8fe7bf..54532b2b963d 100644
+--- a/pkgs/games/legendary-gl/default.nix
++++ b/pkgs/games/legendary-gl/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "legendary-gl"; # Name in pypi
+-  version = "0.20.30";
++  version = "0.20.31";
+ 
+   src = fetchFromGitHub {
+     owner = "derrod";
+     repo = "legendary";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-LyA8crGm1ApkI4yqVayM92EHtisQLuNmuKiLTyPyFlk=";
++    sha256 = "sha256-XxCYL41xhtJ2z1Ps2ANTbzi4/PZu7lo78cRbr6R4iTM=";
+   };
+ 
+   propagatedBuildInputs = [ requests ];
