@@ -1,24 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: fix build on darwin
-Date: Fri, 09 Dec 2022 22:32:19 +0000
-Message-ID: <205243.rc1044889532@nixpkgs.nixlore.dev>
-In-Reply-To: <205243.rc1044240459@nixpkgs.nixlore.dev>
-References: <205243@nixpkgs.nixlore.dev> <205243.rc1044240459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] ssm-agent: apply patch for CVE-2022-29527
+Date: Fri, 09 Dec 2022 22:32:23 +0000
+Message-ID: <205075.merged.1670625143@nixpkgs.nixlore.dev>
+In-Reply-To: <205075@nixpkgs.nixlore.dev>
+References: <205075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205243#discussion_r1044889532
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205075
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
-> @@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-7SuM7a8IIecAJ83QvJfUba/wArAEXywqL2HwVbeG8H4=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace "CMAKE_INSTALL_NAME_DIR" "_"
-
-Done.
+Merged into release-22.05 as 850c27142ac01525b751e2c9d97138fe5d8a0ad0.
