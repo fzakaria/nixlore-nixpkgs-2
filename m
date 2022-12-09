@@ -1,23 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Fri, 09 Dec 2022 12:15:50 +0000
-Message-ID: <175649.c1344236396@nixpkgs.nixlore.dev>
-In-Reply-To: <175649@nixpkgs.nixlore.dev>
-References: <175649@nixpkgs.nixlore.dev>
+Date: Fri, 09 Dec 2022 13:43:45 +0000
+Message-ID: <175649.rc1044466529@nixpkgs.nixlore.dev>
+In-Reply-To: <175649.patch.fda61e9066f5@nixpkgs.nixlore.dev>
+References: <175649@nixpkgs.nixlore.dev> <175649.patch.fda61e9066f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1344236396
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#discussion_r1044466529
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin I believe you are the third person to try and get this feature merged into nixpkgs over the last 4 years. Bless you and the patience of those before you.
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -990,6 +990,22 @@ Convenience function for `makeWrapper` that replaces `<\executable\>` with a wra
+> [...]
+> +configureFlags="--disable-static"
+> +prependToVar configureFlags --disable-dependency-tracking \
+> +                            --enable-foo
+> +echo $configureFlags
+> +--disable-dependency-tracking --enable-foo --disable-static
+> +```
+> +
+> +### `appendToVar` \<variableToAppendTo\> \<elements\> {#fun-appendToVar}
 
-> Ready to merge!
-
-I've been waiting about 4 years to hear that.
-
-To all reviewers - is there anything fundamentally wrong or outstanding with this code preventing a merge? If anything that isn't a fundamental blocker can be addressed in a follow-up PR would anyone oppose doing that?
-
-... ~4 years now. Merge?
+```suggestion
+### `appendToVar` \<variableName\> \<elements...\> {#fun-appendToVar}
+```
