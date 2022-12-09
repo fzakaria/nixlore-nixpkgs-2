@@ -1,53 +1,41 @@
-From: "pinkisemils" <pinkisemils@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Consider moving user supplied PipeWire config to a separate file.
-Date: Fri, 09 Dec 2022 11:50:46 +0000
-Message-ID: <205289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] searxng: unstable-2022-09-01 -> unstable-2023-01-15
+Date: Fri, 09 Dec 2022 11:54:37 +0000
+Message-ID: <205290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205289
-X-GitHub-Login: pinkisemils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205290
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to configure PipeWire to load a module (`libpipewire-module-raop-discover`),  the produced configuration file had the module declared at the start of the modules list. Since this module depends on other modules, `pipewire` will fail to start. Instead of combining the user supplied config with the _default_ config values, maybe it should be stored as a separate file in `/etc/pipewire/pipewire.conf.d/user.conf` ?
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add the following config option to your NixOS configuration, version 22.11.
-```nix
-services.pipewire.config.pipewire = {
-    "context.modules" = [ { name = "libpipewire-module-raop-discover" ;  } ];
-};
-```
-2. Start or restart pipewire via `systemctl --user restart pipewire` and observe it failing to start.
+Also added an updater script.
 
+###### Things done
 
-### Expected behavior
-PipeWire should work as intended, not fail to start and load the RAOP module. 
-
-
-### Additional context
-I have worked around this issue by just creating the config file I wanted myself via `environment.etc."pipewire/pipewire.conf.d/...` 
-
-### Notify maintainers
-The metadata lists the freedesktop team as the maintainers, so I'm just going by git-blame.
-@talyz @jansol 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"
- - host os: `Linux 6.0.11, NixOS, 22.11 (Raccoon), 22.11.726.04a75b2eecc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos-22.11"`
- - channels(emilsp): `"nixos-22.11, nixpkgs-22.11, stable-22.11"`
- - nixpkgs: `/home/emilsp/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/205289
+GitHub: https://github.com/NixOS/nixpkgs/pull/205290
+base-commit: 5d9415ec7105197cf92384755ac695fcec5b9899
