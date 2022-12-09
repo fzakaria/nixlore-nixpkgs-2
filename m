@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.extensions.xdebug: 3.1.6 -> 3.2.0
-Date: Fri, 09 Dec 2022 08:42:40 +0000
-Message-ID: <205180.merged.1670575360@nixpkgs.nixlore.dev>
-In-Reply-To: <205180@nixpkgs.nixlore.dev>
-References: <205180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asusctl: 4.5.2 -> 4.5.5
+Date: Fri, 09 Dec 2022 08:43:57 +0000
+Message-ID: <205257.c1344015015@nixpkgs.nixlore.dev>
+In-Reply-To: <205257@nixpkgs.nixlore.dev>
+References: <205257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205180
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205257#issuecomment-1344015015
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35090c8b8b5c0a1282b2c4eab0659f643025cad3.
+Looks like supergfxd is optional now, so the NixOS module will need an adjustment.
