@@ -1,41 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixops: mark certifi insecure
-Date: Fri, 09 Dec 2022 18:02:47 +0000
-Message-ID: <205342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixops: mark certifi insecure
+Date: Fri, 09 Dec 2022 18:02:48 +0000
+Message-ID: <205342.patch.7825e0f1ef17@nixpkgs.nixlore.dev>
+In-Reply-To: <205342@nixpkgs.nixlore.dev>
+References: <205342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205342/commits/7825e0f1ef17ef704a13e2960280d41d2dc18cd3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related to #205127
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205342
-base-commit: c2e9f0550aff4c4f7af67737f9c2a64bdfffae2d
+ pkgs/tools/package-management/nixops/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/package-management/nixops/default.nix b/pkgs/tools/package-management/nixops/default.nix
+index 21118870bfaf..4be57480afd3 100644
+--- a/pkgs/tools/package-management/nixops/default.nix
++++ b/pkgs/tools/package-management/nixops/default.nix
+@@ -9,6 +9,11 @@ let
+     overrides = [
+       poetry2nix.defaultPoetryOverrides
+       (self: super: {
++        certifi = super.certifi.overridePythonAttrs (old: {
++          meta = old.meta // {
++            knownVulnerabilities = [ "CVE-2022-23491" ];
++          };
++        });
+         pyjwt = super.pyjwt.overridePythonAttrs (old: {
+           meta = old.meta // {
+             knownVulnerabilities = lib.optionals (lib.versionOlder old.version "2.4.0") [
