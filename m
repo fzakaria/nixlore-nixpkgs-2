@@ -1,21 +1,29 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "sg2002" <sg2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_make-symlinks-relative:_fix_no_such_file_or_dir?= =?utf-8?q?ectory_if_output_is_cr=E2=80=A6?=
-Date: Fri, 09 Dec 2022 11:19:28 +0000
-Message-ID: <204692.c1344182873@nixpkgs.nixlore.dev>
-In-Reply-To: <204692@nixpkgs.nixlore.dev>
-References: <204692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib2geom: fix tests on i686
+Date: Fri, 09 Dec 2022 11:42:42 +0000
+Message-ID: <204868.rc1044368781@nixpkgs.nixlore.dev>
+In-Reply-To: <204868.rc1043924633@nixpkgs.nixlore.dev>
+References: <204868@nixpkgs.nixlore.dev> <204868.rc1043924633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204692#issuecomment-1344182873
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204868#discussion_r1044368781
+X-GitHub-Login: sg2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Maybe those builds are wrong then? Isn't it rather postBuild or postInstall or installPhase where outputs should be written? Doing that in fixup sounds wrong.
-> 
-> Then we should at least error out in such scenarios instead of silently continuing.
+> diff --git a/pkgs/development/libraries/lib2geom/default.nix b/pkgs/development/libraries/lib2geom/default.nix
+> @@ -37,17 +37,17 @@ stdenv.mkDerivation rec {
+> [...]
+>    cmakeFlags = [
+>      "-D2GEOM_BUILD_SHARED=ON"
+>    ];
+>  
+> -  doCheck = true;
+> +  # Enable when this is fixed:
+> +  # https://gitlab.com/inkscape/lib2geom/-/issues/49
+> +  doCheck = !stdenv.hostPlatform.isi686;
 
-Feel free. I'll yield on this issue. You seem to know what you are doing.
+We probably can. The developers already fixed the issue upstream, so we even have a patch for it too.
 
-Don't mention me in this PR again. Thanks.
+It's just that I don't think we should touch any other platforms in any way for the sake of i686, and [it was you who contended on another MR](https://github.com/NixOS/nixpkgs/pull/200670#discussion_r1020809390) that conditionally applied patches aren't the best idea either.
