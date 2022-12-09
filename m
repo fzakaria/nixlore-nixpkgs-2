@@ -1,27 +1,19 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iay: init at 0.4.0
-Date: Fri, 09 Dec 2022 00:31:56 +0000
-Message-ID: <204936.rc1043951335@nixpkgs.nixlore.dev>
-In-Reply-To: <204936.rc1043558321@nixpkgs.nixlore.dev>
-References: <204936@nixpkgs.nixlore.dev> <204936.rc1043558321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yosys: 0.23 -> 0.24
+Date: Fri, 09 Dec 2022 00:56:47 +0000
+Message-ID: <204832.r1210968634@nixpkgs.nixlore.dev>
+In-Reply-To: <204832@nixpkgs.nixlore.dev>
+References: <204832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204936#discussion_r1043951335
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204832#pullrequestreview-1210968634
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/iay/default.nix b/pkgs/tools/misc/iay/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  cargoSha256 = "sha256-SMqiwM6LrXXjV4Mb2BY9WbeKKPkxiYxPyZ4aepVIAqU=";
-> +
-> +  meta = with lib; {
-> +    description = "Minimalistic shell prompt";
-> +    homepage = "https://github.com/aaqaishtyaq/iay";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ omasanori ];
-> +  };
+Approved.
 
-Done!
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64-linux. Apart from `acl2`, which I have never successfully been able to build on any platform (partly due to patience)
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
