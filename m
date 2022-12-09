@@ -1,15 +1,22 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] php82.extensions.xdebug: 3.2.0RC2 -> 3.2.0
-Date: Fri, 09 Dec 2022 09:11:25 +0000
-Message-ID: <205262.c1344042837@nixpkgs.nixlore.dev>
-In-Reply-To: <205262@nixpkgs.nixlore.dev>
-References: <205262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome.zenity: relax meta.platforms
+Date: Fri, 09 Dec 2022 09:11:36 +0000
+Message-ID: <205247.rc1044235944@nixpkgs.nixlore.dev>
+In-Reply-To: <205247.patch.b5b79d6a4243@nixpkgs.nixlore.dev>
+References: <205247@nixpkgs.nixlore.dev> <205247.patch.b5b79d6a4243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205262#issuecomment-1344042837
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205247#discussion_r1044235944
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build php82.extensions.xdebug
+> diff --git a/pkgs/applications/graphics/tev/default.nix b/pkgs/applications/graphics/tev/default.nix
+> @@ -49,6 +49,7 @@ stdenv.mkDerivation rec {
+>      license = licenses.bsd3;
+>      platforms = platforms.unix;
+>      badPlatforms = [ "aarch64-linux" ]; # fails on Hydra since forever
+> +    broken = stdenv.isDarwin; # builds need work
+
+the comment should at least indicate what part and a short extract from the error. Right now it is not very helpfull.
