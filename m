@@ -1,34 +1,45 @@
 From: "Alyssa Ross" <alyssa.ross@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] Revert "wayland: broken for darwin"
-Date: Fri, 09 Dec 2022 16:35:56 +0000
-Message-ID: <205327.patch.11dffd155d01@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] wayland-protocols: only run tests with libwayland
+Date: Fri, 09 Dec 2022 16:35:57 +0000
+Message-ID: <205327.patch.53b6c15df2ed@nixpkgs.nixlore.dev>
 In-Reply-To: <205327@nixpkgs.nixlore.dev>
 References: <205327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205327/commits/11dffd155d01d30e07d4dbfe6c6d6de05383be3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205327/commits/53b6c15df2ed9ff30b22016da87d76841aa866bc
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c5ef87542626ce9836144b8eb50f1c24d69aa465.
-
-Doesn't seem to be a problem any more.
 ---
- pkgs/development/libraries/wayland/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/libraries/wayland/default.nix   | 2 ++
+ pkgs/development/libraries/wayland/protocols.nix | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 87af23a97e0e..e3fc9c06c9d0 100644
+index e3fc9c06c9d0..bb764d641436 100644
 --- a/pkgs/development/libraries/wayland/default.nix
 +++ b/pkgs/development/libraries/wayland/default.nix
-@@ -110,8 +110,6 @@ stdenv.mkDerivation rec {
-     license = licenses.mit; # Expat version
-     platforms = if withLibraries then platforms.linux else platforms.unix;
-     maintainers = with maintainers; [ primeos codyopel qyliss ];
--    # big sur doesn't support gcc stdenv and wayland doesn't build with clang
--    broken = stdenv.isDarwin;
-   };
+@@ -96,6 +96,8 @@ stdenv.mkDerivation rec {
+     EOF
+   '';
  
-   passthru.version = version;
++  passthru = { inherit withLibraries; };
++
+   meta = with lib; {
+     description = "Core Wayland window system code and protocol";
+     longDescription = ''
+diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
+index 1d4b62788935..8629c8bec0fc 100644
+--- a/pkgs/development/libraries/wayland/protocols.nix
++++ b/pkgs/development/libraries/wayland/protocols.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+   pname = "wayland-protocols";
+   version = "1.31";
+ 
+-  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
++  doCheck = stdenv.hostPlatform == stdenv.buildPlatform && wayland.withLibraries;
+ 
+   src = fetchurl {
+     url = "https://gitlab.freedesktop.org/wayland/${pname}/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
