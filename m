@@ -1,39 +1,15 @@
-From: "Dave Aitken" <actionshrimp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] datadog-agent: add rtloader to LD_LIBRARY_PATH
-Date: Fri, 09 Dec 2022 09:21:17 +0000
-Message-ID: <205267.patch.845e54e94b4b@nixpkgs.nixlore.dev>
-In-Reply-To: <205267@nixpkgs.nixlore.dev>
-References: <205267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypoint: 0.10.3 -> 0.10.4
+Date: Fri, 09 Dec 2022 09:21:30 +0000
+Message-ID: <205227.merged.1670577690@nixpkgs.nixlore.dev>
+In-Reply-To: <205227@nixpkgs.nixlore.dev>
+References: <205227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205267/commits/845e54e94b4bfba4b99ce636f35415e4d5d86d08
-X-GitHub-Login: actionshrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205227
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the python init error mentioned here:
-https://github.com/NixOS/nixpkgs/issues/105221#issuecomment-1251150900
-
-However, there are still issues with the derived python environment - for some
-reason datadog_checks.base is not present in the env's site-packages, which all
-the other checks depend on, so python loading still isn't working fully (but I
-believe this is an improvement over what's there already at least).
----
- pkgs/tools/networking/dd-agent/datadog-agent.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-index f2013c4889ee..b83083936a31 100644
---- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
-+++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-@@ -100,8 +100,7 @@ in buildGo118Module rec {
- 
-     wrapProgram "$out/bin/agent" \
-       --set PYTHONPATH "$out/${python.sitePackages}"'' + lib.optionalString withSystemd '' \
--      --prefix LD_LIBRARY_PATH : ${lib.getLib systemd}/lib
--  '';
-+      --prefix LD_LIBRARY_PATH : '' + lib.makeLibraryPath [ (lib.getLib systemd) rtloader ];
- 
-   meta = with lib; {
-     description = ''
+Merged into master as bee88f768b8c55d0d9a04b07865a96d72e5bf620.
