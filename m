@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amass: 3.20.0 -> 3.21.1
-Date: Fri, 09 Dec 2022 14:39:12 +0000
-Message-ID: <205316.patch.c365cad2b2ee@nixpkgs.nixlore.dev>
-In-Reply-To: <205316@nixpkgs.nixlore.dev>
-References: <205316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: fix build
+Date: Fri, 09 Dec 2022 14:44:24 +0000
+Message-ID: <205193.c1344392932@nixpkgs.nixlore.dev>
+In-Reply-To: <205193@nixpkgs.nixlore.dev>
+References: <205193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205316/commits/c365cad2b2ee496381ffa2e0d3670a0fb6c8c49d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205193#issuecomment-1344392932
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/amass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+On further testing, it seems to work fine entirely without `extraPackages = [ systemd ]`. The AppImage does not seem to contain any files related to systemd or udev. Maybe they dropped the libsystemd dependency?
 
-diff --git a/pkgs/tools/networking/amass/default.nix b/pkgs/tools/networking/amass/default.nix
-index ee333d33130e..d9007b3e08d1 100644
---- a/pkgs/tools/networking/amass/default.nix
-+++ b/pkgs/tools/networking/amass/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "amass";
--  version = "3.20.0";
-+  version = "3.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "OWASP";
-     repo = "Amass";
-     rev = "v${version}";
--    sha256 = "sha256-c6PAmCIxQEkLJi0PNS+8oO/q3lWS0ZSXMiOiExWRpgY=";
-+    sha256 = "sha256-QHFMHAKAwPdVhCTLUFtRcX252kyHfLQNPOTJ1WwSLgU=";
-   };
- 
--  vendorSha256 = "sha256-hoX/i3RIMhs2ssm1qELHKceS3Vzo6cj/eMuAROyz/mQ=";
-+  vendorSha256 = "sha256-ytTHJoWjCiIoUJtUYUguphWVXr6gp43pY/L2ik2Bb+A=";
- 
-   outputs = [ "out" "wordlists" ];
- 
+It's not unusual for libsystemd/udev to get loaded by way of dlopen when available (without crashing if it is unavailable, like `DT_NEEDED` would), especially by Chromium-based apps, but there don't seem to be any log messages related to it being missing.
+
+I'm not familiar enough with AppImage, but my understanding was that they're supposed to be a fully self-contained rootfs, similar to a Docker image, so I assume that even on impure distros there is no system-supplied libsystemd injected into the app environment. Presumably we were injecting _ours_ solely to override a previously-present libsystemd that didn't play well with user namespaces.
+
+Unless I'm misunderstanding something, I think we should just drop the `systemd` dependency entirely.
