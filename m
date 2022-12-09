@@ -1,99 +1,81 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] python2Packages.scandir: remove
-Date: Fri, 09 Dec 2022 16:39:35 +0000
-Message-ID: <205329.patch.7d4a0668d26c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] treewide: remove references to pythonPackages.scandir
+Date: Fri, 09 Dec 2022 16:39:36 +0000
+Message-ID: <205329.patch.df79f4922ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <205329@nixpkgs.nixlore.dev>
 References: <205329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205329/commits/7d4a0668d26c39bfcd1b40b21b7d169cedbfe9aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205329/commits/df79f4922ff0a6a8ae1b68d1a1b2d038bf44a961
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../scandir/add-aarch64-darwin-dirent.patch   | 28 -------------------
- .../python2-modules/scandir/default.nix       | 24 ----------------
- pkgs/top-level/python2-packages.nix           |  2 --
- 3 files changed, 54 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
- delete mode 100644 pkgs/development/python2-modules/scandir/default.nix
+ pkgs/applications/misc/bleachbit/default.nix         | 2 --
+ pkgs/development/python-modules/fs/default.nix       | 2 --
+ pkgs/development/python-modules/pathlib2/default.nix | 3 +--
+ 3 files changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch b/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
-deleted file mode 100644
-index 1b35a0b950ce..000000000000
---- a/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--diff --git a/scandir.py b/scandir.py
--index 3f602fb..40af3e5 100644
----- a/scandir.py
--+++ b/scandir.py
--@@ -23,6 +23,7 @@ from os import listdir, lstat, stat, strerror
-- from os.path import join, islink
-- from stat import S_IFDIR, S_IFLNK, S_IFREG
-- import collections
--+import platform
-- import sys
-- 
-- try:
--@@ -432,6 +433,15 @@ elif sys.platform.startswith(('linux', 'darwin', 'sunos5')) or 'bsd' in sys.plat
--                     ('__d_padding', ctypes.c_uint8 * 4),
--                     ('d_name', ctypes.c_char * 256),
--                 )
--+            elif 'darwin' in sys.platform and 'arm64' in platform.machine():
--+                _fields_ = (
--+                    ('d_ino', ctypes.c_uint64),
--+                    ('d_off', ctypes.c_uint64),
--+                    ('d_reclen', ctypes.c_uint16),
--+                    ('d_namlen', ctypes.c_uint16),
--+                    ('d_type', ctypes.c_uint8),
--+                    ('d_name', ctypes.c_char * 1024),
--+                )
--             else:
--                 _fields_ = (
--                     ('d_ino', ctypes.c_uint32),  # must be uint32, not ulong
-diff --git a/pkgs/development/python2-modules/scandir/default.nix b/pkgs/development/python2-modules/scandir/default.nix
-deleted file mode 100644
-index e712cca8348d..000000000000
---- a/pkgs/development/python2-modules/scandir/default.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{ lib, python, buildPythonPackage, fetchPypi }:
--
--buildPythonPackage rec {
--  pname = "scandir";
--  version = "1.10.0";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1bkqwmf056pkchf05ywbnf659wqlp6lljcdb0y88wr9f0vv32ijd";
--  };
--
--  patches = [
--    ./add-aarch64-darwin-dirent.patch
--  ];
--
--  checkPhase = "${python.interpreter} test/run_tests.py";
--
--  meta = with lib; {
--    description = "A better directory iterator and faster os.walk()";
--    homepage = "https://github.com/benhoyt/scandir";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ abbradar ];
--  };
--}
-diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 9f62f03645c7..8e22a787dada 100644
---- a/pkgs/top-level/python2-packages.nix
-+++ b/pkgs/top-level/python2-packages.nix
-@@ -73,8 +73,6 @@ with self; with super; {
+diff --git a/pkgs/applications/misc/bleachbit/default.nix b/pkgs/applications/misc/bleachbit/default.nix
+index d40a57323a13..7a667b187566 100644
+--- a/pkgs/applications/misc/bleachbit/default.nix
++++ b/pkgs/applications/misc/bleachbit/default.nix
+@@ -7,7 +7,6 @@
+ , glib
+ , gtk3
+ , libnotify
+-, scandir ? null
+ }:
  
-   rpm = disabled super.rpm;
+ python3Packages.buildPythonApplication rec {
+@@ -37,7 +36,6 @@ python3Packages.buildPythonApplication rec {
+     chardet
+     pygobject3
+     requests
+-    scandir
+   ];
  
--  scandir = callPackage ../development/python2-modules/scandir { };
--
-   sequoia = disabled super.sequoia;
+   # Patch the many hardcoded uses of /usr/share/ and /usr/bin
+diff --git a/pkgs/development/python-modules/fs/default.nix b/pkgs/development/python-modules/fs/default.nix
+index 1d4326f74ee3..ca4fb75af304 100644
+--- a/pkgs/development/python-modules/fs/default.nix
++++ b/pkgs/development/python-modules/fs/default.nix
+@@ -5,7 +5,6 @@
+ , setuptools
+ , six
+ , appdirs
+-, scandir ? null
+ , backports_os ? null
+ , typing ? null
+ , pytz
+@@ -36,7 +35,6 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ six appdirs pytz setuptools ]
+     ++ lib.optionals (!isPy3k) [ backports_os ]
+     ++ lib.optionals (!pythonAtLeast "3.6") [ typing ]
+-    ++ lib.optionals (!pythonAtLeast "3.5") [ scandir ]
+     ++ lib.optionals (!pythonAtLeast "3.5") [ enum34 ];
  
-   setuptools = callPackage ../development/python2-modules/setuptools { };
+   LC_ALL="en_US.utf-8";
+diff --git a/pkgs/development/python-modules/pathlib2/default.nix b/pkgs/development/python-modules/pathlib2/default.nix
+index f0f0163652ca..c382f74ae22b 100644
+--- a/pkgs/development/python-modules/pathlib2/default.nix
++++ b/pkgs/development/python-modules/pathlib2/default.nix
+@@ -3,7 +3,6 @@
+ , fetchPypi
+ , six
+ , pythonOlder
+-, scandir ? null
+ , glibcLocales
+ , mock
+ , typing
+@@ -19,7 +18,7 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [ six ]
+-    ++ lib.optionals (pythonOlder "3.5") [ scandir typing ];
++    ++ lib.optionals (pythonOlder "3.5") [ typing ];
+   checkInputs = [ glibcLocales ]
+     ++ lib.optional (pythonOlder "3.3") mock;
+ 
