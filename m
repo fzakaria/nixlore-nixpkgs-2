@@ -1,15 +1,24 @@
-From: "harryprayiv" <harryprayiv@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "/nix/store/i0ziry58d9sfa7x5sv7i7ky8qkqimvya-systemd-252.1.drv" failed to build
-Date: Fri, 09 Dec 2022 19:38:35 +0000
-Message-ID: <205352.c1344714123@nixpkgs.nixlore.dev>
-In-Reply-To: <205352@nixpkgs.nixlore.dev>
-References: <205352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: fix build on darwin
+Date: Fri, 09 Dec 2022 19:40:14 +0000
+Message-ID: <205243.rc1044788927@nixpkgs.nixlore.dev>
+In-Reply-To: <205243.rc1044240459@nixpkgs.nixlore.dev>
+References: <205243@nixpkgs.nixlore.dev> <205243.rc1044240459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205352#issuecomment-1344714123
-X-GitHub-Login: harryprayiv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205243#discussion_r1044788927
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue concerns the recent ledger-live-desktop commit by @edef1c since it built fine when I commented that out.
+> diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
+> @@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-7SuM7a8IIecAJ83QvJfUba/wArAEXywqL2HwVbeG8H4=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace "CMAKE_INSTALL_NAME_DIR" "_"
+
+I updated the PR with a much better solution. Do I still need to add a comment on that?
