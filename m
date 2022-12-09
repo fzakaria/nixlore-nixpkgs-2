@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_make-symlinks-relative:_fix_no_such_file_or_dir?= =?utf-8?q?ectory_if_output_is_cr=E2=80=A6?=
-Date: Fri, 09 Dec 2022 17:27:42 +0000
-Message-ID: <204692.merged.1670606862@nixpkgs.nixlore.dev>
-In-Reply-To: <204692@nixpkgs.nixlore.dev>
-References: <204692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghostscript_headless: init
+Date: Fri, 09 Dec 2022 18:38:49 +0000
+Message-ID: <204977.merged.1670611129@nixpkgs.nixlore.dev>
+In-Reply-To: <204977@nixpkgs.nixlore.dev>
+References: <204977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204692
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204977
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 91d19a6e66b9f772c3eda65cdcb8641de2662cb1.
+Merged into staging as 7915b0fbe2b8a2abeab3ab665cae89bdbcba8dec.
