@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mecab-python3: 1.0.5 -> 1.0.6
-Date: Fri, 09 Dec 2022 12:54:04 +0000
-Message-ID: <205114.r1211625044@nixpkgs.nixlore.dev>
-In-Reply-To: <205114@nixpkgs.nixlore.dev>
-References: <205114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cbmc: 5.71.0 -> 5.74.0
+Date: Fri, 09 Dec 2022 12:55:39 +0000
+Message-ID: <205274.c1344276866@nixpkgs.nixlore.dev>
+In-Reply-To: <205274@nixpkgs.nixlore.dev>
+References: <205274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205114#pullrequestreview-1211625044
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205274#issuecomment-1344276866
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 205274` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- cbmc
