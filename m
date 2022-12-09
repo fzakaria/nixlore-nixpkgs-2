@@ -1,54 +1,39 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-wrapper: -march= is not allowed on powerpc
-Date: Fri, 09 Dec 2022 04:08:06 +0000
-Message-ID: <205242.patch.1cc4015a4c91@nixpkgs.nixlore.dev>
-In-Reply-To: <205242@nixpkgs.nixlore.dev>
-References: <205242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluidsynth: fix build on darwin
+Date: Fri, 09 Dec 2022 04:09:53 +0000
+Message-ID: <205243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205242/commits/1cc4015a4c9170949328b31523e19aa7f9c8cbc3
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205243
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gcc does not allow `-march=` on PowerPC:
+###### Description of changes
 
-  https://gcc.gnu.org/onlinedocs/gcc-12.2.0/gcc/RS_002f6000-and-PowerPC-Options.html#RS_002f6000-and-PowerPC-Options
+###### Things done
 
-Instead, `-mcpu=` should be used to set the minimum instruction set
-and `-mtune=` is used to optimize instruction scheduling for a
-specific processor.  Both flags take the same set of valid values,
-which includes `native`.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This commit causes `isGccArchSupported` to return `false` for PowerPC
-targets so we never pass an `-march=` flag, since that will always be
-rejected by gcc.
 ---
- pkgs/build-support/cc-wrapper/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index a59505d08258..7b0fbc4ec6db 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -73,6 +73,7 @@ let
- 
-   # older compilers (for example bootstrap's GCC 5) fail with -march=too-modern-cpu
-   isGccArchSupported = arch:
-+    if targetPlatform.isPower then false else # powerpc does not allow -march=
-     if isGNU then
-       { # Intel
-         skylake        = versionAtLeast ccVersion "6.0";
-@@ -441,8 +442,9 @@ stdenv.mkDerivation {
-       echo "-march=${targetPlatform.gcc.arch}" >> $out/nix-support/cc-cflags-before
-     ''
- 
--    # -mcpu is not very useful. You should use mtune and march
--    # instead. It’s provided here for backwards compatibility.
-+    # -mcpu is not very useful, except on PowerPC where it is used
-+    # instead of march. On all other platforms you should use mtune
-+    # and march instead.
-     # TODO: aarch64-darwin has mcpu incompatible with gcc
-     + optionalString ((targetPlatform ? gcc.cpu) && (isClang || !(stdenv.isDarwin && stdenv.isAarch64))) ''
-       echo "-mcpu=${targetPlatform.gcc.cpu}" >> $out/nix-support/cc-cflags-before
+GitHub: https://github.com/NixOS/nixpkgs/pull/205243
+base-commit: cfc6213879a1b7db413074ff2ac7bf76c297ca67
