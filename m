@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proj: 9.1.0 -> 9.1.1
-Date: Fri, 09 Dec 2022 09:01:33 +0000
-Message-ID: <204148.c1344030939@nixpkgs.nixlore.dev>
-In-Reply-To: <204148@nixpkgs.nixlore.dev>
-References: <204148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renderdoc: 1.22 -> 1.24
+Date: Fri, 09 Dec 2022 09:16:24 +0000
+Message-ID: <204552.merged.1670577384@nixpkgs.nixlore.dev>
+In-Reply-To: <204552@nixpkgs.nixlore.dev>
+References: <204552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204148#issuecomment-1344030939
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204552
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @dotlambda
+Merged into master as 6fe18fefdf2a426d5722ffc4b52be81bf27284a6.
