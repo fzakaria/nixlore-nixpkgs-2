@@ -1,30 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Marc12O" <Marc12O@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Fri, 09 Dec 2022 10:33:14 +0000
-Message-ID: <205190.rc1044311967@nixpkgs.nixlore.dev>
-In-Reply-To: <205190.r1211379176@nixpkgs.nixlore.dev>
-References: <205190@nixpkgs.nixlore.dev> <205190.r1211379176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridtracker: init at 1.22.1226
+Date: Fri, 09 Dec 2022 10:33:45 +0000
+Message-ID: <205172.c1344132935@nixpkgs.nixlore.dev>
+In-Reply-To: <205172@nixpkgs.nixlore.dev>
+References: <205172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1044311967
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205172#issuecomment-1344132935
+X-GitHub-Login: Marc12O
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path-design.md b/lib/path-design.md
-> @@ -0,0 +1,177 @@
-> [...]
-> +Since the path value type implicitly imports paths from the "eval-time system" into the store,
-> +this library explicitly doesn't support build-time or run-time paths, including paths to derivations.
-> +
-> +Overall, this library works with two basic forms of paths:
-> +- Absolute paths are represented with the Nix path value type. Nix automatically normalises these paths.
-> +- Relative paths are represented with the string value type. This library normalises these paths as safely as possible.
-> +
-> +Notably absolute paths in a string value type are not supported, the use of the string value type for relative paths is only because the path value type doesn't support relative paths.
+Thank you!
 
-```suggestion
-Notably absolute paths in a string value type are not supported.
-The use of the string value type for relative paths is only because the path value type doesn't support relative paths.
-```
+I will try, if I am able to
+
+Marc
