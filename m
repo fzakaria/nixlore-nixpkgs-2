@@ -1,55 +1,38 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python311Packages.cchardet: fix for python 3.11
-Date: Fri, 09 Dec 2022 09:45:28 +0000
-Message-ID: <205270.patch.cd726c9a915c@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] Revert "Revert "python310Packages.h11: 0.13.0 -> 0.14.0""
+Date: Fri, 09 Dec 2022 09:45:29 +0000
+Message-ID: <205270.patch.8cef4f301163@nixpkgs.nixlore.dev>
 In-Reply-To: <205270@nixpkgs.nixlore.dev>
 References: <205270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/cd726c9a915c16b2d616a60f79eb77d126aa0ada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270/commits/8cef4f301163223f0712546c137ed1dccfc8d498
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The .cpp file released with this package to PyPI was built using an
-older version of Cython that is incompatible with Python 3.11. This
-package is not actively maintained, so it's unclear when the fix for
-this will be merged and released.
-
-In the meantime, we can include a newer version of Cython locally,
-which will be used instead to regenerate the .cpp file.
+This reverts commit acad0b3a098c9a3a5c6785356b034a496094373f.
 ---
- pkgs/development/python-modules/cchardet/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/h11/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cchardet/default.nix b/pkgs/development/python-modules/cchardet/default.nix
-index 587d0d1f6c12..1ec1ee57c1a7 100644
---- a/pkgs/development/python-modules/cchardet/default.nix
-+++ b/pkgs/development/python-modules/cchardet/default.nix
-@@ -2,19 +2,24 @@
- , stdenv
- , buildPythonPackage
- , fetchPypi
--, python
-+, cython
- , nose
- }:
+diff --git a/pkgs/development/python-modules/h11/default.nix b/pkgs/development/python-modules/h11/default.nix
+index 98dd8eef6cbd..5e58310106ac 100644
+--- a/pkgs/development/python-modules/h11/default.nix
++++ b/pkgs/development/python-modules/h11/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "cchardet";
-   version = "2.1.7";
-+  format = "setuptools";
+   pname = "h11";
+-  version = "0.13.0";
++  version = "0.14.0";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
-     sha256 = "c428b6336545053c2589f6caf24ea32276c6664cb86db817e03a94c60afa0eaf";
+-    sha256 = "sha256-cIE8ETUIeiSKTTjMDhoBgf+rIYgUGpPq9WeUDDlX/wY=";
++    sha256 = "sha256-jxn7vpnnJCD/NcALJ6NMuZN+kCqLgQ4siDAMbwo7aZ0=";
    };
  
-+  nativeBuildInputs = [
-+    cython # pending https://github.com/PyYoshi/cChardet/pull/78 being released to PyPI
-+  ];
-+
-   pythonImportsCheck = [
-     "cchardet"
-   ];
+   checkInputs = [ pytestCheckHook ];
