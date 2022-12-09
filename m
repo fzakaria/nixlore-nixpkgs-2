@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudioServerWrapper: inherit meta from rstudio
-Date: Fri, 09 Dec 2022 11:08:55 +0000
-Message-ID: <205122.c1344169698@nixpkgs.nixlore.dev>
-In-Reply-To: <205122@nixpkgs.nixlore.dev>
-References: <205122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
+Date: Fri, 09 Dec 2022 11:09:29 +0000
+Message-ID: <205190.rc1044343749@nixpkgs.nixlore.dev>
+In-Reply-To: <205190.r1211379176@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev> <205190.r1211379176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205122#issuecomment-1344169698
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1044343749
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/lib/path-design.md b/lib/path-design.md
+> @@ -0,0 +1,177 @@
+> [...]
+> +Arguments
+> +
+> +- :heavy_plus_sign: It requires resolving symlinks to have proper behavior, since e.g. `foo/..` would not be the same as `.` if `foo` is a symlink.
+> +  - :heavy_plus_sign: We can't resolve symlinks without filesystem access
+> +  - :heavy_plus_sign: Nix also doesn't support reading symlinks at eval-time
+> +  - :heavy_minus_sign: What is "proper behavior"? Why can't we just not handle these cases?
+> +    - :heavy_plus_sign: E.g. `equals "foo" "foo/bar/.."` should those paths be equal?
+> +      - :heavy_minus_sign: That can just return `false`, the paths are different, we don't need to check whether the paths point to the same thing
 
-https://discourse.nixos.org/t/adding-rstudio-server-r/8644/8
+The preceding are not arguments, but questions.
+
+```suggestion
+  - :heavy_minus_sign: We can just say `equals "foo" "foo/bar/.. == false`. The paths are different, we don't need to check whether the paths point to the same thing.
+```
