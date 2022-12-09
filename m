@@ -1,101 +1,80 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] python2Packages.protobuf: remove
-Date: Fri, 09 Dec 2022 16:39:30 +0000
-Message-ID: <205329.patch.3817fec3e210@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] python2Packages.google-apputils: remove
+Date: Fri, 09 Dec 2022 16:39:31 +0000
+Message-ID: <205329.patch.c2b5367847e7@nixpkgs.nixlore.dev>
 In-Reply-To: <205329@nixpkgs.nixlore.dev>
 References: <205329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205329/commits/3817fec3e2105a6820e8efd3847c8aa8e870e606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205329/commits/c2b5367847e7680e7312adc9a4b427fb67e1a9d9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/protobuf/default.nix      | 59 -------------------
- pkgs/top-level/python2-packages.nix           |  5 --
- 2 files changed, 64 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/protobuf/default.nix
+ .../google-apputils/default.nix               | 41 -------------------
+ pkgs/top-level/python2-packages.nix           |  2 -
+ 2 files changed, 43 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/google-apputils/default.nix
 
-diff --git a/pkgs/development/python2-modules/protobuf/default.nix b/pkgs/development/python2-modules/protobuf/default.nix
+diff --git a/pkgs/development/python2-modules/google-apputils/default.nix b/pkgs/development/python2-modules/google-apputils/default.nix
 deleted file mode 100644
-index 30e9fbf9ea75..000000000000
---- a/pkgs/development/python2-modules/protobuf/default.nix
+index 225adf348d1a..000000000000
+--- a/pkgs/development/python2-modules/google-apputils/default.nix
 +++ /dev/null
-@@ -1,59 +0,0 @@
--{ buildPackages
--, lib
--, fetchpatch
--, python
+@@ -1,41 +0,0 @@
+-{ lib
 -, buildPythonPackage
--, isPy37
--, protobuf
--, google-apputils ? null
--, six
--, pyext
--, isPy27
--, disabled
--, doCheck ? true
+-, fetchPypi
+-, isPy3k
+-, pytz
+-, gflags
+-, python-dateutil
+-, mox
+-, python
 -}:
 -
--buildPythonPackage {
--  inherit (protobuf) pname src version;
--  inherit disabled;
--  doCheck = doCheck && !isPy27; # setuptools>=41.4 no longer collects correctly on python2
+-buildPythonPackage rec {
+-  pname = "google-apputils";
+-  version = "0.4.2";
+-  disabled = isPy3k;
 -
--  propagatedBuildInputs = [ six ] ++ lib.optionals isPy27 [ google-apputils ];
--  propagatedNativeBuildInputs = [ buildPackages.protobuf ]; # For protoc.
--  nativeBuildInputs = [ pyext ] ++ lib.optionals isPy27 [ google-apputils ];
--  buildInputs = [ protobuf ];
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0afw0gxmh0yw5g7xsmw49gs8bbp0zyhbh6fr1b0h48f3a439v5a7";
+-  };
 -
--  patches = lib.optional (isPy37 && (lib.versionOlder protobuf.version "3.6.1.2"))
--    # Python 3.7 compatibility (not needed for protobuf >= 3.6.1.2)
--    (fetchpatch {
--      url = "https://github.com/protocolbuffers/protobuf/commit/0a59054c30e4f0ba10f10acfc1d7f3814c63e1a7.patch";
--      sha256 = "09hw22y3423v8bbmc9xm07znwdxfbya6rp78d4zqw6fisdvjkqf1";
--      stripLen = 1;
--    })
--  ;
--
--  prePatch = ''
--    while [ ! -d python ]; do
--      cd *
--    done
--    cd python
+-  preConfigure = ''
+-    sed -i '/ez_setup/d' setup.py
 -  '';
 -
--  setupPyGlobalFlags = lib.optional (lib.versionAtLeast protobuf.version "2.6.0")
--    "--cpp_implementation";
+-  propagatedBuildInputs = [ pytz gflags python-dateutil mox ];
 -
--  pythonImportsCheck = [
--    "google.protobuf"
--  ] ++ lib.optionals (lib.versionAtLeast protobuf.version "2.6.0") [
--    "google.protobuf.internal._api_implementation" # Verify that --cpp_implementation worked
--  ];
+-  checkPhase = ''
+-    ${python.executable} setup.py google_test
+-  '';
+-
+-  # ERROR:root:Trying to access flag test_tmpdir before flags were parsed.
+-  doCheck = false;
 -
 -  meta = with lib; {
--    description = "Protocol Buffers are Google's data interchange format";
--    homepage = "https://developers.google.com/protocol-buffers/";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ knedlsepp ];
+-    description = "Google Application Utilities for Python";
+-    homepage = "https://github.com/google/google-apputils";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ SuperSandro2000 ];
 -  };
--
--  passthru.protobuf = protobuf;
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index cbbcb053a53a..e28bec804024 100644
+index e28bec804024..e7985b13a2eb 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -47,11 +47,6 @@ with self; with super; {
+@@ -23,8 +23,6 @@ with self; with super; {
  
-   pluggy = callPackage ../development/python2-modules/pluggy { };
+   futures = callPackage ../development/python2-modules/futures { };
  
--  protobuf = callPackage ../development/python2-modules/protobuf {
--    disabled = isPyPy;
--    protobuf = pkgs.protobuf3_17; # last version compatible with Python 2
--  };
+-  google-apputils = callPackage ../development/python2-modules/google-apputils { };
 -
-   pycairo = callPackage ../development/python2-modules/pycairo {
-     inherit (pkgs.buildPackages) meson;
-   };
+   gtkme = callPackage ../development/python2-modules/gtkme { };
+ 
+   hypothesis = callPackage ../development/python2-modules/hypothesis { };
