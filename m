@@ -1,96 +1,99 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] python2Packages.pysqlite: remove
-Date: Fri, 09 Dec 2022 16:39:34 +0000
-Message-ID: <205329.patch.563a4cd15d5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] python2Packages.scandir: remove
+Date: Fri, 09 Dec 2022 16:39:35 +0000
+Message-ID: <205329.patch.7d4a0668d26c@nixpkgs.nixlore.dev>
 In-Reply-To: <205329@nixpkgs.nixlore.dev>
 References: <205329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205329/commits/563a4cd15d5d7c8f7a6c748c05fc2ec98ffc6455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205329/commits/7d4a0668d26c39bfcd1b40b21b7d169cedbfe9aa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/pysqlite/default.nix      | 57 -------------------
- pkgs/top-level/python2-packages.nix           |  2 -
- 2 files changed, 59 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/pysqlite/default.nix
+ .../scandir/add-aarch64-darwin-dirent.patch   | 28 -------------------
+ .../python2-modules/scandir/default.nix       | 24 ----------------
+ pkgs/top-level/python2-packages.nix           |  2 --
+ 3 files changed, 54 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
+ delete mode 100644 pkgs/development/python2-modules/scandir/default.nix
 
-diff --git a/pkgs/development/python2-modules/pysqlite/default.nix b/pkgs/development/python2-modules/pysqlite/default.nix
+diff --git a/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch b/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
 deleted file mode 100644
-index 09cc312223ad..000000000000
---- a/pkgs/development/python2-modules/pysqlite/default.nix
+index 1b35a0b950ce..000000000000
+--- a/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
 +++ /dev/null
-@@ -1,57 +0,0 @@
--{ lib, stdenv
--, buildPythonPackage
--, fetchPypi
--, isPy3k
--, pkgs
--}:
+@@ -1,28 +0,0 @@
+-diff --git a/scandir.py b/scandir.py
+-index 3f602fb..40af3e5 100644
+---- a/scandir.py
+-+++ b/scandir.py
+-@@ -23,6 +23,7 @@ from os import listdir, lstat, stat, strerror
+- from os.path import join, islink
+- from stat import S_IFDIR, S_IFLNK, S_IFREG
+- import collections
+-+import platform
+- import sys
+- 
+- try:
+-@@ -432,6 +433,15 @@ elif sys.platform.startswith(('linux', 'darwin', 'sunos5')) or 'bsd' in sys.plat
+-                     ('__d_padding', ctypes.c_uint8 * 4),
+-                     ('d_name', ctypes.c_char * 256),
+-                 )
+-+            elif 'darwin' in sys.platform and 'arm64' in platform.machine():
+-+                _fields_ = (
+-+                    ('d_ino', ctypes.c_uint64),
+-+                    ('d_off', ctypes.c_uint64),
+-+                    ('d_reclen', ctypes.c_uint16),
+-+                    ('d_namlen', ctypes.c_uint16),
+-+                    ('d_type', ctypes.c_uint8),
+-+                    ('d_name', ctypes.c_char * 1024),
+-+                )
+-             else:
+-                 _fields_ = (
+-                     ('d_ino', ctypes.c_uint32),  # must be uint32, not ulong
+diff --git a/pkgs/development/python2-modules/scandir/default.nix b/pkgs/development/python2-modules/scandir/default.nix
+deleted file mode 100644
+index e712cca8348d..000000000000
+--- a/pkgs/development/python2-modules/scandir/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ lib, python, buildPythonPackage, fetchPypi }:
 -
 -buildPythonPackage rec {
--  pname = "pysqlite";
--  version = "2.8.3";
+-  pname = "scandir";
+-  version = "1.10.0";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "17d3335863e8cf8392eea71add33dab3f96d060666fe68ab7382469d307f4490";
+-    sha256 = "1bkqwmf056pkchf05ywbnf659wqlp6lljcdb0y88wr9f0vv32ijd";
 -  };
 -
--  # Need to use the builtin sqlite3 on Python 3
--  disabled = isPy3k;
+-  patches = [
+-    ./add-aarch64-darwin-dirent.patch
+-  ];
 -
--  # Since the `.egg' file is zipped, the `NEEDED' of the `.so' files
--  # it contains is not taken into account.  Thus, we must explicitly make
--  # it a propagated input.
--  propagatedBuildInputs = [ pkgs.sqlite ];
--
--  patchPhase = ''
--    substituteInPlace "setup.cfg"                                     \
--            --replace "/usr/local/include" "${pkgs.sqlite.dev}/include"   \
--            --replace "/usr/local/lib" "${pkgs.sqlite.out}/lib"
--    ${lib.optionalString (!stdenv.isDarwin) ''export LDSHARED="$CC -pthread -shared"''}
--  '';
+-  checkPhase = "${python.interpreter} test/run_tests.py";
 -
 -  meta = with lib; {
--    homepage = "https://pysqlite.org/";
--    description = "Python bindings for the SQLite embedded relational database engine";
--    longDescription = ''
--      pysqlite is a DB-API 2.0-compliant database interface for SQLite.
--
--      SQLite is a relational database management system contained in
--      a relatively small C library.  It is a public domain project
--      created by D. Richard Hipp.  Unlike the usual client-server
--      paradigm, the SQLite engine is not a standalone process with
--      which the program communicates, but is linked in and thus
--      becomes an integral part of the program.  The library
--      implements most of SQL-92 standard, including transactions,
--      triggers and most of complex queries.
--
--      pysqlite makes this powerful embedded SQL engine available to
--      Python programmers.  It stays compatible with the Python
--      database API specification 2.0 as much as possible, but also
--      exposes most of SQLite's native API, so that it is for example
--      possible to create user-defined SQL functions and aggregates
--      in Python.
--    '';
--    license = licenses.bsd3;
+-    description = "A better directory iterator and faster os.walk()";
+-    homepage = "https://github.com/benhoyt/scandir";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ abbradar ];
 -  };
--
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index e52d64abd1b5..9f62f03645c7 100644
+index 9f62f03645c7..8e22a787dada 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -55,8 +55,6 @@ with self; with super; {
+@@ -73,8 +73,6 @@ with self; with super; {
  
-   pyparsing = callPackage ../development/python2-modules/pyparsing { };
+   rpm = disabled super.rpm;
  
--  pysqlite = callPackage ../development/python2-modules/pysqlite { };
+-  scandir = callPackage ../development/python2-modules/scandir { };
 -
-   pytest = pytest_4;
+   sequoia = disabled super.sequoia;
  
-   pytest_4 = callPackage
+   setuptools = callPackage ../development/python2-modules/setuptools { };
