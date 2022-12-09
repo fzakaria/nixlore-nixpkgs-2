@@ -1,19 +1,20 @@
-From: "pbar1" <pbar1@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sapling: a few tweaks
+Subject: [PATCH 0/1] [Backport release-22.11] nextcloud-client: 3.6.2 -> 3.6.4
 Date: Fri, 09 Dec 2022 23:00:33 +0000
-Message-ID: <205320.r1212339247@nixpkgs.nixlore.dev>
-In-Reply-To: <205320@nixpkgs.nixlore.dev>
-References: <205320@nixpkgs.nixlore.dev>
+Message-ID: <205383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205320#pullrequestreview-1212339247
-X-GitHub-Login: pbar1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205383
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #205353.
 
-Looks good to me - this should be easier for users expecting `sl isl` to work out of the box. Any idea why the `aarch64-darwin` ofborg would be queued for so long though? It's been hours
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: pbar1 <pbar1@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205383
+base-commit: e8ec26f41fd94805d8fbf2552d8e7a449612c08e
