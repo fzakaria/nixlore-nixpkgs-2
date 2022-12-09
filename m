@@ -1,28 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudaPackages: add cudaFlags
-Date: Fri, 09 Dec 2022 20:17:20 +0000
-Message-ID: <205351.rc1044813928@nixpkgs.nixlore.dev>
-In-Reply-To: <205351.patch.0967da575d55@nixpkgs.nixlore.dev>
-References: <205351@nixpkgs.nixlore.dev> <205351.patch.0967da575d55@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] ocamlPackages.carton,ocamlPackages.carton-git,ocamlPackages.carton-lwt: 0.4.4 -> 0.6.0
+Date: Fri, 09 Dec 2022 20:17:30 +0000
+Message-ID: <205368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205351#discussion_r1044813928
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205368
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
-> @@ -2,11 +2,10 @@
->  , opencv3, gtest, blas, gomp, llvmPackages, perl
->  , cudaSupport ? config.cudaSupport or false, cudaPackages ? {}, nvidia_x11
->  , cudnnSupport ? cudaSupport
-> -, cudaCapabilities ? [ "3.7" "5.0" "6.0" "7.0" "7.5" "8.0" "8.6" ]
+Bot-based backport to `release-22.11`, triggered by a label in #202099.
 
-This change removes user's ability to customize `cudaCapabilities` on a per-package basis. Standardizing `cudaCapabilities` across nixpkgs is a big step forward, but it cannot come at the cost of losing per-package customization.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-What about something like
-```nix
-, cudaCapabilities ? cudaFlags.cudaCapabilities
-```
-instead?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205368
+base-commit: 4e964a5ba80d4793ffe29f199a2c19774ea10238
