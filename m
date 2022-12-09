@@ -1,91 +1,85 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] python2Packages.s3transfer: remove
-Date: Fri, 09 Dec 2022 16:39:27 +0000
-Message-ID: <205329.patch.7cb6c63e86b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] python2Packages.botocore: remove
+Date: Fri, 09 Dec 2022 16:39:28 +0000
+Message-ID: <205329.patch.cb695919b20e@nixpkgs.nixlore.dev>
 In-Reply-To: <205329@nixpkgs.nixlore.dev>
 References: <205329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205329/commits/7cb6c63e86b73c325c85922ec6860e00944535a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205329/commits/cb695919b20e6af3c77e624cab994a76cadb69cb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python2-modules/s3transfer/default.nix    | 52 -------------------
+ .../python2-modules/botocore/default.nix      | 46 -------------------
  pkgs/top-level/python2-packages.nix           |  2 -
- 2 files changed, 54 deletions(-)
- delete mode 100644 pkgs/development/python2-modules/s3transfer/default.nix
+ 2 files changed, 48 deletions(-)
+ delete mode 100644 pkgs/development/python2-modules/botocore/default.nix
 
-diff --git a/pkgs/development/python2-modules/s3transfer/default.nix b/pkgs/development/python2-modules/s3transfer/default.nix
+diff --git a/pkgs/development/python2-modules/botocore/default.nix b/pkgs/development/python2-modules/botocore/default.nix
 deleted file mode 100644
-index 8cfd324f00a5..000000000000
---- a/pkgs/development/python2-modules/s3transfer/default.nix
+index f23a10579c6e..000000000000
+--- a/pkgs/development/python2-modules/botocore/default.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
+@@ -1,46 +0,0 @@
 -{ lib
--, fetchPypi
--, pythonOlder
 -, buildPythonPackage
+-, fetchPypi
+-, python-dateutil
+-, jmespath
 -, docutils
+-, simplejson
 -, mock
 -, nose
--, coverage
--, wheel
--, unittest2
--, botocore
--, futures ? null
+-, urllib3
 -}:
 -
 -buildPythonPackage rec {
--  pname = "s3transfer";
--  version = "0.4.2";
+-  pname = "botocore";
+-  version = "1.20.97"; # N.B: if you change this, change boto3 and awscli to a matching version
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "sha256-ywIvSxZVHt67sxo3fT8JYA262nNj2MXbeXbn9Hcy4bI=";
+-    sha256 = "f7e119cf3e0f4a36100f0e983583afa91a84fb27c479a1716820aee4f2e190ab";
 -  };
 -
--  propagatedBuildInputs =
--    [
--      botocore
--    ] ++ lib.optional (pythonOlder "3") futures;
--
--  buildInputs = [
+-  propagatedBuildInputs = [
+-    python-dateutil
+-    jmespath
 -    docutils
--    mock
--    nose
--    coverage
--    wheel
--    unittest2
+-    simplejson
+-    urllib3
 -  ];
 -
+-  checkInputs = [ mock nose ];
+-
 -  checkPhase = ''
--    pushd s3transfer/tests
--    nosetests -v unit/ functional/
--    popd
+-    nosetests -v
 -  '';
 -
--  # version on pypi has no tests/ dir
+-  # Network access
 -  doCheck = false;
 -
+-  pythonImportsCheck = [ "botocore" ];
+-
 -  meta = with lib; {
--    homepage = "https://github.com/boto/s3transfer";
+-    homepage = "https://github.com/boto/botocore";
 -    license = licenses.asl20;
--    description = "A library for managing Amazon S3 transfers";
+-    description = "A low-level interface to a growing number of Amazon Web Services";
 -  };
 -}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 9d8714ac73c4..9c31ccf69173 100644
+index 9c31ccf69173..b4cc16c7b22f 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -88,8 +88,6 @@ with self; with super; {
+@@ -9,8 +9,6 @@ with self; with super; {
  
-   rpm = disabled super.rpm;
+   bootstrapped-pip = toPythonModule (callPackage ../development/python2-modules/bootstrapped-pip { });
  
--  s3transfer = callPackage ../development/python2-modules/s3transfer { };
+-  botocore = callPackage ../development/python2-modules/botocore {};
 -
-   scandir = callPackage ../development/python2-modules/scandir { };
+   certifi = callPackage ../development/python2-modules/certifi { };
  
-   sequoia = disabled super.sequoia;
+   configparser = callPackage ../development/python2-modules/configparser { };
