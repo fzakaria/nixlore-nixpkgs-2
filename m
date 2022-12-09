@@ -1,19 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud24: 24.0.7 -> 24.0.8, nextcloud25: 25.0.1 -> 25.0.2
-Date: Fri, 09 Dec 2022 19:14:45 +0000
-Message-ID: <205288.r1212121199@nixpkgs.nixlore.dev>
-In-Reply-To: <205288@nixpkgs.nixlore.dev>
-References: <205288@nixpkgs.nixlore.dev>
+Subject: Re: Freecad: cannot be called without required argument "gitpython"
+Date: Fri, 09 Dec 2022 19:15:31 +0000
+Message-ID: <205301.c1344672527@nixpkgs.nixlore.dev>
+In-Reply-To: <205301@nixpkgs.nixlore.dev>
+References: <205301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205288#pullrequestreview-1212121199
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205301#issuecomment-1344672527
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This should already be fixed by #205058, which hit nixos-unstable ~6 hours ago (so not long after you opened the issue)
 
-Tested and working
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Can you try pulling/updating nixos-unstable again?
