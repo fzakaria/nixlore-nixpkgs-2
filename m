@@ -1,40 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aocd: 1.3.1 -> 1.3.2
-Date: Fri, 09 Dec 2022 15:04:18 +0000
-Message-ID: <205317.patch.ab13430368fb@nixpkgs.nixlore.dev>
-In-Reply-To: <205317@nixpkgs.nixlore.dev>
-References: <205317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: fix build
+Date: Fri, 09 Dec 2022 15:08:36 +0000
+Message-ID: <205193.c1344421032@nixpkgs.nixlore.dev>
+In-Reply-To: <205193@nixpkgs.nixlore.dev>
+References: <205193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205317/commits/ab13430368fbca3ebb72f1a31f88a6b880cf15dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205193#issuecomment-1344421032
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aocd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aocd/default.nix b/pkgs/development/python-modules/aocd/default.nix
-index eb33639b8b8f..00c8450ba0bb 100644
---- a/pkgs/development/python-modules/aocd/default.nix
-+++ b/pkgs/development/python-modules/aocd/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "aocd";
--  version = "1.3.1";
-+  version = "1.3.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "wimglenn";
-     repo = "advent-of-code-data";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xns//QAAYw9+Md0THUxFUxnqCDoS1qGslX6CFbIALng=";
-+    hash = "sha256-yY8ItXZZp0yVs4viJzduMPq8Q8NKd34uvlGaVUE2GjQ=";
-   };
- 
-   propagatedBuildInputs = [
+I patched the AppImage wrapping to run the app under strace, and it _does_ seem to actually hunt for libudev/libsystemd. I'm not sure what _for_, given that it works entirely fine without it, but it seems prudent to at least have it written down.
+I do seem to be at least somewhat mistaken about how isolated AppImages are from the ambient environment, given that there is no glibc or dynamic linker present in the image. It might be worth going for the compromise of leaving an unpatched libsystemd in, in case some untested functionality in the app does rely on it, like firmware upgrades or initial device setup/discovery.
