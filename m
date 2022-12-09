@@ -1,57 +1,159 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "LoveIsGrief" <loveisgrief@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/manpages: Explain nixos-rebuild -I option and how to build manpages
-Date: Fri, 09 Dec 2022 14:21:02 +0000
-Message-ID: <205311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/manpages: Explain -I option and how to build manpages
+Date: Fri, 09 Dec 2022 14:21:03 +0000
+Message-ID: <205311.patch.83b917a960d1@nixpkgs.nixlore.dev>
+In-Reply-To: <205311@nixpkgs.nixlore.dev>
+References: <205311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311/commits/83b917a960d1d637f0ad36ab709adba4dd69f8f8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 When running nixos-rebuild -I, the man page just said "-I path" which could be interpreted as
- "just a path to nixpkgs", which in fact it actually has the same meaning as [NIX_PATH](https://nixos.org/manual/nix/stable/command-ref/env-common.html).
+ "just a path to nixpkgs", which in fact it actually has the same meaning as NIX_PATH.
 
 This is now made clear in the manual, so that when grepping "-I" and "NIX_PATH" one quickly finds
  the format of the option.
 
 I don't know how to link to the "nix manual" as stated in the docbook, so I left that as it is.
 
-Additionally, it wasn't clear to me how to actually build the man pages and view the changes I made. That's now in the contributing-to-this-manual.chapter.md.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
---------
-
-# Result
-
-![image](https://user-images.githubusercontent.com/2829538/206722127-617b6867-f3b3-4ca2-a110-bcca7ac6fdc8.png)
-
-![image](https://user-images.githubusercontent.com/2829538/206722571-8dbdaf42-60ea-4dc8-9a4a-8603c453048d.png)
-
+Additionally, it wasn't clear to me how to actually build the man pages and view the changes I made.
+That's now in the contributing-to-this-manual.chapter.md.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205311
-base-commit: 64e0bf055f9d25928c31fb12924e59ff8ce71e60
+ .../contributing-to-this-manual.chapter.md    | 24 +++++++++++++-
+ .../contributing-to-this-manual.chapter.xml   | 32 ++++++++++++++++++-
+ nixos/doc/manual/man-nixos-rebuild.xml        | 18 +++++++++--
+ 3 files changed, 70 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
+index 26813d1042d6..557599809222 100644
+--- a/nixos/doc/manual/contributing-to-this-manual.chapter.md
++++ b/nixos/doc/manual/contributing-to-this-manual.chapter.md
+@@ -1,6 +1,6 @@
+ # Contributing to this manual {#chap-contributing}
+ 
+-The DocBook and CommonMark sources of NixOS' manual are in the [nixos/doc/manual](https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual) subdirectory of the [Nixpkgs](https://github.com/NixOS/nixpkgs) repository.
++The [DocBook] and CommonMark sources of the NixOS manual are in the [nixos/doc/manual](https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual) subdirectory of the [Nixpkgs](https://github.com/NixOS/nixpkgs) repository.
+ 
+ You can quickly check your edits with the following:
+ 
+@@ -11,3 +11,25 @@ $ nix-build nixos/release.nix -A manual.x86_64-linux
+ ```
+ 
+ If the build succeeds, the manual will be in `./result/share/doc/nixos/index.html`.
++
++**Contributing to the man pages**
++
++The man pages are written in [DocBook] which is XML.
++
++To see what your edits look like:
++
++```ShellSession
++$ cd /path/to/nixpkgs
++$ nix-build nixos/release.nix -A manpages.x86_64-linux
++```
++
++You can then read the man page you edited by running
++
++```ShellSession
++$ man --manpath=result/share/man nixos-rebuild # Replace nixos-rebuild with the command whose manual you edited
++```
++
++If you're on a different architecture that's supported by NixOS (check nixos/release.nix) then replace `x86_64-linux` with the architecture.
++`nix-build` will complain otherwise, but should also tell you which architecture you have + the supported ones.
++
++[DocBook]: https://en.wikipedia.org/wiki/DocBook
+diff --git a/nixos/doc/manual/from_md/contributing-to-this-manual.chapter.xml b/nixos/doc/manual/from_md/contributing-to-this-manual.chapter.xml
+index a9b0c6a5eefa..99dc5ce30b4b 100644
+--- a/nixos/doc/manual/from_md/contributing-to-this-manual.chapter.xml
++++ b/nixos/doc/manual/from_md/contributing-to-this-manual.chapter.xml
+@@ -1,7 +1,9 @@
+ <chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="chap-contributing">
+   <title>Contributing to this manual</title>
+   <para>
+-    The DocBook and CommonMark sources of NixOS’ manual are in the
++    The
++    <link xlink:href="https://en.wikipedia.org/wiki/DocBook">DocBook</link>
++    and CommonMark sources of the NixOS manual are in the
+     <link xlink:href="https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual">nixos/doc/manual</link>
+     subdirectory of the
+     <link xlink:href="https://github.com/NixOS/nixpkgs">Nixpkgs</link>
+@@ -19,4 +21,32 @@ $ nix-build nixos/release.nix -A manual.x86_64-linux
+     If the build succeeds, the manual will be in
+     <literal>./result/share/doc/nixos/index.html</literal>.
+   </para>
++  <para>
++    <emphasis role="strong">Contributing to the man pages</emphasis>
++  </para>
++  <para>
++    The man pages are written in
++    <link xlink:href="https://en.wikipedia.org/wiki/DocBook">DocBook</link>
++    which is XML.
++  </para>
++  <para>
++    To see what your edits look like:
++  </para>
++  <programlisting>
++$ cd /path/to/nixpkgs
++$ nix-build nixos/release.nix -A manpages.x86_64-linux
++</programlisting>
++  <para>
++    You can then read the man page you edited by running
++  </para>
++  <programlisting>
++$ man --manpath=result/share/man nixos-rebuild # Replace nixos-rebuild with the command whose manual you edited
++</programlisting>
++  <para>
++    If you’re on a different architecture that’s supported by NixOS
++    (check nixos/release.nix) then replace
++    <literal>x86_64-linux</literal> with the architecture.
++    <literal>nix-build</literal> will complain otherwise, but should
++    also tell you which architecture you have + the supported ones.
++  </para>
+ </chapter>
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index ea96f49fa977..cab871661a75 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -134,7 +134,7 @@
+    </arg>
+    <arg>
+     <option>-I</option>
+-    <replaceable>path</replaceable>
++    <replaceable>NIX_PATH</replaceable>
+    </arg>
+    <arg>
+     <group choice='req'>
+@@ -624,7 +624,7 @@
+ 
+   <para>
+    In addition, <command>nixos-rebuild</command> accepts various Nix-related
+-   flags, including <option>--max-jobs</option> / <option>-j</option>,
++   flags, including <option>--max-jobs</option> / <option>-j</option>, <option>-I</option>,
+    <option>--show-trace</option>, <option>--keep-failed</option>,
+    <option>--keep-going</option>, <option>--impure</option>, and <option>--verbose</option> /
+    <option>-v</option>. See the Nix manual for details.
+@@ -647,6 +647,20 @@
+     </listitem>
+    </varlistentry>
+ 
++   <varlistentry>
++    <term>
++     <envar>NIX_PATH</envar>
++    </term>
++    <listitem>
++     <para>
++      A colon-separated list of directories used to look up Nix expressions enclosed in angle brackets (e.g &lt;nixpkgs&gt;). Example
++      <screen>
++          nixpkgs=./my-nixpkgs
++      </screen>
++     </para>
++    </listitem>
++   </varlistentry>
++
+    <varlistentry>
+     <term>
+      <envar>NIX_SSHOPTS</envar>
