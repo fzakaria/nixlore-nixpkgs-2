@@ -1,17 +1,28 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2022.11.03-00.14.57 -> 2022.12.09-15.51.10
-Date: Fri, 09 Dec 2022 20:11:24 +0000
-Message-ID: <205360.r1212209667@nixpkgs.nixlore.dev>
-In-Reply-To: <205360@nixpkgs.nixlore.dev>
-References: <205360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cudaPackages: add cudaFlags
+Date: Fri, 09 Dec 2022 20:17:20 +0000
+Message-ID: <205351.rc1044813928@nixpkgs.nixlore.dev>
+In-Reply-To: <205351.patch.0967da575d55@nixpkgs.nixlore.dev>
+References: <205351@nixpkgs.nixlore.dev> <205351.patch.0967da575d55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205360#pullrequestreview-1212209667
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205351#discussion_r1044813928
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
+> @@ -2,11 +2,10 @@
+>  , opencv3, gtest, blas, gomp, llvmPackages, perl
+>  , cudaSupport ? config.cudaSupport or false, cudaPackages ? {}, nvidia_x11
+>  , cudnnSupport ? cudaSupport
+> -, cudaCapabilities ? [ "3.7" "5.0" "6.0" "7.0" "7.5" "8.0" "8.6" ]
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+This change removes user's ability to customize `cudaCapabilities` on a per-package basis. Standardizing `cudaCapabilities` across nixpkgs is a big step forward, but it cannot come at the cost of losing per-package customization.
+
+What about something like
+```nix
+, cudaCapabilities ? cudaFlags.cudaCapabilities
+```
+instead?
