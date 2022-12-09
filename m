@@ -1,27 +1,30 @@
-From: "jmillerpdt" <jmillerpdt@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudaPackages: add cudaFlags
-Date: Fri, 09 Dec 2022 23:04:41 +0000
-Message-ID: <205351.rc1044902198@nixpkgs.nixlore.dev>
-In-Reply-To: <205351.rc1044819584@nixpkgs.nixlore.dev>
-References: <205351@nixpkgs.nixlore.dev> <205351.rc1044819584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
+Date: Fri, 09 Dec 2022 23:13:08 +0000
+Message-ID: <205190.rc1044905230@nixpkgs.nixlore.dev>
+In-Reply-To: <205190.r1211379176@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev> <205190.r1211379176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205351#discussion_r1044902198
-X-GitHub-Login: jmillerpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1044905230
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/flags.nix b/pkgs/development/compilers/cudatoolkit/flags.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/lib/path.nix b/lib/path.nix
+> @@ -0,0 +1,174 @@
 > [...]
-> +      "7.5"
-> +      "8.0"
-> +      "8.6"
-> +    ];
+> +      else genList (index:
+> +        let
+> +          # To get to the element we need to add the number of parts we skip and
+> +          # multiply by two due to the interleaved layout of `parts`
+> +          value = elemAt parts ((skipStart + index) * 2);
+> +        in
 > +
-> +  };
-> +
-> +  cudaNames = {
+> +        # We don't support ".." components, see ./path-design.md
 
-Makes sense, I will update.
+In case you move the design document.
+```suggestion
+        # We don't support ".." components, see ./path.md
+```
