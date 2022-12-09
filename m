@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] rustPlatform.buildRustPackage: build auditable binaries
-Date: Fri, 09 Dec 2022 20:01:10 +0000
-Message-ID: <204686.rc1044803926@nixpkgs.nixlore.dev>
-In-Reply-To: <204686.patch.4ab0618bc585@nixpkgs.nixlore.dev>
-References: <204686@nixpkgs.nixlore.dev> <204686.patch.4ab0618bc585@nixpkgs.nixlore.dev>
+Date: Fri, 09 Dec 2022 20:51:51 +0000
+Message-ID: <204686.rc1044835203@nixpkgs.nixlore.dev>
+In-Reply-To: <204686.rc1044803926@nixpkgs.nixlore.dev>
+References: <204686@nixpkgs.nixlore.dev> <204686.rc1044803926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686#discussion_r1044803926
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204686#discussion_r1044835203
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -, cargo
 > +, cargo-auditable-cargo-wrapper
 
-Add a TODO here as well for when auditable is the default?
+Currently it only works for `buildRustPackage`, do you think it should just be a override in cargo then?
