@@ -1,81 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "covert8" <covert8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] treewide: remove references to pythonPackages.scandir
-Date: Fri, 09 Dec 2022 16:39:36 +0000
-Message-ID: <205329.patch.df79f4922ff0@nixpkgs.nixlore.dev>
-In-Reply-To: <205329@nixpkgs.nixlore.dev>
-References: <205329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Ceph: update modprobe path
+Date: Fri, 09 Dec 2022 16:39:48 +0000
+Message-ID: <205330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205329/commits/df79f4922ff0a6a8ae1b68d1a1b2d038bf44a961
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205330
+X-GitHub-Login: covert8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/bleachbit/default.nix         | 2 --
- pkgs/development/python-modules/fs/default.nix       | 2 --
- pkgs/development/python-modules/pathlib2/default.nix | 3 +--
- 3 files changed, 1 insertion(+), 6 deletions(-)
+when mounting a cephfs volume it produces the following error:
+```
+sh: line 1: modprobe: command not found
+failed to load ceph kernel module (127)
+```
+This commit fixes the modprobe pathing.
+Reference: https://discourse.nixos.org/t/while-mounting-ceph-filesystem-got-a-modprobe-not-found/23465/6
 
-diff --git a/pkgs/applications/misc/bleachbit/default.nix b/pkgs/applications/misc/bleachbit/default.nix
-index d40a57323a13..7a667b187566 100644
---- a/pkgs/applications/misc/bleachbit/default.nix
-+++ b/pkgs/applications/misc/bleachbit/default.nix
-@@ -7,7 +7,6 @@
- , glib
- , gtk3
- , libnotify
--, scandir ? null
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -37,7 +36,6 @@ python3Packages.buildPythonApplication rec {
-     chardet
-     pygobject3
-     requests
--    scandir
-   ];
- 
-   # Patch the many hardcoded uses of /usr/share/ and /usr/bin
-diff --git a/pkgs/development/python-modules/fs/default.nix b/pkgs/development/python-modules/fs/default.nix
-index 1d4326f74ee3..ca4fb75af304 100644
---- a/pkgs/development/python-modules/fs/default.nix
-+++ b/pkgs/development/python-modules/fs/default.nix
-@@ -5,7 +5,6 @@
- , setuptools
- , six
- , appdirs
--, scandir ? null
- , backports_os ? null
- , typing ? null
- , pytz
-@@ -36,7 +35,6 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ six appdirs pytz setuptools ]
-     ++ lib.optionals (!isPy3k) [ backports_os ]
-     ++ lib.optionals (!pythonAtLeast "3.6") [ typing ]
--    ++ lib.optionals (!pythonAtLeast "3.5") [ scandir ]
-     ++ lib.optionals (!pythonAtLeast "3.5") [ enum34 ];
- 
-   LC_ALL="en_US.utf-8";
-diff --git a/pkgs/development/python-modules/pathlib2/default.nix b/pkgs/development/python-modules/pathlib2/default.nix
-index f0f0163652ca..c382f74ae22b 100644
---- a/pkgs/development/python-modules/pathlib2/default.nix
-+++ b/pkgs/development/python-modules/pathlib2/default.nix
-@@ -3,7 +3,6 @@
- , fetchPypi
- , six
- , pythonOlder
--, scandir ? null
- , glibcLocales
- , mock
- , typing
-@@ -19,7 +18,7 @@ buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = [ six ]
--    ++ lib.optionals (pythonOlder "3.5") [ scandir typing ];
-+    ++ lib.optionals (pythonOlder "3.5") [ typing ];
-   checkInputs = [ glibcLocales ]
-     ++ lib.optional (pythonOlder "3.3") mock;
- 
+###### Description of changes
+
+Change static modprobe path to ${kmod}/bin/modprobe
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205330
+base-commit: 5d136d8612b215febe64e807736adbee304a027e
