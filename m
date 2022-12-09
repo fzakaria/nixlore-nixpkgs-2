@@ -1,29 +1,28 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Fri, 09 Dec 2022 09:55:20 +0000
-Message-ID: <205190.rc1044277139@nixpkgs.nixlore.dev>
-In-Reply-To: <205190.r1211379176@nixpkgs.nixlore.dev>
-References: <205190@nixpkgs.nixlore.dev> <205190.r1211379176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.wurlitzer: 3.0.2 -> 3.0.3
+Date: Fri, 09 Dec 2022 09:59:20 +0000
+Message-ID: <205104.c1344096743@nixpkgs.nixlore.dev>
+In-Reply-To: <205104@nixpkgs.nixlore.dev>
+References: <205104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1044277139
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205104#issuecomment-1344096743
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path-design.md b/lib/path-design.md
-> @@ -0,0 +1,177 @@
-> +# Path library design
-> +
-> +This document documents why the `lib.path` library is designed the way it is.
-> +
-> +The purpose of this library is to process paths. It does not read files from the filesystem.
+Result of `nixpkgs-review pr 205104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-The purpose of this library is to process [filesystem paths]. It does not read files from the filesystem.
+  10 packages built:
 
-[filesystem paths]: https://en.m.wikipedia.org/wiki/Path_(computing)
-```
-
-A new, infinitely deep bike shedding venue: https://github.com/NixOS/nix.dev/issues/411
+- python310Packages.energyflow
+- spyder (python310Packages.spyder)
+- python310Packages.spyder-kernels
+- python310Packages.wasserstein
+- python310Packages.wurlitzer
+- python39Packages.energyflow
+- python39Packages.spyder
+- python39Packages.spyder-kernels
+- python39Packages.wasserstein
+- python39Packages.wurlitzer
