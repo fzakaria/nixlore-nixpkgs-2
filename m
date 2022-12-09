@@ -1,58 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] amass: add changelog to meta
-Date: Fri, 09 Dec 2022 16:23:56 +0000
-Message-ID: <205322.patch.48d5c0921273@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] amass: 3.20.0 -> 3.21.1
+Date: Fri, 09 Dec 2022 16:23:57 +0000
+Message-ID: <205322.patch.25854073279c@nixpkgs.nixlore.dev>
 In-Reply-To: <205322@nixpkgs.nixlore.dev>
 References: <205322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205322/commits/48d5c0921273742675d3a50db706cdac3ba8266c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205322/commits/25854073279ca7b48065004ea86bd9d0e2030b1e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/OWASP/Amass/compare/v3.20.0...v3.21.1
+
+Changelog: https://github.com/OWASP/Amass/releases/tag/v3.21.1
 ---
- pkgs/tools/networking/amass/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/tools/networking/amass/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/networking/amass/default.nix b/pkgs/tools/networking/amass/default.nix
-index ee333d33130e..770bdbe14894 100644
+index 770bdbe14894..6c2e6acafe33 100644
 --- a/pkgs/tools/networking/amass/default.nix
 +++ b/pkgs/tools/networking/amass/default.nix
-@@ -1,6 +1,6 @@
--{ buildGoModule
-+{ lib
-+, buildGoModule
- , fetchFromGitHub
--, lib
- }:
+@@ -5,16 +5,16 @@
  
  buildGoModule rec {
-@@ -11,12 +11,15 @@ buildGoModule rec {
+   pname = "amass";
+-  version = "3.20.0";
++  version = "3.21.1";
+ 
+   src = fetchFromGitHub {
      owner = "OWASP";
      repo = "Amass";
      rev = "v${version}";
--    sha256 = "sha256-c6PAmCIxQEkLJi0PNS+8oO/q3lWS0ZSXMiOiExWRpgY=";
-+    hash = "sha256-c6PAmCIxQEkLJi0PNS+8oO/q3lWS0ZSXMiOiExWRpgY=";
+-    hash = "sha256-c6PAmCIxQEkLJi0PNS+8oO/q3lWS0ZSXMiOiExWRpgY=";
++    hash = "sha256-QHFMHAKAwPdVhCTLUFtRcX252kyHfLQNPOTJ1WwSLgU=";
    };
  
--  vendorSha256 = "sha256-hoX/i3RIMhs2ssm1qELHKceS3Vzo6cj/eMuAROyz/mQ=";
-+  vendorHash = "sha256-hoX/i3RIMhs2ssm1qELHKceS3Vzo6cj/eMuAROyz/mQ=";
+-  vendorHash = "sha256-hoX/i3RIMhs2ssm1qELHKceS3Vzo6cj/eMuAROyz/mQ=";
++  vendorHash = "sha256-ytTHJoWjCiIoUJtUYUguphWVXr6gp43pY/L2ik2Bb+A=";
  
--  outputs = [ "out" "wordlists" ];
-+  outputs = [
-+    "out"
-+    "wordlists"
-+  ];
- 
-   postInstall = ''
-     mkdir -p $wordlists
-@@ -41,6 +44,7 @@ buildGoModule rec {
-       that are found under the wordlists output.
-       '';
-     homepage = "https://owasp.org/www-project-amass/";
-+    changelog = "https://github.com/OWASP/Amass/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ kalbasit fab ];
-   };
+   outputs = [
+     "out"
