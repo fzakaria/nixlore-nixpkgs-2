@@ -1,41 +1,97 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant: 2022.12.0 -> 2022.12.1
-Date: Fri, 09 Dec 2022 14:23:12 +0000
-Message-ID: <205312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant: 2022.12.0 -> 2022.12.1
+Date: Fri, 09 Dec 2022 14:23:13 +0000
+Message-ID: <205312.patch.23e1b5571582@nixpkgs.nixlore.dev>
+In-Reply-To: <205312@nixpkgs.nixlore.dev>
+References: <205312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205312/commits/23e1b5571582028c9c7c7bee09f5f9db9cd8af94
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/home-assistant/core/releases/tag/2022.12.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205312
-base-commit: a71f67b5bdeae985e250c2a63513d426f2ef8f38
+ pkgs/servers/home-assistant/component-packages.nix | 6 ++++--
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ pkgs/servers/home-assistant/frontend.nix           | 4 ++--
+ 3 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 8f635e6d0666..3d8bc2ae49ca 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
+ 
+ {
+-  version = "2022.12.0";
++  version = "2022.12.1";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+@@ -2889,8 +2889,9 @@
+       pillow
+       pyserial
+       pyudev
++      ruuvitag-ble
+       sqlalchemy
+-    ]; # missing inputs: ruuvitag-ble
++    ];
+     "sabnzbd" = ps: with ps; [
+       pysabnzbd
+     ];
+@@ -4568,6 +4569,7 @@
+     "rss_feed_template"
+     "rtsp_to_webrtc"
+     "ruckus_unleashed"
++    "ruuvitag_ble"
+     "sabnzbd"
+     "safe_mode"
+     "samsungtv"
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 9ef566004144..efa2904ba90d 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -188,7 +188,7 @@ let
+   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
+ 
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2022.12.0";
++  hassVersion = "2022.12.1";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -206,7 +206,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    hash = "sha256-EucTvr/XISdRIpbNkLZjSAHubIbEE3VvMf2y5XE7/n8=";
++    hash = "sha256-WpgSWNV9/k1LDkzNftvS9Td73QaFoXhnj7Dk7pT+Zlg=";
+   };
+ 
+   # leave this in, so users don't have to constantly update their downstream patch handling
+diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
+index b8bdb7e84dae..65864c2a18de 100644
+--- a/pkgs/servers/home-assistant/frontend.nix
++++ b/pkgs/servers/home-assistant/frontend.nix
+@@ -4,7 +4,7 @@ buildPythonPackage rec {
+   # the frontend version corresponding to a specific home-assistant version can be found here
+   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
+   pname = "home-assistant-frontend";
+-  version = "20221207.0";
++  version = "20221208.0";
+   format = "wheel";
+ 
+   src = fetchPypi {
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+     pname = "home_assistant_frontend";
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-8sLk9cWbsEkPf3sL0UWhrlxLOUABXKqDrKZfE0HVDjw=";
++    hash = "sha256-llMKmEkPSrb9j7chAVXGvqpLfpmlFlwqiusOH1p+rAQ=";
+   };
+ 
+   # there is nothing to strip in this package
