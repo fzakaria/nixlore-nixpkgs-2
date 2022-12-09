@@ -1,15 +1,15 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/restic: small enhancements
-Date: Fri, 09 Dec 2022 15:08:57 +0000
-Message-ID: <204386.c1344421459@nixpkgs.nixlore.dev>
-In-Reply-To: <204386@nixpkgs.nixlore.dev>
-References: <204386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeronet-conservancy: 0.7.8 -> 0.7.8.1
+Date: Fri, 09 Dec 2022 16:27:14 +0000
+Message-ID: <204340.merged.1670603234@nixpkgs.nixlore.dev>
+In-Reply-To: <204340@nixpkgs.nixlore.dev>
+References: <204340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204386#issuecomment-1344421459
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204340
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@i077: I've made some more changes (different way to pass the exclude list, actually added a restore test) if you haven't noticed and thus would appreciate you looking at this again.
+Merged into master as bee3f8b208a44f6136e9f8e0067a7d34d87b8237.
