@@ -1,50 +1,45 @@
 From: "Candy Cloud" <candyc1oud@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] clash-geoip: 20220912 -> 20221112
-Date: Fri, 09 Dec 2022 13:15:16 +0000
-Message-ID: <205304.patch.f4ef149e9c52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] clash-geoip: add update script
+Date: Fri, 09 Dec 2022 13:15:17 +0000
+Message-ID: <205304.patch.b32d7053fa61@nixpkgs.nixlore.dev>
 In-Reply-To: <205304@nixpkgs.nixlore.dev>
 References: <205304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205304/commits/f4ef149e9c529e929c1b039dea0f26ab0c79a823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205304/commits/b32d7053fa6155897b4b6aa113c2f96f066114f2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/clash-geoip/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/data/misc/clash-geoip/default.nix | 2 ++
+ pkgs/data/misc/clash-geoip/update.sh   | 6 ++++++
+ 2 files changed, 8 insertions(+)
+ create mode 100755 pkgs/data/misc/clash-geoip/update.sh
 
 diff --git a/pkgs/data/misc/clash-geoip/default.nix b/pkgs/data/misc/clash-geoip/default.nix
-index 31d7384976d6..6ebded41f09f 100644
+index 6ebded41f09f..3c1fad47b06c 100644
 --- a/pkgs/data/misc/clash-geoip/default.nix
 +++ b/pkgs/data/misc/clash-geoip/default.nix
-@@ -1,20 +1,20 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenvNoCC, fetchurl }:
- 
--stdenv.mkDerivation rec {
-+stdenvNoCC.mkDerivation rec {
-   pname = "clash-geoip";
--  version = "20220912";
-+  version = "20221112";
- 
--  src = ./.;
--
--  data = fetchurl {
-+  src = fetchurl {
-     url = "https://github.com/Dreamacro/maxmind-geoip/releases/download/${version}/Country.mmdb";
-     sha256 = "sha256-YIQjuWbizheEE9kgL+hBS1GAGf2PbpaW5mu/lim9Q9A";
-   };
- 
-+  dontUnpack = true;
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/etc/clash
--    install -Dm 0644 $data -D $out/etc/clash/Country.mmdb
-+    install -Dm 0644 $src -D $out/etc/clash/Country.mmdb
+@@ -18,6 +18,8 @@ stdenvNoCC.mkDerivation rec {
      runHook postInstall
    '';
  
++  passthru.updateScript = ./update.sh;
++
+   meta = with lib; {
+     description = "A GeoLite2 data created by MaxMind";
+     homepage = "https://github.com/Dreamacro/maxmind-geoip";
+diff --git a/pkgs/data/misc/clash-geoip/update.sh b/pkgs/data/misc/clash-geoip/update.sh
+new file mode 100755
+index 000000000000..f4d5edcd5ca8
+--- /dev/null
++++ b/pkgs/data/misc/clash-geoip/update.sh
+@@ -0,0 +1,6 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i bash -p common-updater-scripts curl jq
++set -euo pipefail
++
++RELEASE=$(curl "https://api.github.com/repos/Dreamacro/maxmind-geoip/releases/latest")
++update-source-version clash-geoip "$(echo $RELEASE | jq -r .tag_name)"
