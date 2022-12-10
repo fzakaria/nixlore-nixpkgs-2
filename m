@@ -1,47 +1,37 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python310Packages.pycryptodome: 3.15.0 -> 3.16.0
-Date: Sat, 10 Dec 2022 09:52:27 +0000
-Message-ID: <205430.patch.7aa96eae81e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python310Packages.pycryptodome-test-vectors: 1.0.8 -> 1.0.10
+Date: Sat, 10 Dec 2022 09:52:28 +0000
+Message-ID: <205430.patch.c181a522727e@nixpkgs.nixlore.dev>
 In-Reply-To: <205430@nixpkgs.nixlore.dev>
 References: <205430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205430/commits/7aa96eae81e63aa2ddc2f0adb97775e89619ecdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205430/commits/c181a522727e44254c3831d05d77413b65040dd2
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycryptodome/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pycryptodome/vectors.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
-index 29ef48bde165..41d7dc1d1514 100644
---- a/pkgs/development/python-modules/pycryptodome/default.nix
-+++ b/pkgs/development/python-modules/pycryptodome/default.nix
-@@ -2,7 +2,6 @@
- , buildPythonPackage
- , callPackage
- , fetchFromGitHub
--, cffi
- , gmp
- }:
+diff --git a/pkgs/development/python-modules/pycryptodome/vectors.nix b/pkgs/development/python-modules/pycryptodome/vectors.nix
+index f6a2b715ad91..89df4507867e 100644
+--- a/pkgs/development/python-modules/pycryptodome/vectors.nix
++++ b/pkgs/development/python-modules/pycryptodome/vectors.nix
+@@ -5,12 +5,12 @@
  
-@@ -11,14 +10,14 @@ let
- in
  buildPythonPackage rec {
-   pname = "pycryptodome";
--  version = "3.15.0";
-+  version = "3.16.0";
+   pname = "pycryptodome-test-vectors";
+-  version = "1.0.8";
++  version = "1.0.10";
    format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "Legrandin";
-     repo = "pycryptodome";
-     rev = "v${version}";
--    hash = "sha256-SPRoAfwP1MFlVzZsVWmXDWUY5Yje7eg7d+9zJhZNXrw=";
-+    hash = "sha256-8EAgeAU3HQiPrMKOtoVQQLbgq47cbveU2eQYp15XS/U=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-3BTh7as4CikvVfUx2xBZlUOaq/dAQNNFHpuRxWg/5N0=";
++    hash = "sha256-oqgHWAw0Xrc22eAuY6+Q/H90tL9Acz6V0EJp060hH2Q=";
+     extension = "zip";
    };
  
-   postPatch = ''
