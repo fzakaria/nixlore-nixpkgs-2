@@ -1,21 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Sat, 10 Dec 2022 16:32:00 +0000
-Message-ID: <201859.c1345300812@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: fix cross compiling extensions
+Date: Sat, 10 Dec 2022 17:21:25 +0000
+Message-ID: <202041.merged.1670692885@nixpkgs.nixlore.dev>
+In-Reply-To: <202041@nixpkgs.nixlore.dev>
+References: <202041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1345300812
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202041
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
-     37 x86_64-darwin
-     80 x86_64-linux
-```
-
-Updated table on the merge request text
+Merged into staging as 34342e25cfaac781886279d39d29b01983b7924e.
