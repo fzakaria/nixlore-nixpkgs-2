@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Yadm build fails
-Date: Sat, 10 Dec 2022 20:31:24 +0000
-Message-ID: <205510.closed.1670704284@nixpkgs.nixlore.dev>
-In-Reply-To: <205510@nixpkgs.nixlore.dev>
-References: <205510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] page: 4.3.0 -> 4.4.0
+Date: Sat, 10 Dec 2022 20:33:18 +0000
+Message-ID: <205528.r1212615225@nixpkgs.nixlore.dev>
+In-Reply-To: <205528@nixpkgs.nixlore.dev>
+References: <205528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205510
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205528#pullrequestreview-1212615225
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
