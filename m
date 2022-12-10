@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/zfs: Ensure pool has datasets to decrypt
-Date: Sat, 10 Dec 2022 03:12:38 +0000
-Message-ID: <203171.r1212400201@nixpkgs.nixlore.dev>
-In-Reply-To: <203171@nixpkgs.nixlore.dev>
-References: <203171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump minver.nix to 2.8
+Date: Sat, 10 Dec 2022 07:47:07 +0000
+Message-ID: <203361.c1345175690@nixpkgs.nixlore.dev>
+In-Reply-To: <203361@nixpkgs.nixlore.dev>
+References: <203361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203171#pullrequestreview-1212400201
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203361#issuecomment-1345175690
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good overall, just a few comments. Sorry for taking so long to get to this, and let me know if any of them are overstepping.
+TODO make sure all of the builtins are in 2.8
