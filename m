@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clhep: 2.4.6.1 -> 2.4.6.2
-Date: Sat, 10 Dec 2022 13:36:45 +0000
-Message-ID: <205284.merged.1670679405@nixpkgs.nixlore.dev>
-In-Reply-To: <205284@nixpkgs.nixlore.dev>
-References: <205284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spdx-to-osv: init at 0.1.0
+Date: Sat, 10 Dec 2022 13:37:11 +0000
+Message-ID: <205447.c1345266843@nixpkgs.nixlore.dev>
+In-Reply-To: <205447@nixpkgs.nixlore.dev>
+References: <205447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205284
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205447#issuecomment-1345266843
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9db53a542b9d6c282056b48eb79392c346eb97f.
+Result of `nixpkgs-review pr 205447` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- spdx-to-osv
