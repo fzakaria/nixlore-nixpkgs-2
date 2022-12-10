@@ -1,34 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kubei: 1.0.12 -> 2.9.0, now kubeclarity
-Date: Sat, 10 Dec 2022 15:36:52 +0000
-Message-ID: <205490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meilisearch: 0.30.0 -> 0.30.2
+Date: Sat, 10 Dec 2022 15:36:58 +0000
+Message-ID: <205489.r1212579816@nixpkgs.nixlore.dev>
+In-Reply-To: <205489@nixpkgs.nixlore.dev>
+References: <205489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205490
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205489#pullrequestreview-1212579816
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Approved.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+Change looks good to me.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: kubei
-
-current version: 1.0.12
-desired version: 2.9.0
-
-###### Notify maintainers
-
-maintainers: @fabaff
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/205490
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
