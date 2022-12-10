@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: fix cross compiling extensions
-Date: Sat, 10 Dec 2022 17:21:37 +0000
-Message-ID: <202041.c1345339575@nixpkgs.nixlore.dev>
-In-Reply-To: <202041@nixpkgs.nixlore.dev>
-References: <202041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luajit: riscv fixes
+Date: Sat, 10 Dec 2022 17:23:03 +0000
+Message-ID: <202040.merged.1670692983@nixpkgs.nixlore.dev>
+In-Reply-To: <202040@nixpkgs.nixlore.dev>
+References: <202040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202041#issuecomment-1345339575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202040
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been working for a while now.
+Merged into master as fa3cc9fdddbcb17bbe16815f17e19d1e09e5c096.
