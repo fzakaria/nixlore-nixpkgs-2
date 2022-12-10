@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spring: use python3
-Date: Sat, 10 Dec 2022 16:59:57 +0000
-Message-ID: <202973.closed.1670691597@nixpkgs.nixlore.dev>
-In-Reply-To: <202973@nixpkgs.nixlore.dev>
-References: <202973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nyan: init at 0.2.0
+Date: Sat, 10 Dec 2022 23:03:25 +0000
+Message-ID: <202714.rc1045146937@nixpkgs.nixlore.dev>
+In-Reply-To: <202714.patch.00d09000d76b@nixpkgs.nixlore.dev>
+References: <202714@nixpkgs.nixlore.dev> <202714.patch.00d09000d76b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202973
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202714#discussion_r1045146937
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/nyan/default.nix b/pkgs/development/libraries/nyan/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  pname = "nyan";
+> +  version = "0.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "SFTtech";
+> +    repo = "nyan";
+> +    rev = "7b5517f8c3c17b1fb2483f6dec882ccb84b70bbb";
+
+Risking being redundant, the upstream project is not providing tags? It is suboptimal to use raw Git revision hashes as addresses.
