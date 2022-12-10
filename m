@@ -1,41 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/25] python310Packages.dissect-target: 3.3 -> 3.4
-Date: Sat, 10 Dec 2022 17:32:28 +0000
-Message-ID: <205512.patch.34de5ed97f23@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/25] python310Packages.dissect-util: 3.2 -> 3.3
+Date: Sat, 10 Dec 2022 17:32:29 +0000
+Message-ID: <205512.patch.de897eb4f1ee@nixpkgs.nixlore.dev>
 In-Reply-To: <205512@nixpkgs.nixlore.dev>
 References: <205512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205512/commits/34de5ed97f2339bda1bcd897ce5ac07d7a70d579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205512/commits/de897eb4f1ee04ba65983bcc3c968732efacf79e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.target/compare/3.3...3.4
+Diff: https://github.com/fox-it/dissect.util/compare/3.2...3.3
 ---
- pkgs/development/python-modules/dissect-target/default.nix | 4 ++--
+ pkgs/development/python-modules/dissect-util/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-target/default.nix b/pkgs/development/python-modules/dissect-target/default.nix
-index 04fc69f51252..f6fb63a9108f 100644
---- a/pkgs/development/python-modules/dissect-target/default.nix
-+++ b/pkgs/development/python-modules/dissect-target/default.nix
-@@ -35,7 +35,7 @@
+diff --git a/pkgs/development/python-modules/dissect-util/default.nix b/pkgs/development/python-modules/dissect-util/default.nix
+index f6021d9ae981..db19e65a9144 100644
+--- a/pkgs/development/python-modules/dissect-util/default.nix
++++ b/pkgs/development/python-modules/dissect-util/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "dissect-target";
--  version = "3.3";
-+  version = "3.4";
+   pname = "dissect-util";
+-  version = "3.2";
++  version = "3.3";
    format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
      owner = "fox-it";
-     repo = "dissect.target";
+     repo = "dissect.util";
      rev = version;
--    hash = "sha256-EWUYN2OsYeDo3C+QgjAVq9NXiVk1KWGILwtT0cI0tB0=";
-+    hash = "sha256-QwEznweETwDTuTctOnq0n27JYXC9BO5l6BYpXsMRVq4=";
+-    hash = "sha256-vit+SQ368limLvdVP/0eVINiEAY/dzD/simHFw489Ck=";
++    hash = "sha256-HGlWyRjvXu1d0n1PPkMyl8NNRRhsjMzXZJMS1MjdTWQ=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
