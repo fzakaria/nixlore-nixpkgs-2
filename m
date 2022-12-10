@@ -1,15 +1,15 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "dyercode" <dyercode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libax25: init at 0.0.12-rc5
-Date: Sat, 10 Dec 2022 21:28:08 +0000
-Message-ID: <205376.r1212618690@nixpkgs.nixlore.dev>
-In-Reply-To: <205376@nixpkgs.nixlore.dev>
-References: <205376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.50.0 -> 0.52.2
+Date: Sat, 10 Dec 2022 21:28:54 +0000
+Message-ID: <205521.c1345388064@nixpkgs.nixlore.dev>
+In-Reply-To: <205521@nixpkgs.nixlore.dev>
+References: <205521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205376#pullrequestreview-1212618690
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205521#issuecomment-1345388064
+X-GitHub-Login: dyercode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great timing, been working on this recently myself. Any plans for `ax25-tools` and `ax25-apps`? If not I can share some derivations for them.
+I can do that, But I followed the example at https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md. `firefox: 54.0.1 -> 55.0 https://www.mozilla.org/en-US/firefox/55.0/releasenotes/`
