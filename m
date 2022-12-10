@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.11] mesa: 22.2.3 -> 22.2.4
-Date: Sat, 10 Dec 2022 10:22:01 +0000
-Message-ID: <204770.merged.1670667721@nixpkgs.nixlore.dev>
-In-Reply-To: <204770@nixpkgs.nixlore.dev>
-References: <204770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] document Import From Derivation (IFD) policy
+Date: Sat, 10 Dec 2022 10:47:06 +0000
+Message-ID: <204626.rc1045069786@nixpkgs.nixlore.dev>
+In-Reply-To: <204626.rc1044990086@nixpkgs.nixlore.dev>
+References: <204626@nixpkgs.nixlore.dev> <204626.rc1044990086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204770
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626#discussion_r1045069786
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.11 as 186b85317b97246f46683665a713a91cdbde1ebb.
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -670,3 +670,18 @@ stdenv.mkDerivation {
+>    ...
+>  }
+>  ```
+> +
+> +### Import From Derivation {#ssec-import-from-derivation}
+> +
+> +Import From Derivation (IFD) is disallowed in Nixpkgs for performance reasons:
+> +[Hydra] evaluates the entire package set, and sequential builds during evalation would increase evaluation times to become impractical.
+
+Thanks, good catch.
