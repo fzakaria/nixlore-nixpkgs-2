@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.acquire: 3.2 -> 3.3
-Date: Sat, 10 Dec 2022 17:43:00 +0000
-Message-ID: <205498.merged.1670694180@nixpkgs.nixlore.dev>
-In-Reply-To: <205498@nixpkgs.nixlore.dev>
-References: <205498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nickel: 0.2.1 -> 0.3.0
+Date: Sat, 10 Dec 2022 17:43:19 +0000
+Message-ID: <205504.r1212594276@nixpkgs.nixlore.dev>
+In-Reply-To: <205504@nixpkgs.nixlore.dev>
+References: <205504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205498
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205504#pullrequestreview-1212594276
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 994c5dec01517924d9dcb429aa90740650fdeab1.
+Approved.
+
+Builds & runs, macos 10.15, nixos x86_64 & aarch64-linux
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
