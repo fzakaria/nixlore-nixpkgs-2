@@ -1,41 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/25] python310Packages.dissect-cim: 3.2 -> 3.3
-Date: Sat, 10 Dec 2022 17:32:12 +0000
-Message-ID: <205512.patch.7ae09fdc4b70@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/25] python310Packages.dissect-clfs: 1.1 -> 1.2
+Date: Sat, 10 Dec 2022 17:32:13 +0000
+Message-ID: <205512.patch.0635be9221a1@nixpkgs.nixlore.dev>
 In-Reply-To: <205512@nixpkgs.nixlore.dev>
 References: <205512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205512/commits/7ae09fdc4b706188a726fd38a73a4ee3a95ecb21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205512/commits/0635be9221a1efbed19d1b19a5565acade23cdec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.cim/compare/3.2...3.3
+Diff: https://github.com/fox-it/dissect.clfs/compare/1.1...1.2
 ---
- pkgs/development/python-modules/dissect-cim/default.nix | 4 ++--
+ pkgs/development/python-modules/dissect-clfs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-cim/default.nix b/pkgs/development/python-modules/dissect-cim/default.nix
-index a7b815242275..b0d62d08e77e 100644
---- a/pkgs/development/python-modules/dissect-cim/default.nix
-+++ b/pkgs/development/python-modules/dissect-cim/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/dissect-clfs/default.nix b/pkgs/development/python-modules/dissect-clfs/default.nix
+index 2265792f8807..515b8c29af6d 100644
+--- a/pkgs/development/python-modules/dissect-clfs/default.nix
++++ b/pkgs/development/python-modules/dissect-clfs/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "dissect-cim";
--  version = "3.2";
-+  version = "3.3";
+   pname = "dissect-clfs";
+-  version = "1.1";
++  version = "1.2";
    format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "fox-it";
-     repo = "dissect.cim";
+     repo = "dissect.clfs";
      rev = version;
--    hash = "sha256-rWlAYndqqZ6l/iwk1u2gG0mtQHvAMYUUEWo23hLykXI=";
-+    hash = "sha256-d02P6RXIiriOujGns9mOkyiJLNQFNTTW61kInzS17Y4=";
+-    hash = "sha256-5rG8YiVBU4ETLgQoFnMaeXHttIB26+OhIdYjKDKmPBc=";
++    hash = "sha256-1nh81ppJpYre3y7hJ9xS+TNU1NfTH+9NMHdV55kPEXI=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
