@@ -1,19 +1,19 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/avahi: revert closing firewall port by default
-Date: Sat, 10 Dec 2022 13:34:44 +0000
-Message-ID: <205399.c1345266467@nixpkgs.nixlore.dev>
-In-Reply-To: <205399@nixpkgs.nixlore.dev>
-References: <205399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clhep: 2.4.6.1 -> 2.4.6.2
+Date: Sat, 10 Dec 2022 13:36:35 +0000
+Message-ID: <205284.r1212569238@nixpkgs.nixlore.dev>
+In-Reply-To: <205284@nixpkgs.nixlore.dev>
+References: <205284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205399#issuecomment-1345266467
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205284#pullrequestreview-1212569238
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduced in https://github.com/NixOS/nixpkgs/pull/204618
+Approved.
 
-Discussion at https://discourse.nixos.org/t/global-knob-to-always-set-openfirewall-false/23702/2
+This release fixed a test IIRC
 
-I'm not sure we should revert this. I actually disabled this explicitly after being surprised by its default just like @rapenne-s.
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
