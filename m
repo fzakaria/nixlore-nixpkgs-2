@@ -1,25 +1,29 @@
 From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/minimal: remove environment.noXlibs true default
-Date: Sat, 10 Dec 2022 15:09:00 +0000
-Message-ID: <205318.rc1045096475@nixpkgs.nixlore.dev>
-In-Reply-To: <205318.patch.0da0fdeb7eb2@nixpkgs.nixlore.dev>
-References: <205318@nixpkgs.nixlore.dev> <205318.patch.0da0fdeb7eb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manpages: Explain nixos-rebuild -I option and how to build manpages
+Date: Sat, 10 Dec 2022 15:11:06 +0000
+Message-ID: <205311.rc1045096713@nixpkgs.nixlore.dev>
+In-Reply-To: <205311.patch.83b917a960d1@nixpkgs.nixlore.dev>
+References: <205311@nixpkgs.nixlore.dev> <205311.patch.83b917a960d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205318#discussion_r1045096475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311#discussion_r1045096713
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
-> @@ -3,19 +3,15 @@
->  
->  { config, lib, ... }:
->  
-> -with lib;
-> -
->  {
-> -  environment.noXlibs = mkDefault true;
+> diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+> @@ -647,6 +647,20 @@
+> [...]
+> 
+> +   <varlistentry>
+> +    <term>
+> +     <envar>NIX_PATH</envar>
+> +    </term>
+> +    <listitem>
+> +     <para>
+> +      A colon-separated list of directories used to look up Nix expressions enclosed in angle brackets (i.e., &lt;nixpkgs&gt;). Example
 
-We should probably at least keep `fonts.fontconfig.enable = false;`
+```suggestion
+      A colon-separated list of directories used to look up Nix expressions enclosed in angle brackets (e.g., &lt;nixpkgs&gt;). Example
+```
