@@ -1,27 +1,20 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manpages: Explain nixos-rebuild -I option and how to build manpages
-Date: Sat, 10 Dec 2022 15:30:51 +0000
-Message-ID: <205311.rc1045098852@nixpkgs.nixlore.dev>
-In-Reply-To: <205311.rc1045097806@nixpkgs.nixlore.dev>
-References: <205311@nixpkgs.nixlore.dev> <205311.rc1045097806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 3.26.2 -> 3.28.1
+Date: Sat, 10 Dec 2022 15:31:50 +0000
+Message-ID: <205339.c1345288607@nixpkgs.nixlore.dev>
+In-Reply-To: <205339@nixpkgs.nixlore.dev>
+References: <205339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311#discussion_r1045098852
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205339#issuecomment-1345288607
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
-> @@ -11,3 +11,27 @@ $ nix-build nixos/release.nix -A manual.x86_64-linux
-> [...]
-> +The manpages are written in [DocBook] which is XML.
-> +
-> +To see what your edits look like:
-> +
-> +```ShellSession
-> +$ cd /path/to/nixpkgs
-> +$ nix-build nixos/release.nix -A manpages.x86_64-linux
-> +```
+PR manually tested tested by: 
+* building by `export NIXPKGS_ALLOW_INSECURE=1;  nix-build -A qgis`
 
-Fair, let's keep the format unified.
+* running built binary with test project from QGIS source code `./result/bin/qgis ../../../osgeo/qgis/code/tests/testdata/quickapp_project.qgs`
+
+![screen-imincik-2022-12-10-16:28:27](https://user-images.githubusercontent.com/476346/206862747-67560988-2458-40df-8a0e-877ea626bb52.png)
