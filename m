@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 2.9.5 -> 2.9.6
-Date: Sat, 10 Dec 2022 13:57:03 +0000
-Message-ID: <205003.c1345270284@nixpkgs.nixlore.dev>
-In-Reply-To: <205003@nixpkgs.nixlore.dev>
-References: <205003@nixpkgs.nixlore.dev>
+Subject: Re: userscripts in qutebrowser don't see full python environment
+Date: Sat, 10 Dec 2022 14:11:35 +0000
+Message-ID: <204752.c1345273136@nixpkgs.nixlore.dev>
+In-Reply-To: <204752@nixpkgs.nixlore.dev>
+References: <204752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205003#issuecomment-1345270284
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204752#issuecomment-1345273136
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+This is a general and expected behavior of NixOS: installing a package shouldn't affect how other packages work. If you want to make some python library available inside qutebrowser you should use `qutebrowser.overrideAttrs` and add it to `propagatedBuildInputs`.
+
+Anyway, unless you're trying to write your own userscript, readability-lxml and the readability userscript are already part of qutebrowser, so you shouldn't have to do this.
