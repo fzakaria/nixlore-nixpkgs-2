@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: userscripts in qutebrowser don't see full python environment
-Date: Sat, 10 Dec 2022 14:11:35 +0000
-Message-ID: <204752.c1345273136@nixpkgs.nixlore.dev>
-In-Reply-To: <204752@nixpkgs.nixlore.dev>
-References: <204752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] cups-kyodialog: 8.1601 -> 9.2-20220928
+Date: Sat, 10 Dec 2022 14:29:01 +0000
+Message-ID: <204679.c1345276673@nixpkgs.nixlore.dev>
+In-Reply-To: <204679@nixpkgs.nixlore.dev>
+References: <204679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204752#issuecomment-1345273136
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204679#issuecomment-1345276673
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a general and expected behavior of NixOS: installing a package shouldn't affect how other packages work. If you want to make some python library available inside qutebrowser you should use `qutebrowser.overrideAttrs` and add it to `propagatedBuildInputs`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Anyway, unless you're trying to write your own userscript, readability-lxml and the readability userscript are already part of qutebrowser, so you shouldn't have to do this.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1534
