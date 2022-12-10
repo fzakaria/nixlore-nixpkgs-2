@@ -1,15 +1,23 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioshelly: 5.1.0 -> 5.1.1
-Date: Sat, 10 Dec 2022 10:39:39 +0000
-Message-ID: <205424.merged.1670668779@nixpkgs.nixlore.dev>
-In-Reply-To: <205424@nixpkgs.nixlore.dev>
-References: <205424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pyswitchbot: 0.22.0 -> 0.23.1
+Date: Sat, 10 Dec 2022 10:42:08 +0000
+Message-ID: <205435.c1345235543@nixpkgs.nixlore.dev>
+In-Reply-To: <205435@nixpkgs.nixlore.dev>
+References: <205435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205435#issuecomment-1345235543
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8fc2323e9ba9d25aebef0a15cec5ca5cabdc495.
+Result of `nixpkgs-review pr 205435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.bluetooth
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.switchbot
+- python310Packages.pyswitchbot
+- python39Packages.pyswitchbot
