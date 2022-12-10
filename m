@@ -1,41 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/25] python310Packages.dissect: 3.2 -> 3.3
-Date: Sat, 10 Dec 2022 17:32:36 +0000
-Message-ID: <205512.patch.0c7665d03ebb@nixpkgs.nixlore.dev>
-In-Reply-To: <205512@nixpkgs.nixlore.dev>
-References: <205512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] river-tag-overlay: init at 1.0.0
+Date: Sat, 10 Dec 2022 17:33:51 +0000
+Message-ID: <205513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205512/commits/0c7665d03ebbf7859f84c40d7d31ce18deed49cc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205513
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect/compare/3.2...3.3
----
- pkgs/development/python-modules/dissect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/development/python-modules/dissect/default.nix b/pkgs/development/python-modules/dissect/default.nix
-index ab6921f69348..e6da0a1a6a8e 100644
---- a/pkgs/development/python-modules/dissect/default.nix
-+++ b/pkgs/development/python-modules/dissect/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage rec {
-   pname = "dissect";
--  version = "3.2";
-+  version = "3.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect";
-     rev = version;
--    hash = "sha256-DtiaBKQtz6CgU1csfGhCw0LJLoiKwyH6N6b7/elpJkU=";
-+    hash = "sha256-1m5reKmPFSqMW/wYdiMw95l8A9E5FS8RHLb8/i1rQKY=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - no pkg tests
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205513
+base-commit: 8ff706bad2860c19191f316915f999b4dda8b78e
