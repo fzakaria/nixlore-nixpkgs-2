@@ -1,38 +1,20 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procyon: 0.6-prerelease -> 0.6.0
-Date: Sat, 10 Dec 2022 13:05:20 +0000
-Message-ID: <205460.patch.0e93aea9f4d3@nixpkgs.nixlore.dev>
-In-Reply-To: <205460@nixpkgs.nixlore.dev>
-References: <205460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] procyon: 0.6-prerelease -> 0.6.0
+Date: Sat, 10 Dec 2022 13:05:26 +0000
+Message-ID: <205461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205460/commits/0e93aea9f4d3edc66309d9b5d2fb651fae3a871f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205461
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 66e349bad126e82e4140cc17b8ac01aead4bd52d)
----
- pkgs/tools/misc/procyon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #205425.
 
-diff --git a/pkgs/tools/misc/procyon/default.nix b/pkgs/tools/misc/procyon/default.nix
-index c217f25c1e19..e6626bdc4dc7 100644
---- a/pkgs/tools/misc/procyon/default.nix
-+++ b/pkgs/tools/misc/procyon/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "procyon";
--  version = "0.6-prerelease";
-+  version = "0.6.0";
- 
-   src = fetchurl {
--    url = "https://github.com/mstrobel/procyon/releases/download/${version}/procyon-decompiler-${version}.jar";
--    sha256 = "sha256-eBVWKCo8ccAT/T9HgjxUCNFzGyzofc9Mbyp0ldUmrdk=";
-+    url = "https://github.com/mstrobel/procyon/releases/download/v${version}/procyon-decompiler-${version}.jar";
-+    sha256 = "sha256-gh2pYBL8aSRPoeopjJBFXuTgIUNLx5bTuVRqskYBt3k=";
-   };
- 
-   dontUnpack = true;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205461
+base-commit: cec4978bb18742c10c500f59763da827b13a1931
