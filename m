@@ -1,42 +1,27 @@
-From: "Mathieu Fenniak" <mathieu@fenniak.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix dangling patch and whitespace
-Date: Sat, 10 Dec 2022 18:19:04 +0000
-Message-ID: <205519.patch.898474c22f59@nixpkgs.nixlore.dev>
-In-Reply-To: <205519@nixpkgs.nixlore.dev>
-References: <205519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manpages: Explain nixos-rebuild -I option and how to build manpages
+Date: Sat, 10 Dec 2022 18:19:18 +0000
+Message-ID: <205311.rc1045118625@nixpkgs.nixlore.dev>
+In-Reply-To: <205311.rc1045096713@nixpkgs.nixlore.dev>
+References: <205311@nixpkgs.nixlore.dev> <205311.rc1045096713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205519/commits/898474c22f59dc3abd4379df0b30f48c427288a8
-X-GitHub-Login: mfenniak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311#discussion_r1045118625
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/plasma-vault/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+> @@ -647,6 +647,20 @@
+> [...]
+> 
+> +   <varlistentry>
+> +    <term>
+> +     <envar>NIX_PATH</envar>
+> +    </term>
+> +    <listitem>
+> +     <para>
+> +      A colon-separated list of directories used to look up Nix expressions enclosed in angle brackets (i.e., &lt;nixpkgs&gt;). Example
 
-diff --git a/pkgs/desktops/plasma-5/plasma-vault/default.nix b/pkgs/desktops/plasma-5/plasma-vault/default.nix
-index 76479a72ffd8..3bc432b0d509 100644
---- a/pkgs/desktops/plasma-5/plasma-vault/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-vault/default.nix
-@@ -20,6 +20,7 @@ mkDerivation {
-     ./0001-encfs-path.patch
-     ./0002-cryfs-path.patch
-     ./0003-fusermount-path.patch
-+    ./0004-gocryptfs-path.patch
-   ];
- 
-   buildInputs = [
-@@ -33,11 +34,8 @@ mkDerivation {
-   CXXFLAGS = [
-     ''-DNIXPKGS_ENCFS=\"${lib.getBin encfs}/bin/encfs\"''
-     ''-DNIXPKGS_ENCFSCTL=\"${lib.getBin encfs}/bin/encfsctl\"''
--
-     ''-DNIXPKGS_CRYFS=\"${lib.getBin cryfs}/bin/cryfs\"''
--
-     ''-DNIXPKGS_FUSERMOUNT=\"${lib.getBin fuse}/bin/fusermount\"''
--
-     ''-DNIXPKGS_GOCRYPTFS=\"${lib.getBin gocryptfs}/bin/gocryptfs\"''
-   ];
- 
+Done
