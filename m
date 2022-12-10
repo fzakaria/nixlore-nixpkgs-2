@@ -1,15 +1,20 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
-Date: Sat, 10 Dec 2022 08:49:35 +0000
-Message-ID: <202022.c1345188044@nixpkgs.nixlore.dev>
-In-Reply-To: <202022@nixpkgs.nixlore.dev>
-References: <202022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 5.0.1 -> 5.1.2
+Date: Sat, 10 Dec 2022 10:38:37 +0000
+Message-ID: <201634.c1345234908@nixpkgs.nixlore.dev>
+In-Reply-To: <201634@nixpkgs.nixlore.dev>
+References: <201634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1345188044
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201634#issuecomment-1345234908
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-^- I just released @ncfavier 's work on Hackage (version: `0.3.1`), so `nix-tree` should be green once it is pulled.
+Result of `nixpkgs-review pr 201634` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- streamlink
+- streamlink-twitch-gui-bin
