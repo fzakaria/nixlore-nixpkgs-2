@@ -1,27 +1,18 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Sat, 10 Dec 2022 00:59:43 +0000
-Message-ID: <175649.rc1044937139@nixpkgs.nixlore.dev>
-In-Reply-To: <175649.rc1044857453@nixpkgs.nixlore.dev>
-References: <175649@nixpkgs.nixlore.dev> <175649.rc1044857453@nixpkgs.nixlore.dev>
+Date: Sat, 10 Dec 2022 02:13:57 +0000
+Message-ID: <175649.c1344980924@nixpkgs.nixlore.dev>
+In-Reply-To: <175649@nixpkgs.nixlore.dev>
+References: <175649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#discussion_r1044937139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1344980924
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
-> @@ -0,0 +1,146 @@
-> [...]
-> +        # declare -ax string=([0]="world" [1]="testing-string" [2]="hello")
-> +        buildCommand = ''
-> +          declare -p string
-> +          appendToVar string hello
-> +          prependToVar string world
-> +          declare -p string
-> +
-> +          [[ $string == "world testing-string hello" ]] || (echo "'\$string' was not 'world testing-string hello'" && false)
+i compared the logs and `diffoscope` of bash with `set -x` done in postPatch before and after this and there were no bad changes
 
-the type is now autodetected
+
+not sure if `stdenv: detect the type of variable in {prepend,append}ToVar ` is a good idea but it can be reverted later
