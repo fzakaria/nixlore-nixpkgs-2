@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.11.4 -> 0.11.5
-Date: Sat, 10 Dec 2022 16:47:27 +0000
-Message-ID: <205502.patch.791408211753@nixpkgs.nixlore.dev>
-In-Reply-To: <205502@nixpkgs.nixlore.dev>
-References: <205502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compiler-rt: fix build on ARMv6
+Date: Sat, 10 Dec 2022 16:56:25 +0000
+Message-ID: <205176.c1345305971@nixpkgs.nixlore.dev>
+In-Reply-To: <205176@nixpkgs.nixlore.dev>
+References: <205176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205502/commits/791408211753543619083ed83217c9a65e44bd60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205176#issuecomment-1345305971
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 80897a13679e..5baa8b2ed194 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -14,13 +14,13 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.11.4";
-+  version = "0.11.5";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2luUuCRcFkoUqPCXHBn1g4T6TxmSzzhDESlFSetowsA=";
-+    sha256 = "sha256-MW0RAhBgragzRR+St6jy5GmiNdD+WDsmM/q7AIlO72w=";
-   };
- 
-   vendorSha256 = "sha256-TfHBvcG3e+yjifPVo0ZgcvLvD16fni4m71nCr4cCBD4=";
+I updated `armv6-no-ldrexd-strexd.patch` based on upstream feedback.
