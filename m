@@ -1,17 +1,20 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: 0.6.0 -> 0.6.1
-Date: Sat, 10 Dec 2022 16:12:22 +0000
-Message-ID: <205443.r1212583042@nixpkgs.nixlore.dev>
-In-Reply-To: <205443@nixpkgs.nixlore.dev>
-References: <205443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.acquire: 3.2 -> 3.3
+Date: Sat, 10 Dec 2022 16:13:12 +0000
+Message-ID: <205498.c1345297132@nixpkgs.nixlore.dev>
+In-Reply-To: <205498@nixpkgs.nixlore.dev>
+References: <205498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205443#pullrequestreview-1212583042
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205498#issuecomment-1345297132
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 205498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+  2 packages built:
+
+- acquire (python310Packages.acquire)
+- python39Packages.acquire
