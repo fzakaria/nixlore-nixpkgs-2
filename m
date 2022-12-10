@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "n0emis" <n0emis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.calver: init at 2022.6.26
-Date: Sat, 10 Dec 2022 19:56:36 +0000
-Message-ID: <205402.c1345372699@nixpkgs.nixlore.dev>
-In-Reply-To: <205402@nixpkgs.nixlore.dev>
-References: <205402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] netbox: 3.3.5 -> 3.3.9
+Date: Sat, 10 Dec 2022 20:08:25 +0000
+Message-ID: <205536.r1212613366@nixpkgs.nixlore.dev>
+In-Reply-To: <205536@nixpkgs.nixlore.dev>
+References: <205536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205402#issuecomment-1345372699
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205536#pullrequestreview-1212613366
+X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `format`, `checkPhase`, and `pythonImportsCheck` missing
+Approved.
 
-fixed in #205537
+Reviewed-by: n0emis <n0emis@users.noreply.github.com>
