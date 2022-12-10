@@ -1,40 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MathiasSven" <MathiasSven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.mailchecker: 5.0.4 -> 5.0.5
-Date: Sat, 10 Dec 2022 16:01:44 +0000
-Message-ID: <205493.patch.36b73ca21a2c@nixpkgs.nixlore.dev>
-In-Reply-To: <205493@nixpkgs.nixlore.dev>
-References: <205493@nixpkgs.nixlore.dev>
+Subject: discord text-to-speech missing
+Date: Sat, 10 Dec 2022 16:02:00 +0000
+Message-ID: <205494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205493/commits/36b73ca21a2c15c021864f2eebce117a5db489ec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205494
+X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/FGRibreau/mailchecker/blob/v5.0.5/CHANGELOG.md
----
- pkgs/development/python-modules/mailchecker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Text-to-speech functionality is not working, according to the [ArchWiki](https://wiki.archlinux.org/title/Discord#Enabling_Text-to-Speech) this functionality is disabled by default on Linux. I have tried doing what was suggested over there but it didn't work, I assume this has to do with how it is packaged over in Nix. 
 
-diff --git a/pkgs/development/python-modules/mailchecker/default.nix b/pkgs/development/python-modules/mailchecker/default.nix
-index a6b5599ec24e..0ef7db463ed0 100644
---- a/pkgs/development/python-modules/mailchecker/default.nix
-+++ b/pkgs/development/python-modules/mailchecker/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "mailchecker";
--  version = "5.0.4";
-+  version = "5.0.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-CTeZ63hOBUHuuIJgWRNttBRgrHSsuL78zo6MW8VwEDE=";
-+    hash = "sha256-RtARu9+EKUMOOJjUdkEZ5KYz9DzzlLeNhkRMLSm4AYo=";
-   };
- 
-   # Module has no tests
+What I tried was entering `nix-shell -p speechd` and then running `speech-dispatcher`. Doing `spd-say test` worked which confirmed that the dispatcher was working, however, starting discord via terminal with the flag `discord --enable-speech-dispatcher` did not fix it for discord.
+
+### Notify maintainers
+@MP2E @devins2518 @Artturin  @Infinidoge  
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.80, NixOS, 22.11 (Raccoon), 22.11.466.596a8e828c5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos-22.11"`
+ - channels(mathiassven): `"home-manager-22.11.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/205494
