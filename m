@@ -1,19 +1,20 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] [Backport release-22.11] GNOME: more updates
-Date: Sat, 10 Dec 2022 13:20:34 +0000
-Message-ID: <205135.c1345263936@nixpkgs.nixlore.dev>
-In-Reply-To: <205135@nixpkgs.nixlore.dev>
-References: <205135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] pam-reattach: init at 1.3
+Date: Sat, 10 Dec 2022 13:22:06 +0000
+Message-ID: <205466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205135#issuecomment-1345263936
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205466
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've specifically tested Mutter and GNOME Shell and components thereof, and various outstanding issues are certainly resolved there. Nothing appears to be broken either which is always a good sign from upstream. I can't speak for anything else, but those parts have definitely improved considerably since 43.1/43.0.
+Bot-based backport to `release-22.11`, triggered by a label in #178894.
 
-Specific issues I've noticed that have been improved are upstream problems with screen recording and night mode (in certain cases), amongst other UX issues.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-There are still outstanding issues affecting the UX in upstream, so let's hope they get those resolved soon.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205466
+base-commit: c5916ba1eaf7a1a789573ace2ac0ff43e2ae5731
