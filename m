@@ -1,15 +1,27 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] supabase-cli: init at 1.27.0
-Date: Sat, 10 Dec 2022 12:44:15 +0000
-Message-ID: <202085.c1345257255@nixpkgs.nixlore.dev>
-In-Reply-To: <202085@nixpkgs.nixlore.dev>
-References: <202085@nixpkgs.nixlore.dev>
+Date: Sat, 10 Dec 2022 13:01:30 +0000
+Message-ID: <202085.rc1045083053@nixpkgs.nixlore.dev>
+In-Reply-To: <202085.patch.409788f4f006@nixpkgs.nixlore.dev>
+References: <202085@nixpkgs.nixlore.dev> <202085.patch.409788f4f006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202085#issuecomment-1345257255
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202085#discussion_r1045083053
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build supabase-cli
+> diff --git a/pkgs/development/tools/supabase-cli/default.nix b/pkgs/development/tools/supabase-cli/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  doCheck = false; # tests are trying to connect to localhost
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
+> +    rm ${placeholder "out"}/bin/{codegen,docgen,listdep}
+> +    mv ${placeholder "out"}/bin/{cli,supabase}
+
+The name cli seems like a pretty overloaded name for in the PATH...
