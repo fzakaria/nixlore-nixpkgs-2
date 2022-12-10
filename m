@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "rei284" <rei284@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshrss: 1.20.1 -> 1.20.2
-Date: Sat, 10 Dec 2022 08:42:59 +0000
-Message-ID: <205408.c1345187043@nixpkgs.nixlore.dev>
-In-Reply-To: <205408@nixpkgs.nixlore.dev>
-References: <205408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: 0.17.0 -> 0.18.0
+Date: Sat, 10 Dec 2022 08:43:34 +0000
+Message-ID: <205418.c1345187136@nixpkgs.nixlore.dev>
+In-Reply-To: <205418@nixpkgs.nixlore.dev>
+References: <205418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205408#issuecomment-1345187043
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205418#issuecomment-1345187136
+X-GitHub-Login: rei284
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #205426 for `release-22.11`.
+mpris works as expected (im using mpris-proxy if thats relavant)
