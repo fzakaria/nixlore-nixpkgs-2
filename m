@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manpages: Explain nixos-rebuild -I option and how to build manpages
-Date: Sat, 10 Dec 2022 18:24:01 +0000
-Message-ID: <205311.rc1045119070@nixpkgs.nixlore.dev>
-In-Reply-To: <205311.rc1045097871@nixpkgs.nixlore.dev>
-References: <205311@nixpkgs.nixlore.dev> <205311.rc1045097871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nats-server: 2.9.8 -> 2.9.9
+Date: Sat, 10 Dec 2022 18:24:07 +0000
+Message-ID: <205500.merged.1670696647@nixpkgs.nixlore.dev>
+In-Reply-To: <205500@nixpkgs.nixlore.dev>
+References: <205500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311#discussion_r1045119070
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205500
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
-> @@ -11,3 +11,27 @@ $ nix-build nixos/release.nix -A manual.x86_64-linux
-> [...]
-> +```
-> +
-> +You can then read the man page you edited by running
-> +
-> +```ShellSession
-> +theCommand=nixos-rebuild  # Replace this with the command whose manual you edited
-> +man --manpath=result/share/man $theCommand
-> +```
-
-I made it one line and amended the comment.
-
-Could you have another look @ncfavier ?
+Merged into master as 15147f47f5e5f4f7ed20a71e0807007cd579a6ac.
