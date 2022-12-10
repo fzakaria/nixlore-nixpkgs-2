@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.hap-python: 4.5.0 -> 4.6.0
-Date: Sat, 10 Dec 2022 22:11:22 +0000
-Message-ID: <205554.merged.1670710282@nixpkgs.nixlore.dev>
-In-Reply-To: <205554@nixpkgs.nixlore.dev>
-References: <205554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libax25: init at 0.0.12-rc5
+Date: Sat, 10 Dec 2022 22:16:40 +0000
+Message-ID: <205376.c1345396136@nixpkgs.nixlore.dev>
+In-Reply-To: <205376@nixpkgs.nixlore.dev>
+References: <205376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205554
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205376#issuecomment-1345396136
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4400bb23f367eda7bd5e8ff5be18ea05553e3325.
+> > Great timing, been working on this recently myself. Any plans for ax25-tools and ax25-apps? If not I can share some derivations for them.
+> 
+> @mattmelling awesome! And ya exactly, Im going to push those up plus a few more that depend on libax25 immediately after this lands slightly_smiling_face
+
+Great news! Please feel free to ping me in those PRs I'll be more than happy to test.
