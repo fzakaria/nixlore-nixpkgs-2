@@ -1,27 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dekkzz76" <dekkzz76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.calver: init at 2022.6.26
-Date: Sat, 10 Dec 2022 07:23:42 +0000
-Message-ID: <205402.rc1045009585@nixpkgs.nixlore.dev>
-In-Reply-To: <205402.patch.9928825c026e@nixpkgs.nixlore.dev>
-References: <205402@nixpkgs.nixlore.dev> <205402.patch.9928825c026e@nixpkgs.nixlore.dev>
+Subject: Libreoffice fails to evaluate on i686-linux
+Date: Sat, 10 Dec 2022 07:24:06 +0000
+Message-ID: <205415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205402#discussion_r1045009585
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205415
+X-GitHub-Login: dekkzz76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/calver/default.nix b/pkgs/development/python-modules/calver/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    hash = "sha256-4FSTo7F1F+8XSPvmENoR8QSF+qfEFrnTP9SlLXSJT4s=";
-> +  };
-> +
-> +  meta = {
-> +    description = "Setuptools extension for CalVer package versions";
-> +    homepage = "https://github.com/di/calver";
-> +    license = lib.licenses.asl20;
-> +    maintainers = [ ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build libreoffice i686 via configuration.nix
 
-Why empty?
+### Build log
+
+Build fails due to referencing openjdk 16 which is marked as insecure
+
+### Additional context
+
+confirmed by @hexa@chaos.social 22.11 release manager on Mastodon
+
+### Notify maintainers
+
+michael raskin <7c6f434c@mail.ru>
+
+### Metadata
+
+[dekks@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"i686-linux"`
+ - host os: `Linux 5.15.81, NixOS, 22.11 (Raccoon), 22.11.656.52e3e80afff`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/205415
