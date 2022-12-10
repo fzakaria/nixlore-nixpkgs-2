@@ -1,15 +1,25 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquidsoap: 2.1.2 -> 2.1.3
-Date: Sat, 10 Dec 2022 18:14:15 +0000
-Message-ID: <205477.c1345353100@nixpkgs.nixlore.dev>
-In-Reply-To: <205477@nixpkgs.nixlore.dev>
-References: <205477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manpages: Explain nixos-rebuild -I option and how to build manpages
+Date: Sat, 10 Dec 2022 18:18:48 +0000
+Message-ID: <205311.rc1045118550@nixpkgs.nixlore.dev>
+In-Reply-To: <205311.rc1045098015@nixpkgs.nixlore.dev>
+References: <205311@nixpkgs.nixlore.dev> <205311.rc1045098015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205477#issuecomment-1345353100
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311#discussion_r1045118550
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works nice for my usecase
+> diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
+> @@ -11,3 +11,27 @@ $ nix-build nixos/release.nix -A manual.x86_64-linux
+>  ```
+>  
+>  If the build succeeds, the manual will be in `./result/share/doc/nixos/index.html`.
+> +
+> +**Contributing to the man pages**
+> +
+> +The manpages are written in [DocBook] which is XML.
+
+Done
