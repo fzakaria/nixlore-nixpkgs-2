@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lurux" <Lurux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mob: 4.0.0 -> 4.1.1
-Date: Sat, 10 Dec 2022 16:06:38 +0000
-Message-ID: <205496.patch.1cda9f6e1111@nixpkgs.nixlore.dev>
-In-Reply-To: <205496@nixpkgs.nixlore.dev>
-References: <205496@nixpkgs.nixlore.dev>
+Subject: Spyder crash: ModuleNotFoundError: No module named 'zmq'
+Date: Sat, 10 Dec 2022 16:09:25 +0000
+Message-ID: <205497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205496/commits/1cda9f6e11111d9d51340a5a57e6021441382e4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205497
+X-GitHub-Login: Lurux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Tried installing Spyder with `nix-env -iA nixpkgs.spyder`, but the following error shows up when trying to launch it:
+```
+Traceback (most recent call last):
+  File "/nix/store/7wp2ylazliy5w2naqird53m23qq81ixv-python3.10-spyder-5.4.0/bin/..spyder-wrapped-wrapped", line 6, in <module>
+    from spyder.app.start import main
+  File "/nix/store/7wp2ylazliy5w2naqird53m23qq81ixv-python3.10-spyder-5.4.0/lib/python3.10/site-packages/spyder/app/start.py", line 42, in <module>
+    import zmq
+ModuleNotFoundError: No module named 'zmq'
+```
+### Environnement
 
-diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
-index 1b9300ac3ddb..3081bea8633c 100644
---- a/pkgs/applications/misc/mob/default.nix
-+++ b/pkgs/applications/misc/mob/default.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "mob";
--  version = "4.0.0";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "remotemobprogramming";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-c6Feex0FGxxOWBEHxe0GqPHv65EwMMdxIeehZUGbl0Q=";
-+    sha256 = "sha256-P3OxqJNhzO/aPC4Nj3vvBy5cxaahQv0IsjlIKya0p1w=";
-   };
- 
-   vendorSha256 = null;
+Installed Nix in multi-user mode on Linux Mint 21 (Ubuntu 22.04) using [these instructions](https://nixos.org/download.html)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Nix
+2.  `nix-env -iA nixpkgs.spyder`
+3. Launch Spyder (in terminal)
+
+### Expected behavior
+Hopefully I didn't misunderstand something here, but I would expect Spyder to launch normally.
+
+### Additional context
+I tried installing pyzmq manually with `nix-env -iA nixpkgs.python310Packages.pyzmq`, but the same error still shows up.
+
+### Notify maintainers
+@gebner
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-56-generic, Linux Mint, 21 (Vanessa), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/205497
