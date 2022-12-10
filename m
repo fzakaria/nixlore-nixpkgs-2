@@ -1,72 +1,41 @@
-From: "Joerie de Gram" <j.de.gram@gmail.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vmware-workstation: 16.2.3 -> 16.2.4
-Date: Sat, 10 Dec 2022 12:32:33 +0000
-Message-ID: <205456.patch.d79996799781@nixpkgs.nixlore.dev>
-In-Reply-To: <205456@nixpkgs.nixlore.dev>
-References: <205456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.strings: fix negative number handling for `toInt` and `toIntBase10`
+Date: Sat, 10 Dec 2022 12:34:46 +0000
+Message-ID: <205457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205456/commits/d79996799781364bdff55e1b6427c3cf9c054088
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205457
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/vmware-workstation/default.nix         | 8 ++++----
- pkgs/os-specific/linux/vmware/default.nix                 | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
- mode change 100755 => 100644 pkgs/applications/virtualization/vmware-workstation/default.nix
+The previous version would be unstable due to an input validation regex not expecting a `-` in front of the number.
 
-diff --git a/pkgs/applications/virtualization/vmware-workstation/default.nix b/pkgs/applications/virtualization/vmware-workstation/default.nix
-old mode 100755
-new mode 100644
-index 0863eae3bb04..8b861bb69960
---- a/pkgs/applications/virtualization/vmware-workstation/default.nix
-+++ b/pkgs/applications/virtualization/vmware-workstation/default.nix
-@@ -49,8 +49,8 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "vmware-workstation";
--  version = "16.2.3";
--  build = "19376536";
-+  version = "16.2.4";
-+  build = "20089737";
- 
-   buildInputs = [
-     libxslt
-@@ -76,8 +76,8 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals enableInstaller [ sqlite bzip2 ];
- 
-   src = fetchurl {
--    url = "https://download3.vmware.com/software/WKST-1623-LX-New/VMware-Workstation-Full-${version}-${build}.x86_64.bundle";
--    sha256 = "sha256-+JE1KnRfawcaBannIyEr1TNZTF7YXRYYaFMVq0/erbM=";
-+    url = "https://download3.vmware.com/software/WKST-1624-LX/VMware-Workstation-Full-${version}-${build}.x86_64.bundle";
-+    sha256 = "sha256-LkZwjbRmMO3JbNsRUU1eM49TAMRvUakBMumkzRHD88A=";
-   };
- 
-   unpackPhase = ''
-diff --git a/pkgs/os-specific/linux/vmware/default.nix b/pkgs/os-specific/linux/vmware/default.nix
-index ecc43bf3f3a9..7f5689d33743 100644
---- a/pkgs/os-specific/linux/vmware/default.nix
-+++ b/pkgs/os-specific/linux/vmware/default.nix
-@@ -7,8 +7,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "mkubecek";
-     repo = "vmware-host-modules";
--    rev = "w${vmware-workstation.version}-k5.18";
--    sha256 = "sha256-sAeCjaSrBXGP5szfCY5CpMrGwzCw4aM67EN+YfA3AWA=";
-+    rev = "d9244035eb0638ea4602f3e50beb5d9a7f441d03"; # tip of branch workstation-16.2.4
-+    sha256 = "sha256-SJhHfHxxhOlX2s2Nia5n+HB+/Th4fMDgxQjN/JHWKVc=";
-   };
- 
-   hardeningDisable = [ "pic" ];
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/mkubecek/vmware-host-modules";
-     license = licenses.gpl2Only;
-     platforms = [ "x86_64-linux" ];
--    broken = (kernel.kernelOlder "5.5" && kernel.isHardened) || kernel.kernelAtLeast "5.19";
-+    broken = (kernel.kernelOlder "5.5" && kernel.isHardened);
-     maintainers = with maintainers; [ deinferno ];
-   };
- }
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205457
+base-commit: f8fc2323e9ba9d25aebef0a15cec5ca5cabdc495
