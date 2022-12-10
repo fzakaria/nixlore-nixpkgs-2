@@ -1,22 +1,20 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spring: 105.0.1-1486-g8581792 -> 106.0
-Date: Sat, 10 Dec 2022 14:58:20 +0000
-Message-ID: <205214.r1212576424@nixpkgs.nixlore.dev>
-In-Reply-To: <205214@nixpkgs.nixlore.dev>
-References: <205214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] transmission: fix build on aarch64-darwin
+Date: Sat, 10 Dec 2022 14:59:44 +0000
+Message-ID: <205487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205214#pullrequestreview-1212576424
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205487
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #205230.
 
-Confirming it solves the following issue:
-```console
-error: Function called without required argument "python" at ./nixpkgs/pkgs/games/spring/default.nix:24, did you mean "jython", "python2" or "python3"?
-```
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205487
+base-commit: 3c469dff038de0027f0a492454f05e23fc01bbc7
