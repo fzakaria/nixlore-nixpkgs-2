@@ -1,60 +1,53 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python{27,310}Packages.ciso8601: remove unittest2, break on Python 2 (#203984)
-Date: Sat, 10 Dec 2022 09:53:20 +0000
-Message-ID: <205430.patch.6fc43b518297@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] linux: enable AMD SME, SEV, SEV-SE, SEV-SNP on x86_64
+Date: Sat, 10 Dec 2022 09:53:21 +0000
+Message-ID: <205430.patch.c0ae48175721@nixpkgs.nixlore.dev>
 In-Reply-To: <205430@nixpkgs.nixlore.dev>
 References: <205430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205430/commits/6fc43b5182977d995c0be4747c2068aa26b6860a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205430/commits/c0ae4817572173a4b4c45899d5d6e5a9c7c01d73
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ciso8601/default.nix          | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+Enables the following kernel config options for AMD CPUs on x86_64:
 
-diff --git a/pkgs/development/python-modules/ciso8601/default.nix b/pkgs/development/python-modules/ciso8601/default.nix
-index 79afe8500072..0c9a08d33a4f 100644
---- a/pkgs/development/python-modules/ciso8601/default.nix
-+++ b/pkgs/development/python-modules/ciso8601/default.nix
-@@ -1,14 +1,15 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, setuptools
-+, pytestCheckHook
- , pytz
--, unittest2
--, isPy27
- }:
- 
- buildPythonPackage rec {
-   pname = "ciso8601";
-   version = "2.2.0";
-+  format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "closeio";
-@@ -17,10 +18,17 @@ buildPythonPackage rec {
-     sha256 = "sha256-TqB1tQDgCkXu+QuzP6yBEH/xHxhhD/kGR2S0I8Osc5E=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
+- `CRYPTO_DEV_CCP`: Enables offloading of crypto operations to AMD's
+  Cryptographic Coprocessor (CCP). Also required by `KVM_AMD_SEV`.
+- `AMD_MEM_ENCRYPT`: Enables support for Secure Memory Encryption (SME).
+  Please note that `AMD_MEM_ENCRYPT_ACTIVE_BY_DEFAULT` is not enabled;
+  yet, you you can enable memory encryption by passing `mem_encrypt=on`
+  as a kernal command line option.
+- `KVM_AMD_SEV`: Enables launching Encrypted VMs (SEV) and Secure VMs
+  with Encrypted State (SEV-ES).
+- `SEV_GUEST`: Enables support for AMD Secure Encrypted Virtualization
+  with Secure Nested Paging (SEV-SNP). Built as module.
+
+Enabling these options is in line with other distros, e.g., Debian,
+Fedora or Arch Linux.
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 606a505885d9..f4921958b282 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -521,6 +521,15 @@ let
+       X86_SGX     = whenAtLeast "5.11" yes;
+       # Allow KVM guests to load SGX enclaves
+       X86_SGX_KVM = whenAtLeast "5.13" yes;
 +
-   checkInputs = [
-+    pytestCheckHook
-     pytz
--  ] ++ lib.optionals (isPy27) [
--    unittest2
-+  ];
-+
-+  pytestFlagsArray = [
-+    "tests/tests.py"
-   ];
++      # AMD Cryptographic Coprocessor (CCP)
++      CRYPTO_DEV_CCP  = yes;
++      # AMD SME
++      AMD_MEM_ENCRYPT = yes;
++      # AMD SEV and AMD SEV-SE
++      KVM_AMD_SEV     = whenAtLeast "4.16" yes;
++      # AMD SEV-SNP
++      SEV_GUEST       = whenAtLeast "5.19" module;
+     };
  
-   pythonImportsCheck = [ "ciso8601" ];
+     microcode = {
