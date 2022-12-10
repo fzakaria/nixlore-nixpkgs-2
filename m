@@ -1,31 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] prometheus-artifactory-exporter: fix typo
-Date: Sat, 10 Dec 2022 21:06:30 +0000
-Message-ID: <205550.patch.89dee9599b12@nixpkgs.nixlore.dev>
-In-Reply-To: <205550@nixpkgs.nixlore.dev>
-References: <205550@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.geopandas:_0.12.1_=E2=86=92_0.1?= =?utf-8?q?2.2?=
+Date: Sat, 10 Dec 2022 21:08:48 +0000
+Message-ID: <205546.c1345384880@nixpkgs.nixlore.dev>
+In-Reply-To: <205546@nixpkgs.nixlore.dev>
+References: <205546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205550/commits/89dee9599b12a6a866f6fff0f4a7fa73437d52e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205546#issuecomment-1345384880
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/artifactory-exporter.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 205546` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/prometheus/artifactory-exporter.nix b/pkgs/servers/monitoring/prometheus/artifactory-exporter.nix
-index fd34cbf8fb81..031da1c68475 100644
---- a/pkgs/servers/monitoring/prometheus/artifactory-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/artifactory-exporter.nix
-@@ -34,7 +34,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "JFrog Artifactory Prometheus Exporter";
-     homepage = "https://github.com/peimanja/artifactory_exporter";
--    chnagelog = "https://github.com/peimanja/artifactory_exporter/releases/tag/v${version}";
-+    changelog = "https://github.com/peimanja/artifactory_exporter/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ lbpdt ];
-   };
+  4 packages marked as broken and skipped:
+
+- python310Packages.bsuite
+- python310Packages.rlax
+- python39Packages.bsuite
+- python39Packages.rlax
+
+  1 package failed to build:
+
+- python39Packages.osmnx
+
+  9 packages built:
+
+- python310Packages.asf-search
+- python310Packages.geopandas
+- python310Packages.osmnx
+- python310Packages.plotnine
+- python310Packages.wktutils
+- python39Packages.asf-search
+- python39Packages.geopandas
+- python39Packages.plotnine
+- python39Packages.wktutils
+
+`osmnx` fails due to `trio-websocket`.
