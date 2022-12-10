@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django_hijack: 3.2.4 -> 3.2.5
-Date: Sat, 10 Dec 2022 02:09:05 +0000
-Message-ID: <203636.merged.1670638145@nixpkgs.nixlore.dev>
-In-Reply-To: <203636@nixpkgs.nixlore.dev>
-References: <203636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firejail: remove the need for qualifications
+Date: Sat, 10 Dec 2022 07:58:54 +0000
+Message-ID: <203779.merged.1670659134@nixpkgs.nixlore.dev>
+In-Reply-To: <203779@nixpkgs.nixlore.dev>
+References: <203779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203636
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203779
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f236449dc0ab0b651cf775f4a1b44d18fafd04fb.
+Merged into master as 578dcac1a2c103f7bb9590c58265676ea1917d9c.
