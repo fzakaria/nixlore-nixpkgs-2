@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/manual: document kernel backporting policy and implications of it
-Date: Sat, 10 Dec 2022 14:49:30 +0000
-Message-ID: <204780.c1345280326@nixpkgs.nixlore.dev>
-In-Reply-To: <204780@nixpkgs.nixlore.dev>
-References: <204780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lv_img_conv: init at 0.4.0
+Date: Sat, 10 Dec 2022 14:55:20 +0000
+Message-ID: <204924.c1345281327@nixpkgs.nixlore.dev>
+In-Reply-To: <204924@nixpkgs.nixlore.dev>
+References: <204924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204780#issuecomment-1345280326
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204924#issuecomment-1345281327
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/aggressive-kernel-removal-on-eol-in-nixos/23097/71
+@winterqt I have modified the PR to include your suggestions. The package is written in a really weird way, which required me to execute it using ts-node. According to https://github.com/lvgl/lv_img_conv#example-usage , you should be able to somehow execute the compiled version as well, but it never worked for me. In any case, feel free to review, I welcome any critique.
