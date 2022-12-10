@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] httplib: 0.11.1 -> 0.11.3
-Date: Sat, 10 Dec 2022 10:30:05 +0000
-Message-ID: <205427.r1212552936@nixpkgs.nixlore.dev>
-In-Reply-To: <205427@nixpkgs.nixlore.dev>
-References: <205427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyradio: 0.8.9.31 -> 0.8.9.32
+Date: Sat, 10 Dec 2022 10:33:48 +0000
+Message-ID: <205411.r1212553563@nixpkgs.nixlore.dev>
+In-Reply-To: <205411@nixpkgs.nixlore.dev>
+References: <205411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205427#pullrequestreview-1212552936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205411#pullrequestreview-1212553563
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
