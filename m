@@ -1,27 +1,19 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.notify-py: 0.3.3 -> 0.3.38
-Date: Sat, 10 Dec 2022 22:40:20 +0000
-Message-ID: <205413.c1345400368@nixpkgs.nixlore.dev>
-In-Reply-To: <205413@nixpkgs.nixlore.dev>
-References: <205413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulationstation-de: init at 1.2.6
+Date: Sat, 10 Dec 2022 22:41:20 +0000
+Message-ID: <205140.rc1045145100@nixpkgs.nixlore.dev>
+In-Reply-To: <205140.patch.d9fe904a1453@nixpkgs.nixlore.dev>
+References: <205140@nixpkgs.nixlore.dev> <205140.patch.d9fe904a1453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205413#issuecomment-1345400368
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205140#discussion_r1045145100
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/emulators/emulationstation-de/default.nix b/pkgs/applications/emulators/emulationstation-de/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, stdenv, fetchFromGitLab, cmake, SDL2, curl, ffmpeg, pugixml, pkgconf, freetype, freeimage, alsa-lib }:
 
-  2 packages failed to build:
-
-- python310Packages.toggl-cli
-- python39Packages.toggl-cli
-
-  4 packages built:
-
-- deltachat-cursed
-- mpdevil
-- python310Packages.notify-py
-- python39Packages.notify-py
+One attribute per line.
