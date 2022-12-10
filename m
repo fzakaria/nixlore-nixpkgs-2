@@ -1,15 +1,17 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: noto-fonts-cjk: does not display correctly since #166600
-Date: Fri, 09 Dec 2022 02:13:04 +0000
-Message-ID: <171976.c1343747907@nixpkgs.nixlore.dev>
-In-Reply-To: <171976@nixpkgs.nixlore.dev>
-References: <171976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudflared: init
+Date: Sat, 10 Dec 2022 20:19:51 +0000
+Message-ID: <171875.c1345376738@nixpkgs.nixlore.dev>
+In-Reply-To: <171875@nixpkgs.nixlore.dev>
+References: <171875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171976#issuecomment-1343747907
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171875#issuecomment-1345376738
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked and Discord PTB/Beta 0.0.38 uses Electron 17 now. But the stable build 0.0.21 is still at 13. It would be nice if someone could test the variable fonts and see if they work with the newer Discord builds.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1535
