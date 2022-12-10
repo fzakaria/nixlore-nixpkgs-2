@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.144 -> 0.0.145
-Date: Sat, 10 Dec 2022 07:38:36 +0000
-Message-ID: <205297.merged.1670657916@nixpkgs.nixlore.dev>
-In-Reply-To: <205297@nixpkgs.nixlore.dev>
-References: <205297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.poetry: 1.2.2 -> 1.3.0
+Date: Sat, 10 Dec 2022 07:40:57 +0000
+Message-ID: <205370.c1345172682@nixpkgs.nixlore.dev>
+In-Reply-To: <205370@nixpkgs.nixlore.dev>
+References: <205370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205297
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205370#issuecomment-1345172682
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78c259e2dc87b6039af1436e1d3fd6a76c9fbff8.
+Temporarily changed base to master so I can rebase on top of #205402.
