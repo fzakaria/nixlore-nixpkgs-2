@@ -1,19 +1,35 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libax25: init at 0.0.12-rc5
-Date: Sat, 10 Dec 2022 22:16:40 +0000
-Message-ID: <205376.c1345396136@nixpkgs.nixlore.dev>
-In-Reply-To: <205376@nixpkgs.nixlore.dev>
-References: <205376@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.geopandas:_0.12.1_=E2=86=92_0.1?= =?utf-8?q?2.2?=
+Date: Sat, 10 Dec 2022 22:30:41 +0000
+Message-ID: <205546.c1345398819@nixpkgs.nixlore.dev>
+In-Reply-To: <205546@nixpkgs.nixlore.dev>
+References: <205546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205376#issuecomment-1345396136
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205546#issuecomment-1345398819
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Great timing, been working on this recently myself. Any plans for ax25-tools and ax25-apps? If not I can share some derivations for them.
-> 
-> @mattmelling awesome! And ya exactly, Im going to push those up plus a few more that depend on libax25 immediately after this lands slightly_smiling_face
+Result of `nixpkgs-review pr 205546` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Great news! Please feel free to ping me in those PRs I'll be more than happy to test.
+  2 packages failed to build:
+
+- python310Packages.rlax
+- python39Packages.rlax
+
+  12 packages built:
+
+- python310Packages.asf-search
+- python310Packages.bsuite
+- python310Packages.geopandas
+- python310Packages.osmnx
+- python310Packages.plotnine
+- python310Packages.wktutils
+- python39Packages.asf-search
+- python39Packages.bsuite
+- python39Packages.geopandas
+- python39Packages.osmnx
+- python39Packages.plotnine
+- python39Packages.wktutils
