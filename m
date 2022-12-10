@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] build-support/rust: add cargoPurityFlag parameter
-Date: Fri, 09 Dec 2022 09:05:07 +0000
-Message-ID: <187838.rc1044230627@nixpkgs.nixlore.dev>
-In-Reply-To: <187838.patch.d70a3f03ee62@nixpkgs.nixlore.dev>
-References: <187838@nixpkgs.nixlore.dev> <187838.patch.d70a3f03ee62@nixpkgs.nixlore.dev>
+Date: Sat, 10 Dec 2022 10:42:30 +0000
+Message-ID: <187838.rc1045069347@nixpkgs.nixlore.dev>
+In-Reply-To: <187838.rc1044230627@nixpkgs.nixlore.dev>
+References: <187838@nixpkgs.nixlore.dev> <187838.rc1044230627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187838#discussion_r1044230627
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187838#discussion_r1045069347
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +  # indicated in the local copy of the index."
 > +  cargoBuildHookOffline = cargoBuildHookFlexible { cargoPurityFlag = "--offline"; };
 
-Not sure if we want to expose this or not. Could we easily inline this into build-rust-package?
+Ah, we can.
+
+The problem was that `cargoBuildHook` is already exposed and didn't take an argument, so it has to continue to be usable that way.
+
+For some reason I didn't notice that `cargoBuildHook` is a `callPackage` -- so I can add the argument there and give it a default argument that preserves the current behavior.
+
+See ~~39b524943abde4080a7429ba9b0f93c2df39c5b9~~ d70a3f03ee62
