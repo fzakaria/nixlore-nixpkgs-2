@@ -1,26 +1,31 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] document Import From Derivation (IFD) policy
-Date: Sat, 10 Dec 2022 10:47:06 +0000
-Message-ID: <204626.rc1045069786@nixpkgs.nixlore.dev>
-In-Reply-To: <204626.rc1044990086@nixpkgs.nixlore.dev>
-References: <204626@nixpkgs.nixlore.dev> <204626.rc1044990086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2raya: init at 2.0.0
+Date: Sat, 10 Dec 2022 11:30:20 +0000
+Message-ID: <204807.rc1045074126@nixpkgs.nixlore.dev>
+In-Reply-To: <204807.patch.08d651764f59@nixpkgs.nixlore.dev>
+References: <204807@nixpkgs.nixlore.dev> <204807.patch.08d651764f59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204626#discussion_r1045069786
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204807#discussion_r1045074126
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-> @@ -670,3 +670,18 @@ stdenv.mkDerivation {
->    ...
->  }
->  ```
+> diff --git a/nixos/modules/services/networking/v2raya.nix b/nixos/modules/services/networking/v2raya.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +{
+> +  options = {
+> +    services.v2raya = {
+> +      enable = options.mkEnableOption (mdDoc "the v2rayA service");
+> +    };
+> +  };
 > +
-> +### Import From Derivation {#ssec-import-from-derivation}
-> +
-> +Import From Derivation (IFD) is disallowed in Nixpkgs for performance reasons:
-> +[Hydra] evaluates the entire package set, and sequential builds during evalation would increase evaluation times to become impractical.
+> +  config = mkIf config.services.v2raya.enable {
 
-Thanks, good catch.
+```suggestion
+  config = mkIf config.services.v2raya.enable {
+    environment.systemPackages = [ pkgs.v2raya ];
+    
+```
