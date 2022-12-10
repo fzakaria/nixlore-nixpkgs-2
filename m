@@ -1,41 +1,74 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.strings: fix negative number handling for `toInt` and `toIntBase10`
-Date: Sat, 10 Dec 2022 12:34:46 +0000
-Message-ID: <205457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.strings: fix negative number handling for `toInt` and `toIntBase10`
+Date: Sat, 10 Dec 2022 12:34:47 +0000
+Message-ID: <205457.patch.62e863e98c8f@nixpkgs.nixlore.dev>
+In-Reply-To: <205457@nixpkgs.nixlore.dev>
+References: <205457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205457/commits/62e863e98c8f5c22c0dd4ee3845613a858262b4c
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous version would be unstable due to an input validation regex not expecting a `-` in front of the number.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The previous version would be unstable due to an input validation regex
+not expecting a '-' in front of the number.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205457
-base-commit: f8fc2323e9ba9d25aebef0a15cec5ca5cabdc495
+ lib/strings.nix    | 13 +++++++------
+ lib/tests/misc.nix |  4 ++++
+ 2 files changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/lib/strings.nix b/lib/strings.nix
+index b5f5a4d9060b..a5c3965f8f1a 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -807,9 +807,9 @@ rec {
+   */
+   toInt = str:
+     let
+-      # RegEx: Match any leading whitespace, then any digits, and finally match any trailing
+-      # whitespace.
+-      strippedInput = match "[[:space:]]*([[:digit:]]+)[[:space:]]*" str;
++      # RegEx: Match any leading whitespace, possibly a '-', one or more digits,
++      # and finally match any trailing whitespace.
++      strippedInput = match "[[:space:]]*(-?[[:digit:]]+)[[:space:]]*" str;
+ 
+       # RegEx: Match a leading '0' then one or more digits.
+       isLeadingZero = match "0[[:digit:]]+" (head strippedInput) == [];
+@@ -858,9 +858,10 @@ rec {
+   */
+   toIntBase10 = str:
+     let
+-      # RegEx: Match any leading whitespace, then match any zero padding, capture any remaining
+-      # digits after that, and finally match any trailing whitespace.
+-      strippedInput = match "[[:space:]]*0*([[:digit:]]+)[[:space:]]*" str;
++      # RegEx: Match any leading whitespace, then match any zero padding,
++      # capture possibly a '-' followed by one or more digits,
++      # and finally match any trailing whitespace.
++      strippedInput = match "[[:space:]]*0*(-?[[:digit:]]+)[[:space:]]*" str;
+ 
+       # RegEx: Match at least one '0'.
+       isZero = match "0+" (head strippedInput) == [];
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 31c938a8ffda..8295f7bfdf9c 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -339,6 +339,8 @@ runTests {
+     (0 == toInt " 0")
+     (0 == toInt "0 ")
+     (0 == toInt " 0 ")
++    (-1 == toInt "-1")
++    (-1 == toInt " -1 ")
+   ];
+ 
+   testToIntFails = testAllTrue [
+@@ -383,6 +385,8 @@ runTests {
+     (0 == toIntBase10 " 000000")
+     (0 == toIntBase10 "000000 ")
+     (0 == toIntBase10 " 000000 ")
++    (-1 == toIntBase10 "-1")
++    (-1 == toIntBase10 " -1 ")
+   ];
+ 
+   testToIntBase10Fails = testAllTrue [
