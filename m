@@ -1,15 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pam-reattach: init at 1.3
-Date: Sat, 10 Dec 2022 13:22:09 +0000
-Message-ID: <178894.c1345264198@nixpkgs.nixlore.dev>
-In-Reply-To: <178894@nixpkgs.nixlore.dev>
-References: <178894@nixpkgs.nixlore.dev>
+Date: Sat, 10 Dec 2022 17:18:13 +0000
+Message-ID: <178894.rc1045111771@nixpkgs.nixlore.dev>
+In-Reply-To: <178894.patch.1fb092b81ef3@nixpkgs.nixlore.dev>
+References: <178894@nixpkgs.nixlore.dev> <178894.patch.1fb092b81ef3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178894#issuecomment-1345264198
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178894#discussion_r1045111771
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #205466 for `release-22.11`.
+> diff --git a/pkgs/os-specific/darwin/pam-reattach/default.nix b/pkgs/os-specific/darwin/pam-reattach/default.nix
+> @@ -0,0 +1,45 @@
+> +{ lib, stdenv, fetchFromGitHub, cmake, openpam, darwin }:
+> +
+> +let
+> +  sdk =
+
+cleaned this up in #205509
