@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.authlib: 1.1.0 -> 1.2.0
-Date: Sat, 10 Dec 2022 13:16:12 +0000
-Message-ID: <205433.merged.1670678172@nixpkgs.nixlore.dev>
-In-Reply-To: <205433@nixpkgs.nixlore.dev>
-References: <205433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] [Backport release-22.11] GNOME: more updates
+Date: Sat, 10 Dec 2022 13:18:40 +0000
+Message-ID: <205135.r1212567678@nixpkgs.nixlore.dev>
+In-Reply-To: <205135@nixpkgs.nixlore.dev>
+References: <205135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205433
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205135#pullrequestreview-1212567678
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d48ac7bde76ba8837084228477ba5b099ae095f.
+Approved.
+
+I've specifically tested Mutter and GNOME Shell and components thereof, and various outstanding issues are certainly resolved there. Nothing appears to be broken either which is always a good sign from upstream. I can't speak for anything else, but those parts have definitely improved considerably since 43.1/43.0.
+
+Reviewed-by: necrophcodr <necrophcodr@users.noreply.github.com>
