@@ -1,15 +1,15 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-jdk: add JCEF support
-Date: Fri, 09 Dec 2022 12:01:29 +0000
-Message-ID: <196738.c1344221501@nixpkgs.nixlore.dev>
-In-Reply-To: <196738@nixpkgs.nixlore.dev>
-References: <196738@nixpkgs.nixlore.dev>
+Subject: Re: Incomplete documentation for "build-vm" options (can be used only inside "virtualisation.vmVariant")
+Date: Sat, 10 Dec 2022 09:04:21 +0000
+Message-ID: <196755.c1345190929@nixpkgs.nixlore.dev>
+In-Reply-To: <196755@nixpkgs.nixlore.dev>
+References: <196755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196738#issuecomment-1344221501
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196755#issuecomment-1345190929
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ifropc
+Apparently this issue is catching experts as well - see https://youtu.be/cfCqauM9ztM?t=1271
