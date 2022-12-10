@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libinput: 1.21.0 -> 1.22.1
-Date: Sat, 10 Dec 2022 00:02:03 +0000
-Message-ID: <205386.patch.ff69698e0c00@nixpkgs.nixlore.dev>
-In-Reply-To: <205386@nixpkgs.nixlore.dev>
-References: <205386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maturin: 0.13.0 -> 0.14.5
+Date: Sat, 10 Dec 2022 00:08:37 +0000
+Message-ID: <205211.c1344918647@nixpkgs.nixlore.dev>
+In-Reply-To: <205211@nixpkgs.nixlore.dev>
+References: <205211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205386/commits/ff69698e0c0065f70322dc2eea6a49fcfc70c6ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205211#issuecomment-1344918647
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libinput/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Found no new failures building all affected `python310Packages.*` on aarch64-linux.
 
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 5d5e90770f45..be8766144f39 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -45,7 +45,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "libinput";
--  version = "1.21.0";
-+  version = "1.22.1";
- 
-   outputs = [ "bin" "out" "dev" ];
- 
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     owner = "libinput";
-     repo = "libinput";
-     rev = version;
--    sha256 = "R94BdrjI4szNbVtQ+ydRNUg9clR8mkRL7+GE9b2FcDs=";
-+    sha256 = "RgwEp60Anr+CpJws6srIv/Qzk2r9NoekeNQ0UT3FRZ0=";
-   };
- 
-   patches = [
+This will need to be re-targeted at staging though using the method described in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
