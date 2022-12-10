@@ -1,35 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] build-support/rust: add cargoPurityFlag parameter
-Date: Sat, 10 Dec 2022 12:22:57 +0000
-Message-ID: <187838.c1345253448@nixpkgs.nixlore.dev>
+Date: Sat, 10 Dec 2022 12:44:11 +0000
+Message-ID: <187838.c1345257248@nixpkgs.nixlore.dev>
 In-Reply-To: <187838@nixpkgs.nixlore.dev>
 References: <187838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187838#issuecomment-1345253448
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187838#issuecomment-1345257248
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > would that resolve your concern
-> 
-> Somewhat.
+>I will prepare a concrete proposal that will limit the use of --offline to builds that use [patch] stanzas.
 
-I will prepare a concrete proposal that will limit the use of `--offline` to builds that use `[patch]` stanzas.  I hope you can take the time to review it.  Marking this as draft in the meantime.
+At this stage I don't see that this would change my mind, frankly I think merging it will make nixpkgs worse off overall.
 
-> > he motivating use is [patch] stanzas
-> 
-> Why is using `somedep = { git = "https://github.com/fork/repo", rev = "abc123" }` and adding the toml and lock to `cargoPatches` unsuitable?
+With more complicated cases like treewide patching it _may_  be more compelling but even after you update it with your proposal this PR is only a first step towards that.
 
-Because you have to regenerate the `Cargo.lock` file; that has two problems:
+I really don't think this should be merged until we can review the entire thing.
 
-1. Regenerating `Cargo.lock` files is an extremely-impure, extremely-not-hermetic operation.  It depends on the state of `crates.io` at the instant you regenerate it.  It isn't reproducible.
-
-2. There are 962 packages in nixpkgs that use `buildRustPackage`.  If even 10% of them depend on `ring` (likely to be true soon if not already due to `rustls`) then that's ~96 lockfiles to regenerate, and 96 `cargoPatch` files.  I don't think we want to clutter up nixpkgs with that...
-
-> We want people to use `cargoPatches` for packages in nixpkgs
-
-For patching a "leaf crate" (`[bin]` crate), sure, absolutely.
-
-However I don't think we want people using `cargoPatches` for widely-depended-upon library crates.  The amount of `cargoPatch`ing needed explodes combinatorially.
+I realize you may not want to put in all of that work in without some assurance that it will be merged but I don't see that I can offer that.
