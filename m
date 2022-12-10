@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] netbird: 0.11.4 -> 0.11.5
-Date: Sat, 10 Dec 2022 20:29:54 +0000
-Message-ID: <205535.merged.1670704194@nixpkgs.nixlore.dev>
-In-Reply-To: <205535@nixpkgs.nixlore.dev>
-References: <205535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2022.13 -> 1.2022.14
+Date: Sat, 10 Dec 2022 20:29:57 +0000
+Message-ID: <205532.merged.1670704197@nixpkgs.nixlore.dev>
+In-Reply-To: <205532@nixpkgs.nixlore.dev>
+References: <205532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205535
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205532
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as f5b25880ee67d32f182c9934e332c3d139a91cf2.
+Merged into master as e19d35a2a51bc72f4d593c0908b4798c0946b8a5.
