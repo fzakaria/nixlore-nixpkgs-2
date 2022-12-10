@@ -1,15 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] procyon: 0.6-prerelease -> 0.6.0
-Date: Sat, 10 Dec 2022 13:30:14 +0000
-Message-ID: <205461.merged.1670679014@nixpkgs.nixlore.dev>
-In-Reply-To: <205461@nixpkgs.nixlore.dev>
-References: <205461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/avahi: revert closing firewall port by default
+Date: Sat, 10 Dec 2022 13:34:44 +0000
+Message-ID: <205399.c1345266467@nixpkgs.nixlore.dev>
+In-Reply-To: <205399@nixpkgs.nixlore.dev>
+References: <205399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205461
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205399#issuecomment-1345266467
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 01b31e75c33e2978f126c8e20c887d672e15bbd3.
+Introduced in https://github.com/NixOS/nixpkgs/pull/204618
+
+Discussion at https://discourse.nixos.org/t/global-knob-to-always-set-openfirewall-false/23702/2
+
+I'm not sure we should revert this. I actually disabled this explicitly after being surprised by its default just like @rapenne-s.
