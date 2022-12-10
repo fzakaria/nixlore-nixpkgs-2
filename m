@@ -1,43 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F00=5F1.ocaml:_use_xorg?= =?utf-8?q?.*_packages_directly_ins=E2=80=A6?=
-Date: Sat, 10 Dec 2022 14:24:50 +0000
-Message-ID: <205480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocaml-ng.ocamlPackages_4_00_1.ocaml: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Sat, 10 Dec 2022 14:24:51 +0000
+Message-ID: <205480.patch.79eaf1dbb9bf@nixpkgs.nixlore.dev>
+In-Reply-To: <205480@nixpkgs.nixlore.dev>
+References: <205480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205480/commits/79eaf1dbb9bfed9876088b3826f50645f6b0b39c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…tead of xlibsWrapper indirection
-
 Validated as no material change in `out` output with `diffoscope`.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205480
-base-commit: a5717f4f9a4d0b95b8eb51e7ae2d94c75308dde9
+ pkgs/development/compilers/ocaml/4.00.1.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/ocaml/4.00.1.nix b/pkgs/development/compilers/ocaml/4.00.1.nix
+index 2033cbc32d23..c25da7346dd1 100644
+--- a/pkgs/development/compilers/ocaml/4.00.1.nix
++++ b/pkgs/development/compilers/ocaml/4.00.1.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, ncurses, xlibsWrapper }:
++{ lib, stdenv, fetchurl, fetchpatch, ncurses, libX11 }:
+ 
+ let
+    useX11 = !stdenv.isAarch32 && !stdenv.isMips;
+@@ -28,9 +28,9 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = "-fcommon";
+ 
+   prefixKey = "-prefix ";
+-  configureFlags = [ "-no-tk" ] ++ optionals useX11 [ "-x11lib" xlibsWrapper ];
++  configureFlags = [ "-no-tk" ] ++ optionals useX11 [ "-x11lib" libX11 ];
+   buildFlags = [ "world" ] ++ optionals useNativeCompilers [ "bootstrap" "world.opt" ];
+-  buildInputs = [ ncurses ] ++ optional useX11 xlibsWrapper;
++  buildInputs = [ ncurses ] ++ optionals useX11 [ libX11 ];
+   installTargets = "install" + optionalString useNativeCompilers " installopt";
+   preConfigure = ''
+     CAT=$(type -tp cat)
