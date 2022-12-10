@@ -1,17 +1,15 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: "harryprayiv" <harryprayiv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-linter: 0.5.0 -> 0.5.1
-Date: Sat, 10 Dec 2022 18:30:27 +0000
-Message-ID: <205449.r1212598895@nixpkgs.nixlore.dev>
-In-Reply-To: <205449@nixpkgs.nixlore.dev>
-References: <205449@nixpkgs.nixlore.dev>
+Subject: Re: "/nix/store/i0ziry58d9sfa7x5sv7i7ky8qkqimvya-systemd-252.1.drv" failed to build
+Date: Sat, 10 Dec 2022 18:32:13 +0000
+Message-ID: <205352.c1345356779@nixpkgs.nixlore.dev>
+In-Reply-To: <205352@nixpkgs.nixlore.dev>
+References: <205352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205449#pullrequestreview-1212598895
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205352#issuecomment-1345356779
+X-GitHub-Login: harryprayiv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stehessel <stehessel@users.noreply.github.com>
+The problem persists....
