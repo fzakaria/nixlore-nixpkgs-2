@@ -1,95 +1,45 @@
-From: "figsoda" <figsoda@pm.me>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] selene: 0.23.0 -> 0.23.1
-Date: Sat, 10 Dec 2022 22:33:34 +0000
-Message-ID: <205565.patch.f5e2b0daaf79@nixpkgs.nixlore.dev>
-In-Reply-To: <205565@nixpkgs.nixlore.dev>
-References: <205565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xnec2c: init at 4.4.12
+Date: Sat, 10 Dec 2022 22:52:44 +0000
+Message-ID: <205566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205565/commits/f5e2b0daaf791cd671d8b77e3d579c780ded5410
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205566
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kampfkarren/selene/compare/0.23.0...0.23.1
+###### Description of changes
 
-Changelog: https://github.com/kampfkarren/selene/blob/0.23.1/CHANGELOG.md
+>  Xnec2c is a high-performance multi-threaded electromagnetic simulation package to model antenna near- and far-field radiation patterns for Linux and UNIX operating systems.
+
+This is an antenna modelling program that is popular with radio hams.
+
+https://www.xnec2c.org/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/selene/default.nix | 30 +++++++++++++++++------
- pkgs/top-level/all-packages.nix           |  4 +--
- 2 files changed, 24 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/tools/selene/default.nix b/pkgs/development/tools/selene/default.nix
-index ec780ccef057..5ca33613c96d 100644
---- a/pkgs/development/tools/selene/default.nix
-+++ b/pkgs/development/tools/selene/default.nix
-@@ -1,30 +1,46 @@
- { lib
- , rustPlatform
- , fetchFromGitHub
-+, fetchpatch
- , robloxSupport ? true
- , pkg-config
- , openssl
- , stdenv
--, Security
-+, darwin
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "selene";
--  version = "0.23.0";
-+  version = "0.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "kampfkarren";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-z1jefnWtaV97kq7CpfKsnFOgLHXDBonsmZTfUKJ4VIM=";
-+    sha256 = "sha256-gD49OzhpO059wawA+PJc8SIYQ23965LF21zqIfj62Y4=";
-   };
- 
--  cargoSha256 = "sha256-TjkileWGB7ocBJPGh2Bm1ucigwL4j/uXgIOAonPHjbA=";
-+  cargoSha256 = "sha256-oekqM/Jvh0z6O6iJhSi7Ph5gsF5Fssr5ItKpmyozhPk=";
- 
--  nativeBuildInputs = lib.optional robloxSupport pkg-config;
-+  patches = [
-+    # fix broken test
-+    # https://github.com/kampfkarren/selene/pull/471
-+    (fetchpatch {
-+      name = "fix-test-roblox-incorrect-roact-usage.patch";
-+      url = "https://github.com/kampfkarren/selene/commit/f4abf9f3fb639b372fe4ac47449f8a1e455c28a5.patch";
-+      sha256 = "sha256-nk7HGygXXu91cqiRZBA/sLBlaJLkNg90C2NX8Kr1WGA=";
-+    })
-+  ];
- 
--  buildInputs = lib.optional robloxSupport openssl
--    ++ lib.optional (robloxSupport && stdenv.isDarwin) Security;
-+  nativeBuildInputs = lib.optionals robloxSupport [
-+    pkg-config
-+  ];
-+
-+  buildInputs = lib.optionals robloxSupport [
-+    openssl
-+  ] ++ lib.optional (robloxSupport && stdenv.isDarwin) [
-+    darwin.apple_sdk.frameworks.Security
-+  ];
- 
-   buildNoDefaultFeatures = !robloxSupport;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a13a4a8fa98..c3a7d69d1209 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17963,9 +17963,7 @@ with pkgs;
- 
-   segger-ozone = callPackage ../development/tools/misc/segger-ozone { };
- 
--  selene = callPackage ../development/tools/selene {
--    inherit (darwin.apple_sdk.frameworks) Security;
--  };
-+  selene = callPackage ../development/tools/selene { };
- 
-   shadowenv = callPackage ../tools/misc/shadowenv {
-     inherit (darwin.apple_sdk.frameworks) Security;
+GitHub: https://github.com/NixOS/nixpkgs/pull/205566
+base-commit: 32cc7e8de25aa72a2242f63107c60735f10993ee
