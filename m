@@ -1,41 +1,69 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchgit: require sparseCheckout be a list of strings
-Date: Sat, 10 Dec 2022 14:51:02 +0000
-Message-ID: <205485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchgit: require sparseCheckout be a list of strings
+Date: Sat, 10 Dec 2022 14:51:03 +0000
+Message-ID: <205485.patch.738e846795dd@nixpkgs.nixlore.dev>
+In-Reply-To: <205485@nixpkgs.nixlore.dev>
+References: <205485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205485/commits/738e846795dd7094e1e6c5b44bf69cb923b56076
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Passing a (multi-line) string was deprecated in #200082 in favour of list of strings, but still supported (with warning). Now, enforce use of list of strings.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Passing a (multi-line) string was deprecated in #200082 in favour of
+list of strings, but still supported (with warning). Now, enforce use of
+list of strings.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205485
-base-commit: 65a31bffd8491a2d7314c8b392d30c459b811fd7
+ pkgs/build-support/fetchgit/default.nix    | 10 +++++-----
+ pkgs/build-support/fetchgithub/default.nix |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index 1fec0c887474..5528a062d59c 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -55,16 +55,16 @@ in
+ */
+ 
+ assert deepClone -> leaveDotGit;
+-assert nonConeMode -> !(sparseCheckout == "" || sparseCheckout == []);
++assert nonConeMode -> (sparseCheckout != []);
+ 
+ if md5 != "" then
+   throw "fetchgit does not support md5 anymore, please use sha256"
+ else if hash != "" && sha256 != "" then
+   throw "Only one of sha256 or hash can be set"
++else if builtins.isString sparseCheckout then
++  # Changed to throw on 2022-12-10
++  throw "Please provide directories/patterns for sparse checkout as a list of strings. Passing a (multi-line) string is not supported any more."
+ else
+-# Added 2022-11-12
+-lib.warnIf (builtins.isString sparseCheckout)
+-  "Please provide directories/patterns for sparse checkout as a list of strings. Support for passing a (multi-line) string is deprecated and will be removed in the next release."
+ stdenvNoCC.mkDerivation {
+   inherit name;
+   builder = ./builder.sh;
+@@ -85,7 +85,7 @@ stdenvNoCC.mkDerivation {
+   # git-sparse-checkout(1) says:
+   # > When the --stdin option is provided, the directories or patterns are read
+   # > from standard in as a newline-delimited list instead of from the arguments.
+-  sparseCheckout = if builtins.isString sparseCheckout then sparseCheckout else builtins.concatStringsSep "\n" sparseCheckout;
++  sparseCheckout = builtins.concatStringsSep "\n" sparseCheckout;
+ 
+   inherit url rev leaveDotGit fetchLFS fetchSubmodules deepClone branchName nonConeMode postFetch;
+ 
+diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+index fcde7447cbd3..687d3199728b 100644
+--- a/pkgs/build-support/fetchgithub/default.nix
++++ b/pkgs/build-support/fetchgithub/default.nix
+@@ -24,7 +24,7 @@ let
+   };
+   passthruAttrs = removeAttrs args [ "owner" "repo" "rev" "fetchSubmodules" "forceFetchGit" "private" "githubBase" "varPrefix" ];
+   varBase = "NIX${if varPrefix == null then "" else "_${varPrefix}"}_GITHUB_PRIVATE_";
+-  useFetchGit = fetchSubmodules || (leaveDotGit == true) || deepClone || forceFetchGit || !(sparseCheckout == "" || sparseCheckout == []);
++  useFetchGit = fetchSubmodules || (leaveDotGit == true) || deepClone || forceFetchGit || (sparseCheckout != []);
+   # We prefer fetchzip in cases we don't need submodules as the hash
+   # is more stable in that case.
+   fetcher = if useFetchGit then fetchgit else fetchzip;
