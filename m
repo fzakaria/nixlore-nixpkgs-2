@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioshelly: 5.1.0 -> 5.1.1
-Date: Sat, 10 Dec 2022 10:12:24 +0000
-Message-ID: <205424.r1212516712@nixpkgs.nixlore.dev>
-In-Reply-To: <205424@nixpkgs.nixlore.dev>
-References: <205424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aionanoleaf: 0.2.0 -> 0.2.1
+Date: Sat, 10 Dec 2022 10:13:58 +0000
+Message-ID: <205422.r1212519834@nixpkgs.nixlore.dev>
+In-Reply-To: <205422@nixpkgs.nixlore.dev>
+References: <205422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205424#pullrequestreview-1212516712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205422#pullrequestreview-1212519834
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
