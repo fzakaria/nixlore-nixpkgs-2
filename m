@@ -1,32 +1,35 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Sat, 10 Dec 2022 01:16:09 +0000
-Message-ID: <205190.rc1044940102@nixpkgs.nixlore.dev>
-In-Reply-To: <205190.r1211379176@nixpkgs.nixlore.dev>
-References: <205190@nixpkgs.nixlore.dev> <205190.r1211379176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sapling: a few tweaks
+Date: Sat, 10 Dec 2022 01:18:29 +0000
+Message-ID: <205320.rc1044940524@nixpkgs.nixlore.dev>
+In-Reply-To: <205320.patch.0da304bc6551@nixpkgs.nixlore.dev>
+References: <205320@nixpkgs.nixlore.dev> <205320.patch.0da304bc6551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1044940102
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205320#discussion_r1044940524
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path-design.md b/lib/path-design.md
-> @@ -0,0 +1,188 @@
+> diff --git a/pkgs/applications/version-management/sapling/default.nix b/pkgs/applications/version-management/sapling/default.nix
+> @@ -123,6 +125,25 @@ let
 > [...]
-> +Notably we do not make the assumption that we can turn paths into strings using `toString path`.
-> +
-> +## Design decisions
-> +
-> +Each subsection here contains a decision along with arguments and counter-arguments for (+) and against (-) that decision.
-> +
-> +### Leading dots for subpaths
-> +[leading-dots]: #leading-dots-for-subpaths
-
-The arguments all apply to relative paths, too.
+> +    # 1) This applies on all systems (so no conditional a la postFixup)
+> +    # 2) This doesn't require any kind of fixup itself, so we leave it out
+> +    #    of postFixup for that reason, too
+> +    # 3) If asked, we optionally patch in a hardcoded path to the 'nodejs' package,
+> +    #    so that 'sl web' always works
+> +    # 4) 'sl web' will still work if 'nodejs' is in $PATH, just not OOTB
+> +    preFixup = ''
+> +      sitepackages=$out/lib/${python38Packages.python.libPrefix}/site-packages
 
 ```suggestion
-### Leading dots for relative paths
-[leading-dots]: #leading-dots
+      sitepackages=$out/${python38Packages.python.sitePackages}
 ```
+
+```suggestion
+      sitepackages=$out/${python38.sitePackages}
+``` 
+
+Also python38 is EOL and we no longer support it.
