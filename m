@@ -1,41 +1,90 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tox-node: 0.1.1 -> 0.2.0
-Date: Sat, 10 Dec 2022 07:41:55 +0000
-Message-ID: <205417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tox-node: 0.1.1 -> 0.2.0
+Date: Sat, 10 Dec 2022 07:41:56 +0000
+Message-ID: <205417.patch.d7b2de44c31b@nixpkgs.nixlore.dev>
+In-Reply-To: <205417@nixpkgs.nixlore.dev>
+References: <205417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205417/commits/d7b2de44c31bdf47fe9b1881e253fc6ef0e7f781
 X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-tox-node 0.2.0 which uses pure rust crypto and doesn't depend on libsodium/pkg-config anymore.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205417
-base-commit: 5d6fa6fdeb97ce5763f8bc2fa7b4185c3562c43a
+ .../modules/services/networking/tox-node.nix  |  2 +-
+ pkgs/tools/networking/tox-node/default.nix    | 37 ++++++-------------
+ 2 files changed, 12 insertions(+), 27 deletions(-)
+
+diff --git a/nixos/modules/services/networking/tox-node.nix b/nixos/modules/services/networking/tox-node.nix
+index fa5b241f9183..884fd55dae51 100644
+--- a/nixos/modules/services/networking/tox-node.nix
++++ b/nixos/modules/services/networking/tox-node.nix
+@@ -8,7 +8,7 @@ let
+   homeDir = "/var/lib/tox-node";
+ 
+   configFile = let
+-    src = "${pkg.src}/dpkg/config.yml";
++    src = "${pkg.src}/tox_node/dpkg/config.yml";
+     confJSON = pkgs.writeText "config.json" (
+       builtins.toJSON {
+         log-type = cfg.logType;
+diff --git a/pkgs/tools/networking/tox-node/default.nix b/pkgs/tools/networking/tox-node/default.nix
+index 80d20a7ce7f7..79586e9c1995 100644
+--- a/pkgs/tools/networking/tox-node/default.nix
++++ b/pkgs/tools/networking/tox-node/default.nix
+@@ -1,42 +1,27 @@
+-{ lib, rustPlatform, fetchFromGitHub
+-, libsodium, openssl
+-, pkg-config
+-, fetchpatch
+-}:
++{ lib, rustPlatform, fetchFromGitHub, nix-update-script }:
+ 
+-with rustPlatform;
+-
+-buildRustPackage rec {
++rustPlatform.buildRustPackage rec {
+   pname = "tox-node";
+-  version = "0.1.1";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tox-rs";
+-    repo = "tox-node";
++    repo = "tox";
+     rev = "v${version}";
+-    sha256 = "sha256-tB6v2NEBdTNHf89USdQOr/pV0mbxxb8ftOYPPJMvz5Y=";
++    sha256 = "sha256-3ZRpri3WxwHjMq88TxRJAaTXMui8N1uLek+q8g5PGD4=";
+   };
+ 
+-  cargoPatches = [
+-    # update cargo lock
+-    (fetchpatch {
+-      url = "https://github.com/tox-rs/tox-node/commit/63712d49d84e55df7bba9710e129780bbc636de3.patch";
+-      sha256 = "sha256-jI6b5IHsAuGuM+7sPCdFnOOuV6K9rBmc5QqU5x72Fl0=";
+-    })
+-  ];
+-
+-  buildInputs = [ libsodium openssl ];
+-  nativeBuildInputs = [ pkg-config ];
++  buildAndTestSubdir = "tox_node";
+ 
+-  SODIUM_USE_PKG_CONFIG = "yes";
++  cargoSha256 = "sha256-L5IvYA32W8cTnuWjeljge5X+LZ912ugtcvEKXLqYZ+k=";
+ 
+-  doCheck = false;
+-
+-  cargoSha256 = "sha256-yHsYjKJJNjepvcNszj4XQ0DbOY3AEJMZOnz0cAiwO1A=";
++  passthru.updateScript = nix-update-script {
++    attrPath = pname;
++  };
+ 
+   meta = with lib; {
+     description = "A server application to run tox node written in pure Rust";
+-    homepage = "https://github.com/tox-rs/tox-node";
++    homepage = "https://github.com/tox-rs/tox";
+     license = [ licenses.gpl3Plus ];
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ suhr kurnevsky ];
