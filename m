@@ -1,101 +1,39 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 11.5.8 -> 12.0.3
-Date: Sat, 10 Dec 2022 13:11:34 +0000
-Message-ID: <205463.patch.4ca106a6a033@nixpkgs.nixlore.dev>
-In-Reply-To: <205463@nixpkgs.nixlore.dev>
-References: <205463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.urllib3: 1.26.12 -> 1.26.13
+Date: Sat, 10 Dec 2022 13:12:42 +0000
+Message-ID: <205464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205463/commits/4ca106a6a033ad7acb13c27bf53b5476e8a443fe
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205464
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://blog.torproject.org/new-release-tor-browser-120/
-* https://blog.torproject.org/new-release-tor-browser-1201/
-* https://blog.torproject.org/new-release-tor-browser-1202/
-* https://blog.torproject.org/new-release-tor-browser-1203/
+###### Description of changes
 
-Fix an issue in 12.0.x where TBB fails to connect to its Tor socket, by
-cleaning up $XDG_RUNTIME_DIR/Tor*.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tor-browser-bundle-bin/default.nix        | 21 ++++++++++---------
- 1 file changed, 11 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 43865f051ba2..f89fdf417704 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -26,6 +26,7 @@
- , pulseaudioSupport ? mediaSupport
- , libpulseaudio
- , apulse
-+, alsa-lib
- 
- # Media support (implies audio support)
- , mediaSupport ? true
-@@ -57,6 +58,7 @@ let
-   libPath = lib.makeLibraryPath libPkgs;
- 
-   libPkgs = [
-+    alsa-lib
-     atk
-     cairo
-     dbus
-@@ -85,9 +87,9 @@ let
-   fteLibPath = lib.makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "11.5.8";
-+  version = "12.0.3";
- 
--  lang = "en-US";
-+  lang = "ALL";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-@@ -97,7 +99,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "sha256-/KK9oTijk5dEziAwp5966NaM2V4k1mtBjTJq88Ct7N0=";
-+      hash = "sha256-bOGY/RdwD6O7QIuOiBw7OVnZfpumGGso6hwMJJwN2g0=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -107,7 +109,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "sha256-TGdJ5yIeo0YQ4XSsb9lv3vuW6qEjhFe7KBmkjYO6fAc=";
-+      hash = "sha256-t1tnEZtiRig2r8GNJpqT+J0XoxCLMyUsI9tX6aa0lYk=";
-     };
-   };
- in
-@@ -291,13 +293,9 @@ stdenv.mkDerivation rec {
-     # TBB will fail if ownership is too permissive
-     chmod 0700 "\$HOME/TorBrowser/Data/Tor"
- 
--    # Initialize the browser profile state.  Note that the only data
--    # copied from the Store payload is the initial bookmark file, which is
--    # never updated once created.  All other files under user's profile
--    # dir are generated by TBB.
-+    # Initialize the browser profile state.
-+    # All files under user's profile dir are generated by TBB.
-     mkdir -p "\$HOME/TorBrowser/Data/Browser/profile.default"
--    cp -u --no-preserve=mode,owner "$TBB_IN_STORE/TorBrowser/Data/Browser/profile.default/bookmarks.html" \
--      "\$HOME/TorBrowser/Data/Browser/profile.default/bookmarks.html"
- 
-     # Clear some files if the last known store path is different from the new one
-     : "\''${KNOWN_STORE_PATH:=\$HOME/known-store-path}"
-@@ -325,6 +323,9 @@ stdenv.mkDerivation rec {
-     # chance that TBB would continue using old font files.
-     rm -rf "\$HOME/.cache/fontconfig"
- 
-+    # Workaround a bug in 12.0.X that Tor directories are not cleaned up and tor gets confused where its socket is
-+    rm -rf \$XDG_RUNTIME_DIR/Tor*
-+
-     # Manually specify data paths (by default TB attempts to create these in the store)
-     {
-       echo "user_pref(\"extensions.torlauncher.toronionauthdir_path\", \"\$HOME/TorBrowser/Data/Tor/onion-auth\");"
+GitHub: https://github.com/NixOS/nixpkgs/pull/205464
+base-commit: 278e5b3d125d60c7c548beeaaa241cb27d690c32
