@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnglab: init at 0.5.0
-Date: Fri, 09 Dec 2022 09:38:17 +0000
-Message-ID: <194082.c1344075825@nixpkgs.nixlore.dev>
-In-Reply-To: <194082@nixpkgs.nixlore.dev>
-References: <194082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pylink-square: 0.14.2 -> 1.0.0
+Date: Sat, 10 Dec 2022 06:06:23 +0000
+Message-ID: <194392.r1212446326@nixpkgs.nixlore.dev>
+In-Reply-To: <194392@nixpkgs.nixlore.dev>
+References: <194392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194082#issuecomment-1344075825
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194392#pullrequestreview-1212446326
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably some casing collision in some files due to apfs.
+Approved.
+
+LGTM
+
+Reviewed-by: jollheef <jollheef@users.noreply.github.com>
