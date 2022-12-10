@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F00=5F1.ocaml:_use_?= =?utf-8?q?xorg.*_packages_directly_ins=E2=80=A6?=
-Date: Sat, 10 Dec 2022 14:28:04 +0000
-Message-ID: <205480.c1345276529@nixpkgs.nixlore.dev>
-In-Reply-To: <205480@nixpkgs.nixlore.dev>
-References: <205480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infracost: 0.10.13 -> 0.10.14
+Date: Sat, 10 Dec 2022 14:28:08 +0000
+Message-ID: <205428.r1212573878@nixpkgs.nixlore.dev>
+In-Reply-To: <205428@nixpkgs.nixlore.dev>
+References: <205428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205480#issuecomment-1345276529
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205428#pullrequestreview-1212573878
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205480` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: davegallant <davegallant@users.noreply.github.com>
