@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rodrgz" <rodrgz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: fix build
-Date: Sat, 10 Dec 2022 18:45:04 +0000
-Message-ID: <205193.c1345359829@nixpkgs.nixlore.dev>
-In-Reply-To: <205193@nixpkgs.nixlore.dev>
-References: <205193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river-tag-overlay: init at 1.0.0
+Date: Sat, 10 Dec 2022 18:48:34 +0000
+Message-ID: <205513.rc1045123838@nixpkgs.nixlore.dev>
+In-Reply-To: <205513.patch.aba66717cf63@nixpkgs.nixlore.dev>
+References: <205513@nixpkgs.nixlore.dev> <205513.patch.aba66717cf63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205193#issuecomment-1345359829
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205513#discussion_r1045123838
+X-GitHub-Login: rodrgz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build log mentions you're still trying to apply the patch that has been removed by this PR. Are you sure your nixpkgs checkout is past that merged PR?
+> diff --git a/pkgs/applications/misc/river-tag-overlay/default.nix b/pkgs/applications/misc/river-tag-overlay/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  makeFlags = [
+> +    "DESTDIR=${placeholder ''out''}"
+> +    "PREFIX="
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A pop-up showing tag status";
+> +    homepage = "https://git.sr.ht/~leon_plickat/lswt";
+
+The homepage is wrong
