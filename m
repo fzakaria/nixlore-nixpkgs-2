@@ -1,48 +1,63 @@
-From: "Hraban Luyat" <hraban@0brg.net>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] sbcl: 2.2.10 -> 2.2.11
-Date: Sat, 10 Dec 2022 09:52:53 +0000
-Message-ID: <205430.patch.6f6f5f908b5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] tzdata: 2022f -> 2022g
+Date: Sat, 10 Dec 2022 09:52:54 +0000
+Message-ID: <205430.patch.947219042134@nixpkgs.nixlore.dev>
 In-Reply-To: <205430@nixpkgs.nixlore.dev>
 References: <205430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205430/commits/6f6f5f908b5bdf1ecb241dbb677e0658767eab4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205430/commits/9472190421345df29e79b45c55b9bc5abb39f7bb
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://mm.icann.org/pipermail/tz-announce/2022-November/000076.html
 ---
- pkgs/development/compilers/sbcl/2.x.nix | 4 ++++
- pkgs/top-level/all-packages.nix         | 3 ++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/data/misc/tzdata/default.nix | 19 ++++---------------
+ 1 file changed, 4 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/compilers/sbcl/2.x.nix b/pkgs/development/compilers/sbcl/2.x.nix
-index 85b3881e3a15..aa27e76d659e 100644
---- a/pkgs/development/compilers/sbcl/2.x.nix
-+++ b/pkgs/development/compilers/sbcl/2.x.nix
-@@ -57,6 +57,10 @@ let
-     "2.2.10" = {
-       sha256 = "sha256-jMPDqHYSI63vFEqIcwsmdQg6Oyb6FV1wz5GruTXpCDM=";
-     };
-+
-+    "2.2.11" = {
-+      sha256 = "sha256-NgfWgBZzGICEXO1dXVXGBUzEnxkSGhUCfmxWB66Elt8=";
-+    };
-   };
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index 1453b3899ef7..81f23c9a828f 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -1,17 +1,17 @@
+-{ lib, stdenv, fetchurl, fetchpatch, buildPackages }:
++{ lib, stdenv, fetchurl, buildPackages }:
  
- in with versionMap.${version};
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7899edd08b9b..f4d846801723 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15311,7 +15311,8 @@ with pkgs;
-   sbcl_2_2_6 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.2.6"; };
-   sbcl_2_2_9 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.2.9"; };
-   sbcl_2_2_10 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.2.10"; };
--  sbcl = sbcl_2_2_10;
-+  sbcl_2_2_11 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.2.11"; };
-+  sbcl = sbcl_2_2_11;
+ stdenv.mkDerivation rec {
+   pname = "tzdata";
+-  version = "2022f";
++  version = "2022g";
  
-   roswell = callPackage ../development/tools/roswell { };
+   srcs = [
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
+-      hash = "sha256-mZDXH2ddISVnuTH+iq4cq3An+J/vuKedgIppM6Z68AA=";
++      hash = "sha256-RJHbgoGulKhNk55Ce92D3DifJnZNJ9mlxS14LBZ2RHg=";
+     })
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
+-      hash = "sha256-5FQ+kPhPkfqCgJ6piTAFL9vBOIDIpiPuOk6qQvimTBU=";
++      hash = "sha256-lhC7C5ZW/0BMNhpB8yhtpTBktUadhPAMnLIxTIYU2nQ=";
+     })
+   ];
  
+@@ -19,17 +19,6 @@ stdenv.mkDerivation rec {
+ 
+   patches = lib.optionals stdenv.hostPlatform.isWindows [
+     ./0001-Add-exe-extension-for-MS-Windows-binaries.patch
+-  ] ++ [
+-    (fetchpatch {
+-      name = "fix-get-random-on-osx-1.patch";
+-      url = "https://github.com/eggert/tz/commit/5db8b3ba4816ccb8f4ffeb84f05b99e87d3b1be6.patch";
+-      hash = "sha256-FevGjiSahYwEjRUTvRY0Y6/jUO4YHiTlAAPixzEy5hw=";
+-    })
+-    (fetchpatch {
+-      name = "fix-get-random-on-osx-2.patch";
+-      url = "https://github.com/eggert/tz/commit/841183210311b1d4ffb4084bfde8fa8bdf3e6757.patch";
+-      hash = "sha256-1tUTZBMT7V463P7eygpFS6/k5gTeeXumk5+V4gdKpEI=";
+-    })
+   ];
+ 
+   outputs = [ "out" "bin" "man" "dev" ];
