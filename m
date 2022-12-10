@@ -1,27 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tanshihaj" <tanshihaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waynergy: init at 0.0.13
-Date: Thu, 08 Dec 2022 22:23:45 +0000
-Message-ID: <196478.rc1043880198@nixpkgs.nixlore.dev>
-In-Reply-To: <196478.rc998157362@nixpkgs.nixlore.dev>
-References: <196478@nixpkgs.nixlore.dev> <196478.rc998157362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: add aarch64-darwin support
+Date: Sat, 10 Dec 2022 17:30:48 +0000
+Message-ID: <196133.rc1045113084@nixpkgs.nixlore.dev>
+In-Reply-To: <196133.rc1013277752@nixpkgs.nixlore.dev>
+References: <196133@nixpkgs.nixlore.dev> <196133.rc1013277752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196478#discussion_r1043880198
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196133#discussion_r1045113084
+X-GitHub-Login: tanshihaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/waynergy/default.nix b/pkgs/tools/wayland/waynergy/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+> @@ -31,19 +42,33 @@ in
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "waynergy";
-> +  version = "0.0.13";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "r-c-f";
-> +    repo = "waynergy";
-> +    rev = "refs/tags/v${version}";
+>    v2 = flutterDrv {
+>      pname = "flutter";
+>      version = "2.10.5";
+>      dartVersion = "2.16.2";
+> -    hash = "sha256-DTZwxlMUYk8NS1SaWUJolXjD+JnRW73Ps5CdRHDGnt0=";
+> +    flutterHash = {
+> +      linux = "sha256-DTZwxlMUYk8NS1SaWUJolXjD+JnRW73Ps5CdRHDGnt0=";
+> +    };
 
-refs/tags was correct too fyi
+It is hash for for arch-independent source of flutter. I think we need to leave at as linux.
