@@ -1,15 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brev-cli: 0.6.185 -> 0.6.186
-Date: Sat, 10 Dec 2022 14:18:16 +0000
-Message-ID: <205378.merged.1670681896@nixpkgs.nixlore.dev>
-In-Reply-To: <205378@nixpkgs.nixlore.dev>
-References: <205378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry2nix: 1.38.0 -> 1.39.1
+Date: Sat, 10 Dec 2022 14:19:37 +0000
+Message-ID: <205429.rc1045091324@nixpkgs.nixlore.dev>
+In-Reply-To: <205429.rc1045083780@nixpkgs.nixlore.dev>
+References: <205429@nixpkgs.nixlore.dev> <205429.rc1045083780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205378
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205429#discussion_r1045091324
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f82f0ec1b70b2879c3f3d9a1015a05c73a90a17c.
+> diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
+> @@ -1078,9 +1078,9 @@ lib.composeManyExtensions [
+>  
+>            buildInputs = old.buildInputs or [ ] ++ [
+>              pkgs.which
+> -          ] ++ lib.optionals enableGhostscript [
+> +          ] ++ lib.optional enableGhostscript [
+>              pkgs.ghostscript
+> -          ] ++ lib.optionals stdenv.isDarwin [
+> +          ] ++ lib.optional stdenv.isDarwin [
+
+Indeed it will, I've audited all overrides for the same problem and found a few more which have all been corrected.
