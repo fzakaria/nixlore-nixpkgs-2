@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.acquire: 3.2 -> 3.3
-Date: Sat, 10 Dec 2022 16:13:12 +0000
-Message-ID: <205498.c1345297132@nixpkgs.nixlore.dev>
-In-Reply-To: <205498@nixpkgs.nixlore.dev>
-References: <205498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] russ: init at unstable-2022-11-19
+Date: Sat, 10 Dec 2022 16:15:16 +0000
+Message-ID: <205478.r1212583343@nixpkgs.nixlore.dev>
+In-Reply-To: <205478@nixpkgs.nixlore.dev>
+References: <205478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205498#issuecomment-1345297132
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205478#pullrequestreview-1212583343
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- acquire (python310Packages.acquire)
-- python39Packages.acquire
+Sorry, I didn't spot before that ofborg is failing on darwin. I think it'll work if you add `++ lib.optional stdenv.isDarwin Security` to build inputs.
