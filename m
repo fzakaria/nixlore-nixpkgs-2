@@ -1,25 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmodbus: 3.1.9 -> 3.1.10
-Date: Sat, 10 Dec 2022 15:08:30 +0000
-Message-ID: <205468.c1345283916@nixpkgs.nixlore.dev>
-In-Reply-To: <205468@nixpkgs.nixlore.dev>
-References: <205468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/minimal: remove environment.noXlibs true default
+Date: Sat, 10 Dec 2022 15:09:00 +0000
+Message-ID: <205318.rc1045096475@nixpkgs.nixlore.dev>
+In-Reply-To: <205318.patch.0da0fdeb7eb2@nixpkgs.nixlore.dev>
+References: <205318@nixpkgs.nixlore.dev> <205318.patch.0da0fdeb7eb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205468#issuecomment-1345283916
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205318#discussion_r1045096475
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
+> @@ -3,19 +3,15 @@
+>  
+>  { config, lib, ... }:
+>  
+> -with lib;
+> -
+>  {
+> -  environment.noXlibs = mkDefault true;
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-205468-to-release-22.11 origin/release-22.11
-cd .worktree/backport-205468-to-release-22.11
-git checkout -b backport-205468-to-release-22.11
-ancref=$(git merge-base f9db53a542b9d6c282056b48eb79392c346eb97f 470c27577e905a65154f06a4f152263f9c6d7339)
-git cherry-pick -x $ancref..470c27577e905a65154f06a4f152263f9c6d7339
-```
+We should probably at least keep `fonts.fontconfig.enable = false;`
