@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] build-support/rust: add cargoPurityFlag parameter
-Date: Sat, 10 Dec 2022 11:09:39 +0000
-Message-ID: <187838.rc1045072097@nixpkgs.nixlore.dev>
+Date: Sat, 10 Dec 2022 11:13:21 +0000
+Message-ID: <187838.rc1045072453@nixpkgs.nixlore.dev>
 In-Reply-To: <187838.rc1045070233@nixpkgs.nixlore.dev>
 References: <187838@nixpkgs.nixlore.dev> <187838.rc1045070233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187838#discussion_r1045072097
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187838#discussion_r1045072453
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,12 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +# valid-but-outdated, for example when adding a `[patch]` stanza to
 > +# `Cargo.toml` without regenerating `Cargo.lock`.
 
-Here is what the example usage looks like:
+> This lets us do for crate dependencies of a buildRustPackage what we can already do for ordinary packages in nixpkgs -- override a specific dependency throughout all of nixpkgs.
 
-https://github.com/NixOS/nixpkgs/commit/78b4b5bf68d41f412944a2ee846715dfb090d045
-
-This shows what "replace this crate with that crate in *this one package*" looks like:
-
-https://github.com/NixOS/nixpkgs/blob/78b4b5bf68d41f412944a2ee846715dfb090d045/pkgs/applications/networking/irc/tiny/default.nix#L26-L29
-
-I'm working on a more general "replace this crate with that crate in *every* use of `buildRustPackage`".
+How does that work?
