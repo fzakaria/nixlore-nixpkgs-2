@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pyradio: 0.8.9.31 -> 0.8.9.32
-Date: Sat, 10 Dec 2022 07:08:05 +0000
-Message-ID: <205411.patch.7674933d95d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pyradio: add changelog to meta
+Date: Sat, 10 Dec 2022 07:08:06 +0000
+Message-ID: <205411.patch.af2a04eb3194@nixpkgs.nixlore.dev>
 In-Reply-To: <205411@nixpkgs.nixlore.dev>
 References: <205411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205411/commits/7674933d95d04b08c26db7eae180f0f1d9bf9259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205411/commits/af2a04eb3194d3e9aead88e9a55f1d15d797f4da
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/pyradio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/pyradio/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/audio/pyradio/default.nix b/pkgs/applications/audio/pyradio/default.nix
-index 8b76132a847f..057e46ec4b7f 100644
+index 057e46ec4b7f..8038ef5bf937 100644
 --- a/pkgs/applications/audio/pyradio/default.nix
 +++ b/pkgs/applications/audio/pyradio/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,4 +1,8 @@
+-{ lib, python3Packages, fetchFromGitHub, installShellFiles }:
++{ lib
++, python3Packages
++, fetchFromGitHub
++, installShellFiles
++}:
  
  python3Packages.buildPythonApplication rec {
    pname = "pyradio";
--  version = "0.8.9.31";
-+  version = "0.8.9.32";
- 
-   src = fetchFromGitHub {
+@@ -8,10 +12,12 @@ python3Packages.buildPythonApplication rec {
      owner = "coderholic";
      repo = pname;
      rev = "refs/tags/${version}";
--    sha256 = "sha256-9Fc42f0plduihXDDLXWBdt62maxDJ0cwumIvbiMcrGc=";
-+    sha256 = "sha256-1lczH8xTZV1XVVByLAGXJbjXd20JUJALIJJ3s9+orxM=";
+-    sha256 = "sha256-1lczH8xTZV1XVVByLAGXJbjXd20JUJALIJJ3s9+orxM=";
++    hash = "sha256-1lczH8xTZV1XVVByLAGXJbjXd20JUJALIJJ3s9+orxM=";
    };
  
-   nativeBuildInputs = [ installShellFiles ];
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++  ];
+ 
+   propagatedBuildInputs = with python3Packages; [
+     requests
+@@ -30,6 +36,7 @@ python3Packages.buildPythonApplication rec {
+   meta = with lib; {
+     homepage = "http://www.coderholic.com/pyradio/";
+     description = "Curses based internet radio player";
++    changelog = "https://github.com/coderholic/pyradio/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ contrun ];
+   };
