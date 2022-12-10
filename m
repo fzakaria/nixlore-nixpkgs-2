@@ -1,39 +1,63 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.calver: init at 2022.6.26
-Date: Sat, 10 Dec 2022 04:27:30 +0000
-Message-ID: <205402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.calver: init at 2022.6.26
+Date: Sat, 10 Dec 2022 04:27:31 +0000
+Message-ID: <205402.patch.9928825c026e@nixpkgs.nixlore.dev>
+In-Reply-To: <205402@nixpkgs.nixlore.dev>
+References: <205402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205402/commits/9928825c026e3759aa0c78f887190c24f116cfa8
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205402
-base-commit: 116828f769c06c098fdc1c7a7f868426cd4a2e21
+ .../python-modules/calver/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/calver/default.nix
+
+diff --git a/pkgs/development/python-modules/calver/default.nix b/pkgs/development/python-modules/calver/default.nix
+new file mode 100644
+index 000000000000..13377419c174
+--- /dev/null
++++ b/pkgs/development/python-modules/calver/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++let
++  pname = "calver";
++  version = "2022.6.26";
++
++in
++buildPythonPackage {
++  inherit pname version;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-4FSTo7F1F+8XSPvmENoR8QSF+qfEFrnTP9SlLXSJT4s=";
++  };
++
++  meta = {
++    description = "Setuptools extension for CalVer package versions";
++    homepage = "https://github.com/di/calver";
++    license = lib.licenses.asl20;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 42681d83e0c7..a6af776befb0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1512,6 +1512,8 @@ self: super: with self; {
+ 
+   caldav = callPackage ../development/python-modules/caldav { };
+ 
++  calver = callPackage ../development/python-modules/calver { };
++
+   callee = callPackage ../development/python-modules/callee { };
+ 
+   calmjs-parse = callPackage ../development/python-modules/calmjs-parse { };
