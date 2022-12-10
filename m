@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jbhardman" <jbhardman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-hcaptcha: init at 0.2.0
-Date: Sat, 10 Dec 2022 02:10:21 +0000
-Message-ID: <171405.rc1044947475@nixpkgs.nixlore.dev>
-In-Reply-To: <171405.patch.9b66787cbf89@nixpkgs.nixlore.dev>
-References: <171405@nixpkgs.nixlore.dev> <171405.patch.9b66787cbf89@nixpkgs.nixlore.dev>
+Subject: Re: Enabling `fprintd` prevents authentication with password in graphical applications
+Date: Sat, 10 Dec 2022 22:01:11 +0000
+Message-ID: <171136.c1345393290@nixpkgs.nixlore.dev>
+In-Reply-To: <171136@nixpkgs.nixlore.dev>
+References: <171136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171405#discussion_r1044947475
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171136#issuecomment-1345393290
+X-GitHub-Login: jbhardman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-hcaptcha/default.nix b/pkgs/development/python-modules/django-hcaptcha/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "06kcrcm24q21k6anhbc5wkhn3ky5488k09gqfan6ay691jprwldj";
-> +  };
-> +
-> +  # Requires hCaptcha credentials
-> +  doCheck = false;
-
-Please add a pythonImportsCheck
+Same issue on GDM. Password entry is not allowed at any point. If fingerprint fails, or someone else is trying, they can't get in.
