@@ -1,19 +1,27 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/avahi: revert closing firewall port by default
-Date: Sun, 11 Dec 2022 22:48:14 +0000
-Message-ID: <205399.c1345678637@nixpkgs.nixlore.dev>
-In-Reply-To: <205399@nixpkgs.nixlore.dev>
-References: <205399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openjdk/openjfx: bumps
+Date: Sun, 11 Dec 2022 23:19:02 +0000
+Message-ID: <205169.rc1045314782@nixpkgs.nixlore.dev>
+In-Reply-To: <205169.rc1045286257@nixpkgs.nixlore.dev>
+References: <205169@nixpkgs.nixlore.dev> <205169.rc1045286257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205399#issuecomment-1345678637
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205169#discussion_r1045314782
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's important to know what's the difference in functionality between "the firewall rule not added" (which reportedly prevents avahi from both announcing local services to the network and v.v.) and "avahi not running". If that difference is empty, I would suggest making the default be "add the fw rule", and trying to figure out under what conditions should avahi be started at all.
+> diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+> @@ -1,35 +1,27 @@
+> [...]
+> +      owner = "openjdk";
+> +      repo = "jfx${major}u";
+> +      rev = repover;
+> +      sha256 = "sha256-uKb6k+tIFdwy1BYiHWeGmKNz82X4CZjFlGYqLDpSFY0=";
+>      };
+>  
+> -    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless ];
+> +    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
 
-I'm assuming that the benefits from being able to add an interface-dependent or wireless-network-dependent (which TTBOMK is not a thing right now) firewall rule are outweighted by the complexity, both of implementation and user-exposed.
-
-I think it would also be useful to figure out whether the concern of possible bugs in avahi is much more important than the concern of allowing people on the local network to use functionality that avahi actually is intended to allow them to use, vice versa, or if both concerns are of a similar order of magnitude of importance.
+Probably not, but can I leave this change to #205059 instead? This one is mostly focused in the bumps, and I don't want to delay it further considering the security implications.
