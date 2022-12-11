@@ -1,54 +1,41 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins.nvim-treesitter: update grammars
-Date: Sun, 11 Dec 2022 15:14:44 +0000
-Message-ID: <205637.patch.6b91d26308f4@nixpkgs.nixlore.dev>
-In-Reply-To: <205637@nixpkgs.nixlore.dev>
-References: <205637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushell: do checks
+Date: Sun, 11 Dec 2022 15:25:32 +0000
+Message-ID: <205638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205637/commits/6b91d26308f47184815f8bc564ac0350e574b457
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205638
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/nvim-treesitter/generated.nix        | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-index 7cea3b461495..ccdb84504b95 100644
---- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-@@ -238,12 +238,12 @@
-   };
-   diff = buildGrammar {
-     language = "diff";
--    version = "330eb64";
-+    version = "1d63cd4";
-     source = fetchFromGitHub {
-       owner = "the-mikedavis";
-       repo = "tree-sitter-diff";
--      rev = "330eb648bbc257b4e91621e82a85372be7dde27a";
--      hash = "sha256-WK6pEUvIu6Xwsy5RuuUyNWLuSKkNkWh5R0hmyksIu8k=";
-+      rev = "1d63cd49529ef3153393cf8f620718b274bba715";
-+      hash = "sha256-nAU3IFUsxcqgx/2cFoqNJXtJ7v7KRHVrfKYIVQEJCEk=";
-     };
-     meta.homepage = "https://github.com/the-mikedavis/tree-sitter-diff";
-   };
-@@ -1016,12 +1016,12 @@
-   };
-   php = buildGrammar {
-     language = "php";
--    version = "b4a8a60";
-+    version = "64a2abb";
-     source = fetchFromGitHub {
-       owner = "tree-sitter";
-       repo = "tree-sitter-php";
--      rev = "b4a8a6048d66fcda4e8e4988bd0d9095980e303a";
--      hash = "sha256-Pm0FuY34eMhX4K7pbYpNAY1WYBOO+9cFCx/j992fsg8=";
-+      rev = "64a2abb98a0cbf2bce23e4af6c05c78f06068886";
-+      hash = "sha256-iAi+Cr7bW4mEbFHba+rv0afhY4v1suPGhsCK4IhcMLo=";
-     };
-     meta.homepage = "https://github.com/tree-sitter/tree-sitter-php";
-   };
+This enabled `doCheck` on Linux again, by pulling in an (already merged but not yet released) upstream patch.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205638
+base-commit: e53fd8dfb1bf1b4278692813bbca950c215ffb60
