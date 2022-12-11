@@ -1,48 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "satoqz" <satoqz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: 1.73.1.22314 -> 1.74.0.22342
-Date: Sun, 11 Dec 2022 19:59:57 +0000
-Message-ID: <205672.patch.48fb3b68de07@nixpkgs.nixlore.dev>
-In-Reply-To: <205672@nixpkgs.nixlore.dev>
-References: <205672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sioyek: link binary on darwin
+Date: Sun, 11 Dec 2022 20:01:03 +0000
+Message-ID: <205673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205672/commits/48fb3b68de07389a2b3c16a4f9a4717e2630e982
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205673
+X-GitHub-Login: satoqz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+sioyek provides a cli interface, yet on darwin the binary is not linked to `$out/bin`
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index fcf6dea5e147..fc7cc832cf28 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -15,11 +15,11 @@ let
-   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "09ymqhg10flv3w38cb3fhrf5fvxz6aa12y75i009j01rjckvsymr";
--    x86_64-darwin = "0kd9a8vk4ddp78m0y1fbzbpgpr5rwhxnfbg52wvky0grl58dh6v6";
--    aarch64-linux = "17hwxwvvl3vy2s6wl1n2qkkdhlrf40z8wy0r5jhqrni79f6drkjz";
--    aarch64-darwin = "1skgnn6rq0rkhj98q8y19cyyllk8xa1752lwn4qcgi568anap1lw";
--    armv7l-linux = "0drz8kigjl82m3hfkpbqnmymy6fpgwmgbpkdwl2jkbl81iijvxvp";
-+    x86_64-linux = "10qqsw5insx0sn0qhs66mjp02jk9s0ljhqlbaw0g0wcgfz2b6p9n";
-+    x86_64-darwin = "00x12ism6cvlarmj6hhds5kqmvmjpwjld13c8k88cv7dp1zjjgml";
-+    aarch64-linux = "16yp9fw9wjdgsz3450j4mwgcn8zxrkhxvvln2zgpwfmkdlsjqw11";
-+    aarch64-darwin = "1wsv6dviy69fcy73mj6ajzs42fab5x7nv4x6l3yyyl3rjj1nqhyj";
-+    armv7l-linux = "0jw79792bv9jkxj2aalzsgniv63c0nb0a8r9l3jm3w5zn2z150d1";
-   }.${system} or throwSystem;
- 
-   sourceRoot = if stdenv.isDarwin then "" else ".";
-@@ -29,7 +29,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.73.1.22314";
-+    version = "1.74.0.22342";
-     pname = "vscodium";
- 
-     executableName = "codium";
+###### Description of changes
+
+added a symbolic link from the binary included in the `.app` to `$out/bin`.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205673
+base-commit: 34140455251086dc23c1be014eaa377929826e64
