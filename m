@@ -1,17 +1,15 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome.zenity: relax meta.platforms
-Date: Sun, 11 Dec 2022 00:25:17 +0000
-Message-ID: <205247.r1212629670@nixpkgs.nixlore.dev>
-In-Reply-To: <205247@nixpkgs.nixlore.dev>
-References: <205247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.notify-py: 0.3.3 -> 0.3.38
+Date: Sun, 11 Dec 2022 00:28:56 +0000
+Message-ID: <205413.merged.1670718536@nixpkgs.nixlore.dev>
+In-Reply-To: <205413@nixpkgs.nixlore.dev>
+References: <205413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205247#pullrequestreview-1212629670
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205413
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: spencerpogo <spencerpogo@users.noreply.github.com>
+Merged into master as 280f04daaffc1ae40d8e50570ee55c151614fa23.
