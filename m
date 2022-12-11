@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.aranet4: init at 2.1.2
-Date: Sun, 11 Dec 2022 13:49:15 +0000
-Message-ID: <205621.c1345559844@nixpkgs.nixlore.dev>
-In-Reply-To: <205621@nixpkgs.nixlore.dev>
-References: <205621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] vscode-extensions.kahole.magit: 0.6.18 -> 0.6.36
+Date: Sun, 11 Dec 2022 13:52:27 +0000
+Message-ID: <205634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205621#issuecomment-1345559844
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205634
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2022.12.1 pins version 2.1.3. Please fixup the init commit.
+Bot-based backport to `release-22.11`, triggered by a label in #205630.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205634
+base-commit: b9aea6cbeb058e4b9ae210b1e69f02081dda33f6
