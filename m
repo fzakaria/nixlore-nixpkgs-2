@@ -1,29 +1,17 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openjdk/openjfx: bumps
-Date: Sun, 11 Dec 2022 14:57:10 +0000
-Message-ID: <205169.rc1045247558@nixpkgs.nixlore.dev>
-In-Reply-To: <205169.rc1043760647@nixpkgs.nixlore.dev>
-References: <205169@nixpkgs.nixlore.dev> <205169.rc1043760647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcv-rack: 2.2.0 -> 2.2.1
+Date: Sun, 11 Dec 2022 15:28:52 +0000
+Message-ID: <205099.c1345583348@nixpkgs.nixlore.dev>
+In-Reply-To: <205099@nixpkgs.nixlore.dev>
+References: <205099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205169#discussion_r1045247558
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205099#issuecomment-1345583348
+X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
-> @@ -74,18 +64,15 @@ let
-> [...]
->  
->  in makePackage {
->    pname = "openjfx-modular-sdk";
->  
->    gradleProperties = ''
->      COMPILE_MEDIA = true
-> -    COMPILE_WEBKIT = true
-> +    COMPILE_WEBKIT = false
+I have emailed VCV Rack support to request that they implement the `--version` argument, and I also mentioned `--help`. Email is the primary way that they accept feature requests as an open-core commercial project that does not take community code contributions.
 
-Do you have more information about that flag? I don't fully understand what is toggles.
-
-(In general I guess it would be a good idea to add the information why this was disabled as part of commit message.)
+As far as I know, no previous version of Rack has supported `--version` either, so it shouldn't block this Nixpkgs version upgrade.
