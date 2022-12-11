@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openjdk/openjfx: bumps
-Date: Sun, 11 Dec 2022 19:38:56 +0000
-Message-ID: <205169.rc1045286257@nixpkgs.nixlore.dev>
-In-Reply-To: <205169.patch.9e5e9c57bb89@nixpkgs.nixlore.dev>
-References: <205169@nixpkgs.nixlore.dev> <205169.patch.9e5e9c57bb89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] npmHooks.npmCheckHook: init
+Date: Sun, 11 Dec 2022 21:00:25 +0000
+Message-ID: <205234.c1345655045@nixpkgs.nixlore.dev>
+In-Reply-To: <205234@nixpkgs.nixlore.dev>
+References: <205234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205169#discussion_r1045286257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205234#issuecomment-1345655045
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
-> @@ -1,35 +1,27 @@
-> [...]
-> +      owner = "openjdk";
-> +      repo = "jfx${major}u";
-> +      rev = repover;
-> +      sha256 = "sha256-uKb6k+tIFdwy1BYiHWeGmKNz82X4CZjFlGYqLDpSFY0=";
->      };
->  
-> -    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless ];
-> +    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
+> I guess the only thing I'm unsure about is if these fixes should be squashed into the commit that introduces the hook, since without them, the builds will fail. (e.g. should I care more about granular commits, or introducing new failures that are then immediately fixed?)
 
-Do we really need gtk 2 and 3?
+Can you order the test fix commits before the new hook commit to avoid intermediate breakage?
