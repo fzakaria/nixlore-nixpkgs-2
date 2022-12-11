@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F00=5F1.ocaml:_use_?= =?utf-8?q?xorg.*_packages_directly_ins=E2=80=A6?=
-Date: Sun, 11 Dec 2022 14:22:18 +0000
-Message-ID: <205480.merged.1670768538@nixpkgs.nixlore.dev>
-In-Reply-To: <205480@nixpkgs.nixlore.dev>
-References: <205480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trino-cli: bump to 403 and reduce closure size
+Date: Sun, 11 Dec 2022 14:36:12 +0000
+Message-ID: <205280.merged.1670769372@nixpkgs.nixlore.dev>
+In-Reply-To: <205280@nixpkgs.nixlore.dev>
+References: <205280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205480
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205280
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bee0009e1e704fdeaf56ee9f1999e2e56b29c831.
+Merged into master as 0587b40b3edde5dcf53b6fbefb38d9de601480a0.
