@@ -1,29 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "juboba" <juboba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] root: 6.26.08 -> 6.26.10; add xrootd support and workaround
-Date: Sun, 11 Dec 2022 10:45:25 +0000
-Message-ID: <205394.rc1045210760@nixpkgs.nixlore.dev>
-In-Reply-To: <205394.rc1045086873@nixpkgs.nixlore.dev>
-References: <205394@nixpkgs.nixlore.dev> <205394.rc1045086873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phrase-cli: 2.6.0 -> 2.6.1
+Date: Sun, 11 Dec 2022 11:23:10 +0000
+Message-ID: <205531.r1212680257@nixpkgs.nixlore.dev>
+In-Reply-To: <205531@nixpkgs.nixlore.dev>
+References: <205531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205394#discussion_r1045210760
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205531#pullrequestreview-1212680257
+X-GitHub-Login: juboba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/hepmc3/default.nix b/pkgs/development/libraries/physics/hepmc3/default.nix
-> @@ -16,9 +24,15 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ root_py ]
-> -    ++ lib.optional withPython python;
-> +  nativeBuildInputs = [
-> +    cmake
-> +  ];
-> +
-> +  buildInputs = [
-> +    nlohmann_json # Needed since root 6.26.10
+Approved.
 
-Specifying it in `root.propagatedBuildInputs` alone doesn't eliminate the CMake error when building hepmc3.
+manual testing done!
 
-Should we inherit the `propagatedBuildInputs` from `root` in `hepmc/default.nix`?
+Reviewed-by: juboba <juboba@users.noreply.github.com>
