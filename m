@@ -1,41 +1,40 @@
-From: "facepunch01" <facepunch01@users.noreply.github.com>
+From: "thatboyjake" <45983348+thatboyjake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roon-bridge: fix roon bridge service breakage
-Date: Sun, 11 Dec 2022 20:47:55 +0000
-Message-ID: <205677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix roonbridge as a service and add callPackage to start
+Date: Sun, 11 Dec 2022 20:47:56 +0000
+Message-ID: <205677.patch.9ccb6a3ac678@nixpkgs.nixlore.dev>
+In-Reply-To: <205677@nixpkgs.nixlore.dev>
+References: <205677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205677/commits/9ccb6a3ac67867d94b0590bd4a7e22fcceaab800
 X-GitHub-Login: facepunch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Why? because start.sh does not exist roon bridge service cannot start
-How? add callPackage to start of file and removed the rm start.sh and rm check.sh and rm Version at end of file as it is unnecessary and breaks service file
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205677
-base-commit: f9642cc68980be59a2a70d876675b4a8a5980535
+ pkgs/servers/roon-bridge/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/roon-bridge/default.nix b/pkgs/servers/roon-bridge/default.nix
+index 865dbd63f7af..c0d282e98ef2 100644
+--- a/pkgs/servers/roon-bridge/default.nix
++++ b/pkgs/servers/roon-bridge/default.nix
+@@ -1,4 +1,5 @@
+-{ alsa-lib
++{ callPackage
++, alsa-lib
+ , alsa-utils
+ , autoPatchelfHook
+ , fetchurl
+@@ -56,10 +57,6 @@ stdenv.mkDerivation {
+       mkdir -p $out
+       mv * $out
+ 
+-      rm $out/check.sh
+-      rm $out/start.sh
+-      rm $out/VERSION
+-
+       ${fixBin "${placeholder "out"}/Bridge/RAATServer"}
+       ${fixBin "${placeholder "out"}/Bridge/RoonBridge"}
+       ${fixBin "${placeholder "out"}/Bridge/RoonBridgeHelper"}
