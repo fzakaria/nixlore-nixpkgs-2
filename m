@@ -1,19 +1,23 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tere: 1.3.0 -> 1.3.1
-Date: Sun, 11 Dec 2022 17:04:59 +0000
-Message-ID: <205629.r1212726048@nixpkgs.nixlore.dev>
-In-Reply-To: <205629@nixpkgs.nixlore.dev>
-References: <205629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Coredns add plugins
+Date: Sun, 11 Dec 2022 17:14:40 +0000
+Message-ID: <205649.r1212727405@nixpkgs.nixlore.dev>
+In-Reply-To: <205649@nixpkgs.nixlore.dev>
+References: <205649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205629#pullrequestreview-1212726048
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205649#pullrequestreview-1212727405
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-builds and runs on x86_64 linux
+A few things:
+1. This should show the use of pinned plugin versions to ensure reproducibility.
+2. Additionally, to improve UX, you should introduce FOD hash validation by checking the `go.sum` files.
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+All in all, I'm not really sure how I feel about this. I think it *could* work, but ideally we'd do something like I did in https://github.com/NixOS/nixpkgs/issues/14671#issuecomment-1253111596, but that has its own issues.
+
+*wishes for WebAssembly plugins to avoid all of this pain*
