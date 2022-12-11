@@ -1,22 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: Add `useRoutingFeatures` option
-Date: Sun, 11 Dec 2022 11:57:16 +0000
-Message-ID: <201119.rc1045220562@nixpkgs.nixlore.dev>
-In-Reply-To: <201119.rc1037123185@nixpkgs.nixlore.dev>
-References: <201119@nixpkgs.nixlore.dev> <201119.rc1037123185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomerium-cli: 0.19.0 -> 0.20.0
+Date: Sun, 11 Dec 2022 21:17:15 +0000
+Message-ID: <201540.merged.1670793435@nixpkgs.nixlore.dev>
+In-Reply-To: <201540@nixpkgs.nixlore.dev>
+References: <201540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201119#discussion_r1045220562
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201540
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-> @@ -75,6 +81,13 @@ in {
->        stopIfChanged = false;
->      };
->  
-> +    boot.kernel.sysctl = mkIf (cfg.useRoutingFeatures == "server" || cfg.useRoutingFeatures == "both") {
-
-Updated :+1:
+Merged into master as 8bbf3d994cf67f162cfb2a386be4511121e2742f.
