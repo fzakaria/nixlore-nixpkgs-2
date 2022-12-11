@@ -1,41 +1,75 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-music: 7.0.0 -> 7.0.1
-Date: Sun, 11 Dec 2022 02:15:59 +0000
-Message-ID: <205587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-music: 7.0.0 -> 7.0.1
+Date: Sun, 11 Dec 2022 02:16:00 +0000
+Message-ID: <205587.patch.9d7139d83cdf@nixpkgs.nixlore.dev>
+In-Reply-To: <205587@nixpkgs.nixlore.dev>
+References: <205587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205587/commits/9d7139d83cdfe8cd1f703831a9fc0d8a9947d163
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/170361
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205587
-base-commit: f2e17a2786d649e55430f95511062ceadd1530d9
+ .../apps/elementary-music/default.nix         | 32 ++-----------------
+ 1 file changed, 2 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-music/default.nix b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
+index 0a59e4559b8b..dbc96fe02de4 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-music/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , nix-update-script
+ , meson
+ , ninja
+@@ -19,42 +18,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-music";
+-  version = "7.0.0";
++  version = "7.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "music";
+     rev = version;
+-    sha256 = "sha256-fZbOjZd6udJWM+jWXCmGwt6cyl/lXPsgM9XeTScbqts=";
++    sha256 = "sha256-PttmC1Z3rX2XWCECc320HMs692hSBsxkmnh1Q8a/Mg8=";
+   };
+ 
+-  patches = [
+-    # Use file basename for fallback audio object title
+-    # https://github.com/elementary/music/pull/710
+-    (fetchpatch {
+-      url = "https://github.com/elementary/music/commit/97a437edc7652e0b85b7d3c6fd87089c14ec02e2.patch";
+-      sha256 = "sha256-VmK5dKfSKWAIxfaKXsC8tjg6Pqq1XSGxJDQOZWJX92w=";
+-    })
+-    # Skip invalid files instead of stopping playback
+-    # https://github.com/elementary/music/pull/711
+-    (fetchpatch {
+-      url = "https://github.com/elementary/music/commit/88f332197d2131daeff3306ec2a484a28fa4db21.patch";
+-      sha256 = "sha256-Zga0UmL1PAq4P58IjOuEiXGGn187a0/LHbXXze4sSpY=";
+-    })
+-    # Enable the NEXT button if repeat mode is set to ALL or ONE
+-    # https://github.com/elementary/music/pull/712
+-    (fetchpatch {
+-      url = "https://github.com/elementary/music/commit/3249e3ca247dfd5ff6b14f4feeeeed63b435bcb8.patch";
+-      sha256 = "sha256-nx/nlSSRxu4wy8QG5yYBi0BdRoUmnyry7mwzuk5NJxU=";
+-    })
+-    # Hard code GTK styles
+-    # https://github.com/elementary/music/pull/723
+-    (fetchpatch {
+-      url = "https://github.com/elementary/music/commit/4e22268d38574e56eb3b42ae201c99cc98b510db.patch";
+-      sha256 = "sha256-DZds7pg0vYL9vga+tP7KJHcjQTmdKHS+D+q/2aYfMmk=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     meson
+     ninja
