@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] snappymail: 2.22.6 -> 2.23.0
-Date: Sun, 11 Dec 2022 05:01:20 +0000
-Message-ID: <205597.patch.9ade6f0054bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] snappymail: add changelog to meta
+Date: Sun, 11 Dec 2022 05:01:21 +0000
+Message-ID: <205597.patch.35519155de7f@nixpkgs.nixlore.dev>
 In-Reply-To: <205597@nixpkgs.nixlore.dev>
 References: <205597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205597/commits/9ade6f0054bf8dfcf3f89f05531d91c667e54969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205597/commits/35519155de7fd95957db20b973c96fe735f8b521
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/snappymail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/snappymail/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/snappymail/default.nix b/pkgs/servers/snappymail/default.nix
-index 7da5c489ded4..c559e5641262 100644
+index c559e5641262..e4c7dd052d44 100644
 --- a/pkgs/servers/snappymail/default.nix
 +++ b/pkgs/servers/snappymail/default.nix
-@@ -2,11 +2,11 @@
- , dataPath ? "/var/lib/snappymail" }:
+@@ -1,5 +1,10 @@
+-{ lib, stdenv, fetchurl, writeText
+-, dataPath ? "/var/lib/snappymail" }:
++{ lib
++, stdenv
++, fetchurl
++, writeText
++, dataPath ? "/var/lib/snappymail"
++}:
++
  stdenv.mkDerivation rec {
    pname = "snappymail";
--  version = "2.22.6";
-+  version = "2.23.0";
+   version = "2.23.0";
+@@ -27,8 +32,8 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "https://github.com/the-djmaze/snappymail/releases/download/v${version}/snappymail-${version}.tar.gz";
--    sha256 = "sha256-B3ojd6Xd5qk6KL5JAnrp52XeW0xJ7z9VJQRPjVmPgv0=";
-+    sha256 = "sha256-wOHp0hNxpDa6JPDaGNHG2+TL+YTP3GaKLab/PdxtU20=";
-   };
- 
-   sourceRoot = "snappymail";
+   meta = with lib; {
+     description = "Simple, modern & fast web-based email client";
+-
+     homepage = "https://snappymail.eu";
++    changelog = "https://github.com/the-djmaze/snappymail/blob/v${version}/CHANGELOG.md";
+     downloadPage = "https://github.com/the-djmaze/snappymail/releases";
+     license = licenses.agpl3;
+     platforms = platforms.all;
