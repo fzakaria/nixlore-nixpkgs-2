@@ -1,103 +1,115 @@
 From: "David Costa" <david@zarel.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixosTests.syncthing: add test of declarative folders and devices
-Date: Sun, 11 Dec 2022 17:32:14 +0000
-Message-ID: <205653.patch.f184fe90ab3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixosTests.syncthing: test integrity of shared file
+Date: Sun, 11 Dec 2022 17:32:15 +0000
+Message-ID: <205653.patch.315147549c58@nixpkgs.nixlore.dev>
 In-Reply-To: <205653@nixpkgs.nixlore.dev>
 References: <205653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205653/commits/f184fe90ab3db9604f236951e7e2d3f0091a720c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205653/commits/315147549c587daff4f51b8b829c389648f02960
 X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                     |  1 +
- .../tests/syncthing/syncthing-declarative.nix | 65 +++++++++++++++++++
- 2 files changed, 66 insertions(+)
- create mode 100644 nixos/tests/syncthing/syncthing-declarative.nix
+ .../tests/syncthing/syncthing-declarative.nix | 58 ++++++++++++++-----
+ 1 file changed, 43 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 4af2a71079a4..3a071ccf07a9 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -607,6 +607,7 @@ in {
-   syncthing = handleTest ./syncthing/syncthing.nix {};
-   syncthing-init = handleTest ./syncthing/syncthing-init.nix {};
-   syncthing-relay = handleTest ./syncthing/syncthing-relay.nix {};
-+  syncthing-declarative = handleTest ./syncthing/syncthing-declarative.nix {};
-   systemd = handleTest ./systemd.nix {};
-   systemd-analyze = handleTest ./systemd-analyze.nix {};
-   systemd-binfmt = handleTestOn ["x86_64-linux"] ./systemd-binfmt.nix {};
 diff --git a/nixos/tests/syncthing/syncthing-declarative.nix b/nixos/tests/syncthing/syncthing-declarative.nix
-new file mode 100644
-index 000000000000..c5ae55012413
---- /dev/null
+index c5ae55012413..e84881097854 100644
+--- a/nixos/tests/syncthing/syncthing-declarative.nix
 +++ b/nixos/tests/syncthing/syncthing-declarative.nix
-@@ -0,0 +1,65 @@
-+import ../make-test-python.nix ({ lib, pkgs, ... }:
-+  let
-+    genNodeId = name: pkgs.runCommand "syncthing-test-certs-${name}" { } ''
-+      mkdir -p $out
-+      ${pkgs.syncthing}/bin/syncthing generate --config=$out
-+      ${pkgs.libxml2}/bin/xmllint --xpath 'string(configuration/device/@id)' $out/config.xml > $out/id
-+    '';
-+    idA = genNodeId "a";
-+    idB = genNodeId "b";
-+  in
-+  {
-+    name = "syncthing";
-+    meta.maintainers = with pkgs.lib.maintainers; [ zarelit ];
-+
-+    nodes = {
-+      a = {
+@@ -7,6 +7,7 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
+     '';
+     idA = genNodeId "a";
+     idB = genNodeId "b";
++    idC = genNodeId "c";
+   in
+   {
+     name = "syncthing";
+@@ -19,12 +20,13 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
+           openDefaultPorts = true;
+           cert = "${idA}/cert.pem";
+           key = "${idA}/key.pem";
+-          devices.b = {
+-            id = lib.fileContents "${idB}/id";
+-          };
+-          folders.foo = {
+-            path = "/var/lib/syncthing/foo";
+-            devices = [ "b" ];
++          devices.b.id = lib.fileContents "${idB}/id";
++          devices.c.id = lib.fileContents "${idC}/id";
++          folders = {
++            foo = {
++              path = "/var/lib/syncthing/foo";
++              devices = [ "b" "c" ];
++            };
+           };
+         };
+       };
+@@ -34,12 +36,29 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
+           openDefaultPorts = true;
+           cert = "${idB}/cert.pem";
+           key = "${idB}/key.pem";
+-          devices.a = {
+-            id = lib.fileContents "${idA}/id";
++          devices.a.id = lib.fileContents "${idA}/id";
++          devices.c.id = lib.fileContents "${idC}/id";
++          folders = {
++            foo = {
++              path = "/var/lib/syncthing/foo";
++              devices = [ "a" "c" ];
++            };
+           };
+-          folders.foo = {
+-            path = "/var/lib/syncthing/foo";
+-            devices = [ "a" ];
++        };
++      };
++      c = {
 +        services.syncthing = {
 +          enable = true;
 +          openDefaultPorts = true;
-+          cert = "${idA}/cert.pem";
-+          key = "${idA}/key.pem";
-+          devices.b = {
-+            id = lib.fileContents "${idB}/id";
-+          };
-+          folders.foo = {
-+            path = "/var/lib/syncthing/foo";
-+            devices = [ "b" ];
-+          };
-+        };
-+      };
-+      b = {
-+        services.syncthing = {
-+          enable = true;
-+          openDefaultPorts = true;
-+          cert = "${idB}/cert.pem";
-+          key = "${idB}/key.pem";
-+          devices.a = {
-+            id = lib.fileContents "${idA}/id";
-+          };
-+          folders.foo = {
-+            path = "/var/lib/syncthing/foo";
-+            devices = [ "a" ];
-+          };
-+        };
-+      };
-+    };
++          cert = "${idC}/cert.pem";
++          key = "${idC}/key.pem";
++          devices.a.id = lib.fileContents "${idA}/id";
++          devices.b.id = lib.fileContents "${idB}/id";
++          folders = {
++            foo = {
++              path = "/var/lib/syncthing/foo";
++              devices = [ "a" "b" ];
++            };
+           };
+         };
+       };
+@@ -50,16 +69,25 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
+ 
+       a.wait_for_unit("syncthing.service")
+       b.wait_for_unit("syncthing.service")
++      c.wait_for_unit("syncthing.service")
+       a.wait_for_open_port(22000)
+       b.wait_for_open_port(22000)
++      c.wait_for_open_port(22000)
+ 
+       a.wait_for_file("/var/lib/syncthing/foo")
+       b.wait_for_file("/var/lib/syncthing/foo")
++      c.wait_for_file("/var/lib/syncthing/foo")
 +
-+    testScript = ''
-+      start_all()
-+
-+      a.wait_for_unit("syncthing.service")
-+      b.wait_for_unit("syncthing.service")
-+      a.wait_for_open_port(22000)
-+      b.wait_for_open_port(22000)
-+
-+      a.wait_for_file("/var/lib/syncthing/foo")
-+      b.wait_for_file("/var/lib/syncthing/foo")
-+
-+      a.succeed("echo a2b > /var/lib/syncthing/foo/a2b")
-+      b.succeed("echo b2a > /var/lib/syncthing/foo/b2a")
-+
-+      a.wait_for_file("/var/lib/syncthing/foo/b2a")
-+      b.wait_for_file("/var/lib/syncthing/foo/a2b")
-+    '';
-+  })
++      a.succeed("echo a2bc > /var/lib/syncthing/foo/a2bc")
++      b.succeed("echo b2ac > /var/lib/syncthing/foo/b2ac")
+ 
+-      a.succeed("echo a2b > /var/lib/syncthing/foo/a2b")
+-      b.succeed("echo b2a > /var/lib/syncthing/foo/b2a")
++      a.wait_for_file("/var/lib/syncthing/foo/b2ac")
++      b.wait_for_file("/var/lib/syncthing/foo/a2bc")
++      c.wait_for_file("/var/lib/syncthing/foo/b2ac")
++      c.wait_for_file("/var/lib/syncthing/foo/a2bc")
+ 
+-      a.wait_for_file("/var/lib/syncthing/foo/b2a")
+-      b.wait_for_file("/var/lib/syncthing/foo/a2b")
++      # Foo on C is trusted, check content of file matches
++      c.succeed("grep a2bc /var/lib/syncthing/foo/a2bc")
++      c.succeed("grep b2ac /var/lib/syncthing/foo/b2ac")
+     '';
+   })
