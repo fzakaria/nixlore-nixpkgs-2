@@ -1,39 +1,20 @@
-From: "Will Cohen" <willcohen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis-ltr: 3.22.10 -> 3.22.13
-Date: Sun, 11 Dec 2022 00:49:25 +0000
-Message-ID: <205575.patch.657a5766d244@nixpkgs.nixlore.dev>
-In-Reply-To: <205575@nixpkgs.nixlore.dev>
-References: <205575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] nixos/evcc: Fix unit environment
+Date: Sun, 11 Dec 2022 00:51:04 +0000
+Message-ID: <205576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205575/commits/657a5766d24438c185b6e1a8ab4ee2796459de84
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205576
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped-ltr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #205573.
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-index e0023f84faab..da26f266f4c2 100644
---- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-@@ -73,14 +73,14 @@ let
-     six
-   ];
- in mkDerivation rec {
--  version = "3.22.10";
-+  version = "3.22.13";
-   pname = "qgis-ltr-unwrapped";
- 
-   src = fetchFromGitHub {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-v/PshUZpf8fVW2PrGBiuAMfyfC/osOkR9GcnNOyg0l4=";
-+    hash = "sha256-l9UaxPBTkKrTygise0nVBDrPX3aRRW62HtIYwrtYp3Q=";
-   };
- 
-   passthru = {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205576
+base-commit: 455d3dd84f93dca3494c1215a321adb7d09d356d
