@@ -1,33 +1,47 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] stdenv/generic: fix todo
-Date: Sun, 11 Dec 2022 11:06:09 +0000
-Message-ID: <205623.patch.7866db71cc4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] audit-tmpdir.sh: fix on darwin
+Date: Sun, 11 Dec 2022 11:06:10 +0000
+Message-ID: <205623.patch.3b3ef7b7666e@nixpkgs.nixlore.dev>
 In-Reply-To: <205623@nixpkgs.nixlore.dev>
 References: <205623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623/commits/7866db71cc4e6c31b3ba1b6dae3bb9394128ad74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623/commits/3b3ef7b7666e8881478582443847322b6c2354c1
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+compress-man-pages.sh uses `find ... | while ...; do...` so this works
+on darwin
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 81255726284b..a2f052113ae6 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -76,9 +76,7 @@ let
-       ../../build-support/setup-hooks/move-lib64.sh
-       ../../build-support/setup-hooks/set-source-date-epoch-to-latest.sh
-       ../../build-support/setup-hooks/reproducible-builds.sh
--      # TODO use lib.optional instead
--      (if hasCC then cc else null)
--    ];
-+    ] ++ lib.optionals hasCC [ cc ];
+vcunat says the following in https://github.com/NixOS/nixpkgs/commit/94d164dd7#r22030369
+
+> Unfortunately, process substitution doesn't work during early darwin bootstrap. http://hydra.nixos.org/build/52433342 We've run into that before.
+> I think it should work to have `find ... | while ...; do...`
+---
+ pkgs/build-support/setup-hooks/audit-tmpdir.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/audit-tmpdir.sh b/pkgs/build-support/setup-hooks/audit-tmpdir.sh
+index c9dd32d1dd22..9c03bc2ee935 100644
+--- a/pkgs/build-support/setup-hooks/audit-tmpdir.sh
++++ b/pkgs/build-support/setup-hooks/audit-tmpdir.sh
+@@ -16,7 +16,7 @@ auditTmpdir() {
+     header "checking for references to $TMPDIR/ in $dir..."
  
-   defaultBuildInputs = extraBuildInputs;
+     local i
+-    while IFS= read -r -d $'\0' i; do
++    find "$dir" -type f -print0 | while IFS= read -r -d $'\0' i; do
+         if [[ "$i" =~ .build-id ]]; then continue; fi
  
+         if isELF "$i"; then
+@@ -35,7 +35,7 @@ auditTmpdir() {
+             fi
+         fi
+ 
+-    done < <(find "$dir" -type f -print0)
++    done
+ 
+     stopNest
+ }
