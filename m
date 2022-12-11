@@ -1,41 +1,52 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "Bernard Fortz" <bernard.fortz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Mixxx: adding jack support for portaudio
-Date: Sun, 11 Dec 2022 19:59:01 +0000
-Message-ID: <205671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Mixxx: adding jack support for portaudio
+Date: Sun, 11 Dec 2022 19:59:02 +0000
+Message-ID: <205671.patch.ab73d1b7e465@nixpkgs.nixlore.dev>
+In-Reply-To: <205671@nixpkgs.nixlore.dev>
+References: <205671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205671/commits/ab73d1b7e4654aca6f9b80315d8dea460bdfaf37
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This fixes #157529 while waiting for #157561 to be merged.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Mixxx: adding jack support for portaudio
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205671
-base-commit: 34140455251086dc23c1be014eaa377929826e64
+ pkgs/applications/audio/mixxx/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
+index 76c5de75ef54..f757bf01912a 100644
+--- a/pkgs/applications/audio/mixxx/default.nix
++++ b/pkgs/applications/audio/mixxx/default.nix
+@@ -14,6 +14,7 @@
+ , libebur128
+ , libGLU
+ , libid3tag
++, libjack2
+ , libkeyfinder
+ , libmad
+ , libmodplug
+@@ -63,6 +64,11 @@ mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
++  # Can be removed when #157561 is merged
++  portaudio-with-jack = portaudio.overrideAttrs (oldPortaudioAttrs: {
++    buildInputs = oldPortaudioAttrs.buildInputs ++ [ libjack2 ];
++  });
++
+   buildInputs = [
+     chromaprint
+     faad2
+@@ -90,7 +96,7 @@ mkDerivation rec {
+     mp4v2
+     opusfile
+     pcre
+-    portaudio
++    portaudio-with-jack
+     portmidi
+     protobuf
+     qtbase
