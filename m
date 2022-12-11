@@ -1,19 +1,21 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hysteria: 1.3.1 -> 1.3.2
-Date: Sun, 11 Dec 2022 16:37:10 +0000
-Message-ID: <205631.r1212722784@nixpkgs.nixlore.dev>
-In-Reply-To: <205631@nixpkgs.nixlore.dev>
-References: <205631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.aranet4: init at 2.1.2
+Date: Sun, 11 Dec 2022 16:37:29 +0000
+Message-ID: <205621.c1345600011@nixpkgs.nixlore.dev>
+In-Reply-To: <205621@nixpkgs.nixlore.dev>
+References: <205621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205631#pullrequestreview-1212722784
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205621#issuecomment-1345600011
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 205621` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Builds and runs on x86_64 linux
+  3 packages built:
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+- home-assistant-component-tests.aranet
+- python310Packages.aranet4
+- python39Packages.aranet4
