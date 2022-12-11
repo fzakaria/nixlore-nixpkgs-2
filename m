@@ -1,22 +1,21 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openconnect: add xdg-utils build dependency
-Date: Sat, 10 Dec 2022 23:59:41 +0000
-Message-ID: <205543.c1345411995@nixpkgs.nixlore.dev>
+Date: Sun, 11 Dec 2022 00:03:01 +0000
+Message-ID: <205543.c1345412769@nixpkgs.nixlore.dev>
 In-Reply-To: <205543@nixpkgs.nixlore.dev>
 References: <205543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205543#issuecomment-1345411995
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205543#issuecomment-1345412769
+X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So unfortunately, the CLI implements its own open external browser callback.
-> https://gitlab.com/openconnect/openconnect/-/blob/22395d47ec27f1c98929d225ef18a3deb5a197fb/main.c#L2254-2257
+>So the CLI does try to open a browser regardless of the --external-browser option? I'm a bit confused here.
 
-If I understand the pieces of code you sent correctly, openconnect has two types of external browser fallbacks - the `--external-browser` CLI option, and the `DEFAULT_EXTERNAL_BROWSER`/`xdg-open` mechanism. The former needs to be enabled explicitly when using the CLI, while in the case that `xdg-open` was picked up during the build, the latter is a default for libopenconnect.
+Yes, the CLI today (whether or not you build with `xdg-utils`) will try to spawn a browser *if the gateway advertises it is capable of doing so*.
 
-> though with this change, the library will now behave the same way as the CLI
+This is why this MR is being authored for openconnect in the first place.
 
-So the CLI *does* try to open a browser regardless of the `--external-browser` option? I'm a bit confused here.
+https://gitlab.com/openconnect/openconnect/-/merge_requests/398
