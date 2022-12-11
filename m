@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] traefik: add patch for CVE-2022-41717
-Date: Sun, 11 Dec 2022 19:07:12 +0000
-Message-ID: <205560.c1345632227@nixpkgs.nixlore.dev>
-In-Reply-To: <205560@nixpkgs.nixlore.dev>
-References: <205560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.autobahn: fix twisted compat
+Date: Sun, 11 Dec 2022 19:07:18 +0000
+Message-ID: <205663.c1345632250@nixpkgs.nixlore.dev>
+In-Reply-To: <205663@nixpkgs.nixlore.dev>
+References: <205663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205560#issuecomment-1345632227
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205663#issuecomment-1345632250
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.6.3 -> 2.9.6 covers really quite a lot of ground, even if upstream doesn't declare any of it to be specifically "breaking". I think it would be better not to drop any surprises on stable users in the last two weeks of this package's support.
-
-NixOS test already broken on 22.05.
+@ofborg test buildbot
