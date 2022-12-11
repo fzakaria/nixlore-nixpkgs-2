@@ -1,37 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.cython: run tests
-Date: Sun, 11 Dec 2022 16:38:26 +0000
-Message-ID: <205350.c1345600207@nixpkgs.nixlore.dev>
-In-Reply-To: <205350@nixpkgs.nixlore.dev>
-References: <205350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openjdk/openjfx: bumps
+Date: Sun, 11 Dec 2022 17:18:01 +0000
+Message-ID: <205169.rc1045268316@nixpkgs.nixlore.dev>
+In-Reply-To: <205169.rc1043760647@nixpkgs.nixlore.dev>
+References: <205169@nixpkgs.nixlore.dev> <205169.rc1043760647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205350#issuecomment-1345600207
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205169#discussion_r1045268316
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confusing.
+> diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+> @@ -74,18 +64,15 @@ let
+> [...]
+>  
+>  in makePackage {
+>    pname = "openjfx-modular-sdk";
+>  
+>    gradleProperties = ''
+>      COMPILE_MEDIA = true
+> -    COMPILE_WEBKIT = true
+> +    COMPILE_WEBKIT = false
 
-Adding debugging statements:
-```
-   checkPhase = ''
-+    sed -i '1120i\            import inspect' runtests.py
-+    sed -i '1121i\            print(type(build_extension).__mro__)' runtests.py
-+    sed -i '1122i\            print(isinstance(build_extension.extensions[0], inspect.getmodule(type(build_extension).__mro__[1]).Extension))' runtests.py
-+    sed -i '1123i\            print(inspect.getmodule(type(build_extension).__mro__[1]).Extension)' runtests.py
-+    sed -i '1124i\            print(build_extension.extensions)' runtests.py
-     export HOME="$NIX_BUILD_TOP"
-```
-results in e.g.
-```
-(<class '__main__.build_ext'>, <class 'distutils.command.build_ext.build_ext'>, <class 'distutils.cmd.Command'>, <class 'object'>)
-True
-<class 'setuptools.extension.Extension'>
-[<setuptools.extension.Extension('a_capi') at 0x7fde1744f0>]
-```
-Suggesting:
- - The extension passed in `build_extension.extensions` is a `setuptools.extension.Extension`
- - The `Extension` that `build_ext.check_extensions_list()` is type-comparing it with is also `setuptools.extension.Extension`
- - If we do the "same" `isinstance` check outside `distutils` it seems to pass ok.
+It toggles compilation of WebKit support.
