@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] traefik: add patch for CVE-2022-41717
-Date: Sun, 11 Dec 2022 03:08:38 +0000
-Message-ID: <205560.c1345443872@nixpkgs.nixlore.dev>
-In-Reply-To: <205560@nixpkgs.nixlore.dev>
-References: <205560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: update 2022-12-11
+Date: Sun, 11 Dec 2022 03:12:17 +0000
+Message-ID: <205592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205560#issuecomment-1345443872
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205592
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or just bump it to 2.9.6? Those patch releases has no breaking changes.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+https://github.com/NixOS/nixpkgs/actions/runs/3667129194
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205592
+base-commit: f2e17a2786d649e55430f95511062ceadd1530d9
