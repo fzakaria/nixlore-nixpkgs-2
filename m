@@ -1,59 +1,43 @@
-From: "dev-null-undefined" <martinkos007@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] i3lock*: symlink for u2fSupport
-Date: Sun, 11 Dec 2022 00:53:52 +0000
-Message-ID: <205578.patch.131619a3978e@nixpkgs.nixlore.dev>
-In-Reply-To: <205578@nixpkgs.nixlore.dev>
-References: <205578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo-nextest: 0.9.45 -> 0.9.47
+Date: Sun, 11 Dec 2022 01:01:02 +0000
+Message-ID: <205579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205578/commits/131619a3978ee88b8554a32f422c8fdf38a0a197
-X-GitHub-Login: dev-null-undefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205579
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added symlink `i3lock` to the output binary,
-In order to enable `programs.i3lock.u2fSupport` which relies on file with name
-`i3lock` inside out dir.
----
- pkgs/applications/window-managers/i3/lock-color.nix       | 1 +
- pkgs/applications/window-managers/i3/lock-fancy-rapid.nix | 1 +
- pkgs/applications/window-managers/i3/lock-fancy.nix       | 1 +
- 3 files changed, 3 insertions(+)
+Diff: https://github.com/nextest-rs/nextest/compare/cargo-nextest-0.9.45...cargo-nextest-0.9.47
 
-diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
-index 7f08891385b1..4460c5f90b76 100644
---- a/pkgs/applications/window-managers/i3/lock-color.nix
-+++ b/pkgs/applications/window-managers/i3/lock-color.nix
-@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
-   installFlags = [ "PREFIX=\${out}" "SYSCONFDIR=\${out}/etc" "MANDIR=\${out}/share/man" ];
-   postInstall = ''
-     mv $out/bin/i3lock $out/bin/i3lock-color
-+    ln -s $out/bin/i3lock-color $out/bin/i3lock
-     mv $out/share/man/man1/i3lock.1 $out/share/man/man1/i3lock-color.1
-     sed -i 's/\(^\|\s\|"\)i3lock\(\s\|$\)/\1i3lock-color\2/g' $out/share/man/man1/i3lock-color.1
-   '';
-diff --git a/pkgs/applications/window-managers/i3/lock-fancy-rapid.nix b/pkgs/applications/window-managers/i3/lock-fancy-rapid.nix
-index 8884b1d5100c..29bd81fe872c 100644
---- a/pkgs/applications/window-managers/i3/lock-fancy-rapid.nix
-+++ b/pkgs/applications/window-managers/i3/lock-fancy-rapid.nix
-@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     install -D i3lock-fancy-rapid $out/bin/i3lock-fancy-rapid
-+    ln -s $out/bin/i3lock-fancy-rapid $out/bin/i3lock
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/applications/window-managers/i3/lock-fancy.nix b/pkgs/applications/window-managers/i3/lock-fancy.nix
-index 9a1b959690a2..f3963b43b54a 100644
---- a/pkgs/applications/window-managers/i3/lock-fancy.nix
-+++ b/pkgs/applications/window-managers/i3/lock-fancy.nix
-@@ -41,6 +41,7 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     mkdir -p $out/bin $out/share/i3lock-fancy/icons
-     cp i3lock-fancy $out/bin/i3lock-fancy
-+    ln -s $out/bin/i3lock-fancy $out/bin/i3lock
-     cp icons/lock*.png $out/share/i3lock-fancy/icons
-   '';
- 
+Changelog: https://nexte.st/CHANGELOG.html
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205579
+base-commit: dc46a8eb97fe3f3a4b83589c044636dfa4a62b97
