@@ -1,47 +1,37 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] audit-tmpdir.sh: fix on darwin
-Date: Sun, 11 Dec 2022 11:06:10 +0000
-Message-ID: <205623.patch.3b3ef7b7666e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] stdenv: remove now unneeded linux conditional
+Date: Sun, 11 Dec 2022 11:06:11 +0000
+Message-ID: <205623.patch.b3717f6c143b@nixpkgs.nixlore.dev>
 In-Reply-To: <205623@nixpkgs.nixlore.dev>
 References: <205623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623/commits/3b3ef7b7666e8881478582443847322b6c2354c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623/commits/b3717f6c143be42b3abb8f18302901df5372fbe9
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-compress-man-pages.sh uses `find ... | while ...; do...` so this works
-on darwin
-
-vcunat says the following in https://github.com/NixOS/nixpkgs/commit/94d164dd7#r22030369
-
-> Unfortunately, process substitution doesn't work during early darwin bootstrap. http://hydra.nixos.org/build/52433342 We've run into that before.
-> I think it should work to have `find ... | while ...; do...`
 ---
- pkgs/build-support/setup-hooks/audit-tmpdir.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/generic/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/audit-tmpdir.sh b/pkgs/build-support/setup-hooks/audit-tmpdir.sh
-index c9dd32d1dd22..9c03bc2ee935 100644
---- a/pkgs/build-support/setup-hooks/audit-tmpdir.sh
-+++ b/pkgs/build-support/setup-hooks/audit-tmpdir.sh
-@@ -16,7 +16,7 @@ auditTmpdir() {
-     header "checking for references to $TMPDIR/ in $dir..."
- 
-     local i
--    while IFS= read -r -d $'\0' i; do
-+    find "$dir" -type f -print0 | while IFS= read -r -d $'\0' i; do
-         if [[ "$i" =~ .build-id ]]; then continue; fi
- 
-         if isELF "$i"; then
-@@ -35,7 +35,7 @@ auditTmpdir() {
-             fi
-         fi
- 
--    done < <(find "$dir" -type f -print0)
-+    done
- 
-     stopNest
- }
+diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+index a2f052113ae6..efbfc95ff1c5 100644
+--- a/pkgs/stdenv/generic/default.nix
++++ b/pkgs/stdenv/generic/default.nix
+@@ -63,14 +63,8 @@ let
+       ../../build-support/setup-hooks/strip.sh
+       ../../build-support/setup-hooks/patch-shebangs.sh
+       ../../build-support/setup-hooks/prune-libtool-files.sh
+-    ]
+-      # FIXME this on Darwin; see
+-      # https://github.com/NixOS/nixpkgs/commit/94d164dd7#commitcomment-22030369
+-    ++ lib.optionals hostPlatform.isLinux [
+       ../../build-support/setup-hooks/audit-tmpdir.sh
+       ../../build-support/setup-hooks/move-systemd-user-units.sh
+-    ]
+-    ++ [
+       ../../build-support/setup-hooks/multiple-outputs.sh
+       ../../build-support/setup-hooks/move-sbin.sh
+       ../../build-support/setup-hooks/move-lib64.sh
