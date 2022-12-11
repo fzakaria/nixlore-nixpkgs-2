@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "holymonson" <holymonson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snipe-it: 6.0.13 -> 6.0.14
-Date: Sun, 11 Dec 2022 10:44:26 +0000
-Message-ID: <205598.merged.1670755466@nixpkgs.nixlore.dev>
-In-Reply-To: <205598@nixpkgs.nixlore.dev>
-References: <205598@nixpkgs.nixlore.dev>
+Subject: Re: rust cargo building dufs hang on macos
+Date: Sun, 11 Dec 2022 10:49:03 +0000
+Message-ID: <205620.c1345519608@nixpkgs.nixlore.dev>
+In-Reply-To: <205620@nixpkgs.nixlore.dev>
+References: <205620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205598
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205620#issuecomment-1345519608
+X-GitHub-Login: holymonson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce745ddd008a57376421a101741c9a388243a539.
+FYI, the building process is in zombie state. (the __Z__ flag)
+```console
+91188 monson      24   0 36.2G 11912 ?   0.0  0.1  0:36.00 │     │     ├─ nix-env -i dufs -vvv -f .
+91238 monson      32   0     0     0 Z   0.0  0.0  0:00.00 │     │     │  └─ bash
+```
