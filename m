@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.certifi: Ignore /no-cert-file.crt in NIX_SSL_CERT_FILE
-Date: Sun, 11 Dec 2022 10:10:08 +0000
-Message-ID: <205518.c1345511442@nixpkgs.nixlore.dev>
-In-Reply-To: <205518@nixpkgs.nixlore.dev>
-References: <205518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manpages: Explain nixos-rebuild -I option and how to build manpages
+Date: Sun, 11 Dec 2022 10:11:35 +0000
+Message-ID: <205311.r1212671422@nixpkgs.nixlore.dev>
+In-Reply-To: <205311@nixpkgs.nixlore.dev>
+References: <205311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205518#issuecomment-1345511442
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311#pullrequestreview-1212671422
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extracted into a function, good call.
+Approved.
+
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
