@@ -1,79 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.aranet4: init at 2.1.2
-Date: Sun, 11 Dec 2022 10:59:58 +0000
-Message-ID: <205621.patch.600bec87813e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant: update component-packages
+Date: Sun, 11 Dec 2022 10:59:59 +0000
+Message-ID: <205621.patch.fc4f384532e3@nixpkgs.nixlore.dev>
 In-Reply-To: <205621@nixpkgs.nixlore.dev>
 References: <205621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205621/commits/600bec87813ed7cd0149799f2dd50c4f4eadd911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205621/commits/fc4f384532e3bcc8e119ffbc97d788386f65cc3e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aranet4/default.nix        | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/aranet4/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aranet4/default.nix b/pkgs/development/python-modules/aranet4/default.nix
-new file mode 100644
-index 000000000000..c9cce5ff61a8
---- /dev/null
-+++ b/pkgs/development/python-modules/aranet4/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, bleak
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aranet4";
-+  version = "2.1.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-nuxj/rNuwAy1DXaJs0Qrl9GffiZqFkWxT/0TYRxg92s=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    bleak
-+    requests
-+  ];
-+
-+  # https://github.com/Anrijs/Aranet4-Python/issues/31
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "aranet4"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Module to interact with Aranet4 devices";
-+    homepage = "https://github.com/Anrijs/Aranet4-Python";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de076425e89b..83d9708eb2de 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -546,6 +546,8 @@ self: super: with self; {
- 
-   arabic-reshaper = callPackage ../development/python-modules/arabic-reshaper { };
- 
-+  aranet4 = callPackage ../development/python-modules/aranet4 { };
-+
-   arc4 = callPackage ../development/python-modules/arc4 { };
- 
-   arcam-fmj = callPackage ../development/python-modules/arcam-fmj { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 0c092c442c70..202bb433cf6e 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -181,6 +181,7 @@
+     ]; # missing inputs: sharp_aquos_rc
+     "aranet" = ps: with ps; [
+       aiohttp-cors
++      aranet4
+       bleak-retry-connector
+       bleak
+       bluetooth-adapters
+@@ -194,7 +195,7 @@
+       pyserial
+       pyudev
+       sqlalchemy
+-    ]; # missing inputs: aranet4
++    ];
+     "arcam_fmj" = ps: with ps; [
+       arcam-fmj
+     ];
+@@ -4115,6 +4116,7 @@
+     "application_credentials"
+     "apprise"
+     "aprs"
++    "aranet"
+     "arcam_fmj"
+     "aseko_pool_live"
+     "asuswrt"
