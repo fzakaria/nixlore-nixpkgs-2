@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tageditor: 3.7.5 -> 3.7.7
-Date: Sun, 11 Dec 2022 12:13:09 +0000
-Message-ID: <205627.patch.07cc92b4a624@nixpkgs.nixlore.dev>
-In-Reply-To: <205627@nixpkgs.nixlore.dev>
-References: <205627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_18-bin: add darwin support
+Date: Sun, 11 Dec 2022 12:21:24 +0000
+Message-ID: <205584.c1345540614@nixpkgs.nixlore.dev>
+In-Reply-To: <205584@nixpkgs.nixlore.dev>
+References: <205584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205627/commits/07cc92b4a6248e8f04886e710f55d6894e689b2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205584#issuecomment-1345540614
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tageditor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/tageditor/default.nix b/pkgs/applications/audio/tageditor/default.nix
-index 46f75442157c..47c6a32ad1f2 100644
---- a/pkgs/applications/audio/tageditor/default.nix
-+++ b/pkgs/applications/audio/tageditor/default.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tageditor";
--  version = "3.7.5";
-+  version = "3.7.7";
- 
-   src = fetchFromGitHub {
-     owner = "martchus";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-/0zzzOEkzNr1aIpPFdflFaM/0HTs3TlIRxau3Yt+Hog=";
-+    hash = "sha256-CjbV/Uwpe+x7LBDUDY+NRonUt549MrjGnlJ2olIrKQ4=";
-   };
- 
-   nativeBuildInputs = [
+@ninjin I uploaded the test log [here](https://gist.github.com/wegank/79e4dc0a4ff7fa824c32fd6533a3bf8e). I don't see any major issue with numerical functions in 1.18, since all linear algebra tests pass. Also, the first error actually comes from `download`.
