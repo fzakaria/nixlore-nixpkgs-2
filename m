@@ -1,27 +1,15 @@
-From: "Grubben" <Grubben@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nyan: init at 0.2.0
-Date: Sat, 10 Dec 2022 23:36:54 +0000
-Message-ID: <202714.rc1045149544@nixpkgs.nixlore.dev>
-In-Reply-To: <202714.rc1045146937@nixpkgs.nixlore.dev>
-References: <202714@nixpkgs.nixlore.dev> <202714.rc1045146937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edgetx: 2.7.1 -> 2.7.2
+Date: Sun, 11 Dec 2022 13:07:34 +0000
+Message-ID: <202968.merged.1670764054@nixpkgs.nixlore.dev>
+In-Reply-To: <202968@nixpkgs.nixlore.dev>
+References: <202968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202714#discussion_r1045149544
-X-GitHub-Login: Grubben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202968
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nyan/default.nix b/pkgs/development/libraries/nyan/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +stdenv.mkDerivation {
-> +  pname = "nyan";
-> +  version = "0.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "SFTtech";
-> +    repo = "nyan";
-> +    rev = "7b5517f8c3c17b1fb2483f6dec882ccb84b70bbb";
-
-I tried that and it kept breaking
+Merged into master as 1b810029883bc947cb03638f609a4947558087c5.
