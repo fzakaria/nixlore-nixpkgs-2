@@ -1,19 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] resholve: add usable (overridden) python27
-Date: Sun, 11 Dec 2022 23:09:47 +0000
-Message-ID: <204023.c1345684642@nixpkgs.nixlore.dev>
+Date: Sun, 11 Dec 2022 23:22:44 +0000
+Message-ID: <204023.c1345687554@nixpkgs.nixlore.dev>
 In-Reply-To: <204023@nixpkgs.nixlore.dev>
 References: <204023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204023#issuecomment-1345684642
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204023#issuecomment-1345687554
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like this is an anti-pattern, essentially this overrides what the user provided `config` to enable a certain scenario. 
+> > > So nobody has an argument for this special treatment?
+> > 
+> > What do you mean? I did argue above.
+> 
+> You argued for resholve as a build time dependency, but there's currently no indication that's the only way resholve is supposed to be used.
 
-Python2 should really be getting phased out, not adding complexity to nixpkgs. I realize this is a personally maintained project from a contributor, but python2 will be soon 3 years EOL....
+IMO `resholve.mkDerivation` is the only real use of resholve, while the derivation itself is mostly used for debugging purposes. However @abathur may have more information about it.
 
-I guess I would like to see the python3 migration (or migration to another less-maintainer-and-downstream-burdensome language) be prioritized.
+If you feel really strong about it, we probably can remove the exposure of the derivation in `all-packages.nix`. This should take care of the issue.
