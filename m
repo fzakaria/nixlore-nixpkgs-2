@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proj: 9.1.0 -> 9.1.1
-Date: Sun, 11 Dec 2022 17:11:15 +0000
-Message-ID: <204148.c1345608089@nixpkgs.nixlore.dev>
-In-Reply-To: <204148@nixpkgs.nixlore.dev>
-References: <204148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions: update various
+Date: Sun, 11 Dec 2022 18:32:47 +0000
+Message-ID: <204319.c1345625580@nixpkgs.nixlore.dev>
+In-Reply-To: <204319@nixpkgs.nixlore.dev>
+References: <204319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204148#issuecomment-1345608089
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204319#issuecomment-1345625580
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much @risicle
+I'm not familiar enough to review #205080, so I opened https://github.com/NixOS/nixpkgs/pull/205661 to revert this
