@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/manpages: Explain nixos-rebuild -I option and how to build manpages
-Date: Sun, 11 Dec 2022 09:53:19 +0000
-Message-ID: <205311.rc1045203430@nixpkgs.nixlore.dev>
+Date: Sun, 11 Dec 2022 09:54:17 +0000
+Message-ID: <205311.rc1045203559@nixpkgs.nixlore.dev>
 In-Reply-To: <205311.rc1045119987@nixpkgs.nixlore.dev>
 References: <205311@nixpkgs.nixlore.dev> <205311.rc1045119987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311#discussion_r1045203430
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311#discussion_r1045203559
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +If you're on a different architecture that's supported by nixOS (check nixos/release.nix) then replace `x86_64-linux` by the architecture.
 
-I actually had to look this up and learned something new again: 
-
- - replace with = active voice
- - replace by = passive voice
-
-Will modify
+Yeah, go figure
