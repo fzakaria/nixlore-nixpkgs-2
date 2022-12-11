@@ -1,43 +1,86 @@
 From: "David Costa" <david@zarel.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] syncthing: define encryptionPasswordFiles option
-Date: Sun, 11 Dec 2022 17:32:16 +0000
-Message-ID: <205653.patch.029ae0c48087@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] syncthing: add test with untrusted node
+Date: Sun, 11 Dec 2022 17:32:17 +0000
+Message-ID: <205653.patch.f156546bea16@nixpkgs.nixlore.dev>
 In-Reply-To: <205653@nixpkgs.nixlore.dev>
 References: <205653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205653/commits/029ae0c48087825594f8ccf18009dfdb0f2e5d57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205653/commits/f156546bea16b8d5858e10dd9fca949f842f8581
 X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/syncthing.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ .../tests/syncthing/syncthing-declarative.nix | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index adbb25ccb9b6..829a11407742 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -252,6 +252,20 @@ in {
-               '';
+diff --git a/nixos/tests/syncthing/syncthing-declarative.nix b/nixos/tests/syncthing/syncthing-declarative.nix
+index e84881097854..bbd6db1ed23b 100644
+--- a/nixos/tests/syncthing/syncthing-declarative.nix
++++ b/nixos/tests/syncthing/syncthing-declarative.nix
+@@ -8,6 +8,7 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
+     idA = genNodeId "a";
+     idB = genNodeId "b";
+     idC = genNodeId "c";
++    testPasswordFile = pkgs.writeText "syncthing-test-password" "it's a secret";
+   in
+   {
+     name = "syncthing";
+@@ -27,6 +28,13 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
+               path = "/var/lib/syncthing/foo";
+               devices = [ "b" "c" ];
              };
- 
-+            encryptionPasswordFiles = mkOption {
-+              type = types.attrsOf types.path;
-+              default = {};
-+              description = mdDoc ''
-+                The untrusted devices for this folder and the file that contains
-+                the encryption password. Each device must be defined in the
-+                [devices](#opt-services.syncthing.devices) option.
-+                See https://docs.syncthing.net/users/untrusted.html
-+              '';
-+              example = {
-+                bigbox = "/home/user/bigbox_shared_password";
++            bar = {
++              path = "/var/lib/syncthing/bar";
++              devices = [ "c" ];
++              encryptionPasswordFiles = {
++                c = "${testPasswordFile}";
 +              };
 +            };
+           };
+         };
+       };
+@@ -43,6 +51,13 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
+               path = "/var/lib/syncthing/foo";
+               devices = [ "a" "c" ];
+             };
++            bar = {
++              path = "/var/lib/syncthing/bar";
++              devices = [ "c" ];
++              encryptionPasswordFiles = {
++                c = "${testPasswordFile}";
++              };
++            };
+           };
+         };
+       };
+@@ -59,6 +74,11 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
+               path = "/var/lib/syncthing/foo";
+               devices = [ "a" "b" ];
+             };
++            bar = {
++              path = "/var/lib/syncthing/bar";
++              devices = [ "a" "b" ];
++              type = "receiveencrypted";
++            };
+           };
+         };
+       };
+@@ -89,5 +109,15 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
+       # Foo on C is trusted, check content of file matches
+       c.succeed("grep a2bc /var/lib/syncthing/foo/a2bc")
+       c.succeed("grep b2ac /var/lib/syncthing/foo/b2ac")
 +
-             versioning = mkOption {
-               default = null;
-               description = mdDoc ''
++      # Write something in Bar
++      a.succeed("echo plaincontent > /var/lib/syncthing/bar/plainname")
++
++      # B should be able to decrypt, check that content of file matches
++      b.wait_for_file("/var/lib/syncthing/bar/plainname")
++      b.succeed("grep plaincontent /var/lib/syncthing/bar/plainname")
++
++      # Bar on C is untrusted, check that content is not in cleartext
++      c.fail("grep -R plaincontent /var/lib/syncthing/bar")
+     '';
+   })
