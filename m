@@ -1,15 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
-Date: Sat, 10 Dec 2022 13:48:58 +0000
-Message-ID: <198805.c1345268865@nixpkgs.nixlore.dev>
-In-Reply-To: <198805@nixpkgs.nixlore.dev>
-References: <198805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imageio: 2.22.1 -> 2.22.4
+Date: Sun, 11 Dec 2022 15:50:23 +0000
+Message-ID: <198731.c1345588620@nixpkgs.nixlore.dev>
+In-Reply-To: <198731@nixpkgs.nixlore.dev>
+References: <198731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#issuecomment-1345268865
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198731#issuecomment-1345588620
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl I don't have access to macOS, would you mind reporting upstream and ccing me?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/723
