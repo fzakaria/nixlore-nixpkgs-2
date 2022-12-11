@@ -1,23 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weka: 3.9.2 -> 3.9.6
-Date: Sun, 11 Dec 2022 21:58:03 +0000
-Message-ID: <205581.c1345667531@nixpkgs.nixlore.dev>
-In-Reply-To: <205581@nixpkgs.nixlore.dev>
-References: <205581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hydra: 1.2.0 -> 1.3.0
+Date: Sun, 11 Dec 2022 21:59:52 +0000
+Message-ID: <205685.r1212760756@nixpkgs.nixlore.dev>
+In-Reply-To: <205685@nixpkgs.nixlore.dev>
+References: <205685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205581#issuecomment-1345667531
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205685#pullrequestreview-1212760756
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you add
+Approved.
 
-```
-  sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-```
+LGTM; nixpkgs-review happy on x64 NixOS.
 
-to the `meta` section please? Looks like we missed this one...
-
-(edit: added `lib.` prefix)
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
