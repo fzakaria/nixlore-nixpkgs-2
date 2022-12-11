@@ -1,29 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: systemd-homed support
-Date: Sun, 11 Dec 2022 19:32:36 +0000
-Message-ID: <205121.rc1045285554@nixpkgs.nixlore.dev>
-In-Reply-To: <205121.patch.0cc87ab90190@nixpkgs.nixlore.dev>
-References: <205121@nixpkgs.nixlore.dev> <205121.patch.0cc87ab90190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openjdk/openjfx: bumps
+Date: Sun, 11 Dec 2022 19:38:56 +0000
+Message-ID: <205169.rc1045286257@nixpkgs.nixlore.dev>
+In-Reply-To: <205169.patch.9e5e9c57bb89@nixpkgs.nixlore.dev>
+References: <205169@nixpkgs.nixlore.dev> <205169.patch.9e5e9c57bb89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205121#discussion_r1045285554
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205169#discussion_r1045286257
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-userdbd.nix b/nixos/tests/systemd-userdbd.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+> @@ -1,35 +1,27 @@
 > [...]
-> +
-> +    def getUserRecord(name):
-> +      Interface = "unix:/run/systemd/userdb/io.systemd.Multiplexer/io.systemd.UserDatabase"
-> +      payload = json.dumps({
-> +        "service": "io.systemd.Multiplexer",
-> +        "userName": name
-> +      })
-> +      return json.loads(machine.succeed(f"varlink call {Interface}.GetUserRecord {quote(payload)}"))
+> +      owner = "openjdk";
+> +      repo = "jfx${major}u";
+> +      rev = repover;
+> +      sha256 = "sha256-uKb6k+tIFdwy1BYiHWeGmKNz82X4CZjFlGYqLDpSFY0=";
+>      };
+>  
+> -    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless ];
+> +    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
 
-Can you add some tests using`getent` here, to make sure the NSS side of things also works?
-
-Or could this potentially be folded into `nixos/tests/nscd.nix`, having one machine config with and one without userdbd enabled?
+Do we really need gtk 2 and 3?
