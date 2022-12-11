@@ -1,59 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.pycares: add changelog to meta
-Date: Sun, 11 Dec 2022 09:06:25 +0000
-Message-ID: <205610.patch.aebf6f67c269@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.pycares: 4.2.2 -> 4.3.0
+Date: Sun, 11 Dec 2022 09:06:26 +0000
+Message-ID: <205610.patch.1ca0fd7d6d62@nixpkgs.nixlore.dev>
 In-Reply-To: <205610@nixpkgs.nixlore.dev>
 References: <205610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205610/commits/aebf6f67c269dc383a4ceececf7e36458c348b53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205610/commits/1ca0fd7d6d623a8c5189d0ba18f09a09a791a167
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/saghul/pycares/releases/tag/pycares-4.3.0
 ---
- pkgs/development/python-modules/pycares/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pycares/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pycares/default.nix b/pkgs/development/python-modules/pycares/default.nix
-index 74dc59aefbe8..26fd9c2aa735 100644
+index 26fd9c2aa735..14345cfafcf3 100644
 --- a/pkgs/development/python-modules/pycares/default.nix
 +++ b/pkgs/development/python-modules/pycares/default.nix
-@@ -4,15 +4,19 @@
- , cffi
- , fetchPypi
- , idna
-+, pythonOlder
- }:
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
    pname = "pycares";
-   version = "4.2.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+-  version = "4.2.2";
++  version = "4.3.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-4fV6gAQ3AIBpS9b7lpof/JFxpZxoJNVPeRwbLk0pg4U=";
-+    hash = "sha256-4fV6gAQ3AIBpS9b7lpof/JFxpZxoJNVPeRwbLk0pg4U=";
+-    hash = "sha256-4fV6gAQ3AIBpS9b7lpof/JFxpZxoJNVPeRwbLk0pg4U=";
++    hash = "sha256-xUJpb22sl46dmRkjhHRaZfgKfZRQUBFR5KdWPgYBDUU=";
    };
  
    buildInputs = [
-@@ -31,11 +35,14 @@ buildPythonPackage rec {
-   # Requires network access
-   doCheck = false;
- 
--  pythonImportsCheck = [ "pycares" ];
-+  pythonImportsCheck = [
-+    "pycares"
-+  ];
- 
-   meta = with lib; {
-     description = "Python interface for c-ares";
-     homepage = "https://github.com/saghul/pycares";
-+    changelog = "https://github.com/saghul/pycares/releases/tag/pycares-${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
