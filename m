@@ -1,27 +1,19 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] river-tag-overlay: init at 1.0.0
-Date: Sun, 11 Dec 2022 04:40:42 +0000
-Message-ID: <205513.rc1045170987@nixpkgs.nixlore.dev>
-In-Reply-To: <205513.rc1045126348@nixpkgs.nixlore.dev>
-References: <205513@nixpkgs.nixlore.dev> <205513.rc1045126348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mne-python: 1.2.2 -> 1.3.0
+Date: Sun, 11 Dec 2022 06:31:54 +0000
+Message-ID: <205120.r1212648378@nixpkgs.nixlore.dev>
+In-Reply-To: <205120@nixpkgs.nixlore.dev>
+References: <205120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205513#discussion_r1045170987
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205120#pullrequestreview-1212648378
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/river-tag-overlay/default.nix b/pkgs/applications/misc/river-tag-overlay/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    "PREFIX="
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A pop-up showing tag status";
-> +    homepage = "https://git.sr.ht/~leon_plickat/lswt";
-> +    license = licenses.gpl3;
-> +    maintainers = [ maintainers.edrex ];
+Approved.
 
-Done, and I broken out the maintainer-list.nix change into a separate commit that's shared with #158529 as suggested by @urandom2.
+LGTM; nixpkgs-review happy on x86_64-NixOS.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
