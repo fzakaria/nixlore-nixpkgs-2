@@ -1,30 +1,22 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] intel-media-driver: build i686 variant on hydra
-Date: Sun, 11 Dec 2022 16:45:59 +0000
-Message-ID: <205648.patch.cd05f8718a8f@nixpkgs.nixlore.dev>
-In-Reply-To: <205648@nixpkgs.nixlore.dev>
-References: <205648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc/lib-functions: remove warnings, add `versions`, `cli`
+Date: Sun, 11 Dec 2022 16:47:41 +0000
+Message-ID: <205643.rc1045263949@nixpkgs.nixlore.dev>
+In-Reply-To: <205643.patch.5782c3d802d9@nixpkgs.nixlore.dev>
+References: <205643@nixpkgs.nixlore.dev> <205643.patch.5782c3d802d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205648/commits/cd05f8718a8f7a33e97a6fbe08f2c686bbeab05d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205643#discussion_r1045263949
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
+> @@ -1,12 +1,10 @@
+> -# Generates the documentation for library functons via nixdoc. To add
+> -# another library function file to this list, the include list in the
+> -# file `doc/functions/library.xml` must also be updated.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a13a4a8fa98..f03d9abcdcee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18888,6 +18888,7 @@ with pkgs;
-   driversi686Linux = recurseIntoAttrs {
-     inherit (pkgsi686Linux)
-       amdvlk
-+      intel-media-driver
-       mesa
-       vaapiIntel
-       libvdpau-va-gl
+Isn't this still the case?
+I think it's quite feasible to generate that file though, in the derivation below.
