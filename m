@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] teams-for-linux: init at 1.0.45
-Date: Sun, 11 Dec 2022 12:55:17 +0000
-Message-ID: <203796.closed.1670763317@nixpkgs.nixlore.dev>
-In-Reply-To: <203796@nixpkgs.nixlore.dev>
-References: <203796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.10.7 -> 0.10.8
+Date: Sun, 11 Dec 2022 19:22:43 +0000
+Message-ID: <203853.merged.1670786563@nixpkgs.nixlore.dev>
+In-Reply-To: <203853@nixpkgs.nixlore.dev>
+References: <203853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203796
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203853
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e0725a1df2ac8cb79236b612573f0681dafcda19.
