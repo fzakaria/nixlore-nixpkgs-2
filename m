@@ -1,15 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redpanda: 22.3.1 -> 22.3.5
-Date: Sun, 11 Dec 2022 03:17:49 +0000
-Message-ID: <205588.merged.1670728669@nixpkgs.nixlore.dev>
-In-Reply-To: <205588@nixpkgs.nixlore.dev>
-References: <205588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.databricks-cli: 0.17.3 -> 0.17.4
+Date: Sun, 11 Dec 2022 03:24:26 +0000
+Message-ID: <205570.c1345446040@nixpkgs.nixlore.dev>
+In-Reply-To: <205570@nixpkgs.nixlore.dev>
+References: <205570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205588
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205570#issuecomment-1345446040
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fd00153ffb8d853e500bfb11135622668fe6928.
+Result of `nixpkgs-review pr 205570` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- dbx
+- mlflow-server
+- python310Packages.databricks-cli
+- python310Packages.mlflow
+- python39Packages.databricks-cli
+- python39Packages.mlflow
