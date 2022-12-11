@@ -1,15 +1,15 @@
 From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: resilio config file generation fails when there are no secrets configured
-Date: Sun, 11 Dec 2022 13:59:13 +0000
-Message-ID: <204559.c1345562109@nixpkgs.nixlore.dev>
-In-Reply-To: <204559@nixpkgs.nixlore.dev>
-References: <204559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passthrough config if there are no secrets defined (address #204559)
+Date: Sun, 11 Dec 2022 14:00:15 +0000
+Message-ID: <204560.c1345562347@nixpkgs.nixlore.dev>
+In-Reply-To: <204560@nixpkgs.nixlore.dev>
+References: <204560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204559#issuecomment-1345562109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204560#issuecomment-1345562347
 X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second PR to fix the same bug: #205633
+Can we please merge either this or #205633 ?
