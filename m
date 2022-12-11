@@ -1,15 +1,17 @@
-From: "dyercode" <dyercode@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.50.0 -> 0.52.2
-Date: Sun, 11 Dec 2022 14:00:42 +0000
-Message-ID: <205521.c1345562460@nixpkgs.nixlore.dev>
-In-Reply-To: <205521@nixpkgs.nixlore.dev>
-References: <205521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runner: add workDir option
+Date: Sun, 11 Dec 2022 14:08:46 +0000
+Message-ID: <205526.c1345564832@nixpkgs.nixlore.dev>
+In-Reply-To: <205526@nixpkgs.nixlore.dev>
+References: <205526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205521#issuecomment-1345562460
-X-GitHub-Login: dyercode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205526#issuecomment-1345564832
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is what these darwin builds are doing normal?
+Yeah, this is great. 👍
+
+@veehaitch what do you think?
