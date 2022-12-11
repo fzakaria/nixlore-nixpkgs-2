@@ -1,17 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] enable Multi-Gen LRU in the linux kernel config
-Date: Sun, 11 Dec 2022 21:07:29 +0000
-Message-ID: <205269.r1212754555@nixpkgs.nixlore.dev>
-In-Reply-To: <205269@nixpkgs.nixlore.dev>
-References: <205269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixops: mark certifi insecure
+Date: Sun, 11 Dec 2022 21:08:08 +0000
+Message-ID: <205342.merged.1670792888@nixpkgs.nixlore.dev>
+In-Reply-To: <205342@nixpkgs.nixlore.dev>
+References: <205342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205269#pullrequestreview-1212754555
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205342
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Madouura <Madouura@users.noreply.github.com>
+Merged into master as 823d4b7e8cae198ed3cbbb52a00fe9e7eaef27e6.
