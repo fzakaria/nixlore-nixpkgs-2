@@ -1,113 +1,121 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] tests.stdenv: add test-golden-example-structuredAttrs
-Date: Sun, 11 Dec 2022 11:06:04 +0000
-Message-ID: <205623.patch.84a7cadfd2d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] tests: move stdenv hook tests to stdenv.hooks
+Date: Sun, 11 Dec 2022 11:06:05 +0000
+Message-ID: <205623.patch.9cb566218737@nixpkgs.nixlore.dev>
 In-Reply-To: <205623@nixpkgs.nixlore.dev>
 References: <205623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623/commits/84a7cadfd2d419b00148b5b826568c5ba59b93d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623/commits/9cb5662187377146daf2b2abd54f4bce9ab59343
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-examples copied from https://nixos.mayflower.consulting/blog/2020/01/20/structured-attrs/
-
-nix has tests for structuredAttrs but i figured it'd be good to have a
-golden test here too
-
-https://github.com/NixOS/nix/blob/master/tests/structured-attrs.nix
-https://github.com/NixOS/nix/blob/master/tests/structured-attrs-shell.nix
 ---
- pkgs/test/stdenv/default.nix | 71 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
+ pkgs/test/hooks/default.nix  | 24 ++----------------------
+ pkgs/test/stdenv/default.nix |  6 ++++++
+ pkgs/test/stdenv/hooks.nix   | 35 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 43 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/test/stdenv/hooks.nix
 
+diff --git a/pkgs/test/hooks/default.nix b/pkgs/test/hooks/default.nix
+index fe3a9b2a2167..aabf939b6865 100644
+--- a/pkgs/test/hooks/default.nix
++++ b/pkgs/test/hooks/default.nix
+@@ -1,28 +1,8 @@
+ # To run these tests:
+ # nix-build -A tests.hooks
+ 
+-{ stdenv, pkgs, lib }:
++{ stdenv, tests, lib }:
+ 
+ {
+-  # this attrset is for hooks in `stdenv.defaultNativeBuildInputs`
+-  default-stdenv-hooks = lib.recurseIntoAttrs {
+-    make-symlinks-relative = stdenv.mkDerivation {
+-      name = "test-make-symlinks-relative";
+-      passAsFile = [ "buildCommand" ];
+-      buildCommand = ''
+-        mkdir -p $out/{bar,baz}
+-        source1="$out/bar/foo"
+-        destination1="$out/baz/foo"
+-        echo foo > $source1
+-        ln -s $source1 $destination1
+-        echo "symlink before patching: $(readlink $destination1)"
+-
+-        _makeSymlinksRelative
+-
+-        echo "symlink after patching: $(readlink $destination1)"
+-        ([[ -e $destination1 ]] && echo "symlink isn't broken") || (echo "symlink is broken" && exit 1)
+-        ([[ $(readlink $destination1) == "../bar/foo" ]] && echo "absolute symlink was made relative") || (echo "symlink was not made relative" && exit 1)
+-      '';
+-    };
+-  };
++  default-stdenv-hooks = lib.recurseIntoAttrs tests.stdenv.hooks;
+ }
 diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
-index 08e8eed118f9..0a29f91ce049 100644
+index 0a29f91ce049..c9653b324eb9 100644
 --- a/pkgs/test/stdenv/default.nix
 +++ b/pkgs/test/stdenv/default.nix
-@@ -8,6 +8,8 @@
- }:
+@@ -95,6 +95,9 @@ let
+ in
  
- let
-+  # early enough not to rebuild gcc but late enough to have patchelf
-+  earlyPkgs = stdenv.__bootPackages.stdenv.__bootPackages;
-   # use a early stdenv so when hacking on stdenv this test can be run quickly
-   bootStdenv = stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv;
-   pkgsStructured = import pkgs.path { config = { structuredAttrsByDefault = true; }; inherit (stdenv.hostPlatform) system; };
-@@ -155,5 +157,74 @@ in
-         '';
-       };
-     };
+ {
++  # tests for hooks in `stdenv.defaultNativeBuildInputs`
++  hooks = lib.recurseIntoAttrs (import ./hooks.nix { stdenv = bootStdenv; });
 +
-+    test-golden-example-structuredAttrs =
-+      let
-+        goldenSh = earlyPkgs.writeText "goldenSh" ''
-+          declare -A EXAMPLE_ATTRS=(['foo']='bar' )
-+          declare EXAMPLE_BOOL_FALSE=
-+          declare EXAMPLE_BOOL_TRUE=1
-+          declare EXAMPLE_INT=123
-+          declare EXAMPLE_INT_NEG=-123
-+          declare -a EXAMPLE_LIST=('foo' 'bar' )
-+          declare EXAMPLE_STR='foo bar'
-+        '';
-+        goldenJson = earlyPkgs.writeText "goldenSh" ''
-+          {
-+            "EXAMPLE_ATTRS": {
-+              "foo": "bar"
-+            },
-+            "EXAMPLE_BOOL_FALSE": false,
-+            "EXAMPLE_BOOL_TRUE": true,
-+            "EXAMPLE_INT": 123,
-+            "EXAMPLE_INT_NEG": -123,
-+            "EXAMPLE_LIST": [
-+              "foo",
-+              "bar"
-+            ],
-+            "EXAMPLE_NESTED_ATTRS": {
-+              "foo": {
-+                "bar": "baz"
-+              }
-+            },
-+            "EXAMPLE_NESTED_LIST": [
-+              [
-+                "foo",
-+                "bar"
-+              ],
-+              [
-+                "baz"
-+              ]
-+            ],
-+            "EXAMPLE_STR": "foo bar"
-+          }
-+        '';
-+      in
-+      bootStdenvStructuredAttrsByDefault.mkDerivation {
-+        name = "test-golden-example-structuredAttrsByDefault";
-+        nativeBuildInputs = [ earlyPkgs.jq ];
-+
-+        EXAMPLE_BOOL_TRUE = true;
-+        EXAMPLE_BOOL_FALSE = false;
-+        EXAMPLE_INT = 123;
-+        EXAMPLE_INT_NEG = -123;
-+        EXAMPLE_STR = "foo bar";
-+        EXAMPLE_LIST = [ "foo" "bar" ];
-+        EXAMPLE_NESTED_LIST = [ [ "foo" "bar" ] [ "baz" ] ];
-+        EXAMPLE_ATTRS = { foo = "bar"; };
-+        EXAMPLE_NESTED_ATTRS = { foo.bar = "baz"; };
-+
-+        inherit goldenSh;
-+        inherit goldenJson;
-+
-+        buildCommand = ''
-+          mkdir -p $out
-+          cat $NIX_ATTRS_SH_FILE | grep "EXAMPLE" | grep -v -E 'installPhase|jq' > $out/sh
-+          jq 'with_entries(select(.key|match("EXAMPLE")))' $NIX_ATTRS_JSON_FILE > $out/json
-+          diff $out/sh $goldenSh
-+          diff $out/json $goldenJson
-+        '';
-+      };
-+
+   test-env-attrset = testEnvAttrset { name = "test-env-attrset"; stdenv' = bootStdenv; };
+ 
+   test-prepend-append-to-var = testPrependAndAppendToVar {
+@@ -114,6 +117,9 @@ in
    };
- }
+ 
+   structuredAttrsByDefault = lib.recurseIntoAttrs {
++
++    hooks = lib.recurseIntoAttrs (import ./hooks.nix { stdenv = bootStdenvStructuredAttrsByDefault; });
++
+     test-cc-wrapper-substitutions = ccWrapperSubstitutionsTest {
+       name = "test-cc-wrapper-substitutions-structuredAttrsByDefault";
+       stdenv' = bootStdenvStructuredAttrsByDefault;
+diff --git a/pkgs/test/stdenv/hooks.nix b/pkgs/test/stdenv/hooks.nix
+new file mode 100644
+index 000000000000..f63ca054e083
+--- /dev/null
++++ b/pkgs/test/stdenv/hooks.nix
+@@ -0,0 +1,35 @@
++{ stdenv }:
++
++# ordering should match defaultNativeBuildInputs
++
++{
++  move-docs = stdenv.mkDerivation {
++    name = "test-move-docs";
++    buildCommand = ''
++      mkdir -p $out/{man,doc,info}
++      touch $out/{man,doc,info}/foo
++      cat $out/{man,doc,info}/foo
++
++      _moveToShare
++
++      (cat $out/share/{man,doc,info}/foo 2>/dev/null && echo "man,doc,info were moved") || (echo "man,doc,info were not moved" && exit 1)
++    '';
++  };
++  make-symlinks-relative = stdenv.mkDerivation {
++    name = "test-make-symlinks-relative";
++    buildCommand = ''
++      mkdir -p $out/{bar,baz}
++      source1="$out/bar/foo"
++      destination1="$out/baz/foo"
++      echo foo > $source1
++      ln -s $source1 $destination1
++      echo "symlink before patching: $(readlink $destination1)"
++
++      _makeSymlinksRelative
++
++      echo "symlink after patching: $(readlink $destination1)"
++      ([[ -e $destination1 ]] && echo "symlink isn't broken") || (echo "symlink is broken" && exit 1)
++      ([[ $(readlink $destination1) == "../bar/foo" ]] && echo "absolute symlink was made relative") || (echo "symlink was not made relative" && exit 1)
++    '';
++  };
++}
