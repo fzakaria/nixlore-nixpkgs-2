@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] lib.strings: fix negative number handling for `toInt` and `toIntBase10`
-Date: Sun, 11 Dec 2022 01:35:05 +0000
-Message-ID: <205582.r1212633445@nixpkgs.nixlore.dev>
-In-Reply-To: <205582@nixpkgs.nixlore.dev>
-References: <205582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings: add `concatLines`
+Date: Sun, 11 Dec 2022 01:45:09 +0000
+Message-ID: <205557.c1345430962@nixpkgs.nixlore.dev>
+In-Reply-To: <205557@nixpkgs.nixlore.dev>
+References: <205557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205582#pullrequestreview-1212633445
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205557#issuecomment-1345430962
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+@winterqt I thought this should really be generalized to something with types in naming. But I'm open to adding it if the construction is indeed widely used in nixpkgs.
