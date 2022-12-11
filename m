@@ -1,45 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlsx: 0.0.9 -> 1.0.0
-Date: Sun, 11 Dec 2022 10:30:27 +0000
-Message-ID: <205616.patch.6b57fa7d400b@nixpkgs.nixlore.dev>
-In-Reply-To: <205616@nixpkgs.nixlore.dev>
-References: <205616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Offpunk 1.8
+Date: Sun, 11 Dec 2022 10:30:49 +0000
+Message-ID: <205617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205616/commits/6b57fa7d400ba65e9e22e570de2f8f2a9f4b8c6d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205617
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/tlsx/compare/v0.0.9...v1.0.0
+###### Description of changes
 
-Changelog: https://github.com/projectdiscovery/tlsx/releases/tag/v1.0.0
+https://git.sr.ht/~lioploum/offpunk/refs/v1.8
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/tlsx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/tlsx/default.nix b/pkgs/tools/security/tlsx/default.nix
-index 56986d8fc098..ca99840d5248 100644
---- a/pkgs/tools/security/tlsx/default.nix
-+++ b/pkgs/tools/security/tlsx/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "tlsx";
--  version = "0.0.9";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-DcC08KmSXYOk4jlU0KIdu5zziWZLYlWetN+/ZGaY4RQ=";
-+    hash = "sha256-IkN7AhfQ998eH50DcvTsSg9x2QwC7Ccpx+sZNa8nlSA=";
-   };
- 
--  vendorHash = "sha256-MC7mS+GMfQUZPW6i/lDPW8qAHzT1Cr7gYYG9V4CTCM0=";
-+  vendorHash = "sha256-cDKifPNXXMSRKtl0yWTJj5FwBt545eYAlbgJbgEj6L8=";
- 
-   # Tests require network access
-   doCheck = false;
+GitHub: https://github.com/NixOS/nixpkgs/pull/205617
+base-commit: 9acb1fcfb6dacefec7caf49523ac13c41ab6ef30
