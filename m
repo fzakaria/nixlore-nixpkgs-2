@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry2nix: 1.38.0 -> 1.39.1
-Date: Sun, 11 Dec 2022 06:36:32 +0000
-Message-ID: <205429.merged.1670740592@nixpkgs.nixlore.dev>
-In-Reply-To: <205429@nixpkgs.nixlore.dev>
-References: <205429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsm-client: 8.1.15.1 -> 8.1.17.0
+Date: Sun, 11 Dec 2022 07:09:02 +0000
+Message-ID: <205374.c1345476314@nixpkgs.nixlore.dev>
+In-Reply-To: <205374@nixpkgs.nixlore.dev>
+References: <205374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205429
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205374#issuecomment-1345476314
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b022369ef2978246c9ac6f558f9eaf61144f2172.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1538
