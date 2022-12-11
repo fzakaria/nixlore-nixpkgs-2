@@ -1,22 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.twisted: 22.8.0 -> 22.10.0
-Date: Sun, 11 Dec 2022 09:32:10 +0000
-Message-ID: <201130.c1345503087@nixpkgs.nixlore.dev>
-In-Reply-To: <201130@nixpkgs.nixlore.dev>
-References: <201130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: Add `useRoutingFeatures` option
+Date: Sun, 11 Dec 2022 11:57:16 +0000
+Message-ID: <201119.rc1045220562@nixpkgs.nixlore.dev>
+In-Reply-To: <201119.rc1037123185@nixpkgs.nixlore.dev>
+References: <201119@nixpkgs.nixlore.dev> <201119.rc1037123185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201130#issuecomment-1345503087
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201119#discussion_r1045220562
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update broke:
-- [ ] `buildbot`  https://hydra.nixos.org/build/200806424
-  /cc maintainers: @ryansydnor, @lopsided98.
-  Also in 22.11.
-- [x] `python3Packages.foolscap` https://hydra.nixos.org/build/200992798
-  (no maintainers)  Also in 22.11.
-  
-It's not nice when security fixes bring incompatible changes (e.g. "deprecations and removals" in these release notes).
+> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+> @@ -75,6 +81,13 @@ in {
+>        stopIfChanged = false;
+>      };
+>  
+> +    boot.kernel.sysctl = mkIf (cfg.useRoutingFeatures == "server" || cfg.useRoutingFeatures == "both") {
+
+Updated :+1:
