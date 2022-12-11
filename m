@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] modsecurity_standalone: 2.9.3 -> 2.9.6
-Date: Sun, 11 Dec 2022 18:08:14 +0000
-Message-ID: <205390.merged.1670782094@nixpkgs.nixlore.dev>
-In-Reply-To: <205390@nixpkgs.nixlore.dev>
-References: <205390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome.zenity: relax meta.platforms
+Date: Sun, 11 Dec 2022 18:19:51 +0000
+Message-ID: <205247.merged.1670782791@nixpkgs.nixlore.dev>
+In-Reply-To: <205247@nixpkgs.nixlore.dev>
+References: <205247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205390
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205247
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as a8da4a90643c79577f28ce7bd37eec39fd5ea63c.
+Merged into master as 7c66c793feae2006e4d13a9e9e250718c3cf49e0.
