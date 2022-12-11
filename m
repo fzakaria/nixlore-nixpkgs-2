@@ -1,86 +1,59 @@
-From: "David Costa" <david@zarel.net>
+From: "David" <david@zarel.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] syncthing: add test with untrusted node
-Date: Sun, 11 Dec 2022 17:32:17 +0000
-Message-ID: <205653.patch.f156546bea16@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] syncthing: replace paths to secrets in config with their content
+Date: Sun, 11 Dec 2022 17:32:18 +0000
+Message-ID: <205653.patch.7ad7c2e6d39c@nixpkgs.nixlore.dev>
 In-Reply-To: <205653@nixpkgs.nixlore.dev>
 References: <205653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205653/commits/f156546bea16b8d5858e10dd9fca949f842f8581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205653/commits/7ad7c2e6d39cae7c9516934f52899d2b2fbb8665
 X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tests/syncthing/syncthing-declarative.nix | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ nixos/modules/services/networking/syncthing.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/syncthing/syncthing-declarative.nix b/nixos/tests/syncthing/syncthing-declarative.nix
-index e84881097854..bbd6db1ed23b 100644
---- a/nixos/tests/syncthing/syncthing-declarative.nix
-+++ b/nixos/tests/syncthing/syncthing-declarative.nix
-@@ -8,6 +8,7 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
-     idA = genNodeId "a";
-     idB = genNodeId "b";
-     idC = genNodeId "c";
-+    testPasswordFile = pkgs.writeText "syncthing-test-password" "it's a secret";
-   in
-   {
-     name = "syncthing";
-@@ -27,6 +28,13 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
-               path = "/var/lib/syncthing/foo";
-               devices = [ "b" "c" ];
-             };
-+            bar = {
-+              path = "/var/lib/syncthing/bar";
-+              devices = [ "c" ];
-+              encryptionPasswordFiles = {
-+                c = "${testPasswordFile}";
-+              };
-+            };
-           };
-         };
-       };
-@@ -43,6 +51,13 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
-               path = "/var/lib/syncthing/foo";
-               devices = [ "a" "c" ];
-             };
-+            bar = {
-+              path = "/var/lib/syncthing/bar";
-+              devices = [ "c" ];
-+              encryptionPasswordFiles = {
-+                c = "${testPasswordFile}";
-+              };
-+            };
-           };
-         };
-       };
-@@ -59,6 +74,11 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
-               path = "/var/lib/syncthing/foo";
-               devices = [ "a" "b" ];
-             };
-+            bar = {
-+              path = "/var/lib/syncthing/bar";
-+              devices = [ "a" "b" ];
-+              type = "receiveencrypted";
-+            };
-           };
-         };
-       };
-@@ -89,5 +109,15 @@ import ../make-test-python.nix ({ lib, pkgs, ... }:
-       # Foo on C is trusted, check content of file matches
-       c.succeed("grep a2bc /var/lib/syncthing/foo/a2bc")
-       c.succeed("grep b2ac /var/lib/syncthing/foo/b2ac")
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index 829a11407742..e7114a131ff7 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -15,7 +15,10 @@ let
+ 
+   folders = mapAttrsToList ( _: folder: {
+     inherit (folder) path id label type;
+-    devices = map (device: { deviceId = cfg.devices.${device}.id; }) folder.devices;
++    devices = map (device: {
++      deviceId = cfg.devices.${device}.id;
++      encryptionPassword = attrByPath [device] "" folder.encryptionPasswordFiles;
++    }) folder.devices;
+     rescanIntervalS = folder.rescanInterval;
+     fsWatcherEnabled = folder.watch;
+     fsWatcherDelayS = folder.watchDelay;
+@@ -27,7 +30,9 @@ let
+     folder.enable
+   ) cfg.folders);
+ 
+-  updateConfig = pkgs.writers.writeDash "merge-syncthing-config" ''
++  pathsToReplace = concatMap (f: attrValues f.encryptionPasswordFiles) (attrValues cfg.folders);
 +
-+      # Write something in Bar
-+      a.succeed("echo plaincontent > /var/lib/syncthing/bar/plainname")
++  updateConfig = pkgs.writers.writeBash "merge-syncthing-config" ''
+     set -efu
+ 
+     # be careful not to leak secrets in the filesystem or in process listings
+@@ -59,6 +64,13 @@ let
+         "folders": (${builtins.toJSON folders}${optionalString (cfg.folders == {} || ! cfg.overrideFolders) " + .folders"})
+     } * ${builtins.toJSON cfg.extraOptions}')
+ 
++    # replace every path in place of the encryptionPassword
++    ${toShellVar "secrets" pathsToReplace}
++    for p in "''${secrets[@]}"
++    do
++      new_cfg=$(printf '%s\n' "$new_cfg" | ${pkgs.jq}/bin/jq --arg key "$p" --rawfile value "$p" '(.folders[].devices[]|select(.encryptionPassword==$key).encryptionPassword)|=($value | sub("\n$";""))')
++    done
 +
-+      # B should be able to decrypt, check that content of file matches
-+      b.wait_for_file("/var/lib/syncthing/bar/plainname")
-+      b.succeed("grep plaincontent /var/lib/syncthing/bar/plainname")
-+
-+      # Bar on C is untrusted, check that content is not in cleartext
-+      c.fail("grep -R plaincontent /var/lib/syncthing/bar")
-     '';
-   })
+     # send the new config
+     curl -X PUT -d "$new_cfg" ${cfg.guiAddress}/rest/config
+ 
