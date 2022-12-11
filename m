@@ -1,60 +1,36 @@
 From: "thyol" <thyol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] etesync-dav: fix dependencies
-Date: Sun, 11 Dec 2022 20:44:03 +0000
-Message-ID: <205675.patch.648b152b90c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] etesync-dav: use python39
+Date: Sun, 11 Dec 2022 20:44:04 +0000
+Message-ID: <205675.patch.e765027f6bf1@nixpkgs.nixlore.dev>
 In-Reply-To: <205675@nixpkgs.nixlore.dev>
 References: <205675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205675/commits/648b152b90c39b52aeaf8fd1c3ee19eb01bce48b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205675/commits/e765027f6bf133c679967f1249bbc0fb4911ec85
 X-GitHub-Login: thyol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/misc/etesync-dav/default.nix | 21 ++++---------------
- 1 file changed, 4 insertions(+), 17 deletions(-)
+ pkgs/applications/misc/etesync-dav/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/etesync-dav/default.nix b/pkgs/applications/misc/etesync-dav/default.nix
-index 5ab3694728ad..e8865d25f94e 100644
+index e8865d25f94e..bda6ba781d0d 100644
 --- a/pkgs/applications/misc/etesync-dav/default.nix
 +++ b/pkgs/applications/misc/etesync-dav/default.nix
-@@ -13,26 +13,11 @@ let
-           inherit version;
-           sha256 = "ff177185f891302dc253437fe63081e7a46a4e99aca61dfe086fb23e54fff2dc";
-         };
-+	doCheck = false;
-         disabledTests = [
-           "test_outside_request"
-         ];
--      });
--      werkzeug = super.werkzeug.overridePythonAttrs (old: rec {
--        version = "2.0.3";
--        src = old.src.override {
--          inherit version;
--          sha256 = "b863f8ff057c522164b6067c9e28b041161b4be5ba4d0daceeaa50a163822d3c";
--        };
--      });
--      wtforms = super.wtforms.overridePythonAttrs (old: rec {
--        version = "2.3.3";
--        src = old.src.override {
--          inherit version;
--          sha256 = "81195de0ac94fbc8368abbaf9197b88c4f3ffd6c2719b5bf5fc9da744f3d829c";
--        };
--        checkPhase = ''
--          ${self.python.interpreter} tests/runtests.py
--        '';
-+	patches = [ ];
-       });
-     };
-   };
-@@ -52,6 +37,8 @@ in python.pkgs.buildPythonApplication rec {
-     flask
-     flask-wtf
-     msgpack
-+    pysocks
-+    setuptools
-     (python.pkgs.toPythonModule (radicale3.override { python3 = python; }))
-     requests
-   ] ++ requests.optional-dependencies.socks;
+@@ -1,11 +1,11 @@
+ { lib
+ , stdenv
+-, python3
++, python39
+ , radicale3
+ }:
+ 
+ let
+-  python = python3.override {
++  python = python39.override {
+     packageOverrides = self: super: {
+       flask-wtf = super.flask-wtf.overridePythonAttrs (old: rec {
+         version = "0.15.1";
