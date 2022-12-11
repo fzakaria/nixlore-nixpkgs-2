@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.pyeconet: 0.1.16 -> 0.1.17
-Date: Sun, 11 Dec 2022 09:01:43 +0000
-Message-ID: <205609.patch.7706127402d5@nixpkgs.nixlore.dev>
-In-Reply-To: <205609@nixpkgs.nixlore.dev>
-References: <205609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 9.0.1 -> 9.1.0
+Date: Sun, 11 Dec 2022 09:04:09 +0000
+Message-ID: <205606.c1345497480@nixpkgs.nixlore.dev>
+In-Reply-To: <205606@nixpkgs.nixlore.dev>
+References: <205606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205609/commits/7706127402d57850ca99b8b70c00404724379c0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205606#issuecomment-1345497480
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/w1ll1am23/pyeconet/compare/refs/tags/v0.1.16...0.1.17
+Result of `nixpkgs-review pr 205606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/w1ll1am23/pyeconet/releases/tag/v0.1.17
----
- pkgs/development/python-modules/pyeconet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  2 packages built:
 
-diff --git a/pkgs/development/python-modules/pyeconet/default.nix b/pkgs/development/python-modules/pyeconet/default.nix
-index 3b4869c1a5e3..a3fead1c76c9 100644
---- a/pkgs/development/python-modules/pyeconet/default.nix
-+++ b/pkgs/development/python-modules/pyeconet/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyeconet";
--  version = "0.1.16";
-+  version = "0.1.17";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "w1ll1am23";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nwbihYxDs7v3g0fy9W3qOC7Sa/Y+BF+qNgqnNF7puHI=";
-+    hash = "sha256-ntxITedoJOt5d7V9TSFQHg0oqBEw8jNGeDLM00RRWHI=";
-   };
- 
-   nativeBuildInputs = [
+- python310Packages.peaqevcore
+- python39Packages.peaqevcore
