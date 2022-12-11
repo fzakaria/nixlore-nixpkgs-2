@@ -1,17 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manpages: Explain nixos-rebuild -I option and how to build manpages
-Date: Sun, 11 Dec 2022 10:11:35 +0000
-Message-ID: <205311.r1212671422@nixpkgs.nixlore.dev>
-In-Reply-To: <205311@nixpkgs.nixlore.dev>
-References: <205311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.47.0 -> 0.47.2
+Date: Sun, 11 Dec 2022 10:27:50 +0000
+Message-ID: <205514.merged.1670754470@nixpkgs.nixlore.dev>
+In-Reply-To: <205514@nixpkgs.nixlore.dev>
+References: <205514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311#pullrequestreview-1212671422
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205514
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+Merged into master as 23203f94a2b0a4f39564874eef411a94a24f3e4e.
