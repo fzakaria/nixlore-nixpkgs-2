@@ -1,39 +1,45 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "Miao ZhiCheng" <miao@decentral.ee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update insync-v3 url
-Date: Sun, 11 Dec 2022 16:45:37 +0000
-Message-ID: <205647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update insync-v3 url
+Date: Sun, 11 Dec 2022 16:45:38 +0000
+Message-ID: <205647.patch.9185982bd3e0@nixpkgs.nixlore.dev>
+In-Reply-To: <205647@nixpkgs.nixlore.dev>
+References: <205647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205647/commits/9185982bd3e0798a89278d4bbe76f41a11b5aa45
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205647
-base-commit: 99fed31f9da9265b6b608955610e4b72247e0dad
+ pkgs/applications/networking/insync/v3.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/insync/v3.nix b/pkgs/applications/networking/insync/v3.nix
+index cf68308176fa..78e3dc907251 100644
+--- a/pkgs/applications/networking/insync/v3.nix
++++ b/pkgs/applications/networking/insync/v3.nix
+@@ -20,11 +20,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "insync";
+-  version = "3.3.5.40925";
++  version = "3.8.3.50473";
+ 
+   src = fetchurl {
+-    url = "http://s.insynchq.com/builds/${pname}_${version}-focal_amd64.deb";
+-    sha256 = "sha256-lYlG/8d7teX98F5eDxm4EdBfFs7Sz3Td4kKLC6KZqnQ=";
++    url = "https://cdn.insynchq.com/builds/linux/${pname}_${version}-kinetic_amd64.deb";
++    sha256 = "9f78abea40ca899a2bd1e7439abc93ff3c7b7e791d48b45ea6fb1e17f16f5cfa";
+   };
+ 
+   postPatch = ''
+@@ -78,7 +78,5 @@ stdenv.mkDerivation rec {
+ 
+      There is a 15-day free trial, and it is a paid application after that.
+     '';
+-    # download URL removed
+-    broken = true;
+   };
+ }
