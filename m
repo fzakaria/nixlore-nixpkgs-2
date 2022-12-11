@@ -1,121 +1,31 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] tests: move stdenv hook tests to stdenv.hooks
-Date: Sun, 11 Dec 2022 11:06:05 +0000
-Message-ID: <205623.patch.9cb566218737@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] move-docs.sh: update comment
+Date: Sun, 11 Dec 2022 11:06:06 +0000
+Message-ID: <205623.patch.daab80e08d43@nixpkgs.nixlore.dev>
 In-Reply-To: <205623@nixpkgs.nixlore.dev>
 References: <205623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623/commits/9cb5662187377146daf2b2abd54f4bce9ab59343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623/commits/daab80e08d43830c17b693f1b09eef1e2b59994c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+_multioutDocs is in multiple-outputs.sh
 ---
- pkgs/test/hooks/default.nix  | 24 ++----------------------
- pkgs/test/stdenv/default.nix |  6 ++++++
- pkgs/test/stdenv/hooks.nix   | 35 +++++++++++++++++++++++++++++++++++
- 3 files changed, 43 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/test/stdenv/hooks.nix
+ pkgs/build-support/setup-hooks/move-docs.sh | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/test/hooks/default.nix b/pkgs/test/hooks/default.nix
-index fe3a9b2a2167..aabf939b6865 100644
---- a/pkgs/test/hooks/default.nix
-+++ b/pkgs/test/hooks/default.nix
-@@ -1,28 +1,8 @@
- # To run these tests:
- # nix-build -A tests.hooks
+diff --git a/pkgs/build-support/setup-hooks/move-docs.sh b/pkgs/build-support/setup-hooks/move-docs.sh
+index 833113aa0fc8..3f961155d201 100644
+--- a/pkgs/build-support/setup-hooks/move-docs.sh
++++ b/pkgs/build-support/setup-hooks/move-docs.sh
+@@ -1,6 +1,4 @@
+-# This setup hook moves $out/{man,doc,info} to $out/share; moves
+-# $out/share/man to $man/share/man; and moves $out/share/doc to
+-# $man/share/doc.
++# This setup hook moves $out/{man,doc,info} to $out/share.
  
--{ stdenv, pkgs, lib }:
-+{ stdenv, tests, lib }:
+ preFixupHooks+=(_moveToShare)
  
- {
--  # this attrset is for hooks in `stdenv.defaultNativeBuildInputs`
--  default-stdenv-hooks = lib.recurseIntoAttrs {
--    make-symlinks-relative = stdenv.mkDerivation {
--      name = "test-make-symlinks-relative";
--      passAsFile = [ "buildCommand" ];
--      buildCommand = ''
--        mkdir -p $out/{bar,baz}
--        source1="$out/bar/foo"
--        destination1="$out/baz/foo"
--        echo foo > $source1
--        ln -s $source1 $destination1
--        echo "symlink before patching: $(readlink $destination1)"
--
--        _makeSymlinksRelative
--
--        echo "symlink after patching: $(readlink $destination1)"
--        ([[ -e $destination1 ]] && echo "symlink isn't broken") || (echo "symlink is broken" && exit 1)
--        ([[ $(readlink $destination1) == "../bar/foo" ]] && echo "absolute symlink was made relative") || (echo "symlink was not made relative" && exit 1)
--      '';
--    };
--  };
-+  default-stdenv-hooks = lib.recurseIntoAttrs tests.stdenv.hooks;
- }
-diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
-index 0a29f91ce049..c9653b324eb9 100644
---- a/pkgs/test/stdenv/default.nix
-+++ b/pkgs/test/stdenv/default.nix
-@@ -95,6 +95,9 @@ let
- in
- 
- {
-+  # tests for hooks in `stdenv.defaultNativeBuildInputs`
-+  hooks = lib.recurseIntoAttrs (import ./hooks.nix { stdenv = bootStdenv; });
-+
-   test-env-attrset = testEnvAttrset { name = "test-env-attrset"; stdenv' = bootStdenv; };
- 
-   test-prepend-append-to-var = testPrependAndAppendToVar {
-@@ -114,6 +117,9 @@ in
-   };
- 
-   structuredAttrsByDefault = lib.recurseIntoAttrs {
-+
-+    hooks = lib.recurseIntoAttrs (import ./hooks.nix { stdenv = bootStdenvStructuredAttrsByDefault; });
-+
-     test-cc-wrapper-substitutions = ccWrapperSubstitutionsTest {
-       name = "test-cc-wrapper-substitutions-structuredAttrsByDefault";
-       stdenv' = bootStdenvStructuredAttrsByDefault;
-diff --git a/pkgs/test/stdenv/hooks.nix b/pkgs/test/stdenv/hooks.nix
-new file mode 100644
-index 000000000000..f63ca054e083
---- /dev/null
-+++ b/pkgs/test/stdenv/hooks.nix
-@@ -0,0 +1,35 @@
-+{ stdenv }:
-+
-+# ordering should match defaultNativeBuildInputs
-+
-+{
-+  move-docs = stdenv.mkDerivation {
-+    name = "test-move-docs";
-+    buildCommand = ''
-+      mkdir -p $out/{man,doc,info}
-+      touch $out/{man,doc,info}/foo
-+      cat $out/{man,doc,info}/foo
-+
-+      _moveToShare
-+
-+      (cat $out/share/{man,doc,info}/foo 2>/dev/null && echo "man,doc,info were moved") || (echo "man,doc,info were not moved" && exit 1)
-+    '';
-+  };
-+  make-symlinks-relative = stdenv.mkDerivation {
-+    name = "test-make-symlinks-relative";
-+    buildCommand = ''
-+      mkdir -p $out/{bar,baz}
-+      source1="$out/bar/foo"
-+      destination1="$out/baz/foo"
-+      echo foo > $source1
-+      ln -s $source1 $destination1
-+      echo "symlink before patching: $(readlink $destination1)"
-+
-+      _makeSymlinksRelative
-+
-+      echo "symlink after patching: $(readlink $destination1)"
-+      ([[ -e $destination1 ]] && echo "symlink isn't broken") || (echo "symlink is broken" && exit 1)
-+      ([[ $(readlink $destination1) == "../bar/foo" ]] && echo "absolute symlink was made relative") || (echo "symlink was not made relative" && exit 1)
-+    '';
-+  };
-+}
