@@ -1,19 +1,15 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrive: 2.4.21 -> 2.4.22
-Date: Sun, 11 Dec 2022 14:58:05 +0000
-Message-ID: <204805.r1212709861@nixpkgs.nixlore.dev>
-In-Reply-To: <204805@nixpkgs.nixlore.dev>
-References: <204805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2raya: init at 2.0.0
+Date: Sun, 11 Dec 2022 15:06:00 +0000
+Message-ID: <204807.merged.1670771160@nixpkgs.nixlore.dev>
+In-Reply-To: <204807@nixpkgs.nixlore.dev>
+References: <204807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204805#pullrequestreview-1212709861
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204807
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works for me.
-
-Reviewed-by: SamLukeYes <SamLukeYes@users.noreply.github.com>
+Merged into master as 0e857e0089d78dee29818dc92722a72f1dea506f.
