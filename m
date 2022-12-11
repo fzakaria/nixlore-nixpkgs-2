@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2raya: init at 2.0.0
-Date: Sun, 11 Dec 2022 15:06:00 +0000
-Message-ID: <204807.merged.1670771160@nixpkgs.nixlore.dev>
-In-Reply-To: <204807@nixpkgs.nixlore.dev>
-References: <204807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5-with-addons: fix not found liblua.so
+Date: Sun, 11 Dec 2022 15:26:48 +0000
+Message-ID: <204642.c1345582920@nixpkgs.nixlore.dev>
+In-Reply-To: <204642@nixpkgs.nixlore.dev>
+References: <204642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204807
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204642#issuecomment-1345582920
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e857e0089d78dee29818dc92722a72f1dea506f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1539
