@@ -1,15 +1,19 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pycares: 4.2.2 -> 4.3.0
-Date: Sun, 11 Dec 2022 18:20:41 +0000
-Message-ID: <205610.c1345623041@nixpkgs.nixlore.dev>
-In-Reply-To: <205610@nixpkgs.nixlore.dev>
-References: <205610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.wakeonlan: 2.1.0 -> 3.0.0
+Date: Sun, 11 Dec 2022 18:24:09 +0000
+Message-ID: <205650.r1212737709@nixpkgs.nixlore.dev>
+In-Reply-To: <205650@nixpkgs.nixlore.dev>
+References: <205650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205610#issuecomment-1345623041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205650#pullrequestreview-1212737709
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a staging retarget will be necessary
+Approved.
+
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64-linux
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
