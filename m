@@ -1,31 +1,25 @@
-From: "linsui" <linsui555@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_6_0_hardened: Add to all-packages.nix
-Date: Sun, 11 Dec 2022 16:11:49 +0000
-Message-ID: <205642.patch.bc735543acf4@nixpkgs.nixlore.dev>
-In-Reply-To: <205642@nixpkgs.nixlore.dev>
-References: <205642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] doc/lib-functions: remove warnings, add `versions`, `cli`
+Date: Sun, 11 Dec 2022 16:12:31 +0000
+Message-ID: <205643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205642/commits/bc735543acf44ddad6dc2c988873c90682b59149
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205643
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Building the nixpkgs manual currently triggers a bunch of deprecation warnings, because every attribute in `lib` is evaluated to see if it's an attrset to generate locations for.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b8cd5ce1a4ea..03deb1d65e19 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25452,6 +25452,8 @@ with pkgs;
-   linux_5_10_hardened = linuxKernel.kernels.linux_5_10_hardened;
-   linuxPackages_5_15_hardened = linuxKernel.packages.linux_5_15_hardened;
-   linux_5_15_hardened = linuxKernel.kernels.linux_5_15_hardened;
-+  linuxPackages_6_0_hardened = linuxKernel.packages.linux_6_0_hardened;
-+  linux_6_0_hardened = linuxKernel.kernels.linux_6_0_hardened;
- 
-   # Hardkernel (Odroid) kernels.
-   linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
+Instead, share the lib subsets to include in the documentation between `lib-function-docs` and `lib-function-locations` so they can coordinate.
+
+I also wanted to add `modules` (the [upcoming](https://github.com/NixOS/nixpkgs/pull/204840) `lib.modules.typeCheck{,ing}` might especially be worth documenting) but there are several obstacles:
+- that file contains many functions that are too internal to be exposed in the docs. Maybe they should actually be made local, or split into a different file if we don't want to break the API?
+- `nixdoc` generates documentation for non-toplevel local functions like [`collectStructuredModules`](https://github.com/NixOS/nixpkgs/blob/99fed31f9da9265b6b608955610e4b72247e0dad/lib/modules.nix#L362-L387) (which then fail the build because they try to include location information that wasn't generated).
+
+Fixes https://github.com/NixOS/nixpkgs/issues/116472
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205643
+base-commit: ff08a6db69ec9ed3baac80559c4070a492dea128
