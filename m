@@ -1,46 +1,97 @@
-From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
+From: "dev-null-undefined" <martinkos007@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/i3lock: i3lock program with u2fSupport option
-Date: Sun, 11 Dec 2022 00:53:50 +0000
-Message-ID: <205578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/i3lock: i3lock program with u2fSupport option
+Date: Sun, 11 Dec 2022 00:53:51 +0000
+Message-ID: <205578.patch.1cd6b0681e36@nixpkgs.nixlore.dev>
+In-Reply-To: <205578@nixpkgs.nixlore.dev>
+References: <205578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205578/commits/1cd6b0681e36933ffd36d0d51f520e4f66f3440a
 X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Created programs.i3lock.
-With option `u2fSupport`, to create wrapper around i3lock with setuid set  and pam u2fAuth enabled.
-
-Which enables yubikey logins when screen locked using i3lock
-
-setuid is workaround a known bug in i3lock https://github.com/i3/i3lock/issues/198
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+i3lock program with option to enable u2fAuth.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205578
-base-commit: 4eb3edf07faa672e6ec99d264c4cf13878c92a76
+ nixos/modules/module-list.nix     |  1 +
+ nixos/modules/programs/i3lock.nix | 58 +++++++++++++++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 nixos/modules/programs/i3lock.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 24dd30e15750..802b9fba5b52 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -180,6 +180,7 @@
+   ./programs/hamster.nix
+   ./programs/htop.nix
+   ./programs/iftop.nix
++  ./programs/i3lock.nix
+   ./programs/iotop.nix
+   ./programs/java.nix
+   ./programs/k40-whisperer.nix
+diff --git a/nixos/modules/programs/i3lock.nix b/nixos/modules/programs/i3lock.nix
+new file mode 100644
+index 000000000000..466ae59c9277
+--- /dev/null
++++ b/nixos/modules/programs/i3lock.nix
+@@ -0,0 +1,58 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.programs.i3lock;
++
++in {
++
++  ###### interface
++
++  options = {
++    programs.i3lock = {
++      enable = mkEnableOption (mdDoc "i3lock");
++      package = mkOption {
++        type        = types.package;
++        default     = pkgs.i3lock;
++        defaultText = literalExpression "pkgs.i3lock";
++        example     = literalExpression ''
++          pkgs.i3lock-color
++        '';
++        description = mdDoc ''
++          Specify which package to use for the i3lock program,
++          The i3lock package must include a i3lock file or link in its out directory in order for the u2fSupport option to work correctly.
++        '';
++      };
++      u2fSupport = mkOption {
++        type        = types.bool;
++        default     = false;
++        example     = true;
++        description = mdDoc ''
++          Whether to enable U2F support in the i3lock program.
++          U2F enables authentication using a hardware device, such as a security key.
++          When U2F support is enabled, the i3lock program will set the setuid bit on the i3lock binary and enable the pam u2fAuth service,
++        '';
++      };
++    };
++  };
++
++  ###### implementation
++
++  config = mkIf cfg.enable {
++
++    environment.systemPackages = [ cfg.package ];
++
++    security.wrappers.i3lock = mkIf cfg.u2fSupport {
++      setuid = true;
++      owner = "root";
++      group = "root";
++      source = "${cfg.package.out}/bin/i3lock";
++    };
++
++    security.pam.services.i3lock.u2fAuth = cfg.u2fSupport;
++
++  };
++
++}
