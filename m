@@ -1,41 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pykeyatome: 2.1.0 -> 2.1.1
-Date: Sun, 11 Dec 2022 08:54:03 +0000
-Message-ID: <205608.patch.b3e7f69126bb@nixpkgs.nixlore.dev>
-In-Reply-To: <205608@nixpkgs.nixlore.dev>
-References: <205608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xnec2c: init at 4.4.12
+Date: Sun, 11 Dec 2022 08:56:19 +0000
+Message-ID: <205566.c1345495530@nixpkgs.nixlore.dev>
+In-Reply-To: <205566@nixpkgs.nixlore.dev>
+References: <205566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205608/commits/b3e7f69126bbc9e3255a7e08fd734137b0bcb5ff
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205566#issuecomment-1345495530
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jugla/pyKeyAtome/releases/tag/V2.1.1
----
- pkgs/development/python-modules/pykeyatome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 205566` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pykeyatome/default.nix b/pkgs/development/python-modules/pykeyatome/default.nix
-index 9c8159b87900..bce06c017b9a 100644
---- a/pkgs/development/python-modules/pykeyatome/default.nix
-+++ b/pkgs/development/python-modules/pykeyatome/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pykeyatome";
--  version = "2.1.0";
-+  version = "2.1.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "jugla";
-     repo = "pyKeyAtome";
-     rev = "refs/tags/V${version}";
--    hash = "sha256-DUnER/Vom5Yc3syx4kPP1WbI7FpC+XGK9X4c1RrJJFk=";
-+    hash = "sha256-/HfWPrpW4NowFmdmU2teIiex1O03bHemnUdhOoEDRgc=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- xnec2c
