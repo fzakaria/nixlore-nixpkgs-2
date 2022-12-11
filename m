@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.73.1 -> 1.74.0
-Date: Sun, 11 Dec 2022 12:53:42 +0000
-Message-ID: <205042.c1345547090@nixpkgs.nixlore.dev>
-In-Reply-To: <205042@nixpkgs.nixlore.dev>
-References: <205042@nixpkgs.nixlore.dev>
+Subject: Re: resilio config file generation fails when there are no secrets configured
+Date: Sun, 11 Dec 2022 13:59:13 +0000
+Message-ID: <204559.c1345562109@nixpkgs.nixlore.dev>
+In-Reply-To: <204559@nixpkgs.nixlore.dev>
+References: <204559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205042#issuecomment-1345547090
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204559#issuecomment-1345562109
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/205080 This fix the problem. Please help review it.
+Second PR to fix the same bug: #205633
