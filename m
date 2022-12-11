@@ -1,38 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixopsUnstable: mark certifi insecure
-Date: Sun, 11 Dec 2022 21:15:04 +0000
-Message-ID: <205683.patch.e03ac0b5f198@nixpkgs.nixlore.dev>
-In-Reply-To: <205683@nixpkgs.nixlore.dev>
-References: <205683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] nixops: mark certifi insecure
+Date: Sun, 11 Dec 2022 21:15:13 +0000
+Message-ID: <205684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205683/commits/e03ac0b5f198110365f40c3f118d963982cd5eea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205684
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 218122fa5c158ca244e842184dc894c6aba198ee)
----
- pkgs/applications/networking/cluster/nixops/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Bot-based backport to `release-22.11`, triggered by a label in #205342.
 
-diff --git a/pkgs/applications/networking/cluster/nixops/default.nix b/pkgs/applications/networking/cluster/nixops/default.nix
-index 1f08aad53e4e..e90ffbf20224 100644
---- a/pkgs/applications/networking/cluster/nixops/default.nix
-+++ b/pkgs/applications/networking/cluster/nixops/default.nix
-@@ -58,6 +58,14 @@ let
-           };
-         })
- 
-+        (self: super: {
-+          certifi = super.certifi.overridePythonAttrs (old: {
-+            meta = old.meta // {
-+              knownVulnerabilities = [ "CVE-2022-23491" ];
-+            };
-+          });
-+        })
-+
-       ];
-     }
-   ).python;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205684
+base-commit: 5f3e18f6cc1df481cba325a0916994e39b55e4e9
