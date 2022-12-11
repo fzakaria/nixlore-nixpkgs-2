@@ -1,21 +1,21 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Expressions using `builtins.fromTOML` + `builtins.readFile` can't be evaluated on the installer image.
-Date: Sat, 10 Dec 2022 18:11:31 +0000
-Message-ID: <175125.c1345352531@nixpkgs.nixlore.dev>
+Date: Sun, 11 Dec 2022 12:10:10 +0000
+Message-ID: <175125.c1345537787@nixpkgs.nixlore.dev>
 In-Reply-To: <175125@nixpkgs.nixlore.dev>
 References: <175125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175125#issuecomment-1345352531
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175125#issuecomment-1345537787
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ncfavier I extracted [this tree](https://drive.google.com/file/d/1RoSot7YmKyNHX7gVnrL1UdWz1vaKa6CA/view?usp=share_link) from the ISO (SHA-512: `416a25a1ebefde65a7b6d16da022a246b7fd97bdcd7be04b012ad4c13b09184960c880673b9e79eeb578dd10993d4db6f97ff3ad2efcb73fa24460f25c30d4d3`).
+Alright, I know what's happening. The [channel derivation](https://github.com/NixOS/nixpkgs/blob/fd57780d9c3c311d600a531fb91dbfac17be8d0e/nixos/modules/installer/cd-dvd/channel.nix#L15-L29) only turns out to have references (and hence `readFile <nixpkgs/foo>` to have a non-empty context) if some of the build inputs to the channel derivation are referenced in the nixpkgs tree. In your case there are files named `one` and `two` containing derivations that reference `/nix/store/9krlzvny65gdc8s7kpb6lkx8cd02c25b-default-builder.sh`, and since the default builder is also used by `runCommand`, it gets included in the context.
 
-Here's some info that I found when debugging this yesterday:
-1. This is d9a636e9c634940b8afc1aaa71069d9e5c2a71be
-2. `nix/.../nixos/nixpkgs` is a recursive symlink, delete it to save yourself from pain
-3. Building the docs from a fresh checkout and trying to repro this does not work, so I'm guessing it may be the random derivations for aarch64-darwin laying around in the tree?
-4. To reproduce: `nix-build nixos/release.nix -A iso_minimal.<your system>`, boot the ISO, setup `/mnt`, and run `nixos-install`. Since the Cargo lockfile context discarding patch has been applied, you should see an eval error relating to `matrix-appservice-irc`'s usage of `lib.importJSON`.
+I have confirmed that Nix 2.12 (https://github.com/NixOS/nix/pull/7260) fixes the underlying problem on the Nix side. On the nixpkgs side, the problem is that random untracked files can end up on the ISO or in the tests, which harms reproducibility as I mentioned in https://github.com/NixOS/nixpkgs/pull/204178#issue-1473475374 (I'm guessing that people who observed tests failing also had derivations lying around in their nixpkgs).
+
+Flakes would solve this issue, but it would be nice if we could also just tell `cleanSource` not to include untracked files somehow.
+
+Thanks for your help in troubleshooting this!
