@@ -1,15 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 20.6.1 -> 20.6.2
-Date: Sun, 11 Dec 2022 19:50:55 +0000
-Message-ID: <205659.merged.1670788255@nixpkgs.nixlore.dev>
-In-Reply-To: <205659@nixpkgs.nixlore.dev>
-References: <205659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wander: remove unused fetchpatch
+Date: Sun, 11 Dec 2022 19:51:34 +0000
+Message-ID: <205662.rc1045287667@nixpkgs.nixlore.dev>
+In-Reply-To: <205662.patch.9d32b64dee77@nixpkgs.nixlore.dev>
+References: <205662@nixpkgs.nixlore.dev> <205662.patch.9d32b64dee77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205659
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205662#discussion_r1045287667
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34140455251086dc23c1be014eaa377929826e64.
+> diff --git a/pkgs/tools/admin/wander/default.nix b/pkgs/tools/admin/wander/default.nix
+> @@ -13,7 +13,7 @@ buildGoModule rec {
+>  
+>    vendorSha256 = "sha256-iTaZ5/0UrLJ3JE3FwQpvjKKrhqklG4n1WFTJhWfj/rI=";
+>  
+> -  ldflags = [ "-X github.com/robinovitch61/wander/cmd.Version=v${version}" ];
+> +  ldflags = [ "-X" "github.com/robinovitch61/wander/cmd.Version=v${version}" ];
+
+```suggestion
+  ldflags = [ "-s" "-w" "-X" "github.com/robinovitch61/wander/cmd.Version=v${version}" ];
+```
