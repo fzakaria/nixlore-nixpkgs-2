@@ -1,15 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minizip2 -> minizip-ng: 2.10.6 -> 3.0.7
-Date: Sun, 11 Dec 2022 23:48:57 +0000
-Message-ID: <205689.c1345693600@nixpkgs.nixlore.dev>
-In-Reply-To: <205689@nixpkgs.nixlore.dev>
-References: <205689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools: concentrate them inside git-and-tools
+Date: Sun, 11 Dec 2022 23:49:30 +0000
+Message-ID: <205691.r1212777295@nixpkgs.nixlore.dev>
+In-Reply-To: <205691@nixpkgs.nixlore.dev>
+References: <205691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205689#issuecomment-1345693600
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205691#pullrequestreview-1212777295
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the mess. I changed the GitHub owner name, but forgot to rename the project minizip2 -> minizip-ng.
+Changes requested.
+
+Very, very strongly against this.
