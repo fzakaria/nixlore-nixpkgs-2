@@ -1,133 +1,113 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] jq,oniguruma: make suitable for inclusion in common-path.nix
-Date: Sun, 11 Dec 2022 11:06:03 +0000
-Message-ID: <205623.patch.aae20cf5c05f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] tests.stdenv: add test-golden-example-structuredAttrs
+Date: Sun, 11 Dec 2022 11:06:04 +0000
+Message-ID: <205623.patch.84a7cadfd2d4@nixpkgs.nixlore.dev>
 In-Reply-To: <205623@nixpkgs.nixlore.dev>
 References: <205623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623/commits/aae20cf5c05f9478c1933471f2ac1e841376eb91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623/commits/84a7cadfd2d419b00148b5b826568c5ba59b93d5
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/oniguruma/default.nix           | 16 ++++----
- pkgs/development/tools/jq/default.nix         | 18 +++------
- ...when-building-without-regex-supports.patch | 38 +++++++++++++++++++
- 3 files changed, 53 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/tools/jq/fix-tests-when-building-without-regex-supports.patch
+examples copied from https://nixos.mayflower.consulting/blog/2020/01/20/structured-attrs/
 
-diff --git a/pkgs/development/libraries/oniguruma/default.nix b/pkgs/development/libraries/oniguruma/default.nix
-index cffa14fdc46b..3062c3cb4e11 100644
---- a/pkgs/development/libraries/oniguruma/default.nix
-+++ b/pkgs/development/libraries/oniguruma/default.nix
-@@ -1,16 +1,18 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
-+{ lib, stdenv, fetchurl, autoreconfHook }:
+nix has tests for structuredAttrs but i figured it'd be good to have a
+golden test here too
+
+https://github.com/NixOS/nix/blob/master/tests/structured-attrs.nix
+https://github.com/NixOS/nix/blob/master/tests/structured-attrs-shell.nix
+---
+ pkgs/test/stdenv/default.nix | 71 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+
+diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
+index 08e8eed118f9..0a29f91ce049 100644
+--- a/pkgs/test/stdenv/default.nix
++++ b/pkgs/test/stdenv/default.nix
+@@ -8,6 +8,8 @@
+ }:
  
- stdenv.mkDerivation rec {
--  pname = "onig";
-+  pname = "oniguruma";
-   version = "6.9.8";
- 
--  src = fetchFromGitHub {
--    owner = "kkos";
--    repo = "oniguruma";
--    rev = "v${version}";
--    sha256 = "sha256-8aFZdhh6ovLCR0A17rvWq/Oif66rSMnHcCYHjClNElw=";
-+  # Note: do not use fetchpatch or fetchFromGitHub to keep this package available in __bootPackages
-+  src = fetchurl {
-+    url = "https://github.com/kkos/oniguruma/releases/download/v${version}/onig-${version}.tar.gz";
-+    sha256 = "sha256-KM1iwUZGI8eRBWX7HMqqAQSy/osSvNZG6B9ztHU1IT4=";
+ let
++  # early enough not to rebuild gcc but late enough to have patchelf
++  earlyPkgs = stdenv.__bootPackages.stdenv.__bootPackages;
+   # use a early stdenv so when hacking on stdenv this test can be run quickly
+   bootStdenv = stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.stdenv;
+   pkgsStructured = import pkgs.path { config = { structuredAttrsByDefault = true; }; inherit (stdenv.hostPlatform) system; };
+@@ -155,5 +157,74 @@ in
+         '';
+       };
+     };
++
++    test-golden-example-structuredAttrs =
++      let
++        goldenSh = earlyPkgs.writeText "goldenSh" ''
++          declare -A EXAMPLE_ATTRS=(['foo']='bar' )
++          declare EXAMPLE_BOOL_FALSE=
++          declare EXAMPLE_BOOL_TRUE=1
++          declare EXAMPLE_INT=123
++          declare EXAMPLE_INT_NEG=-123
++          declare -a EXAMPLE_LIST=('foo' 'bar' )
++          declare EXAMPLE_STR='foo bar'
++        '';
++        goldenJson = earlyPkgs.writeText "goldenSh" ''
++          {
++            "EXAMPLE_ATTRS": {
++              "foo": "bar"
++            },
++            "EXAMPLE_BOOL_FALSE": false,
++            "EXAMPLE_BOOL_TRUE": true,
++            "EXAMPLE_INT": 123,
++            "EXAMPLE_INT_NEG": -123,
++            "EXAMPLE_LIST": [
++              "foo",
++              "bar"
++            ],
++            "EXAMPLE_NESTED_ATTRS": {
++              "foo": {
++                "bar": "baz"
++              }
++            },
++            "EXAMPLE_NESTED_LIST": [
++              [
++                "foo",
++                "bar"
++              ],
++              [
++                "baz"
++              ]
++            ],
++            "EXAMPLE_STR": "foo bar"
++          }
++        '';
++      in
++      bootStdenvStructuredAttrsByDefault.mkDerivation {
++        name = "test-golden-example-structuredAttrsByDefault";
++        nativeBuildInputs = [ earlyPkgs.jq ];
++
++        EXAMPLE_BOOL_TRUE = true;
++        EXAMPLE_BOOL_FALSE = false;
++        EXAMPLE_INT = 123;
++        EXAMPLE_INT_NEG = -123;
++        EXAMPLE_STR = "foo bar";
++        EXAMPLE_LIST = [ "foo" "bar" ];
++        EXAMPLE_NESTED_LIST = [ [ "foo" "bar" ] [ "baz" ] ];
++        EXAMPLE_ATTRS = { foo = "bar"; };
++        EXAMPLE_NESTED_ATTRS = { foo.bar = "baz"; };
++
++        inherit goldenSh;
++        inherit goldenJson;
++
++        buildCommand = ''
++          mkdir -p $out
++          cat $NIX_ATTRS_SH_FILE | grep "EXAMPLE" | grep -v -E 'installPhase|jq' > $out/sh
++          jq 'with_entries(select(.key|match("EXAMPLE")))' $NIX_ATTRS_JSON_FILE > $out/json
++          diff $out/sh $goldenSh
++          diff $out/json $goldenJson
++        '';
++      };
++
    };
- 
-+  outputs = [ "dev" "lib" "out" ];
-+  outputBin = "dev"; # onig-config
-+
-   nativeBuildInputs = [ autoreconfHook ];
-   configureFlags = [ "--enable-posix-api=yes" ];
- 
-diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-index dab6831cefd3..6b41cc9862b9 100644
---- a/pkgs/development/tools/jq/default.nix
-+++ b/pkgs/development/tools/jq/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
--, fetchpatch
--, fetchFromGitHub
-+, fetchurl
- , autoreconfHook
- , onigurumaSupport ? true
- , oniguruma
-@@ -11,19 +10,14 @@ stdenv.mkDerivation rec {
-   pname = "jq";
-   version = "1.6";
- 
--  src = fetchFromGitHub {
--    owner = "stedolan";
--    repo = "jq";
--    rev = "${pname}-${version}";
--    hash = "sha256-CIE8vumQPGK+TFAncmpBijANpFALLTadOvkob0gVzro";
-+  # Note: do not use fetchpatch or fetchFromGitHub to keep this package available in __bootPackages
-+  src = fetchurl {
-+    url = "https://github.com/stedolan/jq/releases/download/jq-${version}/jq-${version}.tar.gz";
-+    sha256 = "sha256-XejI4pqqP7nMa0e7JymfJxNU67clFOOsytx9OLW7qnI=";
-   };
- 
-   patches = [
--    (fetchpatch {
--      name = "fix-tests-when-building-without-regex-supports.patch";
--      url = "https://github.com/stedolan/jq/pull/2292/commits/f6a69a6e52b68a92b816a28eb20719a3d0cb51ae.patch";
--      sha256 = "pTM5FZ6hFs5Rdx+W2dICSS2lcoLY1Q//Lan3Hu8Gr58=";
--    })
-+    ./fix-tests-when-building-without-regex-supports.patch
-   ];
- 
-   outputs = [ "bin" "doc" "man" "dev" "lib" "out" ];
-diff --git a/pkgs/development/tools/jq/fix-tests-when-building-without-regex-supports.patch b/pkgs/development/tools/jq/fix-tests-when-building-without-regex-supports.patch
-new file mode 100644
-index 000000000000..ac7614ed80b2
---- /dev/null
-+++ b/pkgs/development/tools/jq/fix-tests-when-building-without-regex-supports.patch
-@@ -0,0 +1,38 @@
-+From f6a69a6e52b68a92b816a28eb20719a3d0cb51ae Mon Sep 17 00:00:00 2001
-+From: Dmitry Bogatov <git#v1@kaction.cc>
-+Date: Sat, 27 Mar 2021 00:00:00 +0000
-+Subject: [PATCH] Disable some tests when building without regex support
-+
-+---
-+ Makefile.am  | 5 ++++-
-+ configure.ac | 1 +
-+ 2 files changed, 5 insertions(+), 1 deletion(-)
-+
-+diff --git a/Makefile.am b/Makefile.am
-+index f5c1db594..f3f44bb9e 100644
-+--- a/Makefile.am
-++++ b/Makefile.am
-+@@ -130,7 +130,10 @@ endif
-+ 
-+ ### Tests (make check)
-+ 
-+-TESTS = tests/optionaltest tests/mantest tests/jqtest tests/onigtest tests/shtest tests/utf8test tests/base64test
-++TESTS = tests/optionaltest tests/jqtest tests/shtest tests/utf8test tests/base64test
-++if WITH_ONIGURUMA
-++TESTS += tests/mantest tests/onigtest
-++endif
-+ TESTS_ENVIRONMENT = NO_VALGRIND=$(NO_VALGRIND)
-+ 
-+ # This is a magic make variable that causes it to treat tests/man.test as a
-+diff --git a/configure.ac b/configure.ac
-+index 0441d4a2c..987d94e0a 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -278,6 +278,7 @@ AC_SUBST(onig_CFLAGS)
-+ AC_SUBST(onig_LDFLAGS)
-+ 
-+ AM_CONDITIONAL([BUILD_ONIGURUMA], [test "x$build_oniguruma" = xyes])
-++AM_CONDITIONAL([WITH_ONIGURUMA], [test "x$with_oniguruma" = xyes])
-+ AC_SUBST([BUNDLER], ["$bundle_cmd"])
-+ 
-+ AC_CONFIG_MACRO_DIR([config/m4])
+ }
