@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasilibc: 16 -> 17
-Date: Sun, 11 Dec 2022 00:03:10 +0000
-Message-ID: <205340.merged.1670716990@nixpkgs.nixlore.dev>
-In-Reply-To: <205340@nixpkgs.nixlore.dev>
-References: <205340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 3.26.2 -> 3.28.1
+Date: Sun, 11 Dec 2022 00:08:39 +0000
+Message-ID: <205339.r1212628696@nixpkgs.nixlore.dev>
+In-Reply-To: <205339@nixpkgs.nixlore.dev>
+References: <205339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205340
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205339#pullrequestreview-1212628696
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 042074ff32829484cbefa8455463cefa82e9a09e.
+Approved.
+
+Reviewed-by: willcohen <willcohen@users.noreply.github.com>
