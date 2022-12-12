@@ -1,24 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: 3.22.10 -> 3.22.13
-Date: Mon, 12 Dec 2022 16:56:23 +0000
-Message-ID: <205575.c1346875284@nixpkgs.nixlore.dev>
-In-Reply-To: <205575@nixpkgs.nixlore.dev>
-References: <205575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changie: 1.10.0 -> 1.10.1
+Date: Mon, 12 Dec 2022 16:57:51 +0000
+Message-ID: <205802.r1213955616@nixpkgs.nixlore.dev>
+In-Reply-To: <205802@nixpkgs.nixlore.dev>
+References: <205802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205575#issuecomment-1346875284
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205802#pullrequestreview-1213955616
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @willcohen .
+Approved.
 
-Manually tested by:
-* building with `export NIXPKGS_ALLOW_INSECURE=1;  nix-build -A qgis-ltr`
-* running built qgis binary with QGIS test project
-```
-./result/bin/qgis ../../../osgeo/qgis/code/tests/testdata/quickapp_project.qgs
-``` 
-
-![screen-imincik-2022-12-12-17:55:44](https://user-images.githubusercontent.com/476346/207106130-bc8311bc-77a1-45c2-bed4-96f6d8c19668.png)
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
