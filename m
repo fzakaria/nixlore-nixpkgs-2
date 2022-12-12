@@ -1,73 +1,50 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maui-shell: init at 0.5.6
-Date: Mon, 12 Dec 2022 16:18:10 +0000
-Message-ID: <205800.patch.6bd1b2ff01f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libsForQt5.maui-core: init at 0.5.6
+Date: Mon, 12 Dec 2022 16:18:11 +0000
+Message-ID: <205800.patch.0d48f4092151@nixpkgs.nixlore.dev>
 In-Reply-To: <205800@nixpkgs.nixlore.dev>
 References: <205800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205800/commits/6bd1b2ff01f6c64b81d6aa25af0c2e8e38398417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205800/commits/0d48f4092151f18d5fa3e9712127edef89d68786
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/maui-shell/default.nix    | 87 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 89 insertions(+)
- create mode 100644 pkgs/applications/window-managers/maui-shell/default.nix
+ .../libraries/maui-core/default.nix           | 44 +++++++++++++++++++
+ pkgs/top-level/qt5-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/libraries/maui-core/default.nix
 
-diff --git a/pkgs/applications/window-managers/maui-shell/default.nix b/pkgs/applications/window-managers/maui-shell/default.nix
+diff --git a/pkgs/development/libraries/maui-core/default.nix b/pkgs/development/libraries/maui-core/default.nix
 new file mode 100644
-index 000000000000..e1abf6676b50
+index 000000000000..4b9491ed9c32
 --- /dev/null
-+++ b/pkgs/applications/window-managers/maui-shell/default.nix
-@@ -0,0 +1,87 @@
++++ b/pkgs/development/libraries/maui-core/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, pkgs
 +, mkDerivation
++, libcanberra
++, pulseaudio
 +, fetchFromGitHub
-+, qtquickcontrols2
 +, cmake
 +, extra-cmake-modules
 +, kio
-+, krunner
-+, prison
-+, knotifyconfig
 +, kidletime
-+, kpeople
-+, kdesu
-+, kactivities-stats
-+, ktexteditor
-+, kinit
-+, kunitconversion
-+, kitemmodels
-+, phonon
-+, polkit-qt
-+, polkit
-+, mauikit
-+, mauikit-filebrowsing
-+, bluedevil
-+, plasma-nm
-+, plasma-pa
-+, bluez-qt
-+, maui-core
-+, cask-server
-+, mauiman
-+, mauikit-calendar
-+, qtmultimedia
 +}:
 +
 +mkDerivation rec {
-+  pname = "maui-shell";
++  pname = "maui-core";
 +  version = "0.5.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "Nitrux";
 +    repo = pname;
 +    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-lhTtIHE+FUgZFaPYoIRgLPrBUPISeXHCg3rn0FlQg7w=";
++    sha256 = "sha256-58ja76N7LrJ0f/SsNMYr7Z9hdW60PwsNlTkHQ+NEdUM=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -76,51 +53,31 @@ index 000000000000..e1abf6676b50
 +  ];
 +
 +  buildInputs = [
-+    bluedevil
-+    bluez-qt
-+    cask-server
-+    kactivities-stats
-+    kdesu
 +    kidletime
-+    kinit
-+    kitemmodels
-+    knotifyconfig
-+    krunner
-+    kunitconversion
-+    kpeople
-+    ktexteditor
-+    mauikit
-+    mauikit-calendar
-+    mauikit-filebrowsing
-+    mauiman
-+    maui-core
-+    phonon
-+    plasma-nm
-+    plasma-pa
-+    polkit
-+    polkit-qt
-+    prison
-+    qtmultimedia
-+    qtquickcontrols2
++    kio
++    libcanberra
++    pulseaudio
 +  ];
 +
 +  meta = with lib; {
-+    description = "A convergent shell for desktops, tablets, and phones";
-+    homepage = "https://github.com/Nitrux/maui-shell";
-+    license = licenses.lgpl3;
++    description = "Core libraries to manage the desktop to be shared between Maui Settings and Cask";
++    homepage = "https://github.com/Nitrux/maui-core";
++    # Missing license information https://github.com/Nitrux/maui-core/issues/1
++    license = licenses.unfree;
 +    maintainers = with maintainers; [ onny ];
 +  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a13a4a8fa98..af5d1f1f7ad8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9416,6 +9416,8 @@ with pkgs;
- 
-   mars-mips = callPackage ../development/tools/mars-mips { };
- 
-+  maui-shell = libsForQt5.callPackage ../applications/window-managers/maui-shell { };
 +
-   mawk = callPackage ../tools/text/mawk { };
++}
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 116ad216e025..f8139b7dab52 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -152,6 +152,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
  
-   mb2md = callPackage ../tools/text/mb2md { };
+   maplibre-gl-native = callPackage ../development/libraries/maplibre-gl-native { };
+ 
++  maui-core = libsForQt5.callPackage ../development/libraries/maui-core { };
++
+   mlt = callPackage ../development/libraries/mlt/qt-5.nix { };
+ 
+   phonon = callPackage ../development/libraries/phonon { };
