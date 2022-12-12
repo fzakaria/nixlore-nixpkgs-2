@@ -1,17 +1,17 @@
-From: "luxus" <luxus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/podman, podman: switch to `netavark` network stack
-Date: Mon, 12 Dec 2022 07:30:35 +0000
-Message-ID: <199965.r1213008598@nixpkgs.nixlore.dev>
-In-Reply-To: <199965@nixpkgs.nixlore.dev>
-References: <199965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-beta: reinit at 6.1.0-beta.1
+Date: Mon, 12 Dec 2022 07:41:45 +0000
+Message-ID: <199592.c1346024573@nixpkgs.nixlore.dev>
+In-Reply-To: <199592@nixpkgs.nixlore.dev>
+References: <199592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965#pullrequestreview-1213008598
-X-GitHub-Login: luxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199592#issuecomment-1346024573
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: luxus <luxus@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1541
