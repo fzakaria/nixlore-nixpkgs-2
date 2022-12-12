@@ -1,39 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jupblb" <jupblb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.lupupy: 0.2.1 -> 0.2.3
-Date: Mon, 12 Dec 2022 10:12:38 +0000
-Message-ID: <205748.patch.373f74f91841@nixpkgs.nixlore.dev>
-In-Reply-To: <205748@nixpkgs.nixlore.dev>
-References: <205748@nixpkgs.nixlore.dev>
+Subject: fd doesn't build on MacOS x86
+Date: Mon, 12 Dec 2022 10:12:47 +0000
+Message-ID: <205749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205748/commits/373f74f918419981b37d225baa9f05c8d7c79fc0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205749
+X-GitHub-Login: jupblb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lupupy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p fd`
 
-diff --git a/pkgs/development/python-modules/lupupy/default.nix b/pkgs/development/python-modules/lupupy/default.nix
-index 76b26c3cdee7..95d5948a4275 100644
---- a/pkgs/development/python-modules/lupupy/default.nix
-+++ b/pkgs/development/python-modules/lupupy/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "lupupy";
--  version = "0.2.1";
-+  version = "0.2.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-c3t7tIDzF9pG4i00rEIsSUMcrrRE0d6yyMIGBMm9D5A=";
-+    hash = "sha256-GR/sCR8BkqfSLCftLrCAaSYYcaYugX3ItM55+KcghL8=";
-   };
- 
-   propagatedBuildInputs = [
+### Build log
+https://pastebin.com/Xv3MjVy8
+
+### Additional context
+Building on MacOS x86. 
+
+### Metadata
+```console
+~> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.1.0, macOS 10.16`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(jupblb): `"darwin, nixpkgs-23.05pre434342.ffca9ffaaaf"`
+ - nixpkgs: `/Users/jupblb/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/205749
