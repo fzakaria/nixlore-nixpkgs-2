@@ -1,46 +1,126 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] maui-shell: init at 0.5.6
-Date: Mon, 12 Dec 2022 16:18:09 +0000
-Message-ID: <205800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maui-shell: init at 0.5.6
+Date: Mon, 12 Dec 2022 16:18:10 +0000
+Message-ID: <205800.patch.6bd1b2ff01f6@nixpkgs.nixlore.dev>
+In-Reply-To: <205800@nixpkgs.nixlore.dev>
+References: <205800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205800/commits/6bd1b2ff01f6c64b81d6aa25af0c2e8e38398417
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Continuation of https://github.com/NixOS/nixpkgs/pull/169055
-
-Run to test
-```
-nix build -L -f . maui-shell
-./result/bin/cask
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205800
-base-commit: 593d839e8fadea1183e071186ae1b584792d4884
+ .../window-managers/maui-shell/default.nix    | 87 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 89 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/maui-shell/default.nix
+
+diff --git a/pkgs/applications/window-managers/maui-shell/default.nix b/pkgs/applications/window-managers/maui-shell/default.nix
+new file mode 100644
+index 000000000000..e1abf6676b50
+--- /dev/null
++++ b/pkgs/applications/window-managers/maui-shell/default.nix
+@@ -0,0 +1,87 @@
++{ lib
++, pkgs
++, mkDerivation
++, fetchFromGitHub
++, qtquickcontrols2
++, cmake
++, extra-cmake-modules
++, kio
++, krunner
++, prison
++, knotifyconfig
++, kidletime
++, kpeople
++, kdesu
++, kactivities-stats
++, ktexteditor
++, kinit
++, kunitconversion
++, kitemmodels
++, phonon
++, polkit-qt
++, polkit
++, mauikit
++, mauikit-filebrowsing
++, bluedevil
++, plasma-nm
++, plasma-pa
++, bluez-qt
++, maui-core
++, cask-server
++, mauiman
++, mauikit-calendar
++, qtmultimedia
++}:
++
++mkDerivation rec {
++  pname = "maui-shell";
++  version = "0.5.6";
++
++  src = fetchFromGitHub {
++    owner = "Nitrux";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-lhTtIHE+FUgZFaPYoIRgLPrBUPISeXHCg3rn0FlQg7w=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++  ];
++
++  buildInputs = [
++    bluedevil
++    bluez-qt
++    cask-server
++    kactivities-stats
++    kdesu
++    kidletime
++    kinit
++    kitemmodels
++    knotifyconfig
++    krunner
++    kunitconversion
++    kpeople
++    ktexteditor
++    mauikit
++    mauikit-calendar
++    mauikit-filebrowsing
++    mauiman
++    maui-core
++    phonon
++    plasma-nm
++    plasma-pa
++    polkit
++    polkit-qt
++    prison
++    qtmultimedia
++    qtquickcontrols2
++  ];
++
++  meta = with lib; {
++    description = "A convergent shell for desktops, tablets, and phones";
++    homepage = "https://github.com/Nitrux/maui-shell";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3a13a4a8fa98..af5d1f1f7ad8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9416,6 +9416,8 @@ with pkgs;
+ 
+   mars-mips = callPackage ../development/tools/mars-mips { };
+ 
++  maui-shell = libsForQt5.callPackage ../applications/window-managers/maui-shell { };
++
+   mawk = callPackage ../tools/text/mawk { };
+ 
+   mb2md = callPackage ../tools/text/mb2md { };
