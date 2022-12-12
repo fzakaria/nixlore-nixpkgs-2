@@ -1,12 +1,12 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildNpmPackage: patch npm to always use bundled node-gyp
-Date: Mon, 12 Dec 2022 18:30:22 +0000
-Message-ID: <205232.rc1046227617@nixpkgs.nixlore.dev>
-In-Reply-To: <205232.patch.1f0ddf23556a@nixpkgs.nixlore.dev>
-References: <205232@nixpkgs.nixlore.dev> <205232.patch.1f0ddf23556a@nixpkgs.nixlore.dev>
+Date: Mon, 12 Dec 2022 18:34:02 +0000
+Message-ID: <205232.rc1046231184@nixpkgs.nixlore.dev>
+In-Reply-To: <205232.rc1046227617@nixpkgs.nixlore.dev>
+References: <205232@nixpkgs.nixlore.dev> <205232.rc1046227617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205232#discussion_r1046227617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205232#discussion_r1046231184
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      npm config set progress false
 > +    npm config set node_gyp "$(dirname node)/../lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js"
 
-Is this an actual npm config option? I don't see it at https://docs.npmjs.com/cli/v9/using-npm/config
+Ah I found https://github.com/nodejs/node-gyp/blob/38f01fa57d10fdb3db7697121d957bc2e0e96508/docs/Force-npm-to-use-global-node-gyp.md but it says that it only works with npm v6 and older and links to an alternative document for 7+
