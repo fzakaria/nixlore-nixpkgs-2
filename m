@@ -1,19 +1,27 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] resholve: use stripped-down python27
-Date: Mon, 12 Dec 2022 18:35:42 +0000
-Message-ID: <205815.c1347041307@nixpkgs.nixlore.dev>
-In-Reply-To: <205815@nixpkgs.nixlore.dev>
-References: <205815@nixpkgs.nixlore.dev>
+Date: Mon, 12 Dec 2022 18:36:30 +0000
+Message-ID: <205815.rc1046233302@nixpkgs.nixlore.dev>
+In-Reply-To: <205815.patch.2e943fc06003@nixpkgs.nixlore.dev>
+References: <205815@nixpkgs.nixlore.dev> <205815.patch.2e943fc06003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205815#issuecomment-1347041307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205815#discussion_r1046233302
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an initial PR mostly to use as a PoC. I want to eventually strip down `python27` used in `resholve` only on the minimum amount of libraries it needs. For now we still have most of the stdenv from `python27` included.
+> diff --git a/pkgs/development/misc/resholve/default.nix b/pkgs/development/misc/resholve/default.nix
+> @@ -1,19 +1,38 @@
+> [...]
+> +    libffi = null;
+> +    rebuildBytecode = false;
+> +    stripBytecode = true;
+> +    strip2to3 = true;
+> +    stripConfig = true;
+> +    stripIdlelib = true;
+> +    stripTests = true;
+> +    enableOptimizations = false;
 
-@ofborg build mons
-
-CC @abathur
+For those curious, this is bought from the `python3Minimal` derivation.
