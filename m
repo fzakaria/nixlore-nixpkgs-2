@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam: 1.5.0 -> 1.6.1
-Date: Mon, 12 Dec 2022 04:30:50 +0000
-Message-ID: <202941.merged.1670819450@nixpkgs.nixlore.dev>
-In-Reply-To: <202941@nixpkgs.nixlore.dev>
-References: <202941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linx-server: init at unstable-2021-12-24
+Date: Mon, 12 Dec 2022 07:41:46 +0000
+Message-ID: <202978.c1346024583@nixpkgs.nixlore.dev>
+In-Reply-To: <202978@nixpkgs.nixlore.dev>
+References: <202978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202941
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202978#issuecomment-1346024583
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cce25da6cdbe4bb7df397a5828f3a7afbbd43cce.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1541
