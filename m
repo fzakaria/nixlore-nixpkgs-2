@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-code-generator: init at 0.25.4
-Date: Mon, 12 Dec 2022 03:01:33 +0000
-Message-ID: <203926.c1345794778@nixpkgs.nixlore.dev>
-In-Reply-To: <203926@nixpkgs.nixlore.dev>
-References: <203926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calico-various,calicoctl,confd-calico: init at 3.24.5
+Date: Mon, 12 Dec 2022 03:01:34 +0000
+Message-ID: <203932.c1345794789@nixpkgs.nixlore.dev>
+In-Reply-To: <203932@nixpkgs.nixlore.dev>
+References: <203932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203926#issuecomment-1345794778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203932#issuecomment-1345794789
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
