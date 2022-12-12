@@ -1,77 +1,15 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/services/dolibarr: decouple nginx and let other web servers be used
-Date: Mon, 12 Dec 2022 11:16:09 +0000
-Message-ID: <205765.patch.b19612cb24b6@nixpkgs.nixlore.dev>
-In-Reply-To: <205765@nixpkgs.nixlore.dev>
-References: <205765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: add 6.1
+Date: Mon, 12 Dec 2022 11:16:53 +0000
+Message-ID: <205732.c1346301297@nixpkgs.nixlore.dev>
+In-Reply-To: <205732@nixpkgs.nixlore.dev>
+References: <205732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205765/commits/b19612cb24b61132d57cd1e8abeba09fdf2a5d86
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205732#issuecomment-1346301297
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/dolibarr.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/dolibarr.nix b/nixos/modules/services/web-apps/dolibarr.nix
-index 5335c439329c..f262099354d2 100644
---- a/nixos/modules/services/web-apps/dolibarr.nix
-+++ b/nixos/modules/services/web-apps/dolibarr.nix
-@@ -1,11 +1,11 @@
- { config, pkgs, lib, ... }:
- let
--  inherit (lib) any boolToString concatStringsSep isBool isString literalExpression mapAttrsToList mkDefault mkEnableOption mkIf mkOption optionalAttrs types;
-+  inherit (lib) any boolToString concatStringsSep isBool isString mapAttrsToList mkDefault mkEnableOption mkIf mkMerge mkOption optionalAttrs types;
- 
-   package = pkgs.dolibarr.override { inherit (cfg) stateDir; };
- 
-   cfg = config.services.dolibarr;
--  vhostCfg = config.services.nginx.virtualHosts."${cfg.domain}";
-+  vhostCfg = lib.optionalAttr (cfg.nginx != null) config.services.nginx.virtualHosts."${cfg.domain}";
- 
-   mkConfigFile = filename: settings:
-     let
-@@ -38,7 +38,7 @@ let
-     force_install_database = cfg.database.name;
-     force_install_databaselogin = cfg.database.user;
- 
--    force_install_mainforcehttps = vhostCfg.forceSSL;
-+    force_install_mainforcehttps = vhostCfg.forceSSL or false;
-     force_install_createuser = false;
-     force_install_dolibarrlogin = null;
-   } // optionalAttrs (cfg.database.passwordFile != null) {
-@@ -183,7 +183,8 @@ in
-   };
- 
-   # implementation
--  config = mkIf cfg.enable {
-+  config = mkIf cfg.enable (mkMerge [
-+    {
- 
-     assertions = [
-       { assertion = cfg.database.createLocally -> cfg.database.user == cfg.user;
-@@ -214,7 +215,7 @@ in
- 
-       # Security settings
-       dolibarr_main_prod = true;
--      dolibarr_main_force_https = vhostCfg.forceSSL;
-+      dolibarr_main_force_https = vhostCfg.forceSSL or false;
-       dolibarr_main_restrict_os_commands = "${pkgs.mariadb}/bin/mysqldump, ${pkgs.mariadb}/bin/mysql";
-       dolibarr_nocsrfcheck = false;
-       dolibarr_main_instance_unique_id = ''
-@@ -314,7 +315,9 @@ in
-     users.groups = optionalAttrs (cfg.group == "dolibarr") {
-       dolibarr = { };
-     };
--
--    users.users."${config.services.nginx.group}".extraGroups = [ cfg.group ];
--  };
-+  }
-+  (mkIf (cfg.nginx != null) {
-+    users.users."${config.services.nginx.group}".extraGroups = mkIf (cfg.nginx != null) [ cfg.group ];
-+  })
-+]);
- }
+Also run-tested on my GA402RJ.
