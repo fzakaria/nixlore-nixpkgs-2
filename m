@@ -1,39 +1,43 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openasar: unstable-2022-12-01 -> unstable-2022-12-11
-Date: Mon, 12 Dec 2022 11:25:21 +0000
-Message-ID: <205766.patch.095d61f3e96f@nixpkgs.nixlore.dev>
-In-Reply-To: <205766@nixpkgs.nixlore.dev>
-References: <205766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dagger: 0.2.36 -> 0.3.7
+Date: Mon, 12 Dec 2022 11:26:29 +0000
+Message-ID: <205756.c1346314508@nixpkgs.nixlore.dev>
+In-Reply-To: <205756@nixpkgs.nixlore.dev>
+References: <205756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205766/commits/095d61f3e96f95a1e330a7c0c4d458839b56b0b4
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205756#issuecomment-1346314508
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/openasar.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/openasar.nix b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
-index 6ec3f86b7b55..50ca9a3a0fb6 100644
---- a/pkgs/applications/networking/instant-messengers/discord/openasar.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/openasar.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openasar";
--  version = "unstable-2022-12-01";
-+  version = "unstable-2022-12-11";
- 
-   src = fetchFromGitHub {
-     owner = "GooseMod";
-     repo = "OpenAsar";
--    rev = "f2da613f2b803ad97b43be5a7803f510619e578e";
--    hash = "sha256-WQIqbyD7QXa5mfX7X3BQ0Hx2+Ye4k8csx9fhvowvYKw=";
-+    rev = "0b1d4685cb2c94f42441fc616eb24e69eda04647";
-+    hash = "sha256-cRYXgVgA5B9MaDGJIACJYjFNDAMajReKud0akiGBR4Q=";
-   };
- 
-   postPatch = ''
+After updating the sha256 `nix-build -A dagger` fails with:
+```
+this derivation will be built:
+  /nix/store/db70ky9njbakqgl802dpnfbygqjv3g3x-dagger-0.3.7.drv
+building '/nix/store/db70ky9njbakqgl802dpnfbygqjv3g3x-dagger-0.3.7.drv'...
+unpacking sources
+unpacking source archive /nix/store/21crn7xb10n6d2b13smwb58h8yn111bk-source
+source root is source
+patching sources
+configuring
+building
+Building subPackage ./cmd/dagger
+go: -mod may only be set to readonly when in workspace mode, but it is set to "vendor"
+        Remove the -mod flag to use the default readonly value,
+        or set GOWORK=off to disable workspace mode.
+error: builder for '/nix/store/db70ky9njbakqgl802dpnfbygqjv3g3x-dagger-0.3.7.drv' failed with exit code 1;
+       last 10 log lines:
+       > unpacking sources
+       > unpacking source archive /nix/store/21crn7xb10n6d2b13smwb58h8yn111bk-source
+       > source root is source
+       > patching sources
+       > configuring
+       > building
+       > Building subPackage ./cmd/dagger
+       > go: -mod may only be set to readonly when in workspace mode, but it is set to "vendor"
+       >         Remove the -mod flag to use the default readonly value,
+       >        or set GOWORK=off to disable workspace mode.
+       For full logs, run 'nix log /nix/store/db70ky9njbakqgl802dpnfbygqjv3g3x-dagger-0.3.7.drv'.
+```
