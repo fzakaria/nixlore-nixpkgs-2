@@ -1,19 +1,15 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libax25: init at 0.0.12-rc5
-Date: Mon, 12 Dec 2022 17:13:09 +0000
-Message-ID: <205376.c1346903961@nixpkgs.nixlore.dev>
-In-Reply-To: <205376@nixpkgs.nixlore.dev>
-References: <205376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kde-gear: 22.08.3 -> 22.12.0
+Date: Mon, 12 Dec 2022 17:23:21 +0000
+Message-ID: <205149.c1346918693@nixpkgs.nixlore.dev>
+In-Reply-To: <205149@nixpkgs.nixlore.dev>
+References: <205149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205376#issuecomment-1346903961
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205149#issuecomment-1346918693
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205376` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- libax25
+kalendar failing basically breaks 90% of Plasma.
