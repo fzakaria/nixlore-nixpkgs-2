@@ -1,34 +1,58 @@
-From: =?utf-8?q?Danie=CC=88l_de_Kok?= <me@danieldk.eu>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.wandb: fix build
-Date: Mon, 12 Dec 2022 17:12:54 +0000
-Message-ID: <205809.patch.c6ea58345762@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] buildRustPackage: remove git from nativeBuildInputs
+Date: Mon, 12 Dec 2022 17:12:55 +0000
+Message-ID: <205809.patch.6e2085617fd9@nixpkgs.nixlore.dev>
 In-Reply-To: <205809@nixpkgs.nixlore.dev>
 References: <205809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205809/commits/c6ea583457627722fe5f3bb4fd444fbd8f1c25ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205809/commits/6e2085617fd9092ea798a51b64193e35af79c3b8
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The logging test of `wandb` failed, because another package
-(`PythonGit`) clutters the logs about not being able to confirm
-whether we are running in a Cygwin environment. So, simply
-disable the test.
----
- pkgs/development/python-modules/wandb/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Having git in nativeBuildInputs causes thousands of rebuilds when git is touched
+because every derivation that somehow transiently depends on a rust package will
+change. See https://github.com/NixOS/nixpkgs/pull/205682 for instance.
 
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index ad1ac6da5dd3..b649bd16880a 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -114,6 +114,7 @@ buildPythonPackage rec {
-     "tests/unit_tests_old/test_footer.py"
-     "tests/unit_tests_old/test_internal_api.py"
-     "tests/unit_tests_old/test_keras.py"
-+    "tests/unit_tests_old/test_logging.py"
-     "tests/unit_tests_old/test_metric_internal.py"
-     "tests/unit_tests_old/test_public_api.py"
-     "tests/unit_tests_old/test_report_api.py"
+AFAICT git is unused. Only the fetcher needs git which it has already.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/205804
+---
+ pkgs/build-support/rust/build-rust-package/default.nix | 2 --
+ pkgs/development/compilers/rust/make-rust-platform.nix | 1 -
+ 2 files changed, 3 deletions(-)
+
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 20fb41d0aaa7..dabca88e3772 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -5,7 +5,6 @@
+ , stdenv
+ , callPackage
+ , cacert
+-, git
+ , cargoBuildHook
+ , cargoCheckHook
+ , cargoInstallHook
+@@ -125,7 +124,6 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+     })
+   ] ++ [
+     cacert
+-    git
+     cargoBuildHook
+     (if useNextest then cargoNextestHook else cargoCheckHook)
+     cargoInstallHook
+diff --git a/pkgs/development/compilers/rust/make-rust-platform.nix b/pkgs/development/compilers/rust/make-rust-platform.nix
+index f61ba57d7b95..ec0ba891c2f3 100644
+--- a/pkgs/development/compilers/rust/make-rust-platform.nix
++++ b/pkgs/development/compilers/rust/make-rust-platform.nix
+@@ -13,7 +13,6 @@ rec {
+   };
+ 
+   buildRustPackage = callPackage ../../../build-support/rust/build-rust-package {
+-    git = buildPackages.gitMinimal;
+     inherit stdenv cargoBuildHook cargoCheckHook cargoInstallHook cargoNextestHook cargoSetupHook
+       fetchCargoTarball importCargoLock rustc;
+   };
