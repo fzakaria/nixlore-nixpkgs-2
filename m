@@ -1,25 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toolbox: init at 0.0.99.3
-Date: Mon, 12 Dec 2022 13:15:02 +0000
-Message-ID: <203904.rc1045814667@nixpkgs.nixlore.dev>
-In-Reply-To: <203904.patch.d8c8e9abb733@nixpkgs.nixlore.dev>
-References: <203904@nixpkgs.nixlore.dev> <203904.patch.d8c8e9abb733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vitess: init at 15.0.0
+Date: Mon, 12 Dec 2022 13:18:30 +0000
+Message-ID: <203905.rc1045817862@nixpkgs.nixlore.dev>
+In-Reply-To: <203905.patch.84fb8f93783c@nixpkgs.nixlore.dev>
+References: <203905@nixpkgs.nixlore.dev> <203905.patch.84fb8f93783c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203904#discussion_r1045814667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203905#discussion_r1045817862
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10674,6 +10674,7 @@ with pkgs;
->    pocketbase = callPackage ../servers/pocketbase { };
->  
->    podman = callPackage ../applications/virtualization/podman/wrapper.nix { };
+> diff --git a/pkgs/development/tools/database/vitess/default.nix b/pkgs/development/tools/database/vitess/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  buildInputs = [ sqlite ];
 > +
+> +  subPackages = [ "go/cmd/..." ];
+> +
+> +  preCheck = "ln -s $GOPATH/bin .";
+> +
+> +  meta = with lib; {
+> +    homepage = "http://vitess.io";
 
 ```suggestion
+    homepage = "https://vitess.io/";
 ```
-
-thise packages are very closely related so it is fine to have no new line
