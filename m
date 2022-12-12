@@ -1,15 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3*: revert asyncio changes done in 3.10.9 and 3.11.1
+Subject: [PATCH 2/2] python311: revert asyncio changes done in 3.11.1
 Date: Mon, 12 Dec 2022 14:34:27 +0000
-Message-ID: <205763.c1346614638@nixpkgs.nixlore.dev>
-In-Reply-To: <205763@nixpkgs.nixlore.dev>
-References: <205763@nixpkgs.nixlore.dev>
+Message-ID: <205783.patch.62fc88878ca3@nixpkgs.nixlore.dev>
+In-Reply-To: <205783@nixpkgs.nixlore.dev>
+References: <205783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205763#issuecomment-1346614638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205783/commits/62fc88878ca300cfd93e930d50011f120575344e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #205783 for `staging-22.11`.
+Almost same as in the parent commit.
+
+(cherry picked from commit 1a5af953677c61b4724b2d3843f4650c00688fd8)
+---
+ pkgs/development/interpreters/python/cpython/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index a457d5de8f13..82ceaa2707df 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -212,6 +212,15 @@ in with passthru; stdenv.mkDerivation {
+   patches = optionals (version == "3.10.9") [
+     # https://github.com/python/cpython/issues/100160
+     ./3.10/asyncio-deprecation.patch
++  ] ++ optionals (version == "3.11.1") [
++    # https://github.com/python/cpython/issues/100160
++    (fetchpatch {
++      name = "asyncio-deprecation-3.11.patch";
++      url = "https://github.com/python/cpython/commit/3fae04b10e2655a20a3aadb5e0d63e87206d0c67.diff";
++      revert = true;
++      excludes = [ "Misc/NEWS.d/*" ];
++      sha256 = "sha256-PmkXf2D9trtW1gXZilRIWgdg2Y47JfELq1z4DuG3wJY=";
++    })
+   ] ++ [
+     # Disable the use of ldconfig in ctypes.util.find_library (since
+     # ldconfig doesn't work on NixOS), and don't use
