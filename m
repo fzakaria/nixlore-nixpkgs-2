@@ -1,64 +1,49 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Erin van der Veen" <erin@erinvanderveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_098/100]_gnome-builder:_44.0_=E2=86=92_44.1?=
-Date: Mon, 12 Dec 2022 08:55:49 +0000
-Message-ID: <205737.patch.63646fed4195@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] gegl: add patch to pass test gegl_tile
+Date: Mon, 12 Dec 2022 08:55:50 +0000
+Message-ID: <205737.patch.d4b2e063c652@nixpkgs.nixlore.dev>
 In-Reply-To: <205737@nixpkgs.nixlore.dev>
 References: <205737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737/commits/63646fed4195011620fdf4c9a485b2354509148d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737/commits/d4b2e063c65213f0f6646c719fe97fef0c2dec67
 X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-builder/-/compare/44.0...44.1
-
-Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/applications/editors/gnome-builder/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/gegl/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
-index 3f9edca661b5..2e43f8b66eea 100644
---- a/pkgs/applications/editors/gnome-builder/default.nix
-+++ b/pkgs/applications/editors/gnome-builder/default.nix
-@@ -5,7 +5,6 @@
- , desktop-file-utils
- , editorconfig-core-c
+diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
+index ecf9090864dd..619226fb2ccf 100644
+--- a/pkgs/development/libraries/gegl/default.nix
++++ b/pkgs/development/libraries/gegl/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
  , fetchurl
--, fetchpatch
- , flatpak
- , gnome
- , libgit2-glib
-@@ -42,13 +41,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-builder";
--  version = "44.0";
-+  version = "44.1";
- 
-   outputs = [ "out" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "LrFGnlsZ6gzFTGa59+eqSQwLG6oZ9A/fC5FOZDl+UW4=";
-+    sha256 = "+Tmn+VtLbh0EvY20vpygtnsqp2W4bGP03yP9s6ftzz4=";
++, fetchpatch
+ , pkg-config
+ , vala
+ , gobject-introspection
+@@ -47,6 +48,18 @@ stdenv.mkDerivation rec {
+     sha256 = "q6g6DLqmxW7cKeoi8ugXKVClO5bapRWSCD1ZIivd4C0=";
    };
  
-   patches = [
-@@ -63,14 +62,6 @@ stdenv.mkDerivation rec {
-     #
-     #     Typelib file for namespace 'Pango', version '1.0' not found (g-irepository-error-quark, 0)
-     ./fix-finding-test-typelibs.patch
--
--    # Fix build with libadwaita 1.3
--    # https://gitlab.gnome.org/GNOME/gnome-builder/-/issues/2010
--    # https://gitlab.gnome.org/GNOME/libadwaita/-/merge_requests/792
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-builder/-/commit/d89a5c95e43f4a4e1a4e9d063e3962bac8e51db0.patch";
--      sha256 = "sha256-dSMccodjhGKIGuj+2hi8fxZ3ZQ/pioQYQ36+vpOuJPY=";
--    })
-   ];
- 
++  patches = [
++    # Fix memory management issues revealed by GLib 2.76 update.
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gegl/-/commit/f2f2cea219f2265e152e3308004dc98d2fd48f33.patch";
++      hash = "sha256-5GR8zHvuiH9eapPDnIEGr/ksYw6feKqMaJlmj83R4XY=";
++    })
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gegl/-/commit/79e28a7d3a843114588f4b5a095ff7a797c0e2e1.patch";
++      hash = "sha256-+2iT+THlLcOgFvGl76IUWGhww+H8rzDWmXn0Kq6YCUk=";
++    })
++  ];
++
    nativeBuildInputs = [
+     pkg-config
+     gettext
