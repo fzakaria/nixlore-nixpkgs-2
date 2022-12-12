@@ -1,17 +1,27 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsMacport: build fails on aarch64-darwin
-Date: Mon, 12 Dec 2022 00:14:42 +0000
-Message-ID: <127902.c1345703029@nixpkgs.nixlore.dev>
-In-Reply-To: <127902@nixpkgs.nixlore.dev>
-References: <127902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xserver module: Make user-provided config render after default config
+Date: Mon, 12 Dec 2022 15:37:38 +0000
+Message-ID: <127848.rc1045986295@nixpkgs.nixlore.dev>
+In-Reply-To: <127848.rc770972163@nixpkgs.nixlore.dev>
+References: <127848@nixpkgs.nixlore.dev> <127848.rc770972163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127902#issuecomment-1345703029
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127848#discussion_r1045986295
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think you want `-add_rpath` actually. That's only for paths that use `@rpath/some/where.dylib`. I think you'll want to use `-change`.
+> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+> @@ -361,9 +361,13 @@ in
+> [...]
+> -          to override NixOS's defaults.
+> +          In Xorg configs the last config entries take precedence.
+> +          The NixOS default config has a <literal>lib.mkOrder</literal>
+> +          set so that if you just set this option without explicit order,
+> +          your config will be rendered after the default config
+> +          (thus overriding the default config).
+> +          If you want your config to be rendered before the default conifg,
+> +          you can used <literal>lib.mkBefore</literal> on this option.
 
-@flurie This approach seems to make sense. Have you had a chance to move on with this?
+Done.
