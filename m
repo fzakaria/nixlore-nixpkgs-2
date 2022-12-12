@@ -1,78 +1,87 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.multipart: init at 0.2.4
-Date: Mon, 12 Dec 2022 07:17:45 +0000
-Message-ID: <205729.patch.d938115d574e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python39Packages.httpx: 0.23.0 -> 0.23.1
+Date: Mon, 12 Dec 2022 07:17:46 +0000
+Message-ID: <205729.patch.ca3df440376c@nixpkgs.nixlore.dev>
 In-Reply-To: <205729@nixpkgs.nixlore.dev>
 References: <205729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205729/commits/d938115d574e141104441d6fe5db752237ac28f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205729/commits/ca3df440376c1f238c89549fd1606bd147fd443c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/encode/httpx/releases/tag/0.23.1
 ---
- .../python-modules/multipart/default.nix      | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/multipart/default.nix
+ .../python-modules/httpx/default.nix           | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/multipart/default.nix b/pkgs/development/python-modules/multipart/default.nix
-new file mode 100644
-index 000000000000..6d441843162d
---- /dev/null
-+++ b/pkgs/development/python-modules/multipart/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, fetchpatch
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "multipart";
-+  version = "0.2.4";
-+
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "06ba205360bc7096fefe618e4f1e9b2cdb890b4f2157053a81f386912a2522cb";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "dont-test-semicolon-separators-in-urlencoded-data.patch";
-+      url = "https://github.com/defnull/multipart/commit/4d4ac6b79c453918ebf40c690e8d57d982ee840b.patch";
-+      hash = "sha256-rMeMhQEhonWAHzy5M8Im5mL6km5a9O0CGVOV+T3UNqo=";
-+    })
+diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
+index 4085a2e0893f..104fabd2c50c 100644
+--- a/pkgs/development/python-modules/httpx/default.nix
++++ b/pkgs/development/python-modules/httpx/default.nix
+@@ -8,8 +8,11 @@
+ , click
+ , fetchFromGitHub
+ , h2
++, hatch-fancy-pypi-readme
++, hatchling
+ , httpcore
+ , isPyPy
++, multipart
+ , pygments
+ , python
+ , pythonOlder
+@@ -26,8 +29,8 @@
+ 
+ buildPythonPackage rec {
+   pname = "httpx";
+-  version = "0.23.0";
+-  format = "setuptools";
++  version = "0.23.1";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -35,9 +38,14 @@ buildPythonPackage rec {
+     owner = "encode";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-s11Yeizm3y3w5D6ACQ2wp/KJ0+1ALY/R71IlTP2pMC4=";
++    hash = "sha256-1gRBHbGFUkaFvVgHHoXfpo9j0L074SyevFwMY202+uk=";
+   };
+ 
++  nativeBuildInputs = [
++    hatch-fancy-pypi-readme
++    hatchling
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "multipart" ];
-+
-+  meta = {
-+    description = "Parser for multipart/form-data";
-+    homepage = "https://github.com/defnull/multipart";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99d41376499b..594f4e62ca9a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6873,6 +6873,8 @@ self: super: with self; {
+   propagatedBuildInputs = [
+     certifi
+     httpcore
+@@ -69,6 +77,7 @@ buildPythonPackage rec {
  
-   msgraph-core = callPackage ../development/python-modules/msgraph-core { };
+   checkInputs = [
+     chardet
++    multipart
+     pytestCheckHook
+     pytest-asyncio
+     pytest-trio
+@@ -79,7 +88,7 @@ buildPythonPackage rec {
+     ++ passthru.optional-dependencies.socks;
  
-+  multipart = callPackage ../development/python-modules/multipart { };
-+
-   netmap = callPackage ../development/python-modules/netmap { };
+   postPatch = ''
+-    substituteInPlace setup.py \
++    substituteInPlace pyproject.toml \
+       --replace "rfc3986[idna2008]>=1.3,<2" "rfc3986>=1.3"
+   '';
  
-   onetimepad = callPackage ../development/python-modules/onetimepad { };
+@@ -112,6 +121,7 @@ buildPythonPackage rec {
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = with lib; {
++    changelog = "https://github.com/encode/httpx/blob/${src.rev}/CHANGELOG.md";
+     description = "The next generation HTTP client";
+     homepage = "https://github.com/encode/httpx";
+     license = licenses.bsd3;
