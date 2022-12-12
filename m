@@ -1,15 +1,30 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portmaster: init at 1.0.0
-Date: Mon, 12 Dec 2022 08:17:04 +0000
-Message-ID: <203020.c1346065559@nixpkgs.nixlore.dev>
-In-Reply-To: <203020@nixpkgs.nixlore.dev>
-References: <203020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{firewall, nat}: add a nftables based implementation
+Date: Mon, 12 Dec 2022 13:08:11 +0000
+Message-ID: <203011.rc1045807780@nixpkgs.nixlore.dev>
+In-Reply-To: <203011.patch.a43c7b2a70da@nixpkgs.nixlore.dev>
+References: <203011@nixpkgs.nixlore.dev> <203011.patch.a43c7b2a70da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203020#issuecomment-1346065559
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203011#discussion_r1045807780
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I trust it is technically possible, but I am not familiar enough with portmaster to know how to do it
+> diff --git a/nixos/modules/services/networking/nat.nix b/nixos/modules/services/networking/nat.nix
+> @@ -276,92 +162,46 @@ in
+> [...]
+> -        extraCommands = setupNat;
+> -        extraStopCommands = flushNat;
+> +  ###### common configs
+> +
+> +  config = mkIf config.networking.nat.enable {
+> +
+> +    assertions = [
+> +      { assertion = cfg.enableIPv6           -> config.networking.enableIPv6;
+
+```suggestion
+      { assertion = cfg.enableIPv6 -> config.networking.enableIPv6;
+```
+we don't usually do this
