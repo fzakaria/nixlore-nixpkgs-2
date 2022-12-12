@@ -1,29 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildNpmPackage: patch npm to always use bundled node-gyp
-Date: Mon, 12 Dec 2022 19:05:11 +0000
-Message-ID: <205232.rc1046263154@nixpkgs.nixlore.dev>
-In-Reply-To: <205232.rc1044034600@nixpkgs.nixlore.dev>
-References: <205232@nixpkgs.nixlore.dev> <205232.rc1044034600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
+Date: Mon, 12 Dec 2022 19:08:20 +0000
+Message-ID: <205190.rc1046267097@nixpkgs.nixlore.dev>
+In-Reply-To: <205190.rc1044343749@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev> <205190.rc1044343749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205232#discussion_r1046263154
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1046267097
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-> @@ -37,12 +37,45 @@ let
+> diff --git a/lib/path-design.md b/lib/path-design.md
+> @@ -0,0 +1,177 @@
 > [...]
+> +Arguments
 > +
-> +      patchPhase = ''
-> +        runHook prePatch
-> +
-> +        sed -i "s|const pathArr = \[\]|const pathArr = \[nodeGypPath\]; pathArr.push(PATH)|" ${setPath}
-> +        sed -i "/pathArr.push(nodeGypPath, PATH)/d" ${setPath}
-> +
-> +        sed -i "s|node-gyp rebuild|$out/${npmNodeModules}/node-gyp/bin/node-gyp.js rebuild|" ${npmNodeModules}/@npmcli/node-gyp/lib/index.js
+> +- :heavy_plus_sign: It requires resolving symlinks to have proper behavior, since e.g. `foo/..` would not be the same as `.` if `foo` is a symlink.
+> +  - :heavy_plus_sign: We can't resolve symlinks without filesystem access
+> +  - :heavy_plus_sign: Nix also doesn't support reading symlinks at eval-time
+> +  - :heavy_minus_sign: What is "proper behavior"? Why can't we just not handle these cases?
+> +    - :heavy_plus_sign: E.g. `equals "foo" "foo/bar/.."` should those paths be equal?
+> +      - :heavy_minus_sign: That can just return `false`, the paths are different, we don't need to check whether the paths point to the same thing
 
-This one has only seen one change that would affect a patch with 3 line context, and it was to add a comma: https://github.com/npm/cli/blame/latest/node_modules/%40npmcli/node-gyp/lib/index.js
-
-This one has also only had one recent change that would directly affect a patch (that I see) but they've been refactoring it and such between npm releases, so it is more likely to need minor changes to a patch with 3 lines context: https://github.com/npm/cli/blame/latest/node_modules/%40npmcli/run-script/lib/set-path.js
+I'm gonna write "We could just not handle such cases, e.g. " instead, otherwise it's not clear why this `equals` example is brought up
