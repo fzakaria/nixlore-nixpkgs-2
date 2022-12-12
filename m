@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Grubben" <Grubben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruby: 2.7.6 -> 2.7.7, 3.0.4 -> 3.0.5, 3.1.2 -> 3.1.3
-Date: Mon, 12 Dec 2022 13:32:27 +0000
-Message-ID: <202772.closed.1670851947@nixpkgs.nixlore.dev>
-In-Reply-To: <202772@nixpkgs.nixlore.dev>
-References: <202772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nyan: init at 0.2.0
+Date: Mon, 12 Dec 2022 14:42:23 +0000
+Message-ID: <202714.rc1045913367@nixpkgs.nixlore.dev>
+In-Reply-To: <202714.rc1045350612@nixpkgs.nixlore.dev>
+References: <202714@nixpkgs.nixlore.dev> <202714.rc1045350612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202772
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202714#discussion_r1045913367
+X-GitHub-Login: Grubben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/nyan/default.nix b/pkgs/development/libraries/nyan/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  pname = "nyan";
+> +  version = "0.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "SFTtech";
+> +    repo = "nyan";
+> +    rev = "7b5517f8c3c17b1fb2483f6dec882ccb84b70bbb";
+
+It won't compile if I do this, so I think we should leave it out
