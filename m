@@ -1,58 +1,39 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] secp256k1: unstable-2022-02-06 -> 0.2.0
-Date: Mon, 12 Dec 2022 23:31:25 +0000
-Message-ID: <205855.patch.c1fa81b7e70f@nixpkgs.nixlore.dev>
-In-Reply-To: <205855@nixpkgs.nixlore.dev>
-References: <205855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] add teal-language-server + update lua modules
+Date: Mon, 12 Dec 2022 23:31:35 +0000
+Message-ID: <205856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205855/commits/c1fa81b7e70f24c34acfbf0d2554b4d2fad8b652
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205856
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/secp256k1/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/secp256k1/default.nix b/pkgs/tools/security/secp256k1/default.nix
-index bae83462872b..807eae3c4493 100644
---- a/pkgs/tools/security/secp256k1/default.nix
-+++ b/pkgs/tools/security/secp256k1/default.nix
-@@ -4,16 +4,15 @@
- , autoreconfHook
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "secp256k1";
--
--  version = "unstable-2022-02-06";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitcoin-core";
-     repo = "secp256k1";
--    rev = "5dcc6f8dbdb1850570919fc9942d22f728dbc0af";
--    sha256 = "x9qG2S6tBSRseWaFIN9N2fRpY1vkv8idT3d3rfJnmaU=";
-+    rev = "v${version}";
-+    sha256 = "sha256-wYJIMCoo6ryeQN4ZnvEkJ5/332+AkaOwgplDuQQC5MU=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
-@@ -30,7 +29,13 @@ stdenv.mkDerivation {
- 
-   doCheck = true;
- 
--  checkPhase = "./tests";
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    ./tests
-+
-+    runHook postCheck
-+  '';
- 
-   meta = with lib; {
-     description = "Optimized C library for EC operations on curve secp256k1";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205856
+base-commit: fc47321c9f49a836b2b760dea362e56d5c612a55
