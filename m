@@ -1,17 +1,35 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SeineEloquenz" <SeineEloquenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-geoip: 202212010055 -> 202212080044
-Date: Mon, 12 Dec 2022 00:55:16 +0000
-Message-ID: <205668.r1212792115@nixpkgs.nixlore.dev>
-In-Reply-To: <205668@nixpkgs.nixlore.dev>
-References: <205668@nixpkgs.nixlore.dev>
+Subject: banking: 0.5.1 -> 0.6.0
+Date: Mon, 12 Dec 2022 01:00:57 +0000
+Message-ID: <205698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205668#pullrequestreview-1212792115
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205698
+X-GitHub-Login: SeineEloquenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Checklist
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: banking
+
+current version: 0.5.1
+desired version: 0.6.0
+
+###### Notify maintainers
+
+maintainers: @dotlambda
+
+###### Note for maintainers
+[0.6.0 tag](https://gitlab.com/tabos/banking/-/tags/0.6.0)
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/205698
