@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.0.173 -> 0.0.176
-Date: Mon, 12 Dec 2022 00:39:13 +0000
-Message-ID: <205590.merged.1670805553@nixpkgs.nixlore.dev>
-In-Reply-To: <205590@nixpkgs.nixlore.dev>
-References: <205590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
+Date: Mon, 12 Dec 2022 00:39:47 +0000
+Message-ID: <205636.rc1045327953@nixpkgs.nixlore.dev>
+In-Reply-To: <205636.r1212786507@nixpkgs.nixlore.dev>
+References: <205636@nixpkgs.nixlore.dev> <205636.r1212786507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205590
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1045327953
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ef8ad522503fbdc692b8231104c38d2e8a4e2cd.
+> diff --git a/nixos/tests/services/webhook.nix b/nixos/tests/services/webhook.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  name = "webhook";
+> +
+> +  nodes = {
+> +    webhookMachine = { pkgs, ... }: {
+> +      services.webhook = {
+> +        enable = true;
+> +      };
+> +    };
+
+Maybe add a client node to test the `openFirewall` option?
