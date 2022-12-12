@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libverto: init at 0.3.2
-Date: Mon, 12 Dec 2022 14:37:31 +0000
-Message-ID: <205778.rc1045906222@nixpkgs.nixlore.dev>
-In-Reply-To: <205778.patch.179e20b4922a@nixpkgs.nixlore.dev>
-References: <205778@nixpkgs.nixlore.dev> <205778.patch.179e20b4922a@nixpkgs.nixlore.dev>
+Date: Mon, 12 Dec 2022 14:37:35 +0000
+Message-ID: <205778.r1213701608@nixpkgs.nixlore.dev>
+In-Reply-To: <205778@nixpkgs.nixlore.dev>
+References: <205778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205778#discussion_r1045906222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205778#pullrequestreview-1213701608
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libverto/default.nix b/pkgs/development/libraries/libverto/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +, glibSupport ? true
-> +, libevSupport ? true
-> +, libeventSupport ? true
-> +}:
-> +
-> +let
-> +  inherit (lib) optional;
-> +in
+Approved.
 
-IMO prefixing optional with lib is nicer but not very important.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
