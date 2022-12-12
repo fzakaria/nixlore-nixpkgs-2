@@ -1,66 +1,39 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "MGenerowicz" <MGenerowicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Remove all section numbers
-Date: Mon, 12 Dec 2022 12:06:15 +0000
-Message-ID: <205768.patch.c23666473c8b@nixpkgs.nixlore.dev>
-In-Reply-To: <205768@nixpkgs.nixlore.dev>
-References: <205768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] ledger-live-desktop: 2.50.0 -> 2.50.1
+Date: Mon, 12 Dec 2022 12:11:35 +0000
+Message-ID: <205769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205768/commits/c23666473c8bf88a46ea24444a6c40a5dacb16bd
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205769
+X-GitHub-Login: MGenerowicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simplicity.
+###### Description of changes
 
-We use anchors nowadays. Nobody should be printing this.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- doc/doc-support/parameters.xml | 9 ++++++---
- nixos/doc/manual/default.nix   | 9 ++++++---
- 2 files changed, 12 insertions(+), 6 deletions(-)
-
-diff --git a/doc/doc-support/parameters.xml b/doc/doc-support/parameters.xml
-index 8b413dcd337a..50ff25fe1075 100644
---- a/doc/doc-support/parameters.xml
-+++ b/doc/doc-support/parameters.xml
-@@ -2,11 +2,14 @@
- <xsl:stylesheet
-     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-     version="1.0">
-- <xsl:param name="section.autolabel" select="1" />
-- <xsl:param name="section.label.includes.component.label" select="1" />
-+ <xsl:param name="chapter.autolabel" select="0" />
-+ <xsl:param name="part.autolabel" select="0" />
-+ <xsl:param name="preface.autolabel" select="0" />
-+ <xsl:param name="reference.autolabel" select="0" />
-+ <xsl:param name="section.autolabel" select="0" />
-  <xsl:param name="html.stylesheet" select="'style.css overrides.css highlightjs/mono-blue.css'" />
-  <xsl:param name="html.script" select="'./highlightjs/highlight.pack.js ./highlightjs/loader.js'" />
-- <xsl:param name="xref.with.number.and.title" select="1" />
-+ <xsl:param name="xref.with.number.and.title" select="0" />
-  <xsl:param name="use.id.as.filename" select="1" />
-  <xsl:param name="toc.section.depth" select="0" />
-  <xsl:param name="admon.style" select="''" />
-diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-index 6db20cdd6418..9b72e840f4b1 100644
---- a/nixos/doc/manual/default.nix
-+++ b/nixos/doc/manual/default.nix
-@@ -102,11 +102,14 @@ let
-     '';
- 
-   manualXsltprocOptions = toString [
--    "--param section.autolabel 1"
--    "--param section.label.includes.component.label 1"
-+    "--param chapter.autolabel 0"
-+    "--param part.autolabel 0"
-+    "--param preface.autolabel 0"
-+    "--param reference.autolabel 0"
-+    "--param section.autolabel 0"
-     "--stringparam html.stylesheet 'style.css overrides.css highlightjs/mono-blue.css'"
-     "--stringparam html.script './highlightjs/highlight.pack.js ./highlightjs/loader.js'"
--    "--param xref.with.number.and.title 1"
-+    "--param xref.with.number.and.title 0"
-     "--param toc.section.depth 0"
-     "--param generate.consistent.ids 1"
-     "--stringparam admon.style ''"
+GitHub: https://github.com/NixOS/nixpkgs/pull/205769
+base-commit: 84575b0bd882be979516f4fecfe4d7c8de8f6a92
