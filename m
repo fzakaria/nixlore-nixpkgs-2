@@ -1,43 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_078/100]_python3.pkgs.pygobject3:_3.43.1_=E2=86=92_3.44.?= =?utf-8?q?0?=
-Date: Mon, 12 Dec 2022 08:55:29 +0000
-Message-ID: <205737.patch.781dce32a944@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_079/100]_sysprof:_3.46.0_=E2=86=92_3.48.0?=
+Date: Mon, 12 Dec 2022 08:55:30 +0000
+Message-ID: <205737.patch.7d9863eae24c@nixpkgs.nixlore.dev>
 In-Reply-To: <205737@nixpkgs.nixlore.dev>
 References: <205737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737/commits/781dce32a9448ca45b63c183204259c87581c630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737/commits/7d9863eae24cf0aafcc56f7b21cea8e91810d5a2
 X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/pygobject/-/compare/3.43.1...3.44.0
+https://gitlab.gnome.org/GNOME/sysprof/-/compare/3.46.0...3.48.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/python-modules/pygobject/3.nix | 4 ++--
+ pkgs/development/tools/profiling/sysprof/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
-index 2d74b75dd183..2652db12e7f1 100644
---- a/pkgs/development/python-modules/pygobject/3.nix
-+++ b/pkgs/development/python-modules/pygobject/3.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
+index fed8af725fbc..94293fe85295 100644
+--- a/pkgs/development/tools/profiling/sysprof/default.nix
++++ b/pkgs/development/tools/profiling/sysprof/default.nix
+@@ -23,13 +23,13 @@
  
- buildPythonPackage rec {
-   pname = "pygobject";
--  version = "3.43.1";
-+  version = "3.44.0";
+ stdenv.mkDerivation rec {
+   pname = "sysprof";
+-  version = "3.46.0";
++  version = "3.48.0";
  
-   outputs = [ "out" "dev" ];
- 
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   outputs = [ "out" "lib" "dev" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "55ImenkMC5kJkru8QUmIy5apXAotSBQ2Xn9WzfqN9hM=";
-+    sha256 = "9oY9ajtw2azkw2qZAdOeQsiAHREwnKKos0WdHCTjS38=";
+-    sha256 = "PkMNV4FQqN0LB1sX0vzBunBNQogCYvDMZR8z5JO+QHE=";
++    sha256 = "B9kIGmbPL7UnU/SP8rha2nXGD/G8GvG9FNiutieXIWg=";
    };
  
-   depsBuildBuild = [
+   nativeBuildInputs = [
