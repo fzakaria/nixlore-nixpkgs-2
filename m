@@ -1,13 +1,13 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wtwitch: init at 2.6.0
-Date: Mon, 12 Dec 2022 07:11:15 +0000
-Message-ID: <200148.rc1045468169@nixpkgs.nixlore.dev>
+Date: Mon, 12 Dec 2022 07:54:36 +0000
+Message-ID: <200148.rc1045496962@nixpkgs.nixlore.dev>
 In-Reply-To: <200148.rc1044458776@nixpkgs.nixlore.dev>
 References: <200148@nixpkgs.nixlore.dev> <200148.rc1044458776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200148#discussion_r1045468169
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200148#discussion_r1045496962
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/krathalan/wtwitch";
 > +    license = licenses.gpl3;
 
-yep, that got called out in another change, and this pr predates it; sorry.
-
-as to `platforms`, for tools that are cross (I have tested this one on darwin and linux, and it should work on bsd too) I tend to leave that all, meaning we get `lib.platforms.all` implicitly? is that a bad pattern?
+I thought so as https://nixos.org/manual/nixpkgs/unstable/#reviewing-contributions-new-packages says "Platforms should be set (or the package will not get binary substitutes).".
