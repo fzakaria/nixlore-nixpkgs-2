@@ -1,34 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] tests.stdenv.hooks: add more tests
-Date: Mon, 12 Dec 2022 23:28:21 +0000
-Message-ID: <205623.rc1046491167@nixpkgs.nixlore.dev>
-In-Reply-To: <205623.rc1046486459@nixpkgs.nixlore.dev>
-References: <205623@nixpkgs.nixlore.dev> <205623.rc1046486459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: skip flaky test, add figsoda as a maintainer
+Date: Mon, 12 Dec 2022 23:28:36 +0000
+Message-ID: <205850.rc1046491300@nixpkgs.nixlore.dev>
+In-Reply-To: <205850.patch.72bb5fec7484@nixpkgs.nixlore.dev>
+References: <205850@nixpkgs.nixlore.dev> <205850.patch.72bb5fec7484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623#discussion_r1046491167
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205850#discussion_r1046491300
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -57,28 +57,21 @@ argsStdenv@{ name ? "stdenv", preHook ? "", initialPath
+> diff --git a/pkgs/tools/misc/fd/default.nix b/pkgs/tools/misc/fd/default.nix
+> @@ -15,10 +15,17 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> +      ../../build-support/setup-hooks/prune-libtool-files.sh
->        ../../build-support/setup-hooks/reproducible-builds.sh
-> -      # TODO use lib.optional instead
-> -      (if hasCC then cc else null)
-> -    ];
-> +      ../../build-support/setup-hooks/set-source-date-epoch-to-latest.sh
-> +      ../../build-support/setup-hooks/strip.sh
-> +    ] ++ lib.optionals hasCC [ cc ];
+> +  ];
+> +
+> +  postInstall = ''
+>      installManPage doc/fd.1
+> 
+> -    installShellCompletion $releaseDir/build/fd-find-*/out/fd.{bash,fish}
+> +    installShellCompletion --cmd fd \
+> +      --bash <($out/bin/fd --gen-completions bash) \
 
-> This reordering may have side effects.
+https://github.com/sharkdp/fd/releases/tag/v8.5.0
 
-checking for those rn
-
-
->  Also I think you've accidentally removed the isLinux conditional.
-
-that's intentional , because i fixed the fixme and want to not have a unneeded conditional
+Looks like this changed in 8.5.0 but it wasn't mentioned in the release notes.
