@@ -1,43 +1,36 @@
-From: "jhvst" <jhvst@users.noreply.github.com>
+From: "Juuso Haavisto" <juuso@mail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cbqn: remove unnecessary darwin build flag
-Date: Mon, 12 Dec 2022 19:36:59 +0000
-Message-ID: <205825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cbqn: remove unnecessary darwin build flag
+Date: Mon, 12 Dec 2022 19:37:00 +0000
+Message-ID: <205825.patch.19f2ec22d1c8@nixpkgs.nixlore.dev>
+In-Reply-To: <205825@nixpkgs.nixlore.dev>
+References: <205825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205825/commits/19f2ec22d1c8bc1c5931bfd18000b07ed2f7f71d
 X-GitHub-Login: jhvst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The author made a remark https://github.com/Detegr/cbqn-sys/pull/1#issuecomment-1339957073 that it's no longer required. Looking at the referenced issue, it's also closed.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @AndersonTorres @sternenseemann @synthetica @shnarazk
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205825
-base-commit: fc6c79f771e1376d791ba959775960688470a2be
+ pkgs/development/interpreters/bqn/cbqn/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
+index a1aad41fe973..1766c45995a3 100644
+--- a/pkgs/development/interpreters/bqn/cbqn/default.nix
++++ b/pkgs/development/interpreters/bqn/cbqn/default.nix
+@@ -56,12 +56,7 @@ stdenv.mkDerivation rec {
+     ${bqn-path} ./build/genRuntime ${mbqn-source} build/bytecodeLocal/
+   '' else ''
+     cp ${cbqn-bytecode-files}/src/gen/{compiles,explain,formatter,runtime0,runtime1,src} build/bytecodeLocal/gen/
+-  '')
+-  # Need to adjust ld flags for darwin manually
+-  # https://github.com/dzaima/CBQN/issues/26
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    makeFlagsArray+=(LD_LIBS="-ldl -lffi")
+-  '';
++  '');
+ 
+   installPhase = ''
+      runHook preInstall
