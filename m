@@ -1,17 +1,19 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "seghers" <seghers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/hidpi: Harmonise default with documented recommendations
-Date: Mon, 12 Dec 2022 01:40:32 +0000
-Message-ID: <194594.c1345750263@nixpkgs.nixlore.dev>
-In-Reply-To: <194594@nixpkgs.nixlore.dev>
-References: <194594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightburn: 1.2.01 -> 1.4.05
+Date: Mon, 12 Dec 2022 10:57:33 +0000
+Message-ID: <194779.c1346270538@nixpkgs.nixlore.dev>
+In-Reply-To: <194779@nixpkgs.nixlore.dev>
+References: <194779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194594#issuecomment-1345750263
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194779#issuecomment-1346270538
+X-GitHub-Login: seghers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @RaitoBezarius!
+1.3.00 Doesn't launch
 
-Thanks for taking up the review for this, I'll try to get around to drafting a release note before leaving for Xmas.
+`
+/nix/store/mh8apr9m1hlk4nw3v7mwihqdnnsibdxk-lightburn-1.3.00/bin/.LightBurn-wrapped: symbol lookup error: /nix/store/mh8apr9m1hlk4nw3v7mwihqdnnsibdxk-lightburn-1.3.00/bin/.LightBurn-wrapped: undefined symbol: __cxa_throw_bad_array_new_length, version Qt_5
+`
