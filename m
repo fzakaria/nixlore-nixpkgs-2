@@ -1,56 +1,55 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] ftgl: incorporate darwin into its expression
-Date: Mon, 12 Dec 2022 01:49:41 +0000
-Message-ID: <205703.patch.e88150faaa3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] plan9port: incorporate darwin into its expression
+Date: Mon, 12 Dec 2022 01:49:42 +0000
+Message-ID: <205703.patch.d8e45aef2aa4@nixpkgs.nixlore.dev>
 In-Reply-To: <205703@nixpkgs.nixlore.dev>
 References: <205703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205703/commits/e88150faaa3afc1b948300b9f2197b1fe7520439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205703/commits/d8e45aef2aa4b9217ead6dcdb9b67bbf76373f44
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ftgl/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix             | 4 +---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/system/plan9port/default.nix | 6 +++++-
+ pkgs/top-level/all-packages.nix         | 5 +----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/ftgl/default.nix b/pkgs/development/libraries/ftgl/default.nix
-index 46d6180eb1dc..b6554979c7ee 100644
---- a/pkgs/development/libraries/ftgl/default.nix
-+++ b/pkgs/development/libraries/ftgl/default.nix
-@@ -5,13 +5,15 @@
- , doxygen
- , freeglut
- , freetype
--, GLUT
- , libGL
- , libGLU
--, OpenGL
- , pkg-config
+diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
+index b4a277eeec4e..b1f963e807f0 100644
+--- a/pkgs/tools/system/plan9port/default.nix
++++ b/pkgs/tools/system/plan9port/default.nix
+@@ -1,10 +1,14 @@
+ { lib, stdenv, fetchFromGitHub
+ , fontconfig, freetype, libX11, libXext, libXt, xorgproto
+-, Carbon, Cocoa, IOKit, Metal, QuartzCore, DarwinTools
+ , perl # For building web manuals
+ , which, ed
 +, darwin
  }:
  
 +let
-+  inherit (darwin.apple_sdk.frameworks) OpenGL GLUT;
++  inherit (darwin.apple_sdk.frameworks) Carbon Cocoa IOKit Metal QuartzCore;
++  inherit (darwin) DarwinTools;
 +in
  stdenv.mkDerivation rec {
-   pname = "ftgl";
-   version = "2.4.0";
+   pname = "plan9port";
+   version = "2022-09-12";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6af0f14cbd4e..5c660097a03a 100644
+index 5c660097a03a..cf393d518ec6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7240,9 +7240,7 @@ with pkgs;
-   frostwire = callPackage ../applications/networking/p2p/frostwire { };
-   frostwire-bin = callPackage ../applications/networking/p2p/frostwire/frostwire-bin.nix { };
+@@ -10622,10 +10622,7 @@ with pkgs;
  
--  ftgl = callPackage ../development/libraries/ftgl {
--    inherit (darwin.apple_sdk.frameworks) OpenGL GLUT;
+   plantuml-server = callPackage ../tools/misc/plantuml-server { };
+ 
+-  plan9port = callPackage ../tools/system/plan9port {
+-    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa IOKit Metal QuartzCore;
+-    inherit (darwin) DarwinTools;
 -  };
-+  ftgl = callPackage ../development/libraries/ftgl { };
++  plan9port = callPackage ../tools/system/plan9port { };
  
-   ftop = callPackage ../os-specific/linux/ftop { };
- 
+   platformioPackages = dontRecurseIntoAttrs (callPackage ../development/embedded/platformio { });
+   platformio = platformioPackages.platformio-chrootenv;
