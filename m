@@ -1,55 +1,50 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] plan9port: incorporate darwin into its expression
-Date: Mon, 12 Dec 2022 01:49:42 +0000
-Message-ID: <205703.patch.d8e45aef2aa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] wxSVG: incorporate darwin into its expression
+Date: Mon, 12 Dec 2022 01:49:43 +0000
+Message-ID: <205703.patch.0cbaaf47d5d7@nixpkgs.nixlore.dev>
 In-Reply-To: <205703@nixpkgs.nixlore.dev>
 References: <205703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205703/commits/d8e45aef2aa4b9217ead6dcdb9b67bbf76373f44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205703/commits/0cbaaf47d5d718be70d40a09b940eb805036a73a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/plan9port/default.nix | 6 +++++-
- pkgs/top-level/all-packages.nix         | 5 +----
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/wxSVG/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix              | 1 -
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
-index b4a277eeec4e..b1f963e807f0 100644
---- a/pkgs/tools/system/plan9port/default.nix
-+++ b/pkgs/tools/system/plan9port/default.nix
-@@ -1,10 +1,14 @@
- { lib, stdenv, fetchFromGitHub
- , fontconfig, freetype, libX11, libXext, libXt, xorgproto
--, Carbon, Cocoa, IOKit, Metal, QuartzCore, DarwinTools
- , perl # For building web manuals
- , which, ed
+diff --git a/pkgs/development/libraries/wxSVG/default.nix b/pkgs/development/libraries/wxSVG/default.nix
+index f5672167336e..52f6d679b99f 100644
+--- a/pkgs/development/libraries/wxSVG/default.nix
++++ b/pkgs/development/libraries/wxSVG/default.nix
+@@ -7,10 +7,12 @@
+ , pango
+ , pkg-config
+ , wxGTK
+-# darwin deps
+-, Cocoa
 +, darwin
  }:
  
 +let
-+  inherit (darwin.apple_sdk.frameworks) Carbon Cocoa IOKit Metal QuartzCore;
-+  inherit (darwin) DarwinTools;
++  inherit (darwin.apple_sdk.frameworks) Cocoa;
 +in
  stdenv.mkDerivation rec {
-   pname = "plan9port";
-   version = "2022-09-12";
+   pname = "wxSVG";
+   version = "1.5.24";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5c660097a03a..cf393d518ec6 100644
+index cf393d518ec6..8194db8fe5e7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10622,10 +10622,7 @@ with pkgs;
+@@ -23165,7 +23165,6 @@ with pkgs;
  
-   plantuml-server = callPackage ../tools/misc/plantuml-server { };
+   wxSVG = callPackage ../development/libraries/wxSVG {
+     wxGTK = wxGTK30;
+-    inherit (darwin.apple_sdk.frameworks) Cocoa;
+   };
  
--  plan9port = callPackage ../tools/system/plan9port {
--    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa IOKit Metal QuartzCore;
--    inherit (darwin) DarwinTools;
--  };
-+  plan9port = callPackage ../tools/system/plan9port { };
- 
-   platformioPackages = dontRecurseIntoAttrs (callPackage ../development/embedded/platformio { });
-   platformio = platformioPackages.platformio-chrootenv;
+   wtk = callPackage ../development/libraries/wtk { };
