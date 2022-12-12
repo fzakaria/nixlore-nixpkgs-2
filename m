@@ -1,15 +1,17 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2raya: v2rayA should start after nftables
-Date: Mon, 12 Dec 2022 14:39:13 +0000
-Message-ID: <205784.c1346622157@nixpkgs.nixlore.dev>
-In-Reply-To: <205784@nixpkgs.nixlore.dev>
-References: <205784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python39Packages.httpx: 0.23.0 -> 0.23.1
+Date: Mon, 12 Dec 2022 14:39:23 +0000
+Message-ID: <205729.r1213705827@nixpkgs.nixlore.dev>
+In-Reply-To: <205729@nixpkgs.nixlore.dev>
+References: <205729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205784#issuecomment-1346622157
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205729#pullrequestreview-1213705827
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/204807#discussion_r1045273722
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
