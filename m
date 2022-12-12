@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.13.3 -> 0.13.4
-Date: Mon, 12 Dec 2022 13:32:19 +0000
-Message-ID: <205678.merged.1670851939@nixpkgs.nixlore.dev>
-In-Reply-To: <205678@nixpkgs.nixlore.dev>
-References: <205678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] miniupnpc: install binaries and manpages
+Date: Mon, 12 Dec 2022 13:37:14 +0000
+Message-ID: <205775.merged.1670852234@nixpkgs.nixlore.dev>
+In-Reply-To: <205775@nixpkgs.nixlore.dev>
+References: <205775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205678
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205775
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 709a81362c77b9e09718a962084b8ca0a53dc569.
+Merged into release-22.11 as b461c7395192f61ab520c666ea97bc972a827369.
