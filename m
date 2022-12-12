@@ -1,25 +1,40 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquidsoap: use youtube-dl from PATH
-Date: Mon, 12 Dec 2022 08:39:19 +0000
-Message-ID: <205655.rc1045534010@nixpkgs.nixlore.dev>
-In-Reply-To: <205655.rc1045517367@nixpkgs.nixlore.dev>
-References: <205655@nixpkgs.nixlore.dev> <205655.rc1045517367@nixpkgs.nixlore.dev>
+Subject: python310Packages.autopep8: Build fails
+Date: Mon, 12 Dec 2022 08:40:13 +0000
+Message-ID: <205733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205655#discussion_r1045534010
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205733
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
-> @@ -1,8 +1,8 @@
->  { lib, stdenv, makeWrapper, fetchurl, which, pkg-config
->  , libjpeg
->  , ocamlPackages
-> -, awscli2, curl, ffmpeg, youtube-dl
-> -, runtimePackages ? [ awscli2 curl ffmpeg youtube-dl ]
-> +, awscli2, curl, ffmpeg
-> +, runtimePackages ? [ awscli2 curl ffmpeg ]
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build `python310Packages.autopep8`
 
-That's what I mean; can it find and use yt-dlp OOTB?
+Python tests are failing
+
+### Build log
+https://gist.github.com/GaetanLepage/5d7650a187bc80fa6364e4f396d53fee
+
+### Notify maintainers
+
+@bjornfor
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.82, NixOS, 23.05 (Stoat), 23.05.20221209.2dea0f4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(gaetan): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/205733
