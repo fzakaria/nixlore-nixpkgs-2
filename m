@@ -1,21 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openasar: unstable-2022-12-01 -> unstable-2022-12-11
-Date: Mon, 12 Dec 2022 11:30:27 +0000
-Message-ID: <205766.c1346318718@nixpkgs.nixlore.dev>
-In-Reply-To: <205766@nixpkgs.nixlore.dev>
-References: <205766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gzdoom: 4.8.2 -> 4.10.0
+Date: Mon, 12 Dec 2022 11:31:48 +0000
+Message-ID: <205750.c1346320136@nixpkgs.nixlore.dev>
+In-Reply-To: <205750@nixpkgs.nixlore.dev>
+References: <205750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205766#issuecomment-1346318718
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205750#issuecomment-1346320136
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205766` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- discord
-- discord-canary
-- discord-ptb
+Maybe it would be better if we move ZMusic into a separate package? Alpine [did](https://pkgs.alpinelinux.org/package/edge/testing/x86_64/zmusic) that.
