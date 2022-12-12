@@ -1,74 +1,43 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libsForQt5.mauikit-calendar: init at 1.0.0
-Date: Mon, 12 Dec 2022 16:18:13 +0000
-Message-ID: <205800.patch.a47d19cae913@nixpkgs.nixlore.dev>
-In-Reply-To: <205800@nixpkgs.nixlore.dev>
-References: <205800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blobby: repair
+Date: Mon, 12 Dec 2022 16:23:36 +0000
+Message-ID: <205801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205800/commits/a47d19cae9131433eb0f04b59bf8bd0214ea0812
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205801
+X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/maui/default.nix          |  1 +
- pkgs/applications/maui/mauikit-calendar.nix | 36 +++++++++++++++++++++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/maui/mauikit-calendar.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/maui/default.nix b/pkgs/applications/maui/default.nix
-index edb6837deaa3..f8fbbc80dbf2 100644
---- a/pkgs/applications/maui/default.nix
-+++ b/pkgs/applications/maui/default.nix
-@@ -64,6 +64,7 @@ let
-       # libraries
-       mauikit = callPackage ./mauikit.nix { };
-       mauikit-accounts = callPackage ./mauikit-accounts.nix { };
-+      mauikit-calendar = callPackage ./mauikit-calendar.nix { };
-       mauikit-filebrowsing = callPackage ./mauikit-filebrowsing.nix { };
-       mauikit-imagetools = callPackage ./mauikit-imagetools.nix { };
-       mauikit-texteditor = callPackage ./mauikit-texteditor.nix { };
-diff --git a/pkgs/applications/maui/mauikit-calendar.nix b/pkgs/applications/maui/mauikit-calendar.nix
-new file mode 100644
-index 000000000000..508319f1616d
---- /dev/null
-+++ b/pkgs/applications/maui/mauikit-calendar.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, mkDerivation
-+, cmake
-+, extra-cmake-modules
-+, mauikit
-+, qtquickcontrols2
-+, akonadi
-+, akonadi-contacts
-+, calendarsupport
-+, eventviews
-+}:
-+
-+mkDerivation {
-+  pname = "mauikit-calendar";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+  ];
-+
-+  buildInputs = [
-+    akonadi
-+    akonadi-contacts
-+    calendarsupport
-+    eventviews
-+    mauikit
-+    qtquickcontrols2
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://invent.kde.org/maui/mauikit-calendar";
-+    description = "Calendar support components for Maui applications";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ onny ];
-+  };
-+}
+The is the backport of a fix from nixpkgs `master`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@balsoft
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205801
+base-commit: 06278c77b5d162e62df170fec307e83f1812d94b
