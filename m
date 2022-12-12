@@ -1,37 +1,26 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] khard: Add passthru.tests.version
-Date: Mon, 12 Dec 2022 19:01:31 +0000
-Message-ID: <205818.patch.33881cc55864@nixpkgs.nixlore.dev>
-In-Reply-To: <205818@nixpkgs.nixlore.dev>
-References: <205818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xgboost: adding self to maintainers list
+Date: Mon, 12 Dec 2022 19:03:31 +0000
+Message-ID: <205819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205818/commits/33881cc55864ebfa5c0bcb21d2ebf30338000de3
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205819
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/khard/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/khard/default.nix b/pkgs/applications/misc/khard/default.nix
-index 6ed433198f5b..d4e6e8a47201 100644
---- a/pkgs/applications/misc/khard/default.nix
-+++ b/pkgs/applications/misc/khard/default.nix
-@@ -1,4 +1,4 @@
--{ lib, python3 }:
-+{ lib, python3, khard, testers }:
- 
- python3.pkgs.buildPythonApplication rec {
-   version = "0.18.0";
-@@ -33,6 +33,8 @@ python3.pkgs.buildPythonApplication rec {
- 
-   pythonImportsCheck = [ "khard" ];
- 
-+  passthru.tests.version = testers.testVersion { package = khard; };
-+
-   meta = {
-     homepage = "https://github.com/scheibler/khard";
-     description = "Console carddav client";
+Adding self to maintainers list to clean up open PRs in the xgboost package. See:
+
+- https://github.com/NixOS/nixpkgs/pull/184147
+- https://github.com/NixOS/nixpkgs/pull/152354
+- https://github.com/NixOS/nixpkgs/pull/187525
+- https://github.com/NixOS/nixpkgs/pull/184874
+
+@abbradar @bcdarwin @trivialfis
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205819
+base-commit: fc6c79f771e1376d791ba959775960688470a2be
