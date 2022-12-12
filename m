@@ -1,32 +1,22 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wire-desktop blocks UI with login screen
-Date: Mon, 12 Dec 2022 20:01:01 +0000
-Message-ID: <205707.c1347217484@nixpkgs.nixlore.dev>
-In-Reply-To: <205707@nixpkgs.nixlore.dev>
-References: <205707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd: add package option
+Date: Mon, 12 Dec 2022 20:08:04 +0000
+Message-ID: <205827.c1347233242@nixpkgs.nixlore.dev>
+In-Reply-To: <205827@nixpkgs.nixlore.dev>
+References: <205827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205707#issuecomment-1347217484
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205827#issuecomment-1347233242
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried again with the `--devtools` flag to see the browser console, and there wasn't anything helpful in there.
-```console
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=3b10bd51-97b9-41a6-a31a-cd42a3ea4d35" ...
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=415cc9e7-49f3-4c92-b8d6-327568b6a77c" ...
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=415cc9e7-49f3-4c92-b8d6-327568b6a77c" ...
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=3b10bd51-97b9-41a6-a31a-cd42a3ea4d35" ...
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=3b10bd51-97b9-41a6-a31a-cd42a3ea4d35" ...
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=415cc9e7-49f3-4c92-b8d6-327568b6a77c" ...
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=415cc9e7-49f3-4c92-b8d6-327568b6a77c" ...
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=3b10bd51-97b9-41a6-a31a-cd42a3ea4d35" ...
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=3b10bd51-97b9-41a6-a31a-cd42a3ea4d35" ...
-Navigated to file:///nix/store/lwg5xv7hq3ilray8cv5x6g3f2p0lkjz1-wire-desktop-3.29.2997/opt/Wire/resources/app.asar/electron/renderer/index.html?env=https%253A%252F%252Fapp.wire.com%252F%253Fhl%253Den&focus=true
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=3b10bd51-97b9-41a6-a31a-cd42a3ea4d35" ...
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=415cc9e7-49f3-4c92-b8d6-327568b6a77c" ...
-Navigated to file:///nix/store/lwg5xv7hq3ilray8cv5x6g3f2p0lkjz1-wire-desktop-3.29.2997/opt/Wire/resources/app.asar/electron/renderer/index.html?env=https%253A%252F%252Fapp.wire.com%252F%253Fhl%253Den&focus=true
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=3b10bd51-97b9-41a6-a31a-cd42a3ea4d35" ...
-bundle.js:2 Loading WebApp URL "https://app.wire.com/?hl=en&id=415cc9e7-49f3-4c92-b8d6-327568b6a77c" ...
-```
+> However, in my case it's useful. 
+
+I'm still concerned that this will cause problems for other people:
+
+> https://github.com/NixOS/nixpkgs/pull/202611#issuecomment-1326132739
+> it may actually be confusing for users at it implies that other versions could be used.
+
+Why do you need this to be a module option? Why can't you override `pkgs.etcd`?
