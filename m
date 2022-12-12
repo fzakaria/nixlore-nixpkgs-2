@@ -1,21 +1,24 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "mabequinho" <mabequinho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "noto-fonts-cjk: switch back to variable font"
-Date: Mon, 12 Dec 2022 23:16:26 +0000
-Message-ID: <205641.r1214475404@nixpkgs.nixlore.dev>
-In-Reply-To: <205641@nixpkgs.nixlore.dev>
-References: <205641@nixpkgs.nixlore.dev>
+Subject: [Package Request] cattr
+Date: Mon, 12 Dec 2022 23:18:01 +0000
+Message-ID: <205852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205641#pullrequestreview-1214475404
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205852
+X-GitHub-Login: mabequinho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Cattr is an open-source time tracking solution, designed to be flawlessly integrated with your infrastructure. Superpowered with features like built-in screenshot capture and activity detection, it's a great instrument to boost your team's performance straight to the top. 
 
-Sigh, I guess this is necessary. Although, based on the Electron version numbers, the Discord public testing build should work. So maybe the alternative is to recommending installing the PTB build.
+**Metadata**
 
-Of course then there are still [the people](https://discourse.nixos.org/t/noto-fonts-cjk-font-look-too-thin-on-nixos-22-05-and-kde-plasma/19528) complaining that the OTF is too thin. I think the only solution is to switch the main Noto font and the CJK at the same time so that the font is uniformly thin, or to always provide the TTF. Or maybe it is a KDE bug and there is some weight setting that is not getting applied.
+* homepage URL: https://cattr.app/
+* source URL: https://github.com/cattr-app/desktop-application
+* license: Server Side Public License
+* platforms: linux, windows, macos
 
-Reviewed-by: Mathnerd314 <Mathnerd314@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/205852
