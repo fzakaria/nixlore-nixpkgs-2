@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove e-user from maintainers
-Date: Mon, 12 Dec 2022 23:00:24 +0000
-Message-ID: <205772.merged.1670886024@nixpkgs.nixlore.dev>
-In-Reply-To: <205772@nixpkgs.nixlore.dev>
-References: <205772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-teal: init at 2021-01-05
+Date: Mon, 12 Dec 2022 23:02:16 +0000
+Message-ID: <205849.r1214464368@nixpkgs.nixlore.dev>
+In-Reply-To: <205849@nixpkgs.nixlore.dev>
+References: <205849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205772
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205849#pullrequestreview-1214464368
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3778ce32c88c10f31e2392a242da3248b728be82.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
