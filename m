@@ -1,43 +1,102 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python2Packages: revert removal of `scandir` and `typing`
-Date: Mon, 12 Dec 2022 17:12:21 +0000
-Message-ID: <205808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python2Packages.scandir: revert removal
+Date: Mon, 12 Dec 2022 17:12:22 +0000
+Message-ID: <205808.patch.9404df156dc8@nixpkgs.nixlore.dev>
+In-Reply-To: <205808@nixpkgs.nixlore.dev>
+References: <205808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205808/commits/9404df156dc8f8f9bacc95986bbb32e9088acf63
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 7d4a0668d26c39bfcd1b40b21b7d169cedbfe9aa, ff692673773f18ca8940486f3a020212df2b7e76, and partially df79f4922ff0a6a8ae1b68d1a1b2d038bf44a961 (From https://github.com/NixOS/nixpkgs/pull/205329/ )
+This reverts commit 7d4a0668d26c39bfcd1b40b21b7d169cedbfe9aa.
 
 Closes https://github.com/NixOS/nixpkgs/issues/205742
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205808
-base-commit: 75a27e2996ecc32b0a73667733f719559c9ee07c
+ .../scandir/add-aarch64-darwin-dirent.patch   | 28 +++++++++++++++++++
+ .../python2-modules/scandir/default.nix       | 24 ++++++++++++++++
+ pkgs/top-level/python2-packages.nix           |  2 ++
+ 3 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
+ create mode 100644 pkgs/development/python2-modules/scandir/default.nix
+
+diff --git a/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch b/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
+new file mode 100644
+index 000000000000..1b35a0b950ce
+--- /dev/null
++++ b/pkgs/development/python2-modules/scandir/add-aarch64-darwin-dirent.patch
+@@ -0,0 +1,28 @@
++diff --git a/scandir.py b/scandir.py
++index 3f602fb..40af3e5 100644
++--- a/scandir.py
+++++ b/scandir.py
++@@ -23,6 +23,7 @@ from os import listdir, lstat, stat, strerror
++ from os.path import join, islink
++ from stat import S_IFDIR, S_IFLNK, S_IFREG
++ import collections
+++import platform
++ import sys
++ 
++ try:
++@@ -432,6 +433,15 @@ elif sys.platform.startswith(('linux', 'darwin', 'sunos5')) or 'bsd' in sys.plat
++                     ('__d_padding', ctypes.c_uint8 * 4),
++                     ('d_name', ctypes.c_char * 256),
++                 )
+++            elif 'darwin' in sys.platform and 'arm64' in platform.machine():
+++                _fields_ = (
+++                    ('d_ino', ctypes.c_uint64),
+++                    ('d_off', ctypes.c_uint64),
+++                    ('d_reclen', ctypes.c_uint16),
+++                    ('d_namlen', ctypes.c_uint16),
+++                    ('d_type', ctypes.c_uint8),
+++                    ('d_name', ctypes.c_char * 1024),
+++                )
++             else:
++                 _fields_ = (
++                     ('d_ino', ctypes.c_uint32),  # must be uint32, not ulong
+diff --git a/pkgs/development/python2-modules/scandir/default.nix b/pkgs/development/python2-modules/scandir/default.nix
+new file mode 100644
+index 000000000000..e712cca8348d
+--- /dev/null
++++ b/pkgs/development/python2-modules/scandir/default.nix
+@@ -0,0 +1,24 @@
++{ lib, python, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "scandir";
++  version = "1.10.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1bkqwmf056pkchf05ywbnf659wqlp6lljcdb0y88wr9f0vv32ijd";
++  };
++
++  patches = [
++    ./add-aarch64-darwin-dirent.patch
++  ];
++
++  checkPhase = "${python.interpreter} test/run_tests.py";
++
++  meta = with lib; {
++    description = "A better directory iterator and faster os.walk()";
++    homepage = "https://github.com/benhoyt/scandir";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ abbradar ];
++  };
++}
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index c5f47d24f7ad..b88fc47d3315 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -67,6 +67,8 @@ with self; with super; {
+ 
+   rpm = disabled super.rpm;
+ 
++  scandir = callPackage ../development/python2-modules/scandir { };
++
+   sequoia = disabled super.sequoia;
+ 
+   setuptools = callPackage ../development/python2-modules/setuptools { };
