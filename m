@@ -1,31 +1,17 @@
-From: =?utf-8?q?Roberto_Di_Remigio_Eik=C3=A5s?= <roberto@totaltrash.xyz>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dagger: 0.2.36 -> 0.3.7
-Date: Mon, 12 Dec 2022 10:27:07 +0000
-Message-ID: <205756.patch.166a43f08e84@nixpkgs.nixlore.dev>
-In-Reply-To: <205756@nixpkgs.nixlore.dev>
-References: <205756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquidsoap: use youtube-dl from PATH
+Date: Mon, 12 Dec 2022 10:27:46 +0000
+Message-ID: <205655.c1346237004@nixpkgs.nixlore.dev>
+In-Reply-To: <205655@nixpkgs.nixlore.dev>
+References: <205655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205756/commits/166a43f08e84ced59e32051b7954f61e346bf01d
-X-GitHub-Login: robertodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205655#issuecomment-1346237004
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/continuous-integration/dagger/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I'm not sure this is the way. Having to install multiple packages to use a package fully doesn't feel very nix-y.
 
-diff --git a/pkgs/development/tools/continuous-integration/dagger/default.nix b/pkgs/development/tools/continuous-integration/dagger/default.nix
-index 78c93efc2b9f..fb611e01d487 100644
---- a/pkgs/development/tools/continuous-integration/dagger/default.nix
-+++ b/pkgs/development/tools/continuous-integration/dagger/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "dagger";
--  version = "0.2.36";
-+  version = "0.3.7";
- 
-   src = fetchFromGitHub {
-     owner = "dagger";
+well liquidsoap works also fine without youtube-dl. so it should be an optional dependency anyway? not sure everybody who runs liquidsoap also needs youtube-dl. IMHO taking it from PATH is the best way. we also don't specify espeak, but there is text2speech functionality for that in liquidsoap.
