@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: added missing semicolon in example
-Date: Mon, 12 Dec 2022 21:32:28 +0000
-Message-ID: <205830.merged.1670880748@nixpkgs.nixlore.dev>
-In-Reply-To: <205830@nixpkgs.nixlore.dev>
-References: <205830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: fix loading libudev
+Date: Mon, 12 Dec 2022 21:34:52 +0000
+Message-ID: <205839.c1347367344@nixpkgs.nixlore.dev>
+In-Reply-To: <205839@nixpkgs.nixlore.dev>
+References: <205839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205830
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205839#issuecomment-1347367344
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47cd8c9948975dc34c1407f32fd03a7e89b16e39.
+Oh, didn't know that, thanks for the info @Artturin.
+
+I think then I know where the issue actually is, I'll have another go, test and update the commit accordingly.
