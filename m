@@ -1,28 +1,21 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: add libpulseaudio to LD_LIBRARY_PATH
-Date: Mon, 12 Dec 2022 23:14:42 +0000
-Message-ID: <205790.rc1046483550@nixpkgs.nixlore.dev>
-In-Reply-To: <205790.patch.7c05d9eaa30c@nixpkgs.nixlore.dev>
-References: <205790@nixpkgs.nixlore.dev> <205790.patch.7c05d9eaa30c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "noto-fonts-cjk: switch back to variable font"
+Date: Mon, 12 Dec 2022 23:16:26 +0000
+Message-ID: <205641.r1214475404@nixpkgs.nixlore.dev>
+In-Reply-To: <205641@nixpkgs.nixlore.dev>
+References: <205641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205790#discussion_r1046483550
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205641#pullrequestreview-1214475404
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-> @@ -66,6 +67,7 @@ stdenv.mkDerivation rec {
->      popd
->  
->      makeWrapper '${electron}/bin/electron' "$out/bin/teams-for-linux" \
-> +      --set LD_LIBRARY_PATH "${libpulseaudio}/lib" \
+Approved.
 
-Maybe it would be better to `--prefix` instead of `--set`ting.
-And also, use `lib.makeLibraryPath`.
+Sigh, I guess this is necessary. Although, based on the Electron version numbers, the Discord public testing build should work. So maybe the alternative is to recommending installing the PTB build.
 
-So:
-```suggestion
-      --prefix LD_LIBRARY_PATH ${lib.makeLibraryPath [ libpulseaudio ]} \
-```
+Of course then there are still [the people](https://discourse.nixos.org/t/noto-fonts-cjk-font-look-too-thin-on-nixos-22-05-and-kde-plasma/19528) complaining that the OTF is too thin. I think the only solution is to switch the main Noto font and the CJK at the same time so that the font is uniformly thin, or to always provide the TTF. Or maybe it is a KDE bug and there is some weight setting that is not getting applied.
+
+Reviewed-by: Mathnerd314 <Mathnerd314@users.noreply.github.com>
