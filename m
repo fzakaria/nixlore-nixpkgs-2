@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services/dolibarr: decouple nginx and let other web servers be used
-Date: Mon, 12 Dec 2022 12:58:50 +0000
-Message-ID: <205765.c1346450590@nixpkgs.nixlore.dev>
-In-Reply-To: <205765@nixpkgs.nixlore.dev>
-References: <205765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] openasar: unstable-2022-12-01 -> unstable-2022-12-11
+Date: Mon, 12 Dec 2022 13:02:42 +0000
+Message-ID: <205771.r1213502439@nixpkgs.nixlore.dev>
+In-Reply-To: <205771@nixpkgs.nixlore.dev>
+References: <205771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205765#issuecomment-1346450590
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205771#pullrequestreview-1213502439
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for this quick fix !
+Approved.
 
-LGTM :)
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
