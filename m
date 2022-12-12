@@ -1,27 +1,31 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kde-gear: 22.08.3 -> 22.12.0
-Date: Mon, 12 Dec 2022 13:31:09 +0000
-Message-ID: <205149.rc1045830692@nixpkgs.nixlore.dev>
-In-Reply-To: <205149.rc1043535723@nixpkgs.nixlore.dev>
-References: <205149@nixpkgs.nixlore.dev> <205149.rc1043535723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tox-node: 0.1.1 -> 0.2.0
+Date: Mon, 12 Dec 2022 13:39:09 +0000
+Message-ID: <205417.rc1045839049@nixpkgs.nixlore.dev>
+In-Reply-To: <205417.patch.d7b2de44c31b@nixpkgs.nixlore.dev>
+References: <205417@nixpkgs.nixlore.dev> <205417.patch.d7b2de44c31b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205149#discussion_r1045830692
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205417#discussion_r1045839049
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/srcs.nix b/pkgs/applications/kde/srcs.nix
-> @@ -4,1867 +4,1875 @@
+> diff --git a/pkgs/tools/networking/tox-node/default.nix b/pkgs/tools/networking/tox-node/default.nix
+> @@ -1,42 +1,30 @@
 > [...]
-> -      sha256 = "1q668vd237wf7nd5sjygnkbygbj6qwbc9j0l3pgpbd51r220jh04";
-> -      name = "cervisia-22.08.3.tar.xz";
-> +      url = "${mirror}/stable/release-service/22.12.0/src/cervisia-22.12.0.tar.xz";
-> +      sha256 = "16ravvkkj2n4ca0mv44h9bmywls6qmd12y09rbqi612p5baxcm4g";
-> +      name = "cervisia-22.12.0.tar.xz";
-> +    };
-> +  };
-> +  colord-kde = {
+> -, pkg-config
+> -, fetchpatch
+> +{ lib, rustPlatform, fetchFromGitHub, nix-update-script
+>  }:
+>  
+>  with rustPlatform;
+>  
+>  buildRustPackage rec {
 
-Moved `colord-kde` now
+Not really related to this bump, but we really commonly write this as:
+
+```suggestion
+rustPlatform.buildRustPackage rec {
+```
