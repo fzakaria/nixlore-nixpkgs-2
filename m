@@ -1,15 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openasar: unstable-2022-12-01 -> unstable-2022-12-11
-Date: Mon, 12 Dec 2022 11:32:18 +0000
-Message-ID: <205766.c1346320650@nixpkgs.nixlore.dev>
-In-Reply-To: <205766@nixpkgs.nixlore.dev>
-References: <205766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appflowy: 0.0.8 -> 0.0.8.1
+Date: Mon, 12 Dec 2022 11:33:51 +0000
+Message-ID: <205660.merged.1670844831@nixpkgs.nixlore.dev>
+In-Reply-To: <205660@nixpkgs.nixlore.dev>
+References: <205660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205766#issuecomment-1346320650
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205660
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NOTE: I've used a commit which activated it when testing it with nixpkgs-review (36edf366bb1b8c11c4d14de5d9b7da05c8ccb8fa), then reverted to deactivated as it should be.
+Merged into master as ae11c6f4e50eb9a0db294877c8433ef1c810028b.
