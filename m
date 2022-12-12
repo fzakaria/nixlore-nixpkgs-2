@@ -1,40 +1,116 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.bonsai: init at 5.1.1
-Date: Mon, 12 Dec 2022 00:33:27 +0000
-Message-ID: <205696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.bonsai: init at 5.1.1
+Date: Mon, 12 Dec 2022 00:33:28 +0000
+Message-ID: <205696.patch.173339e2a886@nixpkgs.nixlore.dev>
+In-Reply-To: <205696@nixpkgs.nixlore.dev>
+References: <205696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205696/commits/173339e2a8867eebbfa09e8243594c34e323cec2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add a Python 3 module for accessing LDAP directory servers
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205696
-base-commit: 9c50c19bc21603feb07043a0d58b2a748467b7fe
+ .../python-modules/bonsai/default.nix         | 77 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bonsai/default.nix
+
+diff --git a/pkgs/development/python-modules/bonsai/default.nix b/pkgs/development/python-modules/bonsai/default.nix
+new file mode 100644
+index 000000000000..b50293d0b848
+--- /dev/null
++++ b/pkgs/development/python-modules/bonsai/default.nix
+@@ -0,0 +1,77 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, setuptools
++, cyrus_sasl
++, openldap
++, typing-extensions
++, gevent
++, tornado
++, trio
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "bonsai";
++  version = "1.5.1";
++
++  disabled = pythonOlder "3.7";
++
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "noirello";
++    repo = "bonsai";
++    rev = "v${version}";
++    hash = "sha256-UR/Ds5famD8kuDa6IIIyEv45eJuAcoygXef8XE+5Cxk=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  buildInputs = [
++    cyrus_sasl
++    openldap
++  ];
++
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
++    typing-extensions
++  ];
++
++  passthru.optional-dependencies = {
++    gevent = [ gevent ];
++    tornado = [ tornado ];
++    trio = [ trio ];
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # requires running LDAP server
++    "tests/test_asyncio.py"
++    "tests/test_ldapclient.py"
++    "tests/test_ldapconnection.py"
++    "tests/test_ldapentry.py"
++    "tests/test_ldapreference.py"
++    "tests/test_pool.py"
++  ];
++
++  disabledTests = [
++    # requires running LDAP server
++    "test_set_async_connect"
++  ];
++
++  pythonImportsCheck = [ "bonsai" ];
++
++  meta = {
++    changelog = "https://github.com/noirello/bonsai/blob/${src.rev}/CHANGELOG.rst";
++    description = "Python 3 module for accessing LDAP directory servers";
++    homepage = "https://github.com/noirello/bonsai";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 256f68b8a426..ede0d6f007ea 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1341,6 +1341,8 @@ self: super: with self; {
+ 
+   bond-async = callPackage ../development/python-modules/bond-async { };
+ 
++  bonsai = callPackage ../development/python-modules/bonsai { };
++
+   booleanoperations = callPackage ../development/python-modules/booleanoperations { };
+ 
+   boolean-py = callPackage ../development/python-modules/boolean-py { };
