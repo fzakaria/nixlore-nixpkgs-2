@@ -1,75 +1,74 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cask-server: init at 0.5.6
-Date: Mon, 12 Dec 2022 16:18:12 +0000
-Message-ID: <205800.patch.7201151ad305@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] libsForQt5.mauikit-calendar: init at 1.0.0
+Date: Mon, 12 Dec 2022 16:18:13 +0000
+Message-ID: <205800.patch.a47d19cae913@nixpkgs.nixlore.dev>
 In-Reply-To: <205800@nixpkgs.nixlore.dev>
 References: <205800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205800/commits/7201151ad305c35048bb2eee149a12e8bcf32f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205800/commits/a47d19cae9131433eb0f04b59bf8bd0214ea0812
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/misc/cask-server/default.nix | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/misc/cask-server/default.nix
+ pkgs/applications/maui/default.nix          |  1 +
+ pkgs/applications/maui/mauikit-calendar.nix | 36 +++++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/maui/mauikit-calendar.nix
 
-diff --git a/pkgs/applications/misc/cask-server/default.nix b/pkgs/applications/misc/cask-server/default.nix
+diff --git a/pkgs/applications/maui/default.nix b/pkgs/applications/maui/default.nix
+index edb6837deaa3..f8fbbc80dbf2 100644
+--- a/pkgs/applications/maui/default.nix
++++ b/pkgs/applications/maui/default.nix
+@@ -64,6 +64,7 @@ let
+       # libraries
+       mauikit = callPackage ./mauikit.nix { };
+       mauikit-accounts = callPackage ./mauikit-accounts.nix { };
++      mauikit-calendar = callPackage ./mauikit-calendar.nix { };
+       mauikit-filebrowsing = callPackage ./mauikit-filebrowsing.nix { };
+       mauikit-imagetools = callPackage ./mauikit-imagetools.nix { };
+       mauikit-texteditor = callPackage ./mauikit-texteditor.nix { };
+diff --git a/pkgs/applications/maui/mauikit-calendar.nix b/pkgs/applications/maui/mauikit-calendar.nix
 new file mode 100644
-index 000000000000..8a237a14bded
+index 000000000000..508319f1616d
 --- /dev/null
-+++ b/pkgs/applications/misc/cask-server/default.nix
++++ b/pkgs/applications/maui/mauikit-calendar.nix
 @@ -0,0 +1,36 @@
 +{ lib
-+, pkgs
 +, mkDerivation
-+, fetchFromGitHub
 +, cmake
 +, extra-cmake-modules
++, mauikit
++, qtquickcontrols2
++, akonadi
++, akonadi-contacts
++, calendarsupport
++, eventviews
 +}:
 +
-+mkDerivation rec {
-+  pname = "cask-server";
-+  version = "0.5.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "Nitrux";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-/dDrJcyp6+r6G3E0KPOEH0hEY9C5XIg1z2gRZV3GZcg=";
-+  };
++mkDerivation {
++  pname = "mauikit-calendar";
 +
 +  nativeBuildInputs = [
 +    cmake
 +    extra-cmake-modules
 +  ];
 +
++  buildInputs = [
++    akonadi
++    akonadi-contacts
++    calendarsupport
++    eventviews
++    mauikit
++    qtquickcontrols2
++  ];
++
 +  meta = with lib; {
-+    description = "Public server and API to interface with Cask features";
-+    homepage = "https://github.com/Nitrux/cask-server";
-+    license = with licenses; [
-+      bsd2
-+      lgpl21Plus
-+      cc0
-+    ];
++    homepage = "https://invent.kde.org/maui/mauikit-calendar";
++    description = "Calendar support components for Maui applications";
++    license = licenses.lgpl21Plus;
 +    maintainers = with maintainers; [ onny ];
 +  };
-+
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index af5d1f1f7ad8..f45b163c89a3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6000,6 +6000,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-   };
- 
-+  cask-server = libsForQt5.callPackage ../applications/misc/cask-server { };
-+
-   code-browser-qt = libsForQt5.callPackage ../applications/editors/code-browser { withQt = true; };
-   code-browser-gtk2 = callPackage ../applications/editors/code-browser { withGtk2 = true; };
-   code-browser-gtk = callPackage ../applications/editors/code-browser { withGtk3 = true; };
