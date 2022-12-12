@@ -1,25 +1,28 @@
-From: "dio-rz" <dio-rz@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vimPlugins.magma-nvim
-Date: Mon, 12 Dec 2022 16:09:54 +0000
-Message-ID: <205797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-bridge: fix roon bridge service breakage
+Date: Mon, 12 Dec 2022 16:13:07 +0000
+Message-ID: <205677.rc1046035130@nixpkgs.nixlore.dev>
+In-Reply-To: <205677.patch.9ccb6a3ac678@nixpkgs.nixlore.dev>
+References: <205677@nixpkgs.nixlore.dev> <205677.patch.9ccb6a3ac678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205797
-X-GitHub-Login: dio-rz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205677#discussion_r1046035130
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/servers/roon-bridge/default.nix b/pkgs/servers/roon-bridge/default.nix
+> @@ -56,10 +57,6 @@ stdenv.mkDerivation {
+>        mkdir -p $out
+>        mv * $out
+>  
+> -      rm $out/check.sh
+> -      rm $out/start.sh
+> -      rm $out/VERSION
 
-Interact with Jupyter from NeoVim.
+These get removed for a reason, the issue though is the NixOS module references `start.sh` when it should just call the `RoonBridge` binary directly.
 
-**Metadata**
+IOW, you need to fix this: https://github.com/NixOS/nixpkgs/blob/45b92369d6fafcf9e462789e98fbc735f23b5f64/nixos/modules/services/audio/roon-bridge.nix#L45
 
-* homepage URL: https://github.com/dccsillag/magma-nvim
-* source URL: https://github.com/dccsillag/magma-nvim
-* license: GPL v3
-* platforms: Unix, Linux, Darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/205797
+You can see how the `roon-server` module does the right thing here: https://github.com/NixOS/nixpkgs/blob/45b92369d6fafcf9e462789e98fbc735f23b5f64/nixos/modules/services/audio/roon-server.nix#L45
