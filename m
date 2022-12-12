@@ -1,27 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Mon, 12 Dec 2022 19:02:06 +0000
-Message-ID: <205190.rc1046257761@nixpkgs.nixlore.dev>
-In-Reply-To: <205190.rc1044327276@nixpkgs.nixlore.dev>
-References: <205190@nixpkgs.nixlore.dev> <205190.rc1044327276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildNpmPackage: patch npm to always use bundled node-gyp
+Date: Mon, 12 Dec 2022 19:05:11 +0000
+Message-ID: <205232.rc1046263154@nixpkgs.nixlore.dev>
+In-Reply-To: <205232.rc1044034600@nixpkgs.nixlore.dev>
+References: <205232@nixpkgs.nixlore.dev> <205232.rc1044034600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1046257761
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205232#discussion_r1046263154
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path-design.md b/lib/path-design.md
-> @@ -0,0 +1,177 @@
+> diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+> @@ -37,12 +37,45 @@ let
 > [...]
 > +
-> +Decision: Paths are represented as strings
+> +      patchPhase = ''
+> +        runHook prePatch
 > +
+> +        sed -i "s|const pathArr = \[\]|const pathArr = \[nodeGypPath\]; pathArr.push(PATH)|" ${setPath}
+> +        sed -i "/pathArr.push(nodeGypPath, PATH)/d" ${setPath}
 > +
-> +Arguments
-> +
-> +- :heavy_plus_sign: It's simpler for the end user, as one doesn't need to make sure the path is in a string representation before it can be used
-> +  - :heavy_plus_sign: Also `concatStringsSep "/"` might be used to turn a relative list path value into a string, which then breaks for `[]`
+> +        sed -i "s|node-gyp rebuild|$out/${npmNodeModules}/node-gyp/bin/node-gyp.js rebuild|" ${npmNodeModules}/@npmcli/node-gyp/lib/index.js
 
-I'll remove the "Instead, the library should be safe to use by design." since it's not part of the argument
+This one has only seen one change that would affect a patch with 3 line context, and it was to add a comma: https://github.com/npm/cli/blame/latest/node_modules/%40npmcli/node-gyp/lib/index.js
+
+This one has also only had one recent change that would directly affect a patch (that I see) but they've been refactoring it and such between npm releases, so it is more likely to need minor changes to a patch with 3 lines context: https://github.com/npm/cli/blame/latest/node_modules/%40npmcli/run-script/lib/set-path.js
