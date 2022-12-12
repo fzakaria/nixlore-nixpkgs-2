@@ -1,17 +1,20 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc/lib-functions: remove warnings, add `versions`, `cli`
-Date: Mon, 12 Dec 2022 12:19:58 +0000
-Message-ID: <205643.c1346387194@nixpkgs.nixlore.dev>
-In-Reply-To: <205643@nixpkgs.nixlore.dev>
-References: <205643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] openasar: unstable-2022-12-01 -> unstable-2022-12-11
+Date: Mon, 12 Dec 2022 12:24:18 +0000
+Message-ID: <205771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205643#issuecomment-1346387194
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205771
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps it may be helpful (for the TOC) to start the section names with `lib.${name}`, or just `${name}`:
+Bot-based backport to `release-22.11`, triggered by a label in #205766.
 
-Done, but nixdoc escapes `<` to `&gt;` so can't wrap it in `<literal>`.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205771
+base-commit: db0e4828f272f83ea4437a6838e1281d0c870501
