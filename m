@@ -1,49 +1,41 @@
-From: "Erin van der Veen" <erin@erinvanderveen.nl>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] gegl: add patch to pass test gegl_tile
-Date: Mon, 12 Dec 2022 08:55:50 +0000
-Message-ID: <205737.patch.d4b2e063c652@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_100/100]_evince:_44.0_=E2=86=92_44.1?=
+Date: Mon, 12 Dec 2022 08:55:51 +0000
+Message-ID: <205737.patch.de66a960d683@nixpkgs.nixlore.dev>
 In-Reply-To: <205737@nixpkgs.nixlore.dev>
 References: <205737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737/commits/d4b2e063c65213f0f6646c719fe97fef0c2dec67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737/commits/de66a960d683a74ebed169bf1595a4cdc15cfdd6
 X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gegl/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+https://gitlab.gnome.org/GNOME/evince/-/compare/44.0...44.1
 
-diff --git a/pkgs/development/libraries/gegl/default.nix b/pkgs/development/libraries/gegl/default.nix
-index ecf9090864dd..619226fb2ccf 100644
---- a/pkgs/development/libraries/gegl/default.nix
-+++ b/pkgs/development/libraries/gegl/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch
- , pkg-config
- , vala
- , gobject-introspection
-@@ -47,6 +48,18 @@ stdenv.mkDerivation rec {
-     sha256 = "q6g6DLqmxW7cKeoi8ugXKVClO5bapRWSCD1ZIivd4C0=";
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+---
+ pkgs/desktops/gnome/core/evince/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/evince/default.nix b/pkgs/desktops/gnome/core/evince/default.nix
+index cc9e2ac3965a..95b1c358b719 100644
+--- a/pkgs/desktops/gnome/core/evince/default.nix
++++ b/pkgs/desktops/gnome/core/evince/default.nix
+@@ -43,13 +43,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "evince";
+-  version = "44.0";
++  version = "44.1";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/evince/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "M57p4AXdeCOhP+IcccLsbSxMt0VIAm5HQe7nsnA+Cdo=";
++    sha256 = "Fa/TuxX/s4/sqzTCM1CVCtJwqwOoW5TjM9ndfuanQxQ=";
    };
  
-+  patches = [
-+    # Fix memory management issues revealed by GLib 2.76 update.
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gegl/-/commit/f2f2cea219f2265e152e3308004dc98d2fd48f33.patch";
-+      hash = "sha256-5GR8zHvuiH9eapPDnIEGr/ksYw6feKqMaJlmj83R4XY=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gegl/-/commit/79e28a7d3a843114588f4b5a095ff7a797c0e2e1.patch";
-+      hash = "sha256-+2iT+THlLcOgFvGl76IUWGhww+H8rzDWmXn0Kq6YCUk=";
-+    })
-+  ];
-+
    nativeBuildInputs = [
-     pkg-config
-     gettext
