@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/podman, podman: switch to `netavark` network stack
-Date: Mon, 12 Dec 2022 17:53:47 +0000
-Message-ID: <199965.rc1046180984@nixpkgs.nixlore.dev>
-In-Reply-To: <199965.patch.6859de6992d3@nixpkgs.nixlore.dev>
-References: <199965@nixpkgs.nixlore.dev> <199965.patch.6859de6992d3@nixpkgs.nixlore.dev>
+Date: Mon, 12 Dec 2022 20:30:37 +0000
+Message-ID: <199965.rc1046360743@nixpkgs.nixlore.dev>
+In-Reply-To: <199965.rc1046180984@nixpkgs.nixlore.dev>
+References: <199965@nixpkgs.nixlore.dev> <199965.rc1046180984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965#discussion_r1046180984
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965#discussion_r1046360743
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,9 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `podman` now uses the `netavark` network stack. Users will need to run `podman system reset --force` once after upgrading their systems, this command will delete all of your containers and images.
 
-```suggestion
-- `podman` now uses the `netavark` network stack. Users will need to delete all of their local containers, volumes, images, etc, by running `podman system reset --force` once before upgrading their systems.
-```
-
- - `reset` deletes more.
- - The manpage suggests running it before the upgrade. Is the `netavark` migration different?
+Updated.
