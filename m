@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autosuspend: 4.2.0 -> 4.3.0
-Date: Mon, 12 Dec 2022 13:23:41 +0000
-Message-ID: <205321.merged.1670851421@nixpkgs.nixlore.dev>
-In-Reply-To: <205321@nixpkgs.nixlore.dev>
-References: <205321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kde-gear: 22.08.3 -> 22.12.0
+Date: Mon, 12 Dec 2022 13:31:09 +0000
+Message-ID: <205149.rc1045830692@nixpkgs.nixlore.dev>
+In-Reply-To: <205149.rc1043535723@nixpkgs.nixlore.dev>
+References: <205149@nixpkgs.nixlore.dev> <205149.rc1043535723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205321
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205149#discussion_r1045830692
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 101c685296f97d6c19df6be36ab5b9cc4bee0cd9.
+> diff --git a/pkgs/applications/kde/srcs.nix b/pkgs/applications/kde/srcs.nix
+> @@ -4,1867 +4,1875 @@
+> [...]
+> -      sha256 = "1q668vd237wf7nd5sjygnkbygbj6qwbc9j0l3pgpbd51r220jh04";
+> -      name = "cervisia-22.08.3.tar.xz";
+> +      url = "${mirror}/stable/release-service/22.12.0/src/cervisia-22.12.0.tar.xz";
+> +      sha256 = "16ravvkkj2n4ca0mv44h9bmywls6qmd12y09rbqi612p5baxcm4g";
+> +      name = "cervisia-22.12.0.tar.xz";
+> +    };
+> +  };
+> +  colord-kde = {
+
+Moved `colord-kde` now
