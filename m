@@ -1,22 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildNpmPackage: patch npm to always use bundled node-gyp
+Subject: Re: [PATCH 0/1] tox-node: 0.1.1 -> 0.2.0
 Date: Mon, 12 Dec 2022 18:34:02 +0000
-Message-ID: <205232.rc1046231184@nixpkgs.nixlore.dev>
-In-Reply-To: <205232.rc1046227617@nixpkgs.nixlore.dev>
-References: <205232@nixpkgs.nixlore.dev> <205232.rc1046227617@nixpkgs.nixlore.dev>
+Message-ID: <205417.rc1046231176@nixpkgs.nixlore.dev>
+In-Reply-To: <205417.rc1045841099@nixpkgs.nixlore.dev>
+References: <205417@nixpkgs.nixlore.dev> <205417.rc1045841099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205232#discussion_r1046231184
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205417#discussion_r1046231176
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-> @@ -72,6 +72,7 @@ npmConfigHook() {
->      npm config set cache "$cachePath"
->      npm config set offline true
->      npm config set progress false
-> +    npm config set node_gyp "$(dirname node)/../lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js"
+> diff --git a/pkgs/tools/networking/tox-node/default.nix b/pkgs/tools/networking/tox-node/default.nix
+> @@ -1,42 +1,30 @@
+> [...]
+> +  passthru.updateScript = nix-update-script {
+> +    attrPath = pname;
+> +  };
+>  
+>    meta = with lib; {
+>      description = "A server application to run tox node written in pure Rust";
+> -    homepage = "https://github.com/tox-rs/tox-node";
+> +    homepage = "https://github.com/tox-rs/tox/tox-node";
 
-Ah I found https://github.com/nodejs/node-gyp/blob/38f01fa57d10fdb3db7697121d957bc2e0e96508/docs/Force-npm-to-use-global-node-gyp.md but it says that it only works with npm v6 and older and links to an alternative document for 7+
+Opps, thanks. I actually meant https://github.com/tox-rs/tox/tree/master/tox_node - we have a separate readme for tox_node. But not sure, maybe just tox is better.
