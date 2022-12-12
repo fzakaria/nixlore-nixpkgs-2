@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appthreat-depscan: 3.2.7 -> 3.3.0
-Date: Mon, 12 Dec 2022 11:46:34 +0000
-Message-ID: <205767.patch.f4793e27c553@nixpkgs.nixlore.dev>
-In-Reply-To: <205767@nixpkgs.nixlore.dev>
-References: <205767@nixpkgs.nixlore.dev>
+Subject: Re: wire-desktop blocks UI with login screen
+Date: Mon, 12 Dec 2022 11:52:27 +0000
+Message-ID: <205707.c1346341990@nixpkgs.nixlore.dev>
+In-Reply-To: <205707@nixpkgs.nixlore.dev>
+References: <205707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205767/commits/f4793e27c55360b4eec6bffd915af53bdbd78524
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205707#issuecomment-1346341990
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/appthreat-depscan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@flokli has experienced this same problem. This [outstanding version bump](https://github.com/NixOS/nixpkgs/pull/200189) didn't seem to resolve the problem either.
 
-diff --git a/pkgs/development/tools/appthreat-depscan/default.nix b/pkgs/development/tools/appthreat-depscan/default.nix
-index 9d77e21c5883..b2ae6cc69f97 100644
---- a/pkgs/development/tools/appthreat-depscan/default.nix
-+++ b/pkgs/development/tools/appthreat-depscan/default.nix
-@@ -5,13 +5,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "appthreat-depscan";
--  version = "3.2.7";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "AppThreat";
-     repo = "dep-scan";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nHKEELQzcMKvxAC+u4lPBglsMwyzRpiQF3O+felHTbk=";
-+    hash = "sha256-PHyg52I8I9TeSoWKLx2aqMF7Csym4Hnq83fO3hcVEOc=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+The macOS version has kept working over all the bumps. Maybe the wire-desktop deb has accrued a new dependency that we're not providing?
