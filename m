@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] nixos/botamusique: allow syscalls in the @resources group
-Date: Mon, 12 Dec 2022 15:08:31 +0000
-Message-ID: <205788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/botamusique: allow syscalls in the @resources group
+Date: Mon, 12 Dec 2022 15:08:32 +0000
+Message-ID: <205788.patch.3f85bbafcb38@nixpkgs.nixlore.dev>
+In-Reply-To: <205788@nixpkgs.nixlore.dev>
+References: <205788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205788/commits/3f85bbafcb38465a38ee5641c123173191ae9201
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #205785.
+Calls to ffmpeg from botamusique require the `set_mempolicy` syscall.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+Fixes: #205702
+(cherry picked from commit d6f4f4584ae5f04c4f5caf7574106025b34ab883)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205788
-base-commit: 06278c77b5d162e62df170fec307e83f1812d94b
+ nixos/modules/services/audio/botamusique.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/audio/botamusique.nix b/nixos/modules/services/audio/botamusique.nix
+index 4cd900f945c8..5d3f7db12bc9 100644
+--- a/nixos/modules/services/audio/botamusique.nix
++++ b/nixos/modules/services/audio/botamusique.nix
+@@ -103,9 +103,8 @@ in
+         StateDirectory = "botamusique";
+         SystemCallArchitectures = "native";
+         SystemCallFilter = [
+-          "@system-service"
++          "@system-service @resources"
+           "~@privileged"
+-          "~@resources"
+         ];
+         UMask = "0077";
+         WorkingDirectory = "/var/lib/botamusique";
