@@ -1,17 +1,15 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.11] nghttp2: 1.49.0 -> 1.51.0
-Date: Mon, 12 Dec 2022 22:58:22 +0000
-Message-ID: <205776.c1347457589@nixpkgs.nixlore.dev>
-In-Reply-To: <205776@nixpkgs.nixlore.dev>
-References: <205776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove e-user from maintainers
+Date: Mon, 12 Dec 2022 23:00:24 +0000
+Message-ID: <205772.merged.1670886024@nixpkgs.nixlore.dev>
+In-Reply-To: <205772@nixpkgs.nixlore.dev>
+References: <205772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205776#issuecomment-1347457589
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205772
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah sure, I'm not certain what the procedure is for backports.
-
-my reasoning was, that it breaks at least www.nginx.com and I suspect it would break some other random sites we dont know about.
+Merged into master as 3778ce32c88c10f31e2392a242da3248b728be82.
