@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlassian-jira: 9.2.0 -> 9.4.0
-Date: Mon, 12 Dec 2022 04:30:21 +0000
-Message-ID: <204047.merged.1670819421@nixpkgs.nixlore.dev>
-In-Reply-To: <204047@nixpkgs.nixlore.dev>
-References: <204047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-code-generator: init at 0.25.4
+Date: Mon, 12 Dec 2022 09:29:43 +0000
+Message-ID: <203926.c1346158857@nixpkgs.nixlore.dev>
+In-Reply-To: <203926@nixpkgs.nixlore.dev>
+References: <203926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204047
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203926#issuecomment-1346158857
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23ba7ed3c686eff60d7cc1d249bd1c395b2234a2.
+Result of `nixpkgs-review pr 203926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kubernetes-code-generator
