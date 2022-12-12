@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nyan: init at 0.2.0
-Date: Mon, 12 Dec 2022 15:48:06 +0000
-Message-ID: <202714.rc1046001700@nixpkgs.nixlore.dev>
-In-Reply-To: <202714.rc1045350612@nixpkgs.nixlore.dev>
-References: <202714@nixpkgs.nixlore.dev> <202714.rc1045350612@nixpkgs.nixlore.dev>
+Subject: Re: 'gnome-online-accounts': Signing in with Google account doesn't work
+Date: Mon, 12 Dec 2022 17:05:54 +0000
+Message-ID: <202862.c1346890769@nixpkgs.nixlore.dev>
+In-Reply-To: <202862@nixpkgs.nixlore.dev>
+References: <202862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202714#discussion_r1046001700
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202862#issuecomment-1346890769
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nyan/default.nix b/pkgs/development/libraries/nyan/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +stdenv.mkDerivation {
-> +  pname = "nyan";
-> +  version = "0.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "SFTtech";
-> +    repo = "nyan";
-> +    rev = "7b5517f8c3c17b1fb2483f6dec882ccb84b70bbb";
-
-This is unusual. Can you show the error log?
+Nope.
