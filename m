@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3*: revert asyncio changes done in 3.10.9 and 3.11.1
-Date: Mon, 12 Dec 2022 10:57:44 +0000
-Message-ID: <205763.c1346270733@nixpkgs.nixlore.dev>
-In-Reply-To: <205763@nixpkgs.nixlore.dev>
-References: <205763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.griffe: 0.24.1 -> 0.25.0
+Date: Mon, 12 Dec 2022 10:58:45 +0000
+Message-ID: <205755.merged.1670842725@nixpkgs.nixlore.dev>
+In-Reply-To: <205755@nixpkgs.nixlore.dev>
+References: <205755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205763#issuecomment-1346270733
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205755
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python3Packages.websockets` confirmed to build again.  Other builds in progress.  (x86_64-linux)
+Merged into master as 524950d70ece7481b3cab83983ac66ced757bb1f.
