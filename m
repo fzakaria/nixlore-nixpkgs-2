@@ -1,39 +1,38 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add teal-language-server + update lua modules
-Date: Mon, 12 Dec 2022 23:31:35 +0000
-Message-ID: <205856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luaPackages.teal-language-server: init at
+Date: Mon, 12 Dec 2022 23:31:36 +0000
+Message-ID: <205856.patch.ccd6eaf65577@nixpkgs.nixlore.dev>
+In-Reply-To: <205856@nixpkgs.nixlore.dev>
+References: <205856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205856/commits/ccd6eaf655778e1b404440f873b5b886d868784e
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205856
-base-commit: fc47321c9f49a836b2b760dea362e56d5c612a55
+ maintainers/scripts/luarocks-packages.csv | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 49bc50ae6131..d6d2a9da0687 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -11,6 +11,7 @@ compat53,,,,0.7-1,,vcunat
+ cosmo,,,,,,marsam
+ coxpcall,,,,1.17.0-1,,
+ cqueues,,,,,,vcunat
++cyan,,,,,,
+ cyrussasl,https://github.com/JorjBauer/lua-cyrussasl.git,,,,,
+ digestif,https://github.com/astoff/digestif.git,,,0.2-1,5.3,
+ dkjson,,,,,,
+@@ -99,6 +100,7 @@ sqlite,,,,,,
+ std._debug,https://github.com/lua-stdlib/_debug.git,,,,,
+ std.normalize,https://github.com/lua-stdlib/normalize.git,,,,,
+ stdlib,,,,41.2.2,,vyp
++teal-language-server,,,http://luarocks.org/dev,,,
+ tl,,,,,,mephistophiles
+ vstruct,https://github.com/ToxicFrog/vstruct.git,,,,,
+ vusted,,,,,,figsoda
