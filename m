@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] banking: 0.5.1 -> 0.6.0
-Date: Mon, 12 Dec 2022 08:17:56 +0000
-Message-ID: <205719.c1346066575@nixpkgs.nixlore.dev>
-In-Reply-To: <205719@nixpkgs.nixlore.dev>
-References: <205719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.aranet4: init at 2.1.2
+Date: Mon, 12 Dec 2022 08:18:20 +0000
+Message-ID: <205621.merged.1670833100@nixpkgs.nixlore.dev>
+In-Reply-To: <205621@nixpkgs.nixlore.dev>
+References: <205621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205719#issuecomment-1346066575
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205621
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like in https://gitlab.com/tabos/banking/-/merge_requests/116/diffs sqlitewrapper was brought in-tree, can we just propagate `onetimepad` instead of `pysqlitecipher`?
+Merged into master as 3b7307700ea6afb56df37f4b98586ffbaff7529e.
