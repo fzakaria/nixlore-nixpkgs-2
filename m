@@ -1,37 +1,21 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxHeaders: 6.0 -> 6.1
-Date: Mon, 12 Dec 2022 23:12:54 +0000
-Message-ID: <205851.patch.29c4626da890@nixpkgs.nixlore.dev>
-In-Reply-To: <205851@nixpkgs.nixlore.dev>
-References: <205851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] tests.stdenv.hooks: add more tests
+Date: Mon, 12 Dec 2022 23:13:37 +0000
+Message-ID: <205623.rc1046482974@nixpkgs.nixlore.dev>
+In-Reply-To: <205623.rc1045643929@nixpkgs.nixlore.dev>
+References: <205623@nixpkgs.nixlore.dev> <205623.rc1045643929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205851/commits/29c4626da89036f157ea7784fdcc38b5f79929d8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623#discussion_r1046482974
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel-headers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/test/stdenv/hooks.nix b/pkgs/test/stdenv/hooks.nix
+> @@ -0,0 +1,130 @@
+> +{ stdenv, pkgs }:
+> +
+> +# ordering should match defaultNativeBuildInputs
 
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index d8bfb59bf12a..34fbde9d676a 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -114,12 +114,12 @@ let
- in {
-   inherit makeLinuxHeaders;
- 
--  linuxHeaders = let version = "6.0"; in
-+  linuxHeaders = let version = "6.1"; in
-     makeLinuxHeaders {
-       inherit version;
-       src = fetchurl {
-         url = "mirror://kernel/linux/kernel/v${lib.versions.major version}.x/linux-${version}.tar.xz";
--        sha256 = "sha256-XCRDpVON5SaI77VcJ6sFOcH161jAz9FqK5+7CP2BeI4=";
-+        sha256 = "sha256-LKHxcFGkMPb+0RluSVJxdQcXGs/ZfZZXchJQJwOyXes=";
-       };
-       patches = [
-          ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
+i sorted defaultNativeBuildInputs alphabetically instead
