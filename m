@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-js: 2.5.292 -> 2.5.294
-Date: Mon, 12 Dec 2022 14:18:58 +0000
-Message-ID: <205754.c1346589843@nixpkgs.nixlore.dev>
-In-Reply-To: <205754@nixpkgs.nixlore.dev>
-References: <205754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] wiki-js: 2.5.292 -> 2.5.294
+Date: Mon, 12 Dec 2022 14:19:05 +0000
+Message-ID: <205782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205754#issuecomment-1346589843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205782
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #205781 for `release-22.05`.
+Bot-based backport to `release-22.11`, triggered by a label in #205754.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205782
+base-commit: b461c7395192f61ab520c666ea97bc972a827369
