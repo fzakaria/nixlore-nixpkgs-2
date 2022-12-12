@@ -1,22 +1,19 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser: Process xxx (QtWebEngineProc) of user xxx dumped core.
-Date: Mon, 12 Dec 2022 15:29:16 +0000
-Message-ID: <204541.c1346704316@nixpkgs.nixlore.dev>
-In-Reply-To: <204541@nixpkgs.nixlore.dev>
-References: <204541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersion.nix_2_3: Remove
+Date: Mon, 12 Dec 2022 17:21:04 +0000
+Message-ID: <204371.c1346915746@nixpkgs.nixlore.dev>
+In-Reply-To: <204371@nixpkgs.nixlore.dev>
+References: <204371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204541#issuecomment-1346704316
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204371#issuecomment-1346915746
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to reproduce it with KDE Falkon. It seems to happen quicker when recording audio, but it also happens when playing audio (though with a few seconds of delay):
+I know at least half a dozen people who have nix pinned to 2.3.
 
- 1. Open Falkon
- 2. Start recording audio (like on https://mozilla.github.io/webrtc-landing/gum_test.html)
- 3. Stop recording
- 4. See error message in console and journal
+Nix 2.3 was the last “stable” release (the release window between 2.3 and 2.4 was over 2 years), before promises like “the new CLI is gonna be stabilized any week now” were traded in for “flakes is gonna be stabilized any bi-monthly release now”.
 
-So it seems to be a QtWebEngine problem in general.
+What we effectively got since 2.3 was constant beta-quality changes to experimental features, which is the reason so many people stayed on 2.3 from what I know.
