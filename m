@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metamorphose2: remove misspelled buildInput attribute
-Date: Mon, 12 Dec 2022 06:04:17 +0000
-Message-ID: <205483.merged.1670825057@nixpkgs.nixlore.dev>
-In-Reply-To: <205483@nixpkgs.nixlore.dev>
-References: <205483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slweb: init at 0.5
+Date: Mon, 12 Dec 2022 06:18:07 +0000
+Message-ID: <205314.c1345953150@nixpkgs.nixlore.dev>
+In-Reply-To: <205314@nixpkgs.nixlore.dev>
+References: <205314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205483
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205314#issuecomment-1345953150
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6a63fc6ecbf873bf242b002ceb05ff52a9e1a68.
+Result of `nixpkgs-review pr 205314` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- slweb
