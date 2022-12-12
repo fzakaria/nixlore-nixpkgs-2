@@ -1,17 +1,16 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "Jacalz" <Jacalz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freeplane: 1.9.14 > 1.10.2
-Date: Thu, 24 Nov 2022 13:46:41 +0000
-Message-ID: <177199.c1326476779@nixpkgs.nixlore.dev>
-In-Reply-To: <177199@nixpkgs.nixlore.dev>
-References: <177199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rymdport: init at 3.0.2
+Date: Mon, 12 Dec 2022 19:37:33 +0000
+Message-ID: <177241.c1347184187@nixpkgs.nixlore.dev>
+In-Reply-To: <177241@nixpkgs.nixlore.dev>
+References: <177241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177199#issuecomment-1326476779
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177241#issuecomment-1347184187
+X-GitHub-Login: Jacalz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i've https://github.com/NixOS/nixpkgs/pull/202372
-
-if you can get https://github.com/yuuyins/nixpkgs/tree/freeplane and try building it, getting the needed hashs and see if the builds succeeds... for some reason ofborg won't try building it when i changed the PR to open and gave it a command to build
+Wow. I stumbled onto this by accident. Thanks a lot for adding Rymdport to the packages.
+Feel free to reach out if there are any questions or any problems that may arise :)
