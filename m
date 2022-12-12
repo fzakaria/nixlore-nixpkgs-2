@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: reinit at 6.1.0-beta.1
-Date: Mon, 12 Dec 2022 07:41:45 +0000
-Message-ID: <199592.c1346024573@nixpkgs.nixlore.dev>
-In-Reply-To: <199592@nixpkgs.nixlore.dev>
-References: <199592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/podman, podman: switch to `netavark` network stack
+Date: Mon, 12 Dec 2022 12:24:53 +0000
+Message-ID: <199965.c1346401603@nixpkgs.nixlore.dev>
+In-Reply-To: <199965@nixpkgs.nixlore.dev>
+References: <199965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199592#issuecomment-1346024573
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965#issuecomment-1346401603
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 199965` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1541
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  2 packages built:
+
+- podman
+- podman-unwrapped
+
+Any reason why nixos-test is blacklisted?
