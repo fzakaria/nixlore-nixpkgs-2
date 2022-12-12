@@ -1,27 +1,17 @@
-From: "duament" <duament@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/{firewall, nat}: add a nftables based implementation
-Date: Mon, 12 Dec 2022 13:23:03 +0000
-Message-ID: <203011.rc1045822215@nixpkgs.nixlore.dev>
-In-Reply-To: <203011.rc1045809318@nixpkgs.nixlore.dev>
-References: <203011@nixpkgs.nixlore.dev> <203011.rc1045809318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linx-server: init at unstable-2021-12-24
+Date: Mon, 12 Dec 2022 13:32:03 +0000
+Message-ID: <202978.c1346505972@nixpkgs.nixlore.dev>
+In-Reply-To: <202978@nixpkgs.nixlore.dev>
+References: <202978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203011#discussion_r1045822215
-X-GitHub-Login: duament
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202978#issuecomment-1346505972
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nat-iptables.nix b/nixos/modules/services/networking/nat-iptables.nix
-> @@ -0,0 +1,193 @@
-> [...]
-> +    (mkIf config.networking.nat.enable {
-> +
-> +      networking.firewall = mkIf config.networking.firewall.enable {
-> +        extraCommands = setupNat;
-> +        extraStopCommands = flushNat;
-> +      };
-> +
-> +      systemd.services = mkIf (!config.networking.firewall.enable) { nat = {
+ofborg is failing to build this packages and you posted it three times in the thread. Before posting it again please fix the build.
 
-This file is copied from the old `nat.nix`. I'll format it using `nixpkgs-fmt`.
+Disabling all tests is not great and if you don't know how to fix it we should skip this one.
