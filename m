@@ -1,28 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/avahi: revert closing firewall port by default
-Date: Mon, 12 Dec 2022 00:48:27 +0000
-Message-ID: <205399.c1345719245@nixpkgs.nixlore.dev>
-In-Reply-To: <205399@nixpkgs.nixlore.dev>
-References: <205399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.5.8 -> 12.0.3
+Date: Mon, 12 Dec 2022 01:39:56 +0000
+Message-ID: <205463.c1345749870@nixpkgs.nixlore.dev>
+In-Reply-To: <205463@nixpkgs.nixlore.dev>
+References: <205463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205399#issuecomment-1345719245
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205463#issuecomment-1345749870
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there are two things to consider for avahi running on a non-router system.
+Looks like a key in `about:config` is not updated: for example `network.proxy.socks` is set to `file:///run/user/1000/Tor-29/socks.socket`, then I restart TBB, the key still has the same value, but now the socket file doesn't exist any more and I have to manually enter `file:///run/user/1000/Tor-30/socks.socket`. Then everything works fine.
 
-- Not allowing incoming packets on udp/5353 will prevent other machines on the network from discovering services on that machine
-- Querying via the avahi-daemon or any other mechanism should always work without a firewall rule, since it creates a connection tracking rule and a stateful firewall accepts incoming packets for established/related flows.
+Can anyone confirm this behaviour?
 
-I also think the general rule of only allowing OpenSSH daemon to open the firewall is a bit coarse. There are services (e.g. snapserver) that are simply broken without a firewall, and I'm not sure disabling `openFirewall` on those was beneficial to anyone.
-
-Generally `openFirewall` also only works when used with `networking.firewall.enable`, so people that manage their firewalling using any other framework (e.g. nftables, ferm, shorewall) are out of scope here. 
-
-The two question that remain are:
-- What is the likely user expectation when avahi gets enabled?
-- Can we take a step back from our current approach to `openFirewall`?
-
-I don't actually think avahi is a big security threat.
+This issue on Gentoo might be related: https://gitlab.torproject.org/tpo/applications/tor-browser/-/issues/41519
