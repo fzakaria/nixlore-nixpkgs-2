@@ -1,27 +1,27 @@
 From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jtdx: init at 159
-Date: Mon, 12 Dec 2022 18:18:15 +0000
-Message-ID: <188003.rc1046215951@nixpkgs.nixlore.dev>
+Date: Mon, 12 Dec 2022 18:18:37 +0000
+Message-ID: <188003.rc1046216289@nixpkgs.nixlore.dev>
 In-Reply-To: <188003.patch.300da0e8684b@nixpkgs.nixlore.dev>
 References: <188003@nixpkgs.nixlore.dev> <188003.patch.300da0e8684b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188003#discussion_r1046215951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188003#discussion_r1046216289
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/jtdx/default.nix b/pkgs/applications/radio/jtdx/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/development/libraries/jtdxhamlib/default.nix b/pkgs/development/libraries/jtdxhamlib/default.nix
+> @@ -0,0 +1,81 @@
 > [...]
-> +    owner = "jtdx-project";
-> +    repo = "jtdx";
-> +    rev = "159";
-> +    sha256 = "sha256-5KlFBlzG3hKFFGO37c+VN+FvZKSnTQXvSorB+Grns8w=";
 > +  };
 > +
 > +  nativeBuildInputs = [
-> +    asciidoc asciidoctor autoconf automake cmake docbook_xsl gfortran libtool
+> +    swig
+> +    pkg-config
+> +    libtool
+> +    autoconf
+> +    automake
 
 will this work with autoreconfHook instead of separate autoconf/automake deps?
