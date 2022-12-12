@@ -1,17 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stochas: 1.3.8 -> 1.3.9
-Date: Sun, 11 Dec 2022 19:47:52 +0000
-Message-ID: <204881.r1212746159@nixpkgs.nixlore.dev>
-In-Reply-To: <204881@nixpkgs.nixlore.dev>
-References: <204881@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests: shell_interact does not work
+Date: Mon, 12 Dec 2022 02:06:03 +0000
+Message-ID: <204871.c1345764255@nixpkgs.nixlore.dev>
+In-Reply-To: <204871@nixpkgs.nixlore.dev>
+References: <204871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204881#pullrequestreview-1212746159
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204871#issuecomment-1345764255
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+Thanks for the clarification. It seems I completely overlooked this in the [manual](https://nixos.org/manual/nixos/stable/index.html#sec-nixos-test-interactive-configuration).
