@@ -1,39 +1,78 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsForQt5.strike: init at 2.2.0
-Date: Mon, 12 Dec 2022 16:05:21 +0000
-Message-ID: <205794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsForQt5.strike: init at 2.2.0
+Date: Mon, 12 Dec 2022 16:05:22 +0000
+Message-ID: <205794.patch.6d781e8b7850@nixpkgs.nixlore.dev>
+In-Reply-To: <205794@nixpkgs.nixlore.dev>
+References: <205794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205794/commits/6d781e8b78507a6d60278ed5306899133f2b3dae
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205794
-base-commit: 01c02c84d3f1536c695a2ec3ddb66b8a21be152b
+ pkgs/applications/maui/default.nix |  1 +
+ pkgs/applications/maui/strike.nix  | 40 ++++++++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/maui/strike.nix
+
+diff --git a/pkgs/applications/maui/default.nix b/pkgs/applications/maui/default.nix
+index edb6837deaa3..ac2a66a245ed 100644
+--- a/pkgs/applications/maui/default.nix
++++ b/pkgs/applications/maui/default.nix
+@@ -78,6 +78,7 @@ let
+       nota = callPackage ./nota.nix { };
+       pix = callPackage ./pix.nix { };
+       shelf = callPackage ./shelf.nix { };
++      strike = callPackage ./strike.nix { };
+       vvave = callPackage ./vvave.nix { };
+     };
+ 
+diff --git a/pkgs/applications/maui/strike.nix b/pkgs/applications/maui/strike.nix
+new file mode 100644
+index 000000000000..c1d793562c17
+--- /dev/null
++++ b/pkgs/applications/maui/strike.nix
+@@ -0,0 +1,40 @@
++{ lib
++, mkDerivation
++, cmake
++, extra-cmake-modules
++, kcoreaddons
++, ki18n
++, kirigami2
++, mauikit
++, mauikit-filebrowsing
++, mauikit-texteditor
++, sonnet
++, qmltermwidget
++}:
++
++mkDerivation {
++  pname = "strike";
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++  ];
++
++  buildInputs = [
++    kcoreaddons
++    ki18n
++    kirigami2
++    mauikit
++    mauikit-filebrowsing
++    mauikit-texteditor
++    qmltermwidget
++    sonnet
++  ];
++
++  meta = with lib; {
++    description = "Convergent terminal emulator";
++    homepage = "https://invent.kde.org/maui/station";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ onny ];
++  };
++}
