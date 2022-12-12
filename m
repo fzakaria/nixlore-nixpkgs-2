@@ -1,21 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bump minver.nix to 2.8
-Date: Mon, 12 Dec 2022 01:41:42 +0000
-Message-ID: <203361.rc1045342520@nixpkgs.nixlore.dev>
-In-Reply-To: <203361.rc1038914322@nixpkgs.nixlore.dev>
-References: <203361@nixpkgs.nixlore.dev> <203361.rc1038914322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt514.qt5.qtwebengine: fix build on GCC with a kludge
+Date: Mon, 12 Dec 2022 06:38:45 +0000
+Message-ID: <203299.c1345971223@nixpkgs.nixlore.dev>
+In-Reply-To: <203299@nixpkgs.nixlore.dev>
+References: <203299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203361#discussion_r1045342520
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203299#issuecomment-1345971223
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -472,18 +471,7 @@ rec {
->      ["&quot;" "&apos;" "&lt;" "&gt;" "&amp;"];
->  
->    # Obsolete - use replaceStrings instead.
+~~`libsForQt514.qt5.qtwebengine` seems to build fine now, even without this PR. I can't find the change that fixed it, but unless it's still broken somewhere, I propose we close this.~~
 
-replaceChars warn moved to https://github.com/NixOS/nixpkgs/pull/205701
+Actually, looks like it doesn't in 22.11, and `libsForQt514` have been removed in master.
