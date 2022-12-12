@@ -1,25 +1,22 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdal: 2.4.0 -> 2.4.3
-Date: Mon, 12 Dec 2022 10:50:36 +0000
-Message-ID: <205757.c1346263051@nixpkgs.nixlore.dev>
-In-Reply-To: <205757@nixpkgs.nixlore.dev>
-References: <205757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.yalexs-ble: 1.10.3 -> 1.11.4
+Date: Mon, 12 Dec 2022 10:51:23 +0000
+Message-ID: <205759.c1346263884@nixpkgs.nixlore.dev>
+In-Reply-To: <205759@nixpkgs.nixlore.dev>
+References: <205759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205757#issuecomment-1346263051
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205759#issuecomment-1346263884
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205757` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 205759` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  4 packages built:
 
-- cloudcompare
-
-  3 packages built:
-
-- entwine
-- grass
-- pdal
+- home-assistant-component-tests.august
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.yalexs-ble
+- python39Packages.yalexs-ble
