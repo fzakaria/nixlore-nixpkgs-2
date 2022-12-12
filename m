@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 24.0 -> 24.0.1
-Date: Mon, 12 Dec 2022 13:57:04 +0000
-Message-ID: <205777.c1346556029@nixpkgs.nixlore.dev>
-In-Reply-To: <205777@nixpkgs.nixlore.dev>
-References: <205777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5: remove global with
+Date: Mon, 12 Dec 2022 14:00:42 +0000
+Message-ID: <205762.r1213638585@nixpkgs.nixlore.dev>
+In-Reply-To: <205762@nixpkgs.nixlore.dev>
+References: <205762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205777#issuecomment-1346556029
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205762#pullrequestreview-1213638585
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #205779 for `release-22.11`.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
