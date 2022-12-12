@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "gruve-p" <gruve-p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/botamusique: allow syscalls in the @resources group
-Date: Mon, 12 Dec 2022 15:09:19 +0000
-Message-ID: <205785.c1346671748@nixpkgs.nixlore.dev>
-In-Reply-To: <205785@nixpkgs.nixlore.dev>
-References: <205785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] groestlcoin: 23.0 -> 24.0.1
+Date: Mon, 12 Dec 2022 15:10:19 +0000
+Message-ID: <205786.r1213763058@nixpkgs.nixlore.dev>
+In-Reply-To: <205786@nixpkgs.nixlore.dev>
+References: <205786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205785#issuecomment-1346671748
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205786#pullrequestreview-1213763058
+X-GitHub-Login: gruve-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Approved.
+
+ACK
+
+Reviewed-by: gruve-p <gruve-p@users.noreply.github.com>
