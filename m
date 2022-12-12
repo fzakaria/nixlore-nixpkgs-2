@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delve: set meta.mainProgram
-Date: Mon, 12 Dec 2022 20:35:20 +0000
-Message-ID: <205826.merged.1670877320@nixpkgs.nixlore.dev>
-In-Reply-To: <205826@nixpkgs.nixlore.dev>
-References: <205826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2n-tls: 1.3.29 -> 1.3.30
+Date: Mon, 12 Dec 2022 20:38:35 +0000
+Message-ID: <205593.c1347270369@nixpkgs.nixlore.dev>
+In-Reply-To: <205593@nixpkgs.nixlore.dev>
+References: <205593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205826
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205593#issuecomment-1347270369
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f172b9b96c7186ca73ef546a4040725e1708909a.
+Successfully built all depending `.*aws.*` packages (all direct users?) on aarch64-linux.
