@@ -1,111 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] rapidfuzz-cpp: 1.10.1 -> 1.10.4
-Date: Mon, 12 Dec 2022 17:12:52 +0000
-Message-ID: <205809.patch.0e8bcf3ce619@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python310Packages.aioshelly: 5.1.1 -> 5.2.0
+Date: Mon, 12 Dec 2022 17:12:53 +0000
+Message-ID: <205809.patch.d2c7d8ea0eb0@nixpkgs.nixlore.dev>
 In-Reply-To: <205809@nixpkgs.nixlore.dev>
 References: <205809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205809/commits/0e8bcf3ce619c9cb6c575973b8851204f601ed41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205809/commits/d2c7d8ea0eb0400d6f4afb368341cc5a19769d13
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maxbachmann/rapidfuzz-cpp/blob/v1.10.4/CHANGELOG.md
+Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/5.2.0
 ---
- .../libraries/rapidfuzz-cpp/default.nix       |  8 +--
- .../dont-fetch-project-options.patch          | 58 -------------------
- 2 files changed, 2 insertions(+), 64 deletions(-)
- delete mode 100644 pkgs/development/libraries/rapidfuzz-cpp/dont-fetch-project-options.patch
+ pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-index 9adfa1a9eb83..0b2c90f1200e 100644
---- a/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-+++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-@@ -7,19 +7,15 @@
+diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
+index 0a779bd7478a..c1a611505aea 100644
+--- a/pkgs/development/python-modules/aioshelly/default.nix
++++ b/pkgs/development/python-modules/aioshelly/default.nix
+@@ -9,7 +9,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "rapidfuzz-cpp";
--  version = "1.10.1";
-+  version = "1.10.4";
+ buildPythonPackage rec {
+   pname = "aioshelly";
+-  version = "5.1.1";
++  version = "5.2.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "maxbachmann";
-     repo = "rapidfuzz-cpp";
-     rev = "v${version}";
--    hash = "sha256-c9ESzsDcoUw5XAEZDHdG8jazjI5Oyqic1gaT0qGQsbI=";
-+    hash = "sha256-I7MdeLs+J5a57ypgUJIW0/pSFPzK4nZA4ZrVRdKX7J4=";
+   disabled = pythonOlder "3.9";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-6HUykGN0zx97K4372dU1RPncajJt2n20zp2FhrJG1sM=";
++    hash = "sha256-pa7ijfT/VbXNxwf9RITWxhUVUbimuBEjlU3xnDm3Zzk=";
    };
  
--  patches = [
--    ./dont-fetch-project-options.patch
--  ];
--
-   nativeBuildInputs = [
-     cmake
-   ];
-diff --git a/pkgs/development/libraries/rapidfuzz-cpp/dont-fetch-project-options.patch b/pkgs/development/libraries/rapidfuzz-cpp/dont-fetch-project-options.patch
-deleted file mode 100644
-index ab88c530d400..000000000000
---- a/pkgs/development/libraries/rapidfuzz-cpp/dont-fetch-project-options.patch
-+++ /dev/null
-@@ -1,58 +0,0 @@
--diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
--index 5ba4464..ad72319 100644
----- a/test/CMakeLists.txt
--+++ b/test/CMakeLists.txt
--@@ -12,39 +12,10 @@ else()
--     FetchContent_MakeAvailable(Catch2)
-- endif()
-- 
---# include aminya & jason turner's C++ best practices recommended cmake project utilities
---include(FetchContent)
---FetchContent_Declare(_project_options URL https://github.com/aminya/project_options/archive/refs/tags/v0.20.0.zip)
---FetchContent_MakeAvailable(_project_options)
---include(${_project_options_SOURCE_DIR}/Index.cmake)
---
---project_options(
---        # ENABLE_CACHE
---        # ENABLE_CONAN
---        WARNINGS_AS_ERRORS
---        # ENABLE_CPPCHECK
---        # ENABLE_CLANG_TIDY
---        # ENABLE_INCLUDE_WHAT_YOU_USE
---        # ENABLE_COVERAGE
---        # ENABLE_PCH
---        # PCH_HEADERS <Eigen/Dense> <fmt/core.h> <vector> <utility> <string> <string_view>
---        # ENABLE_DOXYGEN
---        # ENABLE_IPO
---        # ENABLE_USER_LINKER
---        # ENABLE_BUILD_WITH_TIME_TRACE
---        # ENABLE_UNITY
---        # ENABLE_SANITIZER_ADDRESS
---        # ENABLE_SANITIZER_LEAK
---        # ENABLE_SANITIZER_UNDEFINED_BEHAVIOR
---        # ENABLE_SANITIZER_THREAD
---        # ENABLE_SANITIZER_MEMORY
---        # CLANG_WARNINGS "-Weverything"
---)
---
-- function(rapidfuzz_add_test test)
--     add_executable(test_${test} tests-${test}.cpp)
--     target_link_libraries(test_${test} ${PROJECT_NAME})
---    target_link_libraries(test_${test} Catch2::Catch2WithMain project_warnings)
--+    target_link_libraries(test_${test} Catch2::Catch2WithMain)
--     add_test(NAME ${test} COMMAND test_${test})
-- endfunction()
-- 
--diff --git a/test/distance/CMakeLists.txt b/test/distance/CMakeLists.txt
--index 2a70054..7a43c88 100644
----- a/test/distance/CMakeLists.txt
--+++ b/test/distance/CMakeLists.txt
--@@ -1,7 +1,7 @@
-- function(rapidfuzz_add_test test)
--     add_executable(test_${test} tests-${test}.cpp)
--     target_link_libraries(test_${test} ${PROJECT_NAME})
---    target_link_libraries(test_${test} Catch2::Catch2WithMain project_warnings)
--+    target_link_libraries(test_${test} Catch2::Catch2WithMain)
--     add_test(NAME ${test} COMMAND test_${test})
-- endfunction()
-- 
+   propagatedBuildInputs = [
