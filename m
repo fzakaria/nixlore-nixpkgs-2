@@ -1,41 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_079/100]_sysprof:_3.46.0_=E2=86=92_3.48.0?=
-Date: Mon, 12 Dec 2022 08:55:30 +0000
-Message-ID: <205737.patch.7d9863eae24c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_080/100]_tracker:_3.5.0.rc_=E2=86=92_3.5.0?=
+Date: Mon, 12 Dec 2022 08:55:31 +0000
+Message-ID: <205737.patch.136bbb1267d1@nixpkgs.nixlore.dev>
 In-Reply-To: <205737@nixpkgs.nixlore.dev>
 References: <205737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737/commits/7d9863eae24cf0aafcc56f7b21cea8e91810d5a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737/commits/136bbb1267d12c3dbc76fb9f8c22d81e26c79452
 X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/sysprof/-/compare/3.46.0...3.48.0
+https://gitlab.gnome.org/GNOME/tracker/-/compare/3.5.0.rc...3.5.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/tools/profiling/sysprof/default.nix | 4 ++--
+ pkgs/development/libraries/tracker/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
-index fed8af725fbc..94293fe85295 100644
---- a/pkgs/development/tools/profiling/sysprof/default.nix
-+++ b/pkgs/development/tools/profiling/sysprof/default.nix
-@@ -23,13 +23,13 @@
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index 262bacf68f93..1be0512255d2 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -31,13 +31,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "sysprof";
--  version = "3.46.0";
-+  version = "3.48.0";
+   pname = "tracker";
+-  version = "3.5.0.rc";
++  version = "3.5.0";
  
-   outputs = [ "out" "lib" "dev" ];
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "PkMNV4FQqN0LB1sX0vzBunBNQogCYvDMZR8z5JO+QHE=";
-+    sha256 = "B9kIGmbPL7UnU/SP8rha2nXGD/G8GvG9FNiutieXIWg=";
+-    sha256 = "AgM6XOsTmc9H0CQugj9zNePC7qG+v1fpW7GslvrD7yM=";
++    sha256 = "EylCddu7rZY0s6g5DAjm8Svr/oT2zK+3Kyewwjuo2i8=";
    };
  
-   nativeBuildInputs = [
+   strictDeps = true;
