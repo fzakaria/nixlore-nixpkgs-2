@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blobby: repair
-Date: Mon, 12 Dec 2022 18:01:18 +0000
-Message-ID: <205801.merged.1670868078@nixpkgs.nixlore.dev>
-In-Reply-To: <205801@nixpkgs.nixlore.dev>
-References: <205801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.20.2352 -> 0.20.2365
+Date: Mon, 12 Dec 2022 18:03:11 +0000
+Message-ID: <205810.r1214058211@nixpkgs.nixlore.dev>
+In-Reply-To: <205810@nixpkgs.nixlore.dev>
+References: <205810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205801
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205810#pullrequestreview-1214058211
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as d142894c01166101117317aecee5db8bc81ecf0c.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
