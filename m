@@ -1,17 +1,20 @@
-From: "tlebon" <tlebon@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wire-desktop blocks UI with login screen
-Date: Mon, 12 Dec 2022 20:30:16 +0000
-Message-ID: <205707.c1347261528@nixpkgs.nixlore.dev>
-In-Reply-To: <205707@nixpkgs.nixlore.dev>
-References: <205707@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_gajim:_1.5.3_=E2=86=92_1.5?= =?utf-8?q?.4?=
+Date: Mon, 12 Dec 2022 20:31:43 +0000
+Message-ID: <205832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205707#issuecomment-1347261528
-X-GitHub-Login: tlebon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205832
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-theres multiple dev tools levels in the wire app. can you try 
-`Wire --devtools=1 --enable-logging`
-this should get more substantive logs
+Bot-based backport to `release-22.11`, triggered by a label in #205439.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205832
+base-commit: d142894c01166101117317aecee5db8bc81ecf0c
