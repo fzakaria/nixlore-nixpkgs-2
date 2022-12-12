@@ -1,39 +1,25 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311: revert asyncio changes done in 3.11.1
-Date: Mon, 12 Dec 2022 10:47:53 +0000
-Message-ID: <205763.patch.1a5af953677c@nixpkgs.nixlore.dev>
-In-Reply-To: <205763@nixpkgs.nixlore.dev>
-References: <205763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdal: 2.4.0 -> 2.4.3
+Date: Mon, 12 Dec 2022 10:50:36 +0000
+Message-ID: <205757.c1346263051@nixpkgs.nixlore.dev>
+In-Reply-To: <205757@nixpkgs.nixlore.dev>
+References: <205757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205763/commits/1a5af953677c61b4724b2d3843f4650c00688fd8
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205757#issuecomment-1346263051
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost same as in the parent commit.
----
- pkgs/development/interpreters/python/cpython/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Result of `nixpkgs-review pr 205757` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index fc63fa5d6285..8d55ea6c39cb 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -217,6 +217,15 @@ in with passthru; stdenv.mkDerivation {
-   patches = optionals (version == "3.10.9") [
-     # https://github.com/python/cpython/issues/100160
-     ./3.10/asyncio-deprecation.patch
-+  ] ++ optionals (version == "3.11.1") [
-+    # https://github.com/python/cpython/issues/100160
-+    (fetchpatch {
-+      name = "asyncio-deprecation-3.11.patch";
-+      url = "https://github.com/python/cpython/commit/3fae04b10e2655a20a3aadb5e0d63e87206d0c67.diff";
-+      revert = true;
-+      excludes = [ "Misc/NEWS.d/*" ];
-+      sha256 = "sha256-PmkXf2D9trtW1gXZilRIWgdg2Y47JfELq1z4DuG3wJY=";
-+    })
-   ] ++ [
-     # Disable the use of ldconfig in ctypes.util.find_library (since
-     # ldconfig doesn't work on NixOS), and don't use
+  1 package failed to build:
+
+- cloudcompare
+
+  3 packages built:
+
+- entwine
+- grass
+- pdal
