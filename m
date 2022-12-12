@@ -1,40 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python310Packages.autopep8: Build fails
-Date: Mon, 12 Dec 2022 08:40:13 +0000
-Message-ID: <205733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] nextcloud24: 24.0.7 -> 24.0.8, nextcloud25: 25.0.1 -> 25.0.2
+Date: Mon, 12 Dec 2022 08:43:03 +0000
+Message-ID: <205734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205733
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205734
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build `python310Packages.autopep8`
+Bot-based backport to `release-22.05`, triggered by a label in #205288.
 
-Python tests are failing
-
-### Build log
-https://gist.github.com/GaetanLepage/5d7650a187bc80fa6364e4f396d53fee
-
-### Notify maintainers
-
-@bjornfor
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.82, NixOS, 23.05 (Stoat), 23.05.20221209.2dea0f4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(gaetan): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/205733
+GitHub: https://github.com/NixOS/nixpkgs/pull/205734
+base-commit: 7b9eeb856cbf976482fa8d1cb295ea03fb3e1277
