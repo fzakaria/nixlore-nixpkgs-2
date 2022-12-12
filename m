@@ -1,15 +1,17 @@
-From: "jhvst" <jhvst@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd: add package option
-Date: Mon, 12 Dec 2022 19:54:59 +0000
-Message-ID: <205827.c1347203099@nixpkgs.nixlore.dev>
-In-Reply-To: <205827@nixpkgs.nixlore.dev>
-References: <205827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: set meta.mainProgram
+Date: Mon, 12 Dec 2022 19:59:14 +0000
+Message-ID: <205826.r1214257008@nixpkgs.nixlore.dev>
+In-Reply-To: <205826@nixpkgs.nixlore.dev>
+References: <205826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205827#issuecomment-1347203099
-X-GitHub-Login: jhvst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205826#pullrequestreview-1214257008
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @offline @zowoq @endocrimes
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
