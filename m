@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 2.8.2 -> 2.8.3
-Date: Mon, 12 Dec 2022 18:14:44 +0000
-Message-ID: <205806.merged.1670868884@nixpkgs.nixlore.dev>
-In-Reply-To: <205806@nixpkgs.nixlore.dev>
-References: <205806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl_*: fix build by adding a #define
+Date: Mon, 12 Dec 2022 18:15:17 +0000
+Message-ID: <205739.merged.1670868917@nixpkgs.nixlore.dev>
+In-Reply-To: <205739@nixpkgs.nixlore.dev>
+References: <205739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205806
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205739
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cb5aad76b9bbb6fb61938982d68d3e19e4aa16f.
+Merged into staging-next as db4f32965eede7d8f9b0e728147d318262a863c5.
