@@ -1,86 +1,20 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] toml11: init at 3.7.1
-Date: Mon, 12 Dec 2022 15:07:52 +0000
-Message-ID: <205787.patch.89df194cbf0f@nixpkgs.nixlore.dev>
-In-Reply-To: <205787@nixpkgs.nixlore.dev>
-References: <205787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nixos/botamusique: allow syscalls in the @resources group
+Date: Mon, 12 Dec 2022 15:08:31 +0000
+Message-ID: <205788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205787/commits/89df194cbf0f38123bce7f913f1efde54c233568
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205788
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/toml11/default.nix | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/libraries/toml11/default.nix
+Bot-based backport to `release-22.11`, triggered by a label in #205785.
 
-diff --git a/pkgs/development/libraries/toml11/default.nix b/pkgs/development/libraries/toml11/default.nix
-new file mode 100644
-index 000000000000..641b72aa1e8c
---- /dev/null
-+++ b/pkgs/development/libraries/toml11/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "toml11";
-+  version = "3.7.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ToruNiina";
-+    repo = "toml11";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-HnhXBvIjo1JXhp+hUQvjs83t5IBVbNN6o3ZGhB4WESQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ToruNiina/toml11";
-+    description = "TOML for Modern C++";
-+    longDescription = ''
-+      toml11 is a C++11 (or later) header-only toml parser/encoder depending
-+      only on C++ standard library.
-+
-+      - It is compatible to the latest version of TOML v1.0.0.
-+      - It is one of the most TOML standard compliant libraries, tested with
-+        the language agnostic test suite for TOML parsers by BurntSushi.
-+      - It shows highly informative error messages.
-+      - It has configurable container. You can use any random-access containers
-+        and key-value maps as backend containers.
-+      - It optionally preserves comments without any overhead.
-+      - It has configurable serializer that supports comments, inline tables,
-+        literal strings and multiline strings.
-+      - It supports user-defined type conversion from/into toml values.
-+      - It correctly handles UTF-8 sequences, with or without BOM, both on posix
-+        and Windows.
-+    '';
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.unix;
-+  };
-+})
-+# TODO [ AndersonTorres ]: tests
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7383aeceae9e..05c213035de6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22935,6 +22935,8 @@ with pkgs;
- 
-   tomlcpp = callPackage ../development/libraries/tomlcpp { };
- 
-+  toml11 = callPackage ../development/libraries/toml11 { };
-+
-   tomlplusplus = callPackage ../development/libraries/tomlplusplus { };
- 
-   tokyocabinet = callPackage ../development/libraries/tokyo-cabinet { };
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205788
+base-commit: 06278c77b5d162e62df170fec307e83f1812d94b
