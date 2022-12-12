@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kde-gear: 22.08.3 -> 22.12.0
-Date: Mon, 12 Dec 2022 17:23:21 +0000
-Message-ID: <205149.c1346918693@nixpkgs.nixlore.dev>
-In-Reply-To: <205149@nixpkgs.nixlore.dev>
-References: <205149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno: 1.8.3 -> 1.8.4
+Date: Mon, 12 Dec 2022 17:25:09 +0000
+Message-ID: <205452.r1213999068@nixpkgs.nixlore.dev>
+In-Reply-To: <205452@nixpkgs.nixlore.dev>
+References: <205452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205149#issuecomment-1346918693
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205452#pullrequestreview-1213999068
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kalendar failing basically breaks 90% of Plasma.
+Approved.
+
+Diff and ofborg LGTM.
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
