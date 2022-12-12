@@ -1,15 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.h11: 0.13.0 -> 0.14.0
-Date: Mon, 12 Dec 2022 07:22:49 +0000
-Message-ID: <201733.c1346007203@nixpkgs.nixlore.dev>
-In-Reply-To: <201733@nixpkgs.nixlore.dev>
-References: <201733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine, winetricks: add updateScript
+Date: Mon, 12 Dec 2022 09:46:05 +0000
+Message-ID: <201917.rc1045601113@nixpkgs.nixlore.dev>
+In-Reply-To: <201917.patch.729486a6670f@nixpkgs.nixlore.dev>
+References: <201917@nixpkgs.nixlore.dev> <201917.patch.729486a6670f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201733#issuecomment-1346007203
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201917#discussion_r1045601113
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke httpx. Fixed by https://github.com/NixOS/nixpkgs/pull/205729.
+> diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+> @@ -12,6 +12,15 @@ let fetchurl = args@{url, sha256, ...}:
+>    pkgs.fetchFromGitHub { inherit owner repo rev sha256; } // args;
+>      fetchFromGitLab = args@{domain, owner, repo, rev, sha256, ...}:
+>    pkgs.fetchFromGitLab { inherit domain owner repo rev sha256; } // args;
+> +
+> +    updateScriptPreamble = ''
+> +      set -eou pipefail
+> +      PATH=${with pkgs; lib.makeBinPath [ common-updater-scripts jq ]}:$PATH
+
+```suggestion
+      PATH=${with pkgs; lib.makeBinPath [ common-updater-scripts jq ]}
+```
+We shouldn't leak the users PATH into the update script
