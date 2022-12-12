@@ -1,15 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] russ: init at unstable-2022-11-19
-Date: Mon, 12 Dec 2022 14:16:24 +0000
-Message-ID: <205478.r1213665074@nixpkgs.nixlore.dev>
-In-Reply-To: <205478@nixpkgs.nixlore.dev>
-References: <205478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 225 -> 228
+Date: Mon, 12 Dec 2022 14:24:01 +0000
+Message-ID: <205467.merged.1670855041@nixpkgs.nixlore.dev>
+In-Reply-To: <205467@nixpkgs.nixlore.dev>
+References: <205467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205478#pullrequestreview-1213665074
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205467
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't forget to update the commit message too.
+Merged into master as de485e72aff62f7fcd84c6087e6e4d177aa40d75.
