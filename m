@@ -1,39 +1,45 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_057/100]_gnome.gnome-system-monitor:_44.rc_=E2=86=92_44.?= =?utf-8?q?0?=
-Date: Mon, 12 Dec 2022 08:55:08 +0000
-Message-ID: <205737.patch.4d579a337c16@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_058/100]_gnome-online-accounts:_3.47.1_=E2=86=92_3.48.0?=
+Date: Mon, 12 Dec 2022 08:55:09 +0000
+Message-ID: <205737.patch.6a4d4a4c94f8@nixpkgs.nixlore.dev>
 In-Reply-To: <205737@nixpkgs.nixlore.dev>
 References: <205737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737/commits/4d579a337c16675b300fdee53b7579a97291fae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737/commits/6a4d4a4c94f8d6f382e54540a6dcf461cd700868
 X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-system-monitor/-/compare/44.rc...44.0
+https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.47.1...3.48.0
 
 Changelog-Reviewed-By: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/desktops/gnome/core/gnome-system-monitor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gnome-online-accounts/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix b/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix
-index b8d8d3dc0553..f3e2677d6e0d 100644
---- a/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
+index 4486182fb140..6cdc54acd290 100644
+--- a/pkgs/development/libraries/gnome-online-accounts/default.nix
++++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
+@@ -32,17 +32,16 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-system-monitor";
--  version = "44.rc";
-+  version = "44.0";
+   pname = "gnome-online-accounts";
+-  version = "3.47.1";
++  version = "3.48.0";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-system-monitor/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "CnNLR1DrphUnVJF9bxdH90BmPotGi69OqegJtRKyOCY=";
-+    sha256 = "wrq37dupKCfEyN5EKT5+PITJ5QdvMZhYh/+Jac7EXm4=";
+   outputs = [ "out" "dev" ] ++ lib.optionals enableBackend [ "man" "devdoc" ];
+ 
+-  # https://gitlab.gnome.org/GNOME/gnome-online-accounts/issues/87
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "gnome-online-accounts";
+     rev = version;
+-    sha256 = "sha256-UKw6dV7pbck1zx4ChuFrL6yv1nh7bv1fJghyqdtDJIg=";
++    sha256 = "sha256-USl0Qay9pSgbbp3n/L8eBaRQwaBYledht5j+afmo++o=";
    };
  
-   patches = [
+   mesonFlags = [
