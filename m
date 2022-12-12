@@ -1,43 +1,40 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shfmt: 3.5.1 -> 3.6.0
-Date: Mon, 12 Dec 2022 09:04:45 +0000
-Message-ID: <205738.patch.8782ccac95b3@nixpkgs.nixlore.dev>
-In-Reply-To: <205738@nixpkgs.nixlore.dev>
-References: <205738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbcl_*: fix build by adding a #define
+Date: Mon, 12 Dec 2022 09:17:11 +0000
+Message-ID: <205739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205738/commits/8782ccac95b375dae4d38132065edbfe21be5a00
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205739
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mvdan/sh/blob/master/CHANGELOG.md#360---2022-12-11
----
- pkgs/tools/text/shfmt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Probably triggered by glibc: 2.35-163 -> 2.35-224
+Inspired by https://bugs.gentoo.org/869434
 
-diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
-index 054e345be8db..a4cdcaa6121b 100644
---- a/pkgs/tools/text/shfmt/default.nix
-+++ b/pkgs/tools/text/shfmt/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "shfmt";
--  version = "3.5.1";
-+  version = "3.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "mvdan";
-     repo = "sh";
-     rev = "v${version}";
--    sha256 = "sha256-/fNKgUh0AnyW1MOuTwk/deT5MnQMy8zMUA1KEdaM8SY=";
-+    sha256 = "sha256-hu08TouICK9tg8+QrAUWpzEAkJ1hHJEIz/UXL+jexrQ=";
-   };
- 
--  vendorSha256 = "sha256-3eao9bORPTsyCFpafp89mcL2Y7HNBlDfUsTull7qnYs=";
-+  vendorSha256 = "sha256-De/8PLio63xn2byfVzGVCdzRwFxzFMy0ftjB+VEBLrQ=";
- 
-   subPackages = [ "cmd/shfmt" ];
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205739
+base-commit: 63c2909cc1e651fd0288acc2243ae851902afeb4
