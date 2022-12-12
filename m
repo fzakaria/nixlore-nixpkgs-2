@@ -1,41 +1,19 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311: revert asyncio changes done in 3.11.1
-Date: Mon, 12 Dec 2022 14:34:27 +0000
-Message-ID: <205783.patch.62fc88878ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <205783@nixpkgs.nixlore.dev>
-References: <205783@nixpkgs.nixlore.dev>
+Subject: Re: botamusique: too strict systemd hardening
+Date: Mon, 12 Dec 2022 14:34:32 +0000
+Message-ID: <205702.c1346614727@nixpkgs.nixlore.dev>
+In-Reply-To: <205702@nixpkgs.nixlore.dev>
+References: <205702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205783/commits/62fc88878ca300cfd93e930d50011f120575344e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205702#issuecomment-1346614727
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost same as in the parent commit.
+Easily reproduced and likely introduced in a ffmpeg update.
 
-(cherry picked from commit 1a5af953677c61b4724b2d3843f4650c00688fd8)
----
- pkgs/development/interpreters/python/cpython/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> kernel: audit: type=1326 audit(1670855512.408:62): auid=4294967295 uid=65183 gid=65183 ses=4294967295 subj=kernel pid=415184 comm="ffmpeg" exe="/nix/store/alc73dph2v9wsx6w60sadjy9r8iw886f-ffmpeg-4.4.2-bin/bin/ffmpeg" sig=31 arch=c000003e syscall=238 compat=0 ip=0x7f660d1cfd3d code=0x80000000
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index a457d5de8f13..82ceaa2707df 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -212,6 +212,15 @@ in with passthru; stdenv.mkDerivation {
-   patches = optionals (version == "3.10.9") [
-     # https://github.com/python/cpython/issues/100160
-     ./3.10/asyncio-deprecation.patch
-+  ] ++ optionals (version == "3.11.1") [
-+    # https://github.com/python/cpython/issues/100160
-+    (fetchpatch {
-+      name = "asyncio-deprecation-3.11.patch";
-+      url = "https://github.com/python/cpython/commit/3fae04b10e2655a20a3aadb5e0d63e87206d0c67.diff";
-+      revert = true;
-+      excludes = [ "Misc/NEWS.d/*" ];
-+      sha256 = "sha256-PmkXf2D9trtW1gXZilRIWgdg2Y47JfELq1z4DuG3wJY=";
-+    })
-   ] ++ [
-     # Disable the use of ldconfig in ctypes.util.find_library (since
-     # ldconfig doesn't work on NixOS), and don't use
+It's trying to use `set_mempolicy` (syscall=238) and we should just allow `@resources`.
