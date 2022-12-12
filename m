@@ -1,10 +1,10 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: yubico-piv-tool 2.2.1 on darwin on 22.11
-Date: Mon, 12 Dec 2022 04:44:07 +0000
-Message-ID: <205714@nixpkgs.nixlore.dev>
+Subject: rbspy 0.12.1 on darwin on 22.11
+Date: Mon, 12 Dec 2022 04:47:30 +0000
+Message-ID: <205715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205715
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,61 +12,41 @@ Content-Transfer-Encoding: 8bit
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. build yubico-piv-tool
+1. build rbspy
 
 ### Build log
 ```
-In file included from /nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/bn.h:26:
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:181:5: error: unknown type name 'OSSL_LIB_CTX'
-    OSSL_LIB_CTX *ctx;
-    ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:238:54: error: unknown type name 'CRYPTO_EX_DATA'
-typedef void CRYPTO_EX_new (void *parent, void *ptr, CRYPTO_EX_DATA *ad,
-                                                     ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:240:55: error: unknown type name 'CRYPTO_EX_DATA'; did you mean 'CRYPTO_EX_new'?
-typedef void CRYPTO_EX_free (void *parent, void *ptr, CRYPTO_EX_DATA *ad,
-                                                      ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:238:14: note: 'CRYPTO_EX_new' declared here
-typedef void CRYPTO_EX_new (void *parent, void *ptr, CRYPTO_EX_DATA *ad,
-             ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:242:28: error: unknown type name 'CRYPTO_EX_DATA'
-typedef int CRYPTO_EX_dup (CRYPTO_EX_DATA *to, const CRYPTO_EX_DATA *from,
-                           ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:242:54: error: unknown type name 'CRYPTO_EX_DATA'
-typedef int CRYPTO_EX_dup (CRYPTO_EX_DATA *to, const CRYPTO_EX_DATA *from,
-                                                     ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:255:52: error: unknown type name 'CRYPTO_EX_DATA'
-int CRYPTO_new_ex_data(int class_index, void *obj, CRYPTO_EX_DATA *ad);
-                                                   ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:256:41: error: unknown type name 'CRYPTO_EX_DATA'
-int CRYPTO_dup_ex_data(int class_index, CRYPTO_EX_DATA *to,
-                                        ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:257:30: error: unknown type name 'CRYPTO_EX_DATA'
-                       const CRYPTO_EX_DATA *from);
-                             ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:259:54: error: unknown type name 'CRYPTO_EX_DATA'
-void CRYPTO_free_ex_data(int class_index, void *obj, CRYPTO_EX_DATA *ad);
-                                                     ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:262:54: error: unknown type name 'CRYPTO_EX_DATA'
-int CRYPTO_alloc_ex_data(int class_index, void *obj, CRYPTO_EX_DATA *ad,
-                                                     ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:269:24: error: unknown type name 'CRYPTO_EX_DATA'
-int CRYPTO_set_ex_data(CRYPTO_EX_DATA *ad, int idx, void *val);
-                       ^
-/nix/store/pq3rqbpmxby9v4qzwasgi4w6np3r3kxv-openssl-3.0.7-dev/include/openssl/crypto.h:270:32: error: unknown type name 'CRYPTO_EX_DATA'
-void *CRYPTO_get_ex_data(const CRYPTO_EX_DATA *ad, int idx);
-                               ^
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-20 errors generated.
-make[2]: *** [ykcs11/CMakeFiles/ykcs11.dir/build.make:146: ykcs11/CMakeFiles/ykcs11.dir/objects.c.o] Error 1
+error: reference to packed field is unaligned
+    --> ruby-structs/src/ruby_2_5_0.rs:2373:223
+     |
+2373 | ... () , self . alias_count () , self . complemented_count () , self . body , self . original_id)
+     |                                                                 ^^^^^^^^^^^
+     |
+     = note: `#[deny(unaligned_references)]` on by default
+     = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+     = note: for more information, see issue #82523 <https://github.com/rust-lang/rust/issues/82523>
+     = note: fields of packed structs are not properly aligned, and creating a misaligned reference is undefined behavior (even if that reference is never dereferenced)
+     = help: copy the field contents to a local variable, or replace the reference with a raw pointer and use `read_unaligned`/`write_unaligned` (loads and stores via `*p` must be properly aligned even when using raw pointers)
+     = note: this error originates in the macro `$crate::format_args` which comes from the expansion of the macro `write` (in Nightly builds, run with -Z macro-backtrace for more info)
+...
+error: `Debug` can't be derived on this `#[repr(packed)]` struct that does not derive `Copy`
+    --> ruby-structs/src/ruby_2_6_2.rs:7583:10
+     |
+7583 | #[derive(Debug)]
+     |          ^^^^^
+     |
+     = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+     = note: for more information, see issue #82523 <https://github.com/rust-lang/rust/issues/82523>
+     = note: this error originates in the derive macro `Debug` (in Nightly builds, run with -Z macro-backtrace for more info)
 ```
+### Additional context
+Add any other context about the problem here.
 
 ### Notify maintainers
-@viraptor @anthonyroussel (yes, it's a note to self)
+@viraptor
 
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
 ```console
  - system: `"x86_64-darwin"`
  - host os: `Darwin 21.6.0, macOS 10.16`
@@ -79,4 +59,4 @@ Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/205714
+GitHub: https://github.com/NixOS/nixpkgs/issues/205715
