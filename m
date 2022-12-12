@@ -1,15 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gajim:_1.5.3_=E2=86=92_1.5.4?=
-Date: Mon, 12 Dec 2022 20:25:35 +0000
-Message-ID: <205439.merged.1670876735@nixpkgs.nixlore.dev>
-In-Reply-To: <205439@nixpkgs.nixlore.dev>
-References: <205439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
+Date: Mon, 12 Dec 2022 20:28:32 +0000
+Message-ID: <205190.rc1046359020@nixpkgs.nixlore.dev>
+In-Reply-To: <205190.rc1044944599@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev> <205190.rc1044944599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205439
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1046359020
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55c44b4f34a46b2fb30f80961f366d90dbc2981e.
+> diff --git a/lib/path.nix b/lib/path.nix
+> @@ -0,0 +1,174 @@
+> [...]
+> +          # multiply by two due to the interleaved layout of `parts`
+> +          value = elemAt parts ((skipStart + index) * 2);
+> +        in
+> +
+> +        # We don't support ".." components, see ./path-design.md
+> +        if value == ".." then
+> +          throw "${errorPrefix}: Path string contains contains a `..` component, which is not supported"
+> +        # Otherwise just return the part unchanged
+
+This sounds a bit premature, we don't even know if we need a relative normalisation yet. Personally I don't think we'll ever need it. The main argument against doing this is really the "it's slower", which I think is a strong one.
+
+In fact, you just made me think of another optimization we could do: Check for `..` components using the regex. This saves us a whole bunch of `if` checks
+
+Edit: Implemented in https://github.com/NixOS/nixpkgs/pull/205190/commits/c0df5dd697b7f113d9419b627b09e33f72604eb3
