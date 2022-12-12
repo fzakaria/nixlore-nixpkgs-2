@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brev-cli: 0.6.186 -> 0.6.197
-Date: Mon, 12 Dec 2022 16:09:19 +0000
-Message-ID: <205796.patch.dd51f05b5f41@nixpkgs.nixlore.dev>
-In-Reply-To: <205796@nixpkgs.nixlore.dev>
-References: <205796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-bridge: fix roon bridge service breakage
+Date: Mon, 12 Dec 2022 16:09:31 +0000
+Message-ID: <205677.rc1046030695@nixpkgs.nixlore.dev>
+In-Reply-To: <205677.patch.9ccb6a3ac678@nixpkgs.nixlore.dev>
+References: <205677@nixpkgs.nixlore.dev> <205677.patch.9ccb6a3ac678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205796/commits/dd51f05b5f41c531867eb2b8e32cdee0a2c2eb78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205677#discussion_r1046030695
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/brev-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/roon-bridge/default.nix b/pkgs/servers/roon-bridge/default.nix
+> @@ -1,4 +1,5 @@
+> -{ alsa-lib
+> +{ callPackage
 
-diff --git a/pkgs/development/misc/brev-cli/default.nix b/pkgs/development/misc/brev-cli/default.nix
-index dabe3f748a92..d25bb93d49f4 100644
---- a/pkgs/development/misc/brev-cli/default.nix
-+++ b/pkgs/development/misc/brev-cli/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "brev-cli";
--  version = "0.6.186";
-+  version = "0.6.197";
- 
-   src = fetchFromGitHub {
-     owner = "brevdev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-h8PUxSjC21BsjqFgOOvDPClFLwOTFTTEB57zxUtbuTw=";
-+    sha256 = "sha256-+elot37F8VW7BP18zB8wHbxTHLgnTlXLUJlr82/Y05w=";
-   };
- 
-   vendorSha256 = "sha256-uaLoh1VhJAT5liGqL77DLhAWviy5Ci8B16LuzCWuek8=";
+This makes no sense, you add `callPackage` as an input, but it doesn't get used anywhere.
