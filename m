@@ -1,43 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python310Packages.yalexs-ble: 1.11.3 -> 1.11.4
-Date: Mon, 12 Dec 2022 10:43:32 +0000
-Message-ID: <205759.patch.ee0d2e1f7c72@nixpkgs.nixlore.dev>
-In-Reply-To: <205759@nixpkgs.nixlore.dev>
-References: <205759@nixpkgs.nixlore.dev>
+Subject: dolibarr: assertion error when not using nginx
+Date: Mon, 12 Dec 2022 10:43:48 +0000
+Message-ID: <205760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205759/commits/ee0d2e1f7c72edc888e4d51c75d955a4a85c97f9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205760
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/yalexs-ble/compare/refs/tags/v1.11.3...1.11.4
+### Describe the bug
+I would like to use the dolibarr module without nginx. I plan to use caddy instead.
+In my NixOS configuration, I have `services.nginx.enable = false;`.
 
-Changelog: https://github.com/bdraco/yalexs-ble/blob/v1.11.4/CHANGELOG.md
+All the nginx-related settings in the dolibarr module are ignored if `cfg.nginx != null` which is good.
+However, this line is not: https://github.com/NixOS/nixpkgs/blob/64e0bf055f9d25928c31fb12924e59ff8ce71e60/nixos/modules/services/web-apps/dolibarr.nix#L318
+
+I get the following output:
+```
+error:
+       Failed assertions:
+       - Exactly one of users.users.nginx.isSystemUser and users.users.nginx.isNormalUser must be set.
+
+       - users.users.nginx.group is unset. This used to default to
+       nogroup, but this is unsafe. For example you can create a group
+       for this user with:
+       users.users.nginx.group = "nginx";
+       users.groups.nginx = {};
+(use '--show-trace' to show detailed location information)
+```
+
+This happens with simply adding `services.dolibarr.enable = true;` to my config.
+
+### Notify maintainers
+@RaitoBezarius 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.82, NixOS, 23.05 (Stoat), 23.05.20221209.2dea0f4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(gaetan): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/development/python-modules/yalexs-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/yalexs-ble/default.nix b/pkgs/development/python-modules/yalexs-ble/default.nix
-index 27f2c8e135c7..8fd6aaed63a3 100644
---- a/pkgs/development/python-modules/yalexs-ble/default.nix
-+++ b/pkgs/development/python-modules/yalexs-ble/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "yalexs-ble";
--  version = "1.11.3";
-+  version = "1.11.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-omcpf/f+NDjcWo58Qej3yseBZwp30DpHffpvDX7nF5A=";
-+    hash = "sha256-EiT1Bnez1en8NTcNrGn9GmD//VcaBMfk4iwXaYTm8cU=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/205760
