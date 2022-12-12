@@ -1,27 +1,24 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tox-node: 0.1.1 -> 0.2.0
-Date: Mon, 12 Dec 2022 18:34:02 +0000
-Message-ID: <205417.rc1046231176@nixpkgs.nixlore.dev>
-In-Reply-To: <205417.rc1045841099@nixpkgs.nixlore.dev>
-References: <205417@nixpkgs.nixlore.dev> <205417.rc1045841099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildNpmPackage: patch npm to always use bundled node-gyp
+Date: Mon, 12 Dec 2022 18:41:15 +0000
+Message-ID: <205232.rc1046238514@nixpkgs.nixlore.dev>
+In-Reply-To: <205232.rc1046227617@nixpkgs.nixlore.dev>
+References: <205232@nixpkgs.nixlore.dev> <205232.rc1046227617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205417#discussion_r1046231176
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205232#discussion_r1046238514
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/tox-node/default.nix b/pkgs/tools/networking/tox-node/default.nix
-> @@ -1,42 +1,30 @@
-> [...]
-> +  passthru.updateScript = nix-update-script {
-> +    attrPath = pname;
-> +  };
->  
->    meta = with lib; {
->      description = "A server application to run tox node written in pure Rust";
-> -    homepage = "https://github.com/tox-rs/tox-node";
-> +    homepage = "https://github.com/tox-rs/tox/tox-node";
+> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
+> @@ -72,6 +72,7 @@ npmConfigHook() {
+>      npm config set cache "$cachePath"
+>      npm config set offline true
+>      npm config set progress false
+> +    npm config set node_gyp "$(dirname node)/../lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js"
 
-Opps, thanks. I actually meant https://github.com/tox-rs/tox/tree/master/tox_node - we have a separate readme for tox_node. But not sure, maybe just tox is better.
+Yeah actually `node-gyp-bin` does still check `npm_config_node_gyp` so I don't see any reason this wouldn't still work, actually (it's just not something npm knows or cares about)
+
+If you have other info that may be helpful to inform what this part of the change does, that would be nice, but otherwise I think I get what this is doing now (sorry for the noise)
