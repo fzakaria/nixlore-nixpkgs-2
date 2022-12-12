@@ -1,48 +1,43 @@
-From: "figsoda" <figsoda@pm.me>
+From: "jhvst" <jhvst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams: add figsoda to the vim team and codeowners
-Date: Mon, 12 Dec 2022 19:34:49 +0000
-Message-ID: <205824.patch.e270539dc6d5@nixpkgs.nixlore.dev>
-In-Reply-To: <205824@nixpkgs.nixlore.dev>
-References: <205824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cbqn: remove unnecessary darwin build flag
+Date: Mon, 12 Dec 2022 19:36:59 +0000
+Message-ID: <205825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205824/commits/e270539dc6d54df5d92b234f51c4648807fe7762
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205825
+X-GitHub-Login: jhvst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS        | 4 ++--
- maintainers/team-list.nix | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 41d539dd5f1d..303c430b8e57 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -224,10 +224,10 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /pkgs/top-level/emacs-packages.nix              @adisbladis
- 
- # Neovim
--/pkgs/applications/editors/neovim      @jonringer @teto
-+/pkgs/applications/editors/neovim      @figsoda @jonringer @teto
- 
- # VimPlugins
--/pkgs/applications/editors/vim/plugins         @jonringer
-+/pkgs/applications/editors/vim/plugins         @figsoda @jonringer
- 
- # VsCode Extensions
- /pkgs/applications/editors/vscode/extensions   @jonringer
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 5e5a61875dbf..af6684a03f9e 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -743,6 +743,7 @@ with lib.maintainers; {
- 
-   vim = {
-     members = [
-+      figsoda
-       jonringer
-       softinio
-       teto
+The author made a remark https://github.com/Detegr/cbqn-sys/pull/1#issuecomment-1339957073 that it's no longer required. Looking at the referenced issue, it's also closed.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @AndersonTorres @sternenseemann @synthetica @shnarazk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205825
+base-commit: fc6c79f771e1376d791ba959775960688470a2be
