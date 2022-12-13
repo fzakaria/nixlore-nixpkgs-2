@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headlines: init at 0.7.2
-Date: Tue, 13 Dec 2022 16:20:50 +0000
-Message-ID: <197501.merged.1670948450@nixpkgs.nixlore.dev>
-In-Reply-To: <197501@nixpkgs.nixlore.dev>
-References: <197501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yarn2nix: Handle lockfile entries with multiple integrity hashes
+Date: Tue, 13 Dec 2022 20:52:07 +0000
+Message-ID: <197185.c1349673975@nixpkgs.nixlore.dev>
+In-Reply-To: <197185@nixpkgs.nixlore.dev>
+References: <197185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197185#issuecomment-1349673975
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f668826e1307bbaa40940a6478f0b5a75344c775.
+@RaitoBezarius thanks for jumping in! I don't have write access so I'm just waiting for a maintainer to merge this. The code is ready to go.
