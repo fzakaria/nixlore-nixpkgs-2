@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: Update dependencies for Coccinelle
-Date: Tue, 13 Dec 2022 13:25:10 +0000
-Message-ID: <197184.c1348538476@nixpkgs.nixlore.dev>
-In-Reply-To: <197184@nixpkgs.nixlore.dev>
-References: <197184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headlines: init at 0.7.2
+Date: Tue, 13 Dec 2022 16:20:50 +0000
+Message-ID: <197501.merged.1670948450@nixpkgs.nixlore.dev>
+In-Reply-To: <197501@nixpkgs.nixlore.dev>
+References: <197501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197184#issuecomment-1348538476
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197501
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Merged into master as f668826e1307bbaa40940a6478f0b5a75344c775.
