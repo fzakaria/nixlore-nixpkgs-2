@@ -1,19 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivial-builders.writeShellApplication: use unwrapped pandoc
-Date: Tue, 13 Dec 2022 04:36:36 +0000
-Message-ID: <205874.r1214705153@nixpkgs.nixlore.dev>
-In-Reply-To: <205874@nixpkgs.nixlore.dev>
-References: <205874@nixpkgs.nixlore.dev>
+Subject: Re: buildGoModule: module fod wants different hashes
+Date: Tue, 13 Dec 2022 04:43:28 +0000
+Message-ID: <205842.c1347741309@nixpkgs.nixlore.dev>
+In-Reply-To: <205842@nixpkgs.nixlore.dev>
+References: <205842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205874#pullrequestreview-1214705153
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205842#issuecomment-1347741309
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> is your second example on linux
 
-lgtm
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+remote builder
