@@ -1,51 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.deploykit: add pythonImportsCheck
-Date: Tue, 13 Dec 2022 15:55:18 +0000
-Message-ID: <205929.patch.ffd697364fdd@nixpkgs.nixlore.dev>
-In-Reply-To: <205929@nixpkgs.nixlore.dev>
-References: <205929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] sgx-sdk: fix linking issues with tests
+Date: Tue, 13 Dec 2022 15:55:58 +0000
+Message-ID: <205911.r1215787772@nixpkgs.nixlore.dev>
+In-Reply-To: <205911@nixpkgs.nixlore.dev>
+References: <205911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205929/commits/ffd697364fdd28e3bf02f396a2a84fcca413c699
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205911#pullrequestreview-1215787772
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
----
- pkgs/development/python-modules/deploykit/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/deploykit/default.nix b/pkgs/development/python-modules/deploykit/default.nix
-index 671ac0213c51..87f734169ad1 100644
---- a/pkgs/development/python-modules/deploykit/default.nix
-+++ b/pkgs/development/python-modules/deploykit/default.nix
-@@ -5,12 +5,16 @@
- , bash
- , openssh
- , pytestCheckHook
-+, pythonOlder
- , stdenv
- }:
- 
- buildPythonPackage rec {
-   pname = "deploykit";
-   version = "1.0.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "numtide";
-@@ -34,6 +38,10 @@ buildPythonPackage rec {
-   # don't swallow stdout/stderr
-   pytestFlagsArray = [ "-s" ];
- 
-+  pythonImportsCheck = [
-+    "deploykit"
-+  ];
-+
-   meta = with lib; {
-     description = "Execute commands remote via ssh and locally in parallel with python";
-     homepage = "https://github.com/numtide/deploykit";
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
