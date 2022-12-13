@@ -1,23 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python2Packages: revert removal of `scandir` and `typing`
-Date: Tue, 13 Dec 2022 04:30:29 +0000
-Message-ID: <205808.rc1046649277@nixpkgs.nixlore.dev>
-In-Reply-To: <205808.rc1046641497@nixpkgs.nixlore.dev>
-References: <205808@nixpkgs.nixlore.dev> <205808.rc1046641497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders.writeShellApplication: use unwrapped pandoc
+Date: Tue, 13 Dec 2022 04:36:36 +0000
+Message-ID: <205874.r1214705153@nixpkgs.nixlore.dev>
+In-Reply-To: <205874@nixpkgs.nixlore.dev>
+References: <205874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205808#discussion_r1046649277
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205874#pullrequestreview-1214705153
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python2-modules/typing/default.nix b/pkgs/development/python2-modules/typing/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy3k, isPyPy, unittestCheckHook
-> +, pythonAtLeast }:
-> +
-> +let
-> +  testDir = if isPy3k then "src" else "python2";
+Approved.
 
-I think it would be easier to leave this merge request as a revert, though unsure about that change would need to look into it.
+lgtm
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
