@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/6]_terraform-providers.google-beta:_4.45.0_=E2=86=92_4?= =?utf-8?q?.46.0?=
-Date: Tue, 13 Dec 2022 03:26:29 +0000
-Message-ID: <205871.patch.da464072f836@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/6]_terraform-providers.grafana:_1.31.1_=E2=86=92_1.32.?= =?utf-8?q?0?=
+Date: Tue, 13 Dec 2022 03:26:30 +0000
+Message-ID: <205871.patch.4d5c25f0f2db@nixpkgs.nixlore.dev>
 In-Reply-To: <205871@nixpkgs.nixlore.dev>
 References: <205871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205871/commits/da464072f8361729d194225f2dadb8335362a4e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205871/commits/4d5c25f0f2dbb4034b0fe7183082441b7a6deb03
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e3d3347f7f24..dc3fbc083eef 100644
+index dc3fbc083eef..6c050b7cf8a7 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -452,14 +452,14 @@
-     "vendorHash": "sha256-kyE1MPc1CofhngsMYLIPaownEZQmHc9UMSegwVZ8zIA="
+@@ -471,13 +471,13 @@
+     "vendorHash": "sha256-fqVBnAivVekV+4tpkl+E6eNA3wi8mhLevJRCs3W7L2g="
    },
-   "google-beta": {
--    "hash": "sha256-/fdgwdIIFHLEMeqsWashkQJlIoFU86ZmsbA4pX18FhE=",
-+    "hash": "sha256-4ksd2LPAG6GeEexeThy4FnzTcDwDo753FP+02pCoyFU=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/google-beta",
-     "owner": "hashicorp",
-     "proxyVendor": true,
-     "repo": "terraform-provider-google-beta",
--    "rev": "v4.45.0",
-+    "rev": "v4.46.0",
+   "grafana": {
+-    "hash": "sha256-DAuG1VYLYr3cz+PR5wNlPBKuUcnbYAO0d9tNxnBiGuU=",
++    "hash": "sha256-eDrLyLlK/6zigBW7IW+w4FtHP5eW82zo2+Ow55H0SKc=",
+     "homepage": "https://registry.terraform.io/providers/grafana/grafana",
+     "owner": "grafana",
+     "repo": "terraform-provider-grafana",
+-    "rev": "v1.31.1",
++    "rev": "v1.32.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-nwA+OD0gtnV5di43wgH1OZp/RngLvnVRAuKQxsxnlLw="
-+    "vendorHash": "sha256-kyE1MPc1CofhngsMYLIPaownEZQmHc9UMSegwVZ8zIA="
+-    "vendorHash": "sha256-4PrQW8h8EtX7hvSh2nzvA4EHwb2AhZqSLhrXlRrq8Lo="
++    "vendorHash": "sha256-s6VwvxHXny5gCrbxiRI3F7w3HR3lq2NeiHZgTiU37m0="
    },
-   "googleworkspace": {
-     "hash": "sha256-dedYnsKHizxJZibuvJOMbJoux0W6zgKaK5fxIofKqCY=",
+   "gridscale": {
+     "hash": "sha256-k87g+MwzKl++VfKerzRllHsKN8Y8AyEFm1yWV5xrgwI=",
