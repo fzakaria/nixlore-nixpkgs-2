@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ginkgo: 2.5.1 -> 2.6.0
-Date: Tue, 13 Dec 2022 02:56:09 +0000
-Message-ID: <205868.patch.bd71a88128d0@nixpkgs.nixlore.dev>
-In-Reply-To: <205868@nixpkgs.nixlore.dev>
-References: <205868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tailscale: honor config.networking.proxy.httpsProxy
+Date: Tue, 13 Dec 2022 03:16:28 +0000
+Message-ID: <205869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205868/commits/bd71a88128d05a68b2bd962ebecd24b91d96ca3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205869
+X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ginkgo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Signed-off-by: Abdurrahman Hussain <abdurrahman@hussain.rocks>
 
-diff --git a/pkgs/development/tools/ginkgo/default.nix b/pkgs/development/tools/ginkgo/default.nix
-index 5ab050d5de5b..067aedf9882a 100644
---- a/pkgs/development/tools/ginkgo/default.nix
-+++ b/pkgs/development/tools/ginkgo/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "ginkgo";
--  version = "2.5.1";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "onsi";
-     repo = "ginkgo";
-     rev = "v${version}";
--    sha256 = "sha256-xoZVo+JEOXaME7gE9PuTfNmAyVTgczNuSzA4zYAfUmc=";
-+    sha256 = "sha256-uL6GPi+dcPkSAaGt1Fv2cJT3Q8nJaxqs8b5w9PFJm9g=";
-   };
-   vendorSha256 = "sha256-a8NZ9Uws6OKfXWUL6oTZKoAG8pTYxxSNkefZtbqwyf4=";
- 
+###### Description of changes
+
+Allow bringing up Tailscale from behind HTTP proxy only sites.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205869
+base-commit: ec827584b78a0c5c3c4b464820a9959f1685e18a
