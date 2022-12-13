@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Tue, 13 Dec 2022 21:30:17 +0000
-Message-ID: <205190.rc1047772265@nixpkgs.nixlore.dev>
-In-Reply-To: <205190@nixpkgs.nixlore.dev>
-References: <205190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumBeta: 109.0.5414.25 -> 109.0.5414.36
+Date: Tue, 13 Dec 2022 21:34:45 +0000
+Message-ID: <205203.merged.1670967285@nixpkgs.nixlore.dev>
+In-Reply-To: <205203@nixpkgs.nixlore.dev>
+References: <205203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1047772265
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205203
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/path.sh b/lib/tests/path.sh
-> @@ -0,0 +1,186 @@
-> [...]
-> +    --arg libpath "$TEST_LIB" \
-> +    --arg stringsDir "$tmp/strings" \
-> +    "$TEST_LIB"/tests/pathNormalise.nix \
-> +    >"$tmp/result.json"
-> +
-> +# Uses some jq magic to turn the resulting attribute set into an associative
-> +# bash array assignment
-> +declare -A normalised_result="($(jq '
-
-And `jq` of course too
+Merged into master as 57465f8c7aa40aac1b6b8bd3bef7bdfa2af39480.
