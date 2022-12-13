@@ -1,63 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "archelaus" <archelaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] heimer: add changelog to meta
-Date: Tue, 13 Dec 2022 09:45:24 +0000
-Message-ID: <205891.patch.93a453e3b94b@nixpkgs.nixlore.dev>
-In-Reply-To: <205891@nixpkgs.nixlore.dev>
-References: <205891@nixpkgs.nixlore.dev>
+Subject: MagicCap (Image/GIF capture suite)
+Date: Tue, 13 Dec 2022 09:50:44 +0000
+Message-ID: <205892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205891/commits/93a453e3b94bf1555479e3e9dc734db7ad6cf4e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205892
+X-GitHub-Login: archelaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- specify license
----
- pkgs/applications/misc/heimer/default.nix | 23 ++++++++++++++++++-----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+**Project description**
+MagicCap is a image/GIF capture suite for Mac and Linux.  It has the following features:
+- Very cross compatible. You should get the same experience on Mac and Linux.
+- Very easy to add to. You don't need to faff around with modifying HTML; instead you write a small file that includes all of the config options and the upload script (most of this is handled by capture.js anyway).
+- Very fast. Captures are optimised to be as fast as possible.
+- Very flexible. You can choose to upload to whatever service you want to or just save the file.
+- Very functional. Want to capture a GIF? No problem. Want to blur a screenshot? No problem. MagicCap is there to help you with whatever you want.
 
-diff --git a/pkgs/applications/misc/heimer/default.nix b/pkgs/applications/misc/heimer/default.nix
-index e6f2245fd710..45ac4582220e 100644
---- a/pkgs/applications/misc/heimer/default.nix
-+++ b/pkgs/applications/misc/heimer/default.nix
-@@ -1,4 +1,10 @@
--{ mkDerivation, lib, fetchFromGitHub, cmake, qttools, qtbase }:
-+{ lib
-+, mkDerivation
-+, fetchFromGitHub
-+, cmake
-+, qttools
-+, qtbase
-+}:
- 
- mkDerivation rec {
-   pname = "heimer";
-@@ -8,16 +14,23 @@ mkDerivation rec {
-     owner = "juzzlin";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-G0prFxKXHiRtV6uVp1Ckym0/rOFxrOHrEI5K9hkWjfU=";
-+    hash = "sha256-G0prFxKXHiRtV6uVp1Ckym0/rOFxrOHrEI5K9hkWjfU=";
-   };
- 
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ qttools qtbase ];
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    qttools
-+    qtbase
-+  ];
- 
-   meta = with lib; {
-     description = "Simple cross-platform mind map and note-taking tool written in Qt";
-     homepage = "https://github.com/juzzlin/Heimer";
--    license = licenses.gpl3;
-+    changelog = "https://github.com/juzzlin/Heimer/blob/${version}/CHANGELOG";
-+    license = licenses.gpl3Plus;
-     maintainers  = with maintainers; [ dtzWill ];
-     platforms = platforms.linux;
-   };
+**Metadata**
+
+* Homepage URL: https://magiccap.me/
+* Source URL: https://github.com/MagicCap/MagicCap
+* License: Mozilla Public License 2.0
+* Platforms: Linux, Mac
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/205892
