@@ -1,63 +1,27 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "john-shaffer" <john-shaffer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/grafana: add test case for socket proxy
-Date: Tue, 13 Dec 2022 02:33:45 +0000
-Message-ID: <205865.patch.a0b60725473c@nixpkgs.nixlore.dev>
-In-Reply-To: <205865@nixpkgs.nixlore.dev>
-References: <205865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srvc: 0.8.0 -> 0.9.0
+Date: Tue, 13 Dec 2022 02:41:25 +0000
+Message-ID: <205861.rc1046604694@nixpkgs.nixlore.dev>
+In-Reply-To: <205861.rc1046599737@nixpkgs.nixlore.dev>
+References: <205861@nixpkgs.nixlore.dev> <205861.rc1046599737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205865/commits/a0b60725473c3f0646f5b6f9b1352a8d848c8b9e
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205861#discussion_r1046604694
+X-GitHub-Login: john-shaffer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/grafana/basic.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+> diff --git a/pkgs/applications/version-management/srvc/default.nix b/pkgs/applications/version-management/srvc/default.nix
+> @@ -1,26 +1,27 @@
+> [...]
+>  
+> -  cargoSha256 = "sha256-nJM7/w4awbCZQysUOSTO6bfsBXO3agJRdp1RyRZhtUY=";
+> +  cargoSha256 = "sha256-KxwBF5t8lcaH8ZD4SorIBiq7p6r9LGHfEOyNXtB9HJw=";
+>  
+> -  # remove timeouts in tests to make them less flaky
+> -  patches = [ ./tests-no-timeout.patch ];
+> +  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+> +  nativeBuildInputs = [ webfs ];
 
-diff --git a/nixos/tests/grafana/basic.nix b/nixos/tests/grafana/basic.nix
-index f6566d449709..8bf4caad7fbf 100644
---- a/nixos/tests/grafana/basic.nix
-+++ b/nixos/tests/grafana/basic.nix
-@@ -25,6 +25,22 @@ let
-   extraNodeConfs = {
-     sqlite = {};
- 
-+    socket = { config, ... }: {
-+      services.grafana.settings.server = {
-+        protocol = "socket";
-+        socket = "/run/grafana/sock";
-+        socket_gid = config.users.groups.nginx.gid;
-+      };
-+
-+      users.users.grafana.extraGroups = [ "nginx" ];
-+
-+      services.nginx = {
-+        enable = true;
-+        recommendedProxySettings = true;
-+        virtualHosts."_".locations."/".proxyPass = "http://unix:/run/grafana/sock";
-+      };
-+    };
-+
-     declarativePlugins = {
-       services.grafana.declarativePlugins = [ pkgs.grafanaPlugins.grafana-clock-panel ];
-     };
-@@ -92,6 +108,17 @@ in {
-         )
-         sqlite.shutdown()
- 
-+    with subtest("Successful API query as admin user with sqlite db listening on socket"):
-+        socket.wait_for_unit("grafana.service")
-+        socket.wait_for_open_port(80)
-+        print(socket.succeed(
-+            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1/api/org/users -i"
-+        ))
-+        socket.succeed(
-+            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1/api/org/users | grep admin\@localhost"
-+        )
-+        socket.shutdown()
-+
-     with subtest("Successful API query as admin user with postgresql db"):
-         postgresql.wait_for_unit("grafana.service")
-         postgresql.wait_for_unit("postgresql.service")
+Right, thanks for pointing that out
