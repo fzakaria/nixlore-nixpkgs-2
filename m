@@ -1,43 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.bluetooth-auto-recovery: 0.5.5 -> 1.0.0
-Date: Tue, 13 Dec 2022 14:47:03 +0000
-Message-ID: <205919.patch.f14e2b2609da@nixpkgs.nixlore.dev>
-In-Reply-To: <205919@nixpkgs.nixlore.dev>
-References: <205919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyoverkiz: 1.7.1 -> 1.7.2
+Date: Tue, 13 Dec 2022 14:49:18 +0000
+Message-ID: <205918.c1348730555@nixpkgs.nixlore.dev>
+In-Reply-To: <205918@nixpkgs.nixlore.dev>
+References: <205918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205919/commits/f14e2b2609da5cc0fd821cb9b96067102ec82832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205918#issuecomment-1348730555
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/compare/refs/tags/v0.5.5...v1.0.0
+Result of `nixpkgs-review pr 205918` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/blob/v1.0.0/CHANGELOG.md
----
- .../python-modules/bluetooth-auto-recovery/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  3 packages built:
 
-diff --git a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-index 0c85bf8c0505..ab158f4d72e9 100644
---- a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "bluetooth-auto-recovery";
--  version = "0.5.5";
-+  version = "1.0.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-f6HJlFqpmFhM9M1Cuvjz/63DXoikO33y/tmv57snI7g=";
-+    hash = "sha256-TkTWF8Ljt2cLIuz2FnktrZFAlpvTVkFh6evE8TSzJhk=";
-   };
- 
-   nativeBuildInputs = [
+- home-assistant-component-tests.overkiz
+- python310Packages.pyoverkiz
+- python39Packages.pyoverkiz
