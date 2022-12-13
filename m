@@ -1,17 +1,27 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridtracker: init at 1.22.1226
-Date: Tue, 13 Dec 2022 22:28:08 +0000
-Message-ID: <205172.c1349905316@nixpkgs.nixlore.dev>
-In-Reply-To: <205172@nixpkgs.nixlore.dev>
-References: <205172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] norminette: init at 3.3.51
+Date: Tue, 13 Dec 2022 22:39:09 +0000
+Message-ID: <205188.rc1047823255@nixpkgs.nixlore.dev>
+In-Reply-To: <205188.rc1047400605@nixpkgs.nixlore.dev>
+References: <205188@nixpkgs.nixlore.dev> <205188.rc1047400605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205172#issuecomment-1349905316
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205188#discussion_r1047823255
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lasandell @numinit
+> diff --git a/pkgs/development/tools/norminette/default.nix b/pkgs/development/tools/norminette/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    owner = "42School";
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-JpWziUKZPOD+AwiYeHR7e0B9l3XKNNp+XQkZEvynKGY=";
+> +  };
+> +
+> +  checkInputs = with python3Packages; [
+> +    pytest
 
-Gridtracker is popular as a companion to WSJT-X, would you be able to assist with review?
+Done. Sorry again for the rebase...
