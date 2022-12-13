@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox: fix build on darwin
-Date: Tue, 13 Dec 2022 08:38:08 +0000
-Message-ID: <205162.c1347932631@nixpkgs.nixlore.dev>
-In-Reply-To: <205162@nixpkgs.nixlore.dev>
-References: <205162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] norminette: init at 3.3.51
+Date: Tue, 13 Dec 2022 08:38:09 +0000
+Message-ID: <205188.c1347932649@nixpkgs.nixlore.dev>
+In-Reply-To: <205188@nixpkgs.nixlore.dev>
+References: <205188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205162#issuecomment-1347932631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205188#issuecomment-1347932649
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
