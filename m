@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixops fails to build.
-Date: Wed, 02 Nov 2022 15:25:40 +0000
-Message-ID: <147034.c1300673695@nixpkgs.nixlore.dev>
-In-Reply-To: <147034@nixpkgs.nixlore.dev>
-References: <147034@nixpkgs.nixlore.dev>
+Subject: Re: modules, types: A type modifier that requires explicit ordering
+Date: Tue, 13 Dec 2022 11:36:27 +0000
+Message-ID: <147052.c1348313763@nixpkgs.nixlore.dev>
+In-Reply-To: <147052@nixpkgs.nixlore.dev>
+References: <147052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147034#issuecomment-1300673695
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147052#issuecomment-1348313763
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+We could take inspiration from the dag options implemented in home-manager ?
+Relevant PR adding `types.orderOf`, similar to HM's dag: #97392
 
-https://discourse.nixos.org/t/deploy-nixos-configurations-on-other-machines/22940/1
+There could be a variant that forbid 'put this anywhere' and enforce sections names / ordering?
