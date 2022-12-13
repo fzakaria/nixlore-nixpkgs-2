@@ -1,36 +1,39 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] material-kwin-decorations: disable -Werror
-Date: Tue, 13 Dec 2022 14:56:00 +0000
-Message-ID: <205921.patch.85ef2ebb5c3d@nixpkgs.nixlore.dev>
-In-Reply-To: <205921@nixpkgs.nixlore.dev>
-References: <205921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.zadnegoale: 0.6.5 -> 0.7.0
+Date: Tue, 13 Dec 2022 15:03:39 +0000
+Message-ID: <205922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205921/commits/85ef2ebb5c3df0b4ec3ef9a0ff4036f71f6bef16
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205922
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code is incompatible with latest kde-frameworks
----
- pkgs/data/themes/material-kwin-decoration/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/data/themes/material-kwin-decoration/default.nix b/pkgs/data/themes/material-kwin-decoration/default.nix
-index 463f86111ee9..9cfe5e76d02e 100644
---- a/pkgs/data/themes/material-kwin-decoration/default.nix
-+++ b/pkgs/data/themes/material-kwin-decoration/default.nix
-@@ -26,6 +26,12 @@ mkDerivation rec {
-     sha256 = "sha256-n+yUmBUrkS+06qLnzl2P6CTQZZbDtJLy+2mDPCcQz9M=";
-   };
- 
-+  # Remove -Werror since it uses deprecated methods
-+  postPatch = ''
-+    substituteInPlace ./CMakeLists.txt \
-+      --replace "add_definitions (-Wall -Werror)" "add_definitions (-Wall)"
-+  '';
-+
-   nativeBuildInputs = [ cmake extra-cmake-modules ];
- 
-   buildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205922
+base-commit: f5f53f6b20965ef033a5535dc0b34950127924e0
