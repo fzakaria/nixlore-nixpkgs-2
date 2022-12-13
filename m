@@ -1,15 +1,23 @@
-From: "colin-arnott-xero" <colin-arnott-xero@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: module fod wants different hashes
-Date: Tue, 13 Dec 2022 04:08:39 +0000
-Message-ID: <205842.c1347720733@nixpkgs.nixlore.dev>
-In-Reply-To: <205842@nixpkgs.nixlore.dev>
-References: <205842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python2Packages: revert removal of `scandir` and `typing`
+Date: Tue, 13 Dec 2022 04:10:47 +0000
+Message-ID: <205808.rc1046641497@nixpkgs.nixlore.dev>
+In-Reply-To: <205808.patch.b1ecd69a5b40@nixpkgs.nixlore.dev>
+References: <205808@nixpkgs.nixlore.dev> <205808.patch.b1ecd69a5b40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205842#issuecomment-1347720733
-X-GitHub-Login: colin-arnott-xero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205808#discussion_r1046641497
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is your second example on linux? `warning: Git tree '/Users/zowoq/Downloads/app.paas-k8s-controller' is dirty` looks like a macos path?
+> diff --git a/pkgs/development/python2-modules/typing/default.nix b/pkgs/development/python2-modules/typing/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy3k, isPyPy, unittestCheckHook
+> +, pythonAtLeast }:
+> +
+> +let
+> +  testDir = if isPy3k then "src" else "python2";
+
+Can we remove this?
