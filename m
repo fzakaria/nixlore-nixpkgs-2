@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.2.3 -> 3.2.4
-Date: Tue, 13 Dec 2022 07:44:58 +0000
-Message-ID: <205730.merged.1670917498@nixpkgs.nixlore.dev>
-In-Reply-To: <205730@nixpkgs.nixlore.dev>
-References: <205730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] knot-dns: 3.2.3 -> 3.2.4
+Date: Tue, 13 Dec 2022 07:51:57 +0000
+Message-ID: <205885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205730
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205885
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 995ca7ad2f0354d86698ce702bc1dcbb1c95fbe1.
+Bot-based backport to `release-22.11`, triggered by a label in #205730.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205885
+base-commit: 6bde015a390227dc1f316c241aa6d6fb71e36e42
