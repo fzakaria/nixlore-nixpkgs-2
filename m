@@ -1,20 +1,17 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: add workDir option
-Date: Tue, 13 Dec 2022 17:49:45 +0000
-Message-ID: <205526.c1349276942@nixpkgs.nixlore.dev>
-In-Reply-To: <205526@nixpkgs.nixlore.dev>
-References: <205526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode, vscodium: 1.73.1 -> 1.74.0
+Date: Tue, 13 Dec 2022 18:00:32 +0000
+Message-ID: <205080.c1349315273@nixpkgs.nixlore.dev>
+In-Reply-To: <205080@nixpkgs.nixlore.dev>
+References: <205080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205526#issuecomment-1349276942
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205080#issuecomment-1349315273
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR! Neat idea to use the `CacheDirectory=`. Two thoughts:
+Doesn’t work for me. I tried building my home-manager configuration with a nixpkgs set to this PR’s head and VS Code still boots w/o extensions. For reference, my configuration: https://github.com/schuelermine/home-manager-configuration/tree/test/205080 (I had added a `nixpkgs-test` input in flake.nix and an overlay in config/vscode.nix that uses `nixpkgs-test`)
 
-- Using `RuntimeDirectory=` has the benefit that systemd takes care of the lifecycle management, particularly cleaning up the directory. That's a behavior I'd like to keep, particularly if we silently migrate users to another directory (that would happen right away, for example, when using the `ephemeral` option).
-- In some of our runners, we have been using `CacheDirectory=` for cache artifacts.
-
-I think my preferred implementation would introduce a new module option `workingDirectory` which defaults to using `RuntimeDirectory=` but accepts an arbitrary, user-defined directory which we'd purge after/before every run.
+EDIT: Maybe this is a home-manager issue? It probably is… `extensions.json` would need to be put in the extensions folder, I think.
