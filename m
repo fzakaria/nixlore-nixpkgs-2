@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Tue, 13 Dec 2022 19:44:51 +0000
-Message-ID: <205190.c1349597729@nixpkgs.nixlore.dev>
-In-Reply-To: <205190@nixpkgs.nixlore.dev>
-References: <205190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slweb: init at 0.5
+Date: Tue, 13 Dec 2022 19:48:56 +0000
+Message-ID: <205314.rc1047662677@nixpkgs.nixlore.dev>
+In-Reply-To: <205314.rc1047446857@nixpkgs.nixlore.dev>
+References: <205314@nixpkgs.nixlore.dev> <205314.rc1047446857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#issuecomment-1349597729
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205314#discussion_r1047662677
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra In addition to @fricklerhandwerk's [good reply](https://github.com/NixOS/nixpkgs/pull/205190#issuecomment-1348240469), I want to point out that you're giving mixed signals: You suggested implementing it into the language itself first (has to be very stable, can't be deprecated easily), or alternatively to use a third-party repo (can be very experimental and removed without problems). Nixpkgs is a middle ground, requiring things to be reasonably stable, but they can also be deprecated fairly easily again.
+> diff --git a/pkgs/applications/misc/slweb/default.nix b/pkgs/applications/misc/slweb/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ redo-apenwarr ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    export PREFIX=$out
+> +    redo install
+
+Done !
