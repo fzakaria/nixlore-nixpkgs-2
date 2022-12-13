@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] linux: add 6.1
-Date: Tue, 13 Dec 2022 16:21:59 +0000
-Message-ID: <205934.c1348975871@nixpkgs.nixlore.dev>
-In-Reply-To: <205934@nixpkgs.nixlore.dev>
-References: <205934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkcord4: install desktop item and icons, optional libadwaita
+Date: Tue, 13 Dec 2022 16:22:28 +0000
+Message-ID: <205632.c1348977485@nixpkgs.nixlore.dev>
+In-Reply-To: <205632@nixpkgs.nixlore.dev>
+References: <205632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205934#issuecomment-1348975871
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205632#issuecomment-1348977485
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test latestKernel.login
+> There is also an option to build against libadwaita, but upstream disables this by default, so we should too.
+
+Why though? Nix has no redistribution problems like when downloading the precompiled binary. If it works then it should just be enabled with no option.
