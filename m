@@ -1,85 +1,90 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.awkward-cpp: init at 2
-Date: Tue, 13 Dec 2022 20:50:45 +0000
-Message-ID: <205965.patch.02ba62f8f37e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.awkward: 1.10.2 -> 2.0.0
+Date: Tue, 13 Dec 2022 20:50:46 +0000
+Message-ID: <205965.patch.d014abb57400@nixpkgs.nixlore.dev>
 In-Reply-To: <205965@nixpkgs.nixlore.dev>
 References: <205965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205965/commits/02ba62f8f37eee351dce1417cd2317ee3b3db1e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205965/commits/d014abb57400655d311e9602049b00d0ef995f66
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/awkward-cpp/default.nix    | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/awkward-cpp/default.nix
+ .../python-modules/awkward/default.nix        | 35 ++++++++-----------
+ 1 file changed, 15 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
-new file mode 100644
-index 000000000000..00c50e912016
---- /dev/null
-+++ b/pkgs/development/python-modules/awkward-cpp/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+index 9e8ef3098a9d..f15810ae8ab8 100644
+--- a/pkgs/development/python-modules/awkward/default.nix
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -1,40 +1,40 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, cmake
 +, pythonOlder
-+, cmake
-+, numpy
-+, pybind11
-+, scikit-build-core
++, awkward-cpp
++, hatch-fancy-pypi-readme
++, hatchling
+ , numba
+ , numpy
++, packaging
 +, typing-extensions
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "awkward-cpp";
-+  version = "2";
+ , pytestCheckHook
+-, pythonOlder
+-, pyyaml
+-, rapidjson
+-, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "awkward";
+-  version = "1.10.2";
+-  format = "setuptools";
++  version = "2.0.0";
 +  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-XmP0PjE19224Hgkkp07PSHD1hcEan0MlaLN3wEAohow=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pybind11
-+    scikit-build-core
-+  ] ++ scikit-build-core.optional-dependencies.pyproject;
-+
-+  propagatedBuildInputs = [
-+    numpy
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  pythonImportsCheck = [
-+    "awkward_cpp"
-+  ];
-+
-+  meta = with lib; {
-+    description = "CPU kernels and compiled extensions for Awkward Array";
-+    homepage = "https://github.com/scikit-hep/awkward";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ veprbl ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de6eaebcaeac..11674b16d09a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -818,6 +818,8 @@ self: super: with self; {
-   awkward0 = callPackage ../development/python-modules/awkward0 { };
-   awkward = callPackage ../development/python-modules/awkward { };
  
-+  awkward-cpp = callPackage ../development/python-modules/awkward-cpp { };
-+
-   aws-adfs = callPackage ../development/python-modules/aws-adfs { };
+   disabled = pythonOlder "3.7";
  
-   aws-lambda-builders = callPackage ../development/python-modules/aws-lambda-builders { };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-MDvAkZ8JMts+eKklTBf83rEl5L5lzYlLQN+8O/3fwFQ=";
++    hash = "sha256-N4KzRkMIPW7nZE6f2z2ur8S2AwpmfyGf1hy3sjSXa2g=";
+   };
+ 
+   nativeBuildInputs = [
+-    cmake
+-  ];
+-
+-  buildInputs = [
+-    pyyaml
+-    rapidjson
++    hatch-fancy-pypi-readme
++    hatchling
+   ];
+ 
+   propagatedBuildInputs = [
++    awkward-cpp
+     numpy
+-    setuptools
++    packaging
++  ]  ++ lib.optionals (pythonOlder "3.11") [
++    typing-extensions
+   ];
+ 
+   dontUseCmakeConfigure = true;
+@@ -44,11 +44,6 @@ buildPythonPackage rec {
+     numba
+   ];
+ 
+-  disabledTests = [
+-    # incomatible with numpy 1.23
+-    "test_numpyarray"
+-  ];
+-
+   disabledTestPaths = [
+     "tests-cuda"
+   ];
