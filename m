@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.devtools: 0.8.0 -> 0.10.0, python310Packages.executing: 0.8.2 -> 1.2.0
-Date: Tue, 13 Dec 2022 14:16:44 +0000
-Message-ID: <205432.c1348661536@nixpkgs.nixlore.dev>
-In-Reply-To: <205432@nixpkgs.nixlore.dev>
-References: <205432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode, vscodium: 1.73.1 -> 1.74.0
+Date: Tue, 13 Dec 2022 14:40:38 +0000
+Message-ID: <205080.rc1047242529@nixpkgs.nixlore.dev>
+In-Reply-To: <205080.rc1045228687@nixpkgs.nixlore.dev>
+References: <205080@nixpkgs.nixlore.dev> <205080.rc1045228687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205432#issuecomment-1348661536
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205080#discussion_r1047242529
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I picked the devtools commit as 4f1ab0953d7
+> diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
+> @@ -46,12 +46,48 @@ let
+> [...]
+>  
+> +  toExtensionJsonEntry = drv: rec {
+> +    identifier = {
+> +      id = "${drv.vscodeExtPublisher}.${drv.vscodeExtName}";
+> +      uuid = "";
+> +    };
+> +
+> +    version = drv.version;
+
+The python extension,
