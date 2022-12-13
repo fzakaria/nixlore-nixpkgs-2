@@ -1,15 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-53 -> 7.1.0-54
-Date: Tue, 13 Dec 2022 20:41:03 +0000
-Message-ID: <205897.c1349660856@nixpkgs.nixlore.dev>
-In-Reply-To: <205897@nixpkgs.nixlore.dev>
-References: <205897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.deploykit: 1.0.1 -> 1.0.2
+Date: Tue, 13 Dec 2022 20:41:20 +0000
+Message-ID: <205929.c1349661419@nixpkgs.nixlore.dev>
+In-Reply-To: <205929@nixpkgs.nixlore.dev>
+References: <205929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205897#issuecomment-1349660856
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205929#issuecomment-1349661419
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #205963 for `release-22.11`.
+Result of `nixpkgs-review pr 205929` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.deploykit
+- python39Packages.deploykit
