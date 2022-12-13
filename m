@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumBeta: 109.0.5414.25 -> 109.0.5414.36
-Date: Tue, 13 Dec 2022 21:34:45 +0000
-Message-ID: <205203.merged.1670967285@nixpkgs.nixlore.dev>
-In-Reply-To: <205203@nixpkgs.nixlore.dev>
-References: <205203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode, vscodium: 1.73.1 -> 1.74.0
+Date: Tue, 13 Dec 2022 21:44:21 +0000
+Message-ID: <205080.rc1047782719@nixpkgs.nixlore.dev>
+In-Reply-To: <205080.patch.6d9914617f5c@nixpkgs.nixlore.dev>
+References: <205080@nixpkgs.nixlore.dev> <205080.patch.6d9914617f5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205203
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205080#discussion_r1047782719
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57465f8c7aa40aac1b6b8bd3bef7bdfa2af39480.
+> diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
+> @@ -46,12 +46,48 @@ let
+> [...]
+> +      updated = false;
+> +      isPreReleaseVersion = false;
+> +      installedTimestamp = 0;
+> +      preRelease = false;
+> +    };
+> +  };
+> +
+> +  extensionJson = builtins.toJSON(map toExtensionJsonEntry vscodeExtensions);
+
+Is there a reason not to leave a space here?
