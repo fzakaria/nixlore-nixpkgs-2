@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] govc: 0.29.0 -> 0.30.0
-Date: Tue, 13 Dec 2022 03:48:10 +0000
-Message-ID: <205875.patch.4fa694adf210@nixpkgs.nixlore.dev>
-In-Reply-To: <205875@nixpkgs.nixlore.dev>
-References: <205875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] tests.stdenv.hooks: add more tests
+Date: Tue, 13 Dec 2022 03:56:32 +0000
+Message-ID: <205623.rc1046634538@nixpkgs.nixlore.dev>
+In-Reply-To: <205623.rc1046486459@nixpkgs.nixlore.dev>
+References: <205623@nixpkgs.nixlore.dev> <205623.rc1046486459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205875/commits/4fa694adf210b63f58380a5fb75d538acb38f5ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205623#discussion_r1046634538
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/govc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -57,28 +57,21 @@ argsStdenv@{ name ? "stdenv", preHook ? "", initialPath
+> [...]
+> +      ../../build-support/setup-hooks/prune-libtool-files.sh
+>        ../../build-support/setup-hooks/reproducible-builds.sh
+> -      # TODO use lib.optional instead
+> -      (if hasCC then cc else null)
+> -    ];
+> +      ../../build-support/setup-hooks/set-source-date-epoch-to-latest.sh
+> +      ../../build-support/setup-hooks/strip.sh
+> +    ] ++ lib.optionals hasCC [ cc ];
 
-diff --git a/pkgs/tools/virtualization/govc/default.nix b/pkgs/tools/virtualization/govc/default.nix
-index 1a44cf7ebc5b..57c0d51d4070 100644
---- a/pkgs/tools/virtualization/govc/default.nix
-+++ b/pkgs/tools/virtualization/govc/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "govc";
--  version = "0.29.0";
-+  version = "0.30.0";
- 
-   subPackages = [ "govc" ];
- 
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "vmware";
-     repo = "govmomi";
--    sha256 = "sha256-SVQyl1uI3wGBBDhz2VLm0uJj+aREqNot7K+iGRHGmhI=";
-+    sha256 = "sha256-BMkty2H42fAILw/zRiAWE5cOX9WCZIs0503QODLHqxo=";
-   };
- 
-   vendorSha256 = "sha256-jbGqQITAhyBLoDa3cKU5gK+4WGgoGSCyFtzeoXx8e7k=";
+built `sway` on x86-64-linux and compared the outputs with diffoscope
+and currently building it on aarch64-linux native
+EDIT llvm 14 compilation is broken on aarch64-linux so can't test sway there, instead i built zsh and it worked
