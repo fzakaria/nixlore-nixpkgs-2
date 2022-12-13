@@ -1,39 +1,49 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifi7: 7.2.95 -> 7.3.76
-Date: Tue, 13 Dec 2022 17:59:39 +0000
-Message-ID: <205949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifi7: 7.2.95 -> 7.3.76
+Date: Tue, 13 Dec 2022 17:59:40 +0000
+Message-ID: <205949.patch.8df1d1aef04d@nixpkgs.nixlore.dev>
+In-Reply-To: <205949@nixpkgs.nixlore.dev>
+References: <205949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205949/commits/8df1d1aef04d591707211eadf6e6d6cf1fdab280
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://community.ui.com/releases/UniFi-Network-Application-7-3-76/85c75fc7-3e0f-4e99-aa90-7068af4f1141
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205949
-base-commit: 16875b3e7be8380c29af192cc8ff1debae6d311a
+ nixos/modules/services/networking/unifi.nix | 4 ++--
+ pkgs/servers/unifi/default.nix              | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index d30f7c89633b..f04242d4ab56 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -24,8 +24,8 @@ in
+ 
+     services.unifi.jrePackage = mkOption {
+       type = types.package;
+-      default = pkgs.jre8;
+-      defaultText = literalExpression "pkgs.jre8";
++      default = if (lib.versionAtLeast (lib.getVersion cfg.unifiPackage) "7.3") then pkgs.jdk11 else pkgs.jre8;
++      defaultText = literalExpression ''if (lib.versionAtLeast (lib.getVersion cfg.unifiPackage) "7.3" then pkgs.jdk11 else pkgs.jre8'';
+       description = lib.mdDoc ''
+         The JRE package to use. Check the release notes to ensure it is supported.
+       '';
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index e8e92b57894b..acfb546277fa 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -66,7 +66,7 @@ in rec {
+   };
+ 
+   unifi7 = generic {
+-    version = "7.2.95";
+-    sha256 = "sha256-lZrOB8Xrl2/LvDJhtGsQ7Cn5YJ+/hnHuq8ODlOg3R6s=";
++    version = "7.3.76";
++    sha256 = "sha256-/g/gCAhCT+8eyYDiIkF8WnTIWgEzneiAYHXj1pYj/dA=";
+   };
+ }
