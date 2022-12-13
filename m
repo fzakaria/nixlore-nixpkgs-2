@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libarchive: 3.6.1 -> 3.6.2
-Date: Tue, 13 Dec 2022 20:17:57 +0000
-Message-ID: <205960.patch.047b5821350e@nixpkgs.nixlore.dev>
-In-Reply-To: <205960@nixpkgs.nixlore.dev>
-References: <205960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: clean up overrides
+Date: Tue, 13 Dec 2022 20:23:38 +0000
+Message-ID: <205854.merged.1670963018@nixpkgs.nixlore.dev>
+In-Reply-To: <205854@nixpkgs.nixlore.dev>
+References: <205854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205960/commits/047b5821350ec8ae4fc6fb725b13d4d725c7f62c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205854
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libarchive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
-index 066ea8b60ddc..c7e9f117f94c 100644
---- a/pkgs/development/libraries/libarchive/default.nix
-+++ b/pkgs/development/libraries/libarchive/default.nix
-@@ -28,13 +28,13 @@ assert xarSupport -> libxml2 != null;
- 
- stdenv.mkDerivation rec {
-   pname = "libarchive";
--  version = "3.6.1";
-+  version = "3.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "libarchive";
-     repo = "libarchive";
-     rev = "v${version}";
--    hash = "sha256-G4wL5DDbX0FqaA4cnOlVLZ25ObN8dNsRtxyas29tpDA=";
-+    hash = "sha256-wQbA6vlXH8pnpY7LJLkjrRFEBpcaPR1SqxnK71UVwxg=";
-   };
- 
-   postPatch = ''
+Merged into master as feac89d05be962eb50b52e118986ff98ac19afb3.
