@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] python3Packages.tensorflow: fix on x86_64-darwin
-Date: Tue, 13 Dec 2022 01:20:55 +0000
-Message-ID: <205862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tensorflow: fix overrides needed for darwin
+Date: Tue, 13 Dec 2022 01:20:56 +0000
+Message-ID: <205862.patch.489a5736395a@nixpkgs.nixlore.dev>
+In-Reply-To: <205862@nixpkgs.nixlore.dev>
+References: <205862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205862/commits/489a5736395ae42853721f5316fe7595b6e6fa72
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #204743.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit b60a02c546cb691f6f5c80de69a30c2e5c52d1eb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205862
-base-commit: 81e7d6e9a469c7e24729b9e9b65227e442b217ad
+ pkgs/development/python-modules/tensorflow/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index 1fb3d070beb0..df6166ccb371 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -168,7 +168,7 @@ let
+     '';
+   };
+   bazel-build = if stdenv.isDarwin then _bazel-build.overrideAttrs (prev: {
+-    bazelBuildFlags = prev.bazelBuildFlags ++ [
++    bazelFlags = prev.bazelFlags ++ [
+       "--override_repository=rules_cc=${rules_cc_darwin_patched}"
+       "--override_repository=llvm-raw=${llvm-raw_darwin_patched}"
+     ];
