@@ -1,17 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgx-sdk: fix linking issues with tests
-Date: Tue, 13 Dec 2022 07:40:46 +0000
-Message-ID: <205789.r1214850632@nixpkgs.nixlore.dev>
-In-Reply-To: <205789@nixpkgs.nixlore.dev>
-References: <205789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-dns: 3.2.3 -> 3.2.4
+Date: Tue, 13 Dec 2022 07:44:58 +0000
+Message-ID: <205730.merged.1670917498@nixpkgs.nixlore.dev>
+In-Reply-To: <205730@nixpkgs.nixlore.dev>
+References: <205730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205789#pullrequestreview-1214850632
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205730
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
+Merged into master as 995ca7ad2f0354d86698ce702bc1dcbb1c95fbe1.
