@@ -1,16 +1,15 @@
-From: "kapsh" <kapsh@users.noreply.github.com>
+From: "riking" <riking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JetBrain products cannot start -- "The IDE cannot execute a test script in the directory"
-Date: Tue, 13 Dec 2022 15:00:37 +0000
-Message-ID: <190316.c1348752279@nixpkgs.nixlore.dev>
-In-Reply-To: <190316@nixpkgs.nixlore.dev>
-References: <190316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: propagate libiconv on darwin
+Date: Tue, 13 Dec 2022 21:40:06 +0000
+Message-ID: <190093.c1349778757@nixpkgs.nixlore.dev>
+In-Reply-To: <190093@nixpkgs.nixlore.dev>
+References: <190093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190316#issuecomment-1348752279
-X-GitHub-Login: kapsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190093#issuecomment-1349778757
+X-GitHub-Login: riking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@simendsjo I had similar issue with another JB IDE on another distro, landed here from search anyway. The real issue were missing permissions on some files in JRE. 
-If you are running IDE with jetbrains-runtime (bundled in jbr subdir or installed separately), check files `lib/{jcef_helper,jexec,jspawnhelper}` inside it, they should be executable.
+1.66 release is this week.
