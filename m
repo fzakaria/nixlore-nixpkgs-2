@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-12-09
-Date: Tue, 13 Dec 2022 18:21:38 +0000
-Message-ID: <205270.c1349446750@nixpkgs.nixlore.dev>
-In-Reply-To: <205270@nixpkgs.nixlore.dev>
-References: <205270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.48.0 -> 3.49.0
+Date: Tue, 13 Dec 2022 18:25:14 +0000
+Message-ID: <205555.c1349476274@nixpkgs.nixlore.dev>
+In-Reply-To: <205555@nixpkgs.nixlore.dev>
+References: <205555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270#issuecomment-1349446750
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205555#issuecomment-1349476274
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It most likely won't.  But missing one cycle usually doesn't add delay of more than two weeks.
+Superseded by https://github.com/NixOS/nixpkgs/pull/205951
