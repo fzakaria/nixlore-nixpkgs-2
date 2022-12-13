@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jay: init at unstable-2022-10-10
-Date: Sun, 11 Dec 2022 18:08:04 +0000
-Message-ID: <197552.merged.1670782084@nixpkgs.nixlore.dev>
-In-Reply-To: <197552@nixpkgs.nixlore.dev>
-References: <197552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yarn2nix: Handle lockfile entries with multiple integrity hashes
+Date: Tue, 13 Dec 2022 01:02:34 +0000
+Message-ID: <197185.c1347596779@nixpkgs.nixlore.dev>
+In-Reply-To: <197185@nixpkgs.nixlore.dev>
+References: <197185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197552
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197185#issuecomment-1347596779
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e301d080c3be2c681e1aa768ffc9672671f3da4.
+Can I do something to help you getting this merged?
