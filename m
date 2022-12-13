@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] crocoddyl: init at 1.9.0
+Subject: Re: [PATCH 0/1] dosbox: fix build on darwin
 Date: Tue, 13 Dec 2022 08:38:08 +0000
-Message-ID: <205067.c1347932606@nixpkgs.nixlore.dev>
-In-Reply-To: <205067@nixpkgs.nixlore.dev>
-References: <205067@nixpkgs.nixlore.dev>
+Message-ID: <205162.c1347932631@nixpkgs.nixlore.dev>
+In-Reply-To: <205162@nixpkgs.nixlore.dev>
+References: <205162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205067#issuecomment-1347932606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205162#issuecomment-1347932631
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
