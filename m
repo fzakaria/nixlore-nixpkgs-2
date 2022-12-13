@@ -1,140 +1,41 @@
-From: "Lucas Savva" <lucas@m1cr0man.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/acme: Increase number of retries in testing
-Date: Tue, 13 Dec 2022 23:43:51 +0000
-Message-ID: <205983.patch.c9a5bf4a3897@nixpkgs.nixlore.dev>
-In-Reply-To: <205983@nixpkgs.nixlore.dev>
-References: <205983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jameica: add aarch64-linux support
+Date: Tue, 13 Dec 2022 23:52:30 +0000
+Message-ID: <205984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205983/commits/c9a5bf4a3897f61956bf8a25b652fcf535e5e821
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205984
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Helps to avoid failures in Hydra when the host server starts
-the web server too slowly.
----
- nixos/tests/acme.nix | 62 +++++++++++++++++++++++++++++---------------
- 1 file changed, 41 insertions(+), 21 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
-index d540bc6ec31b..6ac2400ca92c 100644
---- a/nixos/tests/acme.nix
-+++ b/nixos/tests/acme.nix
-@@ -144,7 +144,11 @@
- 
- in {
-   name = "acme";
--  meta.maintainers = lib.teams.acme.members;
-+  meta = {
-+    maintainers = lib.teams.acme.members;
-+    # Hard timeout in seconds. Average run time is about 7 minutes.
-+    timeout = 1800;
-+  };
- 
-   nodes = {
-     # The fake ACME server which will respond to client requests
-@@ -357,6 +361,30 @@ in {
-       import time
- 
- 
-+      TOTAL_RETRIES = 20
-+
-+
-+      class BackoffTracker(object):
-+          delay = 1
-+          increment = 1
-+
-+          def handle_fail(self, retries, message) -> int:
-+              assert retries < TOTAL_RETRIES, message
-+
-+              print(f"Retrying in {self.delay}s, {retries + 1}/{TOTAL_RETRIES}")
-+              time.sleep(self.delay)
-+
-+              # Only increment after the first try
-+              if retries == 0:
-+                  self.delay += self.increment
-+                  self.increment *= 2
-+
-+              return retries + 1
-+
-+
-+      backoff = BackoffTracker()
-+
-+
-       def switch_to(node, name):
-           # On first switch, this will create a symlink to the current system so that we can
-           # quickly switch between derivations
-@@ -404,9 +432,7 @@ in {
-           assert False
- 
- 
--      def check_connection(node, domain, retries=3):
--          assert retries >= 0, f"Failed to connect to https://{domain}"
--
-+      def check_connection(node, domain, retries=0):
-           result = node.succeed(
-               "openssl s_client -brief -verify 2 -CAfile /tmp/ca.crt"
-               f" -servername {domain} -connect {domain}:443 < /dev/null 2>&1"
-@@ -414,13 +440,11 @@ in {
- 
-           for line in result.lower().split("\n"):
-               if "verification" in line and "error" in line:
--                  time.sleep(3)
--                  return check_connection(node, domain, retries - 1)
-+                  retries = backoff.handle_fail(retries, f"Failed to connect to https://{domain}")
-+                  return check_connection(node, domain, retries)
- 
- 
--      def check_connection_key_bits(node, domain, bits, retries=3):
--          assert retries >= 0, f"Did not find expected number of bits ({bits}) in key"
--
-+      def check_connection_key_bits(node, domain, bits, retries=0):
-           result = node.succeed(
-               "openssl s_client -CAfile /tmp/ca.crt"
-               f" -servername {domain} -connect {domain}:443 < /dev/null"
-@@ -429,13 +453,11 @@ in {
-           print("Key type:", result)
- 
-           if bits not in result:
--              time.sleep(3)
--              return check_connection_key_bits(node, domain, bits, retries - 1)
--
-+              retries = backoff.handle_fail(retries, f"Did not find expected number of bits ({bits}) in key")
-+              return check_connection_key_bits(node, domain, bits, retries)
- 
--      def check_stapling(node, domain, retries=3):
--          assert retries >= 0, "OCSP Stapling check failed"
- 
-+      def check_stapling(node, domain, retries=0):
-           # Pebble doesn't provide a full OCSP responder, so just check the URL
-           result = node.succeed(
-               "openssl s_client -CAfile /tmp/ca.crt"
-@@ -445,21 +467,19 @@ in {
-           print("OCSP Responder URL:", result)
- 
-           if "${caDomain}:4002" not in result.lower():
--              time.sleep(3)
--              return check_stapling(node, domain, retries - 1)
--
-+              retries = backoff.handle_fail(retries, "OCSP Stapling check failed")
-+              return check_stapling(node, domain, retries)
- 
--      def download_ca_certs(node, retries=5):
--          assert retries >= 0, "Failed to connect to pebble to download root CA certs"
- 
-+      def download_ca_certs(node, retries=0):
-           exit_code, _ = node.execute("curl https://${caDomain}:15000/roots/0 > /tmp/ca.crt")
-           exit_code_2, _ = node.execute(
-               "curl https://${caDomain}:15000/intermediate-keys/0 >> /tmp/ca.crt"
-           )
- 
-           if exit_code + exit_code_2 > 0:
--              time.sleep(3)
--              return download_ca_certs(node, retries - 1)
-+              retries = backoff.handle_fail(retries, "Failed to connect to pebble to download root CA certs")
-+              return download_ca_certs(node, retries)
- 
- 
-       start_all()
+Seems to run with this just fine.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205984
+base-commit: aae24b673a8ba29f0c63b8ab59e91f7591567516
