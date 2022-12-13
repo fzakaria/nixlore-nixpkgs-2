@@ -1,20 +1,15 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skorch: 0.11.0 -> 0.12.1; unbreak
-Date: Tue, 13 Dec 2022 17:11:56 +0000
-Message-ID: <205724.c1349093685@nixpkgs.nixlore.dev>
-In-Reply-To: <205724@nixpkgs.nixlore.dev>
-References: <205724@nixpkgs.nixlore.dev>
+Subject: Re: sssd_be crashes in 22.11
+Date: Tue, 13 Dec 2022 17:12:20 +0000
+Message-ID: <205859.c1349095041@nixpkgs.nixlore.dev>
+In-Reply-To: <205859@nixpkgs.nixlore.dev>
+References: <205859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205724#issuecomment-1349093685
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205859#issuecomment-1349095041
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205724` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.skorch
-- python39Packages.skorch
+Can you share your `services.sssd.config`?
