@@ -1,25 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Tue, 13 Dec 2022 16:10:17 +0000
-Message-ID: <175649.c1348910224@nixpkgs.nixlore.dev>
+Date: Tue, 13 Dec 2022 16:20:46 +0000
+Message-ID: <175649.c1348971082@nixpkgs.nixlore.dev>
 In-Reply-To: <175649@nixpkgs.nixlore.dev>
 References: <175649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1348910224
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1348971082
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > Proposed fix: use `__env` instead of `env` since this is an internal thing. (If Nix doesn't pass along `__`-prefixed variables, then use `structured_env` or whatever)
 
-probably also solves similar errors in the future.
+this isn't a internal variable or a structured attrs specific thing so im leaving the name as env
 
 > Or, probably better, just check that `env` is an associative array:
 
-We should maybe do that in addition to the above just to be sure.
+sounds good
 
 > can we assume that?
 
-stdenv always has it IIRC
+adding `echo $BASH_VERSION` to setup.sh gives
+```
+bootstrap-stage0-glibc-bootstrap> 4.4.23(1)-release
+```
