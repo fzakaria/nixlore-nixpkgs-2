@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] terraform-providers: update 2022-12-13
-Date: Tue, 13 Dec 2022 04:44:29 +0000
-Message-ID: <205871.merged.1670906669@nixpkgs.nixlore.dev>
-In-Reply-To: <205871@nixpkgs.nixlore.dev>
-References: <205871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginkgo: 2.5.1 -> 2.6.0
+Date: Tue, 13 Dec 2022 04:49:58 +0000
+Message-ID: <205868.r1214712574@nixpkgs.nixlore.dev>
+In-Reply-To: <205868@nixpkgs.nixlore.dev>
+References: <205868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205871
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205868#pullrequestreview-1214712574
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f5d24c55f2f59d5499c89492c5f68ce9c338542.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
