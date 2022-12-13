@@ -1,34 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.28 -> 9.2.29
-Date: Tue, 13 Dec 2022 21:30:21 +0000
-Message-ID: <205964.c1349754014@nixpkgs.nixlore.dev>
-In-Reply-To: <205964@nixpkgs.nixlore.dev>
-References: <205964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3.pkgs.deploykit: 1.0.1 -> 1.0.2
+Date: Tue, 13 Dec 2022 21:32:22 +0000
+Message-ID: <205929.merged.1670967142@nixpkgs.nixlore.dev>
+In-Reply-To: <205929@nixpkgs.nixlore.dev>
+References: <205929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205964#issuecomment-1349754014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205929
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- python310Packages.ailment
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.archinfo
-- python310Packages.claripy
-- python310Packages.cle
-- python310Packages.pyvex
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.angrcli
-- python39Packages.angrop
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
+Merged into master as 93dbddad758ec1aa7a3535f2789493c0c932c573.
