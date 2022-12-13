@@ -1,48 +1,15 @@
-From: "Luiz Irber" <contact+github@luizirber.org>
+From: "chuahou" <chuahou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add luizirber
-Date: Tue, 13 Dec 2022 05:05:30 +0000
-Message-ID: <205878.patch.105c76e711cb@nixpkgs.nixlore.dev>
-In-Reply-To: <205878@nixpkgs.nixlore.dev>
-References: <205878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python2Packages: revert removal of `scandir` and `typing`
+Date: Tue, 13 Dec 2022 05:26:38 +0000
+Message-ID: <205808.c1347768918@nixpkgs.nixlore.dev>
+In-Reply-To: <205808@nixpkgs.nixlore.dev>
+References: <205808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878/commits/105c76e711cbdbf5f615ce37f702cb37228f3bc1
-X-GitHub-Login: luizirber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205808#issuecomment-1347768918
+X-GitHub-Login: chuahou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                    | 6 ++++++
- pkgs/development/python-modules/screed/default.nix | 1 +
- 2 files changed, 7 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index adaf6d0661b6..1e44236ac704 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8554,6 +8554,12 @@
-     githubId = 22085373;
-     name = "Luis Hebendanz";
-   };
-+  luizirber = {
-+    email = "nixpkgs@luizirber.org";
-+    github = "luizirber";
-+    githubId = 6642;
-+    name = "Luiz Irber";
-+  };
-   luizribeiro = {
-     email = "nixpkgs@l9o.dev";
-     matrix = "@luizribeiro:matrix.org";
-diff --git a/pkgs/development/python-modules/screed/default.nix b/pkgs/development/python-modules/screed/default.nix
-index b2353ad30adf..f21e09d1e581 100644
---- a/pkgs/development/python-modules/screed/default.nix
-+++ b/pkgs/development/python-modules/screed/default.nix
-@@ -37,6 +37,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A simple read-only sequence database, designed for short reads";
-     homepage = "https://pypi.org/project/screed/";
-+    maintainers = with maintainers; [ luizirber ];
-     license = licenses.bsd3;
-   };
- }
+Thanks for reverting `typing` too @fabianhjr, both `python2Packages.pathlib2` and `gimp.override { withPython = true; }` build fine now (b1ecd69a5b403a3a93d2919e2d15bbc23e3347fc).
