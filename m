@@ -1,13 +1,13 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.0.177 -> 0.0.179
-Date: Tue, 13 Dec 2022 17:06:53 +0000
-Message-ID: <205870.c1349081922@nixpkgs.nixlore.dev>
-In-Reply-To: <205870@nixpkgs.nixlore.dev>
-References: <205870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kube-score: 1.14.0 -> 1.16.0
+Date: Tue, 13 Dec 2022 17:07:51 +0000
+Message-ID: <205925.c1349083391@nixpkgs.nixlore.dev>
+In-Reply-To: <205925@nixpkgs.nixlore.dev>
+References: <205925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205870#issuecomment-1349081922
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205925#issuecomment-1349083391
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
