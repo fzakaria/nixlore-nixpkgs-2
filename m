@@ -1,15 +1,473 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3.pkgs.devtools: 0.8.0 -> 0.10.0
-Date: Tue, 13 Dec 2022 08:46:09 +0000
-Message-ID: <205361.closed.1670921169@nixpkgs.nixlore.dev>
-In-Reply-To: <205361@nixpkgs.nixlore.dev>
-References: <205361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openjdk/openjfx: bumps
+Date: Tue, 13 Dec 2022 09:40:22 +0000
+Message-ID: <205169.c1348064384@nixpkgs.nixlore.dev>
+In-Reply-To: <205169@nixpkgs.nixlore.dev>
+References: <205169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205361
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205169#issuecomment-1348064384
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 205169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  19 packages marked as broken and skipped:
+
+- areca
+- frostwire
+- jabref
+- javaPackages.openjfx15
+- openjfx15
+- openmodelica.combined
+- openmodelica.omedit
+- openmodelica.omshell
+- python310Packages.mask-rcnn
+- python310Packages.optuna
+- python310Packages.rl-coach
+- python310Packages.zake
+- python39Packages.mask-rcnn
+- python39Packages.optuna
+- python39Packages.rl-coach
+- python39Packages.zake
+- spark2
+- spark_2_4
+- unifi-video
+
+  119 packages failed to build:
+
+- bazel (bazel_3)
+- bazel-watcher
+- bazel_4
+- bazel_5
+- bazel_6
+- buck
+- cie-middleware-linux
+- dbeaver
+- envoy
+- foundationdb (foundationdb61)
+- foundationdb51
+- foundationdb52
+- foundationdb60
+- ghidra
+- gpt2tc
+- gscan2pdf
+- i2p
+- isabelle
+- isabelle-components.isabelle-linter
+- jquake
+- key
+- libtensorflow
+- mathematica
+- mathematica-cuda
+- mathematica10
+- mathematica11
+- mathematica9
+- mucommander
+- mysql-workbench
+- pdfstudio2022
+- pomerium
+- processing
+- python310Packages.aeppl
+- python310Packages.aesara
+- python310Packages.arviz
+- python310Packages.augmax
+- python310Packages.baselines
+- python310Packages.chex
+- python310Packages.dalle-mini
+- python310Packages.databricks-connect
+- python310Packages.distrax
+- python310Packages.dm-haiku
+- python310Packages.dm-sonnet
+- python310Packages.edward
+- python310Packages.elegy
+- python310Packages.flax
+- python310Packages.foundationdb51
+- python310Packages.foundationdb52
+- python310Packages.foundationdb60
+- python310Packages.foundationdb61
+- python310Packages.gpt-2-simple
+- python310Packages.jax
+- python310Packages.jaxlib (python310Packages.jaxlib-build ,python310Packages.jaxlibWithoutCuda)
+- python310Packages.jaxlibWithCuda
+- python310Packages.jmp
+- python310Packages.numpyro
+- python310Packages.objax
+- python310Packages.optax
+- python310Packages.pot
+- python310Packages.pymanopt
+- python310Packages.pymc
+- python310Packages.rlax
+- python310Packages.scikit-tda
+- python310Packages.tensorflow (python310Packages.tensorflow-build ,python310Packages.tensorflowWithoutCuda)
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-probability
+- python310Packages.tensorflowWithCuda
+- python310Packages.tflearn
+- python310Packages.treeo
+- python310Packages.treex
+- python310Packages.trfl
+- python310Packages.umap-learn
+- python310Packages.vqgan-jax
+- python39Packages.aeppl
+- python39Packages.aesara
+- python39Packages.arviz
+- python39Packages.augmax
+- python39Packages.baselines
+- python39Packages.chex
+- python39Packages.dalle-mini
+- python39Packages.databricks-connect
+- python39Packages.distrax
+- python39Packages.dm-haiku
+- python39Packages.dm-sonnet
+- python39Packages.edward
+- python39Packages.elegy
+- python39Packages.flax
+- python39Packages.foundationdb51
+- python39Packages.foundationdb52
+- python39Packages.foundationdb60
+- python39Packages.foundationdb61
+- python39Packages.gpt-2-simple
+- python39Packages.jax
+- python39Packages.jaxlib (python39Packages.jaxlib-build ,python39Packages.jaxlibWithoutCuda)
+- python39Packages.jaxlibWithCuda
+- python39Packages.jmp
+- python39Packages.numpyro
+- python39Packages.objax
+- python39Packages.optax
+- python39Packages.pot
+- python39Packages.pymanopt
+- python39Packages.pymc
+- python39Packages.rlax
+- python39Packages.scikit-tda
+- python39Packages.tensorflow (python39Packages.tensorflow-build ,python39Packages.tensorflowWithoutCuda)
+- python39Packages.tensorflow-datasets
+- python39Packages.tensorflow-probability
+- python39Packages.tensorflowWithCuda
+- python39Packages.tflearn
+- python39Packages.treeo
+- python39Packages.treex
+- python39Packages.trfl
+- python39Packages.umap-learn
+- python39Packages.vqgan-jax
+- rstudio
+- rstudioWrapper
+- tlaps
+- tts
+- verible
+
+  311 packages built:
+
+- DisnixWebService
+- adoptopenjdk-icedtea-web
+- alloy (alloy5)
+- alloy6
+- apache-directory-server
+- apacheKafka_2_8
+- ape
+- apeClex
+- apkleaks
+- apksigcopier
+- apksigner
+- apktool
+- asciidoc-full
+- asciidoc-full-with-plugins
+- astral
+- ballerina
+- bisq-desktop
+- bluej
+- brmodelo
+- cassandra (cassandra_3_11)
+- cassandra_3_0
+- cassandra_4
+- charles (charles4)
+- charles3
+- chromium
+- clevis
+- clojure
+- codeql
+- conduktor
+- cytoscape
+- dbus_java
+- diffoscope
+- disorderfs
+- diylc
+- domination
+- drip
+- dwarf-fortress-packages.dwarf-fortress-full
+- dwarf-fortress-packages.legends-browser
+- eclair
+- eclipse-mat
+- eclipses.eclipse-scala-sdk
+- elasticmq-server-bin
+- elasticsearch (elasticsearch6)
+- elasticsearch-oss (elasticsearch6-oss)
+- elasticsearch7
+- elasticsearchPlugins.analysis-icu
+- elasticsearchPlugins.analysis-lemmagen
+- elasticsearchPlugins.analysis-phonetic
+- elasticsearchPlugins.discovery-ec2
+- elasticsearchPlugins.ingest-attachment
+- elasticsearchPlugins.repository-gcs
+- elasticsearchPlugins.repository-s3
+- elasticsearchPlugins.search-guard
+- erlang_javac
+- erlang_odbc_javac
+- fast-cli
+- fastddsgen
+- fdroidserver
+- fiji
+- filebot
+- fop
+- freemind
+- freenet
+- freeplane
+- freetts
+- galen
+- gcs
+- gephi
+- ghidra-bin
+- global-platform-pro
+- gpsbabel-gui
+- gradle (gradle_7)
+- gradle_4
+- gradle_5
+- gradle_6
+- graylog
+- greenfoot
+- gremlin-console
+- gremlin-server
+- groove
+- hadoop (hadoop3 ,hadoop_3_3)
+- hadoop2
+- hadoop_3_2
+- hal-hardware-analyzer
+- haskellPackages.hzk
+- hbase (hbase2 ,hbase_2_5)
+- hbase3 (hbase_3_0)
+- hbase_2_4
+- igraph
+- igv
+- ili2c
+- irpf
+- jadx
+- janusgraph
+- jasmin
+- java-service-wrapper
+- javaCup
+- javaPackages.jogl_2_3_2
+- javaPackages.junit_4_12
+- javaPackages.mavenHello_1_0
+- javaPackages.mavenHello_1_1
+- openjfx11 (javaPackages.openjfx11)
+- openjfx (javaPackages.openjfx17 ,openjfx17)
+- javacc
+- jd-gui
+- jdepend
+- jdk11 (openjdk11)
+- jdk11_headless (openjdk11_headless)
+- jdk17 (openjdk17)
+- jdk8 (openjdk8)
+- jdk8_headless (openjdk8_headless)
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community
+- jetbrains.idea-ultimate
+- jetbrains.jdk
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.webstorm
+- jflap
+- jibri
+- jing (jing-trang)
+- jitsi
+- jmol
+- jna
+- jpexs
+- jprofiler
+- jpsxdec
+- jre17_minimal
+- jre8
+- jre8_headless
+- kaitai-struct-compiler
+- rep (kakounePlugins.rep)
+- keystore-explorer
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.archive_tool
+- kodiPackages.iagl
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.invidious
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.libretro
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-snes9x
+- kodiPackages.netflix
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-sftp
+- kodiPackages.visualization-waveform
+- komga
+- kotlin-language-server
+- libmatthew_java
+- libreoffice (libreoffice-still)
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt
+- libreoffice-unwrapped (libreoffice-still-unwrapped)
+- logstash (logstash6)
+- logstash6-oss
+- logstash7
+- logstash7-oss
+- luksmeta
+- ma1sd
+- metabase
+- mindustry
+- mindustry-server
+- mindustry-wayland
+- minecraftServers.vanilla-1-10
+- minecraftServers.vanilla-1-11
+- minecraftServers.vanilla-1-12
+- minecraftServers.vanilla-1-13
+- minecraftServers.vanilla-1-14
+- minecraftServers.vanilla-1-15
+- minecraftServers.vanilla-1-16
+- minecraftServers.vanilla-1-2
+- minecraftServers.vanilla-1-3
+- minecraftServers.vanilla-1-4
+- minecraftServers.vanilla-1-5
+- minecraftServers.vanilla-1-6
+- minecraftServers.vanilla-1-7
+- minecraftServers.vanilla-1-8
+- minecraftServers.vanilla-1-9
+- monosat
+- mozart2
+- neo4j
+- netbeans
+- nexus
+- nifi
+- nzbhydra2
+- openmodelica.omcompiler
+- openmodelica.omlibrary
+- openmodelica.omparser
+- openmodelica.omplot
+- openmodelica.omsimulator
+- opentsdb
+- pakcs
+- paperwork
+- patroni
+- pdfchain
+- pdfsam-basic
+- pdfstudio2021
+- pdfstudioviewer
+- pdftk
+- perl534Packages.InlineJava
+- perl534Packages.NetZooKeeper
+- perl536Packages.InlineJava
+- perl536Packages.NetZooKeeper
+- pig
+- pmd
+- portfolio
+- prismlauncher
+- prismlauncher-qt5
+- projectlibre
+- protege-distribution
+- puppeteer-cli
+- purple-signald
+- python310Packages.adb-enhanced
+- python310Packages.dask-yarn
+- python310Packages.explorerscript
+- python310Packages.igraph
+- python310Packages.kazoo
+- python310Packages.kmapper
+- python310Packages.monosat
+- python310Packages.paperwork-backend
+- python310Packages.paperwork-shell
+- python310Packages.skein
+- python310Packages.skytemple-dtef
+- python310Packages.skytemple-files
+- python310Packages.skytemple-ssb-debugger
+- python39Packages.adb-enhanced
+- python39Packages.dask-yarn
+- python39Packages.explorerscript
+- python39Packages.igraph
+- python39Packages.kazoo
+- python39Packages.kmapper
+- python39Packages.monosat
+- python39Packages.paperwork-backend
+- python39Packages.paperwork-shell
+- python39Packages.skein
+- python39Packages.skytemple-dtef
+- python39Packages.skytemple-files
+- python39Packages.skytemple-ssb-debugger
+- rabbitmq-java-client
+- reveal-md
+- rhino
+- roomeqwizard
+- rstudio-server
+- rstudioServerWrapper
+- sage
+- sageWithDoc
+- scala-runners
+- scala_2_10
+- scala_2_11
+- scalafix
+- scenebuilder
+- scenic-view
+- scli
+- sharedown
+- shattered-pixel-dungeon
+- signal-cli
+- signald
+- skytemple
+- smartgithg
+- soapui
+- spark (spark3 ,spark_3_2)
+- spark_3_1
+- spring
+- springLobby
+- starsector
+- stm32cubemx
+- sweethome3d.application
+- sweethome3d.furniture-editor
+- sweethome3d.textures-editor
+- swiProlog
+- swiPrologWithGui
+- swt_jdk8
+- tang
+- tests.pkgs-lib
+- tlaplus
+- tsm-client-withGui
+- tuxguitar
+- udig
+- ums
+- ungoogled-chromium
+- unoconv
+- vuze
+- weka
+- xmage
+- xmind
+- xmloscopy
+- xtreemfs
+- youtrack
+- zk-shell
+- zkfuse
+- zookeeper
+- zookeeper_mt
