@@ -1,13 +1,13 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Tue, 13 Dec 2022 11:07:12 +0000
-Message-ID: <205190.rc1047003398@nixpkgs.nixlore.dev>
-In-Reply-To: <205190@nixpkgs.nixlore.dev>
-References: <205190@nixpkgs.nixlore.dev>
+Date: Tue, 13 Dec 2022 11:09:16 +0000
+Message-ID: <205190.rc1047007196@nixpkgs.nixlore.dev>
+In-Reply-To: <205190.rc1047003398@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev> <205190.rc1047003398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1047003398
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1047007196
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +## Design decisions
 
-Design decisions should be left out of the manual. The manual is intended for users, not as a historical record of why things are done in a certain way.
+This is not part of the manual, it just accompanies the code.
