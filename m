@@ -1,27 +1,29 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Tue, 13 Dec 2022 11:09:16 +0000
-Message-ID: <205190.rc1047007196@nixpkgs.nixlore.dev>
-In-Reply-To: <205190.rc1047003398@nixpkgs.nixlore.dev>
-References: <205190@nixpkgs.nixlore.dev> <205190.rc1047003398@nixpkgs.nixlore.dev>
+Date: Tue, 13 Dec 2022 11:13:15 +0000
+Message-ID: <205190.rc1047013131@nixpkgs.nixlore.dev>
+In-Reply-To: <205190.rc1046431458@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev> <205190.rc1046431458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1047007196
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1047013131
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path.md b/lib/path.md
-> @@ -0,0 +1,196 @@
+> diff --git a/lib/path.nix b/lib/path.nix
+> @@ -0,0 +1,172 @@
 > [...]
-> +- `path + ("/" + string)` returns the path to the `string` subdirectory in `path`.
-> +  - If `string` contains no `/` characters, then `dirOf (path + ("/" + string)) == path`.
-> +  - If `string` contains no `/` characters, then `baseNameOf (path + ("/" + string)) == string`.
-> +- `path1 == path2` returns `true` only if `path1` points to the same filesystem path as `path2`.
-> +
-> +Notably we do not make the assumption that we can turn paths into strings using `toString path`.
-> +
-> +## Design decisions
+> +      throw "${errorPrefix}:\n    Not a string"
+> +    else if value == "" then
+> +      throw "${errorPrefix}:\n    The string is empty"
+> +    else if substring 0 1 value == "/" then
+> +      throw "${errorPrefix}:\n    The string is an absolute path because it starts with `/`"
+> +    else if match "(.*/)?\\.\\.(/.*)?" value != null then
+> +      # We don't support ".." components, see ./path.md
+> +      throw "${errorPrefix}:\n    The string contains a `..` component, which is not allowed in subpaths"
 
-This is not part of the manual, it just accompanies the code.
+> Every time I try to do common-sense things in the Nix language it feels like writing a standard library from scratch. Even when writing a standard library from scratch.
+
+That's an indication that such code shouldn't be written in Nix at all. It's not a general purpose language and attempts to use it as such will always be painful.
