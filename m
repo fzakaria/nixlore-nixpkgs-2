@@ -1,26 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasma-vault: add gocryptfs support
-Date: Tue, 13 Dec 2022 16:29:26 +0000
-Message-ID: <205519.rc1047405976@nixpkgs.nixlore.dev>
-In-Reply-To: <205519.patch.898474c22f59@nixpkgs.nixlore.dev>
-References: <205519@nixpkgs.nixlore.dev> <205519.patch.898474c22f59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slweb: init at 0.5
+Date: Tue, 13 Dec 2022 16:59:01 +0000
+Message-ID: <205314.rc1047446309@nixpkgs.nixlore.dev>
+In-Reply-To: <205314.patch.a68a3b125512@nixpkgs.nixlore.dev>
+References: <205314@nixpkgs.nixlore.dev> <205314.patch.a68a3b125512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205519#discussion_r1047405976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205314#discussion_r1047446309
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/plasma-vault/default.nix b/pkgs/desktops/plasma-5/plasma-vault/default.nix
-> @@ -36,6 +37,8 @@ mkDerivation {
->      ''-DNIXPKGS_CRYFS=\"${lib.getBin cryfs}/bin/cryfs\"''
->  
->      ''-DNIXPKGS_FUSERMOUNT=\"${lib.getBin fuse}/bin/fusermount\"''
-> +
+> diff --git a/pkgs/applications/misc/slweb/default.nix b/pkgs/applications/misc/slweb/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, stdenv
 
 ```suggestion
-    ''-DNIXPKGS_CRYFS=\"${lib.getBin cryfs}/bin/cryfs\"''
-    ''-DNIXPKGS_FUSERMOUNT=\"${lib.getBin fuse}/bin/fusermount\"''
+{ lib
+, stdenv
 ```
-also drop the new line in line 36
