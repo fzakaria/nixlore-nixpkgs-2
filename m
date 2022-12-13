@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megapixels: 1.5.2 -> 1.6.0
-Date: Tue, 13 Dec 2022 18:10:02 +0000
-Message-ID: <205336.merged.1670955002@nixpkgs.nixlore.dev>
-In-Reply-To: <205336@nixpkgs.nixlore.dev>
-References: <205336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-12-09
+Date: Tue, 13 Dec 2022 18:21:21 +0000
+Message-ID: <205270.c1349443799@nixpkgs.nixlore.dev>
+In-Reply-To: <205270@nixpkgs.nixlore.dev>
+References: <205270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205336
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270#issuecomment-1349443799
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28c1f459e8b1b06420bfaa2f59c4638b40750b5c.
+This is up to @vcunat, but It'll probably end up in the staging-next cycle after that one, because the build has already been triggered and systemd is quite a heavy rebuild.
