@@ -1,19 +1,27 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] operator-sdk: 1.25.3 -> 1.26.0
-Date: Tue, 13 Dec 2022 15:22:54 +0000
-Message-ID: <205520.r1215705803@nixpkgs.nixlore.dev>
-In-Reply-To: <205520@nixpkgs.nixlore.dev>
-References: <205520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode, vscodium: 1.73.1 -> 1.74.0
+Date: Tue, 13 Dec 2022 15:26:36 +0000
+Message-ID: <205080.rc1047310353@nixpkgs.nixlore.dev>
+In-Reply-To: <205080.rc1045228687@nixpkgs.nixlore.dev>
+References: <205080@nixpkgs.nixlore.dev> <205080.rc1045228687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205520#pullrequestreview-1215705803
-X-GitHub-Login: arnarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205080#discussion_r1047310353
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
+> @@ -46,12 +46,48 @@ let
+> [...]
+>  
+> +  toExtensionJsonEntry = drv: rec {
+> +    identifier = {
+> +      id = "${drv.vscodeExtPublisher}.${drv.vscodeExtName}";
+> +      uuid = "";
+> +    };
+> +
+> +    version = drv.version;
 
-LGTM
-
-Reviewed-by: arnarg <arnarg@users.noreply.github.com>
+Sorry, my mistake.
