@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] ffmpeg: merge ffmpeg and ffmpeg-full
-Date: Tue, 13 Dec 2022 14:13:36 +0000
-Message-ID: <204198.rc1047206200@nixpkgs.nixlore.dev>
-In-Reply-To: <204198.patch.7a85f4dac81d@nixpkgs.nixlore.dev>
-References: <204198@nixpkgs.nixlore.dev> <204198.patch.7a85f4dac81d@nixpkgs.nixlore.dev>
+Date: Tue, 13 Dec 2022 14:49:16 +0000
+Message-ID: <204198.rc1047257665@nixpkgs.nixlore.dev>
+In-Reply-To: <204198.rc1047206200@nixpkgs.nixlore.dev>
+References: <204198@nixpkgs.nixlore.dev> <204198.rc1047206200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198#discussion_r1047206200
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198#discussion_r1047257665
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # TODO still necessary?
 > +    # rtmpdump = null; # Prefer the built-in RTMP implementation
 
-Following that discussion about splicing and avoiding `inherit ()` in all-packages, it would be more useful to control this with a `...Support` flag.
+Yes absolutely, I'm just wondering whether we should still favour the built-in rtmp implementation.
