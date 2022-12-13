@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-22.11]_ocamlPackages.merlin:_?= =?utf-8?q?4.6_=E2=86=92_4.7?=
-Date: Tue, 13 Dec 2022 07:58:50 +0000
-Message-ID: <205883.merged.1670918330@nixpkgs.nixlore.dev>
-In-Reply-To: <205883@nixpkgs.nixlore.dev>
-References: <205883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wolfssl: 5.5.2 -> 5.5.3
+Date: Tue, 13 Dec 2022 07:59:11 +0000
+Message-ID: <205857.r1214872709@nixpkgs.nixlore.dev>
+In-Reply-To: <205857@nixpkgs.nixlore.dev>
+References: <205857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205883
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205857#pullrequestreview-1214872709
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as dcc51ef54ebb7c578f68881922a0a5c9b2bde5c1.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
