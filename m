@@ -1,21 +1,37 @@
-From: "Myaats" <Myaats@users.noreply.github.com>
+From: "nikp123" <nikp123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NetworkManager fails to connect to enterprise network
-Date: Tue, 13 Dec 2022 19:44:02 +0000
-Message-ID: <193646.c1349597027@nixpkgs.nixlore.dev>
+Date: Tue, 13 Dec 2022 20:45:37 +0000
+Message-ID: <193646.c1349667611@nixpkgs.nixlore.dev>
 In-Reply-To: <193646@nixpkgs.nixlore.dev>
 References: <193646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193646#issuecomment-1349597027
-X-GitHub-Login: Myaats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193646#issuecomment-1349667611
+X-GitHub-Login: nikp123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried to dig around myself what the issue actually was and I think it might be a NetworkManager bug, as it is IMPOSSIBLE to set 802-1x.phase1-auth-flags to anything (although in theory you could enable older TLS support with it). Setting it manually in the `.nmconnection` file would just make the file unreadable to NetworkManager. I think we might need their maintainers help.
-> 
-> Screenshot attachment for proof. ![image](https://user-images.githubusercontent.com/4696350/207401187-76943779-b6b3-46c4-bf45-e45b2326ccdf.png)
+> I think the easiest way to solve it for now is just to override the openssl config manually as I https://github.com/NixOS/nixpkgs/issues/193646#issuecomment-1265284955.
 
-The flags to enable legacy TLS versions were commited to the main branch after the release of NetworkManager currently in nixpkgs. It has also not been backported to the 1.40 release series and there are no stable releases with it unless I missed something.
+Unfortunately it didn't work for me, it still kept TLSv1.0 disabled even with the custom OpenSSL version. (Maybe something in my config broke it) But THANKFULLY there is yet another solution. 
 
-I think the easiest way to solve it for now is just to override the openssl config manually as I [previously showed](https://github.com/NixOS/nixpkgs/issues/193646#issuecomment-1265284955).
+For those reading, please try @Myaats solution first, then mine:
+
+  1.  Enable the ```iwd``` backend in NetworkManager:
+  ```
+  {
+    ...
+    networking.networkmanager.wifi.backend = "iwd";
+    ...
+  }
+  ```
+  
+  2. Rebuild your nixOS install
+  3. Then instead of using the GUI, create the file at /var/lib/iwd/```YOUR_SSID_HERE```.8021x
+  3.1. PS: but before you do that please delete the old NetworkManager-based config as this won't work then
+  4. Fill it with a sample config at https://wiki.archlinux.org/title/Iwd#EAP-PEAP (as an example)
+  5. Try to connect to it with nmtui or any other NetworkManager tool
+  6. If it doesn't work use ```sudo journalctl -u iwd.service``` for debugging
+  
+  Thank you and have a nice day.
