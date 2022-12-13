@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersion.nix_2_3: Remove
-Date: Tue, 13 Dec 2022 01:25:43 +0000
-Message-ID: <204371.c1347615222@nixpkgs.nixlore.dev>
-In-Reply-To: <204371@nixpkgs.nixlore.dev>
-References: <204371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mesa 22.3.1
+Date: Tue, 13 Dec 2022 02:40:39 +0000
+Message-ID: <204125.c1347666435@nixpkgs.nixlore.dev>
+In-Reply-To: <204125@nixpkgs.nixlore.dev>
+References: <204125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204371#issuecomment-1347615222
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#issuecomment-1347666435
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/switch-cache-nixos-org-to-zstd-to-fix-slow-nixos-updates-nix-downloads/23961/10
+Fix for Arc GPUs merged, no point release yet. It's quite broken without it so please hold off on merging until that's in!
