@@ -1,16 +1,34 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python310Packages.jpylyzer fails to build on zfs
-Date: Tue, 13 Dec 2022 21:28:03 +0000
-Message-ID: <205780.c1349748120@nixpkgs.nixlore.dev>
-In-Reply-To: <205780@nixpkgs.nixlore.dev>
-References: <205780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.28 -> 9.2.29
+Date: Tue, 13 Dec 2022 21:30:21 +0000
+Message-ID: <205964.c1349754014@nixpkgs.nixlore.dev>
+In-Reply-To: <205964@nixpkgs.nixlore.dev>
+References: <205964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205780#issuecomment-1349748120
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205964#issuecomment-1349754014
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As i got another machine with zfs and `normalization=formD` for nix stores dataset i was able to verify that the PR builds fine.
-Sadly i am not sure what to test beside that.
+Result of `nixpkgs-review pr 205964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages built:
+
+- python310Packages.ailment
+- python310Packages.angr
+- python310Packages.angrcli
+- python310Packages.angrop
+- python310Packages.archinfo
+- python310Packages.claripy
+- python310Packages.cle
+- python310Packages.pyvex
+- python39Packages.ailment
+- python39Packages.angr
+- python39Packages.angrcli
+- python39Packages.angrop
+- python39Packages.archinfo
+- python39Packages.claripy
+- python39Packages.cle
+- python39Packages.pyvex
