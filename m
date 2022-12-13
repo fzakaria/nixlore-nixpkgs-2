@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slweb: init at 0.5
-Date: Tue, 13 Dec 2022 19:49:00 +0000
-Message-ID: <205314.rc1047662779@nixpkgs.nixlore.dev>
-In-Reply-To: <205314.rc1047446309@nixpkgs.nixlore.dev>
-References: <205314@nixpkgs.nixlore.dev> <205314.rc1047446309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle_4, gradle_5: remove
+Date: Tue, 13 Dec 2022 20:14:14 +0000
+Message-ID: <205388.c1349628540@nixpkgs.nixlore.dev>
+In-Reply-To: <205388@nixpkgs.nixlore.dev>
+References: <205388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205314#discussion_r1047662779
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205388#issuecomment-1349628540
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/slweb/default.nix b/pkgs/applications/misc/slweb/default.nix
-> @@ -0,0 +1,35 @@
-> +{ lib, stdenv
-
-Done :)
+Sweet, https://github.com/NixOS/nixpkgs/pull/205169 has been merged onto `staging`. I'm planning to wait for it to reach `master` in a few weeks, because I don't see any value in stacking this on top of it. By that time, https://github.com/NixOS/nixpkgs/pull/205841 might be in as well, and then we can repurpose this PR to remove both Gradle 4 and Gradle 5.
