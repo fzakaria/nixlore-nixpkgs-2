@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildRustPackage: remove git from nativeBuildInputs
-Date: Tue, 13 Dec 2022 18:21:11 +0000
-Message-ID: <205809.c1349441070@nixpkgs.nixlore.dev>
-In-Reply-To: <205809@nixpkgs.nixlore.dev>
-References: <205809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 252.1 -> 252.3
+Date: Tue, 13 Dec 2022 18:21:43 +0000
+Message-ID: <205946.c1349447965@nixpkgs.nixlore.dev>
+In-Reply-To: <205946@nixpkgs.nixlore.dev>
+References: <205946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205809#issuecomment-1349441070
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205946#issuecomment-1349447965
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed. The previous version I was looking at still passed git through to the fetcher.
+I kicked off some VM tests, will report back once they finished.
