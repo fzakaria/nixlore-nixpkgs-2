@@ -1,21 +1,27 @@
-From: "moritzschaefer" <moritzschaefer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After upgrading to 22.11 (nix flakes), nvidia in sync mode leads to notebook screen turned off
-Date: Tue, 13 Dec 2022 16:29:45 +0000
-Message-ID: <204969.c1348995705@nixpkgs.nixlore.dev>
-In-Reply-To: <204969@nixpkgs.nixlore.dev>
-References: <204969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] swraid/mdcheck: add mdcheck timer for swraid device scrub
+Date: Tue, 13 Dec 2022 16:30:15 +0000
+Message-ID: <204713.rc1047407061@nixpkgs.nixlore.dev>
+In-Reply-To: <204713.patch.b0f1bebc7c9e@nixpkgs.nixlore.dev>
+References: <204713@nixpkgs.nixlore.dev> <204713.patch.b0f1bebc7c9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204969#issuecomment-1348995705
-X-GitHub-Login: moritzschaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204713#discussion_r1047407061
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @GoogleBot42 thanks for the feedback. I am not really aware of which people might know about this problem, so I'll tag some involved in #165188. 
-@erplsf @thiagokokada @chekoopa 
-Please, if you know more relevant users, could you add them?
+> diff --git a/nixos/modules/services/hardware/mdcheck.nix b/nixos/modules/services/hardware/mdcheck.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +let
+> +  cfg = config.services.mdcheck;
+> +in
+> +{
+> +  options.services.mdcheck = {
+> +    enable = mkEnableOption (lib.mdDoc ''
+> +      This option enables mdcheck timers that run regular full scrubs of the
 
-I use nixos-harware which sets the default on 'offload', therefore I use the mkforce. Let me know if you see an issue in my logic (I am still not too familiar with nix...).
-
-`(import "${inputs.nixos-hardware}/common/gpu/nvidia/prime.nix")  # default: offload`
+This will be prefixed with ``Wether to``
