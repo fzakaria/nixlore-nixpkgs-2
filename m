@@ -1,39 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.nix_2_12: init at 2.12.0
-Date: Tue, 13 Dec 2022 21:12:38 +0000
-Message-ID: <205969.patch.84c265d668aa@nixpkgs.nixlore.dev>
-In-Reply-To: <205969@nixpkgs.nixlore.dev>
-References: <205969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.15 -> 1.11.16
+Date: Tue, 13 Dec 2022 21:12:53 +0000
+Message-ID: <205752.merged.1670965973@nixpkgs.nixlore.dev>
+In-Reply-To: <205752@nixpkgs.nixlore.dev>
+References: <205752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205969/commits/84c265d668aa4972a0c40c1bc0ffcfe4a2a90fac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205752
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nix/releases/tag/2.12.0
-(cherry picked from commit 343503b44c60a5809b51348b688585a64df6ae1b)
----
- pkgs/tools/package-management/nix/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index c2d016a1bc33..d1992725e796 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -119,6 +119,14 @@ in lib.makeExtensible (self: {
-     ];
-   };
- 
-+  nix_2_12 = common {
-+    version = "2.12.0";
-+    sha256 = "sha256-sQ9C101CL/eVN5JgH91ozHFWU4+bXr8/Fi/8NQk6xRI=";
-+    patches = [
-+      ./patches/flaky-tests.patch
-+    ];
-+  };
-+
-   stable = self.nix_2_11;
- 
-   unstable = self.stable;
+Merged into master as 59f037a221c5b45786f4371f2e13010f42241c91.
