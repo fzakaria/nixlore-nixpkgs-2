@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 1.8.4 -> 1.8.5
-Date: Tue, 13 Dec 2022 12:13:13 +0000
-Message-ID: <205879.merged.1670933593@nixpkgs.nixlore.dev>
-In-Reply-To: <205879@nixpkgs.nixlore.dev>
-References: <205879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgx-sdk: fix linking issues with tests
+Date: Tue, 13 Dec 2022 12:14:38 +0000
+Message-ID: <205789.r1215351548@nixpkgs.nixlore.dev>
+In-Reply-To: <205789@nixpkgs.nixlore.dev>
+References: <205789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205879
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205789#pullrequestreview-1215351548
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cb98810baf7960d28576edfc39a7df8aa8ccb18.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
