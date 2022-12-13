@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_14: Fix build on aarch64-linux
-Date: Tue, 13 Dec 2022 14:20:35 +0000
-Message-ID: <201485.c1348671022@nixpkgs.nixlore.dev>
-In-Reply-To: <201485@nixpkgs.nixlore.dev>
-References: <201485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: 6.3.0 -> 7.0.0
+Date: Tue, 13 Dec 2022 16:57:50 +0000
+Message-ID: <201165.merged.1670950670@nixpkgs.nixlore.dev>
+In-Reply-To: <201165@nixpkgs.nixlore.dev>
+References: <201165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201485#issuecomment-1348671022
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201165
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really understand this, so I just reverted the whole PR for now.  Otherwise `llvm_14` doesn't build on aarch64-linux &ndash; and thus (almost?) all `llvmPackages_14`, so this PR seems to lose its point.
+Merged into master as 7f522cacbab0b008cbe0fd467a1df0d63be99322.
