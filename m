@@ -1,212 +1,90 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/peertube: update nginx configuration
-Date: Tue, 13 Dec 2022 19:12:57 +0000
-Message-ID: <205955.patch.32673128e560@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/peertube: add secretsFile option
+Date: Tue, 13 Dec 2022 19:12:58 +0000
+Message-ID: <205955.patch.9195f02b49e2@nixpkgs.nixlore.dev>
 In-Reply-To: <205955@nixpkgs.nixlore.dev>
 References: <205955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205955/commits/32673128e560e76c642ac5fd07fa60f174beaf5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205955/commits/9195f02b49e238e6444c3da006f21c489ab5d970
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/peertube.nix | 96 ++++++++++++++++----
- 1 file changed, 79 insertions(+), 17 deletions(-)
+ nixos/modules/services/web-apps/peertube.nix | 21 ++++++++++++++++++++
+ nixos/tests/web-apps/peertube.nix            |  7 +++++++
+ 2 files changed, 28 insertions(+)
 
 diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-index cd7ece51f83e..170bc700f775 100644
+index 170bc700f775..c01bfca173a1 100644
 --- a/nixos/modules/services/web-apps/peertube.nix
 +++ b/nixos/modules/services/web-apps/peertube.nix
-@@ -549,9 +549,14 @@ in {
-           '';
-         };
+@@ -161,6 +161,18 @@ in {
+       description = lib.mdDoc "Configure nginx as a reverse proxy for peertube.";
+     };
  
-+        locations."~ ^/plugins/[^/]+(/[^/]+)?/ws/" = {
-+          tryFiles = "/dev/null @api_websocket";
-+          priority = 1230;
-+        };
++    secrets = {
++      secretsFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        example = "/run/secrets/peertube";
++        description = lib.mdDoc ''
++          Secrets to run PeerTube.
++          Generate one using `openssl rand -hex 32`
++        '';
++      };
++    };
 +
-         locations."@api_websocket" = {
-           proxyPass = "http://127.0.0.1:${toString cfg.listenHttp}";
--          priority = 1230;
-+          priority = 1240;
- 
-           extraConfig = ''
-             proxy_set_header X-Forwarded-For            $proxy_add_x_forwarded_for;
-@@ -582,7 +587,7 @@ in {
+     database = {
+       createLocally = lib.mkOption {
+         type = lib.types.bool;
+@@ -282,6 +294,11 @@ in {
+             prevent this.
            '';
-         };
- 
--        locations."~ ^/lazy-static/(avatars|banners)/" = {
-+        locations."^~ /lazy-static/avatars/" = {
-           tryFiles = "$uri @api";
-           root = cfg.settings.storage.avatars;
-           priority = 1330;
-@@ -600,6 +605,26 @@ in {
-             add_header Cache-Control                    'public, max-age=7200';
- 
-             rewrite ^/lazy-static/avatars/(.*)$         /$1 break;
+       }
++      { assertion = cfg.secrets.secretsFile != null;
++          message = ''
++            <option>services.peertube.secrets.secretsFile</option> needs to be set.
 +          '';
-+        };
-+
-+        locations."^~ /lazy-static/banners/" = {
-+          tryFiles = "$uri @api";
-+          root = cfg.settings.storage.avatars;
-+          priority = 1340;
-+          extraConfig = ''
-+            if ($request_method = 'OPTIONS') {
-+              ${nginxCommonHeaders}
-+              add_header Access-Control-Max-Age         1728000;
-+              add_header Cache-Control                  'no-cache';
-+              add_header Content-Type                   'text/plain charset=UTF-8';
-+              add_header Content-Length                 0;
-+              return                                    204;
-+            }
-+
-+            ${nginxCommonHeaders}
-+            add_header Cache-Control                    'public, max-age=7200';
-+
-             rewrite ^/lazy-static/banners/(.*)$         /$1 break;
-           '';
-         };
-@@ -607,7 +632,7 @@ in {
-         locations."^~ /lazy-static/previews/" = {
-           tryFiles = "$uri @api";
-           root = cfg.settings.storage.previews;
--          priority = 1340;
-+          priority = 1350;
-           extraConfig = ''
-             if ($request_method = 'OPTIONS') {
-               ${nginxCommonHeaders}
-@@ -625,10 +650,34 @@ in {
-           '';
-         };
- 
-+        locations."^~ /static/streaming-playlists/private/" = {
-+          proxyPass = "http://127.0.0.1:${toString cfg.listenHttp}";
-+          priority = 1410;
-+          extraConfig = ''
-+            proxy_set_header X-Forwarded-For            $proxy_add_x_forwarded_for;
-+            proxy_set_header Host                       $host;
-+            proxy_set_header X-Real-IP                  $remote_addr;
-+
-+            proxy_limit_rate                            5M;
++      }
+       { assertion = !(cfg.redis.enableUnixSocket && (cfg.redis.host != null || cfg.redis.port != null));
+           message = ''
+             <option>services.peertube.redis.createLocally</option> and redis network connection (<option>services.peertube.redis.host</option> or <option>services.peertube.redis.port</option>) enabled. Disable either of them.
+@@ -418,6 +435,10 @@ in {
+         #!/bin/sh
+         umask 077
+         cat > /var/lib/peertube/config/local.yaml <<EOF
++        ${lib.optionalString (cfg.secrets.secretsFile != null) ''
++        secrets:
++          peertube: '$(cat ${cfg.secrets.secretsFile})'
++        ''}
+         ${lib.optionalString ((!cfg.database.createLocally) && (cfg.database.passwordFile != null)) ''
+         database:
+           password: '$(cat ${cfg.database.passwordFile})'
+diff --git a/nixos/tests/web-apps/peertube.nix b/nixos/tests/web-apps/peertube.nix
+index ecc45bff2e2c..0e5f39c08a02 100644
+--- a/nixos/tests/web-apps/peertube.nix
++++ b/nixos/tests/web-apps/peertube.nix
+@@ -41,6 +41,9 @@ import ../make-test-python.nix ({pkgs, ...}:
+     server = { pkgs, ... }: {
+       environment = {
+         etc = {
++          "peertube/secrets-peertube".text = ''
++            063d9c60d519597acef26003d5ecc32729083965d09181ef3949200cbe5f09ee
 +          '';
+           "peertube/password-posgressql-db".text = ''
+             0gUN0C1mgST6czvjZ8T9
+           '';
+@@ -67,6 +70,10 @@ import ../make-test-python.nix ({pkgs, ...}:
+         localDomain = "peertube.local";
+         enableWebHttps = false;
+ 
++        secrets = {
++          secretsFile = "/etc/peertube/secrets-peertube";
 +        };
 +
-+        locations."^~ /static/webseed/private/" = {
-+          proxyPass = "http://127.0.0.1:${toString cfg.listenHttp}";
-+          priority = 1420;
-+          extraConfig = ''
-+            proxy_set_header X-Forwarded-For            $proxy_add_x_forwarded_for;
-+            proxy_set_header Host                       $host;
-+            proxy_set_header X-Real-IP                  $remote_addr;
-+
-+            proxy_limit_rate                            5M;
-+          '';
-+        };
-+
-         locations."^~ /static/thumbnails/" = {
-           tryFiles = "$uri @api";
-           root = cfg.settings.storage.thumbnails;
--          priority = 1350;
-+          priority = 1430;
-           extraConfig = ''
-             if ($request_method = 'OPTIONS') {
-               ${nginxCommonHeaders}
-@@ -649,8 +698,14 @@ in {
-         locations."^~ /static/redundancy/" = {
-           tryFiles = "$uri @api";
-           root = cfg.settings.storage.redundancy;
--          priority = 1360;
-+          priority = 1440;
-           extraConfig = ''
-+            set $peertube_limit_rate                    800k;
-+
-+            if ($request_uri ~ -fragmented.mp4$) {
-+              set $peertube_limit_rate                  5M;
-+            }
-+
-             if ($request_method = 'OPTIONS') {
-               ${nginxCommonHeaders}
-               add_header Access-Control-Max-Age         1728000;
-@@ -663,15 +718,14 @@ in {
- 
-               access_log                                off;
-             }
-+
-             aio                                         threads;
-             sendfile                                    on;
-             sendfile_max_chunk                          1M;
- 
-+            limit_rate                                  $peertube_limit_rate;
-             limit_rate_after                            5M;
- 
--            set $peertube_limit_rate                    800k;
--            set $limit_rate                             $peertube_limit_rate;
--
-             rewrite ^/static/redundancy/(.*)$           /$1 break;
-           '';
-         };
-@@ -679,8 +733,14 @@ in {
-         locations."^~ /static/streaming-playlists/" = {
-           tryFiles = "$uri @api";
-           root = cfg.settings.storage.streaming_playlists;
--          priority = 1370;
-+          priority = 1450;
-           extraConfig = ''
-+            set $peertube_limit_rate                    800k;
-+
-+            if ($request_uri ~ -fragmented.mp4$) {
-+              set $peertube_limit_rate                  5M;
-+            }
-+
-             if ($request_method = 'OPTIONS') {
-               ${nginxCommonHeaders}
-               add_header Access-Control-Max-Age         1728000;
-@@ -698,20 +758,24 @@ in {
-             sendfile                                    on;
-             sendfile_max_chunk                          1M;
- 
-+            limit_rate                                  $peertube_limit_rate;
-             limit_rate_after                            5M;
- 
--            set $peertube_limit_rate                    5M;
--            set $limit_rate                             $peertube_limit_rate;
--
-             rewrite ^/static/streaming-playlists/(.*)$  /$1 break;
-           '';
-         };
- 
--        locations."~ ^/static/webseed/" = {
-+        locations."^~ /static/webseed/" = {
-           tryFiles = "$uri @api";
-           root = cfg.settings.storage.videos;
--          priority = 1380;
-+          priority = 1460;
-           extraConfig = ''
-+            set $peertube_limit_rate                    800k;
-+
-+            if ($request_uri ~ -fragmented.mp4$) {
-+              set $peertube_limit_rate                  5M;
-+            }
-+
-             if ($request_method = 'OPTIONS') {
-               ${nginxCommonHeaders}
-               add_header Access-Control-Max-Age         1728000;
-@@ -729,11 +793,9 @@ in {
-             sendfile                                    on;
-             sendfile_max_chunk                          1M;
- 
-+            limit_rate                                  $peertube_limit_rate;
-             limit_rate_after                            5M;
- 
--            set $peertube_limit_rate                    800k;
--            set $limit_rate                             $peertube_limit_rate;
--
-             rewrite ^/static/webseed/(.*)$              /$1 break;
-           '';
-         };
+         database = {
+           host = "192.168.2.10";
+           name = "peertube_local";
