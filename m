@@ -1,21 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "omgbebebe" <omgbebebe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildRustPackage: remove git from nativeBuildInputs
-Date: Tue, 13 Dec 2022 07:20:54 +0000
-Message-ID: <205809.rc1046738497@nixpkgs.nixlore.dev>
-In-Reply-To: <205809.rc1046472043@nixpkgs.nixlore.dev>
-References: <205809@nixpkgs.nixlore.dev> <205809.rc1046472043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gxkb: 0.9.3 -> 0.9.4
+Date: Tue, 13 Dec 2022 07:22:23 +0000
+Message-ID: <205876.r1214830487@nixpkgs.nixlore.dev>
+In-Reply-To: <205876@nixpkgs.nixlore.dev>
+References: <205876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205809#discussion_r1046738497
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205876#pullrequestreview-1214830487
+X-GitHub-Login: omgbebebe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-> @@ -117,7 +117,6 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
->  
->    nativeBuildInputs = nativeBuildInputs ++ [
->      cacert
+Changes requested.
 
-Do you know any rust packages that do internet stuff and might depend on cacert implicitly?
+This is not a technical release, but a politicized one. Let's keep the current version, since there are no significant changes in the code.
