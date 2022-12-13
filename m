@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: use stripped-down python27
-Date: Tue, 13 Dec 2022 16:02:30 +0000
-Message-ID: <205815.merged.1670947350@nixpkgs.nixlore.dev>
-In-Reply-To: <205815@nixpkgs.nixlore.dev>
-References: <205815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kube-score: 1.14.0 -> 1.16.0
+Date: Tue, 13 Dec 2022 16:05:07 +0000
+Message-ID: <205925.r1215806842@nixpkgs.nixlore.dev>
+In-Reply-To: <205925@nixpkgs.nixlore.dev>
+References: <205925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205815
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205925#pullrequestreview-1215806842
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 126bb19304148f3b6f76c35167932fbcc32648ee.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
