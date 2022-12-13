@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] nixos/opensnitch: Add option to configure rules
-Date: Sun, 20 Nov 2022 18:55:40 +0000
-Message-ID: <161808.closed.1668970540@nixpkgs.nixlore.dev>
-In-Reply-To: <161808@nixpkgs.nixlore.dev>
-References: <161808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xandikos: backport systemd socket activation
+Date: Tue, 13 Dec 2022 15:19:45 +0000
+Message-ID: <161690.c1348784986@nixpkgs.nixlore.dev>
+In-Reply-To: <161690@nixpkgs.nixlore.dev>
+References: <161690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161808
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161690#issuecomment-1348784986
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased to fix merge conflict.
