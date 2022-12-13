@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slweb: init at 0.5
-Date: Tue, 13 Dec 2022 14:09:06 +0000
-Message-ID: <205314.c1348643287@nixpkgs.nixlore.dev>
-In-Reply-To: <205314@nixpkgs.nixlore.dev>
-References: <205314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.devtools: 0.8.0 -> 0.10.0, python310Packages.executing: 0.8.2 -> 1.2.0
+Date: Tue, 13 Dec 2022 14:16:44 +0000
+Message-ID: <205432.c1348661536@nixpkgs.nixlore.dev>
+In-Reply-To: <205432@nixpkgs.nixlore.dev>
+References: <205432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205314#issuecomment-1348643287
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205432#issuecomment-1348661536
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1548
+So I picked the devtools commit as 4f1ab0953d7
