@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine, winetricks: add updateScript
-Date: Mon, 12 Dec 2022 20:32:34 +0000
-Message-ID: <201917.merged.1670877154@nixpkgs.nixlore.dev>
-In-Reply-To: <201917@nixpkgs.nixlore.dev>
-References: <201917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 251.8 -> 252.1
+Date: Tue, 13 Dec 2022 13:50:07 +0000
+Message-ID: <201558.c1348603263@nixpkgs.nixlore.dev>
+In-Reply-To: <201558@nixpkgs.nixlore.dev>
+References: <201558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201917
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201558#issuecomment-1348603263
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 489a94fd0e49909a65a8a93395b252cadd780c7f.
+For the record, this bump breaks systemd-boot on (some?) Intel Macbooks due to https://github.com/systemd/systemd/issues/25363, fixed in https://github.com/systemd/systemd/commit/af7ef648cddeb96da525de2410565d166f75cc96, backported as https://github.com/systemd/systemd-stable/commit/c8c5b79fb6d79f86471d4396c6f8ac9eb965ccd0 (v252.2+).
