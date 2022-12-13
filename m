@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: mark packages that never built ok broken
-Date: Tue, 13 Dec 2022 20:40:20 +0000
-Message-ID: <203997.c1349659475@nixpkgs.nixlore.dev>
-In-Reply-To: <203997@nixpkgs.nixlore.dev>
-References: <203997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otel-cli: init at 0.0.20
+Date: Tue, 13 Dec 2022 22:35:29 +0000
+Message-ID: <203582.c1349921237@nixpkgs.nixlore.dev>
+In-Reply-To: <203582@nixpkgs.nixlore.dev>
+References: <203582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203997#issuecomment-1349659475
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203582#issuecomment-1349921237
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here goes nothing...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1552
