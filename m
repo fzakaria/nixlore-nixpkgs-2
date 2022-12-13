@@ -1,37 +1,36 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kidletime: Add dependency on wayland-protocols
-Date: Tue, 13 Dec 2022 14:55:59 +0000
-Message-ID: <205921.patch.79c005677751@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] material-kwin-decorations: disable -Werror
+Date: Tue, 13 Dec 2022 14:56:00 +0000
+Message-ID: <205921.patch.85ef2ebb5c3d@nixpkgs.nixlore.dev>
 In-Reply-To: <205921@nixpkgs.nixlore.dev>
 References: <205921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205921/commits/79c005677751bd9343a32c29b928558eeee31c8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205921/commits/85ef2ebb5c3df0b4ec3ef9a0ff4036f71f6bef16
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The code is incompatible with latest kde-frameworks
 ---
- pkgs/development/libraries/kde-frameworks/kidletime.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/themes/material-kwin-decoration/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kidletime.nix b/pkgs/development/libraries/kde-frameworks/kidletime.nix
-index ee6a33a83225..522e3a2a5de3 100644
---- a/pkgs/development/libraries/kde-frameworks/kidletime.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kidletime.nix
-@@ -2,12 +2,12 @@
-   mkDerivation,
-   extra-cmake-modules,
-   qtbase, qtx11extras,
--  wayland, plasma-wayland-protocols
-+  wayland, wayland-protocols, plasma-wayland-protocols
- }:
+diff --git a/pkgs/data/themes/material-kwin-decoration/default.nix b/pkgs/data/themes/material-kwin-decoration/default.nix
+index 463f86111ee9..9cfe5e76d02e 100644
+--- a/pkgs/data/themes/material-kwin-decoration/default.nix
++++ b/pkgs/data/themes/material-kwin-decoration/default.nix
+@@ -26,6 +26,12 @@ mkDerivation rec {
+     sha256 = "sha256-n+yUmBUrkS+06qLnzl2P6CTQZZbDtJLy+2mDPCcQz9M=";
+   };
  
- mkDerivation {
-   pname = "kidletime";
-   nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ qtx11extras wayland plasma-wayland-protocols ];
-+  buildInputs = [ qtx11extras wayland wayland-protocols plasma-wayland-protocols ];
-   propagatedBuildInputs = [ qtbase ];
- }
++  # Remove -Werror since it uses deprecated methods
++  postPatch = ''
++    substituteInPlace ./CMakeLists.txt \
++      --replace "add_definitions (-Wall -Werror)" "add_definitions (-Wall)"
++  '';
++
+   nativeBuildInputs = [ cmake extra-cmake-modules ];
+ 
+   buildInputs = [
