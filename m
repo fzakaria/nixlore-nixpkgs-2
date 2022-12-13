@@ -1,13 +1,13 @@
-From: "etrunko" <etrunko@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] spice: darwin support
-Date: Tue, 13 Dec 2022 15:06:57 +0000
-Message-ID: <198257.rc1047283651@nixpkgs.nixlore.dev>
+Date: Tue, 13 Dec 2022 18:19:07 +0000
+Message-ID: <198257.rc1047561435@nixpkgs.nixlore.dev>
 In-Reply-To: <198257.rc1007949077@nixpkgs.nixlore.dev>
 References: <198257@nixpkgs.nixlore.dev> <198257.rc1007949077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198257#discussion_r1047283651
-X-GitHub-Login: etrunko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198257#discussion_r1047561435
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Diff finished.  Fri Oct 28 10:36:38 2022
 
-Try latest libgovirt which moved to meson and dropped Makefile support.
+We'll switch to meson on the next version bump and drop this patch.
