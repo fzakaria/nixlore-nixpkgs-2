@@ -1,41 +1,65 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "David Morgan" <djm_uk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seashells: init at 0.1.2
-Date: Tue, 13 Dec 2022 16:45:17 +0000
-Message-ID: <205939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seashells: init at 0.1.2
+Date: Tue, 13 Dec 2022 16:45:18 +0000
+Message-ID: <205939.patch.97ecf070e810@nixpkgs.nixlore.dev>
+In-Reply-To: <205939@nixpkgs.nixlore.dev>
+References: <205939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205939/commits/97ecf070e810b7e9f1ddf6b0c41ef16e08583eab
 X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add seashells python application, the official client for seashells.io ( https://seashells.io/ / https://github.com/anishathalye/seashells). "Seashells lets you pipe output from command-line programs to the web in real-time". 
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205939
-base-commit: fc9bff20b4700e91b23bd4e4da2cb19e4a9c3b2f
+ pkgs/applications/misc/seashells/default.nix | 26 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/misc/seashells/default.nix
+
+diff --git a/pkgs/applications/misc/seashells/default.nix b/pkgs/applications/misc/seashells/default.nix
+new file mode 100644
+index 000000000000..bc4d3cfdbfc3
+--- /dev/null
++++ b/pkgs/applications/misc/seashells/default.nix
+@@ -0,0 +1,26 @@
++{ lib, python3Packages }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "seashells";
++  version = "0.1.2";
++  format = "setuptools";
++
++  src = python3Packages.fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-RBs28FC7f82DrxRcmvTP9nljVpm7tjrGuvr05l32hDM=";
++  };
++
++  doCheck = false; # there are no tests
++  pythonImportsCheck = [ "seashells" ];
++
++  meta = with lib; {
++    homepage = "https://seashells.io/";
++    description = "Pipe command-line programs to seashells.io";
++    longDescription = ''
++      Official cient for seashells.io, which allows you to view
++      command-line output on the web, in real-time.
++    '';
++    license = licenses.mit;
++    maintainers = with maintainers; [ deejayem ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7eac3c6e11c9..801f998e46d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11462,6 +11462,8 @@ with pkgs;
+ 
+   skim = callPackage ../tools/misc/skim { };
+ 
++  seashells = callPackage ../applications/misc/seashells { };
++
+   seaweedfs = callPackage ../applications/networking/seaweedfs { };
+ 
+   sec = callPackage ../tools/admin/sec { };
