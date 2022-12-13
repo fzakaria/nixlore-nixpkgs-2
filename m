@@ -1,37 +1,83 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vaultwarden.webvault: 2022.11.1 -> 2022.10.0
-Date: Tue, 13 Dec 2022 17:21:51 +0000
-Message-ID: <205943.patch.5ad720fef434@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/vaultwarden: Update selenium tests for 2022.10.0
+Date: Tue, 13 Dec 2022 17:21:52 +0000
+Message-ID: <205943.patch.d37dca5f1474@nixpkgs.nixlore.dev>
 In-Reply-To: <205943@nixpkgs.nixlore.dev>
 References: <205943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205943/commits/5ad720fef434cf51576b622840728c842227bda7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205943/commits/d37dca5f1474ee08df0e0f17ee2d6d5d39196ee9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Downgrade to fix compatibility with vaultwarden 1.26.0.
+A few form element ids were changed around and a button was renamed.
 ---
- pkgs/tools/security/vaultwarden/webvault.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/vaultwarden.nix | 29 ++++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/tools/security/vaultwarden/webvault.nix b/pkgs/tools/security/vaultwarden/webvault.nix
-index f52a93ac0461..b2ac61fc8575 100644
---- a/pkgs/tools/security/vaultwarden/webvault.nix
-+++ b/pkgs/tools/security/vaultwarden/webvault.nix
-@@ -2,11 +2,11 @@
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index 408019666da3..87bea6633483 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -87,6 +87,9 @@ let
+                 testRunner = pkgs.writers.writePython3Bin "test-runner"
+                   {
+                     libraries = [ pkgs.python3Packages.selenium ];
++                    flakeIgnore = [
++                      "E501"
++                    ];
+                   } ''
  
- stdenv.mkDerivation rec {
-   pname = "vaultwarden-webvault";
--  version = "2022.11.1";
-+  version = "2022.10.0";
+                   from selenium.webdriver.common.by import By
+@@ -106,25 +109,25 @@ let
  
-   src = fetchurl {
-     url = "https://github.com/dani-garcia/bw_web_builds/releases/download/v${version}/bw_web_v${version}.tar.gz";
--    sha256 = "sha256-nd32Q0uTsnrdVPDe1Yglvkg2QcwgLR+x0dFvKSD8o8I=";
-+    hash = "sha256-Sf1YnOikjZmloTQvdrFH/UAevQqKQEkNNrCRUhvNZfA=";
-   };
+                   wait.until(EC.title_contains("Create Account"))
  
-   buildCommand = ''
+-                  driver.find_element(By.CSS_SELECTOR, 'input#email').send_keys(
+-                    '${userEmail}'
++                  driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_email').send_keys(
++                      '${userEmail}'
+                   )
+-                  driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
+-                    'A Cat'
++                  driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_name').send_keys(
++                      'A Cat'
+                   )
+-                  driver.find_element(By.CSS_SELECTOR, 'input#masterPassword').send_keys(
+-                    '${userPassword}'
++                  driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_master-password').send_keys(
++                      '${userPassword}'
+                   )
+-                  driver.find_element(By.CSS_SELECTOR, 'input#masterPasswordRetype').send_keys(
+-                    '${userPassword}'
++                  driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_confirm-master-password').send_keys(
++                      '${userPassword}'
+                   )
+ 
+-                  driver.find_element(By.XPATH, "//button[contains(., 'Submit')]").click()
++                  driver.find_element(By.XPATH, "//button[contains(., 'Create Account')]").click()
+ 
+                   wait.until_not(EC.title_contains("Create Account"))
+ 
+-                  driver.find_element(By.CSS_SELECTOR, 'input#masterPassword').send_keys(
+-                    '${userPassword}'
++                  driver.find_element(By.CSS_SELECTOR, 'input#login_input_master-password').send_keys(
++                      '${userPassword}'
+                   )
+                   driver.find_element(By.XPATH, "//button[contains(., 'Log In')]").click()
+ 
+@@ -133,10 +136,10 @@ let
+                   driver.find_element(By.XPATH, "//button[contains(., 'Add Item')]").click()
+ 
+                   driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
+-                    'secrets'
++                      'secrets'
+                   )
+                   driver.find_element(By.CSS_SELECTOR, 'input#loginPassword').send_keys(
+-                    '${storedPassword}'
++                      '${storedPassword}'
+                   )
+ 
+                   driver.find_element(By.XPATH, "//button[contains(., 'Save')]").click()
