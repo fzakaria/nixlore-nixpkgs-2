@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add muldefs to ldFlags, and fix GHC targetPrefix on android
-Date: Tue, 06 Dec 2022 22:26:41 +0000
-Message-ID: <192633.merged.1670365601@nixpkgs.nixlore.dev>
-In-Reply-To: <192633@nixpkgs.nixlore.dev>
-References: <192633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli: 1.25.42 -> 1.25.81
+Date: Tue, 13 Dec 2022 00:57:23 +0000
+Message-ID: <192949.c1347592949@nixpkgs.nixlore.dev>
+In-Reply-To: <192949@nixpkgs.nixlore.dev>
+References: <192949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192633
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192949#issuecomment-1347592949
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61f868c509db779586963da9171dfc7df9456e42.
+Superseded by #205384.
