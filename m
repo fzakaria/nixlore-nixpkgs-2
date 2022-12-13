@@ -1,17 +1,15 @@
-From: "jacob-pascual" <jacob-pascual@users.noreply.github.com>
+From: "skeuchel" <skeuchel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: Add option for inhibiting sleep
-Date: Mon, 12 Dec 2022 05:01:53 +0000
-Message-ID: <198239.c1345879620@nixpkgs.nixlore.dev>
-In-Reply-To: <198239@nixpkgs.nixlore.dev>
-References: <198239@nixpkgs.nixlore.dev>
+Subject: Re: `libseccomp` tests fail on `armv7l-linux`
+Date: Tue, 13 Dec 2022 07:42:25 +0000
+Message-ID: <198515.c1347873912@nixpkgs.nixlore.dev>
+In-Reply-To: <198515@nixpkgs.nixlore.dev>
+References: <198515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198239#issuecomment-1345879620
-X-GitHub-Login: jacob-pascual
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198515#issuecomment-1347873912
+X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could I bother you with a message in release notes as this is a notable change? @jacobgreenleaf
-
-Done! Thank you. 👍
+I can also build it successfully using qemu system emulation.
