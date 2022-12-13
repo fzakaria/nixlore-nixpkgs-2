@@ -1,21 +1,19 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbo: init at 1.7.0
-Date: Mon, 12 Dec 2022 16:50:51 +0000
-Message-ID: <200788.r1213942361@nixpkgs.nixlore.dev>
-In-Reply-To: <200788@nixpkgs.nixlore.dev>
-References: <200788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn2nix: add easy yarn & nodejs pkg overrides
+Date: Tue, 13 Dec 2022 01:01:35 +0000
+Message-ID: <200967.r1214578324@nixpkgs.nixlore.dev>
+In-Reply-To: <200967@nixpkgs.nixlore.dev>
+References: <200967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200788#pullrequestreview-1213942361
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200967#pullrequestreview-1214578324
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@dlip lgtm, but i have no write access to nixpkgs
+Awesome, it was always quite troublesome to perform those replacements.
 
-let me ping @nrdxp and @NickCao
-
-Reviewed-by: milahu <milahu@users.noreply.github.com>
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
