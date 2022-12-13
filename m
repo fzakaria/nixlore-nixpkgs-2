@@ -1,27 +1,30 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbidled: init at unstable-2022-10-30
-Date: Tue, 13 Dec 2022 07:01:39 +0000
-Message-ID: <197988.rc1046725065@nixpkgs.nixlore.dev>
-In-Reply-To: <197988.rc1045805277@nixpkgs.nixlore.dev>
-References: <197988@nixpkgs.nixlore.dev> <197988.rc1045805277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coder: fix web frontend building
+Date: Tue, 13 Dec 2022 22:12:34 +0000
+Message-ID: <197613.rc1047805071@nixpkgs.nixlore.dev>
+In-Reply-To: <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
+References: <197613@nixpkgs.nixlore.dev> <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197988#discussion_r1046725065
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1047805071
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mbidled/default.nix b/pkgs/tools/networking/mbidled/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/tools/coder/default.nix b/pkgs/development/tools/coder/default.nix
+> @@ -1,37 +1,93 @@
 > [...]
-> +    libev openssl
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "run command on mailbox change";
-> +    homepage = "https://github.com/zsugabubus/mbidled";
-> +    license = licenses.unlicense;
-> +    maintainers = with maintainers; [ laalsaas ];
+> +    hash = "sha256-RqdnX0oYUmJAzF3FAKHOUNMY5m8FN63c4Z/VBfJrupI=";
+>    };
+>  
+> -  # integration tests require network access
+> -  doCheck = false;
+> +  offlineCache = fetchYarnDeps {
+> +    yarnLock = src + "/site/yarn.lock";
+> +    sha256 = "sha256-0tZZK25bczcs4wISF5uqvbBsZ1zdKdj5GpnGSiWdNXI=";
 
-Upstream provides no information on whether this is supposed to run on darwin. I guess the author uses linux and doesn't really care about mac support, but as long as it's all posix C, it should run on macos anyways, but i can't check since i don't own a mac.
+nit
+```suggestion
+    hash = "sha256-0tZZK25bczcs4wISF5uqvbBsZ1zdKdj5GpnGSiWdNXI=";
+```
