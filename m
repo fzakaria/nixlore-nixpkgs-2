@@ -1,41 +1,192 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "AtilaSaraiva" <atilasaraiva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mendeley: 1.19.5 -> 2.80.1
-Date: Tue, 13 Dec 2022 20:59:06 +0000
-Message-ID: <205967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mendeley: 1.19.5 -> 2.80.1
+Date: Tue, 13 Dec 2022 20:59:07 +0000
+Message-ID: <205967.patch.ca598e048b5c@nixpkgs.nixlore.dev>
+In-Reply-To: <205967@nixpkgs.nixlore.dev>
+References: <205967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205967/commits/ca598e048b5c54eda2015e8db0d28604e80b8ca3
 X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated to the new mendeley reference manager since the old mendeley will lose support soon, if it didn't lose it already.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205967
-base-commit: bf6f2c40b6f6569b5b51846ddf59b20cbdfcfcb7
+ pkgs/applications/office/mendeley/default.nix | 148 +++---------------
+ 1 file changed, 22 insertions(+), 126 deletions(-)
+
+diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
+index e204e04008ca..01cd0956b728 100644
+--- a/pkgs/applications/office/mendeley/default.nix
++++ b/pkgs/applications/office/mendeley/default.nix
+@@ -1,147 +1,43 @@
+-{ fetchurl, lib, stdenv, mkDerivation, dpkg, which
+-, makeWrapper
+-, alsa-lib
+-, desktop-file-utils
+-, dbus
+-, libcap
+-, fontconfig
+-, freetype
+-, gcc
++{ lib
++, fetchurl
++, appimageTools
+ , gconf
+-, glib
+-, icu
+-, libxml2
+-, libxslt
+-, orc
+-, nss
+-, nspr
+-, qtbase
+-, qtsvg
+-, qtdeclarative
+-, qtwebchannel
+-, qtquickcontrols
+-, qtwebkit
+-, qtwebengine
+-, sqlite
+-, xorg
+-, zlib
+-# The provided wrapper does this, but since we don't use it
+-# we emulate the behavior.  The downside is that this
+-# will leave entries on your system after uninstalling mendeley.
+-# (they can be removed by running '$out/bin/install-mendeley-link-handler.sh -u')
+-, autorunLinkHandler ? true
+-# Update script
+-, writeScript
+-, runtimeShell
++, imagemagick
+ }:
+ 
+ let
+-  arch32 = "i686-linux";
++  name = "mendeley";
++  version = "2.80.1";
+ 
+-  arch = if stdenv.hostPlatform.system == arch32
+-    then "i386"
+-    else "amd64";
+-
+-  shortVersion = "1.19.5-stable";
+-
+-  version = "${shortVersion}_${arch}";
+-
+-  url = "http://desktop-download.mendeley.com/download/apt/pool/main/m/mendeleydesktop/mendeleydesktop_${version}.deb";
+-  sha256 = if stdenv.hostPlatform.system == arch32
+-    then "01x83a44qlxi937b128y8y0px0q4w37g72z652lc42kv50dhyy3f"
+-    else "1cagqq0xziznaj97z30bqfhrwjv3a4h83ckhwigq35nhk1ggq1ry";
+-
+-  deps = [
+-    qtbase
+-    qtsvg
+-    qtdeclarative
+-    qtwebchannel
+-    qtquickcontrols
+-    qtwebkit
+-    qtwebengine
+-    alsa-lib
+-    dbus
+-    freetype
+-    fontconfig
+-    gcc.cc
+-    gconf
+-    glib
+-    icu
+-    libcap
+-    libxml2
+-    libxslt
+-    nspr
+-    nss
+-    orc
+-    sqlite
+-    xorg.libX11
+-    xorg.xcbutilkeysyms
+-    xorg.libxcb
+-    xorg.libXcomposite
+-    xorg.libXext
+-    xorg.libXrender
+-    xorg.libXi
+-    xorg.libXcursor
+-    xorg.libXtst
+-    xorg.libXrandr
+-    xorg.xcbutilimage
+-    zlib
+-  ];
+-
+-in
+-
+-mkDerivation {
+-  pname = "mendeley";
+-  inherit version;
++  executableName = "${name}-reference-manager";
+ 
+   src = fetchurl {
+-    url = url;
+-    sha256 = sha256;
++    url = "https://static.mendeley.com/bin/desktop/mendeley-reference-manager-2.80.1-x86_64.AppImage";
++    sha256 = "sha256-uqmu7Yf4tXDlNGkeEZut4m339S6ZNKhAmej+epKLB/8=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ dpkg which ] ++ deps;
+-
+-  propagatedUserEnvPkgs = [ gconf ];
+-
+-  dontUnpack = true;
+-
+-  dontWrapQtApps = true;
+-
+-  installPhase = ''
+-    dpkg-deb -x $src $out
+-    mv $out/opt/mendeleydesktop/{bin,lib,share} $out
+-
+-    interpreter=$(patchelf --print-interpreter $(readlink -f $(which patchelf)))
+-    patchelf --set-interpreter $interpreter \
+-             --set-rpath ${lib.makeLibraryPath deps}:$out/lib \
+-             $out/bin/mendeleydesktop
+-
+-    wrapQtApp $out/bin/mendeleydesktop \
+-      --add-flags "--unix-distro-build" \
+-      ${lib.optionalString autorunLinkHandler # ignore errors installing the link handler
+-      ''--run "$out/bin/install-mendeley-link-handler.sh $out/bin/mendeleydesktop ||:"''}
++  appimageContents = appimageTools.extractType2 {
++    inherit name src;
++  };
++in appimageTools.wrapType2 rec {
++  inherit name src;
+ 
+-    # Remove bundled qt bits
+-    rm -rf $out/lib/qt
+-    rm $out/bin/qt* $out/bin/Qt*
++  extraInstallCommands = ''
++    mv $out/bin/${name} $out/bin/${executableName}
++    install -m 444 -D ${appimageContents}/${executableName}.desktop $out/share/applications/${executableName}.desktop
++    ${imagemagick}/bin/convert ${appimageContents}/${executableName}.png -resize 512x512 ${name}_512.png
++    install -m 444 -D ${name}_512.png $out/share/icons/hicolor/512x512/apps/${executableName}.png
+ 
+-    # Patch up link handler script
+-    wrapProgram $out/bin/install-mendeley-link-handler.sh \
+-      --prefix PATH ':' ${lib.makeBinPath [ which gconf desktop-file-utils ] }
++    substituteInPlace $out/share/applications/${executableName}.desktop \
++      --replace 'Exec=AppRun' 'Exec=${executableName}'
+   '';
+ 
+-  dontStrip = true;
+-  dontPatchELF = true;
+-
+-  updateScript = import ./update.nix { inherit writeScript runtimeShell; };
+-
+   meta = with lib; {
+     homepage = "https://www.mendeley.com";
+     description = "A reference manager and academic social network";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+-    platforms = [ "x86_64-linux" "i686-linux" ];
++    platforms = [ "x86_64-linux" ];
+     maintainers  = with maintainers; [ dtzWill ];
+   };
+ 
