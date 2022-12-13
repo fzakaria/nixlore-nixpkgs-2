@@ -1,17 +1,15 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode, vscodium: 1.73.1 -> 1.74.0
-Date: Tue, 13 Dec 2022 18:00:32 +0000
-Message-ID: <205080.c1349315273@nixpkgs.nixlore.dev>
-In-Reply-To: <205080@nixpkgs.nixlore.dev>
-References: <205080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-12-09
+Date: Tue, 13 Dec 2022 18:09:05 +0000
+Message-ID: <205270.c1349344512@nixpkgs.nixlore.dev>
+In-Reply-To: <205270@nixpkgs.nixlore.dev>
+References: <205270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205080#issuecomment-1349315273
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205270#issuecomment-1349344512
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn’t work for me. I tried building my home-manager configuration with a nixpkgs set to this PR’s head and VS Code still boots w/o extensions. For reference, my configuration: https://github.com/schuelermine/home-manager-configuration/tree/test/205080 (I had added a `nixpkgs-test` input in flake.nix and an overlay in config/vscode.nix that uses `nixpkgs-test`)
-
-EDIT: Maybe this is a home-manager issue? It probably is… `extensions.json` would need to be put in the extensions folder, I think.
+@NickCao The maintainer’s PR for systemd 252.3 (motivated by yet another issue) has just been filed as https://github.com/NixOS/nixpkgs/pull/205946, but I don’t undersrand enough about how staging works to tell if it’ll be able to go in this cycle.
