@@ -1,39 +1,56 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <vincent@yaxi.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pulumi, pulumiPackages.pulumi-language-python: 3.48.0 -> 3.49.0
-Date: Tue, 13 Dec 2022 18:24:49 +0000
-Message-ID: <205951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pulumi, pulumiPackages.pulumi-language-python: 3.48.0 -> 3.49.0
+Date: Tue, 13 Dec 2022 18:24:50 +0000
+Message-ID: <205951.patch.e16b45e834ce@nixpkgs.nixlore.dev>
+In-Reply-To: <205951@nixpkgs.nixlore.dev>
+References: <205951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205951/commits/e16b45e834cef35a6bf7039cae05f19c45e711ed
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205951
-base-commit: 28c1f459e8b1b06420bfaa2f59c4638b40750b5c
+ pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix | 2 +-
+ pkgs/tools/admin/pulumi/default.nix                         | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix b/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix
+index 658755fcf2f8..1bd996e88b41 100644
+--- a/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix
++++ b/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix
+@@ -10,7 +10,7 @@ buildGoModule rec {
+ 
+   sourceRoot = "${src.name}/sdk";
+ 
+-  vendorHash = "sha256-IZIdLmNGMFjRdkLPoE9UyON3pX/GBIgz/rv108v8iLY=";
++  vendorHash = "sha256-gM3VpX6r/BScUyvk/XefAfbx0qYzdzSBGaWZN+89BS8=";
+ 
+   postPatch = ''
+     # Requires network
+diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
+index d892f6d0ceed..f65c76160c1a 100644
+--- a/pkgs/tools/admin/pulumi/default.nix
++++ b/pkgs/tools/admin/pulumi/default.nix
+@@ -14,16 +14,16 @@
+ 
+ buildGoModule rec {
+   pname = "pulumi";
+-  version = "3.48.0";
++  version = "3.49.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-8lHNcRYvKa9CJDWe4g4h24TY6mwfYfyQwBcQ4cY/tdQ=";
++    hash = "sha256-WO+bTkTIAyaXl3nYwsMUTdovsYibivfGsKz6A7wj2zM=";
+   };
+ 
+-  vendorSha256 = "sha256-igZfXUrYA6m42WrBQkQYyGe5p9C8h66Hkezf9a1XFo0=";
++  vendorSha256 = "sha256-q7ZusTYD8l2RyiwP/Wf6dP6AoosWEwpaylbdhfE5cUA=";
+ 
+   sourceRoot = "source/pkg";
+ 
