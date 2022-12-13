@@ -1,41 +1,67 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.pythonlib:_0.15.0_=E2=86=92_0.15.1?=
-Date: Tue, 13 Dec 2022 07:56:31 +0000
-Message-ID: <205886@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.pythonlib:_0.15.0_=E2=86=92_0.15.1?=
+Date: Tue, 13 Dec 2022 07:56:32 +0000
+Message-ID: <205886.patch.e656ac406a50@nixpkgs.nixlore.dev>
+In-Reply-To: <205886@nixpkgs.nixlore.dev>
+References: <205886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205886/commits/e656ac406a50aca4a01d0b143edcc413ab4cfa63
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Support for OCaml 5 & 4.14
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/205886
-base-commit: 84575b0bd882be979516f4fecfe4d7c8de8f6a92
+ .../ocaml-modules/janestreet/0.15.nix         |  6 ++---
+ .../ocaml-modules/janestreet/pythonlib.patch  | 22 -------------------
+ 2 files changed, 3 insertions(+), 25 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/janestreet/pythonlib.patch
+
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+index 676bea0e47fe..7201bc207aaa 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+@@ -826,11 +826,11 @@ with self;
+ 
+   pythonlib = janePackage {
+     pname = "pythonlib";
+-    hash = "0p88vmp19zmr0r58dz6sawsmbn4yi2vyymad2c82kp93kg66nm1v";
++    version = "0.15.1";
++    hash = "sha256-j8WXVTEiBmHtoTjkbnIh31vC4IghfAMaEL19nDLx3mc=";
+     meta.description = "A library to help writing wrappers around ocaml code for python";
+-    patches = lib.optional (lib.versionAtLeast ocaml.version "4.13") ./pythonlib.patch;
++    buildInputs = [ ppx_optcomp ];
+     propagatedBuildInputs = [ ppx_expect ppx_let ppx_python stdio typerep ];
+-    meta.broken = lib.versionAtLeast ocaml.version "4.14";
+   };
+ 
+   re2 = janePackage {
+diff --git a/pkgs/development/ocaml-modules/janestreet/pythonlib.patch b/pkgs/development/ocaml-modules/janestreet/pythonlib.patch
+deleted file mode 100644
+index 71a32fd0236c..000000000000
+--- a/pkgs/development/ocaml-modules/janestreet/pythonlib.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-diff --git a/src/type.ml b/src/type.ml
+-index 8a9e648..3f3b0e9 100644
+---- a/src/type.ml
+-+++ b/src/type.ml
+-@@ -31,12 +31,12 @@ let of_type_desc type_desc ~env =
+-     | Tunivar _ -> Or_error.error_string "not handled: Tunivar"
+-     | Tvariant _ -> Or_error.error_string "not handled: Tvariant"
+-     | Tnil -> Or_error.error_string "not handled: Tnil"
+--    | Tobject (_, _) -> Or_error.error_string "not handled: Tobject"
+--    | Tfield (_, _, _, _) -> Or_error.error_string "not handled: Tfield"
+--    | Tpackage (_, _, _) -> Or_error.error_string "not handled: Tpackage"
+--    | Tpoly (_, _) -> Or_error.error_string "not handled: Tpoly"
+-+    | Tobject _ -> Or_error.error_string "not handled: Tobject"
+-+    | Tfield _ -> Or_error.error_string "not handled: Tfield"
+-+    | Tpackage _ -> Or_error.error_string "not handled: Tpackage"
+-+    | Tpoly _ -> Or_error.error_string "not handled: Tpoly"
+-     | Tlink e -> walk e.desc
+--    | Tsubst e -> walk e.desc
+-+    | Tsubst (e, _) -> walk e.desc
+-     | Ttuple es ->
+-       let%bind tuple = List.map es ~f:(fun e -> walk e.desc) |> Or_error.all in
+-       (match tuple with
