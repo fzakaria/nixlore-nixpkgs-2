@@ -1,17 +1,24 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale: honor config.networking.proxy.httpsProxy
-Date: Wed, 14 Dec 2022 03:12:15 +0000
-Message-ID: <205869.r1216717643@nixpkgs.nixlore.dev>
-In-Reply-To: <205869@nixpkgs.nixlore.dev>
-References: <205869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terraform-providers: update 2022-12-14
+Date: Wed, 14 Dec 2022 03:15:08 +0000
+Message-ID: <206009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205869#pullrequestreview-1216717643
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206009
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-Looks fine to me in general, but I think you need to pull in a couple more envvars to make this work fully correctly. Thanks for the PR!
+https://github.com/NixOS/nixpkgs/actions/runs/3691374596
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206009
+base-commit: 03354f45abe4241a2bdacf569f0711c53b2bb8e6
