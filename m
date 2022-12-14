@@ -1,42 +1,93 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "MinerSebas" <scherthan_sebastian@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/samba-wsdd: Add `openFirewall` option
-Date: Wed, 14 Dec 2022 14:54:59 +0000
-Message-ID: <206088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/samba-wsdd: Add `openFirewall` option
+Date: Wed, 14 Dec 2022 14:55:00 +0000
+Message-ID: <206088.patch.f8a803375d39@nixpkgs.nixlore.dev>
+In-Reply-To: <206088@nixpkgs.nixlore.dev>
+References: <206088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206088/commits/f8a803375d3912eaf1e8ee1ecdf0bf8e061231c0
 X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added an `openfirewall` option to the `samba-wsdd` module.
-Can be seen as a follow-up to #141861.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206088
-base-commit: 86487654e591970b27b684d7c7d36de65463cd3d
+ .../services/network-filesystems/samba-wsdd.nix  | 16 ++++++++++++++--
+ nixos/tests/samba-wsdd.nix                       |  6 ++----
+ 2 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/network-filesystems/samba-wsdd.nix b/nixos/modules/services/network-filesystems/samba-wsdd.nix
+index 24407f05de6a..a1ddb6069741 100644
+--- a/nixos/modules/services/network-filesystems/samba-wsdd.nix
++++ b/nixos/modules/services/network-filesystems/samba-wsdd.nix
+@@ -15,10 +15,16 @@ in {
+         ::: {.note}
+         If you use the firewall consider adding the following:
+ 
+-            networking.firewall.allowedTCPPorts = [ 5357 ];
+-            networking.firewall.allowedUDPPorts = [ 3702 ];
++            services.samba-wsdd.openFirewall = true;
+         :::
+       '');
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Whether to automatically open the necessary ports in the firewall.
++        '';
++      };
+       interface = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+@@ -68,6 +74,9 @@ in {
+   };
+ 
+   config = mkIf cfg.enable {
++    warnings = optional
++      (config.services.samba.openFirewall && !cfg.openFirewall)
++      "If samba.openFirewall is true, then samba-wsdd.openFirewall should also be true.";
+ 
+     environment.systemPackages = [ pkgs.wsdd ];
+ 
+@@ -120,5 +129,8 @@ in {
+         SystemCallFilter = "~@cpu-emulation @debug @mount @obsolete @privileged @resources";
+       };
+     };
++
++    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ 5357 ];
++    networking.firewall.allowedUDPPorts = mkIf cfg.openFirewall [ 3702 ];
+   };
+ }
+diff --git a/nixos/tests/samba-wsdd.nix b/nixos/tests/samba-wsdd.nix
+index 0e3185b0c684..666a626d1b4a 100644
+--- a/nixos/tests/samba-wsdd.nix
++++ b/nixos/tests/samba-wsdd.nix
+@@ -8,25 +8,23 @@ import ./make-test-python.nix ({ pkgs, ... }:
+     client_wsdd = { pkgs, ... }: {
+       services.samba-wsdd = {
+         enable = true;
++        openFirewall = true;
+         interface = "eth1";
+         workgroup = "WORKGROUP";
+         hostname = "CLIENT-WSDD";
+         discovery = true;
+         extraOptions = [ "--no-host" ];
+       };
+-      networking.firewall.allowedTCPPorts = [ 5357 ];
+-      networking.firewall.allowedUDPPorts = [ 3702 ];
+     };
+ 
+     server_wsdd = { ... }: {
+       services.samba-wsdd = {
+         enable = true;
++        openFirewall = true;
+         interface = "eth1";
+         workgroup = "WORKGROUP";
+         hostname = "SERVER-WSDD";
+       };
+-      networking.firewall.allowedTCPPorts = [ 5357 ];
+-      networking.firewall.allowedUDPPorts = [ 3702 ];
+     };
+   };
+ 
