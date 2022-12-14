@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] pyproj: 3.4.0 -> 3.4.1
-Date: Wed, 14 Dec 2022 02:28:29 +0000
-Message-ID: <206004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyproj: 3.4.0 -> 3.4.1
+Date: Wed, 14 Dec 2022 02:28:30 +0000
+Message-ID: <206004.patch.a2e21d8c4afc@nixpkgs.nixlore.dev>
+In-Reply-To: <206004@nixpkgs.nixlore.dev>
+References: <206004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206004/commits/a2e21d8c4afc6dbcb4d0a54cbcea974d824223a1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #205942.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit db4178543cf40bb4ae1a907e8b9679dbc879ac76)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206004
-base-commit: 4f9303f94a889f3b032447d10679788984422542
+ pkgs/development/python-modules/pyproj/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
+index 35ff129e2681..65dc1c74ea84 100644
+--- a/pkgs/development/python-modules/pyproj/default.nix
++++ b/pkgs/development/python-modules/pyproj/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyproj";
+-  version = "3.4.0";
++  version = "3.4.1";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "pyproj4";
+     repo = "pyproj";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-EXPeDNGr6eAAsLXCkV9mmkNDO1KScjZYgmBPzt+A1OU=";
++    hash = "sha256-SbuamcVXvbV5eGm08jhbp1yBno60vkniHrH5xrPej2A=";
+   };
+ 
+   # force pyproj to use ${proj}
