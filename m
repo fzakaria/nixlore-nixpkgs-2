@@ -1,39 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python310Packages.coincurve: 17.0.0 -> 18.0.0
-Date: Wed, 14 Dec 2022 23:09:25 +0000
-Message-ID: <206150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] secp256k1: unstable-2022-02-06 -> 0.2.0
+Date: Wed, 14 Dec 2022 23:09:26 +0000
+Message-ID: <206150.patch.e585a385602c@nixpkgs.nixlore.dev>
+In-Reply-To: <206150@nixpkgs.nixlore.dev>
+References: <206150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206150/commits/e585a385602c0f036228ed24872dcfddaa906426
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206150
-base-commit: b3c86fff5bcfd65fff9a76a093315c9a585087bf
+ pkgs/tools/security/secp256k1/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/security/secp256k1/default.nix b/pkgs/tools/security/secp256k1/default.nix
+index bae83462872b..946bc01c4e8a 100644
+--- a/pkgs/tools/security/secp256k1/default.nix
++++ b/pkgs/tools/security/secp256k1/default.nix
+@@ -4,16 +4,15 @@
+ , autoreconfHook
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "secp256k1";
+-
+-  version = "unstable-2022-02-06";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bitcoin-core";
+     repo = "secp256k1";
+-    rev = "5dcc6f8dbdb1850570919fc9942d22f728dbc0af";
+-    sha256 = "x9qG2S6tBSRseWaFIN9N2fRpY1vkv8idT3d3rfJnmaU=";
++    rev = "v${version}";
++    sha256 = "sha256-wYJIMCoo6ryeQN4ZnvEkJ5/332+AkaOwgplDuQQC5MU=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+@@ -21,10 +20,7 @@ stdenv.mkDerivation {
+   configureFlags = [
+     "--enable-benchmark=no"
+     "--enable-exhaustive-tests=no"
+-    "--enable-experimental"
+-    "--enable-module-ecdh"
+     "--enable-module-recovery"
+-    "--enable-module-schnorrsig"
+     "--enable-tests=yes"
+   ];
+ 
