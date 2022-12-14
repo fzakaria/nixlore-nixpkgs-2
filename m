@@ -1,30 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.mkdocstrings: add changelog to meta
-Date: Wed, 14 Dec 2022 12:06:29 +0000
-Message-ID: <206067.patch.37e95078fd4b@nixpkgs.nixlore.dev>
-In-Reply-To: <206067@nixpkgs.nixlore.dev>
-References: <206067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: detect duplicate modules
+Date: Wed, 14 Dec 2022 12:09:20 +0000
+Message-ID: <206061.rc1048391904@nixpkgs.nixlore.dev>
+In-Reply-To: <206061.rc1048375131@nixpkgs.nixlore.dev>
+References: <206061@nixpkgs.nixlore.dev> <206061.rc1048375131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206067/commits/37e95078fd4b3c2003cbac8e75dd209b78982b9d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206061#discussion_r1048391904
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mkdocstrings/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+> @@ -248,6 +266,7 @@ in
+>    };
+>  
+>    modsecurity-nginx = {
+> +    name = "modsecurity";
 
-diff --git a/pkgs/development/python-modules/mkdocstrings/default.nix b/pkgs/development/python-modules/mkdocstrings/default.nix
-index 046e0cd22ed8..9bd577c7fa91 100644
---- a/pkgs/development/python-modules/mkdocstrings/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings/default.nix
-@@ -61,6 +61,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Automatic documentation from sources for MkDocs";
-     homepage = "https://github.com/mkdocstrings/mkdocstrings";
-+    changelog = "https://github.com/mkdocstrings/mkdocstrings/blob/${version}/CHANGELOG.md";
-     license = licenses.isc;
-     maintainers = with maintainers; [ fab ];
-   };
+Official package name - ModSecurity v3 Nginx Connector. Can be renamed to modsecurity-nginx.
+In version 3.x, the ModSecurity package has been completely redesigned. In version 3.x ModSecurity has been completely redesigned into library - libmodsecurity. And added apache and nginx connectors.
+That's why we have two different modules now.
