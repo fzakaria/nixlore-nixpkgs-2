@@ -1,17 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
-Date: Wed, 14 Dec 2022 10:52:18 +0000
-Message-ID: <202022.c1350907019@nixpkgs.nixlore.dev>
-In-Reply-To: <202022@nixpkgs.nixlore.dev>
-References: <202022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 251.8 -> 252.1
+Date: Wed, 14 Dec 2022 13:50:40 +0000
+Message-ID: <201558.c1351393541@nixpkgs.nixlore.dev>
+In-Reply-To: <201558@nixpkgs.nixlore.dev>
+References: <201558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1350907019
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201558#issuecomment-1351393541
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think `elmPackages` stuff should not be impacted by upgrade since we build with specific ghc version.
+@alexshpilkin I think I ran into the same / a very similar issue when booting an aarch64 VM (ran by UTM) on a M2 Macbook.
 
-It was affected due to changes in overrides and/or a hackage update, but we've fixed those problems.
+In my case, I got a red "Error getting loaded image path: ?" since updating sd-boot.
+
+I'll check if using 252.3 solves this, but the rebuild might take a while…
