@@ -1,41 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.jedi: add changelog to meta
-Date: Wed, 14 Dec 2022 06:50:19 +0000
-Message-ID: <206030.patch.332debee1d8a@nixpkgs.nixlore.dev>
-In-Reply-To: <206030@nixpkgs.nixlore.dev>
-References: <206030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] src-cli: init at 4.5.0
+Date: Wed, 14 Dec 2022 06:53:34 +0000
+Message-ID: <205931.rc1048078721@nixpkgs.nixlore.dev>
+In-Reply-To: <205931.patch.530e9ee1e918@nixpkgs.nixlore.dev>
+References: <205931@nixpkgs.nixlore.dev> <205931.patch.530e9ee1e918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206030/commits/332debee1d8a2cc52020fc363841f0d261cb0f92
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205931#discussion_r1048078721
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jedi/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/misc/src-cli/default.nix b/pkgs/development/tools/misc/src-cli/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  vendorSha256 = "sha256-18i/jdESkbvYHGwiKVpLMP5tnfBgiYV+sspk1iUGjOo=";
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Command line interface to Sourcegraph";
+> +    homepage = "https://github.com/sourcegraph/src-cli";
 
-diff --git a/pkgs/development/python-modules/jedi/default.nix b/pkgs/development/python-modules/jedi/default.nix
-index 8d34042384e6..2235cb909c01 100644
---- a/pkgs/development/python-modules/jedi/default.nix
-+++ b/pkgs/development/python-modules/jedi/default.nix
-@@ -13,6 +13,7 @@ buildPythonPackage rec {
-   pname = "jedi";
-   version = "0.18.2";
-   format = "setuptools";
-+
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-@@ -47,8 +48,9 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/davidhalter/jedi";
-     description = "An autocompletion tool for Python that can be used for text editors";
-+    homepage = "https://github.com/davidhalter/jedi";
-+    changelog = "https://github.com/davidhalter/jedi/blob/${version}/CHANGELOG.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
-   };
+Add the changelog to meta will allow tools (e.g., `nix-update`) to add the changelog entry to the commit.
+
+```suggestion
+    homepage = "https://github.com/sourcegraph/src-cli";
+    changelog = "https://github.com/sourcegraph/src-cli/blob/${version}/CHANGELOG.md";
+```
