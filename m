@@ -1,31 +1,27 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emscripten: add raitobezarius as maintainer
-Date: Wed, 14 Dec 2022 02:41:33 +0000
-Message-ID: <206005.patch.fc35c4e9766f@nixpkgs.nixlore.dev>
-In-Reply-To: <206005@nixpkgs.nixlore.dev>
-References: <206005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscripten: 3.1.17 -> 3.1.24
+Date: Wed, 14 Dec 2022 02:43:37 +0000
+Message-ID: <206005.rc1047955336@nixpkgs.nixlore.dev>
+In-Reply-To: <206005.patch.fc35c4e9766f@nixpkgs.nixlore.dev>
+References: <206005@nixpkgs.nixlore.dev> <206005.patch.fc35c4e9766f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206005/commits/fc35c4e9766f15139e809ab8dd0f7a72d8af0342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206005#discussion_r1047955336
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/emscripten/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+> @@ -2,31 +2,39 @@
+> [...]
+> -    yarnNix = ./yarn.nix;
+> +    inherit pname version src;
+> +
+> +    npmDepsHash = "sha256-ejuHR2BpAUStWjuvQuGE6ko4byF4GBl6FJBshxlknQk=";
+> +
+> +    # Do not build.
+> +    buildPhase = ''
+> +      echo no build
 
-diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index a99e06f7fbab..bb6380995808 100644
---- a/pkgs/development/compilers/emscripten/default.nix
-+++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -128,7 +128,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/emscripten-core/emscripten";
-     description = "An LLVM-to-JavaScript Compiler";
-     platforms = platforms.all;
--    maintainers = with maintainers; [ qknight matthewbauer ];
-+    maintainers = with maintainers; [ qknight matthewbauer raitobezarius ];
-     license = licenses.ncsa;
-   };
- }
+I guess `dontNpmBuild = true; dontBuild = true;` would work here?
