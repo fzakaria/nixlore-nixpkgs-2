@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lustre-v6: 6.103.3 -> 6.107.1
-Date: Wed, 14 Dec 2022 19:18:56 +0000
-Message-ID: <206095.rc1048871848@nixpkgs.nixlore.dev>
-In-Reply-To: <206095.rc1048869074@nixpkgs.nixlore.dev>
-References: <206095@nixpkgs.nixlore.dev> <206095.rc1048869074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.10.2 -> 3.10.3
+Date: Wed, 14 Dec 2022 19:26:01 +0000
+Message-ID: <206116.r1218098415@nixpkgs.nixlore.dev>
+In-Reply-To: <206116@nixpkgs.nixlore.dev>
+References: <206116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206095#discussion_r1048871848
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206116#pullrequestreview-1218098415
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/lustre-v6/default.nix b/pkgs/development/ocaml-modules/lustre-v6/default.nix
-> @@ -1,29 +1,30 @@
-> [...]
->  buildDunePackage rec {
->    pname = "lustre-v6";
-> -  version = "6.103.3";
-> +  version = "6.107.1";
->  
->    useDune2 = true;
->  
->    minimalOCamlVersion = "4.05";
+Approved.
 
-Done.
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
