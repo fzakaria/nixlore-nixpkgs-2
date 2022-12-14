@@ -1,52 +1,41 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sish: 2.8.1 -> 2.9.2
-Date: Wed, 14 Dec 2022 16:50:18 +0000
-Message-ID: <206093.c1351759806@nixpkgs.nixlore.dev>
-In-Reply-To: <206093@nixpkgs.nixlore.dev>
-References: <206093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/exim: allow using service credentials
+Date: Wed, 14 Dec 2022 16:58:11 +0000
+Message-ID: <206102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206093#issuecomment-1351759806
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206102
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I test this?
+By settings `User=` to the actual Exim user, systemd will ensure that the credentials directory will have the correct ownership, allowing users to utilize `LoadCredential=`.  Exim still gets started as root (and drops privileges) to preserve the previous behavior.
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-206093]$ sish   --ssh-address=:22 \
-  --http-address=:80 \
-  --https-address=:443 \
-  --https=true \
-  --https-certificate-directory=/ssl \
-  --authentication-keys-directory=/pubkeys \
-  --private-keys-directory=/keys \
-  --bind-random-ports=false
-panic: runtime error: invalid memory address or nil pointer dereference
-[signal SIGSEGV: segmentation violation code=0x1 addr=0x20 pc=0xae6b2d]
+###### Description of changes
 
-goroutine 1 [running]:
-github.com/antoniomika/sish/utils.loadKeys.func2({0x7fffc451908c, 0x8}, {0x0, 0x0}, {0xdc1c60?, 0xc000437ce0})
-        github.com/antoniomika/sish/utils/utils.go:418 +0x4d
-path/filepath.WalkDir({0x7fffc451908c, 0x8}, 0xc000593b70)
-        path/filepath/path.go:482 +0x50
-github.com/antoniomika/sish/utils.loadKeys()
-        github.com/antoniomika/sish/utils/utils.go:417 +0xb0
-github.com/antoniomika/sish/utils.WatchKeys()
-        github.com/antoniomika/sish/utils/utils.go:349 +0x1d
-github.com/antoniomika/sish/sshmuxer.Start()
-        github.com/antoniomika/sish/sshmuxer/sshmuxer.go:62 +0x2c9
-github.com/antoniomika/sish/cmd.runCommand(0x1581aa0?, {0xc803b2?, 0x8?, 0x8?})
-        github.com/antoniomika/sish/cmd/sish.go:222 +0x17
-github.com/spf13/cobra.(*Command).execute(0x1581aa0, {0xc0000360a0, 0x8, 0x8})
-        github.com/spf13/cobra@v1.6.1/command.go:920 +0x847
-github.com/spf13/cobra.(*Command).ExecuteC(0x1581aa0)
-        github.com/spf13/cobra@v1.6.1/command.go:1044 +0x3bd
-github.com/spf13/cobra.(*Command).Execute(...)
-        github.com/spf13/cobra@v1.6.1/command.go:968
-github.com/antoniomika/sish/cmd.Execute(...)
-        github.com/antoniomika/sish/cmd/sish.go:217
-main.main()
-        github.com/antoniomika/sish/main.go:12 +0x25
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206102
+base-commit: f03bf68ed382ba440629a38a164272ff55b09425
