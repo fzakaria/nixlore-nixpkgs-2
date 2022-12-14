@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flake/nixosSystem: pass the final lib to eval-config.nix
-Date: Thu, 01 Dec 2022 21:23:13 +0000
-Message-ID: <160459.c1334462560@nixpkgs.nixlore.dev>
-In-Reply-To: <160459@nixpkgs.nixlore.dev>
-References: <160459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] home-assistant: custom components and lovelace modules
+Date: Wed, 14 Dec 2022 01:00:03 +0000
+Message-ID: <160346.c1350195394@nixpkgs.nixlore.dev>
+In-Reply-To: <160346@nixpkgs.nixlore.dev>
+References: <160346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160459#issuecomment-1334462560
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160346#issuecomment-1350195394
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks innocent, but it is a significant shift in what `lib` means.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Currently:
-
-`nixpkgsFlake.lib`: all the functions (and more) that the flake needs to expose, merged in with the Nixpkgs function library
-`lib` module argument: the Nixpkgs function library
-
-After this:
-
-`nixpkgsFlake.lib`: the better of the two `lib`s that includes NixOS functions and possibly more
-`lib` module argument: who knows
-
-So this doesn't look like an unambiguous improvement.
+https://discourse.nixos.org/t/what-are-your-plans-for-nixos-23-05/23965/6
