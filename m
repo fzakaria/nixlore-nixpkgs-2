@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.nltk: 3.7 -> 3.8
-Date: Wed, 14 Dec 2022 03:04:01 +0000
-Message-ID: <206008.patch.7be608ac68b6@nixpkgs.nixlore.dev>
-In-Reply-To: <206008@nixpkgs.nixlore.dev>
-References: <206008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: honor config.networking.proxy.httpsProxy
+Date: Wed, 14 Dec 2022 03:07:19 +0000
+Message-ID: <205869.rc1047967186@nixpkgs.nixlore.dev>
+In-Reply-To: <205869.patch.fb2bf9887938@nixpkgs.nixlore.dev>
+References: <205869@nixpkgs.nixlore.dev> <205869.patch.fb2bf9887938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206008/commits/7be608ac68b6ccfbc27395cea6c58a9e3e71035c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205869#discussion_r1047967186
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nltk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+> @@ -60,6 +61,8 @@ in {
+>          ''"FLAGS=--tun ${lib.escapeShellArg cfg.interfaceName}"''
+>        ] ++ (lib.optionals (cfg.permitCertUid != null) [
+>          "TS_PERMIT_CERT_UID=${cfg.permitCertUid}"
+> +      ]) ++ (lib.optionals (httpsProxy != null) [
+> +        "HTTPS_PROXY=${httpsProxy}"
 
-diff --git a/pkgs/development/python-modules/nltk/default.nix b/pkgs/development/python-modules/nltk/default.nix
-index 9beeb4cb0a69..9b290730be9d 100644
---- a/pkgs/development/python-modules/nltk/default.nix
-+++ b/pkgs/development/python-modules/nltk/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "nltk";
--  version = "3.7";
-+  version = "3.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    hash = "sha256-1lB9ZGDOx21wr+pCQqImp1QvhcZpF3ucf1YrfPGwVQI=";
-+    hash = "sha256-dLMIJqN9eNU0JxBbvQN92IAlG+Jp/KZO5TCDikbtVfw=";
-   };
- 
-   propagatedBuildInputs = [
+We also need to propagate HTTP_PROXY (some of tailscaled's outbound connections are Noise over cleartext HTTP) and NO_PROXY (so things like connecting to localhost still work).
+
+You also probably want to pull the values from config.networking.proxy.envVars.{no_proxy, http_proxy, https_proxy}, because at least no_proxy gets some default value treatment between the user-specified config and the final value.
