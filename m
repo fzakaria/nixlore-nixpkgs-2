@@ -1,70 +1,76 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Rakagami" <Rakagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-jwt: init at 1.4
-Date: Wed, 14 Dec 2022 12:14:57 +0000
-Message-ID: <206071.patch.a65b7972dde1@nixpkgs.nixlore.dev>
-In-Reply-To: <206071@nixpkgs.nixlore.dev>
-References: <206071@nixpkgs.nixlore.dev>
+Subject: Creating a venv environment within a python application with a shell.nix "freezes" the nix environment
+Date: Wed, 14 Dec 2022 12:17:38 +0000
+Message-ID: <206360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206071/commits/a65b7972dde1eb7e46ace60fb983f0a2f0b1bb4c
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206360
+X-GitHub-Login: Rakagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/cpp-jwt/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/cpp-jwt/default.nix
+**Describe the bug**
 
-diff --git a/pkgs/development/libraries/cpp-jwt/default.nix b/pkgs/development/libraries/cpp-jwt/default.nix
-new file mode 100644
-index 000000000000..c2c24238b150
---- /dev/null
-+++ b/pkgs/development/libraries/cpp-jwt/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, openssl, gtest, nlohmann_json }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cpp-jwt";
-+  version = "1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "arun11299";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-5hVsFanTCT/uLLXrnb2kMvmL6qs9RXVkvxdWaT6m4mk=";
-+  };
-+
-+  cmakeFlags = [
-+    "-DCPP_JWT_USE_VENDORED_NLOHMANN_JSON=OFF"
-+    "-DCPP_JWT_BUILD_EXAMPLES=OFF"
-+  ];
-+
-+  nativeBuildInputs = [ cmake gtest ];
-+
-+  buildInputs = [ openssl nlohmann_json ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "JSON Web Token library for C++";
-+    homepage = "https://github.com/arun11299/cpp-jwt";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fpletz ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f323a3ed1a9b..cdaf86c67bb9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18766,6 +18766,8 @@ with pkgs;
-     boost = boost169; # fatal error: 'boost/asio/stream_socket_service.hpp' file not found
-   };
- 
-+  cpp-jwt = callPackage ../development/libraries/cpp-jwt { };
-+
-   ubus = callPackage ../development/libraries/ubus { };
- 
-   uci = callPackage ../development/libraries/uci { };
+I have a python application for which I created a `shell.nix` that builds a python application with it and makes a shell with it with `pkgs.mkShell`. If I create (outside of the nix environment) a venv environment in the same directory as the python application and `shell.nix` file, this causes somehow the nix environment to "freeze". This means no changes I make to the python code/project is used by the built nix environment.
+
+**Steps To Reproduce**
+
+I have tested this on my machine that uses nix 2.11.0
+
+I created a repository with a minimal example of this and instructions on how to reproduce this problem in the README.md:
+
+https://github.com/Rakagami/nix_venv_example
+
+I will write down the steps again here as follows:
+
+1. Clone example repository and run these commands
+
+```
+❯ git clone git@github.com:Rakagami/nix_venv_example.git example_repo && cd example_repo
+example_repo ❯ nix-shell --pure --run "example"
+[... derivation building ...]
+This is an Example!
+example_repo ❯
+```
+
+2. Create a venv environment within the `example_repo`, 
+
+```
+example_repo ❯ python3 -m venv .venv && source .venv/bin/activate
+example_repo (example_repo) ❯ pip install . && example
+[... pip installing ...]
+This is an Example!
+example_repo (example_repo) ❯
+```
+
+3. Deactivate `example_repo` venv environment, change the example output and run nix-shell again
+
+```
+example_repo (example_repo) ❯ deactivate
+example_repo ❯ sed -i "s/This is an Example/This is a changed Example/g" src/example.py
+example_repo ❯ python3 -m venv .venv && source .venv/bin/activate
+example_repo ❯ nix-shell --pure --run "example"
+[... derivation building ...]
+This is an Example!
+example_repo ❯
+```
+
+Now we can see that the changes we now make on the python project do not get build in the nix environment.
+
+**Expected behavior**
+
+Expected behavior is that we see the output `This is a changed Example` at the end of the third step.
+
+**`nix-env --version` output**
+
+```
+nix-env (Nix) 2.11.0
+```
+
+**Additional context**
+
+I added some other details in the README.md which boils down to the same conclusion that the nix environment somehow got "frozen", where even by deleting the `src/example.py` entirely or deleting the `.venv` folder lead to the same result
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/206360
