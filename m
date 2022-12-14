@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qovery-cli: 0.46.4 -> 0.46.7
-Date: Wed, 14 Dec 2022 20:54:39 +0000
-Message-ID: <206101.merged.1671051279@nixpkgs.nixlore.dev>
-In-Reply-To: <206101@nixpkgs.nixlore.dev>
-References: <206101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome.mutter: Drop unneeded patch
+Date: Wed, 14 Dec 2022 20:55:44 +0000
+Message-ID: <206080.merged.1671051344@nixpkgs.nixlore.dev>
+In-Reply-To: <206080@nixpkgs.nixlore.dev>
+References: <206080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206101
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206080
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1ecb04a0d128894cc24bb8786e878a36b4a9605.
+Merged into master as 99283ec7944869f25cf43d785581925aebc7567b.
