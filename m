@@ -1,40 +1,39 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "apeschar" <apeschar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: detect duplicate modules
-Date: Wed, 14 Dec 2022 12:28:47 +0000
-Message-ID: <206061.rc1048409189@nixpkgs.nixlore.dev>
-In-Reply-To: <206061.rc1048375131@nixpkgs.nixlore.dev>
-References: <206061@nixpkgs.nixlore.dev> <206061.rc1048375131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pythonPackages.pytest-postgresql: init at 4.1.1
+Date: Wed, 14 Dec 2022 12:29:03 +0000
+Message-ID: <206074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206061#discussion_r1048409189
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206074
+X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-> @@ -248,6 +266,7 @@ in
->    };
->  
->    modsecurity-nginx = {
-> +    name = "modsecurity";
+###### Description of changes
 
-Also FYI nginx doesn't seem to build with `modsecurity`:
+###### Things done
 
-```
-/nix/store/gsk4ig21jd7q5q0sa8dlrn9lm64jlck1-modsecurity-2.9.6-nginx/nginx/modsecurity/ngx_http_modsecurity.c: In function 'ngx_http_modsecurity_save_headers_in':
-/nix/store/gsk4ig21jd7q5q0sa8dlrn9lm64jlck1-modsecurity-2.9.6-nginx/nginx/modsecurity/ngx_http_modsecurity.c:382:39: error: 'ngx_http_headers_in_t' has no member named 'cookies'; did you mean 'cookie'?
-  382 |     if (ngx_array_init(&r->headers_in.cookies, r->pool, 2,
-      |                                       ^~~~~~~
-      |                                       cookie
-In file included from /nix/store/gsk4ig21jd7q5q0sa8dlrn9lm64jlck1-modsecurity-2.9.6-nginx/nginx/modsecurity/../../standalone/api.h:23,
-                 from /nix/store/gsk4ig21jd7q5q0sa8dlrn9lm64jlck1-modsecurity-2.9.6-nginx/nginx/modsecurity/ngx_http_modsecurity.c:25:
-At top level:
-/nix/store/gsk4ig21jd7q5q0sa8dlrn9lm64jlck1-modsecurity-2.9.6-nginx/nginx/modsecurity/../../apache2/modsecurity.h:138:13: error: 'geo_lock_name' defined but not used [-Werror=unused-variable]
-  138 | static char geo_lock_name[L_tmpnam];
-      |             ^~~~~~~~~~~~~
-/nix/store/gsk4ig21jd7q5q0sa8dlrn9lm64jlck1-modsecurity-2.9.6-nginx/nginx/modsecurity/../../apache2/modsecurity.h:137:13: error: 'auditlog_lock_name' defined but not used [-Werror=unused-variable]
-  137 | static char auditlog_lock_name[L_tmpnam];
-      |             ^~~~~~~~~~~~~~~~~~
-cc1: all warnings being treated as errors
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206074
+base-commit: 0e95d0cd424b5df52ad58ae716fe19bb48d1aa79
