@@ -1,15 +1,17 @@
-From: "rgrunbla" <rgrunbla@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ns-3: 3.35 -> 3.37
-Date: Wed, 14 Dec 2022 14:43:52 +0000
-Message-ID: <206087.c1351545364@nixpkgs.nixlore.dev>
-In-Reply-To: <206087@nixpkgs.nixlore.dev>
-References: <206087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkbasalt: 0.3.2.6 -> 0.3.2.8
+Date: Wed, 14 Dec 2022 14:48:23 +0000
+Message-ID: <206070.r1217603254@nixpkgs.nixlore.dev>
+In-Reply-To: <206070@nixpkgs.nixlore.dev>
+References: <206070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206087#issuecomment-1351545364
-X-GitHub-Login: rgrunbla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206070#pullrequestreview-1217603254
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this is a work in progress for packaging ns-3 3.37, which changed of build system from waf to a cmake based one, but with an helper python script for the cmake configuration. I will probably need some help regarding this packaging.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
