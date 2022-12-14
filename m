@@ -1,26 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Wed, 14 Dec 2022 11:09:32 +0000
-Message-ID: <205190.r1217262840@nixpkgs.nixlore.dev>
-In-Reply-To: <205190@nixpkgs.nixlore.dev>
-References: <205190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.py-vapid: 1.8.2 -> 1.9.0
+Date: Wed, 14 Dec 2022 11:54:00 +0000
+Message-ID: <205189.merged.1671018840@nixpkgs.nixlore.dev>
+In-Reply-To: <205189@nixpkgs.nixlore.dev>
+References: <205189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#pullrequestreview-1217262840
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205189
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One final thing is directory organization. Right now the files are a bit strewn about. The following would be more coherent.
-
-- `lib`
-  - `path`
-    - `path.nix` or `lib.nix` or `default.nix`
-    - `design.md`
-    - `tests`
-      - `path.sh`
-      - `shell.nix`
-      - ...
-
-It seems that `lib/tests/release.nix` already copies all of `lib`, so that move shouldn't be a problem.
+Merged into master as c917b69e56f8c24be14f99b23d675fe6dd555e90.
