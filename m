@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pytest-remotedata: 0.3.3 -> 0.4.0
-Date: Wed, 14 Dec 2022 06:39:44 +0000
-Message-ID: <206024.r1216870497@nixpkgs.nixlore.dev>
-In-Reply-To: <206024@nixpkgs.nixlore.dev>
-References: <206024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.moderngl: 5.7.3 -> 5.7.4
+Date: Wed, 14 Dec 2022 06:43:22 +0000
+Message-ID: <206001.r1216873311@nixpkgs.nixlore.dev>
+In-Reply-To: <206001@nixpkgs.nixlore.dev>
+References: <206001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206024#pullrequestreview-1216870497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206001#pullrequestreview-1216873311
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
