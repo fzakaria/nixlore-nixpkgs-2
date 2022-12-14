@@ -1,17 +1,19 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] github-runner: 2.299.1 -> 2.300.0
-Date: Wed, 14 Dec 2022 23:53:31 +0000
-Message-ID: <206142.r1218410142@nixpkgs.nixlore.dev>
-In-Reply-To: <206142@nixpkgs.nixlore.dev>
-References: <206142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve: strip unused libraries from python27
+Date: Wed, 14 Dec 2022 23:55:40 +0000
+Message-ID: <206143.c1352373991@nixpkgs.nixlore.dev>
+In-Reply-To: <206143@nixpkgs.nixlore.dev>
+References: <206143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206142#pullrequestreview-1218410142
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206143#issuecomment-1352373991
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Size difference:
 
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+- Normal `python27`: 49M
+- #206143 `python27`: 31M
+- This PR `python27`: 20M
