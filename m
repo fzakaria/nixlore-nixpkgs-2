@@ -1,15 +1,15 @@
-From: "edrex" <edrex@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] river-tag-overlay: init at 1.0.0
-Date: Wed, 14 Dec 2022 18:13:41 +0000
-Message-ID: <205513.c1351894705@nixpkgs.nixlore.dev>
-In-Reply-To: <205513@nixpkgs.nixlore.dev>
-References: <205513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: 0.17.0 -> 0.18.0
+Date: Wed, 14 Dec 2022 20:23:21 +0000
+Message-ID: <205418.c1352112041@nixpkgs.nixlore.dev>
+In-Reply-To: <205418@nixpkgs.nixlore.dev>
+References: <205418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205513#issuecomment-1351894705
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205418#issuecomment-1352112041
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be a build error on `aarch64-linux`, need to investigate with upstream.
+I confirm mpris is now broken on my side
