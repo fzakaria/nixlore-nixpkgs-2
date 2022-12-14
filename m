@@ -1,20 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.atenpdu: 0.3.5 -> 0.3.6
-Date: Wed, 14 Dec 2022 12:00:35 +0000
-Message-ID: <206064.c1351186739@nixpkgs.nixlore.dev>
-In-Reply-To: <206064@nixpkgs.nixlore.dev>
-References: <206064@nixpkgs.nixlore.dev>
+Subject: meld: shows "empty folder" for non-empty folders
+Date: Wed, 14 Dec 2022 12:02:35 +0000
+Message-ID: <206066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206064#issuecomment-1351186739
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206066
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 206064` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  2 packages built:
+When I try to compare two folders, it claims they are empty even though they are not - also after removing all file filters.
 
-- python310Packages.atenpdu
-- python39Packages.atenpdu
+### Steps To Reproduce
+
+```
+$ rm -rf a b
+mkdir a
+echo "hello" > a/hello.txt
+mkdir b
+echo "hello again" > b/hello.txt
+meld a b
+```
+
+### Expected behavior
+
+Trees showing the differences
+
+### Additional context
+
+Comparing two files does work
+
+### Screenshots
+
+![out](https://user-images.githubusercontent.com/131856/207590240-5e796c2f-b7d6-46ce-9dc9-8a3276e1f89a.png)
+
+### Notify maintainers
+
+@jtojnar @mimame 
+
+### Metadata
+
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.11, NixOS, 23.05 (Stoat), 23.05.git.64e0bf055f9M`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixos-20.03pre194293.2436c27541b"`
+ - nixpkgs: `/home/aengelen/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/206066
