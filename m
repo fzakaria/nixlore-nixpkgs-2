@@ -1,29 +1,29 @@
 From: "Albert Peschar" <albert@peschar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.pytest-postgresql: init at 4.1.1
-Date: Wed, 14 Dec 2022 12:29:06 +0000
-Message-ID: <206074.patch.06c2eb44cb6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.pytest-redis: init at 2.4.0
+Date: Wed, 14 Dec 2022 12:29:07 +0000
+Message-ID: <206074.patch.99752a7e403a@nixpkgs.nixlore.dev>
 In-Reply-To: <206074@nixpkgs.nixlore.dev>
 References: <206074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206074/commits/06c2eb44cb6deca9d9aca938891786708947d1c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206074/commits/99752a7e403a70d8872a3b6ba30d139c8cc99345
 X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-postgresql/default.nix             | 62 +++++++++++++++++++
+ .../python-modules/pytest-redis/default.nix   | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-postgresql/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-redis/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-postgresql/default.nix b/pkgs/development/python-modules/pytest-postgresql/default.nix
+diff --git a/pkgs/development/python-modules/pytest-redis/default.nix b/pkgs/development/python-modules/pytest-redis/default.nix
 new file mode 100644
-index 000000000000..f3065a649e52
+index 000000000000..43b06acb3ce6
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-postgresql/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/pytest-redis/default.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -32,70 +32,67 @@ index 000000000000..f3065a649e52
 +  pytest,
 +  port-for,
 +  mirakuru,
++  redis,
 +  pytestCheckHook,
 +  pytest-cov,
 +  pytest-xdist,
-+  psycopg,
-+  postgresql,
-+  glibcLocales,
++  mock,
++  pkgs,
 +}:
 +buildPythonPackage rec {
-+  pname = "pytest-postgresql";
-+  version = "4.1.1";
++  pname = "pytest-redis";
++  version = "2.4.0";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "ClearcodeHQ";
-+    repo = "pytest-postgresql";
++    repo = "pytest-redis";
 +    rev = "v${version}";
-+    hash = "sha256-ckwab7q5moPJRpx8+C7cx6exBneYwfk5XTbj3vgMhPE=";
++    hash = "sha256-0sYY7DMBFNosnJ6EEA06tCE2LKk8F8ER2rLLYIUxn8I=";
 +  };
 +
-+  propagatedBuildInputs = [
++  nativeBuildInputs = [
 +    setuptools
++  ];
++
++  propagatedBuildInputs = [
 +    pytest
 +    port-for
 +    mirakuru
++    redis
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-cov
-+    pytest-xdist
-+    psycopg
-+    postgresql
-+    glibcLocales
-+  ];
++  checkInputs = [pytestCheckHook pytest-cov pytest-xdist mock];
 +
 +  pytestFlagsArray = [
-+    "--postgresql-exec=${postgresql}/bin/pg_ctl"
-+    "--ignore=tests/docker/test_nooproc_docker.py"
-+    "--ignore=tests/test_template_database.py"
++    "--redis-exec=${pkgs.redis}/bin/redis-server"
++    "--basetemp=$(mktemp -d)"
++    "-k 'not test_second_redis'"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pytest_postgresql"
-+    "pytest_postgresql.factories"
++    "pytest_redis"
++    "pytest_redis.factories"
 +  ];
 +
 +  meta = with lib; {
-+    description = "PostgreSQL fixtures and fixture factories for pytest";
-+    homepage = https://github.com/ClearcodeHQ/pytest-postgresql;
++    description = "Redis fixtures and fixture factories for pytest";
++    homepage = https://github.com/ClearcodeHQ/pytest-redis;
 +    license = licenses.lgpl3Only;
 +    maintainers = [maintainers.apeschar];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7c200eff4a67..39faffc2dd5a 100644
+index 39faffc2dd5a..a180a0b6bad2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8913,6 +8913,8 @@ self: super: with self; {
+@@ -8931,6 +8931,8 @@ self: super: with self; {
  
-   pytest-plt = callPackage ../development/python-modules/pytest-plt { };
+   pytest-random-order = callPackage ../development/python-modules/pytest-random-order { };
  
-+  pytest-postgresql = callPackage ../development/python-modules/pytest-postgresql { };
++  pytest-redis = callPackage ../development/python-modules/pytest-redis { };
 +
-   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
+   pytest-regressions = callPackage ../development/python-modules/pytest-regressions { };
  
-   pytest-qt = callPackage ../development/python-modules/pytest-qt { };
+   pytest-relaxed = callPackage ../development/python-modules/pytest-relaxed { };
