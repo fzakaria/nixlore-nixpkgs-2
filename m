@@ -1,58 +1,35 @@
-From: "baronleonardo" <baronleonardo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [package request] Seahorse Nautilus extension
-Date: Wed, 14 Dec 2022 09:02:35 +0000
-Message-ID: <189671.c1350673961@nixpkgs.nixlore.dev>
+Date: Wed, 14 Dec 2022 12:23:38 +0000
+Message-ID: <189671.c1351251886@nixpkgs.nixlore.dev>
 In-Reply-To: <189671@nixpkgs.nixlore.dev>
 References: <189671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189671#issuecomment-1350673961
-X-GitHub-Login: baronleonardo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189671#issuecomment-1351251886
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar
+> 1- I can't understand how can I handle the install part (after building)
 
-I have started doing this but I 2 issues
-1- I can't understand how can I handle the install part (after building)
-2- how can I add or link the output to nautilus derivation output
+The module will be installed automatically:
 
-till now that what I have
+https://gitlab.gnome.org/GNOME/seahorse-nautilus/-/blob/d59dc92f4f703b734dac82ce0c186c1751133df5/nautilus-ext/meson.build#L15
 
-```nix
-{ meson, python3, gtk3, gnupg, cmake, pkg-config, gnome, libcryptui, gcr, libnotify, gpgme, ninja, mkDerivation, fetchgit }:
-mkDerivation {
-  name = "seahorse-nautilus";
-  src = fetchgit {
-    url = "https://gitlab.gnome.org/GNOME/seahorse-nautilus.git";
-    sha256 = "d59dc92f4f703b734dac82ce0c186c1751133df5";
-  };
+The path is determined here:
 
-  nativeBuildInputs = [
-    meson
-    python3
-    cmake
-    pkg-config
-    ninja
-  ];
+https://gitlab.gnome.org/GNOME/seahorse-nautilus/-/blob/d59dc92f4f703b734dac82ce0c186c1751133df5/meson.build#L38
 
-  buildInputs = [
-    gtk3.dev
-    gnupg
-    gnome.nautilus.dev
-    libcryptui
-    gcr
-    libnotify
-    gpgme
-  ];
+Currently, it is being unconditionally installed into nautilus’s prefix, which of course it cannot write to, since Nix store paths are immutable. Instead, it should be installed into this package’s prefix as follows:
 
-  meta = with lib; {
-    description = "An extension for Nautilus (also known as Files) which allows encryption and decryption of OpenPGP files using GnuPG.";
-    homepage = "https://gitlab.gnome.org/GNOME/seahorse-nautilus";
-    license = licenses.gpl2;
-    platforms = platforms.linux;
-    maintainers = teams.gnome.members;
-  };
-}
-```
+https://gitlab.gnome.org/GNOME/nautilus-python/-/blob/0b68c283292d8f518d1e6bcef259ae77f529435b/meson.build#L27
+
+See also https://www.bassi.io/articles/2018/03/15/pkg-config-and-paths/
+
+> 2- how can I add or link the output to nautilus derivation output
+
+You do not need to. You will install the extension package with `environment.systemPackages` and the GNOME module will make Nautilus pick it up:
+
+https://github.com/NixOS/nixpkgs/blob/fc9bff20b4700e91b23bd4e4da2cb19e4a9c3b2f/nixos/modules/services/x11/desktop-managers/gnome.nix#L523
