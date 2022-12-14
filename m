@@ -1,58 +1,63 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyotp: 2.7.0 -> 2.8.0
-Date: Wed, 14 Dec 2022 07:33:55 +0000
-Message-ID: <206033.patch.a4b68c46016e@nixpkgs.nixlore.dev>
-In-Reply-To: <206033@nixpkgs.nixlore.dev>
-References: <206033@nixpkgs.nixlore.dev>
+Subject: QEMU guest agent fails to start
+Date: Wed, 14 Dec 2022 07:50:50 +0000
+Message-ID: <206034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206033/commits/a4b68c46016e4f4840764760d64da43342ce01e2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206034
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pyauth/pyotp/releases/tag/v2.8.0
----
- .../python-modules/pyotp/default.nix          | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pyotp/default.nix b/pkgs/development/python-modules/pyotp/default.nix
-index 8b64a713d9f4..8b7b4249f4a4 100644
---- a/pkgs/development/python-modules/pyotp/default.nix
-+++ b/pkgs/development/python-modules/pyotp/default.nix
-@@ -1,18 +1,30 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27 }:
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, unittestCheckHook
-+}:
- 
- buildPythonPackage rec {
-   pname = "pyotp";
--  version = "2.7.0";
--  disabled = isPy27;
-+  version = "2.8.0";
-+  disabled = pythonOlder "3.7";
-+
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-zpifq6Dfd9wDK0XlHGzKQrzyCJbI09HnzXWaU9x9bLU=";
-+    hash = "sha256-wvXhfZ2pLY7B995jMasIEWuRFa26vLpuII1G/EmpjFo=";
-   };
- 
-+  checkInputs = [
-+    unittestCheckHook
-+  ];
-+
-   pythonImportsCheck = [ "pyotp" ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/pyauth/pyotp/blob/v${version}/Changes.rst";
-     description = "Python One Time Password Library";
-     homepage = "https://github.com/pyauth/pyotp";
-     license = licenses.mit;
+I'm running a NixOS QEMU VM in which I enable the guest agent and `spice-vdagent` to get, among other things, copy and paste between host and guest
+```
+  virtualisation = {
+    cores = 4;
+    diskImage = "/home/.../vm-disk.qcow2";
+    diskSize  = 1024;
+    hypervGuest.enable = true;
+    memorySize = 8192;
+    qemu.guestAgent.enable = true;
+    qemu.options = [ "-display sdl,gl=on" "-vga virtio" ];
+  };
+
+  # Enable clipboard sharing with host
+  services.spice-vdagentd.enable = true;
+```
+Copy and paste doesn't work and if I check the status of the guest agent I see that it fails
+![image](https://user-images.githubusercontent.com/7670450/207531619-7248f6dc-00e2-4533-ba28-c57a3c8409b2.png)
+
+In particular the directory `/run/qemu-ga` doesn't exist in the guest disk image. I suppose that's the reason for the failure.
+
+The `spice-vdagentd.service` does run.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Create a NixOS QEMU VM with `virtualisation.qemu.guestAgent.enable = true;` and `services.spice-vdagentd.enable = true;` in the `configuration.nix` file.
+2. Start the VM and check the status of the guest agent service `systemctl status qemu-guest-agent.service`.
+3. Check copy/paste between host and guest.
+
+### Expected behavior
+With the guest agent and `spice-vdagent` service I would expect copy and paste to work between host and guest.
+
+### Notify maintainers
+@teto @pennae
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.11, NixOS, 22.11 (Raccoon), 22.11.726.04a75b2eecc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/206034
