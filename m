@@ -1,79 +1,101 @@
 From: "Albert Peschar" <albert@peschar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.mirakuru: init at 2.4.2
-Date: Wed, 14 Dec 2022 12:29:05 +0000
-Message-ID: <206074.patch.8f211dba42a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.pytest-postgresql: init at 4.1.1
+Date: Wed, 14 Dec 2022 12:29:06 +0000
+Message-ID: <206074.patch.06c2eb44cb6d@nixpkgs.nixlore.dev>
 In-Reply-To: <206074@nixpkgs.nixlore.dev>
 References: <206074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206074/commits/8f211dba42a9600619300ff55e5ca886a8d17bd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206074/commits/06c2eb44cb6deca9d9aca938891786708947d1c8
 X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mirakuru/default.nix       | 40 +++++++++++++++++++
+ .../pytest-postgresql/default.nix             | 62 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/mirakuru/default.nix
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-postgresql/default.nix
 
-diff --git a/pkgs/development/python-modules/mirakuru/default.nix b/pkgs/development/python-modules/mirakuru/default.nix
+diff --git a/pkgs/development/python-modules/pytest-postgresql/default.nix b/pkgs/development/python-modules/pytest-postgresql/default.nix
 new file mode 100644
-index 000000000000..5c98beafd397
+index 000000000000..f3065a649e52
 --- /dev/null
-+++ b/pkgs/development/python-modules/mirakuru/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/pytest-postgresql/default.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  psutil,
 +  fetchFromGitHub,
 +  setuptools,
++  pytest,
++  port-for,
++  mirakuru,
 +  pytestCheckHook,
 +  pytest-cov,
-+  netcat,
-+  procps,
-+  python-daemon,
++  pytest-xdist,
++  psycopg,
++  postgresql,
++  glibcLocales,
 +}:
 +buildPythonPackage rec {
-+  pname = "mirakuru";
-+  version = "2.4.2";
++  pname = "pytest-postgresql";
++  version = "4.1.1";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "ClearcodeHQ";
-+    repo = "mirakuru";
++    repo = "pytest-postgresql";
 +    rev = "v${version}";
-+    hash = "sha256-0z7Qq0BQV7criQqqK0I9/Rm0u1qa1EQJ+06+oXAl+M0=";
++    hash = "sha256-ckwab7q5moPJRpx8+C7cx6exBneYwfk5XTbj3vgMhPE=";
 +  };
 +
-+  nativeBuildInputs = [setuptools];
++  propagatedBuildInputs = [
++    setuptools
++    pytest
++    port-for
++    mirakuru
++  ];
 +
-+  propagatedBuildInputs = [psutil];
++  checkInputs = [
++    pytestCheckHook
++    pytest-cov
++    pytest-xdist
++    psycopg
++    postgresql
++    glibcLocales
++  ];
 +
-+  checkInputs = [pytestCheckHook pytest-cov python-daemon netcat procps];
++  pytestFlagsArray = [
++    "--postgresql-exec=${postgresql}/bin/pg_ctl"
++    "--ignore=tests/docker/test_nooproc_docker.py"
++    "--ignore=tests/test_template_database.py"
++  ];
 +
-+  pythonImportsCheck = ["mirakuru"];
++  pythonImportsCheck = [
++    "pytest_postgresql"
++    "pytest_postgresql.factories"
++  ];
 +
 +  meta = with lib; {
-+    description = "Process executor (not only) for tests";
-+    homepage = https://github.com/ClearcodeHQ/mirakuru;
++    description = "PostgreSQL fixtures and fixture factories for pytest";
++    homepage = https://github.com/ClearcodeHQ/pytest-postgresql;
 +    license = licenses.lgpl3Only;
 +    maintainers = [maintainers.apeschar];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 408d38e00588..7c200eff4a67 100644
+index 7c200eff4a67..39faffc2dd5a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5787,6 +5787,8 @@ self: super: with self; {
-     inherit (pkgs.darwin) cctools;
-   };
+@@ -8913,6 +8913,8 @@ self: super: with self; {
  
-+  mirakuru = callPackage ../development/python-modules/mirakuru { };
+   pytest-plt = callPackage ../development/python-modules/pytest-plt { };
+ 
++  pytest-postgresql = callPackage ../development/python-modules/pytest-postgresql { };
 +
-   misaka = callPackage ../development/python-modules/misaka { };
+   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
  
-   misoc = callPackage ../development/python-modules/misoc { };
+   pytest-qt = callPackage ../development/python-modules/pytest-qt { };
