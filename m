@@ -1,61 +1,39 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mbedtls: 3.2.1 -> 3.3.0
-Date: Wed, 14 Dec 2022 22:19:10 +0000
-Message-ID: <206139.patch.110e3ce89a64@nixpkgs.nixlore.dev>
-In-Reply-To: <206139@nixpkgs.nixlore.dev>
-References: <206139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.isort: 5.10.1 -> 5.11.2
+Date: Wed, 14 Dec 2022 22:22:02 +0000
+Message-ID: <206140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206139/commits/110e3ce89a64aef456182ab4e2f60a75fd9c6390
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206140
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Mbed-TLS/mbedtls/blob/mbedtls-3.3.0/ChangeLog
+###### Description of changes
 
-Removed NIX_CFLAGS_COMPILE which is not needed anymore, and disabled
-generation of source code by using the generated code that is already
-present in releases. This avoids new build-time dependencies for
-mbedtls 3.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/mbedtls/3.nix       |  4 ++--
- pkgs/development/libraries/mbedtls/generic.nix | 12 ++++++++----
- 2 files changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/libraries/mbedtls/3.nix b/pkgs/development/libraries/mbedtls/3.nix
-index d6f53feb086b..55293b6ecd49 100644
---- a/pkgs/development/libraries/mbedtls/3.nix
-+++ b/pkgs/development/libraries/mbedtls/3.nix
-@@ -1,6 +1,6 @@
- { callPackage }:
- 
- callPackage ./generic.nix {
--  version = "3.2.1";
--  hash = "sha256-+M36NvFe4gw2PRbld/2JV3yBGrqK6soWcmrSEkUNcrc=";
-+  version = "3.3.0";
-+  hash = "sha256-yb5migP5Tcw99XHFzJkCct4f5R6ztxPR43VQcfTGRtE=";
- }
-diff --git a/pkgs/development/libraries/mbedtls/generic.nix b/pkgs/development/libraries/mbedtls/generic.nix
-index bb87c6dbc8ad..3383d3f8cc44 100644
---- a/pkgs/development/libraries/mbedtls/generic.nix
-+++ b/pkgs/development/libraries/mbedtls/generic.nix
-@@ -32,10 +32,14 @@ stdenv.mkDerivation rec {
-     perl scripts/config.pl set MBEDTLS_THREADING_PTHREAD    # POSIX thread wrapper layer for the threading layer.
-   '';
- 
--  cmakeFlags = [ "-DUSE_SHARED_MBEDTLS_LIBRARY=on" ];
--  NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isGNU [
--    "-Wno-error=format"
--    "-Wno-error=format-truncation"
-+  cmakeFlags = [
-+    "-DUSE_SHARED_MBEDTLS_LIBRARY=on"
-+
-+    # Avoid a dependency on jsonschema and jinja2 by not generating source code
-+    # using python. In releases, these generated files are already present in
-+    # the repository and do not need to be regenerated. See:
-+    # https://github.com/Mbed-TLS/mbedtls/releases/tag/v3.3.0 below "Requirement changes".
-+    "-DGEN_FILES=off"
-   ];
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/206140
+base-commit: 79b3d4bcae8c7007c9fd51c279a8a67acfa73a2a
