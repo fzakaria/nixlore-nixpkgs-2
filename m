@@ -1,23 +1,20 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc: 7.20.2 -> 7.20.5
-Date: Tue, 13 Dec 2022 17:51:28 +0000
-Message-ID: <204270.rc1047522940@nixpkgs.nixlore.dev>
-In-Reply-To: <204270.rc1047459623@nixpkgs.nixlore.dev>
-References: <204270@nixpkgs.nixlore.dev> <204270.rc1047459623@nixpkgs.nixlore.dev>
+Subject: Re: Discourage/prohibit inheriting from package sets in callPackage
+Date: Wed, 14 Dec 2022 00:35:23 +0000
+Message-ID: <204303.c1350177209@nixpkgs.nixlore.dev>
+In-Reply-To: <204303@nixpkgs.nixlore.dev>
+References: <204303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204270#discussion_r1047522940
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204303#issuecomment-1350177209
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/boinc/default.nix b/pkgs/applications/science/misc/boinc/default.nix
-> @@ -26,7 +26,7 @@
->  
->  let
->    majorVersion = "7.20";
-> -  minorVersion = "2";
-> +  minorVersion = "5";
+Taking the idea to a ridiculous extreme, all the expressions organized in subdirectories can be "concatenated" in a huge 4GB single file, sqlite-amalgam style.
+Indeed, I have refactored some Elisp packages that were written directly onto `manual-packages.nix` some time ago.
 
-Thanks for the suggestion!
+Thinking a bit about it, this makes few to no sense. We have custom code to shelter platforms like FreeBSD and PowerPC, it would be insane to make all of it accessible to the top-level.
+
+Edit: I found the word: uniformization!
