@@ -1,49 +1,24 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xonsh: captured subproc is not capturing
-Date: Wed, 14 Dec 2022 11:46:08 +0000
-Message-ID: <206062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: detect duplicate modules
+Date: Wed, 14 Dec 2022 11:51:08 +0000
+Message-ID: <206061.rc1048375131@nixpkgs.nixlore.dev>
+In-Reply-To: <206061.patch.6c61c436cf8f@nixpkgs.nixlore.dev>
+References: <206061@nixpkgs.nixlore.dev> <206061.patch.6c61c436cf8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206062
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206061#discussion_r1048375131
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-- Upstream issue: https://github.com/xonsh/xonsh/issues/5003
-Since the issue seems to be specific to NixOS, let's track it here.
+> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+> @@ -248,6 +266,7 @@ in
+>    };
+>  
+>    modsecurity-nginx = {
+> +    name = "modsecurity";
 
-### Steps To Reproduce
-```xonsh
-$ !(echo hi) == 'hi\\\\n'
-hi
-False
+Same name as `modsecurity` ~since this is an older version of the same module. Maybe it should be deprecated.~ Never mind, I misread. One is from the `ModSecurity` repo, the other is from `ModSecurity-nginx`.
 
-$ !(echo hi).out == 'hi\\\\n'
-hi
-False
-```
-
-### Expected behavior
-The two commands above should only print "True".
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Tested on xonsh 0.13.3 and 0.13.4
-
-### Notify maintainers
-@spwhitt @vrthra 
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.82, NixOS, 23.05 (Stoat), 23.05.20221213.1710ed1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - nixpkgs: `/nix/store/dk1bqlz87dzsd8g4fq92pscgd60ji2vr-source`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/206062
+It doesn't make sense to use both at the same time, right?
