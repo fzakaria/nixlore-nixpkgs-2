@@ -1,8 +1,8 @@
 From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
-Date: Wed, 14 Dec 2022 07:34:34 +0000
-Message-ID: <202022.closed.1671003274@nixpkgs.nixlore.dev>
+Date: Wed, 14 Dec 2022 07:34:41 +0000
+Message-ID: <202022.reopened.1671003281@nixpkgs.nixlore.dev>
 In-Reply-To: <202022@nixpkgs.nixlore.dev>
 References: <202022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
