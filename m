@@ -1,8 +1,8 @@
 From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Building a NixOS system with the linux_rpi* kernels fails with `Module ... not found in directory`
-Date: Wed, 14 Dec 2022 08:11:28 +0000
-Message-ID: <154163.closed.1671005488@nixpkgs.nixlore.dev>
+Date: Wed, 14 Dec 2022 08:13:14 +0000
+Message-ID: <154163.reopened.1671005594@nixpkgs.nixlore.dev>
 In-Reply-To: <154163@nixpkgs.nixlore.dev>
 References: <154163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
