@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.pyswitchbee: 1.6.2 -> 1.7.3
-Date: Wed, 14 Dec 2022 12:50:11 +0000
-Message-ID: <206075.c1351295236@nixpkgs.nixlore.dev>
-In-Reply-To: <206075@nixpkgs.nixlore.dev>
-References: <206075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: 1.23.2 -> 1.23.3
+Date: Wed, 14 Dec 2022 13:02:11 +0000
+Message-ID: <206065.merged.1671022931@nixpkgs.nixlore.dev>
+In-Reply-To: <206065@nixpkgs.nixlore.dev>
+References: <206065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206075#issuecomment-1351295236
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206065
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 206075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant-component-tests.switchbee
-
-  2 packages built:
-
-- python310Packages.pyswitchbee
-- python39Packages.pyswitchbee
+Merged into master as e2f7be9877cb0851a46279d563abc90c0396253a.
