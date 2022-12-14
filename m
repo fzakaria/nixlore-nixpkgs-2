@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome.mutter: Drop unneeded patch
-Date: Wed, 14 Dec 2022 21:02:14 +0000
-Message-ID: <206080.c1352172213@nixpkgs.nixlore.dev>
-In-Reply-To: <206080@nixpkgs.nixlore.dev>
-References: <206080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: only fix mocklibc when doing tests
+Date: Wed, 14 Dec 2022 21:04:01 +0000
+Message-ID: <206082.merged.1671051841@nixpkgs.nixlore.dev>
+In-Reply-To: <206082@nixpkgs.nixlore.dev>
+References: <206082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206080#issuecomment-1352172213
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206082
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Merged into master as e4bda4c56ee6ebbc4c9086d719b1c48d9b00463e.
