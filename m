@@ -1,73 +1,79 @@
 From: "Albert Peschar" <albert@peschar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.port-for: init at 0.6.2
-Date: Wed, 14 Dec 2022 12:29:04 +0000
-Message-ID: <206074.patch.b51fce062eba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.mirakuru: init at 2.4.2
+Date: Wed, 14 Dec 2022 12:29:05 +0000
+Message-ID: <206074.patch.8f211dba42a9@nixpkgs.nixlore.dev>
 In-Reply-To: <206074@nixpkgs.nixlore.dev>
 References: <206074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206074/commits/b51fce062eba4486848e0e2680ba3eee7fc2b486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206074/commits/8f211dba42a9600619300ff55e5ca886a8d17bd0
 X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/port-for/default.nix       | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/port-for/default.nix
+ .../python-modules/mirakuru/default.nix       | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mirakuru/default.nix
 
-diff --git a/pkgs/development/python-modules/port-for/default.nix b/pkgs/development/python-modules/port-for/default.nix
+diff --git a/pkgs/development/python-modules/mirakuru/default.nix b/pkgs/development/python-modules/mirakuru/default.nix
 new file mode 100644
-index 000000000000..7e12bd63fea6
+index 000000000000..5c98beafd397
 --- /dev/null
-+++ b/pkgs/development/python-modules/port-for/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/mirakuru/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  psutil,
 +  fetchFromGitHub,
 +  setuptools,
 +  pytestCheckHook,
 +  pytest-cov,
++  netcat,
++  procps,
++  python-daemon,
 +}:
 +buildPythonPackage rec {
-+  pname = "port-for";
-+  version = "0.6.2";
++  pname = "mirakuru";
++  version = "2.4.2";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "kmike";
-+    repo = "port-for";
++    owner = "ClearcodeHQ";
++    repo = "mirakuru";
 +    rev = "v${version}";
-+    hash = "sha256-1+wP7KHcfQOvOYdn9WaugVNthoDcSsUKKT+84vpG+/k=";
++    hash = "sha256-0z7Qq0BQV7criQqqK0I9/Rm0u1qa1EQJ+06+oXAl+M0=";
 +  };
 +
 +  nativeBuildInputs = [setuptools];
 +
-+  checkInputs = [pytestCheckHook pytest-cov];
++  propagatedBuildInputs = [psutil];
 +
-+  pythonImportsCheck = ["port_for"];
++  checkInputs = [pytestCheckHook pytest-cov python-daemon netcat procps];
++
++  pythonImportsCheck = ["mirakuru"];
 +
 +  meta = with lib; {
-+    description = "Utility that helps with local TCP ports management";
-+    homepage = https://github.com/kmike/port-for/;
-+    license = licenses.mit;
++    description = "Process executor (not only) for tests";
++    homepage = https://github.com/ClearcodeHQ/mirakuru;
++    license = licenses.lgpl3Only;
 +    maintainers = [maintainers.apeschar];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 511fea250077..408d38e00588 100644
+index 408d38e00588..7c200eff4a67 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7292,6 +7292,8 @@ self: super: with self; {
+@@ -5787,6 +5787,8 @@ self: super: with self; {
+     inherit (pkgs.darwin) cctools;
+   };
  
-   portend = callPackage ../development/python-modules/portend { };
- 
-+  port-for = callPackage ../development/python-modules/port-for { };
++  mirakuru = callPackage ../development/python-modules/mirakuru { };
 +
-   portpicker = callPackage ../development/python-modules/portpicker { };
+   misaka = callPackage ../development/python-modules/misaka { };
  
-   posix_ipc = callPackage ../development/python-modules/posix_ipc { };
+   misoc = callPackage ../development/python-modules/misoc { };
