@@ -1,59 +1,39 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: meld: shows "empty folder" for non-empty folders
-Date: Wed, 14 Dec 2022 12:02:35 +0000
-Message-ID: <206066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.mkdocstrings: 0.19.0 -> 0.19.1
+Date: Wed, 14 Dec 2022 12:06:27 +0000
+Message-ID: <206067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206066
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206067
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-When I try to compare two folders, it claims they are empty even though they are not - also after removing all file filters.
+###### Things done
 
-### Steps To Reproduce
-
-```
-$ rm -rf a b
-mkdir a
-echo "hello" > a/hello.txt
-mkdir b
-echo "hello again" > b/hello.txt
-meld a b
-```
-
-### Expected behavior
-
-Trees showing the differences
-
-### Additional context
-
-Comparing two files does work
-
-### Screenshots
-
-![out](https://user-images.githubusercontent.com/131856/207590240-5e796c2f-b7d6-46ce-9dc9-8a3276e1f89a.png)
-
-### Notify maintainers
-
-@jtojnar @mimame 
-
-### Metadata
-
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.11, NixOS, 23.05 (Stoat), 23.05.git.64e0bf055f9M`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(root): `"nixos-20.03pre194293.2436c27541b"`
- - nixpkgs: `/home/aengelen/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/206066
+GitHub: https://github.com/NixOS/nixpkgs/pull/206067
+base-commit: c917b69e56f8c24be14f99b23d675fe6dd555e90
