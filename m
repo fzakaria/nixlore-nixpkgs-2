@@ -1,19 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vitess: init at 15.0.0
-Date: Wed, 14 Dec 2022 16:31:11 +0000
-Message-ID: <203905.r1217809760@nixpkgs.nixlore.dev>
-In-Reply-To: <203905@nixpkgs.nixlore.dev>
-References: <203905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen: 0.61.0 -> 0.63.0
+Date: Wed, 14 Dec 2022 19:16:42 +0000
+Message-ID: <203718.c1352023366@nixpkgs.nixlore.dev>
+In-Reply-To: <203718@nixpkgs.nixlore.dev>
+References: <203718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203905#pullrequestreview-1217809760
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203718#issuecomment-1352023366
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built on aarch64-linux and x86_64-darwin, and tested that all of the binaries are able to print a help message (didn't test beyond that).
-
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+@alyssais you merged the previous update to rust-bindgen (#196496), if you have time could you review this one?
