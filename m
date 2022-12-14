@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
-Date: Wed, 14 Dec 2022 10:48:06 +0000
-Message-ID: <194345.rc1048309493@nixpkgs.nixlore.dev>
+Date: Wed, 14 Dec 2022 16:34:46 +0000
+Message-ID: <194345.rc1048701327@nixpkgs.nixlore.dev>
 In-Reply-To: <194345.rc1015913085@nixpkgs.nixlore.dev>
 References: <194345@nixpkgs.nixlore.dev> <194345.rc1015913085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r1048309493
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r1048701327
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +- `rootPaths` specifies a list of root derivations. The transitive closure of these derivations will be copied into the cache.
 
-> There is no authoritative stance on the topic
-
-Is there work being done on guidelines?
+I opened an issue https://github.com/NixOS/nix.dev/issues/418
