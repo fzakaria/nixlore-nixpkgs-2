@@ -1,27 +1,58 @@
-From: "piperswe" <piperswe@users.noreply.github.com>
+From: "baronleonardo" <baronleonardo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudflared: 2022.8.2 -> 2022.11.1, add tests and additional platforms
-Date: Wed, 14 Dec 2022 00:32:20 +0000
-Message-ID: <189787.rc1047889543@nixpkgs.nixlore.dev>
-In-Reply-To: <189787.rc1047833030@nixpkgs.nixlore.dev>
-References: <189787@nixpkgs.nixlore.dev> <189787.rc1047833030@nixpkgs.nixlore.dev>
+Subject: Re: [package request] Seahorse Nautilus extension
+Date: Wed, 14 Dec 2022 09:02:35 +0000
+Message-ID: <189671.c1350673961@nixpkgs.nixlore.dev>
+In-Reply-To: <189671@nixpkgs.nixlore.dev>
+References: <189671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189787#discussion_r1047889543
-X-GitHub-Login: piperswe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189671#issuecomment-1350673961
+X-GitHub-Login: baronleonardo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-> @@ -17,22 +17,42 @@ buildGoModule rec {
-> [...]
-> +    # Workaround for: icmp_posix_test.go:28: socket: permission denied
-> +    substituteInPlace "ingress/icmp_posix_test.go" \
-> +      --replace "TestFunnelIdleTimeout" "SkipFunnelIdleTimeout"
->    '';
->  
->    doCheck = !stdenv.isDarwin;
->  
-> +  passthru.tests = callPackage ./tests.nix { inherit version; };
+@jtojnar
 
-makes sense, added your suggestion
+I have started doing this but I 2 issues
+1- I can't understand how can I handle the install part (after building)
+2- how can I add or link the output to nautilus derivation output
+
+till now that what I have
+
+```nix
+{ meson, python3, gtk3, gnupg, cmake, pkg-config, gnome, libcryptui, gcr, libnotify, gpgme, ninja, mkDerivation, fetchgit }:
+mkDerivation {
+  name = "seahorse-nautilus";
+  src = fetchgit {
+    url = "https://gitlab.gnome.org/GNOME/seahorse-nautilus.git";
+    sha256 = "d59dc92f4f703b734dac82ce0c186c1751133df5";
+  };
+
+  nativeBuildInputs = [
+    meson
+    python3
+    cmake
+    pkg-config
+    ninja
+  ];
+
+  buildInputs = [
+    gtk3.dev
+    gnupg
+    gnome.nautilus.dev
+    libcryptui
+    gcr
+    libnotify
+    gpgme
+  ];
+
+  meta = with lib; {
+    description = "An extension for Nautilus (also known as Files) which allows encryption and decryption of OpenPGP files using GnuPG.";
+    homepage = "https://gitlab.gnome.org/GNOME/seahorse-nautilus";
+    license = licenses.gpl2;
+    platforms = platforms.linux;
+    maintainers = teams.gnome.members;
+  };
+}
+```
