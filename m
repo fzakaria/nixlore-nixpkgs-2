@@ -1,15 +1,19 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "jmillerpdt" <jmillerpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: add `buildGems` to passthru
-Date: Wed, 14 Dec 2022 16:46:03 +0000
-Message-ID: <205337.c1351754257@nixpkgs.nixlore.dev>
-In-Reply-To: <205337@nixpkgs.nixlore.dev>
-References: <205337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cudaPackages: add cudaFlags
+Date: Wed, 14 Dec 2022 16:53:01 +0000
+Message-ID: <205351.rc1048722793@nixpkgs.nixlore.dev>
+In-Reply-To: <205351.rc1044819088@nixpkgs.nixlore.dev>
+References: <205351@nixpkgs.nixlore.dev> <205351.rc1044819088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205337#issuecomment-1351754257
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205351#discussion_r1048722793
+X-GitHub-Login: jmillerpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @vrthra @manveru @marsam (maintainers)
+> diff --git a/pkgs/development/compilers/cudatoolkit/flags.nix b/pkgs/development/compilers/cudatoolkit/flags.nix
+> @@ -0,0 +1,69 @@
+> +{ config
+
+Updated docs.
