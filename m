@@ -1,20 +1,56 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "David Morgan" <djm_uk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] tmuxPlugins.fuzzback: init at unstable-2022-11-21
-Date: Wed, 14 Dec 2022 22:47:42 +0000
-Message-ID: <206146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.fuzzback: init at unstable-2022-11-21
+Date: Wed, 14 Dec 2022 22:47:43 +0000
+Message-ID: <206146.patch.673dbfc9a0d7@nixpkgs.nixlore.dev>
+In-Reply-To: <206146@nixpkgs.nixlore.dev>
+References: <206146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206146/commits/673dbfc9a0d763a39bada35cff060776755d4b46
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #204779.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 3bd200b2aa21b8a7edae7eac921ae7bd2a121c4d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206146
-base-commit: de1161b7decc91ad7deb3b2a742e242101996906
+ pkgs/misc/tmux-plugins/default.nix | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index a69dccdaf9af..25a84e4b30f9 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -257,6 +257,32 @@ in rec {
+     '';
+   };
+ 
++  fuzzback = mkTmuxPlugin {
++    pluginName = "fuzzback";
++    version = "unstable-2022-11-21";
++    src = fetchFromGitHub {
++      owner = "roosta";
++      repo = "tmux-fuzzback";
++      rev = "bfd9cf0ef1c35488f0080f0c5ca4fddfdd7e18ec";
++      sha256 = "w788xDBkfiLdUVv1oJi0YikFPqVk6LiN6PDfHu8on5E=";
++    };
++    nativeBuildInputs = [ pkgs.makeWrapper ];
++    postInstall = ''
++      for f in fuzzback.sh preview.sh supported.sh; do
++        chmod +x $target/scripts/$f
++        wrapProgram $target/scripts/$f \
++          --prefix PATH : ${with pkgs; lib.makeBinPath [ coreutils fzf gawk gnused ]}
++      done
++    '';
++    meta = {
++      homepage = "https://github.com/roosta/tmux-fuzzback";
++      description = "Fuzzy search for terminal scrollback";
++      license = lib.licenses.mit;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ deejayem ];
++    };
++  };
++
+   fzf-tmux-url = mkTmuxPlugin {
+     pluginName = "fzf-tmux-url";
+     rtpFilePath = "fzf-url.tmux";
