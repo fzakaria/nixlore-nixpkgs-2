@@ -1,26 +1,29 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dotnet: improve rid handling
-Date: Sun, 11 Dec 2022 18:18:25 +0000
-Message-ID: <194276.rc1045276515@nixpkgs.nixlore.dev>
-In-Reply-To: <194276.rc1043020145@nixpkgs.nixlore.dev>
-References: <194276@nixpkgs.nixlore.dev> <194276.rc1043020145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
+Date: Wed, 14 Dec 2022 02:11:16 +0000
+Message-ID: <194345.rc1047940465@nixpkgs.nixlore.dev>
+In-Reply-To: <194345.rc1015913085@nixpkgs.nixlore.dev>
+References: <194345@nixpkgs.nixlore.dev> <194345.rc1015913085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276#discussion_r1045276515
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r1047940465
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-> @@ -73,6 +71,7 @@
->  , buildType ? "Release"
->    # If set to true, builds the application as a self-contained - removing the runtime dependency on dotnet
->  , selfContainedBuild ? false
-> +, useAppHost ? true
+> diff --git a/doc/builders/images/binarycache.section.md b/doc/builders/images/binarycache.section.md
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +```nix
+> +mkBinaryCache {
+> +  rootPaths = [hello];
+> +}
+> +```
+> +
+> +- `rootPaths` specifies a list of root derivations. The transitive closure of these derivations will be copied into the cache.
 
-If you can't disable this, when you try to build a project using netcoreapp2.0 (e.g. newtonsoft-json 11, which is still commonly used), you get something like:
+I just want to push back on this one more time -- I went through and checked; in this section of the docs alone the style I used appears consistently in 15.1.2, 15.2.1, 15.2.4, 15.2.5, 15.3.1, 15.5. I would argue putting the arguments first in this one case is completely inconsistent and weird, and that it's perfectly understandable as-is.
 
-```
-/nix/store/1iwq17ry9s985r1bxyflcca51cpaipvq-dotnet-sdk-5.0.408/sdk/5.0.408/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.RuntimeIdentifierInference.targets(138,5): error NETSDK1068: The framework-dependent application host requires a target framework of at least 'netcoreapp2.1'. [/build/source/Src/Newtonsoft.Json.Tests/Newtonsoft.Json.Tests.csproj]
-```
+However, I'm out of energy to bikeshed the docs, so if you still insist after consideration of the above then I'll make the change. Just let me know, and thanks for the continued reviews.
