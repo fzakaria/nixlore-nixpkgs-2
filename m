@@ -1,23 +1,20 @@
-From: "AkihiroSuda" <AkihiroSuda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima: 0.13.0 -> 0.14.2
-Date: Wed, 14 Dec 2022 08:07:49 +0000
-Message-ID: <205976.rc1048130724@nixpkgs.nixlore.dev>
-In-Reply-To: <205976.patch.18aa9bffcfbc@nixpkgs.nixlore.dev>
-References: <205976@nixpkgs.nixlore.dev> <205976.patch.18aa9bffcfbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.metakernel: 0.29.2 -> 0.29.4
+Date: Wed, 14 Dec 2022 08:09:43 +0000
+Message-ID: <205996.c1350597161@nixpkgs.nixlore.dev>
+In-Reply-To: <205996@nixpkgs.nixlore.dev>
+References: <205996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205976#discussion_r1048130724
-X-GitHub-Login: AkihiroSuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205996#issuecomment-1350597161
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
-> @@ -8,16 +8,16 @@
->  
->  buildGoModule rec {
->    pname = "lima";
-> -  version = "0.13.0";
-> +  version = "0.14.0";
+Result of `nixpkgs-review pr 205996` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-v0.14.1 now available
+  2 packages built:
+
+- python310Packages.metakernel
+- python39Packages.metakernel
