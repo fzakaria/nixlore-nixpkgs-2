@@ -1,33 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.metakernel: add missing input
-Date: Wed, 14 Dec 2022 01:08:25 +0000
-Message-ID: <205996.patch.bc556c9f4099@nixpkgs.nixlore.dev>
-In-Reply-To: <205996@nixpkgs.nixlore.dev>
-References: <205996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] firefox-beta-bin-unwrapped: 107.0b9 -> 108.0b9
+Date: Wed, 14 Dec 2022 01:08:30 +0000
+Message-ID: <205997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205996/commits/bc556c9f40994d7140f39d36f1b2a9616b820032
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205997
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/metakernel/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.05`, triggered by a label in #201525.
 
-diff --git a/pkgs/development/python-modules/metakernel/default.nix b/pkgs/development/python-modules/metakernel/default.nix
-index 128d92129c46..b7cecc3ba3da 100644
---- a/pkgs/development/python-modules/metakernel/default.nix
-+++ b/pkgs/development/python-modules/metakernel/default.nix
-@@ -4,8 +4,9 @@
- , hatchling
- , ipykernel
- , jedi
--, pexpect
- , jupyter_core
-+, pexpect
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205997
+base-commit: 3c3bb8ccaa35fa1bbf57c6af4fb905c43927e630
