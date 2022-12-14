@@ -1,27 +1,25 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cudaPackages: add cudaFlags
-Date: Wed, 14 Dec 2022 03:22:44 +0000
-Message-ID: <205351.rc1047973818@nixpkgs.nixlore.dev>
-In-Reply-To: <205351.rc1044823931@nixpkgs.nixlore.dev>
-References: <205351@nixpkgs.nixlore.dev> <205351.rc1044823931@nixpkgs.nixlore.dev>
+Date: Wed, 14 Dec 2022 03:24:30 +0000
+Message-ID: <205351.rc1047974522@nixpkgs.nixlore.dev>
+In-Reply-To: <205351.patch.5dc02de0f34d@nixpkgs.nixlore.dev>
+References: <205351@nixpkgs.nixlore.dev> <205351.patch.5dc02de0f34d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205351#discussion_r1047973818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205351#discussion_r1047974522
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-> @@ -2,21 +2,22 @@
-> [...]
->    # as well as statically linked .a files.  However, CUDNN is quite large
->    # (multiple gigabytes), so you can save some space in your nix store by
->    # removing the statically linked libraries if you are not using them.
->    #
->    # Setting this to true removes the statically linked .a files.
->    # Setting this to false keeps these statically linked .a files.
-> -  removeStatic ? false
-> +  removeStatic ? config.cudaRemoveStatic or false
+> diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
+> @@ -32,3 +32,11 @@ mypkg = let
+>    }});
+>  in callPackage { inherit cudaPackages; };
+>  ```
+> +
+> +cudaPackages also provides a default set of cudaCapabilites for cards based on the
 
-Hmm, I see where you're coming from here. I'm not necessarily opposed to providing that flag eventually, but I'd like to keep that refactor for a separate PR once it actually becomes relevant in multiple places. Otherwise we risk ending up in this limbo situation where we only have a single user of this flag and it's forgotten why it's there and what it was intended for. Best to keep scope of each PR as small as possible.
+For users reading this documentation, how should they determine what `cudaCapabilities` to set based on the model of GPU they have? Perhaps we could give a mini-explainer or link to a tutorial/docs?
+
+Otherwise this documentation isn't easily actionable for users.
