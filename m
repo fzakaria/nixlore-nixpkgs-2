@@ -1,47 +1,41 @@
-From: "Bruno Inec" <contact@sweenu.xyz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Apply suggestion
-Date: Wed, 14 Dec 2022 16:32:29 +0000
-Message-ID: <206099.patch.dbbb062d479e@nixpkgs.nixlore.dev>
-In-Reply-To: <206099@nixpkgs.nixlore.dev>
-References: <206099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.aioshelly: 5.1.1 -> 5.2.0
+Date: Wed, 14 Dec 2022 16:35:29 +0000
+Message-ID: <206100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206099/commits/dbbb062d479e938e662ba27f0edcebbad6518fe7
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206100
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Aaron Andersen <aaron@fosslib.net>
----
- nixos/modules/services/mail/goeland.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/5.2.0
 
-diff --git a/nixos/modules/services/mail/goeland.nix b/nixos/modules/services/mail/goeland.nix
-index 949ecfe91a4e..13092a65ed90 100644
---- a/nixos/modules/services/mail/goeland.nix
-+++ b/nixos/modules/services/mail/goeland.nix
-@@ -61,16 +61,13 @@ in
-     };
-     users.groups.goeland = { };
- 
--    warnings =
--      if hasAttr "password" cfg.settings.email
--      then [
--        ''
--          It is not recommended to set the "services.goeland.settings.email.password"
--          option as it will be in cleartext in the Nix store.
--          Please use "services.goeland.settings.email.password_file" instead.
--        ''
--      ]
--      else [ ];
-+    warnings = optionals (hasAttr "password" cfg.settings.email) [
-+      ''
-+        It is not recommended to set the "services.goeland.settings.email.password"
-+        option as it will be in cleartext in the Nix store.
-+        Please use "services.goeland.settings.email.password_file" instead.
-+      ''
-+    ];
-   };
- 
-   meta.maintainers = with maintainers; [ sweenu ];
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206100
+base-commit: 634a33fa83239fdf084a7b664f67e25b9dd92367
