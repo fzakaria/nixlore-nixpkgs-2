@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] reg: Fix aarch64-darwin build
-Date: Wed, 14 Dec 2022 16:09:37 +0000
-Message-ID: <206011.merged.1671034177@nixpkgs.nixlore.dev>
-In-Reply-To: <206011@nixpkgs.nixlore.dev>
-References: <206011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vaultwarden: Add update script to keep web vault in sync
+Date: Wed, 14 Dec 2022 16:15:49 +0000
+Message-ID: <205943.merged.1671034549@nixpkgs.nixlore.dev>
+In-Reply-To: <205943@nixpkgs.nixlore.dev>
+References: <205943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206011
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205943
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 47227199f123aba48c45782eb4a980fbb5cd34ed.
+Merged into master as 7af2f0e2e76313cdfb312e51ae686542d7d76fb0.
