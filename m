@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vaultwarden: Add update script to keep web vault in sync
-Date: Wed, 14 Dec 2022 13:57:24 +0000
-Message-ID: <205943.c1351403967@nixpkgs.nixlore.dev>
-In-Reply-To: <205943@nixpkgs.nixlore.dev>
-References: <205943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_18-bin: add darwin support
+Date: Wed, 14 Dec 2022 14:06:03 +0000
+Message-ID: <205584.c1351419007@nixpkgs.nixlore.dev>
+In-Reply-To: <205584@nixpkgs.nixlore.dev>
+References: <205584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205943#issuecomment-1351403967
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205584#issuecomment-1351419007
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test vaultwarden
+`getipaddr()` returns the local IP address by filtering the result of libuv's `uv_interface_addresses`, and it does work on my machine even in a sandbox. I don't see an easy way to intercept this.
+
+And I've now added myself as a maintainer.
