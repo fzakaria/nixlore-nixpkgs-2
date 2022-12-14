@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.fuzzback: init at unstable-2022-11-21
-Date: Wed, 14 Dec 2022 07:52:25 +0000
-Message-ID: <204779.c1350572967@nixpkgs.nixlore.dev>
-In-Reply-To: <204779@nixpkgs.nixlore.dev>
-References: <204779@nixpkgs.nixlore.dev>
+Subject: Re: sssd with AD stopped working after upgrading to 22.11
+Date: Wed, 14 Dec 2022 13:05:41 +0000
+Message-ID: <204993.c1351320080@nixpkgs.nixlore.dev>
+In-Reply-To: <204993@nixpkgs.nixlore.dev>
+References: <204993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204779#issuecomment-1350572967
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204993#issuecomment-1351320080
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+There are two issues, one is a local configuration problem in my companies AD. This issue was resolved by putting `ad_enable_dns_sites = false`, but keeping the `_srv_` for `ad_server`.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1554
+However, the second issue remains: the sssd_be process for the ad is terminated regularly: `Child [12843] ('<AD_FQDN>':'%BE_<AD_FQDN>') terminated with signal [6]`
