@@ -1,45 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] libbitcoin: minor cleanup
-Date: Wed, 14 Dec 2022 23:09:30 +0000
-Message-ID: <206150.patch.6583056b0cf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python310Packages.py-sr25519-bindings: mark broken
+Date: Wed, 14 Dec 2022 23:09:31 +0000
+Message-ID: <206150.patch.b0398b8882a2@nixpkgs.nixlore.dev>
 In-Reply-To: <206150@nixpkgs.nixlore.dev>
 References: <206150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206150/commits/6583056b0cf5d08e5e5698f76b4086e5af76dbe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206150/commits/b0398b8882a2ce4c710794f3e39cfab7d5b500a5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/libbitcoin/libbitcoin.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/python-modules/py-sr25519-bindings/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin.nix b/pkgs/tools/misc/libbitcoin/libbitcoin.nix
-index 88f9a81561b7..347d6eae7ce4 100644
---- a/pkgs/tools/misc/libbitcoin/libbitcoin.nix
-+++ b/pkgs/tools/misc/libbitcoin/libbitcoin.nix
-@@ -1,13 +1,10 @@
- { lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
- , boost, secp256k1 }:
- 
--let
-+stdenv.mkDerivation rec {
-   pname = "libbitcoin";
-   version = "3.6.0";
- 
--in stdenv.mkDerivation {
--  name = "${pname}-${version}";
--
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-@@ -34,7 +31,6 @@ in stdenv.mkDerivation {
-     homepage = "https://libbitcoin.info/";
-     platforms = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ ];
--
-     # AGPL with a lesser clause
-     license = licenses.agpl3;
+diff --git a/pkgs/development/python-modules/py-sr25519-bindings/default.nix b/pkgs/development/python-modules/py-sr25519-bindings/default.nix
+index 650e259f982b..3d588302db63 100644
+--- a/pkgs/development/python-modules/py-sr25519-bindings/default.nix
++++ b/pkgs/development/python-modules/py-sr25519-bindings/default.nix
+@@ -56,5 +56,7 @@ buildPythonPackage rec {
+     homepage = "https://github.com/polkascan/py-sr25519-bindings";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ onny stargate01 ];
++    # cargo.lock needs to be updated
++    broken = true;
    };
+ }
