@@ -1,46 +1,70 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geos: add package tests
-Date: Wed, 14 Dec 2022 11:35:13 +0000
-Message-ID: <206059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geos: add package tests
+Date: Wed, 14 Dec 2022 11:35:14 +0000
+Message-ID: <206059.patch.b703fb036140@nixpkgs.nixlore.dev>
+In-Reply-To: <206059@nixpkgs.nixlore.dev>
+References: <206059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206059/commits/b703fb03614010cd1feb529cb1acd80045bacd48
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add simple package test by running geosop CLI tool.
-
-This change also improves derivation overriding behavior by using
-`finalAttrs` function.
-
-Similar to proj package tests added in #205770 .
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206059
-base-commit: 6273c3e5b73deda107c0d16539f421446f5a43e5
+ pkgs/development/libraries/geos/default.nix | 11 ++++++++---
+ pkgs/development/libraries/geos/tests.nix   | 15 +++++++++++++++
+ 2 files changed, 23 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/geos/tests.nix
+
+diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
+index 5c2369cf4410..1f3ce471dc0e 100644
+--- a/pkgs/development/libraries/geos/default.nix
++++ b/pkgs/development/libraries/geos/default.nix
+@@ -1,8 +1,10 @@
+ { lib
+-, fetchurl
+-, fetchpatch
+ , stdenv
++, callPackage
++, fetchpatch
++, fetchurl
+ , testers
++
+ , cmake
+ }:
+ 
+@@ -29,7 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = true;
+ 
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  passthru.tests = {
++    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
++    geos = callPackage ./tests.nix { geos = finalAttrs.finalPackage; };
++  };
+ 
+   meta = with lib; {
+     description = "C/C++ library for computational geometry with a focus on algorithms used in geographic information systems (GIS) software";
+diff --git a/pkgs/development/libraries/geos/tests.nix b/pkgs/development/libraries/geos/tests.nix
+new file mode 100644
+index 000000000000..0f11885ab78c
+--- /dev/null
++++ b/pkgs/development/libraries/geos/tests.nix
+@@ -0,0 +1,15 @@
++{ runCommand, geos }:
++
++let
++  inherit (geos) pname;
++in
++runCommand "${geos}-tests" { meta.timeout = 60; }
++  ''
++    ${geos}/bin/geosop \
++      --explode \
++      --format wkt \
++      polygonize \
++      -a "MULTILINESTRING ((200 100, 100 100, 200 200), (200 200, 200 100), (200 200, 300 100, 200 100))" \
++      | grep 'POLYGON ((200 100, 100 100, 200 200, 200 100))'
++    touch $out
++  ''
