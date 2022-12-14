@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coredns: install man pages
-Date: Wed, 14 Dec 2022 21:29:21 +0000
-Message-ID: <205981.c1352230628@nixpkgs.nixlore.dev>
-In-Reply-To: <205981@nixpkgs.nixlore.dev>
-References: <205981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-22.05] firefox*: 107.0.1 -> 108.0; firefox-esr-unwrapped: 102.5.0esr -> 102.6.0esr
+Date: Wed, 14 Dec 2022 21:30:26 +0000
+Message-ID: <205991.merged.1671053426@nixpkgs.nixlore.dev>
+In-Reply-To: <205991@nixpkgs.nixlore.dev>
+References: <205991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205981#issuecomment-1352230628
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205991
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am getting an error when testing but might be just that I have too many cores on my machine:
-
-[coredns.log](https://github.com/NixOS/nixpkgs/files/10231793/coredns.log)
+Merged into release-22.05 as 9264e62367d4893af624b2cbd163e843e7271bf1.
