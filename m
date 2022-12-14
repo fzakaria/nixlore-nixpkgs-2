@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.patiencediff: 0.2.10 -> 0.2.11
-Date: Wed, 14 Dec 2022 21:23:12 +0000
-Message-ID: <206036.merged.1671052992@nixpkgs.nixlore.dev>
-In-Reply-To: <206036@nixpkgs.nixlore.dev>
-References: <206036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jpylyzer: skip `test_testfiles` by default
+Date: Wed, 14 Dec 2022 21:24:10 +0000
+Message-ID: <205846.rc1048985091@nixpkgs.nixlore.dev>
+In-Reply-To: <205846.patch.8570864ba0b9@nixpkgs.nixlore.dev>
+References: <205846@nixpkgs.nixlore.dev> <205846.patch.8570864ba0b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206036
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205846#discussion_r1048985091
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8096466f932f5f9aeff136faa53c0c29952edbb2.
+> diff --git a/pkgs/development/python-modules/jpylyzer/default.nix b/pkgs/development/python-modules/jpylyzer/default.nix
+> @@ -33,19 +37,23 @@ in buildPythonPackage rec {
+> [...]
+>    pythonImportsCheck = [ "jpylyzer" ];
+>  
+>    disallowedReferences = [ testFiles ];
+>  
+> +  passthru.tests = {
+> +    withFullCheck = jpylyzer.override { doFullCheck = true; };
+> +  };
+> +
+
+I am not sure we even need this. I would be fine with just disabling the test
