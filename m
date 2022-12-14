@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: fix build
-Date: Wed, 14 Dec 2022 19:35:09 +0000
-Message-ID: <205898.merged.1671046509@nixpkgs.nixlore.dev>
-In-Reply-To: <205898@nixpkgs.nixlore.dev>
-References: <205898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.61 -> 0.3.62
+Date: Wed, 14 Dec 2022 19:36:53 +0000
+Message-ID: <205836.c1352046485@nixpkgs.nixlore.dev>
+In-Reply-To: <205836@nixpkgs.nixlore.dev>
+References: <205836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205898
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205836#issuecomment-1352046485
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f388220dc53c7c8a8d15b1c865ebd16bfe87356.
+You just pinged a lot of people by accident. Since GitHub does not offer a way to un-ping them all again, the only available solution is to close this PR and open a new one. Sorry about that!
+
+Switching target branches without pinging everybody is a bit involved, but we have some instructions that explain how here: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging=
