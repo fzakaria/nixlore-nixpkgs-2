@@ -1,107 +1,719 @@
-From: "jimfarrand" <jimfarrand@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: home-manager install fails on clean nixos 22.11
-Date: Wed, 14 Dec 2022 10:44:47 +0000
-Message-ID: <206050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kde-frameworks: 5.100 -> 5.101
+Date: Wed, 14 Dec 2022 10:46:04 +0000
+Message-ID: <205921.c1350888158@nixpkgs.nixlore.dev>
+In-Reply-To: <205921@nixpkgs.nixlore.dev>
+References: <205921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206050
-X-GitHub-Login: jimfarrand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205921#issuecomment-1350888158
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 205921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am trying to install home-manager on a fresh Nixos 22.11 install using the instructions att
-https://rycee.gitlab.io/home-manager/index.html#sec-install-standalone
-but this fails with the following error:
-```
-$  nix-shell '<home-manager>' -A install
+  157 packages marked as broken and skipped:
 
-Creating initial Home Manager generation...
+- akonadi
+- akregator
+- angelfish
+- antimicroX
+- ark
+- bluedevil
+- bomber
+- bovo
+- breeze-gtk
+- breeze-icons
+- breeze-plymouth
+- breeze-qt5
+- buho
+- clip
+- colord-kde
+- communicator
+- discover
+- dolphin
+- dragon
+- elisa
+- falkon
+- ffmpegthumbs
+- filelight
+- gmic_krita_qt
+- granatier
+- gwenview
+- index-fm
+- k3b
+- kactivitymanagerd
+- kaddressbook
+- kalendar
+- kalzium
+- kapman
+- kapptemplate
+- kate
+- katomic
+- kblackbox
+- kblocks
+- kbounce
+- kcachegrind
+- kcalc
+- kcharselect
+- kcolorchooser
+- kde-cli-tools
+- kde-gtk-config
+- kdeconnect
+- kdenlive
+- kdeplasma-addons
+- kdev-php
+- kdev-python
+- kdevelop
+- kdevelop-pg-qt
+- kdevelop-unwrapped
+- kdf
+- kdialog
+- kdiamond
+- keditbookmarks
+- keysmith
+- kfind
+- kfloppy
+- kgamma5
+- kget
+- kgpg
+- khelpcenter
+- kig
+- kigo
+- killbots
+- kinfocenter
+- kitinerary
+- kleopatra
+- klettres
+- klines
+- kmag
+- kmail
+- kmenuedit
+- kmines
+- kmix
+- kmplot
+- knavalbattle
+- knetwalk
+- knights
+- kollision
+- kolourpaint
+- kompare
+- konsole
+- kontact
+- konversation
+- korganizer
+- kpkpass
+- krdc
+- kreversi
+- krfb
+- krita-beta
+- krohnkite
+- krunner-symbols
+- kscreen
+- kscreenlocker
+- kshisen
+- ksquares
+- ksshaskpass
+- ksystemlog
+- kteatime
+- ktimer
+- ktorrent
+- ktouch
+- kturtle
+- kwallet-pam
+- kwalletmanager
+- kwave
+- kwayland-integration
+- kwin
+- kwin-dynamic-workspaces
+- kwin-tiling
+- kwrited
+- marble
+- matrique
+- maui-nota
+- mess
+- milou
+- minuet
+- neochat
+- okular
+- oxygen
+- oxygen-icons5
+- picmi
+- plasma-applet-caffeine-plus
+- plasma-applet-virtual-desktop-bar
+- plasma-browser-integration
+- plasma-desktop
+- plasma-integration
+- plasma-mobile
+- plasma-nano
+- plasma-nm
+- plasma-pa
+- plasma-systemmonitor
+- plasma-thunderbolt
+- plasma-vault
+- plasma-workspace
+- plasma-workspace-wallpapers
+- polkit-kde-agent
+- powerdevil
+- qqc2-breeze-style
+- qtcurve
+- sddm
+- sddm-kcm
+- sdlmame
+- shelf
+- skanlite
+- skanpage
+- spectacle
+- spectral
+- systemsettings
+- virtmanager-qt
+- vvave
+- xdg-desktop-portal-kde
+- yakuake
+- zanshin
 
-error: undefined variable 'mkPackageOption' at /nix/store/nlxa89jmpxf5k6gx0mm7baykx64lafhg-home-manager-22.11/home-manager/modules/programs/borgmatic.nix:154:17
-(use '--show-trace' to show detailed location information)
-Uh oh, the installation failed! Please create an issue at
+  541 packages built:
 
-    https://github.com/nix-community/home-manager/issues
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. (Install nixos 22.11 using the manual)
-2. (Added "neovim" and "git" packages to nixos)
-3. (Configure wifi in Gnome)
-4. Added my username to `nix.allowedUsers` in `configuration.nix` and ran `nixos-rebuild switch`
-5. ` nix-channel --add https://github.com/nix-community/home-manager/archive/release-22.11.tar.gz home-manager`
-6. ` nix-channel --update`
-7. Skipped the step about `NIX_PATH` since I am on nixos and the doc says this only applies to non-Nixos.
-8. Ran `nix-shell '<home-manager>' -A install`
-9. Observed failure to install
-
-I've tried a few workarounds.  I tried running the step skipped at 7, just in case.  I also (separately) tried adding the home-manager channel as root.  I also tried using the master home-manager channel.  None of these worked, they all resulted either in the same error message or a different one.
-
-### Expected behavior
-
-It should be possible (and easy) to install `home-manager` on a fresh nixos install by following the instructions in the user manual.  Either there is a bug that needs fixing here (in home-manager or nixos) or the documentation is out of date and should be corrected.
-
-### Screenshots
-```
-[jifarra@phaedra:~]$  nix-shell '<home-manager>' -A install
-
-Creating initial Home Manager generation...
-
-error: undefined variable 'mkPackageOption' at /nix/store/nlxa89jmpxf5k6gx0mm7baykx64lafhg-home-manager-22.11/home-manager/modules/programs/borgmatic.nix:154:17
-(use '--show-trace' to show detailed location information)
-Uh oh, the installation failed! Please create an issue at
-
-    https://github.com/nix-community/home-manager/issues
-
-if the error seems to be the fault of Home Manager.
-```
-### Additional context
-
-I'm a long term Linux user but don't have huge expertise in NixOS.  I'm aware that it's a bit surprising that lots of people aren't hitting this (since it happens with such a plain unmodified install of nixos), so it's possible I'm doing something dumb.  I guess it's also possible that there's some change that people often make to their nixos installs that creates the right conditions for home-manager to install, but which isn't mentioned in the documentation - ie the fact that I'm on a fresh install is working against me.
-
-I have sucessfully installed `home-manager` before (on older versions).  I also hit his bug on the last install I did many months ago, but unfortunately I can't remember how I worked around it.
-
-The following bug might be related or a duplicate, though it references a different version (and has some other differences).
-https://github.com/nix-community/home-manager/issues/3091
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-[jifarra@phaedra:~]$ nix-shell -p nix-info --run "nix-info -m" 
-these paths will be fetched (42.44 MiB download, 184.23 MiB unpacked):
-  /nix/store/3zwby038sph2lwvyz93nch1nfm9pafsa-linux-headers-5.14
-  /nix/store/6r5amdvwn55yi79sk61a3fdjmxcnryzg-nix-info
-  /nix/store/8rmwwv30162vnhn5l74m0vjiyq7dnm90-binutils-wrapper-2.35.2
-  /nix/store/al0y3y2668icw7mzhagbb8ywg93dgnzh-glibc-2.33-123-bin
-  /nix/store/b6ak2wii6k6j7m606c67rwyng1m7whnx-stdenv-linux
-  /nix/store/djnfvbvkiv8yynavrl0bwl070sb2ppya-expand-response-params
-  /nix/store/gwdq0r345gjpnsbllqjgrb8c8z23aiw9-gcc-10.3.0
-  /nix/store/myjrqkb583ak29f3r5wmxrazy33i90pi-gcc-wrapper-10.3.0
-  /nix/store/nzgdh8ak106kqk1snc0b3ckna8gjx354-glibc-2.33-123-dev
-copying path '/nix/store/6r5amdvwn55yi79sk61a3fdjmxcnryzg-nix-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/djnfvbvkiv8yynavrl0bwl070sb2ppya-expand-response-params' from 'https://cache.nixos.org'...
-copying path '/nix/store/3zwby038sph2lwvyz93nch1nfm9pafsa-linux-headers-5.14' from 'https://cache.nixos.org'...
-copying path '/nix/store/al0y3y2668icw7mzhagbb8ywg93dgnzh-glibc-2.33-123-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/nzgdh8ak106kqk1snc0b3ckna8gjx354-glibc-2.33-123-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/gwdq0r345gjpnsbllqjgrb8c8z23aiw9-gcc-10.3.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/8rmwwv30162vnhn5l74m0vjiyq7dnm90-binutils-wrapper-2.35.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/myjrqkb583ak29f3r5wmxrazy33i90pi-gcc-wrapper-10.3.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/b6ak2wii6k6j7m606c67rwyng1m7whnx-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.89, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11.337975.eabc3821918"`
- - channels(jifarra): `"home-manager-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/206050
+- CuboCore.corestuff
+- ajour
+- amarok
+- antimicrox
+- bcompare
+- beauty-line-icon-theme
+- calamares
+- calamares-nixos
+- canta-theme
+- copyq
+- corectrl
+- crow-translate
+- digikam
+- drawpile
+- drawpile-server-headless
+- duckstation
+- espanso
+- extra-cmake-modules
+- fcitx
+- fcitx-configtool
+- fcitx-engines.anthy
+- fcitx-engines.chewing
+- fcitx-engines.cloudpinyin
+- fcitx-engines.hangul
+- fcitx-engines.libpinyin
+- fcitx-engines.m17n
+- fcitx-engines.mozc
+- fcitx-engines.rime
+- fcitx-engines.skk
+- fcitx-engines.table-extra
+- fcitx-engines.table-other
+- fcitx-engines.unikey
+- fcitx5
+- fcitx5-chewing
+- fcitx5-chinese-addons
+- fcitx5-configtool
+- fcitx5-gtk
+- fcitx5-hangul
+- fcitx5-lua
+- fcitx5-m17n
+- fcitx5-mozc
+- fcitx5-rime
+- fcitx5-table-extra
+- fcitx5-table-other
+- fcitx5-unikey
+- fcitx5-with-addons
+- flat-remix-icon-theme
+- glfw-wayland
+- gmic-qt-krita
+- goverlay
+- gruvbox-dark-icons-gtk
+- haruna
+- heaptrack
+- heroic
+- hotspot
+- icemon
+- k4dirstat
+- kaffeine
+- kaidan
+- kbibtex
+- kcollectd
+- kdbg
+- kde-rounded-corners
+- kdeltachat
+- kdiff3
+- kdiskmark
+- kgraphviewer
+- kid3
+- kile
+- kime
+- kio-fuse
+- kmplayer
+- kmymoney
+- kora-icon-theme
+- kotatogram-desktop
+- kotatogram-desktop-with-webkit
+- kphotoalbum
+- krename
+- krita
+- kronometer
+- krunner-pass
+- krusader
+- ksmoothdock
+- ksnip
+- kstars
+- ktimetracker
+- kup
+- kwalletcli
+- la-capitaine-icon-theme
+- latte-dock
+- libime
+- libreoffice-qt
+- libsForQt5.akonadi
+- libsForQt5.akonadi-calendar
+- libsForQt5.akonadi-calendar-tools
+- libsForQt5.akonadi-contacts
+- libsForQt5.akonadi-import-wizard
+- libsForQt5.akonadi-mime
+- libsForQt5.akonadi-notes
+- libsForQt5.akonadi-search
+- libsForQt5.akonadiconsole
+- libsForQt5.akregator
+- libsForQt5.alkimia
+- libsForQt5.alligator
+- libsForQt5.angelfish
+- libsForQt5.applet-window-buttons
+- libsForQt5.ark
+- libsForQt5.attica
+- libsForQt5.audiotube
+- libsForQt5.aura-browser
+- libsForQt5.baloo
+- libsForQt5.baloo-widgets
+- libsForQt5.bismuth
+- libsForQt5.bluedevil
+- libsForQt5.bluez-qt
+- libsForQt5.bomber
+- libsForQt5.booth
+- libsForQt5.bovo
+- libsForQt5.breeze-gtk
+- libsForQt5.breeze-icons
+- libsForQt5.breeze-plymouth
+- libsForQt5.breeze-qt5
+- libsForQt5.buho
+- libsForQt5.calendarsupport
+- libsForQt5.calindori
+- libsForQt5.clip
+- libsForQt5.colord-kde
+- libsForQt5.communicator
+- libsForQt5.discover
+- libsForQt5.dolphin
+- libsForQt5.dolphin-plugins
+- libsForQt5.dragon
+- libsForQt5.elisa
+- libsForQt5.eventviews
+- libsForQt5.falkon
+- libsForQt5.fcitx-qt5
+- libsForQt5.fcitx5-qt
+- libsForQt5.ffmpegthumbs
+- libsForQt5.filelight
+- libsForQt5.frameworkintegration
+- libsForQt5.granatier
+- libsForQt5.grantleetheme
+- libsForQt5.gwenview
+- libsForQt5.incidenceeditor
+- libsForQt5.index
+- libsForQt5.juk
+- libsForQt5.k3b
+- libsForQt5.kaccounts-integration
+- libsForQt5.kaccounts-providers
+- libsForQt5.kactivities
+- libsForQt5.kactivities-stats
+- libsForQt5.kactivitymanagerd
+- libsForQt5.kaddressbook
+- libsForQt5.kalarm
+- libsForQt5.kalendar
+- libsForQt5.kalk
+- libsForQt5.kalzium
+- libsForQt5.kamoso
+- libsForQt5.kapidox
+- libsForQt5.kapman
+- libsForQt5.kapptemplate
+- libsForQt5.karchive
+- libsForQt5.kasts
+- libsForQt5.kate
+- libsForQt5.katomic
+- libsForQt5.kauth
+- libsForQt5.kblackbox
+- libsForQt5.kblocks
+- libsForQt5.kbookmarks
+- libsForQt5.kbounce
+- libsForQt5.kbreakout
+- libsForQt5.kcachegrind
+- libsForQt5.kcalc
+- libsForQt5.kcalendarcore
+- libsForQt5.kcalutils
+- libsForQt5.kcharselect
+- libsForQt5.kclock
+- libsForQt5.kcmutils
+- libsForQt5.kcodecs
+- libsForQt5.kcolorchooser
+- libsForQt5.kcompletion
+- libsForQt5.kconfig
+- libsForQt5.kconfigwidgets
+- libsForQt5.kcontacts
+- libsForQt5.kcoreaddons
+- libsForQt5.kcrash
+- libsForQt5.kdav
+- libsForQt5.kdb
+- libsForQt5.kdbusaddons
+- libsForQt5.kde-cli-tools
+- libsForQt5.kde-gtk-config
+- libsForQt5.kde2-decoration
+- libsForQt5.kdebugsettings
+- libsForQt5.kdeclarative
+- libsForQt5.kdeconnect-kde
+- libsForQt5.kdecoration
+- libsForQt5.kded
+- libsForQt5.kdegraphics-mobipocket
+- libsForQt5.kdegraphics-thumbnailers
+- libsForQt5.kdelibs4support
+- libsForQt5.kdenetwork-filesharing
+- libsForQt5.kdenlive
+- libsForQt5.kdepim-addons
+- libsForQt5.kdepim-runtime
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kdesignerplugin
+- libsForQt5.kdesu
+- libsForQt5.kdev-php
+- libsForQt5.kdev-python
+- libsForQt5.kdevelop
+- libsForQt5.kdevelop-pg-qt
+- libsForQt5.kdevelop-unwrapped
+- libsForQt5.kdf
+- libsForQt5.kdiagram
+- libsForQt5.kdialog
+- libsForQt5.kdiamond
+- libsForQt5.kdnssd
+- libsForQt5.kdoctools
+- libsForQt5.keditbookmarks
+- libsForQt5.kemoticons
+- libsForQt5.keysmith
+- libsForQt5.kf5gpgmepp
+- libsForQt5.kfilemetadata
+- libsForQt5.kfind
+- libsForQt5.kfloppy
+- libsForQt5.kgamma5
+- libsForQt5.kgeography
+- libsForQt5.kget
+- libsForQt5.kglobalaccel
+- libsForQt5.kgpg
+- libsForQt5.kguiaddons
+- libsForQt5.khelpcenter
+- libsForQt5.kholidays
+- libsForQt5.khotkeys
+- libsForQt5.khtml
+- libsForQt5.ki18n
+- libsForQt5.kiconthemes
+- libsForQt5.kidentitymanagement
+- libsForQt5.kidletime
+- libsForQt5.kig
+- libsForQt5.kigo
+- libsForQt5.killbots
+- libsForQt5.kimageformats
+- libsForQt5.kimap
+- libsForQt5.kinfocenter
+- libsForQt5.kinit
+- libsForQt5.kio
+- libsForQt5.kio-extras
+- libsForQt5.kio-gdrive
+- libsForQt5.kipi-plugins
+- libsForQt5.kirigami-addons
+- libsForQt5.kirigami-gallery
+- libsForQt5.kirigami2
+- libsForQt5.kitemmodels
+- libsForQt5.kitemviews
+- libsForQt5.kitinerary
+- libsForQt5.kjobwidgets
+- libsForQt5.kjs
+- libsForQt5.kjsembed
+- libsForQt5.kldap
+- libsForQt5.kleopatra
+- libsForQt5.klettres
+- libsForQt5.klines
+- libsForQt5.kmag
+- libsForQt5.kmahjongg
+- libsForQt5.kmail
+- libsForQt5.kmail-account-wizard
+- libsForQt5.kmailtransport
+- libsForQt5.kmbox
+- libsForQt5.kmediaplayer
+- libsForQt5.kmenuedit
+- libsForQt5.kmime
+- libsForQt5.kmines
+- libsForQt5.kmix
+- libsForQt5.kmousetool
+- libsForQt5.kmplot
+- libsForQt5.knavalbattle
+- libsForQt5.knetwalk
+- libsForQt5.knewstuff
+- libsForQt5.knights
+- libsForQt5.knotes
+- libsForQt5.knotifications
+- libsForQt5.knotifyconfig
+- libsForQt5.koko
+- libsForQt5.kolf
+- libsForQt5.kollision
+- libsForQt5.kolourpaint
+- libsForQt5.kompare
+- libsForQt5.konqueror
+- libsForQt5.konquest
+- libsForQt5.konsole
+- libsForQt5.kontact
+- libsForQt5.kontactinterface
+- libsForQt5.konversation
+- libsForQt5.korganizer
+- libsForQt5.kpackage
+- libsForQt5.kparts
+- libsForQt5.kpat
+- libsForQt5.kpeople
+- libsForQt5.kpeoplevcard
+- libsForQt5.kpimtextedit
+- libsForQt5.kpipewire
+- libsForQt5.kpkpass
+- libsForQt5.kplotting
+- libsForQt5.kpmcore
+- libsForQt5.kproperty
+- libsForQt5.kpty
+- libsForQt5.kpublictransport
+- libsForQt5.kpurpose
+- libsForQt5.kqtquickcharts
+- libsForQt5.kquickcharts
+- libsForQt5.kquickimageedit
+- libsForQt5.krdc
+- libsForQt5.krecorder
+- libsForQt5.kreversi
+- libsForQt5.krfb
+- libsForQt5.krohnkite
+- libsForQt5.kross
+- libsForQt5.kruler
+- libsForQt5.krunner
+- libsForQt5.krunner-symbols
+- libsForQt5.ksanecore
+- libsForQt5.kscreen
+- libsForQt5.kscreenlocker
+- libsForQt5.kservice
+- libsForQt5.kshisen
+- libsForQt5.ksmtp
+- libsForQt5.kspaceduel
+- libsForQt5.ksquares
+- libsForQt5.ksshaskpass
+- libsForQt5.ksudoku
+- libsForQt5.ksystemlog
+- libsForQt5.ksystemstats
+- libsForQt5.kteatime
+- libsForQt5.ktexteditor
+- libsForQt5.ktextwidgets
+- libsForQt5.ktimer
+- libsForQt5.ktnef
+- libsForQt5.ktorrent
+- libsForQt5.ktouch
+- libsForQt5.ktrip
+- libsForQt5.kturtle
+- libsForQt5.kunitconversion
+- libsForQt5.kwallet
+- libsForQt5.kwallet-pam
+- libsForQt5.kwalletmanager
+- libsForQt5.kwave
+- libsForQt5.kwayland
+- libsForQt5.kwayland-integration
+- libsForQt5.kweather
+- libsForQt5.kweathercore
+- libsForQt5.kwidgetsaddons
+- libsForQt5.kwin
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kwindowsystem
+- libsForQt5.kwrited
+- libsForQt5.kxmlgui
+- libsForQt5.kxmlrpcclient
+- libsForQt5.kzones
+- libsForQt5.layer-shell-qt
+- libsForQt5.libgravatar
+- libsForQt5.libkcddb
+- libsForQt5.libkdcraw
+- libsForQt5.libkdegames
+- libsForQt5.libkdepim
+- libsForQt5.libkexiv2
+- libsForQt5.libkgapi
+- libsForQt5.libkipi
+- libsForQt5.libkleo
+- libsForQt5.libkmahjongg
+- libsForQt5.libkomparediff2
+- libsForQt5.libksane
+- libsForQt5.libkscreen
+- libsForQt5.libksieve
+- libsForQt5.libksysguard
+- libsForQt5.libktorrent
+- libsForQt5.libqaccessibilityclient
+- libsForQt5.libqtav
+- libsForQt5.lightly
+- libsForQt5.mailcommon
+- libsForQt5.mailimporter
+- libsForQt5.marble
+- libsForQt5.mauikit
+- libsForQt5.mauikit-accounts
+- libsForQt5.mauikit-filebrowsing
+- libsForQt5.mauikit-imagetools
+- libsForQt5.mauikit-texteditor
+- libsForQt5.mauiman
+- libsForQt5.mbox-importer
+- libsForQt5.messagelib
+- libsForQt5.milou
+- libsForQt5.minuet
+- libsForQt5.modemmanager-qt
+- libsForQt5.neochat
+- libsForQt5.networkmanager-qt
+- libsForQt5.nota
+- libsForQt5.okular
+- libsForQt5.oxygen
+- libsForQt5.oxygen-icons5
+- libsForQt5.oxygen-sounds
+- libsForQt5.palapeli
+- libsForQt5.parachute
+- libsForQt5.phonon
+- libsForQt5.phonon-backend-gstreamer
+- libsForQt5.phonon-backend-vlc
+- libsForQt5.picmi
+- libsForQt5.pim-data-exporter
+- libsForQt5.pim-sieve-editor
+- libsForQt5.pimcommon
+- libsForQt5.pix
+- libsForQt5.plank-player
+- libsForQt5.plasma-applet-caffeine-plus
+- libsForQt5.plasma-applet-virtual-desktop-bar
+- libsForQt5.plasma-bigscreen
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-dialer
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-framework
+- libsForQt5.plasma-integration
+- libsForQt5.plasma-mobile
+- libsForQt5.plasma-nano
+- libsForQt5.plasma-nm
+- libsForQt5.plasma-pa
+- libsForQt5.plasma-phonebook
+- libsForQt5.plasma-remotecontrollers
+- libsForQt5.plasma-sdk
+- libsForQt5.plasma-settings
+- libsForQt5.plasma-systemmonitor
+- libsForQt5.plasma-thunderbolt
+- libsForQt5.plasma-vault
+- libsForQt5.plasma-wayland-protocols
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace-wallpapers
+- libsForQt5.plasmatube
+- libsForQt5.polkit-kde-agent
+- libsForQt5.powerdevil
+- libsForQt5.print-manager
+- libsForQt5.prison
+- libsForQt5.pulseaudio-qt
+- libsForQt5.qqc2-breeze-style
+- libsForQt5.qqc2-desktop-style
+- libsForQt5.qtcurve
+- libsForQt5.qtstyleplugin-kvantum
+- libsForQt5.rocs
+- libsForQt5.sddm
+- libsForQt5.sddm-kcm
+- libsForQt5.shelf
+- libsForQt5.skanlite
+- libsForQt5.skanpage
+- libsForQt5.solid
+- libsForQt5.sonnet
+- libsForQt5.soundkonverter
+- libsForQt5.spacebar
+- libsForQt5.spectacle
+- libsForQt5.syndication
+- libsForQt5.syntax-highlighting
+- libsForQt5.systemsettings
+- libsForQt5.threadweaver
+- libsForQt5.umbrello
+- libsForQt5.vvave
+- libsForQt5.xdg-desktop-portal-kde
+- libsForQt5.yakuake
+- libsForQt5.zanshin
+- lightly-qt
+- ludusavi
+- luna-icons
+- lxqt.liblxqt
+- lxqt.lxqt-about
+- lxqt.lxqt-admin
+- lxqt.lxqt-config
+- lxqt.lxqt-globalkeys
+- lxqt.lxqt-notificationd
+- lxqt.lxqt-openssh-askpass
+- lxqt.lxqt-panel
+- lxqt.lxqt-policykit
+- lxqt.lxqt-powermanagement
+- lxqt.lxqt-runner
+- lxqt.lxqt-session
+- lxqt.lxqt-sudo
+- lxqt.qps
+- lxqt.screengrab
+- lxqt.xdg-desktop-portal-lxqt
+- maia-icon-theme
+- mame
+- mame-tools
+- mangareader
+- massif-visualizer
+- material-kwin-decoration
+- minitube
+- mlterm
+- nextcloud-client
+- nm-tray
+- numix-icon-theme
+- numix-icon-theme-circle
+- numix-icon-theme-square
+- obs-studio-plugins.obs-vkcapture
+- okteta
+- oranchelo-icon-theme
+- osmscout-server
+- owncloud-client
+- papirus-icon-theme
+- papirus-maia-icon-theme
+- partition-manager
+- peruse
+- photoqt
+- pipecontrol
+- plasma-applet-volumewin7mixer
+- plasma-pass
+- plasma-theme-switcher
+- playbar2
+- prismlauncher
+- prismlauncher-qt5
+- pure-maps
+- qelectrotech
+- qstopmotion
+- qt6Packages.kcoreaddons
+- quassel
+- quasselClient
+- redshift-plasma-applet
+- rsibreak
+- semantik
+- sfxr-qt
+- sierra-breeze-enhanced
+- skrooge
+- syncthingtray
+- systemdgenie
+- tdesktop
+- tela-circle-icon-theme
+- tellico
+- tora
+- virt-manager-qt
+- wacomtablet
+- x2goclient
+- xcb-imdkit
+- zafiro-icons
+- zeal
+- zeal-qt6
+- zombietrackergps
+- zrythm
