@@ -1,85 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/vaultwarden: Update selenium tests for 2022.10.0
-Date: Wed, 14 Dec 2022 16:32:12 +0000
-Message-ID: <206098.patch.7f2bec432d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <206098@nixpkgs.nixlore.dev>
-References: <206098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nixos/goeland: init
+Date: Wed, 14 Dec 2022 16:32:23 +0000
+Message-ID: <206099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206098/commits/7f2bec432d0bfad9d6385ae63929c8823827a209
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206099
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few form element ids were changed around and a button was renamed.
+###### Description of changes
+New PR after this one was closed: https://github.com/NixOS/nixpkgs/pull/199755
 
-(cherry picked from commit d37dca5f1474ee08df0e0f17ee2d6d5d39196ee9)
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/vaultwarden.nix | 29 ++++++++++++++++-------------
- 1 file changed, 16 insertions(+), 13 deletions(-)
-
-diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
-index 408019666da3..87bea6633483 100644
---- a/nixos/tests/vaultwarden.nix
-+++ b/nixos/tests/vaultwarden.nix
-@@ -87,6 +87,9 @@ let
-                 testRunner = pkgs.writers.writePython3Bin "test-runner"
-                   {
-                     libraries = [ pkgs.python3Packages.selenium ];
-+                    flakeIgnore = [
-+                      "E501"
-+                    ];
-                   } ''
- 
-                   from selenium.webdriver.common.by import By
-@@ -106,25 +109,25 @@ let
- 
-                   wait.until(EC.title_contains("Create Account"))
- 
--                  driver.find_element(By.CSS_SELECTOR, 'input#email').send_keys(
--                    '${userEmail}'
-+                  driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_email').send_keys(
-+                      '${userEmail}'
-                   )
--                  driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
--                    'A Cat'
-+                  driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_name').send_keys(
-+                      'A Cat'
-                   )
--                  driver.find_element(By.CSS_SELECTOR, 'input#masterPassword').send_keys(
--                    '${userPassword}'
-+                  driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_master-password').send_keys(
-+                      '${userPassword}'
-                   )
--                  driver.find_element(By.CSS_SELECTOR, 'input#masterPasswordRetype').send_keys(
--                    '${userPassword}'
-+                  driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_confirm-master-password').send_keys(
-+                      '${userPassword}'
-                   )
- 
--                  driver.find_element(By.XPATH, "//button[contains(., 'Submit')]").click()
-+                  driver.find_element(By.XPATH, "//button[contains(., 'Create Account')]").click()
- 
-                   wait.until_not(EC.title_contains("Create Account"))
- 
--                  driver.find_element(By.CSS_SELECTOR, 'input#masterPassword').send_keys(
--                    '${userPassword}'
-+                  driver.find_element(By.CSS_SELECTOR, 'input#login_input_master-password').send_keys(
-+                      '${userPassword}'
-                   )
-                   driver.find_element(By.XPATH, "//button[contains(., 'Log In')]").click()
- 
-@@ -133,10 +136,10 @@ let
-                   driver.find_element(By.XPATH, "//button[contains(., 'Add Item')]").click()
- 
-                   driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
--                    'secrets'
-+                      'secrets'
-                   )
-                   driver.find_element(By.CSS_SELECTOR, 'input#loginPassword').send_keys(
--                    '${storedPassword}'
-+                      '${storedPassword}'
-                   )
- 
-                   driver.find_element(By.XPATH, "//button[contains(., 'Save')]").click()
+GitHub: https://github.com/NixOS/nixpkgs/pull/206099
+base-commit: c0c1ab0efdd3d8478cbfe2cd0beb92826ba7ec06
