@@ -1,24 +1,26 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: add workDir option
-Date: Wed, 14 Dec 2022 20:32:09 +0000
-Message-ID: <205526.c1352122731@nixpkgs.nixlore.dev>
-In-Reply-To: <205526@nixpkgs.nixlore.dev>
-References: <205526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] russ: init at unstable-2022-11-19
+Date: Wed, 14 Dec 2022 20:36:00 +0000
+Message-ID: <205478.rc1048949528@nixpkgs.nixlore.dev>
+In-Reply-To: <205478.patch.9f345208434b@nixpkgs.nixlore.dev>
+References: <205478@nixpkgs.nixlore.dev> <205478.patch.9f345208434b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205526#issuecomment-1352122731
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205478#discussion_r1048949528
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think my preferred implementation would introduce a new module option `workingDirectory` which defaults to using `RuntimeDirectory=` but accepts an arbitrary, user-defined directory
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11324,6 +11324,11 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) Security;
+>    };
+>  
+> +  russ = callPackage ../applications/networking/feedreaders/russ {
+> +    inherit (xorg) libxcb;
 
-Done, but I named the option name `workDir` instead:
+We removed most of these a while ago.
 
-* `work` instead of `working` to match the runner terminology
-* `Dir` instead of `Directory` to match other NixOS options
-
-> which we'd purge after/before every run.
-
-This part I did not do, I am a little foggy on the intent here.  What start/stop script should this be part of?
+```suggestion
+```
