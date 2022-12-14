@@ -1,15 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-bindgen: 0.61.0 -> 0.63.0
-Date: Wed, 14 Dec 2022 19:16:42 +0000
-Message-ID: <203718.c1352023366@nixpkgs.nixlore.dev>
-In-Reply-To: <203718@nixpkgs.nixlore.dev>
-References: <203718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add patches for CVE-2022-4172 & CVE-2022-4144
+Date: Wed, 14 Dec 2022 19:55:58 +0000
+Message-ID: <203691.c1352073108@nixpkgs.nixlore.dev>
+In-Reply-To: <203691@nixpkgs.nixlore.dev>
+References: <203691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203718#issuecomment-1352023366
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203691#issuecomment-1352073108
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais you merged the previous update to rust-bindgen (#196496), if you have time could you review this one?
+`nixpkgs-review` on your platform of choice would be a start.
