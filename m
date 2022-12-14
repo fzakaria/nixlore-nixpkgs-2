@@ -1,23 +1,15 @@
-From: "jmillerpdt" <jmillerpdt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudaPackages: add cudaFlags
-Date: Wed, 14 Dec 2022 17:00:09 +0000
-Message-ID: <205351.rc1048730792@nixpkgs.nixlore.dev>
-In-Reply-To: <205351.rc1047974522@nixpkgs.nixlore.dev>
-References: <205351@nixpkgs.nixlore.dev> <205351.rc1047974522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
+Date: Wed, 14 Dec 2022 17:38:54 +0000
+Message-ID: <205190.c1351834131@nixpkgs.nixlore.dev>
+In-Reply-To: <205190@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205351#discussion_r1048730792
-X-GitHub-Login: jmillerpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#issuecomment-1351834131
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
-> @@ -32,3 +32,11 @@ mypkg = let
->    }});
->  in callPackage { inherit cudaPackages; };
->  ```
-> +
-> +cudaPackages also provides a default set of cudaCapabilites for cards based on the
-
-Updated docs.
+@roberth Did something like that. Notably also all path tests (property and unit tests) can now be ran with a single `nix-build lib/path/tests`. That `default.nix` file can also be used for a `nix-shell` to run `lib/path/tests/prop.sh` directly.
