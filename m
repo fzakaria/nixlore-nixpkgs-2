@@ -1,36 +1,20 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.46.133 -> 1.46.144 https://community.brave.com/t/release-channel-1-46-144/456398
-Date: Wed, 14 Dec 2022 22:43:14 +0000
-Message-ID: <206145.patch.e915d3030dd1@nixpkgs.nixlore.dev>
-In-Reply-To: <206145@nixpkgs.nixlore.dev>
-References: <206145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] tmuxPlugins.fuzzback: init at unstable-2022-11-21
+Date: Wed, 14 Dec 2022 22:47:42 +0000
+Message-ID: <206146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206145/commits/e915d3030dd10b4db9ff0c6acdc40d37a314dbc2
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206146
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #204779.
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 6136b1d7ba75..610ad03c2a9c 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -90,11 +90,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.46.133";
-+  version = "1.46.144";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-362XVFFsVWR/H0mcn1XQh3tsemksEnqR5quOIwf2QQE=";
-+    sha256 = "sha256-RivuyMPrqBXeTENrH4wApqHglPAZHVXMd863Wlh+EHY=";
-   };
- 
-   dontConfigure = true;
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206146
+base-commit: de1161b7decc91ad7deb3b2a742e242101996906
