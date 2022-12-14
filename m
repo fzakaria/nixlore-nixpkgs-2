@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acorn: init at 0.4.2
-Date: Wed, 14 Dec 2022 11:27:08 +0000
-Message-ID: <206052.c1351052885@nixpkgs.nixlore.dev>
-In-Reply-To: <206052@nixpkgs.nixlore.dev>
-References: <206052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imaginary: init at 1.2.4
+Date: Wed, 14 Dec 2022 11:27:09 +0000
+Message-ID: <206053.c1351052918@nixpkgs.nixlore.dev>
+In-Reply-To: <206053@nixpkgs.nixlore.dev>
+References: <206053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206052#issuecomment-1351052885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206053#issuecomment-1351052918
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
