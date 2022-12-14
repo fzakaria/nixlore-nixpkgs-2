@@ -1,40 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] healthchecks: 2.4.1 -> 2.5
-Date: Wed, 14 Dec 2022 21:48:26 +0000
-Message-ID: <206136.patch.dfac3e4480ca@nixpkgs.nixlore.dev>
-In-Reply-To: <206136@nixpkgs.nixlore.dev>
-References: <206136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] quickemu: 4.4 -> 4.5
+Date: Wed, 14 Dec 2022 21:56:14 +0000
+Message-ID: <206137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206136/commits/dfac3e4480ca83402940823ba9f78fe537ca9d6e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206137
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/healthchecks/healthchecks/compare/v2.4.1...v2.5
----
- pkgs/servers/web-apps/healthchecks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #205882.
 
-diff --git a/pkgs/servers/web-apps/healthchecks/default.nix b/pkgs/servers/web-apps/healthchecks/default.nix
-index 71ed8db3c9fc..b292ef34bc54 100644
---- a/pkgs/servers/web-apps/healthchecks/default.nix
-+++ b/pkgs/servers/web-apps/healthchecks/default.nix
-@@ -13,14 +13,14 @@ let
- in
- py.pkgs.buildPythonApplication rec {
-   pname = "healthchecks";
--  version = "2.4.1";
-+  version = "2.5";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "healthchecks";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-K2zA0ZkAPMgm+IofNiCf+mVTF/RIoorTupWLOowT29g=";
-+    sha256 = "sha256-luwFY1iBtFL+Ye7nP68eIgqlpvMUKnxwdNxkBI7pX/c=";
-   };
- 
-   propagatedBuildInputs = with py.pkgs; [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206137
+base-commit: de1161b7decc91ad7deb3b2a742e242101996906
