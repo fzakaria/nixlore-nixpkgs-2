@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garamond-libre: init at 1.4
-Date: Wed, 14 Dec 2022 08:22:56 +0000
-Message-ID: <205899.c1350614618@nixpkgs.nixlore.dev>
-In-Reply-To: <205899@nixpkgs.nixlore.dev>
-References: <205899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 1.0.0 -> 1.1.0
+Date: Wed, 14 Dec 2022 08:30:48 +0000
+Message-ID: <205828.r1216989994@nixpkgs.nixlore.dev>
+In-Reply-To: <205828@nixpkgs.nixlore.dev>
+References: <205828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205899#issuecomment-1350614618
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205828#pullrequestreview-1216989994
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/734
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
