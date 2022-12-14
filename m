@@ -1,15 +1,19 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireplumber: assert hsphfpd to be disabled
-Date: Wed, 14 Dec 2022 15:57:45 +0000
-Message-ID: <206042.c1351684639@nixpkgs.nixlore.dev>
-In-Reply-To: <206042@nixpkgs.nixlore.dev>
-References: <206042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwninit: 3.2.0 -> 3.3.0
+Date: Wed, 14 Dec 2022 16:03:03 +0000
+Message-ID: <206039.r1217748906@nixpkgs.nixlore.dev>
+In-Reply-To: <206039@nixpkgs.nixlore.dev>
+References: <206039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206042#issuecomment-1351684639
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206039#pullrequestreview-1217748906
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be reassuring if the message also mentioned that wireplumber has the same functionality natively.
+LGTM
+```
+❯ /nix/store/fa5bpspjrd9yj565j3m6x0akfghwvr1v-pwninit-3.3.0/bin/pwninit --version
+pwninit 3.3.0
+```
