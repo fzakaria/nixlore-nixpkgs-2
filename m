@@ -1,15 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.299.1 -> 2.300.0
-Date: Wed, 14 Dec 2022 22:31:29 +0000
-Message-ID: <206107.merged.1671057089@nixpkgs.nixlore.dev>
-In-Reply-To: <206107@nixpkgs.nixlore.dev>
-References: <206107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] github-runner: 2.299.1 -> 2.300.0
+Date: Wed, 14 Dec 2022 22:37:58 +0000
+Message-ID: <206142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206107
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206142
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 410ae09cc3e50be539ac6cf1cdf5fe1fcf028266.
+Bot-based backport to `release-22.11`, triggered by a label in #206107.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206142
+base-commit: de1161b7decc91ad7deb3b2a742e242101996906
