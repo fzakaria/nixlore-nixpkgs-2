@@ -1,49 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qovery-cli: add changelog to meta
-Date: Wed, 14 Dec 2022 16:41:13 +0000
-Message-ID: <206101.patch.7fb6e1e05459@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qovery-cli: 0.46.4 -> 0.46.7
+Date: Wed, 14 Dec 2022 16:41:14 +0000
+Message-ID: <206101.patch.3627fc707fb6@nixpkgs.nixlore.dev>
 In-Reply-To: <206101@nixpkgs.nixlore.dev>
 References: <206101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206101/commits/7fb6e1e05459f1261717197d0d68402776510578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206101/commits/3627fc707fb6a07a75ad62166b7004ff987c347e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v0.46.7
 ---
- pkgs/tools/admin/qovery-cli/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/admin/qovery-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/qovery-cli/default.nix b/pkgs/tools/admin/qovery-cli/default.nix
-index 36ea258cc3c9..6009e13e6744 100644
+index 6009e13e6744..a9a13e969f17 100644
 --- a/pkgs/tools/admin/qovery-cli/default.nix
 +++ b/pkgs/tools/admin/qovery-cli/default.nix
-@@ -1,7 +1,7 @@
--{ buildGoModule
-+{ lib
-+, buildGoModule
- , fetchFromGitHub
- , installShellFiles
--, lib
- , qovery-cli
- , testers
- }:
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     hash = "sha256-ROUMFpAgUmcKt7QG+Lfd3OipJQK8DLezvCxvev1yNlo=";
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule rec {
+   pname = "qovery-cli";
+-  version = "0.46.4";
++  version = "0.46.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Qovery";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ROUMFpAgUmcKt7QG+Lfd3OipJQK8DLezvCxvev1yNlo=";
++    hash = "sha256-cMoT0vbWTcuMI7MMDGQ8+G7FqTuaJl4+rp22Uy4e83g=";
    };
  
--  vendorSha256 = "sha256-4TY7/prMbvw5zVPJRoMLg7Omrxvh1HPGsdz1wqPn4uU=";
-+  vendorHash = "sha256-4TY7/prMbvw5zVPJRoMLg7Omrxvh1HPGsdz1wqPn4uU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -36,6 +36,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Qovery Command Line Interface";
-     homepage = "https://github.com/Qovery/qovery-cli";
-+    changelog = "https://github.com/Qovery/qovery-cli/releases/tag/v${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-   };
+   vendorHash = "sha256-4TY7/prMbvw5zVPJRoMLg7Omrxvh1HPGsdz1wqPn4uU=";
