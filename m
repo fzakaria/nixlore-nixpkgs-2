@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hardware.bluetooth.hsphfpd.enable doesn't ever seem to work
-Date: Wed, 14 Dec 2022 00:23:56 +0000
-Message-ID: <205957.c1350158554@nixpkgs.nixlore.dev>
-In-Reply-To: <205957@nixpkgs.nixlore.dev>
-References: <205957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 252.1 -> 252.3
+Date: Wed, 14 Dec 2022 00:29:15 +0000
+Message-ID: <205946.c1350169486@nixpkgs.nixlore.dev>
+In-Reply-To: <205946@nixpkgs.nixlore.dev>
+References: <205946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205957#issuecomment-1350158554
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205946#issuecomment-1350169486
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be redundant if you are using pipewire/wireplumber which is probably why you get that error using it alongside pipewire.
+`nixosTests.systemd-boot` seems to have been broken before, but I succesfully ran `nixosTests.systemd`  and `nixosTests.networking.networkd.*`.
