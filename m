@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtwitch: init at 2.6.0
-Date: Tue, 13 Dec 2022 22:35:27 +0000
-Message-ID: <200148.c1349921177@nixpkgs.nixlore.dev>
-In-Reply-To: <200148@nixpkgs.nixlore.dev>
-References: <200148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aiosignal: 1.2.0 -> 1.3.1
+Date: Wed, 14 Dec 2022 16:38:13 +0000
+Message-ID: <200239.merged.1671035893@nixpkgs.nixlore.dev>
+In-Reply-To: <200239@nixpkgs.nixlore.dev>
+References: <200239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200148#issuecomment-1349921177
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200239
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1552
+Merged into staging as f1fdafaf2507751f9b7bcd7e9d8cdf550823fbb3.
