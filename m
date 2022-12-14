@@ -1,60 +1,41 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/ntfy-sh: fix & expose nixos test
-Date: Wed, 14 Dec 2022 11:14:02 +0000
-Message-ID: <206057.patch.f2f401090138@nixpkgs.nixlore.dev>
-In-Reply-To: <206057@nixpkgs.nixlore.dev>
-References: <206057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.awk-language-server: init at 0.9.4
+Date: Wed, 14 Dec 2022 11:27:13 +0000
+Message-ID: <206058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206057/commits/f2f4010901387a3e883ee935f9443979f394b487
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206058
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e117045934fa1b49f68465a52ff105b2911a391)
----
- nixos/tests/ntfy-sh.nix             |  1 +
- pkgs/tools/misc/ntfy-sh/default.nix | 11 ++++++++---
- 2 files changed, 9 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/tests/ntfy-sh.nix b/nixos/tests/ntfy-sh.nix
-index c0c289b904b6..9a36fcdf3922 100644
---- a/nixos/tests/ntfy-sh.nix
-+++ b/nixos/tests/ntfy-sh.nix
-@@ -1,4 +1,5 @@
- import ./make-test-python.nix {
-+  name = "ntfy-sh";
- 
-   nodes.machine = { ... }: {
-     services.ntfy-sh.enable = true;
-diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
-index 76242764da7c..6a258d5829b4 100644
---- a/pkgs/tools/misc/ntfy-sh/default.nix
-+++ b/pkgs/tools/misc/ntfy-sh/default.nix
-@@ -1,4 +1,6 @@
--{ lib, pkgs, nodejs, stdenv, buildGoModule, fetchFromGitHub, debianutils, mkdocs, python3, python3Packages }:
-+{ lib, pkgs, stdenv, buildGoModule, fetchFromGitHub, nixosTests
-+, nodejs, debianutils, mkdocs, python3, python3Packages }:
-+
- 
- let
-   nodeDependencies = (import ./node-composition.nix {
-@@ -41,12 +43,15 @@ buildGoModule rec {
-     DISABLE_ESLINT_PLUGIN=true npm_config_offline=true make web-build docs-build
-   '';
- 
--  passthru.updateScript = ./update.sh;
-+  passthru = {
-+    updateScript = ./update.sh;
-+    tests.ntfy-sh = nixosTests.ntfy-sh;
-+  };
- 
-   meta = with lib; {
-     description = "Send push notifications to your phone or desktop via PUT/POST";
-     homepage = "https://ntfy.sh";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ arjan-s ];
-+    maintainers = with maintainers; [ arjan-s fpletz ];
-   };
- }
+LSP for writing awk scripts. It's pretty good and has lots of features. For details, see https://github.com/Beaglefoot/awk-language-server
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206058
+base-commit: af7927c8430d61db7511ffdba579889751513c59
