@@ -1,45 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pytest-remotedata: add changelog to meta
-Date: Wed, 14 Dec 2022 05:50:26 +0000
-Message-ID: <206024.patch.fbcb841415d8@nixpkgs.nixlore.dev>
-In-Reply-To: <206024@nixpkgs.nixlore.dev>
-References: <206024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidfuzz-cpp: 1.10.1 -> 1.10.4
+Date: Wed, 14 Dec 2022 05:51:52 +0000
+Message-ID: <206023.c1350434638@nixpkgs.nixlore.dev>
+In-Reply-To: <206023@nixpkgs.nixlore.dev>
+References: <206023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206024/commits/fbcb841415d8004de3ce6ee07b5df4371172bd4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206023#issuecomment-1350434638
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update disabled
----
- .../development/python-modules/pytest-remotedata/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 206023` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pytest-remotedata/default.nix b/pkgs/development/python-modules/pytest-remotedata/default.nix
-index 4f6d98ce4862..58595980ad02 100644
---- a/pkgs/development/python-modules/pytest-remotedata/default.nix
-+++ b/pkgs/development/python-modules/pytest-remotedata/default.nix
-@@ -13,11 +13,11 @@ buildPythonPackage rec {
-   version = "0.4.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-viHFWONNfBGw9q61CVbAlSC//NArf86cb46FMaQBocg=";
-+    hash = "sha256-viHFWONNfBGw9q61CVbAlSC//NArf86cb46FMaQBocg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -48,6 +48,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Pytest plugin for controlling remote data access";
-     homepage = "https://github.com/astropy/pytest-remotedata";
-+    changelog = "https://github.com/astropy/pytest-remotedata/blob/v${version}/CHANGES.rst";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ costrouc ];
-   };
+  2 packages marked as broken and skipped:
+
+- python310Packages.elegy
+- python39Packages.elegy
+
+  2 packages failed to build:
+
+- python310Packages.poetry
+- python39Packages.poetry
+
+  8 packages built:
+
+- python310Packages.cleo
+- python310Packages.levenshtein
+- python310Packages.rapidfuzz
+- python39Packages.cleo
+- python39Packages.levenshtein
+- python39Packages.rapidfuzz
+- rapidfuzz-cpp
+- spotdl
