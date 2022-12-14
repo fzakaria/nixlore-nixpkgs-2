@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python310Packages.poetry is broken on unstable
-Date: Wed, 14 Dec 2022 06:17:26 +0000
-Message-ID: <204494.c1350460342@nixpkgs.nixlore.dev>
-In-Reply-To: <204494@nixpkgs.nixlore.dev>
-References: <204494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.hyperv-daemons: add path conditions for kvp and vss
+Date: Wed, 14 Dec 2022 11:03:20 +0000
+Message-ID: <204480.merged.1671015800@nixpkgs.nixlore.dev>
+In-Reply-To: <204480@nixpkgs.nixlore.dev>
+References: <204480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204494#issuecomment-1350460342
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204480
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis and @jbaum98 are the maintainers of `pkgs.poetry`, so I've CCed them for their insight.
+Merged into master as 6573e10deea8fef8d04f6f08976efd40b531c22f.
