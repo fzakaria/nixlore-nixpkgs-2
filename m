@@ -1,25 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "mfenniak" <mfenniak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudaPackages: add cudaFlags
-Date: Wed, 14 Dec 2022 03:24:30 +0000
-Message-ID: <205351.rc1047974522@nixpkgs.nixlore.dev>
-In-Reply-To: <205351.patch.5dc02de0f34d@nixpkgs.nixlore.dev>
-References: <205351@nixpkgs.nixlore.dev> <205351.patch.5dc02de0f34d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma-vault: add gocryptfs support
+Date: Wed, 14 Dec 2022 03:28:40 +0000
+Message-ID: <205519.c1350340560@nixpkgs.nixlore.dev>
+In-Reply-To: <205519@nixpkgs.nixlore.dev>
+References: <205519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205351#discussion_r1047974522
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205519#issuecomment-1350340560
+X-GitHub-Login: mfenniak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
-> @@ -32,3 +32,11 @@ mypkg = let
->    }});
->  in callPackage { inherit cudaPackages; };
->  ```
-> +
-> +cudaPackages also provides a default set of cudaCapabilites for cards based on the
-
-For users reading this documentation, how should they determine what `cudaCapabilities` to set based on the model of GPU they have? Perhaps we could give a mini-explainer or link to a tutorial/docs?
-
-Otherwise this documentation isn't easily actionable for users.
+Thanks for the review @SuperSandro2000; apologies for the dangling patch file, I made an error transferring this from an overlay to nixpkgs.  Fixed up now.
