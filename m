@@ -1,15 +1,15 @@
-From: "piperswe" <piperswe@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrypted: init at 0.4.5.s6
-Date: Wed, 14 Dec 2022 16:50:36 +0000
-Message-ID: <205978.c1351760171@nixpkgs.nixlore.dev>
-In-Reply-To: <205978@nixpkgs.nixlore.dev>
-References: <205978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2022.12.2 -> 2022.12.5
+Date: Wed, 14 Dec 2022 16:53:18 +0000
+Message-ID: <205970.merged.1671036798@nixpkgs.nixlore.dev>
+In-Reply-To: <205970@nixpkgs.nixlore.dev>
+References: <205970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205978#issuecomment-1351760171
-X-GitHub-Login: piperswe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205970
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out the npm package `ffmpeg-static` tries to download binaries during installation, breaking the build when sandboxed. This is still WIP while I figure that out.
+Merged into master as f03bf68ed382ba440629a38a164272ff55b09425.
