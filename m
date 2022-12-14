@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 251.8 -> 252.1
-Date: Tue, 13 Dec 2022 17:42:56 +0000
-Message-ID: <201558.c1349243644@nixpkgs.nixlore.dev>
-In-Reply-To: <201558@nixpkgs.nixlore.dev>
-References: <201558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
+Date: Wed, 14 Dec 2022 07:12:52 +0000
+Message-ID: <202022.c1350518932@nixpkgs.nixlore.dev>
+In-Reply-To: <202022@nixpkgs.nixlore.dev>
+References: <202022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201558#issuecomment-1349243644
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1350518932
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR at https://github.com/NixOS/nixpkgs/pull/205946.
+I think `elmPackages` stuff should not be impacted by upgrade since we build with specific ghc version.
