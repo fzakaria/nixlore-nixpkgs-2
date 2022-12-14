@@ -1,15 +1,17 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hecate: update 0.0.1 -> unstable-2022-05-03
-Date: Mon, 12 Dec 2022 22:43:37 +0000
-Message-ID: <171858.closed.1670885017@nixpkgs.nixlore.dev>
-In-Reply-To: <171858@nixpkgs.nixlore.dev>
-References: <171858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudflared: init
+Date: Wed, 14 Dec 2022 04:08:16 +0000
+Message-ID: <171875.c1350368995@nixpkgs.nixlore.dev>
+In-Reply-To: <171875@nixpkgs.nixlore.dev>
+References: <171875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171858
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171875#issuecomment-1350368995
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/using-cloudflared-with-zero-trust-dashboard-on-nixos/19069/11
