@@ -1,27 +1,15 @@
 From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] transmission: add package option
-Date: Wed, 14 Dec 2022 09:49:24 +0000
-Message-ID: <205895.rc1048235409@nixpkgs.nixlore.dev>
-In-Reply-To: <205895.rc1047944662@nixpkgs.nixlore.dev>
-References: <205895@nixpkgs.nixlore.dev> <205895.rc1047944662@nixpkgs.nixlore.dev>
+Date: Wed, 14 Dec 2022 09:50:50 +0000
+Message-ID: <205895.c1350754319@nixpkgs.nixlore.dev>
+In-Reply-To: <205895@nixpkgs.nixlore.dev>
+References: <205895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205895#discussion_r1048235409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205895#issuecomment-1350754319
 X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -174,6 +174,15 @@ in
-> [...]
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = pkgs.transmission;
-> +        defaultText = literalExpression "pkgs.transmission";
-> +        description = lib.mdDoc ''
-> +          The Transmission package to use.
-> +        '';
-> +      };
-
-Oh neat, fixed.
+@jtojnar overlays work, but are awkward. I prefer a solution that is kept near the service it's affecting, rather than some overlay in some separate file in different section of the configuration. This makes to configuration cleaner and more readable., so I prefer it.
