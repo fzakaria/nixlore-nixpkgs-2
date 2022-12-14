@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jumpy: 0.4.3 -> 0.5.1
-Date: Wed, 14 Dec 2022 23:23:21 +0000
-Message-ID: <206152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jumpy: 0.4.3 -> 0.5.1
+Date: Wed, 14 Dec 2022 23:23:22 +0000
+Message-ID: <206152.patch.446bfd7430b1@nixpkgs.nixlore.dev>
+In-Reply-To: <206152@nixpkgs.nixlore.dev>
+References: <206152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206152/commits/446bfd7430b1768b4102fa56a13c7c5774da3875
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,117 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/fishfolk/jumpy/compare/v0.4.3...v0.5.1
 
 Changelog: https://github.com/fishfolk/jumpy/releases/tag/v0.5.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206152
-base-commit: a715b7b909978cca6f16993b9f8d68add4e132a2
+ pkgs/games/jumpy/default.nix    | 49 +++++++++++++++++++++------------
+ pkgs/top-level/all-packages.nix |  4 +--
+ 2 files changed, 33 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/games/jumpy/default.nix b/pkgs/games/jumpy/default.nix
+index 645069e4354d..332db4a7a0fe 100644
+--- a/pkgs/games/jumpy/default.nix
++++ b/pkgs/games/jumpy/default.nix
+@@ -2,57 +2,72 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , stdenv
++, makeWrapper
+ , pkg-config
+ , alsa-lib
+-, libGL
+-, xorg
++, libxkbcommon
+ , udev
+-, Cocoa
+-, OpenGL
++, vulkan-loader
++, wayland
++, xorg
++, darwin
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "jumpy";
+-  version = "0.4.3";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "fishfolks";
++    owner = "fishfolk";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-01zhiQi6v/8ZajsdBU+4hKUCj+PRJ/vUHluOIzy/Gi8=";
++    sha256 = "sha256-5hgd4t9ZKHmv8wzED7Tn+ykzUM0EbQqRX15HBHzXtJY=";
+   };
+ 
+-  cargoSha256 = "sha256-AXaGuRqSFiq+Uiy+UaqPdPVyDhCogC64KZZ0Ah1Yo7A=";
++  cargoSha256 = "sha256-cK5n75T+Kkd6F4q4MFZNn0R6W6Nk2/H23AGhIe2FCig=";
+ 
+-  nativeBuildInputs = lib.optionals stdenv.isLinux [
++  nativeBuildInputs = [
++    makeWrapper
++  ] ++ lib.optionals stdenv.isLinux [
+     pkg-config
+   ];
+ 
+   buildInputs = lib.optionals stdenv.isLinux [
+     alsa-lib
+-    libGL
++    libxkbcommon
++    udev
++    vulkan-loader
++    wayland
+     xorg.libX11
++    xorg.libXcursor
+     xorg.libXi
+-    udev
++    xorg.libXi
++    xorg.libXrandr
+   ] ++ lib.optionals stdenv.isDarwin [
+-    Cocoa
+-    OpenGL
++    darwin.apple_sdk.frameworks.Cocoa
++    rustPlatform.bindgenHook
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace src/main.rs \
+-      --replace ./assets $out/share/assets \
+-      --replace ./mods $out/share/mods
++    touch ../$(stripHash $cargoDeps)/taffy/README.md
+   '';
+ 
+   postInstall = ''
+     mkdir $out/share
+-    cp -r assets mods $out/share
++    cp -r assets $out/share
++    wrapProgram $out/bin/jumpy \
++      --set-default JUMPY_ASSET_DIR $out/share/assets
++  '';
++
++  postFixup = lib.optionalString stdenv.isLinux ''
++    patchelf $out/bin/.jumpy-wrapped \
++      --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]}
+   '';
+ 
+   meta = with lib; {
+     description = "A tactical 2D shooter played by up to 4 players online or on a shared screen";
+     homepage = "https://fishfight.org/";
++    changelog = "https://github.com/fishfolk/jumpy/releases/tag/v${version}";
+     license = with licenses; [ mit /* or */ asl20 ];
+     maintainers = with maintainers; [ figsoda ];
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 63a781818718..73a9dfca6317 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34272,9 +34272,7 @@ with pkgs;
+ 
+   fish-fillets-ng = callPackage ../games/fish-fillets-ng { };
+ 
+-  jumpy = callPackage ../games/jumpy {
+-    inherit (darwin.apple_sdk.frameworks) Cocoa OpenGL;
+-  };
++  jumpy = callPackage ../games/jumpy { };
+ 
+   flightgear = libsForQt5.callPackage ../games/flightgear { };
+ 
