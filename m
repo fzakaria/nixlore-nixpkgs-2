@@ -1,75 +1,15 @@
-From: "Taeer Bar-Yam" <taeer.bar-yam@tweag.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpdPackages.mod_tile fix
-Date: Wed, 14 Dec 2022 18:57:48 +0000
-Message-ID: <206121.patch.30f13efe8d03@nixpkgs.nixlore.dev>
-In-Reply-To: <206121@nixpkgs.nixlore.dev>
-References: <206121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aioshelly: 5.1.1 -> 5.2.0
+Date: Wed, 14 Dec 2022 19:15:10 +0000
+Message-ID: <206100.merged.1671045310@nixpkgs.nixlore.dev>
+In-Reply-To: <206100@nixpkgs.nixlore.dev>
+References: <206100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206121/commits/30f13efe8d03a529a18ba53f484fad91dd845e5a
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206100
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../http/apache-modules/mod_tile/default.nix  | 41 ++++++++++++++++++-
- 1 file changed, 39 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/apache-modules/mod_tile/default.nix b/pkgs/servers/http/apache-modules/mod_tile/default.nix
-index 78c5749a616e..33d02f07093c 100644
---- a/pkgs/servers/http/apache-modules/mod_tile/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_tile/default.nix
-@@ -1,4 +1,22 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, apacheHttpd, apr, cairo, iniparser, mapnik }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, autoreconfHook
-+, apacheHttpd
-+, apr
-+, cairo
-+, iniparser
-+, mapnik
-+, boost
-+, icu
-+, harfbuzz
-+, libjpeg
-+, libtiff
-+, libwebp
-+, proj
-+, sqlite
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "mod_tile";
-@@ -21,8 +39,27 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  # test is broken and I couldn't figure out a better way to disable it.
-+  postPatch = ''
-+    echo "int main(){return 0;}" > src/gen_tile_test.cpp
-+  '';
-+
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ apacheHttpd apr cairo iniparser mapnik ];
-+  buildInputs = [
-+    apacheHttpd
-+    apr
-+    cairo
-+    iniparser
-+    mapnik
-+    boost
-+    icu
-+    harfbuzz
-+    libjpeg
-+    libtiff
-+    libwebp
-+    proj
-+    sqlite
-+  ];
- 
-   configureFlags = [
-     "--with-apxs=${apacheHttpd.dev}/bin/apxs"
+Merged into master as ac70c727586709a7dafbf7fe7c33be6ba0a0aadd.
