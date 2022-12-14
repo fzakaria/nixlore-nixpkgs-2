@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickemu: 4.4 -> 4.5
-Date: Wed, 14 Dec 2022 21:49:23 +0000
-Message-ID: <205882.merged.1671054563@nixpkgs.nixlore.dev>
-In-Reply-To: <205882@nixpkgs.nixlore.dev>
-References: <205882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ledger-live-desktop: 2.50.0 -> 2.50.1
+Date: Wed, 14 Dec 2022 21:49:59 +0000
+Message-ID: <205889.r1218295226@nixpkgs.nixlore.dev>
+In-Reply-To: <205889@nixpkgs.nixlore.dev>
+References: <205889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205882
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205889#pullrequestreview-1218295226
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34375e29b6c52d2f868ac6bfb4f33736a31f4013.
+@MGenerowicz , the update seems good, but could you please rebase your branch against `master`? It seems you have a merge commit as well, and I think it would be ideal to only have one commit in this case.
