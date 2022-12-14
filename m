@@ -1,41 +1,121 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.cartopy: 0.21.0 -> 0.21.1
-Date: Wed, 14 Dec 2022 02:44:04 +0000
-Message-ID: <206006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.cartopy: 0.21.0 -> 0.21.1
+Date: Wed, 14 Dec 2022 02:44:05 +0000
+Message-ID: <206006.patch.7547fe3281d9@nixpkgs.nixlore.dev>
+In-Reply-To: <206006@nixpkgs.nixlore.dev>
+References: <206006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206006/commits/7547fe3281d93f21342244b2e8670c135ee5e8b2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 https://github.com/SciTools/cartopy/releases/tag/v0.21.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206006
-base-commit: c29a8f344af2c79bcd0d4e4ad5bd1054022813b9
+ .../python-modules/cartopy/default.nix        | 68 ++++++++++++-------
+ 1 file changed, 45 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+index 5d635d5a52b2..62b5f5a42b91 100644
+--- a/pkgs/development/python-modules/cartopy/default.nix
++++ b/pkgs/development/python-modules/cartopy/default.nix
+@@ -1,28 +1,39 @@
+-{ buildPythonPackage, lib, fetchPypi
+-, pytestCheckHook, filelock, mock, pep8
+-, cython, setuptools-scm
+-, six, pyshp, shapely, geos, numpy
+-, gdal, pillow, matplotlib, pyepsg, pykdtree, scipy, owslib, fiona
+-, proj, flufl_lock
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchPypi
++, cython
++, setuptools-scm
++, geos
++, proj
++, matplotlib
++, numpy
++, pyproj
++, pyshp
++, shapely
++, owslib
++, pillow
++, gdal
++, scipy
++, fontconfig
++, pytest-mpl
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cartopy";
+-  version = "0.21.0";
++  version = "0.21.1";
++
++  disabled = pythonOlder "3.8";
++
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "Cartopy";
+-    sha256 = "sha256-zh06KKEy6UyJrDN2mlD4H2VjSrK9QFVjF+Fb1srRzkI=";
++    hash = "sha256-idVklxLIWCIxxuEYJaBMhfbwzulNu4nk2yPqvKHMJQo=";
+   };
+ 
+-  postPatch = ''
+-    # https://github.com/SciTools/cartopy/issues/1880
+-    substituteInPlace lib/cartopy/tests/test_crs.py \
+-      --replace "test_osgb(" "dont_test_osgb(" \
+-      --replace "test_epsg(" "dont_test_epsg("
+-  '';
+-
+   nativeBuildInputs = [
+     cython
+     geos # for geos-config
+@@ -35,14 +46,27 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    # required
+-    six pyshp shapely numpy
+-
+-    # optional
+-    gdal pillow matplotlib pyepsg pykdtree scipy fiona owslib
++    matplotlib
++    numpy
++    pyproj
++    pyshp
++    shapely
+   ];
+ 
+-  checkInputs = [ pytestCheckHook filelock mock pep8 flufl_lock ];
++  passthru.optional-dependencies = {
++    ows = [ owslib pillow ];
++    plotting = [ gdal pillow scipy ];
++  };
++
++  checkInputs = [
++    pytest-mpl
++    pytestCheckHook
++  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
++
++  preCheck = ''
++    export FONTCONFIG_FILE=${fontconfig.out}/etc/fonts/fonts.conf
++    export HOME=$TMPDIR
++  '';
+ 
+   pytestFlagsArray = [
+     "--pyargs" "cartopy"
+@@ -50,8 +74,6 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    "test_nightshade_image"
+-    "background_img"
+     "test_gridliner_labels_bbox_style"
+   ];
+ 
