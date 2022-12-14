@@ -1,24 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garamond-libre: init at 1.4
-Date: Wed, 14 Dec 2022 21:17:38 +0000
-Message-ID: <205899.rc1048980047@nixpkgs.nixlore.dev>
-In-Reply-To: <205899.rc1048948763@nixpkgs.nixlore.dev>
-References: <205899@nixpkgs.nixlore.dev> <205899.rc1048948763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mergerfs: 2.33.5 -> 2.34.1
+Date: Wed, 14 Dec 2022 21:19:54 +0000
+Message-ID: <205980.merged.1671052794@nixpkgs.nixlore.dev>
+In-Reply-To: <205980@nixpkgs.nixlore.dev>
+References: <205980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205899#discussion_r1048980047
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205980
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/garamond-libre/default.nix b/pkgs/data/fonts/garamond-libre/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib, fetchzip }:
-> +
-> +let
-> +  version = "1.4";
-> +in fetchzip {
-> +  name = "garamond-libre-${version}";
-
-There are `${version}` occurence in the url, I have to use `let...in`.
+Merged into master as b49daf0688b4f945de3091b50bf0a7b83beabb19.
