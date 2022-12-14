@@ -1,34 +1,34 @@
 From: "Gabriella Gonzalez" <Gabriel439@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Undo change to argument escaping
-Date: Wed, 14 Dec 2022 16:27:38 +0000
-Message-ID: <206096.patch.154a80295894@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_Use_`[[_=E2=80=A6_-ef_=E2=80=A6_]]`?=
+Date: Wed, 14 Dec 2022 16:27:39 +0000
+Message-ID: <206096.patch.c7f1bf41cdf1@nixpkgs.nixlore.dev>
 In-Reply-To: <206096@nixpkgs.nixlore.dev>
 References: <206096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206096/commits/154a802958947dbeeb91c514b6f262e3f3e34854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206096/commits/c7f1bf41cdf1364996fb088184c7537f4bf9dc43
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… as caught by @roberth
+… as suggested by @ncfavier
 
-I don't remember why I originally made the change
+Co-authored-by: Naïm Favier <n@monade.li>
 ---
  nixos/modules/services/system/self-deploy.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/system/self-deploy.nix b/nixos/modules/services/system/self-deploy.nix
-index b3242112ee55..ce546a326f34 100644
+index ce546a326f34..3f4e128c848a 100644
 --- a/nixos/modules/services/system/self-deploy.nix
 +++ b/nixos/modules/services/system/self-deploy.nix
-@@ -150,7 +150,7 @@ in
-           git init ${repositoryDirectory}
-         fi
+@@ -170,7 +170,7 @@ in
  
--        ${gitWithRepo} fetch ${cfg.repository} ${lib.escapeShellArg cfg.branch}
-+        ${gitWithRepo} fetch ${lib.escapeShellArg cfg.repository} ${lib.escapeShellArg cfg.branch}
- 
-         ${gitWithRepo} checkout FETCH_HEAD
- 
+         ${lib.optionalString (cfg.switchCommand == "boot")
+           ''
+-          if [ "$(readlink /run/current-system)" != "$SYSTEM" ]; then
++          if [[ /run/current-system -ef "$SYSTEM" ]]; then
+               systemctl reboot
+           fi
+           ''
