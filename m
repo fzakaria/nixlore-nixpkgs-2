@@ -1,30 +1,45 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python310Packages.bip_utils: mark broken
-Date: Wed, 14 Dec 2022 23:09:29 +0000
-Message-ID: <206150.patch.2d3f7ec6f584@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] libbitcoin: minor cleanup
+Date: Wed, 14 Dec 2022 23:09:30 +0000
+Message-ID: <206150.patch.6583056b0cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <206150@nixpkgs.nixlore.dev>
 References: <206150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206150/commits/2d3f7ec6f584a78a9ac781199dfb9464bdc2d0d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206150/commits/6583056b0cf5d08e5e5698f76b4086e5af76dbe9
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bip_utils/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/misc/libbitcoin/libbitcoin.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bip_utils/default.nix b/pkgs/development/python-modules/bip_utils/default.nix
-index ec351457a222..017f8f14668d 100644
---- a/pkgs/development/python-modules/bip_utils/default.nix
-+++ b/pkgs/development/python-modules/bip_utils/default.nix
-@@ -47,5 +47,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/ebellocchia/bip_utils";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ prusnak stargate01 ];
-+    # requires coincurve < 18.0.0
-+    broken = true;
+diff --git a/pkgs/tools/misc/libbitcoin/libbitcoin.nix b/pkgs/tools/misc/libbitcoin/libbitcoin.nix
+index 88f9a81561b7..347d6eae7ce4 100644
+--- a/pkgs/tools/misc/libbitcoin/libbitcoin.nix
++++ b/pkgs/tools/misc/libbitcoin/libbitcoin.nix
+@@ -1,13 +1,10 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
+ , boost, secp256k1 }:
+ 
+-let
++stdenv.mkDerivation rec {
+   pname = "libbitcoin";
+   version = "3.6.0";
+ 
+-in stdenv.mkDerivation {
+-  name = "${pname}-${version}";
+-
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+@@ -34,7 +31,6 @@ in stdenv.mkDerivation {
+     homepage = "https://libbitcoin.info/";
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ ];
+-
+     # AGPL with a lesser clause
+     license = licenses.agpl3;
    };
- }
