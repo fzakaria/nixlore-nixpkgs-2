@@ -1,12 +1,12 @@
 From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Thu, 15 Dec 2022 14:53:01 +0000
-Message-ID: <192285.rc1049738257@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.rc1049102836@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.rc1049102836@nixpkgs.nixlore.dev>
+Date: Thu, 15 Dec 2022 14:54:42 +0000
+Message-ID: <192285.rc1049740410@nixpkgs.nixlore.dev>
+In-Reply-To: <192285.rc1049098081@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev> <192285.rc1049098081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1049738257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1049740410
 X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
 > @@ -0,0 +1,1029 @@
 > [...]
-> +                  type = types.nonEmptyStr;
-> +                  description = mdDoc "Instance description.";
-> +                };
+> +            if isAbsolutePath web.http.ip
+> +              then "http://unix:${web.http.ip}"
+> +              else if hasInfix ":" web.http.ip
+> +                then "http://[${web.http.ip}]:${toString web.http.port}"
+> +                else "http://${web.http.ip}:${toString web.http.port}";
 > +
-> +                static_dir = mkOption {
-> +                  type = absolutePath;
-> +                  visible = false;
-> +                  default = "${cfg.stateDir}/static";
+> +          proxyWebsockets = true;
+> +          recommendedProxySettings = true;
 
-Hm~ I don't see why, but having directories in store with symlinks to directories outside of store feels weird to me (IIUC this is how you intend to solve the emoji thing?). I will think whether there's any good reason for that feeling.
+In that case the user would be explicitly requesting there to be multiple of them (right?), so we can rely on them knowing the domain names and being aware of the cardinality.
+
+If so, I'd suggest going the way of having `cfg.nginx` be a flag and having users override settings via `nginx.virtualHosts.${something}...`.
