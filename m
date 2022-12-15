@@ -1,15 +1,15 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdbook: 0.4.21 -> 0.4.22
-Date: Thu, 15 Dec 2022 17:38:23 +0000
-Message-ID: <204423.c1353467257@nixpkgs.nixlore.dev>
-In-Reply-To: <204423@nixpkgs.nixlore.dev>
-References: <204423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mesa 22.3.1
+Date: Thu, 15 Dec 2022 18:22:46 +0000
+Message-ID: <204125.c1353524460@nixpkgs.nixlore.dev>
+In-Reply-To: <204125@nixpkgs.nixlore.dev>
+References: <204125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204423#issuecomment-1353467257
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#issuecomment-1353524460
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.4.23 and 0.4.24 already released - #206280
+Confirmed this point release has the arc fix in it.
