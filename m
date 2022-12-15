@@ -1,17 +1,23 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brev-cli: 0.6.186 -> 0.6.197
-Date: Thu, 15 Dec 2022 15:28:59 +0000
-Message-ID: <205796.r1219431105@nixpkgs.nixlore.dev>
-In-Reply-To: <205796@nixpkgs.nixlore.dev>
-References: <205796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: 0.13.0 -> 0.14.2
+Date: Thu, 15 Dec 2022 16:23:53 +0000
+Message-ID: <205976.rc1049859144@nixpkgs.nixlore.dev>
+In-Reply-To: <205976.rc1048130724@nixpkgs.nixlore.dev>
+References: <205976@nixpkgs.nixlore.dev> <205976.rc1048130724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205796#pullrequestreview-1219431105
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205976#discussion_r1049859144
+X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
+> @@ -8,16 +8,16 @@
+>  
+>  buildGoModule rec {
+>    pname = "lima";
+> -  version = "0.13.0";
+> +  version = "0.14.0";
 
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+Maybe it requires macOS Ventura (version>=13.0) ?
