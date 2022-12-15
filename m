@@ -1,43 +1,67 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.meshcat: init at 0.3.2
-Date: Thu, 15 Dec 2022 22:54:28 +0000
-Message-ID: <206315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyngrok: init at 5.2.1
+Date: Thu, 15 Dec 2022 22:54:29 +0000
+Message-ID: <206315.patch.06dce76d214d@nixpkgs.nixlore.dev>
+In-Reply-To: <206315@nixpkgs.nixlore.dev>
+References: <206315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206315/commits/06dce76d214d7b0b20cf19a16c032305feee60ce
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-MeshCat is a remotely-controllable 3D viewer, built on top of three.js.
-
-https://github.com/rdeits/meshcat-python
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206315
-base-commit: 9813adc7f7c0edd738c6bdd8431439688bb0cb3d
+ .../python-modules/pyngrok/default.nix        | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyngrok/default.nix
+
+diff --git a/pkgs/development/python-modules/pyngrok/default.nix b/pkgs/development/python-modules/pyngrok/default.nix
+new file mode 100644
+index 000000000000..db4ec105d87c
+--- /dev/null
++++ b/pkgs/development/python-modules/pyngrok/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pyyaml
++}:
++
++buildPythonPackage rec {
++  pname = "pyngrok";
++  version = "5.2.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-dws4Z4LzgkkOGTS5LZn/MU8ZKr70n4PWocezsDhxeT4=";
++  };
++
++  propagatedBuildInputs = [
++    pyyaml
++  ];
++
++  pythonImportsCheck = [ "pyngrok" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/alexdlaird/pyngrok";
++    description = "A Python wrapper for ngrok";
++    license = licenses.mit;
++    maintainers = with maintainers; [ wegank ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7e1a758e4d4c..03df23d3daab 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7094,6 +7094,8 @@ self: super: with self; {
+ 
+   pylddwrap = callPackage ../development/python-modules/pylddwrap { };
+ 
++  pyngrok = callPackage ../development/python-modules/pyngrok { };
++
+   pynndescent = callPackage ../development/python-modules/pynndescent { };
+ 
+   pynobo = callPackage ../development/python-modules/pynobo { };
