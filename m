@@ -1,53 +1,39 @@
-From: "jasom" <jasom@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Frescobaldi exits immediately when run
-Date: Thu, 15 Dec 2022 00:43:57 +0000
-Message-ID: <206166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abcmidi: 2022.12.05 -> 2022.12.09
+Date: Thu, 15 Dec 2022 00:46:01 +0000
+Message-ID: <206167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206166
-X-GitHub-Login: jasom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206167
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Frescobaldi fails to start
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix shell nixpkgs#frescobaldi -c frescobaldi`
+###### Things done
 
-### Expected behavior
-Frescobaldi starts
-
-### Screenshots
-```console
-Traceback (most recent call last):
-  File "/nix/store/vnwnm9rxr5v6hf428024dav8kcsp436n-frescobaldi-3.1.3/lib/python3.10/site-packages/frescobaldi_app/qpageview/highlight.py", line 209, in paintEvent
-    super().paintEvent(ev)  # first paint the contents
-  File "/nix/store/vnwnm9rxr5v6hf428024dav8kcsp436n-frescobaldi-3.1.3/lib/python3.10/site-packages/frescobaldi_app/qpageview/shadow.py", line 43, in paintEvent
-    rect = ev.rect().adjusted(-width, -width, width / 2, width / 2)
-TypeError: adjusted(self, xp1: int, yp1: int, xp2: int, yp2: int): argument 1 has unexpected type 'float'
-Aborted (core dumped)
-```
-### Additional context
-This appears to be because frescobaldi <3.2 is [incompatible with python 3.10](https://github.com/frescobaldi/frescobaldi/releases/tag/v3.2); either using python 3.9 or bumping the version of frescobaldi to 3.2 should solve this.
-
-### Notify maintainers
-@sepi
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.81, NixOS, 22.11 (Raccoon), 22.11.20221207.5528350`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(aidenn): `""`
- - channels(root): `"nixos-22.05, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/206166
+GitHub: https://github.com/NixOS/nixpkgs/pull/206167
+base-commit: 125625e5e5d2b92ccca7c112c28c8334cd7d8beb
