@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: 7.4.5 -> 7.4.6
-Date: Thu, 15 Dec 2022 00:32:09 +0000
-Message-ID: <206114.merged.1671064329@nixpkgs.nixlore.dev>
-In-Reply-To: <206114@nixpkgs.nixlore.dev>
-References: <206114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: Pick GVariant security patches
+Date: Thu, 15 Dec 2022 00:33:59 +0000
+Message-ID: <206078.r1218436400@nixpkgs.nixlore.dev>
+In-Reply-To: <206078@nixpkgs.nixlore.dev>
+References: <206078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206114
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206078#pullrequestreview-1218436400
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 125625e5e5d2b92ccca7c112c28c8334cd7d8beb.
+Approved.
+
+At least from the description of the issye, I think this is ok waiting til the next staging cycle. I don't have time to build it right now but visually the diff looks good.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
