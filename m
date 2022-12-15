@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/emacs: Remove some confusing absolute paths from the documentation
-Date: Thu, 15 Dec 2022 00:23:12 +0000
-Message-ID: <192019.c1352395895@nixpkgs.nixlore.dev>
-In-Reply-To: <192019@nixpkgs.nixlore.dev>
-References: <192019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] clang-tools: move into llvmPackages
+Date: Thu, 15 Dec 2022 21:30:00 +0000
+Message-ID: <191698.c1353731300@nixpkgs.nixlore.dev>
+In-Reply-To: <191698@nixpkgs.nixlore.dev>
+References: <191698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192019#issuecomment-1352395895
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191698#issuecomment-1353731300
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't it be done via Markdown docs?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/57
