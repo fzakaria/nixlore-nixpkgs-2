@@ -1,31 +1,17 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Flyway needs to respect `JAVA_ARGS` in order to connect to the database over TLS/SSL
-Date: Thu, 15 Dec 2022 07:37:25 +0000
-Message-ID: <206201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.34.0 -> 1.34.1
+Date: Thu, 15 Dec 2022 07:43:49 +0000
+Message-ID: <206111.r1218718335@nixpkgs.nixlore.dev>
+In-Reply-To: <206111@nixpkgs.nixlore.dev>
+References: <206111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206201
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206111#pullrequestreview-1218718335
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `flyway` package currently doesn't appear to respect the `JAVA_ARGS` environment variable.
+Approved.
 
-This is documented upstream as the only way to connect to a database through TLS/SSL:
-
-* https://flywaydb.org/documentation/configuration/ssl
-* https://flywaydb.org/blog/jvm-properties
-
-I believe the wrapper needs to include any user created `JAVA_ARGS` and spread that into the actual command to control JVM properties.
-
-I tested this by using something like:
-
-```
-export JAVA_ARGS="-Djavax.net.ssl.trustStore=~/truststore.jks -Djavax.net.ssl.trustStorePassword=myPassword"
-```
-
-And the SSL connection to a postgres database still didn't work.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/206201
+Reviewed-by: danderson <danderson@users.noreply.github.com>
