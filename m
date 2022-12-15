@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devspace: 6.2.1 -> 6.2.2
-Date: Thu, 15 Dec 2022 22:02:43 +0000
-Message-ID: <206308.patch.169582c5edfd@nixpkgs.nixlore.dev>
-In-Reply-To: <206308@nixpkgs.nixlore.dev>
-References: <206308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prusa-slicer: fix build
+Date: Thu, 15 Dec 2022 22:03:46 +0000
+Message-ID: <206221.c1353769900@nixpkgs.nixlore.dev>
+In-Reply-To: <206221@nixpkgs.nixlore.dev>
+References: <206221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206308/commits/169582c5edfd866060e4e936fe84b903fbccdd12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206221#issuecomment-1353769900
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/devspace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/devspace/default.nix b/pkgs/development/tools/misc/devspace/default.nix
-index fe831c2eb93d..183175ecb34a 100644
---- a/pkgs/development/tools/misc/devspace/default.nix
-+++ b/pkgs/development/tools/misc/devspace/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "devspace";
--  version = "6.2.1";
-+  version = "6.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "loft-sh";
-     repo = "devspace";
-     rev = "v${version}";
--    sha256 = "sha256-V/LaK4pzML5tYaT5YBMsYgzGzsoJ6tkAOo2mGlEkJWQ=";
-+    sha256 = "sha256-eET7Q0UvpvmPPgnrc6tX69dYhrsO2bsyzFkAJyp9FLg=";
-   };
- 
-   vendorSha256 = null;
+There is a regression in [mpfr](https://gitlab.inria.fr/mpfr/mpfr/-/issues/1) and it should be fixed by https://github.com/NixOS/nixpkgs/pull/205270/commits/cfe4a8d8702a18389e95c81d89c15adf87bc1b40 and https://github.com/NixOS/nixpkgs/pull/205270/commits/35cff8f5b844144fc83f73d4156e0112cf1e97c5 which are already in staging-next..
