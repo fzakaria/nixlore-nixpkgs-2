@@ -1,15 +1,42 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [-next] pipewire: 0.3.61 -> 0.3.63
-Date: Thu, 15 Dec 2022 21:32:43 +0000
-Message-ID: <206217.merged.1671139963@nixpkgs.nixlore.dev>
-In-Reply-To: <206217@nixpkgs.nixlore.dev>
-References: <206217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] black: 22.10.0 -> 22.12.0
+Date: Thu, 15 Dec 2022 21:41:25 +0000
+Message-ID: <206144.c1353743797@nixpkgs.nixlore.dev>
+In-Reply-To: <206144@nixpkgs.nixlore.dev>
+References: <206144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206217
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206144#issuecomment-1353743797
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as c2a66b3c22a6188e20175ad564e79b4095739753.
+Result of `nixpkgs-review pr 206144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages marked as broken and skipped:
+
+- cwltool
+- python310Packages.schema-salad
+- python39Packages.schema-salad
+
+  18 packages built:
+
+- ansible-lint (python310Packages.ansible-lint)
+- black (python310Packages.black)
+- black-macchiato (python310Packages.black-macchiato)
+- python310Packages.betterproto
+- python310Packages.mypy-boto3-builder
+- python310Packages.ptpython
+- python310Packages.pytest-black
+- python310Packages.python-lsp-black
+- spyder (python310Packages.spyder)
+- python39Packages.ansible-lint
+- python39Packages.betterproto
+- python39Packages.black
+- python39Packages.black-macchiato
+- python39Packages.ptpython
+- python39Packages.pytest-black
+- python39Packages.python-lsp-black
+- python39Packages.spyder
+- tests.testers.nixosTest-example
