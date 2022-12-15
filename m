@@ -1,41 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: support here_travel_time component
-Date: Thu, 15 Dec 2022 06:16:06 +0000
-Message-ID: <206192.patch.0ef358869c93@nixpkgs.nixlore.dev>
-In-Reply-To: <206192@nixpkgs.nixlore.dev>
-References: <206192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xwayland: 22.1.5 -> 22.1.6
+Date: Thu, 15 Dec 2022 06:20:04 +0000
+Message-ID: <206193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206192/commits/0ef358869c93d6998a594e7c71c8bca68e20554f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206193
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index d13a15ab5cb1..46dd1f1f067b 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -1349,7 +1349,9 @@
-       pyheos
-     ];
-     "here_travel_time" = ps: with ps; [
--    ]; # missing inputs: here_routing here_transit
-+      here-routing
-+      here-transit
-+    ];
-     "hexaom" = ps: with ps; [
-     ];
-     "hi_kumo" = ps: with ps; [
-@@ -4315,6 +4317,7 @@
-     "hddtemp"
-     "hdmi_cec"
-     "heos"
-+    "here_travel_time"
-     "hisense_aehw4a1"
-     "history"
-     "history_stats"
+Changelog: https://lists.x.org/archives/xorg-announce/2022-December/003304.html
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206193
+base-commit: 3f4db5189529ad467f98941cd616ccb38a0378aa
