@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Thu, 15 Dec 2022 19:08:57 +0000
-Message-ID: <201859.c1353577493@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus: add option to pass a web config file
+Date: Thu, 15 Dec 2022 22:18:55 +0000
+Message-ID: <201985.merged.1671142735@nixpkgs.nixlore.dev>
+In-Reply-To: <201985@nixpkgs.nixlore.dev>
+References: <201985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1353577493
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201985
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [This](https://github.com/xenserver/xe-guest-utilities) seems to be a more recently updated version, possibly with python3 support.
-
-https://github.com/NixOS/nixpkgs/pull/206286
+Merged into master as 78d53eadca3dbe330b1fe2c9bc99fc67ab102f72.
