@@ -1,27 +1,27 @@
 From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Thu, 15 Dec 2022 14:51:12 +0000
-Message-ID: <192285.rc1049736055@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.rc1045148002@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.rc1045148002@nixpkgs.nixlore.dev>
+Date: Thu, 15 Dec 2022 14:53:01 +0000
+Message-ID: <192285.rc1049738257@nixpkgs.nixlore.dev>
+In-Reply-To: <192285.rc1049102836@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev> <192285.rc1049102836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1049736055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1049738257
 X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/akkoma.nix b/nixos/tests/akkoma.nix
-> @@ -0,0 +1,120 @@
+> diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
+> @@ -0,0 +1,1029 @@
 > [...]
-> +  '';
+> +                  type = types.nonEmptyStr;
+> +                  description = mdDoc "Instance description.";
+> +                };
 > +
-> +  sendToot = pkgs.writers.writeBashBin "sendToot" ''
-> +    set -eu -o errtrace -o pipefail
-> +
-> +    export REQUESTS_CA_BUNDLE="/etc/ssl/certs/ca-certificates.crt"
-> +
-> +    echo '${userPassword}' | toot login_cli -i "akkoma.nixos.test" -e "jamy@nixos.test"
+> +                static_dir = mkOption {
+> +                  type = absolutePath;
+> +                  visible = false;
+> +                  default = "${cfg.stateDir}/static";
 
-Ah, sorry, I didn't realize that. I've added a comment about the way pleroma_ctl is installed. Assuming we keep the current way there is obviously nothing different you should be doing here.
+Hm~ I don't see why, but having directories in store with symlinks to directories outside of store feels weird to me (IIUC this is how you intend to solve the emoji thing?). I will think whether there's any good reason for that feeling.
