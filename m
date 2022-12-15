@@ -1,31 +1,35 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Thu, 15 Dec 2022 11:19:22 +0000
-Message-ID: <205190.rc1049518860@nixpkgs.nixlore.dev>
-In-Reply-To: <205190.patch.0667ef5dd5cc@nixpkgs.nixlore.dev>
-References: <205190@nixpkgs.nixlore.dev> <205190.patch.0667ef5dd5cc@nixpkgs.nixlore.dev>
+Date: Thu, 15 Dec 2022 11:25:26 +0000
+Message-ID: <205190.rc1049524019@nixpkgs.nixlore.dev>
+In-Reply-To: <205190.r1218950063@nixpkgs.nixlore.dev>
+References: <205190@nixpkgs.nixlore.dev> <205190.r1218950063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1049518860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1049524019
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/tests/prop.sh b/lib/path/tests/prop.sh
-> @@ -0,0 +1,186 @@
+> diff --git a/lib/path/tests/normalise.nix b/lib/path/tests/normalise.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +    echo >&2 "Trying to normalise the generated path-like strings with Nix"
-> +fi
-> +
-> +# Precalculate all normalisations with a single Nix call. Calling Nix for each
-> +# string individually would take way too long
-> +nix-instantiate --eval --strict --json \
-> +    --arg libpath "$TEST_LIB" \
-> +    --arg stringsDir "$tmp/strings" \
+> +#
+> +# stringsDir is a flat directory containing files with randomly-generated
+> +# path-like values
+> +#
+> +# This file should return a { <value> = <lib.path.subpath.normalise value>; }
+> +# attribute set for each value. If `normalise` fails to evaluate,
+> +# "" is returned instead. If not, the result is normalised again and returned
+> +# too
 
+This comment really confused me. This suggestion is based on the proposal to just pass the list of strings directly.
 ```suggestion
-    --arg strings "with builtins; map (f: readFile $tmp/strings/\${f}) (attrNames (readDir $tmp/strings))" \
+# Given a list of path-like strings, return a list of attribute sets of the following form:
+#
+#     { <string> = <lib.path.subpath.normalise string>; }
+#
+# If `normalise` fails to evaluate, the attribute value is set to `""`.
+# If not, the resulting value is normalised again and an appropriate attribute set added to the output list.
 ```
-
-All that setup is tangential to the actual wrangling of the data and I think it should be done here. Similar from importing `lib` and passing it nicely as an attrset.
