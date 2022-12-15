@@ -1,25 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.pyrdfa3: patch CVE-2022-4396
-Date: Thu, 15 Dec 2022 06:21:01 +0000
-Message-ID: <206160.c1352610235@nixpkgs.nixlore.dev>
+Date: Thu, 15 Dec 2022 06:21:37 +0000
+Message-ID: <206160.merged.1671085297@nixpkgs.nixlore.dev>
 In-Reply-To: <206160@nixpkgs.nixlore.dev>
 References: <206160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206160#issuecomment-1352610235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206160
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 206160` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- python310Packages.extruct
-- python310Packages.pyrdfa3
-- python310Packages.recipe-scrapers
-- python39Packages.extruct
-- python39Packages.pyrdfa3
-- python39Packages.recipe-scrapers
-- tandoor-recipes
+Merged into master as f9920fe8575b27f64e94823f20d3a1a9ccd040af.
