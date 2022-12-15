@@ -1,43 +1,125 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mozillavpn:_2.11.0_=E2=86=92_2.12.0?=
-Date: Thu, 15 Dec 2022 20:19:56 +0000
-Message-ID: <206297@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.11.0_=E2=86=92_2.12.0?=
+Date: Thu, 15 Dec 2022 20:19:57 +0000
+Message-ID: <206297.patch.7220172008d5@nixpkgs.nixlore.dev>
+In-Reply-To: <206297@nixpkgs.nixlore.dev>
+References: <206297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206297/commits/7220172008d56f9f4b9e7a9e2fc88b522095bebd
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade the Mozilla VPN client from 2.11.0 to 2.12.0.
-
-https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.12.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206297
-base-commit: 084fd6904550d915954791b6923e7a1ac4e9f3ec
+ pkgs/tools/networking/mozillavpn/default.nix | 38 +++++++++++++++-----
+ 1 file changed, 29 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
+index b3e60ec45de8..dcedbb1409c5 100644
+--- a/pkgs/tools/networking/mozillavpn/default.nix
++++ b/pkgs/tools/networking/mozillavpn/default.nix
+@@ -1,6 +1,7 @@
+ { buildGoModule
+ , cmake
+ , fetchFromGitHub
++, fetchpatch
+ , go
+ , lib
+ , pkg-config
+@@ -21,14 +22,21 @@
+ 
+ let
+   pname = "mozillavpn";
+-  version = "2.11.0";
++  version = "2.12.0";
+   src = fetchFromGitHub {
+     owner = "mozilla-mobile";
+     repo = "mozilla-vpn-client";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-QXxZ6RQwXrVsaZRkW13r7aoz8iHxuT0nW/2aFDpLLzU=";
++    hash = "sha256-T8dPM90X4soVG/plKsf7DM9XgdX5Vcp0i6zTE60gbq0=";
+   };
++  patches = [
++    # vpnglean: Add Cargo.lock file
++    (fetchpatch {
++      url = "https://github.com/mozilla-mobile/mozilla-vpn-client/pull/5236/commits/6fdc689001619a06b752fa629647642ea66f4e26.patch";
++      hash = "sha256-j666Z31D29WIL3EXbek2aLzA4Fui/9VZvupubMDG24Q=";
++    })
++  ];
+ 
+   netfilter-go-modules = (buildGoModule {
+     inherit pname version src;
+@@ -40,19 +48,24 @@ let
+     inherit src;
+     name = "${pname}-${version}-extension-bridge";
+     preBuild = "cd extension/bridge";
+-    hash = "sha256-BRUUEDIVQoF+FuKnoBzFbMyeGOgGb6/boYSaftZPF2U=";
++    hash = "sha256-/DmKSV0IKxZV0Drh6dTsiqgZhuxt6CoegXpYdqN4UzQ=";
+   };
+-
+   signatureDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}-signature";
+     preBuild = "cd signature";
+-    hash = "sha256-oSO7KS4aBwSVYIyxmWTXKn0CL9t6CDR/hx+0+nbf/dM=";
++    hash = "sha256-6qyMARhPPgTryEtaBNrIPN9ja/fe7Fyx38iGuTd+Dk8=";
++  };
++  vpngleanDeps = rustPlatform.fetchCargoTarball {
++    inherit src patches;
++    name = "${pname}-${version}-vpnglean";
++    preBuild = "cd vpnglean";
++    hash = "sha256-8OLTQmRvy6pATEBX2za6f9vMEqwkf9L5VyERtAN2BDQ=";
+   };
+ 
+ in
+ stdenv.mkDerivation {
+-  inherit pname version src;
++  inherit pname version src patches;
+ 
+   buildInputs = [
+     polkit
+@@ -73,6 +86,7 @@ stdenv.mkDerivation {
+     python3.pkgs.setuptools
+     rustPlatform.cargoSetupHook
+     rustPlatform.rust.cargo
++    rustPlatform.rust.rustc
+     which
+     wrapQtAppsHook
+   ];
+@@ -87,6 +101,11 @@ stdenv.mkDerivation {
+     cargoDeps='${signatureDeps}' cargoSetupPostUnpackHook
+     signatureDepsCopy="$cargoDepsCopy"
+     popd
++
++    pushd source/vpnglean
++    cargoDeps='${vpngleanDeps}' cargoSetupPostUnpackHook
++    vpngleanDepsCopy="$cargoDepsCopy"
++    popd
+   '';
+   dontCargoSetupPostUnpack = true;
+ 
+@@ -108,9 +127,6 @@ stdenv.mkDerivation {
+     substituteInPlace extension/CMakeLists.txt \
+       --replace '/etc' "$out/etc"
+ 
+-    substituteInPlace src/connectionbenchmark/benchmarktasktransfer.cpp \
+-      --replace 'QT_VERSION >= 0x060400' 'false'
+-
+     ln -s '${netfilter-go-modules}' linux/netfilter/vendor
+ 
+     pushd extension/bridge
+@@ -121,6 +137,10 @@ stdenv.mkDerivation {
+     cargoDepsCopy="$signatureDepsCopy" cargoSetupPostPatchHook
+     popd
+ 
++    pushd vpnglean
++    cargoDepsCopy="$vpngleanDepsCopy" cargoSetupPostPatchHook
++    popd
++
+     cargoSetupPostPatchHook() { true; }
+   '';
+ 
