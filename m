@@ -1,15 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: add libpulseaudio to LD_LIBRARY_PATH
-Date: Thu, 15 Dec 2022 07:46:20 +0000
-Message-ID: <205790.c1352674717@nixpkgs.nixlore.dev>
-In-Reply-To: <205790@nixpkgs.nixlore.dev>
-References: <205790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugin: use glew-egl to fix startup crash
+Date: Thu, 15 Dec 2022 07:48:46 +0000
+Message-ID: <205652.merged.1671090526@nixpkgs.nixlore.dev>
+In-Reply-To: <205652@nixpkgs.nixlore.dev>
+References: <205652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205790#issuecomment-1352674717
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205652
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that solves the audio problem but now the screen sharing is making it segfaulting.
+Merged into master as 38358880b31c619a4596f3a462095a7f41ed0eb1.
