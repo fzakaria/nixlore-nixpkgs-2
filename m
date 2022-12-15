@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] below: don't use aliases
-Date: Thu, 15 Dec 2022 12:49:36 +0000
-Message-ID: <206234.merged.1671108576@nixpkgs.nixlore.dev>
-In-Reply-To: <206234@nixpkgs.nixlore.dev>
-References: <206234@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages.nvidia_x11.settings is failing to build
+Date: Thu, 15 Dec 2022 12:54:56 +0000
+Message-ID: <206213.c1353020997@nixpkgs.nixlore.dev>
+In-Reply-To: <206213@nixpkgs.nixlore.dev>
+References: <206213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206234
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206213#issuecomment-1353020997
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f5996b524c91677891a432cc99c7567c7c402b1.
+Same derivation builds fine here as well. @NinjaTrappeur are you building with the sandbox enabled? Could you try the flake interface? (`nix --extra-experimental-features 'nix-command flakes' build .#linuxPackages.nvidia_x11.settings`)
+
+Would be nice to know why this is failing, but I guess in any case we can add `wayland` as an explicit dependency?
