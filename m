@@ -1,35 +1,25 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 110.0.5449.0 -> 110.0.5464.2
-Date: Thu, 15 Dec 2022 21:47:28 +0000
-Message-ID: <206305.patch.497daee731a7@nixpkgs.nixlore.dev>
-In-Reply-To: <206305@nixpkgs.nixlore.dev>
-References: <206305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 108.0.5359.99 -> 108.0.5359.125
+Date: Thu, 15 Dec 2022 21:49:15 +0000
+Message-ID: <206220.c1353750943@nixpkgs.nixlore.dev>
+In-Reply-To: <206220@nixpkgs.nixlore.dev>
+References: <206220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206305/commits/497daee731a746d70d5c8a8a008b6556c5b5f1a2
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206220#issuecomment-1353750943
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 019a7d4204b9..21a63473f16c 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,9 +32,9 @@
-     }
-   },
-   "dev": {
--    "version": "110.0.5449.0",
--    "sha256": "1zims8jw7k53qpv4kml3n15hy587jgg0sai7j4zrv3i3lk8jr6g7",
--    "sha256bin64": "1ykgxr3jxbqdgrq6g6vzbxnig05vljzdx800j6hn3kxwr9cdqwxn",
-+    "version": "110.0.5464.2",
-+    "sha256": "18k4rrwszk4xz416xi6li9b5pdajlscfgg4cyv67y10z7f28qwby",
-+    "sha256bin64": "0hzv55bba4041400zjysgzz1n8svzvi156xyrayfr5ynapf7g2rd",
-     "deps": {
-       "gn": {
-         "version": "2022-11-29",
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-206220-to-release-22.05 origin/release-22.05
+cd .worktree/backport-206220-to-release-22.05
+git checkout -b backport-206220-to-release-22.05
+ancref=$(git merge-base 7634c3250b6870e76f2e611cb95b72392add9aef 9adfad5eaab1f4a0b544fbd33e11c10c1b195854)
+git cherry-pick -x $ancref..9adfad5eaab1f4a0b544fbd33e11c10c1b195854
+```
