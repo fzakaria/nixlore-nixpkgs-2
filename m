@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: add headers from dmlc-core and rabit
-Date: Thu, 15 Dec 2022 05:50:40 +0000
-Message-ID: <187525.c1352590768@nixpkgs.nixlore.dev>
-In-Reply-To: <187525@nixpkgs.nixlore.dev>
-References: <187525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Launch GameScope/Steam session from Display Manager
+Date: Thu, 15 Dec 2022 12:07:56 +0000
+Message-ID: <187507.r1219092544@nixpkgs.nixlore.dev>
+In-Reply-To: <187507@nixpkgs.nixlore.dev>
+References: <187507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187525#issuecomment-1352590768
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187507#pullrequestreview-1219092544
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/737
+works fine for me <3
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
