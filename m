@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: detect duplicate modules
-Date: Thu, 15 Dec 2022 12:14:03 +0000
-Message-ID: <206061.c1352974460@nixpkgs.nixlore.dev>
-In-Reply-To: <206061@nixpkgs.nixlore.dev>
-References: <206061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: only disable assembly on riscv-cross builds
+Date: Thu, 15 Dec 2022 12:15:36 +0000
+Message-ID: <206230.c1352976157@nixpkgs.nixlore.dev>
+In-Reply-To: <206230@nixpkgs.nixlore.dev>
+References: <206230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206061#issuecomment-1352974460
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206230#issuecomment-1352976157
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And `nixos/tests/nginx-modsecurity.nix`.
+> Target `staging-next`, please. (I'd change it myself, but it needs force-pushing in this case.)
+
+feel free to force push.
