@@ -1,17 +1,15 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "dekkzz76" <dekkzz76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 1.19.2 -> 1.19.3
-Date: Thu, 15 Dec 2022 04:24:18 +0000
-Message-ID: <205159.r1218566821@nixpkgs.nixlore.dev>
-In-Reply-To: <205159@nixpkgs.nixlore.dev>
-References: <205159@nixpkgs.nixlore.dev>
+Subject: Re: Libreoffice fails to evaluate on i686-linux
+Date: Thu, 15 Dec 2022 06:00:31 +0000
+Message-ID: <205415.c1352596507@nixpkgs.nixlore.dev>
+In-Reply-To: <205415@nixpkgs.nixlore.dev>
+References: <205415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205159#pullrequestreview-1218566821
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205415#issuecomment-1352596507
+X-GitHub-Login: dekkzz76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jyooru <jyooru@users.noreply.github.com>
+Think that's the main issue.
