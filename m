@@ -1,47 +1,63 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "Florian Engel" <florianengel39@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix dcmkt build
-Date: Thu, 15 Dec 2022 15:30:34 +0000
-Message-ID: <206265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dcmkt: Fix build
+Date: Thu, 15 Dec 2022 15:30:35 +0000
+Message-ID: <206265.patch.5d2936b3da2d@nixpkgs.nixlore.dev>
+In-Reply-To: <206265@nixpkgs.nixlore.dev>
+References: <206265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206265/commits/5d2936b3da2d5d5aae2e0c43516d770d43463477
 X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The package wouldn't build because of
-```
-The following lines have issues (specifically '//' in paths).
-3: libdir="${prefix}//nix/store/w7psws13xvps8mzkmcz4m4wrvfaqgazr-dcmtk-3.6.7/lib"
-It is very likely that paths are being joined improperly.
-ex: "${prefix}/@CMAKE_INSTALL_LIBDIR@" should be "@CMAKE_INSTALL_FULL_LIBDIR@"
-Please see https://github.com/NixOS/nixpkgs/issues/144170 for more details.
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206265
-base-commit: 71aababc6a707f9cbd1eb0a80524dfe95677e991
+ .../science/medicine/dcmtk/0001-Fix-cmake.patch      | 12 ++++++++++++
+ pkgs/applications/science/medicine/dcmtk/default.nix |  9 +++++++--
+ 2 files changed, 19 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/science/medicine/dcmtk/0001-Fix-cmake.patch
+
+diff --git a/pkgs/applications/science/medicine/dcmtk/0001-Fix-cmake.patch b/pkgs/applications/science/medicine/dcmtk/0001-Fix-cmake.patch
+new file mode 100644
+index 000000000000..053edac85b21
+--- /dev/null
++++ b/pkgs/applications/science/medicine/dcmtk/0001-Fix-cmake.patch
+@@ -0,0 +1,12 @@
++diff --git a/CMake/dcmtk.pc.in b/CMake/dcmtk.pc.in
++index 13c79c0d5..b1edf725c 100644
++--- a/CMake/dcmtk.pc.in
+++++ b/CMake/dcmtk.pc.in
++@@ -1,6 +1,6 @@
++  prefix="@CMAKE_INSTALL_PREFIX@"
++  exec_prefix="${prefix}"
++- libdir="${prefix}/@CMAKE_INSTALL_LIBDIR@"
+++ libdir=@CMAKE_INSTALL_FULL_LIBDIR@"
++  includedir="${prefix}/include/"
++ 
++  Name: DCMTK
+diff --git a/pkgs/applications/science/medicine/dcmtk/default.nix b/pkgs/applications/science/medicine/dcmtk/default.nix
+index a1f4b455ce79..3b4361228635 100644
+--- a/pkgs/applications/science/medicine/dcmtk/default.nix
++++ b/pkgs/applications/science/medicine/dcmtk/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv, fetchFromGitHub, zlib, libtiff, libxml2, openssl, libiconv, libpng, cmake }:
++{ lib, stdenv, fetchFromGitHub, zlib, libtiff, libxml2, openssl, libiconv
++, libpng, cmake, fetchpatch }:
+ 
+ with lib;
+ stdenv.mkDerivation rec {
+@@ -14,8 +15,12 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ libpng zlib libtiff libxml2 openssl libiconv ];
+ 
++  # This is only needed until https://github.com/DCMTK/dcmtk/pull/75/files is merged
++  patches = [ ./0001-Fix-cmake.patch ];
++
+   meta = {
+-    description = "Collection of libraries and applications implementing large parts of the DICOM standard";
++    description =
++      "Collection of libraries and applications implementing large parts of the DICOM standard";
+     longDescription = ''
+       DCMTK is a collection of libraries and applications implementing large parts of the DICOM standard.
+       It includes software for examining, constructing and converting DICOM image files, handling offline media,
