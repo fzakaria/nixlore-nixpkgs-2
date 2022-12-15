@@ -1,69 +1,175 @@
-From: "jgresty" <jgresty@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nodejs-14_x ships with broken node-gyp on darwin
-Date: Thu, 15 Dec 2022 11:50:37 +0000
-Message-ID: <206231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mbedtls: 3.2.1 -> 3.3.0, mbedtls_2: 2.28.1 -> 2.28.2
+Date: Thu, 15 Dec 2022 11:52:02 +0000
+Message-ID: <206139.c1352949200@nixpkgs.nixlore.dev>
+In-Reply-To: <206139@nixpkgs.nixlore.dev>
+References: <206139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206231
-X-GitHub-Login: jgresty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206139#issuecomment-1352949200
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 206139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It looks like the version of node-gyp has been updated upstream in nodejs-14_x which now checks the system for xcode tools. The patch that nodejs-16_x and up uses: [bypass-darwin-xcrun-node16.patch](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/web/nodejs/bypass-darwin-xcrun-node16.patch) looks like it will resolve this issue.
+  1 package marked as broken and skipped:
 
-Currently any attempt to build a package with node-gyp will result in the error:
-```
-> node-gyp-build
+- obs-studio-plugins.obs-hyperion
 
-No receipt for 'com.apple.pkg.CLTools_Executables' found at '/'.
+  153 packages built:
 
-No receipt for 'com.apple.pkg.DeveloperToolsCLILeo' found at '/'.
-
-No receipt for 'com.apple.pkg.DeveloperToolsCLI' found at '/'.
-
-gyp: No Xcode or CLT version detected!
-gyp ERR! configure error
-gyp ERR! stack Error: `gyp` failed with exit code: 1
-gyp ERR! stack     at ChildProcess.onCpExit (/nix/store/9qrji1g1yfdyn6c3vvqa4x2pw9lmzg0f-nodejs-14.21.1/lib/node_modules/npm/node_modules/node-gyp/lib/configure.js:351:16)
-gyp ERR! stack     at ChildProcess.emit (events.js:400:28)
-gyp ERR! stack     at Process.ChildProcess._handle.onexit (internal/child_process.js:285:12)
-gyp ERR! System Darwin 22.1.0
-gyp ERR! command "/nix/store/9qrji1g1yfdyn6c3vvqa4x2pw9lmzg0f-nodejs-14.21.1/bin/node" "/nix/store/9qrji1g1yfdyn6c3vvqa4x2pw9lmzg0f-nodejs-14.21.1/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
-gyp ERR! cwd /Users/jgresty/registry/node_modules/@snyk/node-dump-stacks
-gyp ERR! node -v v14.21.1
-gyp ERR! node-gyp -v v5.1.0
-gyp ERR! not ok
-npm ERR! code ELIFECYCLE
-npm ERR! errno 1
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install nodejs-14_x on darwin into your shell
-2. try to build a package which uses node-gyp
-
-### Expected behavior
-Packages build successfully
-
-### Notify maintainers
-
-@cillianderoiste @gilligan @cko @marsam
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 22.1.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.11.0`
- - channels(jgresty): `""`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/206231
+- bctoolbox
+- belcard
+- belle-sip
+- belr
+- bzrtp
+- dillo
+- dillong
+- dislocker
+- dolphin-emu
+- dolphin-emu-beta
+- dolphin-emu-primehack
+- gauche
+- gaucheBootstrap
+- hashlink
+- haxe (haxe_4_2)
+- haxePackages.format
+- haxePackages.heaps
+- haxePackages.hlopenal
+- haxePackages.hlsdl
+- hxcpp (haxePackages.hxcpp)
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_3_2
+- haxe_3_4
+- haxe_4_0
+- haxe_4_1
+- hiawatha
+- hyperion-ng
+- imhex
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-snes9x
+- liblinphone
+- libretro.atari800
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- libretro.beetle-psx
+- libretro.beetle-psx-hw
+- libretro.beetle-saturn
+- libretro.beetle-snes
+- libretro.beetle-supafaust
+- libretro.beetle-supergrafx
+- libretro.beetle-vb
+- libretro.beetle-wswan
+- libretro.blastem
+- libretro.bluemsx
+- libretro.bsnes
+- libretro.bsnes-hd
+- libretro.bsnes-mercury
+- libretro.bsnes-mercury-balanced
+- libretro.bsnes-mercury-performance
+- libretro.citra
+- libretro.desmume
+- libretro.desmume2015
+- libretro.dolphin
+- libretro.dosbox
+- libretro.eightyone
+- libretro.fbalpha2012
+- libretro.fbneo
+- libretro.fceumm
+- libretro.flycast
+- libretro.fmsx
+- libretro.freeintv
+- libretro.gambatte
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.mame2000
+- libretro.mame2003
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.mame2016
+- libretro.melonds
+- libretro.mesen
+- libretro.mesen-s
+- libretro.meteor
+- libretro.mgba
+- libretro.mupen64plus
+- libretro.neocd
+- libretro.nestopia
+- libretro.np2kai
+- libretro.nxengine
+- libretro.o2em
+- libretro.opera
+- libretro.parallel-n64
+- libretro.pcsx-rearmed
+- libretro.pcsx2
+- libretro.picodrive
+- libretro.play
+- libretro.ppsspp
+- libretro.prboom
+- libretro.prosystem
+- libretro.puae
+- libretro.quicknes
+- libretro.sameboy
+- libretro.scummvm
+- libretro.smsplus-gx
+- libretro.snes9x
+- libretro.snes9x2002
+- libretro.snes9x2005
+- libretro.snes9x2005-plus
+- libretro.snes9x2010
+- libretro.stella
+- libretro.stella2014
+- libretro.swanstation
+- libretro.tgbdual
+- libretro.thepowdertoy
+- libretro.tic80
+- libretro.vba-m
+- libretro.vba-next
+- libretro.vecx
+- libretro.virtualjaguar
+- libretro.yabause
+- librist
+- lime
+- linphone
+- lutris
+- lutris-free
+- mbedtls
+- mbedtls_2
+- mediastreamer
+- mediastreamer-openh264
+- msilbc
+- nanomq
+- neko
+- nng
+- obs-studio
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-backgroundremoval
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.wlrobs
+- openrgb
+- ortp
+- retroarch
+- retroarchBare
+- shadowsocks-libev
+- srsran
+- trx
+- yojimbo
