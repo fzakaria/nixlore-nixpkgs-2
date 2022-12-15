@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "benjaminedwardwebb" <benjaminedwardwebb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dmenu-rs: add package
-Date: Thu, 15 Dec 2022 19:49:31 +0000
-Message-ID: <200977.rc1050073963@nixpkgs.nixlore.dev>
+Date: Thu, 15 Dec 2022 22:47:36 +0000
+Message-ID: <200977.rc1050211303@nixpkgs.nixlore.dev>
 In-Reply-To: <200977.rc1029757708@nixpkgs.nixlore.dev>
 References: <200977@nixpkgs.nixlore.dev> <200977.rc1029757708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200977#discussion_r1050073963
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200977#discussion_r1050211303
+X-GitHub-Login: benjaminedwardwebb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [
 > +    clang
 
-I think you forgot to remove the dependency on clang. Thank you for reaching upstream :)
+Oh you're right, woops
