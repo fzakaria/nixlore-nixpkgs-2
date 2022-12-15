@@ -1,95 +1,40 @@
-From: "amesgen" <amesgen@amesgen.de>
+From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tandem-aligner: init at unstable-2022-09-17
-Date: Thu, 15 Dec 2022 19:22:39 +0000
-Message-ID: <206287.patch.d499bc244735@nixpkgs.nixlore.dev>
-In-Reply-To: <206287@nixpkgs.nixlore.dev>
-References: <206287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains-toolbox: init at 1.27.2.13801
+Date: Thu, 15 Dec 2022 19:22:48 +0000
+Message-ID: <206288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206287/commits/d499bc244735c776305ac0658b2539f979313f5f
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206288
+X-GitHub-Login: AnatolyPopov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../biology/tandem-aligner/default.nix        | 56 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/science/biology/tandem-aligner/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/science/biology/tandem-aligner/default.nix b/pkgs/applications/science/biology/tandem-aligner/default.nix
-new file mode 100644
-index 000000000000..f74ba9d2e443
---- /dev/null
-+++ b/pkgs/applications/science/biology/tandem-aligner/default.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, zlib
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "TandemAligner";
-+  version = "unstable-2022-09-17";
-+
-+  src = fetchFromGitHub {
-+    owner = "seryrzu";
-+    repo = "tandem_aligner";
-+    rev = "ac6004f108ad20477045f4d0b037d96051a9df70";
-+    hash = "sha256-iMDj1HZ8LzmZckuAM3lbG3eSJSd/5JGVA6SBs7+AgX8=";
-+  };
-+
-+  sourceRoot = "source/tandem_aligner";
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ zlib ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp src/projects/tandem_aligner/tandem_aligner $out/bin
-+    runHook postInstall
-+  '';
-+
-+  doCheck = true;
-+
-+  # adapted from target test_launch in Makefile
-+  checkPhase = ''
-+    runHook preCheck
-+    mkdir -p $TMPDIR/test_launch
-+    src/projects/tandem_aligner/tandem_aligner \
-+      --first $src/tandem_aligner/test_dataset/first.fasta \
-+      --second $src/tandem_aligner/test_dataset/second.fasta \
-+      -o $TMPDIR/test_launch \
-+      --debug
-+    grep -q "Thank you for using TandemAligner!" $TMPDIR/test_launch/tandem_aligner.log
-+    diff $TMPDIR/test_launch/cigar.txt $src/tandem_aligner/test_dataset/true_cigar.txt
-+    runHook postCheck
-+  '';
-+
-+  meta = {
-+    description = "A parameter-free algorithm for sequence alignment";
-+    homepage = "https://github.com/seryrzu/tandem_aligner";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ amesgen ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "tandem_aligner";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cbf5a28d14e..8e1584c1527e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35555,6 +35555,8 @@ with pkgs;
- 
-   svaba = callPackage ../applications/science/biology/svaba { };
- 
-+  tandem-aligner = callPackage ../applications/science/biology/tandem-aligner { };
-+
-   tebreak = callPackage ../applications/science/biology/tebreak { };
- 
-   treemix = callPackage ../applications/science/biology/treemix { };
+Init for [JetBrains Tollbox](https://www.jetbrains.com/toolbox-app/)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206288
+base-commit: 1bf544bf5e11c0862e4117d0879dc9bc5a6345ec
