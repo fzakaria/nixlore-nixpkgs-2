@@ -1,37 +1,25 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xwayland: 22.1.5 -> 22.1.6
-Date: Thu, 15 Dec 2022 06:20:05 +0000
-Message-ID: <206193.patch.6a2f790f7a28@nixpkgs.nixlore.dev>
-In-Reply-To: <206193@nixpkgs.nixlore.dev>
-References: <206193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyrdfa3: patch CVE-2022-4396
+Date: Thu, 15 Dec 2022 06:21:01 +0000
+Message-ID: <206160.c1352610235@nixpkgs.nixlore.dev>
+In-Reply-To: <206160@nixpkgs.nixlore.dev>
+References: <206160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206193/commits/6a2f790f7a285f03a7f818cee8af89e145e20362
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206160#issuecomment-1352610235
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://lists.x.org/archives/xorg-announce/2022-December/003304.html
----
- pkgs/servers/x11/xorg/xwayland.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 206160` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-index 56218a357221..22e224013617 100644
---- a/pkgs/servers/x11/xorg/xwayland.nix
-+++ b/pkgs/servers/x11/xorg/xwayland.nix
-@@ -43,11 +43,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xwayland";
--  version = "22.1.5";
-+  version = "22.1.6";
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/xserver/${pname}-${version}.tar.xz";
--    sha256 = "sha256-4xesHxGfgyFlSSF2FCCQHkq9lVhajHY84mrzsEWsFnI=";
-+    sha256 = "sha256-nkJD8D0A/RJDWu4520zhBx/EeG/8UlR+igemWrVbDnw=";
-   };
- 
-   depsBuildBuild = [
+  7 packages built:
+
+- python310Packages.extruct
+- python310Packages.pyrdfa3
+- python310Packages.recipe-scrapers
+- python39Packages.extruct
+- python39Packages.pyrdfa3
+- python39Packages.recipe-scrapers
+- tandoor-recipes
