@@ -1,39 +1,143 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] morty: 0.2.0 -> unstable-2021-04-22, adopt
-Date: Thu, 15 Dec 2022 01:07:43 +0000
-Message-ID: <206171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] morty: 0.2.0 -> unstable-2021-04-22, adopt
+Date: Thu, 15 Dec 2022 01:07:44 +0000
+Message-ID: <206171.patch.c370a1512910@nixpkgs.nixlore.dev>
+In-Reply-To: <206171@nixpkgs.nixlore.dev>
+References: <206171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206171/commits/c370a1512910b09ec0c9baeeaf4c8e1797857009
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206171
-base-commit: aff81d2db9342147af24515bf12069b47b3d52c5
+ pkgs/servers/web-apps/morty/default.nix | 39 ++++++-----------
+ pkgs/servers/web-apps/morty/deps.nix    | 57 -------------------------
+ 2 files changed, 12 insertions(+), 84 deletions(-)
+ delete mode 100644 pkgs/servers/web-apps/morty/deps.nix
+
+diff --git a/pkgs/servers/web-apps/morty/default.nix b/pkgs/servers/web-apps/morty/default.nix
+index 85731d14d63f..b09490850697 100644
+--- a/pkgs/servers/web-apps/morty/default.nix
++++ b/pkgs/servers/web-apps/morty/default.nix
+@@ -1,43 +1,28 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule {
+   pname = "morty";
+-  version = "0.2.0";
+-
+-  goPackagePath = "github.com/asciimoo/morty";
++  version = "unstable-2021-04-22";
+ 
+   src = fetchFromGitHub {
+     owner = "asciimoo";
+     repo = "morty";
+-    rev = "v${version}";
+-    sha256 = "sha256-NWfsqJKJcRPKR8gWQbgal1JsenDesczPcz/+uzhtefM=";
++    rev = "f5bff1e285d3f973cacf73318e55175edafd633f";
++    sha256 = "sha256-ik2VAPdxllt76UVFt77c1ltxIwFNahAKjn3FuErNFYo=";
+   };
+ 
+-  goDeps = ./deps.nix;
++  vendorSha256 = "sha256-3sllcoTDYQBAyAT7e9KeKNrlTEbgnoZc0Vt0ksQByvo=";
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/asciimoo/morty";
+-    maintainers = with maintainers; [ leenaars ];
+-    license = licenses.agpl3;
+     description = "Privacy aware web content sanitizer proxy as a service";
+     longDescription = ''
+-      Morty is a web content sanitizer proxy as a service. It rewrites web
+-      pages to exclude malicious HTML tags and attributes. It also replaces
+-      external resource references to prevent third party information leaks.
+-
+-      The main goal of morty is to provide a result proxy for searx, but it
+-      can be used as a standalone sanitizer service too.
++      Morty rewrites web pages to exclude malicious HTML tags and attributes.
++      It also replaces external resource references to prevent third party information leaks.
+ 
+-      Features:
+-
+-      * HTML sanitization
+-      * Rewrites HTML/CSS external references to locals
+-      * JavaScript blocking
+-      * No Cookies forwarded
+-      * No Referrers
+-      * No Caching/Etag
+-      * Supports GET/POST forms and IFrames
+-      * Optional HMAC URL verifier key to prevent service abuse
++      The main goal of morty is to provide a result proxy for searx, but it can be used as a standalone sanitizer service too.
+     '';
++    homepage = "https://github.com/asciimoo/morty";
++    maintainers = with maintainers; [ leenaars SuperSandro2000 ];
++    license = licenses.agpl3;
+   };
+ }
+diff --git a/pkgs/servers/web-apps/morty/deps.nix b/pkgs/servers/web-apps/morty/deps.nix
+deleted file mode 100644
+index 643fc5bb7636..000000000000
+--- a/pkgs/servers/web-apps/morty/deps.nix
++++ /dev/null
+@@ -1,57 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
+-[
+-  {
+-    goPackagePath = "github.com/klauspost/compress";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/klauspost/compress";
+-      rev = "5698df94daded084fa836b7df2ffbf6cbd3dd63a";
+-      sha256 = "1jligmzsyv08dysdaih3r95ki0dqnay9wlzganl4r0mamwhq22wz";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/klauspost/cpuid";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/klauspost/cpuid";
+-      rev = "ae832f27941af41db13bd6d8efd2493e3b22415a";
+-      sha256 = "1h46y0lbzx0zjdnwbh0znf2ghgbvpzk1p269kkn7v8645xk3apk9";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/valyala/bytebufferpool";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/valyala/bytebufferpool";
+-      rev = "e746df99fe4a3986f4d4f79e13c1e0117ce9c2f7";
+-      sha256 = "01lqzjddq6kz9v41nkky7wbgk7f1cw036sa7ldz10d82g5klzl93";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/valyala/fasthttp";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/valyala/fasthttp";
+-      rev = "e5f51c11919d4f66400334047b897ef0a94c6f3c";
+-      sha256 = "0g24gys7xk449jd9ja89vr33i3amcb12jnmhsrmd5r2q8byv3l09";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/net";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/net";
+-      rev = "f5dfe339be1d06f81b22525fe34671ee7d2c8904";
+-      sha256 = "01y9j7pjnnld4ipmzjvs0hls0hh698f2sga8cxaw5y6r5j7igaah";
+-    };
+-  }
+-  {
+-    goPackagePath = "golang.org/x/text";
+-    fetch = {
+-      type = "git";
+-      url = "https://go.googlesource.com/text";
+-      rev = "4e4a3210bb54bb31f6ab2cdca2edcc0b50c420c1";
+-      sha256 = "10505r4xw1njnr2ns1s5r62s4pwif0kfaa30xxpgpz6qxrrmw15s";
+-    };
+-  }
+-]
