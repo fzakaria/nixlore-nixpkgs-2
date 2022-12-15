@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nextcloud-notify-push: init at 0.5.0
-Date: Thu, 15 Dec 2022 22:23:28 +0000
-Message-ID: <201780.rc1050195740@nixpkgs.nixlore.dev>
-In-Reply-To: <201780.patch.bdb0566f8b78@nixpkgs.nixlore.dev>
-References: <201780@nixpkgs.nixlore.dev> <201780.patch.bdb0566f8b78@nixpkgs.nixlore.dev>
+Date: Thu, 15 Dec 2022 22:25:23 +0000
+Message-ID: <201780.rc1050197008@nixpkgs.nixlore.dev>
+In-Reply-To: <201780.rc1050195740@nixpkgs.nixlore.dev>
+References: <201780@nixpkgs.nixlore.dev> <201780.rc1050195740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201780#discussion_r1050195740
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201780#discussion_r1050197008
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  options.services.nextcloud.notify_push = {
 > +    enable = lib.mkEnableOption "Notify push";
 
-This should mention that this has a hard requirement on nextcloud.
+It's under the nextcloud namespace.
