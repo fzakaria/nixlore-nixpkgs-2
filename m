@@ -1,31 +1,19 @@
-From: "Netali" <me@netali.de>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vbam: add netali to maintainers
-Date: Thu, 15 Dec 2022 13:46:54 +0000
-Message-ID: <206249.patch.9eebb01ff536@nixpkgs.nixlore.dev>
-In-Reply-To: <206249@nixpkgs.nixlore.dev>
-References: <206249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibus-engines.typing-booster: 2.7.5 -> 2.19.10
+Date: Thu, 15 Dec 2022 13:50:06 +0000
+Message-ID: <206250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206249/commits/9eebb01ff536bee57466769e446dc23f934479ea
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206250
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/vbam/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/mike-fabian/ibus-typing-booster/blob/2.19.10/ChangeLog
 
-diff --git a/pkgs/applications/emulators/vbam/default.nix b/pkgs/applications/emulators/vbam/default.nix
-index c641c58dd6bc..4f480e67ee5e 100644
---- a/pkgs/applications/emulators/vbam/default.nix
-+++ b/pkgs/applications/emulators/vbam/default.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-   meta =  with lib; {
-     description = "A merge of the original Visual Boy Advance forks";
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ lassulus ];
-+    maintainers = with maintainers; [ lassulus netali ];
-     homepage = "https://vba-m.com/";
-     platforms = lib.platforms.linux;
-     badPlatforms = [ "aarch64-linux" ];
+Tested, works fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206250
+base-commit: 0f5996b524c91677891a432cc99c7567c7c402b1
