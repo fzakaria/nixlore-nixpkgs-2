@@ -1,13 +1,13 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Thu, 15 Dec 2022 14:54:42 +0000
-Message-ID: <192285.rc1049740410@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.rc1049098081@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.rc1049098081@nixpkgs.nixlore.dev>
+Date: Thu, 15 Dec 2022 15:18:02 +0000
+Message-ID: <192285.rc1049768979@nixpkgs.nixlore.dev>
+In-Reply-To: <192285.rc1049102836@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev> <192285.rc1049102836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1049740410
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1049768979
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
 > @@ -0,0 +1,1029 @@
 > [...]
-> +            if isAbsolutePath web.http.ip
-> +              then "http://unix:${web.http.ip}"
-> +              else if hasInfix ":" web.http.ip
-> +                then "http://[${web.http.ip}]:${toString web.http.port}"
-> +                else "http://${web.http.ip}:${toString web.http.port}";
+> +                  type = types.nonEmptyStr;
+> +                  description = mdDoc "Instance description.";
+> +                };
 > +
-> +          proxyWebsockets = true;
-> +          recommendedProxySettings = true;
+> +                static_dir = mkOption {
+> +                  type = absolutePath;
+> +                  visible = false;
+> +                  default = "${cfg.stateDir}/static";
 
-In that case the user would be explicitly requesting there to be multiple of them (right?), so we can rely on them knowing the domain names and being aware of the cardinality.
+I wouldn’t want that either. If the user wants emoji packs, we should create derivations for them, or have the user to manage the directory as mutable state. In the latter case the user could for example add symlinks to their preferred frontends in the store.
 
-If so, I'd suggest going the way of having `cfg.nginx` be a flag and having users override settings via `nginx.virtualHosts.${something}...`.
+I could add a derivation for one of the popular emoji packs.
