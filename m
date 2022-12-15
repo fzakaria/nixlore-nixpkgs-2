@@ -1,13 +1,13 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Thu, 15 Dec 2022 11:37:47 +0000
-Message-ID: <192285.rc1049534793@nixpkgs.nixlore.dev>
+Date: Thu, 15 Dec 2022 13:09:32 +0000
+Message-ID: <192285.rc1049621524@nixpkgs.nixlore.dev>
 In-Reply-To: <192285.rc1049102836@nixpkgs.nixlore.dev>
 References: <192285@nixpkgs.nixlore.dev> <192285.rc1049102836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1049534793
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1049621524
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                  visible = false;
 > +                  default = "${cfg.stateDir}/static";
 
-I’ll consider creating this directory using a derivation by default, instead of composing it using bind mounts.
+Do you mean "have a derivation that creates something with a couple of symlinks and copy it over at init time"? If not, how do you intend to accomodate those who wish to install emoji packs?
