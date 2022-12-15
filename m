@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] home-assistant: 2022.11.5 -> 2022.12.0
-Date: Thu, 15 Dec 2022 06:16:10 +0000
-Message-ID: <205071.rc1049252667@nixpkgs.nixlore.dev>
-In-Reply-To: <205071.rc1042803306@nixpkgs.nixlore.dev>
-References: <205071@nixpkgs.nixlore.dev> <205071.rc1042803306@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.sha:_1.15.1_=E2=86=92_1.15.2?=
+Date: Thu, 15 Dec 2022 07:08:35 +0000
+Message-ID: <205112.merged.1671088115@nixpkgs.nixlore.dev>
+In-Reply-To: <205112@nixpkgs.nixlore.dev>
+References: <205112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205071#discussion_r1049252667
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205112
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -1275,7 +1348,8 @@
->        pyheos
->      ];
->      "here_travel_time" = ps: with ps; [
-> -      herepy
-> +    ]; # missing inputs: here_routing here_transit
-
-https://github.com/NixOS/nixpkgs/pull/206192
+Merged into master as b28b8118f2b528f236133ffef79d0ad693f320a2.
