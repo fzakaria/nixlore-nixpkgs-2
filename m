@@ -1,40 +1,123 @@
-From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
+From: "Anatolii Popov" <anatolii.popov@aiven.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains-toolbox: init at 1.27.2.13801
-Date: Thu, 15 Dec 2022 19:22:48 +0000
-Message-ID: <206288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains-toolbox: init at 1.27.2.13801
+Date: Thu, 15 Dec 2022 19:22:49 +0000
+Message-ID: <206288.patch.afad573a6d25@nixpkgs.nixlore.dev>
+In-Reply-To: <206288@nixpkgs.nixlore.dev>
+References: <206288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206288/commits/afad573a6d25d05e8654e38b8f2ed65b81f527d0
 X-GitHub-Login: AnatolyPopov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Init for [JetBrains Tollbox](https://www.jetbrains.com/toolbox-app/)
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+init: JetBrains Toolbox
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206288
-base-commit: 1bf544bf5e11c0862e4117d0879dc9bc5a6345ec
+ .../misc/jetbrains-toolbox/default.nix        | 83 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/applications/misc/jetbrains-toolbox/default.nix
+
+diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
+new file mode 100644
+index 000000000000..af1ee22c407a
+--- /dev/null
++++ b/pkgs/applications/misc/jetbrains-toolbox/default.nix
+@@ -0,0 +1,83 @@
++{ stdenv
++, lib
++, glibc
++, xcbutilkeysyms
++, gcc
++, zlib
++, libsecret
++, xorg
++, libcef
++, libdbusmenu-gtk3
++, libdbusmenu
++, pcre
++, jetbrains
++, fetchzip
++, makeDesktopItem
++, makeWrapper
++, runCommand
++, appimageTools
++, patchelf
++}:
++let
++  pname = "jetbrains-toolbox";
++  version = "1.27.3.14493";
++  name = "jetbrains-toolbox";
++  src = fetchzip {
++    url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}.tar.gz";
++    sha256 = "sha256-aK5T95Yg8Us8vkznWlDHnPiPAKiUtlU0Eswl9rD01VY=";
++    stripRoot = false;
++  };
++  libPath = lib.makeLibraryPath [ stdenv.cc.cc.lib glibc xorg.xcbutilkeysyms gcc zlib libsecret xorg.libXext ];
++  extractApp = { name, src }: runCommand "${name}-extracted"
++    {
++      buildInputs = [ appimageTools.appimage-exec patchelf gcc libcef ];
++    } ''
++    appimage-exec.sh -x $out ${src}/${name}-${version}/${name}
++    patchelf \
++      --set-rpath "${libPath}:$out/jre/lib:/usr/lib64" \
++      --set-interpreter ${glibc}/lib64/ld-linux-x86-64.so.2 \
++      $out/jetbrains-toolbox
++    patchelf --set-interpreter ${glibc}/lib64/ld-linux-x86-64.so.2 $out/glibcversion
++  '';
++  appimageContents = extractApp {
++    inherit name src;
++  };
++
++  appimage = appimageTools.wrapAppImage {
++    inherit name;
++    src = appimageContents;
++    extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.targetPkgs pkgs) ++ [ pkgs.libsecret pkgs.libcef pkgs.zlib pkgs.xorg.xcbutilkeysyms pkgs.libdbusmenu-gtk3 pkgs.libdbusmenu pkgs.pcre pkgs.jetbrains.jdk pkgs.xorg.xcbutilkeysyms pkgs.xorg.libXext ];
++  };
++  desktopItem = makeDesktopItem {
++    name = "JetBrains Toolbox";
++    exec = "jetbrains-toolbox";
++    comment = "JetBrains Toolbox";
++    desktopName = "JetBrains Toolbox";
++    type = "Application";
++    icon = "/run/current-system/sw/share/icons/${name}.svg";
++    terminal = false;
++    categories = [ "Development" ];
++    startupWMClass = "jetbrains-toolbox";
++    startupNotify = false;
++  };
++
++in
++stdenv.mkDerivation {
++  inherit src name appimage;
++
++  nativeBuildInputs = [ makeWrapper ];
++  installPhase = ''
++    mkdir -pv $out/share/applications
++    mkdir -pv $out/share/icons
++    cp -r ${appimageContents}/.DirIcon $out/share/icons/${name}.svg
++    cp -r ${desktopItem}/share/applications/*  $out/share/applications/
++    makeWrapper ${appimage}/bin/${name} $out/bin/${name} --append-flags "--update-failed"
++  '';
++  meta = with lib; {
++    description = "Jetbrains Toolbox";
++    homepage = "https://jetbrains.com/";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ AnatolyPopov ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7d4d7a4ff91b..ec3e73c6336a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17081,6 +17081,8 @@ with pkgs;
+ 
+   infracost = callPackage ../tools/misc/infracost { };
+ 
++  jetbrains-toolbox = callPackage ../applications/misc/jetbrains-toolbox { };
++
+   msp430GccSupport = callPackage ../development/misc/msp430/gcc-support.nix { };
+ 
+   msp430Newlib      = callPackage ../development/misc/msp430/newlib.nix { };
