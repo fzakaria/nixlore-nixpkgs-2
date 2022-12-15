@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] androidenv: use callPackage instead of import & fix infinite recursion
-Date: Thu, 15 Dec 2022 21:24:36 +0000
-Message-ID: <206299.merged.1671139476@nixpkgs.nixlore.dev>
-In-Reply-To: <206299@nixpkgs.nixlore.dev>
-References: <206299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [-next] pipewire: 0.3.61 -> 0.3.63
+Date: Thu, 15 Dec 2022 21:32:43 +0000
+Message-ID: <206217.merged.1671139963@nixpkgs.nixlore.dev>
+In-Reply-To: <206217@nixpkgs.nixlore.dev>
+References: <206217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206299
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206217
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as f30da2c2622736aecdccac893666ea23cad90f2d.
+Merged into staging-next as c2a66b3c22a6188e20175ad564e79b4095739753.
