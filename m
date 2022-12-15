@@ -1,42 +1,84 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_flatpak:_1.14.0_=E2=86=92_1.14.1?=
-Date: Thu, 15 Dec 2022 13:45:29 +0000
-Message-ID: <206248@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_flatpak:_1.14.0_=E2=86=92_1.14.1?=
+Date: Thu, 15 Dec 2022 13:45:30 +0000
+Message-ID: <206248.patch.d70098ec63b6@nixpkgs.nixlore.dev>
+In-Reply-To: <206248@nixpkgs.nixlore.dev>
+References: <206248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206248/commits/d70098ec63b6339d877ad47594d9f518b495f616
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- flatpak: 1.14.0 → 1.14.1
-- xdg-desktop-portal: 1.15.0 → 1.16.0
+https://github.com/flatpak/flatpak/releases/tag/1.14.1
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+SUMMARY: total=50; passed=38; skipped=0; failed=12; user=1229.5s; system=929.6s; maxrss=441956
+FAIL: flatpak/test-bundle@system.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-bundle@user.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-prune.sh.test (Child process exited with code 1)
+FAIL: flatpak/test-run@system,nodeltas.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-bundle@system-norevokefs.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-run@system-norevokefs,nodeltas.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-run@system-norevokefs,deltas.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-run@user,deltas.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-run@system,deltas.wrap.test (Child process exited with code 1)
+FAIL: flatpak/test-history.sh.test (Child process exited with code 1)
+FAIL: flatpak/test-seccomp.sh.test (Child process exited with code 1)
+FAIL: flatpak/test-run@user,nodeltas.wrap.test (Child process exited with code 1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206248
-base-commit: 0f5996b524c91677891a432cc99c7567c7c402b1
+ pkgs/development/libraries/flatpak/default.nix        |  8 ++------
+ .../libraries/flatpak/no-breaking-fish.patch          | 11 -----------
+ 2 files changed, 2 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/development/libraries/flatpak/no-breaking-fish.patch
+
+diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
+index d79923c0f81a..60ad2868318f 100644
+--- a/pkgs/development/libraries/flatpak/default.nix
++++ b/pkgs/development/libraries/flatpak/default.nix
+@@ -54,14 +54,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "flatpak";
+-  version = "1.14.0";
++  version = "1.14.1";
+ 
+   # TODO: split out lib once we figure out what to do with triggerdir
+   outputs = [ "out" "dev" "man" "doc" "devdoc" "installedTests" ];
+ 
+   src = fetchurl {
+     url = "https://github.com/flatpak/flatpak/releases/download/${finalAttrs.version}/flatpak-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-jidpc3cOok3fJZetSuzTa5g5PmvekeSOF0OqymfyeBU="; # Taken from https://github.com/flatpak/flatpak/releases/
++    sha256 = "sha256-CjyCM0MBjMWJhrbIJUVgnIzb8Pul8B2IMHvRSstd058="; # Taken from https://github.com/flatpak/flatpak/releases/
+   };
+ 
+   patches = [
+@@ -89,10 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://github.com/NixOS/nixpkgs/issues/53441
+     ./unset-env-vars.patch
+ 
+-    # Do not clear XDG_DATA_DIRS in fish shell
+-    # https://github.com/flatpak/flatpak/pull/5123
+-    ./no-breaking-fish.patch
+-
+     # The icon validator needs to access the gdk-pixbuf loaders in the Nix store
+     # and cannot bind FHS paths since those are not available on NixOS.
+     finalAttrs.passthru.icon-validator-patch
+diff --git a/pkgs/development/libraries/flatpak/no-breaking-fish.patch b/pkgs/development/libraries/flatpak/no-breaking-fish.patch
+deleted file mode 100644
+index 2a67aead1201..000000000000
+--- a/pkgs/development/libraries/flatpak/no-breaking-fish.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/profile/flatpak.fish
+-+++ b/profile/flatpak.fish
+-@@ -1,7 +1,7 @@
+- if type -q flatpak
+-     # Set XDG_DATA_DIRS to include Flatpak installations
+- 
+--    set -x --path XDG_DATA_DIRS
+-+    set -x --path XDG_DATA_DIRS $XDG_DATA_DIRS
+- 
+-     set -q XDG_DATA_DIRS[1]; or set XDG_DATA_DIRS /usr/local/share /usr/share
+-     set -q XDG_DATA_HOME; or set -l XDG_DATA_HOME $HOME/.local/share
