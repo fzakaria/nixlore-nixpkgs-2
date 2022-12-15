@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib.path.subpath.{isValid,normalise}: init
-Date: Thu, 15 Dec 2022 10:56:24 +0000
-Message-ID: <205190.rc1049497820@nixpkgs.nixlore.dev>
+Date: Thu, 15 Dec 2022 10:58:16 +0000
+Message-ID: <205190.rc1049499724@nixpkgs.nixlore.dev>
 In-Reply-To: <205190.patch.0667ef5dd5cc@nixpkgs.nixlore.dev>
 References: <205190@nixpkgs.nixlore.dev> <205190.patch.0667ef5dd5cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1049497820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205190#discussion_r1049499724
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/path/tests/prop.sh b/lib/path/tests/prop.sh
 > @@ -0,0 +1,186 @@
-> [...]
-> +# The number of random paths to generate. This specific number was chosen to
-> +# be fast enough while still generating enough variety to detect bugs.
-> +count=500
+> +#!/usr/bin/env bash
 > +
-> +# Set this to 1 or 2 to enable debug output
-> +debug=0
-> +
-> +# Fine tuning of the path generator in ./generate.awk
+> +# This file implements property tests for the lib/path/default.nix functions.
+> +# It generates a lot of random path-like strings and runs the functions on
+> +# them, checking that the expected laws of the functions hold
+> +#
+> +# This file depends on ./generate.awk for random generation
+> +# and ./normalise.nix for applying the functions to the generated paths
 
 ```suggestion
 ```
 
-That should be clear from both the call itself as well as the documentation of the script.
-See the other comments on hard-coding context, which may change underneath, into comments, which will go stale.
+I strongly doubt we should express this in comments. Whenever you change something, you change the code and would have to do double-bookkeeping with the comments for them not to mislead readers when they get stale.
