@@ -1,10 +1,12 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9ophane_Hufschmitt?= <theophane.hufschmitt@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] morgen: 2.5.16 -> 2.6.3
-Date: Thu, 15 Dec 2022 10:29:53 +0000
-Message-ID: <206222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] morgen: 2.5.16 -> 2.6.3
+Date: Thu, 15 Dec 2022 10:29:54 +0000
+Message-ID: <206222.patch.3de9ef669789@nixpkgs.nixlore.dev>
+In-Reply-To: <206222@nixpkgs.nixlore.dev>
+References: <206222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206222/commits/3de9ef669789c56cd87a592d40a2191559850b97
 X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +22,11 @@ meta.changelog for morgen is: ""
 
 - Version update
 
-**Checks done** (click to expand)
+<details>
+<summary>
+<b>Checks done</b> (click to expand)
+</summary>
+
 ---
 
 - built on NixOS
@@ -30,7 +36,12 @@ meta.changelog for morgen is: ""
 
 ---
 
-**Rebuild report** (if merged into master) (click to expand)
+</details>
+<details>
+<summary>
+<b>Rebuild report</b> (if merged into master) (click to expand)
+</summary>
+
 ```
 1 total rebuild path(s)
 
@@ -39,19 +50,31 @@ meta.changelog for morgen is: ""
 First fifty rebuilds by attrpath
 morgen
 ```
-**Instructions to test this update** (click to expand)
+
+</details>
+
+<details>
+<summary>
+<b>Instructions to test this update</b> (click to expand)
+</summary>
+
 ---
 
 Build yourself:
 ```
 nix-build -A morgen https://github.com/r-ryantm/nixpkgs/archive/380c29d902d9d415d9743a4d3de18c5cd5e447e7.tar.gz
 ```
+
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
 ls -la /nix/store/krc8yiyp620r51zyk5kmn0ykbgjfd6an-morgen-2.6.3
 ls -la /nix/store/krc8yiyp620r51zyk5kmn0ykbgjfd6an-morgen-2.6.3/bin
 ```
+
 ---
+
+</details>
+<br/>
 
 NixPkgs review skipped
 
@@ -59,31 +82,25 @@ NixPkgs review skipped
 
 cc @WolfangAukang for [testing](https://github.com/ryantm/nixpkgs-update/blob/master/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-pack
 age-what-do-i-do).
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206222
-base-commit: 7634c3250b6870e76f2e611cb95b72392add9aef
+ pkgs/applications/office/morgen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/morgen/default.nix b/pkgs/applications/office/morgen/default.nix
+index 7065343378f1..88569dc0240f 100644
+--- a/pkgs/applications/office/morgen/default.nix
++++ b/pkgs/applications/office/morgen/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "morgen";
+-  version = "2.5.16";
++  version = "2.6.3";
+ 
+   src = fetchurl {
+     url = "https://download.todesktop.com/210203cqcj00tw1/morgen-${version}.deb";
+-    sha256 = "sha256-U77yOgQNSj1p3WZbwkyq0Ui2UrXeuAv5sD7L+ZI2x24=";
++    sha256 = "sha256-FqByl8Epa3Nh3QC993c5plxNQ56G/+r8Was5HkutWnM=";
+   };
+ 
+   nativeBuildInputs = [
