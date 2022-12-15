@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_3: patch CVE-2022-3996
-Date: Thu, 15 Dec 2022 09:11:19 +0000
-Message-ID: <205938.c1352760079@nixpkgs.nixlore.dev>
-In-Reply-To: <205938@nixpkgs.nixlore.dev>
-References: <205938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-gui: patch to work with Gradle 6
+Date: Thu, 15 Dec 2022 09:48:16 +0000
+Message-ID: <205841.r1218897949@nixpkgs.nixlore.dev>
+In-Reply-To: <205841@nixpkgs.nixlore.dev>
+References: <205841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205938#issuecomment-1352760079
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205841#pullrequestreview-1218897949
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #206208 for `staging-22.11`.
+Approved.
+
+LGTM, but I do not maintain `jd-gui`.
+
+Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
