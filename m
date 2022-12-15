@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskell.packages.ghc902.haskell-language-server: fix
-Date: Thu, 15 Dec 2022 22:37:04 +0000
-Message-ID: <205902.c1353804662@nixpkgs.nixlore.dev>
+Date: Thu, 15 Dec 2022 22:49:04 +0000
+Message-ID: <205902.merged.1671144544@nixpkgs.nixlore.dev>
 In-Reply-To: <205902@nixpkgs.nixlore.dev>
 References: <205902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205902#issuecomment-1353804662
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205902
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can split the html-charset fix into its own PR if you want
+Merged into haskell-updates as 0fe7b54b515ebfb0a652e5aabb80952d8bb2db8a.
