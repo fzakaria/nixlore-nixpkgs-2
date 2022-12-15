@@ -1,97 +1,96 @@
 From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/gitea: disable LFS related code when it is not configured
-Date: Thu, 15 Dec 2022 03:14:39 +0000
-Message-ID: <206179.patch.f7b9a1c561e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/gitea: add `customDir` option
+Date: Thu, 15 Dec 2022 03:14:40 +0000
+Message-ID: <206179.patch.eba0db3c1cee@nixpkgs.nixlore.dev>
 In-Reply-To: <206179@nixpkgs.nixlore.dev>
 References: <206179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179/commits/f7b9a1c561e9c03bad210b9d98dc576a47d1e029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179/commits/eba0db3c1cee4a04e6e39711f42a0788f90c5e75
 X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use case is storing secrets in a non persistent directory as I manage
+them separately from this module.
 ---
- nixos/modules/services/misc/gitea.nix | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ nixos/modules/services/misc/gitea.nix | 32 +++++++++++++++++----------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
 diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 86a9b21b008e..3679faf9ab91 100644
+index 3679faf9ab91..086096631a40 100644
 --- a/nixos/modules/services/misc/gitea.nix
 +++ b/nixos/modules/services/misc/gitea.nix
-@@ -399,7 +399,6 @@ in
-         {
-           DOMAIN = cfg.domain;
-           STATIC_ROOT_PATH = toString cfg.staticRootPath;
--          LFS_JWT_SECRET = "#lfsjwtsecret#";
-           ROOT_URL = cfg.rootUrl;
-         }
-         (mkIf cfg.enableUnixSocket {
-@@ -412,8 +411,8 @@ in
-         })
-         (mkIf cfg.lfs.enable {
-           LFS_START_SERVER = true;
-+          LFS_JWT_SECRET = "#lfsjwtsecret#";
-         })
--
-       ];
- 
-       session = {
-@@ -434,7 +433,7 @@ in
-         JWT_SECRET = "#oauth2jwtsecret#";
+@@ -57,7 +57,14 @@ in
+       stateDir = mkOption {
+         default = "/var/lib/gitea";
+         type = types.str;
+-        description = lib.mdDoc "gitea data directory.";
++        description = lib.mdDoc "Gitea data directory.";
++      };
++
++      customDir = mkOption {
++        default = "${cfg.stateDir}/custom";
++        defaultText = literalExpression ''"''${config.${opt.stateDir}}/custom"'';
++        type = types.str;
++        description = lib.mdDoc "Gitea custom directory. Used for config, custom templates and other options.";
        };
  
--      lfs = mkIf (cfg.lfs.enable) {
-+      lfs = mkIf cfg.lfs.enable {
-         PATH = cfg.lfs.contentDir;
+       user = mkOption {
+@@ -470,15 +477,15 @@ in
+       "Z '${cfg.repositoryRoot}' - ${cfg.user} ${cfg.group} - -"
+       "d '${cfg.stateDir}' 0750 ${cfg.user} ${cfg.group} - -"
+       "d '${cfg.stateDir}/conf' 0750 ${cfg.user} ${cfg.group} - -"
+-      "d '${cfg.stateDir}/custom' 0750 ${cfg.user} ${cfg.group} - -"
+-      "d '${cfg.stateDir}/custom/conf' 0750 ${cfg.user} ${cfg.group} - -"
++      "d '${cfg.customDir}' 0750 ${cfg.user} ${cfg.group} - -"
++      "d '${cfg.customDir}/conf' 0750 ${cfg.user} ${cfg.group} - -"
+       "d '${cfg.stateDir}/data' 0750 ${cfg.user} ${cfg.group} - -"
+       "d '${cfg.stateDir}/log' 0750 ${cfg.user} ${cfg.group} - -"
+       "z '${cfg.stateDir}' 0750 ${cfg.user} ${cfg.group} - -"
+       "z '${cfg.stateDir}/.ssh' 0700 ${cfg.user} ${cfg.group} - -"
+       "z '${cfg.stateDir}/conf' 0750 ${cfg.user} ${cfg.group} - -"
+-      "z '${cfg.stateDir}/custom' 0750 ${cfg.user} ${cfg.group} - -"
+-      "z '${cfg.stateDir}/custom/conf' 0750 ${cfg.user} ${cfg.group} - -"
++      "z '${cfg.customDir}' 0750 ${cfg.user} ${cfg.group} - -"
++      "z '${cfg.customDir}/conf' 0750 ${cfg.user} ${cfg.group} - -"
+       "z '${cfg.stateDir}/data' 0750 ${cfg.user} ${cfg.group} - -"
+       "z '${cfg.stateDir}/log' 0750 ${cfg.user} ${cfg.group} - -"
+       "Z '${cfg.stateDir}' - ${cfg.user} ${cfg.group} - -"
+@@ -507,12 +514,12 @@ in
+       # lfs_jwt_secret.
+       # We have to consider this to stay compatible with older installations.
+       preStart = let
+-        runConfig = "${cfg.stateDir}/custom/conf/app.ini";
+-        secretKey = "${cfg.stateDir}/custom/conf/secret_key";
+-        oauth2JwtSecret = "${cfg.stateDir}/custom/conf/oauth2_jwt_secret";
+-        oldLfsJwtSecret = "${cfg.stateDir}/custom/conf/jwt_secret"; # old file for LFS_JWT_SECRET
+-        lfsJwtSecret = "${cfg.stateDir}/custom/conf/lfs_jwt_secret"; # new file for LFS_JWT_SECRET
+-        internalToken = "${cfg.stateDir}/custom/conf/internal_token";
++        runConfig = "${cfg.customDir}/conf/app.ini";
++        secretKey = "${cfg.customDir}/conf/secret_key";
++        oauth2JwtSecret = "${cfg.customDir}/conf/oauth2_jwt_secret";
++        oldLfsJwtSecret = "${cfg.customDir}/conf/jwt_secret"; # old file for LFS_JWT_SECRET
++        lfsJwtSecret = "${cfg.customDir}/conf/lfs_jwt_secret"; # new file for LFS_JWT_SECRET
++        internalToken = "${cfg.customDir}/conf/internal_token";
+         replaceSecretBin = "${pkgs.replace-secret}/bin/replace-secret";
+       in ''
+         # copy custom configuration and generate a random secret key if needed
+@@ -585,7 +592,7 @@ in
+         RuntimeDirectory = "gitea";
+         RuntimeDirectoryMode = "0755";
+         # Access write directories
+-        ReadWritePaths = [ cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir ];
++        ReadWritePaths = [ cfg.customDir cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir ];
+         UMask = "0027";
+         # Capabilities
+         CapabilityBoundingSet = "";
+@@ -618,6 +625,7 @@ in
+         USER = cfg.user;
+         HOME = cfg.stateDir;
+         GITEA_WORK_DIR = cfg.stateDir;
++        GITEA_CUSTOM = cfg.customDir;
        };
      };
-@@ -466,9 +465,6 @@ in
-       "d '${cfg.dump.backupDir}' 0750 ${cfg.user} ${cfg.group} - -"
-       "z '${cfg.dump.backupDir}' 0750 ${cfg.user} ${cfg.group} - -"
-       "Z '${cfg.dump.backupDir}' - ${cfg.user} ${cfg.group} - -"
--      "d '${cfg.lfs.contentDir}' 0750 ${cfg.user} ${cfg.group} - -"
--      "z '${cfg.lfs.contentDir}' 0750 ${cfg.user} ${cfg.group} - -"
--      "Z '${cfg.lfs.contentDir}' - ${cfg.user} ${cfg.group} - -"
-       "d '${cfg.repositoryRoot}' 0750 ${cfg.user} ${cfg.group} - -"
-       "z '${cfg.repositoryRoot}' 0750 ${cfg.user} ${cfg.group} - -"
-       "Z '${cfg.repositoryRoot}' - ${cfg.user} ${cfg.group} - -"
-@@ -490,6 +486,11 @@ in
-       # If we have a folder or symlink with gitea locales, remove it
-       # And symlink the current gitea locales in place
-       "L+ '${cfg.stateDir}/conf/locale' - - - - ${cfg.package.out}/locale"
-+
-+    ] ++ lib.optionals cfg.lfs.enable [
-+      "d '${cfg.lfs.contentDir}' 0750 ${cfg.user} ${cfg.group} - -"
-+      "z '${cfg.lfs.contentDir}' 0750 ${cfg.user} ${cfg.group} - -"
-+      "Z '${cfg.lfs.contentDir}' - ${cfg.user} ${cfg.group} - -"
-     ];
  
-     systemd.services.gitea = {
-@@ -532,9 +533,11 @@ in
-                 ${exe} generate secret JWT_SECRET > ${oauth2JwtSecret}
-             fi
- 
-+            ${lib.optionalString cfg.lfs.enable ''
-             if [ ! -s ${lfsJwtSecret} ]; then
-                 ${exe} generate secret LFS_JWT_SECRET > ${lfsJwtSecret}
-             fi
-+            ''}
- 
-             if [ ! -s ${internalToken} ]; then
-                 ${exe} generate secret INTERNAL_TOKEN > ${internalToken}
-@@ -544,9 +547,12 @@ in
-             ${replaceSecretBin} '#secretkey#' '${secretKey}' '${runConfig}'
-             ${replaceSecretBin} '#dbpass#' '${cfg.database.passwordFile}' '${runConfig}'
-             ${replaceSecretBin} '#oauth2jwtsecret#' '${oauth2JwtSecret}' '${runConfig}'
--            ${replaceSecretBin} '#lfsjwtsecret#' '${lfsJwtSecret}' '${runConfig}'
-             ${replaceSecretBin} '#internaltoken#' '${internalToken}' '${runConfig}'
- 
-+            ${lib.optionalString cfg.lfs.enable ''
-+              ${replaceSecretBin} '#lfsjwtsecret#' '${lfsJwtSecret}' '${runConfig}'"
-+            ''}
-+
-             ${lib.optionalString (cfg.mailerPasswordFile != null) ''
-               ${replaceSecretBin} '#mailerpass#' '${cfg.mailerPasswordFile}' '${runConfig}'
-             ''}
