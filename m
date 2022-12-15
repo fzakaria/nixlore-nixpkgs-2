@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newman: 5.2.2 -> 5.3.2
-Date: Thu, 15 Dec 2022 08:25:04 +0000
-Message-ID: <204952.c1352711349@nixpkgs.nixlore.dev>
-In-Reply-To: <204952@nixpkgs.nixlore.dev>
-References: <204952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrgb: 0.7 -> 0.8
+Date: Thu, 15 Dec 2022 13:19:49 +0000
+Message-ID: <204820.c1353055921@nixpkgs.nixlore.dev>
+In-Reply-To: <204820@nixpkgs.nixlore.dev>
+References: <204820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204952#issuecomment-1352711349
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204820#issuecomment-1353055921
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 204820` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/738
+  1 package built:
+
+- openrgb
