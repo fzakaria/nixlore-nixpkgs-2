@@ -1,12 +1,12 @@
 From: "benjaminedwardwebb" <benjaminedwardwebb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dmenu-rs: add package
-Date: Thu, 15 Dec 2022 02:25:16 +0000
-Message-ID: <200977.rc1049152009@nixpkgs.nixlore.dev>
+Date: Thu, 15 Dec 2022 03:19:22 +0000
+Message-ID: <200977.rc1049175725@nixpkgs.nixlore.dev>
 In-Reply-To: <200977.rc1049095723@nixpkgs.nixlore.dev>
 References: <200977@nixpkgs.nixlore.dev> <200977.rc1049095723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200977#discussion_r1049152009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200977#discussion_r1049175725
 X-GitHub-Login: benjaminedwardwebb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  preConfigure = ''
 
-I actually was trying to go with something like 3 initially, but then decided to just copy what the vanilla C-based `dmenu` was doing in its build: https://github.com/NixOS/nixpkgs/blob/d0a1a0f243138978b1d258056eb5988787da7aac/pkgs/applications/misc/dmenu/default.nix#L21-L23
-
-But I agree, `installFlags` seems more sensible. Let me see if I can get it working.
+Cool, updated to use `installFlags`. I think the first time I was trying to use `makeFlags` and couldn't figure out why it wasn't working -- thanks for suggesting the right way.
