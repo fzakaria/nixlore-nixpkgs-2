@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Thu, 15 Dec 2022 00:42:04 +0000
-Message-ID: <201859.c1352408535@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus: add option to pass a web config file
+Date: Thu, 15 Dec 2022 09:23:57 +0000
+Message-ID: <201985.c1352774376@nixpkgs.nixlore.dev>
+In-Reply-To: <201985@nixpkgs.nixlore.dev>
+References: <201985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1352408535
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201985#issuecomment-1352774376
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I suggest we merge #206130 first and then rebase this one. The former is backportable.
-> 
-> I think it was pretty clear from the previous discussions that we are not going to backport neither of those changes to the current releases.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Alright, I guess we'll wait until an actual RCE vulnerability is discovered. Then we'll hopefully mark it insecure as long as there's no patch.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1556
