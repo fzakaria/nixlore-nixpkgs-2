@@ -1,39 +1,85 @@
-From: "rumpelsepp" <rumpelsepp@users.noreply.github.com>
+From: "Stefan Tatschner" <stefan@rumpelsepp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gallia: 1.0.3 -> 1.1.4
-Date: Thu, 15 Dec 2022 09:17:41 +0000
-Message-ID: <206209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gallia: 1.0.3 -> 1.1.4
+Date: Thu, 15 Dec 2022 09:17:42 +0000
+Message-ID: <206209.patch.42f9cddde3c7@nixpkgs.nixlore.dev>
+In-Reply-To: <206209@nixpkgs.nixlore.dev>
+References: <206209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206209/commits/42f9cddde3c75562f446a1c359f147d05757a12f
 X-GitHub-Login: rumpelsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206209
-base-commit: 9fdd065dfd7a2e26d09a3baf096a72ad62e6c0cf
+ pkgs/tools/security/gallia/default.nix | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/security/gallia/default.nix b/pkgs/tools/security/gallia/default.nix
+index 0f5051db0a4d..d3b10e71c052 100644
+--- a/pkgs/tools/security/gallia/default.nix
++++ b/pkgs/tools/security/gallia/default.nix
+@@ -2,18 +2,19 @@
+ , stdenv
+ , fetchFromGitHub
+ , python3
++, cacert
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gallia";
+-  version = "1.0.3";
++  version = "1.1.4";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "Fraunhofer-AISEC";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-CoZ3niGuEjcaSyIGc0MIy95v64nTbhgqW/0uz4a/f1o=";
++    hash = "sha256-McHzHK404kDB992T2f84dZHDxujpPIz4qglYMmv3kTw=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [
+@@ -29,22 +30,19 @@ python3.pkgs.buildPythonApplication rec {
+     construct
+     msgspec
+     pydantic
++    pygit2
+     tabulate
+-    tomlkit
+-    xdg
++    tomli
+     zstandard
+   ];
+ 
++  SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++
+   nativeCheckInputs = with python3.pkgs; [
+     pytestCheckHook
++    pytest-asyncio
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'aiofiles = "^0.8.0"' 'aiofiles = ">=0.8.0"' \
+-      --replace 'zstandard = "^0.17.0"' 'zstandard = "*"'
+-  '';
+-
+   pythonImportsCheck = [
+     "gallia"
+   ];
+@@ -54,10 +52,10 @@ python3.pkgs.buildPythonApplication rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Pentesting framework with the focus on the automotive domain";
++    description = "Extendable Pentesting Framework for the Automotive Domain";
+     homepage = "https://github.com/Fraunhofer-AISEC/gallia";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ fab ];
+-    broken = stdenv.isDarwin;
++    platforms = platforms.linux;
+   };
+ }
