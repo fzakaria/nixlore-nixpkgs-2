@@ -1,84 +1,43 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ashpd-demo:_0.2.2_=E2=86=92_0.3.0?=
-Date: Thu, 15 Dec 2022 01:06:11 +0000
-Message-ID: <206169.patch.ef2a7ca45614@nixpkgs.nixlore.dev>
-In-Reply-To: <206169@nixpkgs.nixlore.dev>
-References: <206169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] felix-fm: 2.2.0 -> 2.2.1
+Date: Thu, 15 Dec 2022 01:06:45 +0000
+Message-ID: <206170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206169/commits/ef2a7ca456142bd0a288dd8b513e4c9e6786efc2
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206170
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bilelmoussaoui/ashpd/compare/0.2.2...0.3.0-demo
+Diff: https://github.com/kyoheiu/felix/compare/v2.2.0...v2.2.1
 
-Remove update script since it cannot deal with monorepo tags (we only want tags with -demo suffix).
+Changelog: https://github.com/kyoheiu/felix/blob/v2.2.1/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/ashpd-demo/default.nix | 37 +++++++------------
- 1 file changed, 14 insertions(+), 23 deletions(-)
-
-diff --git a/pkgs/development/tools/ashpd-demo/default.nix b/pkgs/development/tools/ashpd-demo/default.nix
-index 2103d74e072a..59693b81d8bd 100644
---- a/pkgs/development/tools/ashpd-demo/default.nix
-+++ b/pkgs/development/tools/ashpd-demo/default.nix
-@@ -19,25 +19,20 @@
- , desktop-file-utils
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ashpd-demo";
--  version = "0.2.2";
-+  version = "0.3.0";
- 
--  src =
--    let
--      share = fetchFromGitHub {
--        owner = "bilelmoussaoui";
--        repo = "ashpd";
--        rev = version;
--        sha256 = "9O6XqM4oys/hXgztQQ8tTobJV8U52db/VY6FlTMUvGY=";
--      };
--    in
--    "${share}/ashpd-demo";
-+  src = fetchFromGitHub {
-+    owner = "bilelmoussaoui";
-+    repo = "ashpd";
-+    rev = "${finalAttrs.version}-demo";
-+    hash = "sha256-isc0+Mke6XeCCLiuxnjHqrnlGqYuQnmcU1acM14UOno=";
-+  };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit src;
--    name = "${pname}-${version}";
--    hash = "sha256-eFq42m16zzrUBbAqv7BsAf4VxyO93WynLjvIzKbZwnQ=";
-+    src = "${finalAttrs.src}/ashpd-demo";
-+    hash = "sha256-9L/WFL2fLCRahjGCVdgV+3HfDMrntdIWcuuOJbzdPiI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -64,13 +59,9 @@ stdenv.mkDerivation rec {
-     libshumate
-   ];
- 
--  # FIXME: workaround for Pipewire 0.3.64 deprecated API change, remove when fixed upstream
--  # https://gitlab.freedesktop.org/pipewire/pipewire-rs/-/issues/55
--  env.NIX_CFLAGS_COMPILE = toString [ "-DPW_ENABLE_DEPRECATED" ];
--
--  passthru = {
--    updateScript = nix-update-script { };
--  };
-+  postPatch = ''
-+    cd ashpd-demo
-+  '';
- 
-   meta = with lib; {
-     description = "Tool for playing with XDG desktop portals";
-@@ -79,4 +70,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ jtojnar ];
-     platforms = platforms.linux;
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/206170
+base-commit: aff81d2db9342147af24515bf12069b47b3d52c5
