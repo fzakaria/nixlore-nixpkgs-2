@@ -1,15 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feather-wallet: init at 2.1.0
-Date: Thu, 08 Dec 2022 15:35:05 +0000
-Message-ID: <186382.c1342911744@nixpkgs.nixlore.dev>
-In-Reply-To: <186382@nixpkgs.nixlore.dev>
-References: <186382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: add meta.mainProgram
+Date: Thu, 15 Dec 2022 02:18:09 +0000
+Message-ID: <186414.closed.1671070689@nixpkgs.nixlore.dev>
+In-Reply-To: <186414@nixpkgs.nixlore.dev>
+References: <186414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186382#issuecomment-1342911744
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186414
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what's happening with this PR but hash is changing very often. Maybe because of git submodules, but these are pinned to revs by git.
+Closed without merging.
