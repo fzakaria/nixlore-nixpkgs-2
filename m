@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] julia_18: use more bundle libraries to avoid failing version checks
-Date: Fri, 16 Dec 2022 02:05:15 +0000
-Message-ID: <206327.c1354076477@nixpkgs.nixlore.dev>
-In-Reply-To: <206327@nixpkgs.nixlore.dev>
-References: <206327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xe-guest-utilities: 6.2.0 -> 7.30.0
+Date: Fri, 16 Dec 2022 02:07:48 +0000
+Message-ID: <206286.rc1050306135@nixpkgs.nixlore.dev>
+In-Reply-To: <206286.rc1050269447@nixpkgs.nixlore.dev>
+References: <206286@nixpkgs.nixlore.dev> <206286.rc1050269447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206327#issuecomment-1354076477
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206286#discussion_r1050306135
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed an additional issue when testing these changes: the current julia binary built on hydra complains about `Unable to find compatible target in system image` when running on my system, I would try setting JULIA_CPU_TARGET to build a more generic sysimage.
+> diff --git a/pkgs/tools/virtualization/xe-guest-utilities/default.nix b/pkgs/tools/virtualization/xe-guest-utilities/default.nix
+> @@ -1,82 +1,39 @@
+> [...]
+> -    cd "$NIX_BUILD_TOP/$name/uclibc-sources"
+> -    for file in Config.mk tools/libxc/Makefile tools/misc/Makefile tools/misc/lomount/Makefile tools/xenstore/Makefile; do
+> -      substituteInPlace "$file" --replace -Werror ""
+> -    done
+> -    make -C tools/include
+> -    make -C tools/libxc
+> -    make -C tools/xenstore
+> +    make
+
+The buildGoModule one produces fewer executables in `$out/bin`.
