@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dump1090: 7.1 -> 8.2
-Date: Fri, 16 Dec 2022 14:25:14 +0000
-Message-ID: <206411.patch.582220fe8f9e@nixpkgs.nixlore.dev>
-In-Reply-To: <206411@nixpkgs.nixlore.dev>
-References: <206411@nixpkgs.nixlore.dev>
+Subject: Re: Rust toolchain can't build hello world crate on `aarch64-darwin`
+Date: Fri, 16 Dec 2022 14:26:40 +0000
+Message-ID: <206242.c1354935521@nixpkgs.nixlore.dev>
+In-Reply-To: <206242@nixpkgs.nixlore.dev>
+References: <206242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206411/commits/582220fe8f9eb7da163dc68d30248c68c31c73d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206242#issuecomment-1354935521
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/dump1090/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > So this is going to sound weird, but does nix-shell -p libiconv properly set LIBRARY_PATH? (Not sure off the top of my head.)
+> 
+> No, but it does set two more other environment variables: `NIX_CFLAGS_COMPILE` and `NIX_LDFLAGS` which makes things work. I'm guessing that `NIX_LDFLAGS` is probably picked up by the ld wrapper.
 
-diff --git a/pkgs/applications/radio/dump1090/default.nix b/pkgs/applications/radio/dump1090/default.nix
-index 7f42ddcf012b..a67b48c840be 100644
---- a/pkgs/applications/radio/dump1090/default.nix
-+++ b/pkgs/applications/radio/dump1090/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dump1090";
--  version = "7.1";
-+  version = "8.2";
- 
-   src = fetchFromGitHub {
-     owner = "flightaware";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-1fD8ZMkTS/r+p1rrOfJhH2sz3sJCapQcvk8f8crGApw=";
-+    sha256 = "sha256-SUvK9XTXIDimEMEnORnp/Af/F030TZTxLI43Jzz31Js=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Correct, yup.
+
+> Interesting, so it looks like the nix3-shell isn't really a full replacement yet. Anyway, that's certainly a topic for a separate issue!
+
+Yeah, they use completely different methods of adding dependencies to the shell. Feel free to file an issue at https://github.com/NixOS/nix if you'd like, even if just for clarification of why the behavior is different/if it's intentional or not :)
