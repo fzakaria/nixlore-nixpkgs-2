@@ -1,38 +1,39 @@
 From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] spirv-headers: 1.3.231.0 -> 1.3.236.0
-Date: Fri, 16 Dec 2022 11:26:56 +0000
-Message-ID: <206384.patch.7a28a0b65934@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] spirv-tools: 1.3.231.0 -> 1.3.236.0
+Date: Fri, 16 Dec 2022 11:26:57 +0000
+Message-ID: <206384.patch.705ca8e2b23a@nixpkgs.nixlore.dev>
 In-Reply-To: <206384@nixpkgs.nixlore.dev>
 References: <206384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206384/commits/7a28a0b6593403633b93c8396818fb78f610f768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206384/commits/705ca8e2b23a5c8595bc49798203d0192ed5112b
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/spirv-headers/default.nix | 4 ++--
+ pkgs/development/tools/spirv-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/spirv-headers/default.nix b/pkgs/development/libraries/spirv-headers/default.nix
-index 8abdea5249b7..78dc373d4ab6 100644
---- a/pkgs/development/libraries/spirv-headers/default.nix
-+++ b/pkgs/development/libraries/spirv-headers/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
+index 7edba948586e..6f95ded63e15 100644
+--- a/pkgs/development/tools/spirv-tools/default.nix
++++ b/pkgs/development/tools/spirv-tools/default.nix
+@@ -2,14 +2,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "spirv-headers";
+   pname = "spirv-tools";
 -  version = "1.3.231.0";
 +  version = "1.3.236.0";
  
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Headers";
-     rev = "sdk-${version}";
--    hash = "sha256-lUWgZYGPu+IaLUrbtyC7R0o3Hq/q7C7BE8r7DAsiC30=";
-+    hash = "sha256-eWI1MyIWxcg1JepRsnHBmitehDigDa+dR8kXvIkYejY=";
-   };
+   src = (assert version == spirv-headers.version;
+     fetchFromGitHub {
+       owner = "KhronosGroup";
+       repo = "SPIRV-Tools";
+       rev = "sdk-${version}";
+-      hash = "sha256-sqjQoz9v9alSPc0ujEcWZxDAWh2S6oAPP1+JZmNCpA0=";
++      hash = "sha256-BV7V/jS782zdvtuw/wNY5fyAdx8Z2niWSocNaW0Atho=";
+     }
+   );
  
-   nativeBuildInputs = [ cmake ];
