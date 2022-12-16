@@ -1,35 +1,102 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-unwrapped: 108.0 -> 108.0.1
-Date: Fri, 16 Dec 2022 19:51:18 +0000
-Message-ID: <206443.patch.dbf1e1161aeb@nixpkgs.nixlore.dev>
-In-Reply-To: <206443@nixpkgs.nixlore.dev>
-References: <206443@nixpkgs.nixlore.dev>
+Subject: option `qt5.platformTheme = "kde"` breaks several packages
+Date: Fri, 16 Dec 2022 19:52:53 +0000
+Message-ID: <206444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206443/commits/dbf1e1161aebd3645703315006b3222058266d6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206444
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bugQSystemTrayIcon::setVisible: No Icon set
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index aae1cecc1a65..37717252cdf3 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -3,10 +3,10 @@
- rec {
-   firefox = buildMozillaMach rec {
-     pname = "firefox";
--    version = "108.0";
-+    version = "108.0.1";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "fa800f62cca395a51b9a04373a27be48fc3860208e34ecf74d908127638d1eb8c41cf9898be6896777d408127d5c4b7104d9ee89c97da923b2dc6ea32186187e";
-+      sha512 = "e6219ed6324422ec293ed96868738e056582bb9f7fb82e59362541f3465c6ebca806d26ecd801156b074c3675bd5a22507b1f1fa53eebf82b7dd35f2b1ff0625";
-     };
- 
-     meta = {
+the following applications are broken due to repeatedly logging `QSystemTrayIcon::setVisible: No Icon set`:
+- kotatogram-desktop
+- flameshot
+- nheko (but only with a more complicated setup it seems)
+- vlc media player
+
+the following applicatons just SEGVAULT: 
+- krita
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. use the following minimal `configuration.nix`:
+```nix
+{config, pkgs, ...}:i
+{
+    imports = [ ./hardware-configuration.nix ];
+
+    # bootloader TODO change this to fit your machine
+    boot.loader.grub = {
+        enable = true;
+        device = "/dev/vda";
+        useOSProber = true;
+    };
+
+    # networking
+    networking.hostName = "nixos";
+    networking.networkmanager.enable = true;
+
+    # localization
+    time.timeZone = "Europe/Berlin";
+    i18n.defaultLocale = "en_US.UTF-8";
+    console.keyMap = "us";
+
+    # Xorg
+    services.xserver = {
+        enable = true;
+        layout = "us";
+        displayManager.sddm.enable = true;
+        windowManager.i3.enable = true;
+        # TODO try other wm's, i think i had the problem on hyprland with waybar a while ago too, but i gotta test this properly
+        # desktopManagers i tried all clashed with platformTheme = "kde"
+    };
+
+    # user
+    users.users.alice = {
+        isNormalUser = true;
+        extraGroups = [ "wheel" ];
+        password = "123";
+    };
+    users.users.root.password = "123";
+
+    # packages to test the bug
+    environment.systemPackages = with pkgs; [
+        # alternative tray
+        trayer
+        # don't work with tray running
+        kotatogram-desktop
+        flameshot
+        nheko
+        vlc
+        # segvaults
+        krita
+    ];
+
+    # qt the bug
+    qt5 = {
+        enable = true;
+        platformTheme = "kde";
+    };
+
+    system.stateVersion = "22.11";
+}
+```
+2. login into i3, i3bar should have a tray running by default
+3. open xterm with `alt + enter`
+4. try to run the problematic applications
+
+you can also try the other tray application with `pkill i3bar; trayer`
+you can also edit `qt5.platformTheme` to e.g `"gnome"` and see, that the applications work.
+
+### Expected behavior
+Applications launch normally. Tray works.
+
+### Notify maintainers
+@romildo @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/206444
