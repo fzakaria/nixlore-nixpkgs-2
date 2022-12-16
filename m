@@ -1,19 +1,35 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "athre0z" <athre0z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.0.182 -> 0.0.183
-Date: Fri, 16 Dec 2022 12:16:35 +0000
-Message-ID: <206334.r1220765400@nixpkgs.nixlore.dev>
-In-Reply-To: <206334@nixpkgs.nixlore.dev>
-References: <206334@nixpkgs.nixlore.dev>
+Subject: Re: Rust toolchain can't build hello world crate on `aarch64-darwin`
+Date: Fri, 16 Dec 2022 12:26:11 +0000
+Message-ID: <206242.c1354689419@nixpkgs.nixlore.dev>
+In-Reply-To: <206242@nixpkgs.nixlore.dev>
+References: <206242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206334#pullrequestreview-1220765400
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206242#issuecomment-1354689419
+X-GitHub-Login: athre0z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the swift reply!
 
-Built and tested successfully on `aarch64-linux` (I was able to find problems in some python files).
+> This has nothing to do with rustup, FWIW, you're using Nixpkgs' Cargo.
 
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+Hm, yes and no: using the repro steps in the original post, I use the cargo downloaded by rustup and in my [second comment](https://github.com/NixOS/nixpkgs/issues/206242#issuecomment-1353028084) I use nixpkg cargo. Both have the same issue. 
+
+> This is expected behavior (but is addressed with 1.66), you can fix it by adding libiconv to your environment.
+
+Ah, good to know! Switching to 1.66 or nightly indeed does solve the issue for the hello-world crate. I had previously tried that and it didn't fix the situation in the actual code-base that I'm working on, but it turned out that this code-base additionally transitively depends on some unicode crate which I'm guessing is probably an older version of precisely that crate that is also used in older cargo that lead to the same linker error which confused the hell out of me for about 30 minutes. 😅
+
+> you can fix it by adding libiconv to your environment.
+
+If you allow me the somewhat off-topic question: how do I actually do that idiomatically? I tried `nix shell --impure nixpkgs#libiconv` but am still running into the same issue. It appears that it's only adding the `/bin` directory to my PATH. 
+
+I can manually do:
+
+```
+export LIBRARY_PATH=/nix/store/p83nb0afw2v5d91h63qa8gsdnpmsy6x0-libiconv-50/lib
+```
+
+and it fixes the issue, or do something equivalent with an auto-generated path from the `libiconv` derivation in `programs.zsh.initExtra`, but both kind of seem a bit hacky.
