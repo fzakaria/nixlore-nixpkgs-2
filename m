@@ -1,23 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pms: init at unstable-2022-11-12
-Date: Fri, 16 Dec 2022 19:33:53 +0000
-Message-ID: <205941.rc1051090797@nixpkgs.nixlore.dev>
-In-Reply-To: <205941.patch.b5f1481e329e@nixpkgs.nixlore.dev>
-References: <205941@nixpkgs.nixlore.dev> <205941.patch.b5f1481e329e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proj: add package tests
+Date: Fri, 16 Dec 2022 19:59:34 +0000
+Message-ID: <205770.rc1051111748@nixpkgs.nixlore.dev>
+In-Reply-To: <205770.rc1051067057@nixpkgs.nixlore.dev>
+References: <205770@nixpkgs.nixlore.dev> <205770.rc1051067057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205941#discussion_r1051090797
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205770#discussion_r1051111748
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pms/default.nix b/pkgs/applications/audio/pms/default.nix
-> @@ -0,0 +1,22 @@
-> +{ lib, fetchFromGitHub, buildGoModule }:
-> +
-> +buildGoModule rec {
+> diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
+> @@ -13,7 +14,7 @@
+>  , python3
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: rec {
 
-```suggestion
-buildGoModule {
-```
+See above for why I recommended using `rec` instead of `finalAttrs` for the version attribute.
