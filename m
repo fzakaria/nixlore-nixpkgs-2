@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] terraform: 1.3.5 -> 1.3.6
-Date: Fri, 16 Dec 2022 09:31:54 +0000
-Message-ID: <206370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: 1.3.5 -> 1.3.6
+Date: Fri, 16 Dec 2022 09:31:55 +0000
+Message-ID: <206370.patch.b23bba6e21e1@nixpkgs.nixlore.dev>
+In-Reply-To: <206370@nixpkgs.nixlore.dev>
+References: <206370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206370/commits/b23bba6e21e13d0aefc6ef709be33e6dab3f8eb1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #203811.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+https://github.com/hashicorp/terraform/releases/tag/v1.3.6
+(cherry picked from commit 716a1ee54b6be9a1aa7cba1cd29b562d660c70c2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206370
-base-commit: f30da2c2622736aecdccac893666ea23cad90f2d
+ pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index b6601bb91bfe..fe105fa3b71a 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -168,8 +168,8 @@ rec {
+   mkTerraform = attrs: pluggable (generic attrs);
+ 
+   terraform_1 = mkTerraform {
+-    version = "1.3.5";
+-    sha256 = "sha256-+jmZcIF9+vvjoA/PXWCc3F4l3YnlpZgxs0eGxchiIBE=";
++    version = "1.3.6";
++    sha256 = "sha256-aETsvcHoHSwqWCAdn9JPJLcX1Wi1umUghSjkq37OYDU=";
+     vendorSha256 = "sha256-fviukVGBkbxFs2fJpEp/tFMymXex7NRQdcGIIA9W88k=";
+     patches = [ ./provider-path-0_15.patch ];
+     passthru = {
