@@ -1,63 +1,40 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] openssl: clean up configure script decision
-Date: Fri, 16 Dec 2022 15:04:04 +0000
-Message-ID: <206418.patch.1e382ae13ccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python37: 3.7.15 -> 3.7.16
+Date: Fri, 16 Dec 2022 15:04:05 +0000
+Message-ID: <206418.patch.8f1ef83c1976@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/1e382ae13ccd0a30fc65d9bc21afb20deda6fb36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/8f1ef83c19764449d7282ab86b94500d0f55206e
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also fixes the build for big-endian MIPS systems.
+https://www.python.org/downloads/release/python-3716/
+https://pythoninsider.blogspot.com/2022/12/python-3111-3109-3916-3816-3716-and.html
 
-(cherry picked from commit b7d5205f1af90562599d48244c109a12736cf389)
+Fixes: CVE-2022-37454, CVE-2022-45061, CVE-2015-20107
+(cherry picked from commit 10bab2150ce14073a97d65703227550205e193d8)
 ---
- .../development/libraries/openssl/default.nix | 22 ++++++++-----------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 35ce5345d6a6..e2bceb1f4eae 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -85,28 +85,24 @@ let
-         x86_64-linux = "./Configure linux-x86_64";
-         x86_64-solaris = "./Configure solaris64-x86_64-gcc";
-         riscv64-linux = "./Configure linux64-riscv64";
--        mipsel-linux = "./Configure linux-mips32";
--        mips64el-linux =
--          if stdenv.hostPlatform.isMips64n64
--          then "./Configure linux64-mips64"
--          else if stdenv.hostPlatform.isMips64n32
--          then "./Configure linux-mips64"
--          else throw "unsupported ABI for ${stdenv.hostPlatform.system}";
-       }.${stdenv.hostPlatform.system} or (
-         if stdenv.hostPlatform == stdenv.buildPlatform
-           then "./config"
--        else if stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isx86_64
--          then "./Configure BSD-x86_64"
--        else if stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isx86_32
--          then "./Configure BSD-x86" + lib.optionalString (stdenv.hostPlatform.parsed.kernel.execFormat.name == "elf") "-elf"
-         else if stdenv.hostPlatform.isBSD
--          then "./Configure BSD-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-+          then if stdenv.hostPlatform.isx86_64 then "./Configure BSD-x86_64"
-+          else if stdenv.hostPlatform.isx86_32
-+            then "./Configure BSD-x86" + lib.optionalString (stdenv.hostPlatform.parsed.kernel.execFormat.name == "elf") "-elf"
-+          else "./Configure BSD-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-         else if stdenv.hostPlatform.isMinGW
-           then "./Configure mingw${lib.optionalString
-                                      (stdenv.hostPlatform.parsed.cpu.bits != 32)
-                                      (toString stdenv.hostPlatform.parsed.cpu.bits)}"
-         else if stdenv.hostPlatform.isLinux
--          then "./Configure linux-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-+          then if stdenv.hostPlatform.isx86_64 then "./Configure linux-x86_64"
-+          else if stdenv.hostPlatform.isMips32 then "./Configure linux-mips32"
-+          else if stdenv.hostPlatform.isMips64n32 then "./Configure linux-mips64"
-+          else if stdenv.hostPlatform.isMips64n64 then "./Configure linux64-mips64"
-+          else "./Configure linux-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-         else if stdenv.hostPlatform.isiOS
-           then "./Configure ios${toString stdenv.hostPlatform.parsed.cpu.bits}-cross"
-         else
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 12f9c50535d0..a6de150de93f 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -157,10 +157,10 @@ in {
+     sourceVersion = {
+       major = "3";
+       minor = "7";
+-      patch = "15";
++      patch = "16";
+       suffix = "";
+     };
+-    sha256 = "sha256-WRFHWgesK1PXRuiKBxavbStHNJQZGRNuoNM/ucdblxQ=";
++    sha256 = "sha256-gzjwwiIthH6QTJVTaRVdwb7u7YBujV7wSwDvR4cji/0=";
+     inherit (darwin) configd;
+     inherit passthruFun;
+   };
