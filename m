@@ -1,27 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 6.0.1 -> 6.1.0
-Date: Fri, 16 Dec 2022 02:02:55 +0000
-Message-ID: <206225.rc1050304147@nixpkgs.nixlore.dev>
-In-Reply-To: <206225.rc1050282581@nixpkgs.nixlore.dev>
-References: <206225@nixpkgs.nixlore.dev> <206225.rc1050282581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-beta: 6.1.0-beta.1 -> 6.2.0-beta.1
+Date: Fri, 16 Dec 2022 02:03:46 +0000
+Message-ID: <206313.r1220185505@nixpkgs.nixlore.dev>
+In-Reply-To: <206313@nixpkgs.nixlore.dev>
+References: <206313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206225#discussion_r1050304147
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206313#pullrequestreview-1220185505
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-> @@ -1,8 +1,8 @@
-> [...]
->    signal-desktop = {
->      dir = "Signal";
-> -    version = "6.0.1";
-> -    hash = "sha256-7Cojhz3wBPd/13uVg2MgJXvR9QMPZcwBibk/sCrRMAE=";
-> +    version = "6.1.0";
-> +    hash = "sha256-70IQ/2yjHbez8SpZxqZKa/XWIEYA3cN7JAIM9kgjN30=";
->    };
->    signal-desktop-beta = {
+Approved.
 
-That's in #206313
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
