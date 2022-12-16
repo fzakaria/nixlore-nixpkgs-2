@@ -1,15 +1,27 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: fix dylib issue on darwin
-Date: Fri, 16 Dec 2022 17:43:14 +0000
-Message-ID: <206426.closed.1671212594@nixpkgs.nixlore.dev>
-In-Reply-To: <206426@nixpkgs.nixlore.dev>
-References: <206426@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/21]_rocm-related:_5.4.0_=E2=86=92_5.4.1_&_various?= =?utf-8?q?_fixes/changes?=
+Date: Fri, 16 Dec 2022 17:48:48 +0000
+Message-ID: <206421.rc1051009385@nixpkgs.nixlore.dev>
+In-Reply-To: <206421.rc1050993789@nixpkgs.nixlore.dev>
+References: <206421@nixpkgs.nixlore.dev> <206421.rc1050993789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206426
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421#discussion_r1051009385
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/rocclr/default.nix b/pkgs/development/libraries/rocclr/default.nix
+> @@ -16,28 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    # Enable support for gfx8 again
+> -    # See the upstream issue: https://github.com/RadeonOpenCompute/ROCm/issues/1659
+> -    # And the arch patch: https://github.com/rocm-arch/rocm-arch/pull/742
+> -    (fetchpatch {
+> -      url = "https://raw.githubusercontent.com/John-Gee/rocm-arch/d6812d308fee3caf2b6bb01b4d19fe03a6a0e3bd/rocm-opencl-runtime/enable-gfx800.patch";
+> -      hash = "sha256-59jFDIIsTTZcNns9RyMVWPRUggn/bSlAGrky4quu8B4=";
+> -    })
+> -  ];
+
+Not having gfx8 support by default means that users that want it need to rebuild most of the rocm packages, because they won’t be in the binary cache.
