@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] yarn2nix: Handle lockfile entries with multiple integrity hashes
-Date: Fri, 16 Dec 2022 23:38:55 +0000
-Message-ID: <197185.rc1051237558@nixpkgs.nixlore.dev>
+Date: Fri, 16 Dec 2022 23:41:00 +0000
+Message-ID: <197185.rc1051238626@nixpkgs.nixlore.dev>
 In-Reply-To: <197185.rc1006474495@nixpkgs.nixlore.dev>
 References: <197185@nixpkgs.nixlore.dev> <197185.rc1006474495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197185#discussion_r1051237558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197185#discussion_r1051238626
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if (integrity) {
 > +      const integrities = ssri.parse(integrity);
 
-It does not seem this is fixed, is it?
+Nevermind, was reading commit per commit
