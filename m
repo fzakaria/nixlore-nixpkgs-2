@@ -1,40 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_096/100]_xdg-desktop-portal-gtk:_1.14.0_=E2=86=92_1.14.1?=
-Date: Fri, 16 Dec 2022 15:04:39 +0000
-Message-ID: <206418.patch.fd5ddc529978@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_097/100]_vte:_0.70.1_=E2=86=92_0.70.2?=
+Date: Fri, 16 Dec 2022 15:04:40 +0000
+Message-ID: <206418.patch.ea20ec582a6c@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/fd5ddc529978be8e680fe7a850d3b89e4136768f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/ea20ec582a6c275315efbc80d5126dbe25bb0267
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/flatpak/xdg-desktop-portal-gtk/releases/tag/1.14.1
-(cherry picked from commit 1011d2a118ebcaa7a974e01820df655d3dedc7d7)
+https://gitlab.gnome.org/GNOME/vte/-/compare/0.70.1...0.70.2
+(cherry picked from commit 34100e456b022b66fee882963dfd54cbd1cbff86)
 ---
- pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix | 4 ++--
+ pkgs/development/libraries/vte/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
-index cdeb7dfcf680..3dcbf32c5035 100644
---- a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+index 07ec683bf05a..f87557ac4623 100644
+--- a/pkgs/development/libraries/vte/default.nix
++++ b/pkgs/development/libraries/vte/default.nix
+@@ -30,13 +30,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "xdg-desktop-portal-gtk";
--  version = "1.14.0";
-+  version = "1.14.1";
+   pname = "vte";
+-  version = "0.70.1";
++  version = "0.70.2";
  
-   src = fetchFromGitHub {
-     owner = "flatpak";
-     repo = pname;
-     rev = version;
--    sha256 = "I9xQgiE3lNb2vRodO5R1y40lqoOKzALskrVePidant4=";
-+    sha256 = "8eyWeoiJ3b/GlqGVfmkf2/uS7FnOpRNgbfxwWjclw8w=";
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-H0YBy/6lMCuWkCIIyPGF5bGLJZtTWLyTzzkr9ZhxxbY=";
++    sha256 = "sha256-TRW0OA3j9WTVfqvQBjicQHxwXfWwxwAw/cwklxozTYA=";
    };
  
-   nativeBuildInputs = [
+   patches = [
