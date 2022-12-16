@@ -1,27 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geos: add package tests
-Date: Fri, 16 Dec 2022 22:35:08 +0000
-Message-ID: <206059.rc1051212779@nixpkgs.nixlore.dev>
-In-Reply-To: <206059.rc1051060457@nixpkgs.nixlore.dev>
-References: <206059@nixpkgs.nixlore.dev> <206059.rc1051060457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: make version widening more robust
+Date: Fri, 16 Dec 2022 22:38:30 +0000
+Message-ID: <206460.r1221541051@nixpkgs.nixlore.dev>
+In-Reply-To: <206460@nixpkgs.nixlore.dev>
+References: <206460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206059#discussion_r1051212779
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206460#pullrequestreview-1221541051
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
-> @@ -1,10 +1,11 @@
-> [...]
->  , stdenv
-> +, callPackage
->  , fetchurl
->  , fetchpatch
->  , cmake }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: rec {
+Approved.
 
-OK, I see.
+Result of `nixpkgs-review pr 206460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- awscli2
+- liquidsoap
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
