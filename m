@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Timo Gebauer" <t-gebauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] imagemagick: 7.1.0-52 -> 7.1.0-53
-Date: Fri, 16 Dec 2022 15:03:26 +0000
-Message-ID: <206418.patch.512ea1acbd52@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] bumblebee: fix build with GCC 10
+Date: Fri, 16 Dec 2022 15:03:27 +0000
+Message-ID: <206418.patch.48a7d6df8cf1@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/512ea1acbd52858144da4854491a2297a9f76ac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/48a7d6df8cf1651387f4e13547e6e297be204bdb
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit faef21d3dbd3ffee3d06ac9e1ffbf63325e80a32)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Patch from bumblebee develop branch:
+https://github.com/Bumblebee-Project/Bumblebee/pull/1071
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 44397108f245..5de210fcad25 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -46,13 +46,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.1.0-52";
-+  version = "7.1.0-53";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    hash = "sha256-GV71O4cHUKJ7+6u4T+vdaFz5q2SpZVDCfEAbfz0s6f4=";
-+    hash = "sha256-U111mor498zAyoYKqCerb9cnxUUOlXKYPfaIzKxZiUM=";
+(cherry picked from commit eba17ee3be8d487dead9e3014d55811463b0db9a)
+---
+ pkgs/tools/X11/bumblebee/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/X11/bumblebee/default.nix b/pkgs/tools/X11/bumblebee/default.nix
+index 914972d91aa7..0415489bd765 100644
+--- a/pkgs/tools/X11/bumblebee/default.nix
++++ b/pkgs/tools/X11/bumblebee/default.nix
+@@ -52,6 +52,10 @@ let
+     url = "https://github.com/Bumblebee-Project/Bumblebee/commit/deceb14cdf2c90ff64ebd1010a674305464587da.patch";
+     sha256 = "00c05i5lxz7vdbv445ncxac490vbl5g9w3vy3gd71qw1f0si8vwh";
    };
++  gcc10Patch = fetchpatch {
++    url = "https://github.com/Bumblebee-Project/Bumblebee/commit/f94a118a88cd76e2dbea33d735bd53cf54b486a1.patch";
++    hash = "sha256-3b5tLoMrGYSdg9Hz5bh0c44VIrbSZrY56JpWEyU/Pik=";
++  };
  
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+ in stdenv.mkDerivation rec {
+   pname = "bumblebee";
+@@ -67,6 +71,7 @@ in stdenv.mkDerivation rec {
+ 
+     modprobePatch
+     libkmodPatch
++    gcc10Patch
+   ];
+ 
+   # By default we don't want to use a display device
+@@ -137,8 +142,5 @@ in stdenv.mkDerivation rec {
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ abbradar ];
+     platforms = platforms.linux;
+-    # linking fails with multiple error of type:
+-    # multiple definition of `bb_pm_method_string'; src/module.o:(.bss+0x0): first defined here
+-    broken = true; # Added 03-08-2022
+   };
+ }
