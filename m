@@ -1,17 +1,24 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: Fix kmod/modprobe path
-Date: Fri, 16 Dec 2022 13:21:54 +0000
-Message-ID: <206259.c1354759479@nixpkgs.nixlore.dev>
-In-Reply-To: <206259@nixpkgs.nixlore.dev>
-References: <206259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmm: ensure libcuda can be found at runtime, disable cuda tests in sandbox
+Date: Fri, 16 Dec 2022 13:22:04 +0000
+Message-ID: <206397.rc1050755680@nixpkgs.nixlore.dev>
+In-Reply-To: <206397.patch.ccb8cfbb0dc4@nixpkgs.nixlore.dev>
+References: <206397@nixpkgs.nixlore.dev> <206397.patch.ccb8cfbb0dc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206259#issuecomment-1354759479
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206397#discussion_r1050755680
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I opened a PR to upgrade ceph to version 17.2.5. #206396
+> diff --git a/pkgs/development/libraries/science/chemistry/openmm/default.nix b/pkgs/development/libraries/science/chemistry/openmm/default.nix
+> @@ -6,10 +6,16 @@
+>  , fftwSinglePrec
+>  , doxygen
+>  , swig
+> -, python3Packages, enablePython ? false
+> -, opencl-headers, ocl-icd, enableOpencl ? false
+> -, clang, enableClang ? true
 
-I tried to build your version but you made a typo in the version value (17.5.2 instead of 17.2.5) so nix can't even load the source code. I suggest to leave in your PR only the changes concerning kmod
+`clang` should be provided via stdenv? Would it work if we put remove the switch and decide further down with `stdenv.cc.isClang` if we are using clang?
