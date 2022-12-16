@@ -1,17 +1,17 @@
-From: "meierw" <meierw@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-language-nodejs: init at 3.49.0
-Date: Fri, 16 Dec 2022 17:41:07 +0000
-Message-ID: <206433.c1355290233@nixpkgs.nixlore.dev>
-In-Reply-To: <206433@nixpkgs.nixlore.dev>
-References: <206433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 6.9.0 -> 6.10.0
+Date: Fri, 16 Dec 2022 17:42:23 +0000
+Message-ID: <206375.r1221227542@nixpkgs.nixlore.dev>
+In-Reply-To: <206375@nixpkgs.nixlore.dev>
+References: <206375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206433#issuecomment-1355290233
-X-GitHub-Login: meierw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206375#pullrequestreview-1221227542
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Trundle and @veehaitch
+Approved.
 
-Could use some help, to check what needs to be done further. To make this PR worthy of a merge.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
