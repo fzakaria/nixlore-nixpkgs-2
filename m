@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.awkward: 1.10.2 -> 2.0.0
-Date: Fri, 16 Dec 2022 01:21:30 +0000
-Message-ID: <205965.merged.1671153690@nixpkgs.nixlore.dev>
-In-Reply-To: <205965@nixpkgs.nixlore.dev>
-References: <205965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/atuin: init module
+Date: Fri, 16 Dec 2022 02:52:52 +0000
+Message-ID: <205712.rc1050323625@nixpkgs.nixlore.dev>
+In-Reply-To: <205712.rc1047442601@nixpkgs.nixlore.dev>
+References: <205712@nixpkgs.nixlore.dev> <205712.rc1047442601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205712#discussion_r1050323625
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba5a98f1aa146f009b4e850555a6dbd593a33727.
+> diff --git a/nixos/modules/services/misc/atuin.nix b/nixos/modules/services/misc/atuin.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +        ATUIN_CONFIG_DIR = "/run/atuin"; # required to start, but not used as configuration is via environment variables
+> +      };
+> +    };
+> +
+> +    networking.firewall = mkIf cfg.openFirewall {
+> +      allowedTCPPorts = [ cfg.port ];
+> +    };
+> +
+
+Believe it does based on using `serviceConfig.DynamicUser = true`; output from `ps aux`:
+https://user-images.githubusercontent.com/4951663/208011204-ed17c928-666c-4c3f-8225-8001114311fb.png
