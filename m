@@ -1,31 +1,34 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dumb-init: fix musl
-Date: Fri, 16 Dec 2022 17:38:43 +0000
-Message-ID: <206434.patch.9d302270e6d7@nixpkgs.nixlore.dev>
-In-Reply-To: <206434@nixpkgs.nixlore.dev>
-References: <206434@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/21]_rocm-related:_5.4.0_=E2=86=92_5.4.1_&_various?= =?utf-8?q?_fixes/changes?=
+Date: Fri, 16 Dec 2022 17:41:03 +0000
+Message-ID: <206421.rc1051003235@nixpkgs.nixlore.dev>
+In-Reply-To: <206421.rc1050993789@nixpkgs.nixlore.dev>
+References: <206421@nixpkgs.nixlore.dev> <206421.rc1050993789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206434/commits/9d302270e6d78a69f8953aa25b808cc31d4150c1
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421#discussion_r1051003235
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/dumb-init/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/rocclr/default.nix b/pkgs/development/libraries/rocclr/default.nix
+> @@ -16,28 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    # Enable support for gfx8 again
+> -    # See the upstream issue: https://github.com/RadeonOpenCompute/ROCm/issues/1659
+> -    # And the arch patch: https://github.com/rocm-arch/rocm-arch/pull/742
+> -    (fetchpatch {
+> -      url = "https://raw.githubusercontent.com/John-Gee/rocm-arch/d6812d308fee3caf2b6bb01b4d19fe03a6a0e3bd/rocm-opencl-runtime/enable-gfx800.patch";
+> -      hash = "sha256-59jFDIIsTTZcNns9RyMVWPRUggn/bSlAGrky4quu8B4=";
+> -    })
+> -  ];
 
-diff --git a/pkgs/applications/virtualization/dumb-init/default.nix b/pkgs/applications/virtualization/dumb-init/default.nix
-index bb265dc5488a..fa408cb910bc 100644
---- a/pkgs/applications/virtualization/dumb-init/default.nix
-+++ b/pkgs/applications/virtualization/dumb-init/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-aRh0xfmp+ToXIYjYaducTpZUHndZ5HlFZpFhzJ3yKgs=";
-   };
- 
--  buildInputs = [ glibc.static ];
-+  buildInputs = lib.optionals (!stdenv.hostPlatform.isMusl) [ glibc.static ];
- 
-   installPhase = ''
-     runHook preInstall
+I think I just forgot to re-add it when rewritng.
+This is something we should consider though, since it's been officially unsupported: https://github.com/RadeonOpenCompute/ROCm/issues/1353
+Options:
+- Remove entirely and if the user wants it they can override the derivation's attrs
+- Keep but disabled by default with a guard (enableGFX8?)
+- Keep
+
+I don't really think we should be adding this patch by default at least.
