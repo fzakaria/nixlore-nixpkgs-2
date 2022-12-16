@@ -1,17 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: 6.1.0-beta.1 -> 6.2.0-beta.1
-Date: Fri, 16 Dec 2022 02:03:46 +0000
-Message-ID: <206313.r1220185505@nixpkgs.nixlore.dev>
-In-Reply-To: <206313@nixpkgs.nixlore.dev>
-References: <206313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] julia_18: use more bundle libraries to avoid failing version checks
+Date: Fri, 16 Dec 2022 02:05:15 +0000
+Message-ID: <206327.c1354076477@nixpkgs.nixlore.dev>
+In-Reply-To: <206327@nixpkgs.nixlore.dev>
+References: <206327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206313#pullrequestreview-1220185505
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206327#issuecomment-1354076477
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+Noticed an additional issue when testing these changes: the current julia binary built on hydra complains about `Unable to find compatible target in system image` when running on my system, I would try setting JULIA_CPU_TARGET to build a more generic sysimage.
