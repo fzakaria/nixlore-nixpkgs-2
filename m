@@ -1,44 +1,19 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cemu: Add updateScript
-Date: Fri, 16 Dec 2022 08:31:27 +0000
-Message-ID: <206359.patch.3d260d18b61b@nixpkgs.nixlore.dev>
-In-Reply-To: <206359@nixpkgs.nixlore.dev>
-References: <206359@nixpkgs.nixlore.dev>
+Subject: Re: Creating a venv environment within a python application with a shell.nix "freezes" the nix environment
+Date: Fri, 16 Dec 2022 08:31:34 +0000
+Message-ID: <206360.c1354385639@nixpkgs.nixlore.dev>
+In-Reply-To: <206360@nixpkgs.nixlore.dev>
+References: <206360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206359/commits/3d260d18b61bab7b7c38a51d8bb2d01ffd386403
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206360#issuecomment-1354385639
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise r-ryantm attempts to check updates for the CEmu
-calculator emulator instead.
----
- pkgs/applications/emulators/cemu/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+I suspect that the problem is that since you've `pip install`-ed your package, you already have some prebuilt (well pre-packaged) outputs under `./.`, and `buildPythonApplication` seems to pick these rather than the sources.
 
-diff --git a/pkgs/applications/emulators/cemu/default.nix b/pkgs/applications/emulators/cemu/default.nix
-index 5df0aa7762ec..e5c305ef39bf 100644
---- a/pkgs/applications/emulators/cemu/default.nix
-+++ b/pkgs/applications/emulators/cemu/default.nix
-@@ -25,6 +25,8 @@
- , zarchive
- 
- , vulkan-loader
-+
-+, nix-update-script
- }:
- 
- stdenv.mkDerivation rec {
-@@ -113,6 +115,10 @@ stdenv.mkDerivation rec {
-     )
-   '';
- 
-+  passthru.updateScript = nix-update-script {
-+    attrPath = pname;
-+  };
-+
-   meta = with lib; {
-     description = "Cemu is a Wii U emulator";
-     homepage = "https://cemu.info";
+As a check for that, if you run `pip install .` again after changing the sources, then a subsequent `nix-shell` command will execute the right `example`.
+
+I don't know whether that's a proper issue or just a pitfall to be aware of, but at any rate I'll move that to the `nixpkgs` repo since that's where the python infrastructure is defined, so you'll get more help there.
