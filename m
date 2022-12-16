@@ -2,14 +2,14 @@ From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] julia: disable mpfr version tests
 Date: Fri, 16 Dec 2022 07:16:57 +0000
-Message-ID: <206301.c1354317641@nixpkgs.nixlore.dev>
+Message-ID: <206301.closed.1671175017@nixpkgs.nixlore.dev>
 In-Reply-To: <206301@nixpkgs.nixlore.dev>
 References: <206301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206301#issuecomment-1354317641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206301
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Abandoning in favour of https://github.com/NixOS/nixpkgs/pull/206327
+Closed without merging.
