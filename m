@@ -1,73 +1,24 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ruff: 0.0.184 -> 0.0.185
-Date: Fri, 16 Dec 2022 20:18:59 +0000
-Message-ID: <206448.patch.762806dfef03@nixpkgs.nixlore.dev>
-In-Reply-To: <206448@nixpkgs.nixlore.dev>
-References: <206448@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/21]_rocm-related:_5.4.0_=E2=86=92_5.4.1_&_various?= =?utf-8?q?_fixes/changes?=
+Date: Fri, 16 Dec 2022 20:19:43 +0000
+Message-ID: <206421.rc1051126171@nixpkgs.nixlore.dev>
+In-Reply-To: <206421.rc1051091173@nixpkgs.nixlore.dev>
+References: <206421@nixpkgs.nixlore.dev> <206421.rc1051091173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206448/commits/762806dfef03db6d6921a0806e894205687399e6
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421#discussion_r1051126171
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/charliermarsh/ruff/compare/v0.0.184...v0.0.185
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1320,6 +1320,7 @@ mapAliases ({
+>    rng_tools = throw "'rng_tools' has been renamed to/replaced by 'rng-tools'"; # Converted to throw 2022-02-22
+>    robomongo = throw "'robomongo' has been renamed to/replaced by 'robo3t'"; # Converted to throw 2022-02-22
+>    rockbox_utility = rockbox-utility; # Added 2022-03-17
+> +  rocm-llvm-llvm = llvmPackages_rocm.llvm; # For update script
 
-Changelog: https://github.com/charliermarsh/ruff/releases/tag/v0.0.185
----
- pkgs/development/tools/ruff/default.nix | 12 +++++-------
- pkgs/top-level/all-packages.nix         |  4 +---
- 2 files changed, 6 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index 0bc07c6a56d2..4616c889a3ee 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -2,26 +2,24 @@
- , rustPlatform
- , fetchFromGitHub
- , stdenv
--, CoreServices
--, Security
-+, darwin
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.184";
-+  version = "0.0.185";
- 
-   src = fetchFromGitHub {
-     owner = "charliermarsh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-hXft1YQIqfo8jioCrlo35LRjN7Th0DprzHmKWRt403k=";
-+    sha256 = "sha256-L2NaBvSFy+x8mLxy7r0EQUKT4FE5JHaDkVjGiJ7HzTw=";
-   };
- 
--  cargoSha256 = "sha256-nwhOoP6MT3JMQJJKpYLApxa9Z4/s7nQEoQNHLfHcDUs=";
-+  cargoSha256 = "sha256-/L9xgSG9ydGbjth6tBkqnuIAu7UqP+0IAX8izW1ZAkg=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
--    CoreServices
--    Security
-+    darwin.apple_sdk.frameworks.CoreServices
-   ];
- 
-   meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d51c3eb0723e..e1b625034a30 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37150,9 +37150,7 @@ with pkgs;
- 
-   rucksack = callPackage ../development/tools/rucksack { };
- 
--  ruff = callPackage ../development/tools/ruff {
--    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
--  };
-+  ruff = callPackage ../development/tools/ruff { };
- 
-   sam-ba = callPackage ../tools/misc/sam-ba { };
- 
+I see the confusion now.
+It's for THIS update script, the generic one is fine.
+``nix-shell maintainers/scripts/update.nix --argstr commit true --argstr keep-going true --arg predicate '(path: pkg: builtins.elem (pkg.pname or null) [ "clang-ocl" "composable_kernel" "hipcub" "hipsparse" "miopen" "miopengemm" "rccl" "rocblas" "rocclr" "rocfft" "rocm-cmake" "rocm-comgr" "rocm-device-libs" "rocm-opencl-runtime" "rocm-runtime" "rocm-smi" "rocm-thunk" "rocminfo" "rocmlir" "rocprim" "rocrand" "rocsparse" "rocthrust" "rocwmma" "tensile" "hip-amd" "hip-common" "hipcc-amd" "rocprofiler" "roctracer" "rocsolver" "rocalution" "rocm-llvm-llvm" ])'``
