@@ -1,50 +1,24 @@
-From: "charlycoste" <charlycoste@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: add missing compilation flags
-Date: Fri, 16 Dec 2022 11:05:51 +0000
-Message-ID: <206149.rc1050620099@nixpkgs.nixlore.dev>
-In-Reply-To: <206149.rc1050527095@nixpkgs.nixlore.dev>
-References: <206149@nixpkgs.nixlore.dev> <206149.rc1050527095@nixpkgs.nixlore.dev>
+Subject: How to overwrite /lib/firmware/ath11k/WCN6855/hw2.0/board-2.bin with a custom file / update ath11k
+Date: Fri, 16 Dec 2022 11:07:14 +0000
+Message-ID: <206381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206149#discussion_r1050620099
-X-GitHub-Login: charlycoste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206381
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-> @@ -12,12 +12,20 @@ buildGoModule rec {
->      sha256 = "sha256-GAsyI8I+tHFMV/LqwPx2ph+w3zaqKSn9vieVQcuO+y0=";
->    };
->  
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X main.version=${version}"
+hey so the linux-firmware derivation already has that file existing but this specific firmware file doesn't work with the wifi card of the razer balde 14 2022, however there is a patched version here that does work : https://github.com/kvalo/ath11k-firmware
 
-I don’t really know if it should be considered as two different flags. If we wanted to add something like `main.channel` it would result in :  
+so i know we can use hardware.firmware to add files that don't already exist.
+but is there a way to overwrite or patch existing files in /lib/firmware ?
+thanks ! :)
 
-```
-ldflags = [
-  "-s"
-  "-w"
-  "-X"
-  "main.version=${version}"
-  "-X"
-  "main.channel=${channel}"
-]
-```
+i've been able to build a custom iso, but i hadn't got the time to time to test if it actually work yet as i haven't been at home for a few days.
 
-instead of :  
+i did run it with qemu and i can see that both version of the files exist in the nix store so idk which one linux will actually load.
 
-
-```
-ldflags = [
-  "-s"
-  "-w"
-  "-X main.version=${version}"
-  "-X main.channel=${channel}"
-]
-```
-
-I really don’t know what is the best for NixOS
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/206381
