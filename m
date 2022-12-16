@@ -1,12 +1,12 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] linux/hardened/patches/5.10: 5.10.157-hardened1 -> 5.10.159-hardened1
-Date: Fri, 16 Dec 2022 17:02:34 +0000
-Message-ID: <206429.patch.2d3cabe51f01@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] linux/hardened/patches/5.15: 5.15.81-hardened1 -> 5.15.83-hardened1
+Date: Fri, 16 Dec 2022 17:02:35 +0000
+Message-ID: <206429.patch.9ceaa23872b6@nixpkgs.nixlore.dev>
 In-Reply-To: <206429@nixpkgs.nixlore.dev>
 References: <206429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206429/commits/2d3cabe51f0188e4ddc5ddb62b2bbec12ae53817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206429/commits/9ceaa23872b6e52087d0d98c306e1939d3a86ee6
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 76e6aa4e0cc9..40810e317d84 100644
+index 40810e317d84..0ac2ff9455a9 100644
 --- a/pkgs/os-specific/linux/kernel/hardened/patches.json
 +++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -22,12 +22,12 @@
-     "5.10": {
+@@ -32,12 +32,12 @@
+     "5.15": {
          "patch": {
              "extra": "-hardened1",
--            "name": "linux-hardened-5.10.157-hardened1.patch",
--            "sha256": "1igmixscnjynnczwcrwp2kcw2llrbw3zlg4qzvyfmqvf3ylbbq5z",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.157-hardened1/linux-hardened-5.10.157-hardened1.patch"
-+            "name": "linux-hardened-5.10.159-hardened1.patch",
-+            "sha256": "0kjiijq9qd5zyy2gvsn8xv99jv5crfyqi69lchmsqk1gs4qhs7m9",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.159-hardened1/linux-hardened-5.10.159-hardened1.patch"
+-            "name": "linux-hardened-5.15.81-hardened1.patch",
+-            "sha256": "0dignkwdpfi0jm3d1iz63rc4a0ki1vwyw100nganxbrg13kjm9jv",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.15.81-hardened1/linux-hardened-5.15.81-hardened1.patch"
++            "name": "linux-hardened-5.15.83-hardened1.patch",
++            "sha256": "0cyd14xlmiy7bj5psjws2p1xdc7vzhv1hy77xca4mlwssb41zvdb",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.15.83-hardened1/linux-hardened-5.15.83-hardened1.patch"
          },
--        "sha256": "0zrjdmaj3sx0w7397glaiq6w9wwdj7lpff77a09kzmbyfz0dfk7w",
--        "version": "5.10.157"
-+        "sha256": "19yfi5vknxnw0cb8274q3pb5zjs6ny04n16m8xjdfdmznrbvza8v",
-+        "version": "5.10.159"
+-        "sha256": "1awny3lgfkh5n2gdksajbyzips8kawz6rkr0p5inwkbmppg5r24g",
+-        "version": "5.15.81"
++        "sha256": "1wvzfhzqq9dps508wmp2gblfz93ipppnjzqm0n8pi1acq11hhna0",
++        "version": "5.15.83"
      },
-     "5.15": {
+     "5.4": {
          "patch": {
