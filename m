@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhash: 1.4.2 -> 1.4.3
-Date: Fri, 16 Dec 2022 23:18:31 +0000
-Message-ID: <198551.merged.1671232711@nixpkgs.nixlore.dev>
-In-Reply-To: <198551@nixpkgs.nixlore.dev>
-References: <198551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: Add option for inhibiting sleep
+Date: Fri, 16 Dec 2022 23:45:11 +0000
+Message-ID: <198239.merged.1671234311@nixpkgs.nixlore.dev>
+In-Reply-To: <198239@nixpkgs.nixlore.dev>
+References: <198239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198551
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198239
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e5bcbab4e2a572f82d16971d577c42f1aae6b7d5.
+Merged into master as 4428f9f5e9b7e6fca40887385a6966119be3cc70.
