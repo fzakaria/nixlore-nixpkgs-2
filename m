@@ -1,29 +1,29 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/21] rocsolver: init at 5.4.0
-Date: Fri, 16 Dec 2022 15:45:22 +0000
-Message-ID: <206421.patch.ecaaa49b651b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] rocalution: init at 5.4.0
+Date: Fri, 16 Dec 2022 15:45:23 +0000
+Message-ID: <206421.patch.f69c8df2f3b6@nixpkgs.nixlore.dev>
 In-Reply-To: <206421@nixpkgs.nixlore.dev>
 References: <206421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421/commits/ecaaa49b651b8385ba86e9ede313a8e337289d93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421/commits/f69c8df2f3b6f64e4432e5feeb0be12afc158f6a
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/rocsolver/default.nix           | 92 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +
- 2 files changed, 96 insertions(+)
- create mode 100644 pkgs/development/libraries/rocsolver/default.nix
+ .../libraries/rocalution/default.nix          | 114 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   5 +
+ 2 files changed, 119 insertions(+)
+ create mode 100644 pkgs/development/libraries/rocalution/default.nix
 
-diff --git a/pkgs/development/libraries/rocsolver/default.nix b/pkgs/development/libraries/rocsolver/default.nix
+diff --git a/pkgs/development/libraries/rocalution/default.nix b/pkgs/development/libraries/rocalution/default.nix
 new file mode 100644
-index 000000000000..dfb09f49cddc
+index 000000000000..00d117f00fa9
 --- /dev/null
-+++ b/pkgs/development/libraries/rocsolver/default.nix
-@@ -0,0 +1,92 @@
++++ b/pkgs/development/libraries/rocalution/default.nix
+@@ -0,0 +1,114 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
@@ -31,18 +31,22 @@ index 000000000000..dfb09f49cddc
 +, cmake
 +, rocm-cmake
 +, rocblas
++, rocsparse
++, rocprim
++, rocrand
 +, hip
-+, fmt
++, git
++, openmp
++, openmpi
 +, gtest
-+, gfortran
-+, lapack-reference
 +, buildTests ? false
 +, buildBenchmarks ? false
-+, gpuTargets ? [ ] # gpuTargets = [ "gfx803" "gfx900" "gfx906:xnack-" ]
++, buildSamples ? false
++, gpuTargets ? [ ] # gpuTargets = [ "gfx803" "gfx900:xnack-" "gfx906:xnack-" ... ]
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocsolver";
++  pname = "rocalution";
 +  version = "5.4.0";
 +
 +  outputs = [
@@ -51,41 +55,50 @@ index 000000000000..dfb09f49cddc
 +    "test"
 +  ] ++ lib.optionals buildBenchmarks [
 +    "benchmark"
++  ] ++ lib.optionals buildSamples [
++    "sample"
 +  ];
 +
 +  src = fetchFromGitHub {
 +    owner = "ROCmSoftwarePlatform";
-+    repo = "rocSOLVER";
++    repo = "rocALUTION";
 +    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-UHUcA9CVPuYFpE2DTvRrRMMj51yNPo5wMTKnByL2RTg=";
++    hash = "sha256-jovhodhNa7tr1bSqpZCKI/9xF7Ie96JB+giqAEfis2k=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +    rocm-cmake
 +    hip
-+  ] ++ lib.optionals (buildTests || buildBenchmarks) [
-+    gfortran
++    git
 +  ];
 +
 +  buildInputs = [
 +    rocblas
-+    fmt
++    rocsparse
++    rocprim
++    rocrand
++    openmp
++    openmpi
 +  ] ++ lib.optionals buildTests [
 +    gtest
-+  ] ++ lib.optionals (buildTests || buildBenchmarks) [
-+    lapack-reference
 +  ];
 +
 +  cmakeFlags = [
 +    "-DCMAKE_CXX_COMPILER=hipcc"
++    "-DROCM_PATH=${hip}"
++    "-DHIP_ROOT_DIR=${hip}"
++    "-DSUPPORT_HIP=ON"
++    "-DSUPPORT_OMP=ON"
++    "-DSUPPORT_MPI=ON"
++    "-DBUILD_CLIENTS_SAMPLES=${if buildSamples then "ON" else "OFF"}"
 +    # Manually define CMAKE_INSTALL_<DIR>
 +    # See: https://github.com/NixOS/nixpkgs/pull/197838
 +    "-DCMAKE_INSTALL_BINDIR=bin"
 +    "-DCMAKE_INSTALL_LIBDIR=lib"
 +    "-DCMAKE_INSTALL_INCLUDEDIR=include"
 +  ] ++ lib.optionals (gpuTargets != [ ]) [
-+    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
++    "-DAMDGPU_TARGETS=${lib.strings.concatStringsSep ";" gpuTargets}"
 +  ] ++ lib.optionals buildTests [
 +    "-DBUILD_CLIENTS_TESTS=ON"
 +  ] ++ lib.optionals buildBenchmarks [
@@ -94,10 +107,19 @@ index 000000000000..dfb09f49cddc
 +
 +  postInstall = lib.optionalString buildTests ''
 +    mkdir -p $test/bin
-+    mv $out/bin/rocsolver-test $test/bin
++    mv $out/bin/rocalution-test $test/bin
 +  '' + lib.optionalString buildBenchmarks ''
 +    mkdir -p $benchmark/bin
-+    mv $out/bin/rocsolver-bench $benchmark/bin
++    mv $out/bin/rocalution-bench $benchmark/bin
++  '' + lib.optionalString buildSamples ''
++    mkdir -p $sample/bin
++    mv clients/staging/* $sample/bin
++    rm $sample/bin/rocalution-test || true
++    rm $sample/bin/rocalution-bench || true
++
++    patchelf --set-rpath \
++      $out/lib:${lib.makeLibraryPath (finalAttrs.buildInputs ++ [ hip ])} \
++      $sample/bin/*
 +  '' + lib.optionalString (buildTests || buildBenchmarks) ''
 +    rmdir $out/bin
 +  '';
@@ -109,25 +131,26 @@ index 000000000000..dfb09f49cddc
 +  };
 +
 +  meta = with lib; {
-+    description = "ROCm LAPACK implementation";
-+    homepage = "https://github.com/ROCmSoftwarePlatform/rocSOLVER";
-+    license = with licenses; [ bsd2 ];
++    description = "Iterative sparse solvers for ROCm";
++    homepage = "https://github.com/ROCmSoftwarePlatform/rocALUTION";
++    license = with licenses; [ mit ];
 +    maintainers = teams.rocm.members;
 +    broken = finalAttrs.version != hip.version;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f08c9638029f..ae593144acc9 100644
+index ae593144acc9..6765d94fb98a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15203,6 +15203,10 @@ with pkgs;
+@@ -15195,6 +15195,11 @@ with pkgs;
      stdenv = rocmClangStdenv;
    };
  
-+  rocsolver = callPackage ../development/libraries/rocsolver {
++  rocalution = callPackage ../development/libraries/rocalution {
++    inherit (llvmPackages_rocm) openmp;
 +    stdenv = rocmClangStdenv;
 +  };
 +
-   rocm-opencl-runtime = callPackage ../development/libraries/rocm-opencl-runtime {
+   rocm-device-libs = callPackage ../development/libraries/rocm-device-libs {
      stdenv = rocmClangStdenv;
    };
