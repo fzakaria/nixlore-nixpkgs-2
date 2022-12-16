@@ -1,19 +1,17 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yarn2nix: Handle lockfile entries with multiple integrity hashes
-Date: Fri, 16 Dec 2022 23:43:14 +0000
-Message-ID: <197185.r1221579990@nixpkgs.nixlore.dev>
-In-Reply-To: <197185@nixpkgs.nixlore.dev>
-References: <197185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mip: init at 1.14.1
+Date: Fri, 16 Dec 2022 23:54:30 +0000
+Message-ID: <197222.c1355844580@nixpkgs.nixlore.dev>
+In-Reply-To: <197222@nixpkgs.nixlore.dev>
+References: <197222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197185#pullrequestreview-1221579990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197222#issuecomment-1355844580
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Can you rebase most of the commits into `python3Packages.mip: init at 1.14.1` (except if the commit must be split on its own)?
 
-I'm not an expert with yarn2nix, so I will be running a full-blown nixpkgs-review on the top of the review. Seems good modulo some minor questions.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Do the testing stuff have been sorted out and can I run ofborg on it?
