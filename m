@@ -1,15 +1,42 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] Merge pull request #205064 from NixOS/backport-204989-to-release-22.11
-Date: Fri, 16 Dec 2022 15:04:21 +0000
-Message-ID: <206418.patch.c50e5b63e9d6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_079/100]_amtk:_5.6.0_=E2=86=92_5.6.1?=
+Date: Fri, 16 Dec 2022 15:04:22 +0000
+Message-ID: <206418.patch.ca0a0739776c@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/c50e5b63e9d65ff0e70cc06b7042a72c6a6583bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/ca0a0739776c3edcd02868f595a0bafd27232039
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c50e5b63e9d65ff0e70cc06b7042a72c6a6583bc is a merge and has no patch of its own.]
+https://gitlab.gnome.org/World/amtk/-/compare/5.6.0...5.6.1
+
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+(cherry picked from commit ceb969f75be211e00cbe2433076a42bf2e133d70)
+---
+ pkgs/development/libraries/amtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/amtk/default.nix b/pkgs/development/libraries/amtk/default.nix
+index 4a47ec61645e..54ed8ab695d6 100644
+--- a/pkgs/development/libraries/amtk/default.nix
++++ b/pkgs/development/libraries/amtk/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "amtk";
+-  version = "5.6.0";
++  version = "5.6.1";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "89uHl0Qqm4UGKs0LPheskSWgtIfhQhbQmwOwiEGCDrk=";
++    sha256 = "1QEVuFyHKqwpaTS17nJqP6FWxvWtltJ+Dt0Kpa0XMig=";
+   };
+ 
+   nativeBuildInputs = [
