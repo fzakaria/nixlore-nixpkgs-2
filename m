@@ -1,45 +1,40 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] [Backport release-22.11] amiri: 0.900 -> 1.000 (#204744)
-Date: Fri, 16 Dec 2022 15:03:14 +0000
-Message-ID: <206418.patch.d472122993f6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_012/100]_zfsUnstable:_2.1.7-2022-10-27_=E2=86=92_2.1.7-2?= =?utf-8?q?022-11-08?=
+Date: Fri, 16 Dec 2022 15:03:15 +0000
+Message-ID: <206418.patch.7c8330d1e048@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/d472122993f661ef18110ba97fb6e55588b50bc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/7c8330d1e048da4ff110b84575aef31b15293df3
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* amiri: 0.900 -> 1.000
+Several commits have been added, including the META for official 6.0.0
+support
 
-(cherry picked from commit 7c8f8c5563fada3d55bf7af054b88bf762b5a939)
+(cherry picked from commit 4236d385f985aa859695f700487b63ecfac5b80e)
 ---
- pkgs/data/fonts/amiri/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/zfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/fonts/amiri/default.nix b/pkgs/data/fonts/amiri/default.nix
-index 2c9acc391711..87185e8469fd 100644
---- a/pkgs/data/fonts/amiri/default.nix
-+++ b/pkgs/data/fonts/amiri/default.nix
-@@ -1,17 +1,16 @@
- { lib, fetchzip }:
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 5309c6abe241..a7a6a9b7954e 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -235,10 +235,10 @@ in {
+     # IMPORTANT: Always use a tagged release candidate or commits from the
+     # zfs-<version>-staging branch, because this is tested by the OpenZFS
+     # maintainers.
+-    version = "2.1.7-staging-2022-10-27";
+-    rev = "04f1983aab16d378be376768275856bc38be48bd";
++    version = "2.1.7-staging-2022-11-08";
++    rev = "0f4ee295ba94803e5833f57481cfdbee5d1160d4";
  
- let
--  version = "0.900";
-+  version = "1.000";
+-    sha256 = "sha256-6s9Qcw6Qqq7+JU9UPa8DDu2yzhD1OV3piLlYsgEoIhg=";
++    sha256 = "sha256-AixYjnr8MgST/VxEPY4NdcAvpoKiJ3zrvOai5bJjC/U=";
  
- in fetchzip rec {
-   name = "Amiri-${version}";
- 
-   url = "https://github.com/alif-type/amiri/releases/download/${version}/${name}.zip";
- 
--  sha256 = "sha256-FjuzWW9xVWDOxHBwYL4pmopQVc9KYHGHhye5tPdw68s=";
-+  sha256 = "sha256-hG6m/zsGoGF5/xhHz9EHVL9Sg9dlQqfXpQ/lqNyI1vU=";
- 
-   postFetch = ''
--    rm -rf $out/otf
-     mkdir -p $out/share/fonts/truetype
-     mv $out/*.ttf $out/share/fonts/truetype/
-     mkdir -p $out/share/doc/${name}
+     isUnstable = true;
+   };
