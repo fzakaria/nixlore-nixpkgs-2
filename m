@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: 1.0.5 -> 1.2.2
-Date: Fri, 16 Dec 2022 10:07:19 +0000
-Message-ID: <206244.merged.1671185239@nixpkgs.nixlore.dev>
-In-Reply-To: <206244@nixpkgs.nixlore.dev>
-References: <206244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] pkgsMusl.bluez: fix build
+Date: Fri, 16 Dec 2022 10:10:09 +0000
+Message-ID: <206237.merged.1671185409@nixpkgs.nixlore.dev>
+In-Reply-To: <206237@nixpkgs.nixlore.dev>
+References: <206237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206244
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206237
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1f3bbdf616d13de54aef4572bcd1f1843db36aa.
+Merged into staging-next as 629bca02bfb85a312f4c48ec6c0a3e3b781a0a74.
