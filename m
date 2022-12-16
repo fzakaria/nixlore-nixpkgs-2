@@ -1,104 +1,77 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] miopen: fixup, enable kdbs by default, symlink for hydra
-Date: Fri, 16 Dec 2022 15:45:28 +0000
-Message-ID: <206421.patch.e86c679d092b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] rocm-related: add release notes
+Date: Fri, 16 Dec 2022 15:45:29 +0000
+Message-ID: <206421.patch.8de23957e97b@nixpkgs.nixlore.dev>
 In-Reply-To: <206421@nixpkgs.nixlore.dev>
 References: <206421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421/commits/e86c679d092b06e5edfd324eecc66b37f61b6d98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421/commits/8de23957e97b7bb04978829e62f53a4b848a500b
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/miopen/default.nix | 43 +++++++++----------
- 1 file changed, 20 insertions(+), 23 deletions(-)
+ .../from_md/release-notes/rl-2305.section.xml  | 18 ++++++++++++++++++
+ .../manual/release-notes/rl-2305.section.md    |  4 ++++
+ 2 files changed, 22 insertions(+)
 
-diff --git a/pkgs/development/libraries/miopen/default.nix b/pkgs/development/libraries/miopen/default.nix
-index deed581b2fac..0e9b9c2dc02b 100644
---- a/pkgs/development/libraries/miopen/default.nix
-+++ b/pkgs/development/libraries/miopen/default.nix
-@@ -23,17 +23,11 @@
- , doxygen
- , sphinx
- , zlib
-+, gtest
- , python3Packages
- , buildDocs ? true
- , buildTests ? false
--# LFS isn't working, so we will manually fetch these
--# This isn't strictly required, but is recommended to enable
--# https://github.com/ROCmSoftwarePlatform/MIOpen/issues/1373
--#
--# MIOpen will produce a very large output due to KDBs fetched
--# Also possibly in the future because of KDB generation
--# This is disabled by default so we can cache on hydra
--, fetchKDBs ? false
-+, fetchKDBs ? true
- , useOpenCL ? false
- }:
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+index a3b711d1388e..eaeeed9c676c 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+@@ -138,6 +138,17 @@
+           or configure your firewall.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>llvmPackages_rocm.llvm</literal> will not contain
++          <literal>clang</literal> or <literal>compiler-rt</literal>.
++          <literal>llvmPackages_rocm.clang</literal> will not contain
++          <literal>llvm</literal>.
++          <literal>llvmPackages_rocm.clangNoCompilerRt</literal> has
++          been removed in favor of using
++          <literal>llvmPackages_rocm.clang-unwrapped</literal>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The EC2 image module previously detected and automatically
+@@ -276,6 +287,13 @@
+           option.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>hip</literal> has been separated into
++          <literal>hip</literal>, <literal>hip-common</literal> and
++          <literal>hipcc</literal>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           Resilio sync secret keys can now be provided using a secrets
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index d2cc43a5dffc..3573fcb79554 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -43,6 +43,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-@@ -127,36 +121,35 @@ in stdenv.mkDerivation (finalAttrs: {
-     "-DMIOPEN_TEST_GFX908=ON"
-     "-DMIOPEN_TEST_GFX90A=ON"
-     "-DMIOPEN_TEST_GFX103X=ON"
-+    "-DGOOGLETEST_DIR=${gtest.src}" # Custom linker names
-   ];
+ - The [services.unifi-video.openFirewall](#opt-services.unifi-video.openFirewall) module option default value has been changed from `true` to `false`. You will need to explicitly set this option to `true`, or configure your firewall.
  
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
-       --replace "enable_testing()" "" \
-       --replace "MIOPEN_HIP_COMPILER MATCHES \".*clang\\\\+\\\\+$\"" "true" \
--      --replace "/opt/rocm/hip" "${hip}" \
--      --replace "/opt/rocm/llvm" "${llvm}" \
--      --replace "3 REQUIRED PATHS /opt/rocm)" "3 REQUIRED PATHS ${hip})" \
--      --replace "hip REQUIRED PATHS /opt/rocm" "hip REQUIRED PATHS ${hip}" \
--      --replace "rocblas REQUIRED PATHS /opt/rocm" "rocblas REQUIRED PATHS ${rocblas}" \
--      --replace "miopengemm PATHS /opt/rocm" "miopengemm PATHS ${miopengemm}"
-+      --replace "set(MIOPEN_TIDY_ERRORS ALL)" "" # error: missing required key 'key'
-+  '' + lib.optionalString buildTests ''
-+    substituteInPlace test/gtest/CMakeLists.txt \
-+      --replace "enable_testing()" ""
-   '' + lib.optionalString (!buildTests) ''
-     substituteInPlace CMakeLists.txt \
-       --replace "add_subdirectory(test)" ""
-   '' + lib.optionalString fetchKDBs ''
--    cp -a ${kdbs.gfx1030_36} src/kernels/gfx1030_36.kdb
--    cp -a ${kdbs.gfx900_56} src/kernels/gfx900_56.kdb
--    cp -a ${kdbs.gfx900_64} src/kernels/gfx900_64.kdb
--    cp -a ${kdbs.gfx906_60} src/kernels/gfx906_60.kdb
--    cp -a ${kdbs.gfx906_64} src/kernels/gfx906_64.kdb
--    cp -a ${kdbs.gfx90878} src/kernels/gfx90878.kdb
--    cp -a ${kdbs.gfx90a68} src/kernels/gfx90a68.kdb
--    cp -a ${kdbs.gfx90a6e} src/kernels/gfx90a6e.kdb
-+    ln -sf ${kdbs.gfx1030_36} src/kernels/gfx1030_36.kdb
-+    ln -sf ${kdbs.gfx900_56} src/kernels/gfx900_56.kdb
-+    ln -sf ${kdbs.gfx900_64} src/kernels/gfx900_64.kdb
-+    ln -sf ${kdbs.gfx906_60} src/kernels/gfx906_60.kdb
-+    ln -sf ${kdbs.gfx906_64} src/kernels/gfx906_64.kdb
-+    ln -sf ${kdbs.gfx90878} src/kernels/gfx90878.kdb
-+    ln -sf ${kdbs.gfx90a68} src/kernels/gfx90a68.kdb
-+    ln -sf ${kdbs.gfx90a6e} src/kernels/gfx90a6e.kdb
-   '';
++- `llvmPackages_rocm.llvm` will not contain `clang` or `compiler-rt`. `llvmPackages_rocm.clang` will not contain `llvm`. `llvmPackages_rocm.clangNoCompilerRt` has been removed in favor of using `llvmPackages_rocm.clang-unwrapped`.
++
+ - The EC2 image module previously detected and automatically mounted ext3-formatted instance store devices and partitions in stage-1 (initramfs), storing `/tmp` on the first discovered device. This behaviour, which only catered to very specific use cases and could not be disabled, has been removed. Users relying on this should provide their own implementation, and probably use ext4 and perform the mount in stage-2.
  
-   # Unfortunately, it seems like we have to call make on these manually
-   postBuild = lib.optionalString buildDocs ''
-     export HOME=$(mktemp -d)
--    make doc
-+    make -j$NIX_BUILD_CORES doc
-   '' + lib.optionalString buildTests ''
-     make -j$NIX_BUILD_CORES check
-   '';
-@@ -170,6 +163,10 @@ in stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $test/bin
-     mv bin/test_* $test/bin
-     patchelf --set-rpath $out/lib:${lib.makeLibraryPath (finalAttrs.buildInputs ++ [ hip ])} $test/bin/*
-+  '' + lib.optionalString fetchKDBs ''
-+    # Apparently gfx1030_40 wasn't generated so the developers suggest just renaming gfx1030_36 to it
-+    # Should be fixed in the next miopen kernel generation batch
-+    ln -s ${kdbs.gfx1030_36} $out/share/miopen/db/gfx1030_40.kdb
-   '';
+ - The EC2 image module previously detected and activated swap-formatted instance store devices and partitions in stage-1 (initramfs). This behaviour has been removed. Users relying on this should provide their own implementation.
+@@ -80,6 +82,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-   passthru.updateScript = rocmUpdateScript {
+ - Enabling global redirect in `services.nginx.virtualHosts` now allows one to add exceptions with the `locations` option.
+ 
++- `hip` has been separated into `hip`, `hip-common` and `hipcc`.
++
+ - Resilio sync secret keys can now be provided using a secrets file at runtime, preventing these secrets from ending up in the Nix store.
+ 
+ - The `services.fwupd` module now allows arbitrary daemon settings to be configured in a structured manner ([`services.fwupd.daemonSettings`](#opt-services.fwupd.daemonSettings)).
