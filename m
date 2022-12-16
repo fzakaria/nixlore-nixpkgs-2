@@ -1,39 +1,68 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openrsync: init at unstable-2022-05-08
-Date: Fri, 16 Dec 2022 13:01:40 +0000
-Message-ID: <206395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrsync: init at unstable-2022-05-08
+Date: Fri, 16 Dec 2022 13:01:41 +0000
+Message-ID: <206395.patch.c86691332715@nixpkgs.nixlore.dev>
+In-Reply-To: <206395@nixpkgs.nixlore.dev>
+References: <206395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206395/commits/c86691332715d861353e5a5cd651b0a8f0a6a0d7
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206395
-base-commit: d6210ed35c15af9aa085954a1dcbefdeb6a2da40
+ .../networking/sync/openrsync/default.nix     | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/networking/sync/openrsync/default.nix
+
+diff --git a/pkgs/applications/networking/sync/openrsync/default.nix b/pkgs/applications/networking/sync/openrsync/default.nix
+new file mode 100644
+index 000000000000..0398ccd96094
+--- /dev/null
++++ b/pkgs/applications/networking/sync/openrsync/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "openrsync";
++  version = "unstable-2022-05-08";
++
++  src = fetchFromGitHub {
++    owner = "kristapsdz";
++    repo = "openrsync";
++    rev = "f50d0f8204ea18306a0c29c6ae850292ea826995";
++    hash = "sha256-4tygoCQGIM0wqLfdWp55/oOPhD3lPUuTd9/LXQAASXU=";
++  };
++
++  # Uses oconfigure
++  prefixKey = "PREFIX=";
++
++  meta = with lib; {
++    homepage = "https://www.openrsync.org/";
++    description = "BSD-licensed implementation of rsync";
++    license = licenses.isc;
++    maintainers = with maintainers; [ fgaz ];
++    # https://github.com/kristapsdz/openrsync#portability
++    # https://github.com/kristapsdz/oconfigure#readme
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3806145fb4c2..a1dcb01c7914 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31191,6 +31191,8 @@ with pkgs;
+     vm = callPackage ../applications/audio/open-music-kontrollers/vm.nix { };
+   };
+ 
++  openrsync = darwin.apple_sdk_11_0.callPackage ../applications/networking/sync/openrsync { };
++
+   openscad = libsForQt5.callPackage ../applications/graphics/openscad {};
+ 
+   open-stage-control = callPackage ../applications/audio/open-stage-control { };
