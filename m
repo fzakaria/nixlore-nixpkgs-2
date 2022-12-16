@@ -1,24 +1,34 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sile 0.14.7
-Date: Fri, 16 Dec 2022 13:55:31 +0000
-Message-ID: <206284.rc1050783946@nixpkgs.nixlore.dev>
-In-Reply-To: <206284.rc1050535903@nixpkgs.nixlore.dev>
-References: <206284@nixpkgs.nixlore.dev> <206284.rc1050535903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parallel: 20220322 -> 20221122
+Date: Fri, 16 Dec 2022 13:56:17 +0000
+Message-ID: <206262.c1354840557@nixpkgs.nixlore.dev>
+In-Reply-To: <206262@nixpkgs.nixlore.dev>
+References: <206262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206284#discussion_r1050783946
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206262#issuecomment-1354840557
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
-> @@ -65,13 +65,12 @@ stdenv.mkDerivation rec {
->      harfbuzz
->      icu
->      fontconfig
-> +    libarchive
->      libiconv
-> +    poppler_utils
+There seems to be an error in sandbox builds due to /usr/bin/env
 
-The `poppler_utils` package was previously only noted for use for checks and hence part of `checkInputs`, but it is also used while building the manual. I'm actually surprised that wasn't blocking the build in the first place, bu I suppose `checkInputs` were being supplied up front so the mistake was not caught. If (per other comments) we decide to not build the manual that can be moved back to `checkInputs`.
+Perhaps something like:
+```
+diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
+index 9e4af6c7498..72186c7aa87 100644
+--- a/pkgs/tools/misc/parallel/default.nix
++++ b/pkgs/tools/misc/parallel/default.nix
+@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ perl procps ];
+ 
++  preInstall = ''
++    patchShebangs ./src/parallel
++  '';
++
+   postInstall = ''
+     wrapProgram $out/bin/parallel \
+       --prefix PATH : "${lib.makeBinPath [ procps perl coreutils ]}"
+```
