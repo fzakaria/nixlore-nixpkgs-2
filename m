@@ -1,31 +1,19 @@
-From: "Olaf Tomalka" <olaf@tomalka.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix Lighthouse not setting arguments properly
-Date: Fri, 16 Dec 2022 00:16:06 +0000
-Message-ID: <206323.patch.72d3c87c0742@nixpkgs.nixlore.dev>
-In-Reply-To: <206323@nixpkgs.nixlore.dev>
-References: <206323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia: disable mpfr version tests
+Date: Fri, 16 Dec 2022 00:17:10 +0000
+Message-ID: <206301.c1353927174@nixpkgs.nixlore.dev>
+In-Reply-To: <206301@nixpkgs.nixlore.dev>
+References: <206301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206323/commits/72d3c87c07424cfb6db04ae7812a1f6f80fe3304
-X-GitHub-Login: ritave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206301#issuecomment-1353927174
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/blockchain/ethereum/lighthouse.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 206301` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/blockchain/ethereum/lighthouse.nix b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
-index db72c62d3304..475f6b30e343 100644
---- a/nixos/modules/services/blockchain/ethereum/lighthouse.nix
-+++ b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
-@@ -279,7 +279,7 @@ in {
-         ${pkgs.lighthouse}/bin/lighthouse validator_client \
-           --network ${cfg.network} \
-           --beacon-nodes ${lib.concatStringsSep "," cfg.validator.beaconNodes} \
--          --datadir ${cfg.validator.dataDir}/${cfg.network}
-+          --datadir ${cfg.validator.dataDir}/${cfg.network} \
-           ${optionalString cfg.validator.metrics.enable ''--metrics --metrics-address ${cfg.validator.metrics.address} --metrics-port ${toString cfg.validator.metrics.port}''} \
-           ${cfg.extraArgs} ${cfg.validator.extraArgs}
-       '';
+  1 package built:
+
+- julia (julia-stable ,julia_18)
