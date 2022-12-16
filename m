@@ -1,22 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uair: init at 0.4.0
-Date: Fri, 16 Dec 2022 19:24:53 +0000
-Message-ID: <206104.rc1051084837@nixpkgs.nixlore.dev>
-In-Reply-To: <206104.patch.5eee84537197@nixpkgs.nixlore.dev>
-References: <206104@nixpkgs.nixlore.dev> <206104.patch.5eee84537197@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/21]_rocm-related:_5.4.0_=E2=86=92_5.4.1_&_various?= =?utf-8?q?_fixes/changes?=
+Date: Fri, 16 Dec 2022 19:26:01 +0000
+Message-ID: <206421.rc1051085516@nixpkgs.nixlore.dev>
+In-Reply-To: <206421.patch.9e0472e20658@nixpkgs.nixlore.dev>
+References: <206421@nixpkgs.nixlore.dev> <206421.patch.9e0472e20658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206104#discussion_r1051084837
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421#discussion_r1051085516
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13906,6 +13906,12 @@
->      githubId = 3268082;
->      name = "Thibaut Marty";
->    };
-> +  thled = {
+> diff --git a/pkgs/development/compilers/llvm/rocm/llvm.nix b/pkgs/development/compilers/llvm/rocm/llvm.nix
+> @@ -25,73 +47,119 @@ let
+> [...]
+>    meta = with lib; {
+>      description = "ROCm fork of the LLVM compiler infrastructure";
+>      homepage = "https://github.com/RadeonOpenCompute/llvm-project";
+> -    license = with licenses; [ ncsa ];
+> +    license = with licenses; [ ncsa ] ++ extraLicenses;
+>      maintainers = with maintainers; [ acowley lovesegfault ] ++ teams.rocm.members;
+>      platforms = platforms.linux;
+> +    broken = isBroken;
 
-Add as separate commit.
+I don't think we need this. We can just overwrite meta.broken.
