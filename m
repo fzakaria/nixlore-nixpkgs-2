@@ -1,27 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio: add legacy fs version 2022-10-24T18-35-07Z
-Date: Fri, 16 Dec 2022 12:58:56 +0000
-Message-ID: <206376.rc1050736965@nixpkgs.nixlore.dev>
-In-Reply-To: <206376.rc1050585564@nixpkgs.nixlore.dev>
-References: <206376@nixpkgs.nixlore.dev> <206376.rc1050585564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages_5_0: 5.0.0-rc1 -> 5.0.0
+Date: Fri, 16 Dec 2022 12:59:00 +0000
+Message-ID: <206361.c1354731376@nixpkgs.nixlore.dev>
+In-Reply-To: <206361@nixpkgs.nixlore.dev>
+References: <206361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206376#discussion_r1050736965
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206361#issuecomment-1354731376
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-> @@ -75,6 +75,26 @@
-> [...]
-> +          <link xlink:href="https://min.io/docs/minio/windows/operations/install-deploy-manage/migrate-fs-gateway.html">instructions
-> +          how to manually convert the node</link>. To facilitate this
-> +          migration we keep around the last version that still suports
-> +          the old filesystem backend as
-> +          <literal>minio_legacy_fs</literal>. Use it via
-> +          <literal>services.minio.package = minio_legacy_fs;</literal>
-> +          to export your data before switching to the new version. See
-> +          the correspongin <link xlink:href="">issue</link>
-
-Thanks, fixed typo
+I guess this is what is to be expected from the meaning of “latest”.
