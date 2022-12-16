@@ -1,41 +1,58 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] miniflux: Add package option
-Date: Fri, 16 Dec 2022 15:03:03 +0000
-Message-ID: <206418@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos/installer/cd-dvd: use filtered nixpkgs source
+Date: Fri, 16 Dec 2022 15:03:04 +0000
+Message-ID: <206418.patch.a42f336f7ab2@nixpkgs.nixlore.dev>
+In-Reply-To: <206418@nixpkgs.nixlore.dev>
+References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/a42f336f7ab266c8e0ab16dabb04bbbc31c3e844
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Pin the `nixpkgs` registry entry to the *filtered* nixpkgs source to
+avoid copying the entire `.git` directory to the ISO when building
+from a local checkout.
 
-Add `package` option to Miniflux module.
+Also set `to` directly instead of the `flake.outPath` hack.
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 364d3609cd8e90c179a577d122fb76659a247d3a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206418
-base-commit: 531de109ab00b0af1e25a4c044c1b50bfd600b0d
+ nixos/modules/installer/cd-dvd/channel.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/channel.nix b/nixos/modules/installer/cd-dvd/channel.nix
+index 2a0feaeb2845..4b4c2e393348 100644
+--- a/nixos/modules/installer/cd-dvd/channel.nix
++++ b/nixos/modules/installer/cd-dvd/channel.nix
+@@ -6,6 +6,12 @@
+ with lib;
+ 
+ let
++  # This is copied into the installer image, so it's important that it is filtered
++  # to avoid including a large .git directory.
++  # We also want the source name to be normalised to "source" to avoid depending on the
++  # location of nixpkgs.
++  # In the future we might want to expose the ISO image from the flake and use
++  # `self.outPath` directly instead.
+   nixpkgs = lib.cleanSource pkgs.path;
+ 
+   # We need a copy of the Nix expressions for Nixpkgs and NixOS on the
+@@ -31,7 +37,14 @@ let
+ in
+ 
+ {
+-  nix.registry.nixpkgs.flake.outPath = builtins.path { name = "source"; path = pkgs.path; };
++  # Pin the nixpkgs flake in the installer to our cleaned up nixpkgs source.
++  # FIXME: this might be surprising and is really only needed for offline installations,
++  # see discussion in https://github.com/NixOS/nixpkgs/pull/204178#issuecomment-1336289021
++  nix.registry.nixpkgs.to = {
++    type = "path";
++    path = nixpkgs;
++  };
++
+   # Provide the NixOS/Nixpkgs sources in /etc/nixos.  This is required
+   # for nixos-install.
+   boot.postBootCommands = mkAfter
