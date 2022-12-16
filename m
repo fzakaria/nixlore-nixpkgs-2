@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] thunderbird*: 102.5.1 -> 102.6.0
-Date: Fri, 16 Dec 2022 16:05:33 +0000
-Message-ID: <206386.r1221092640@nixpkgs.nixlore.dev>
-In-Reply-To: <206386@nixpkgs.nixlore.dev>
-References: <206386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 0.107.20 -> 0.107.21
+Date: Fri, 16 Dec 2022 16:05:40 +0000
+Message-ID: <206424.r1221092814@nixpkgs.nixlore.dev>
+In-Reply-To: <206424@nixpkgs.nixlore.dev>
+References: <206424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206386#pullrequestreview-1221092640
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206424#pullrequestreview-1221092814
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-So far I've encountered no issues when using these builds.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Reviewed-by: numkem <numkem@users.noreply.github.com>
