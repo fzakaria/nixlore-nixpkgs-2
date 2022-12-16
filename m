@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i2p: 1.9.0 -> 2.0.0
-Date: Thu, 15 Dec 2022 10:51:31 +0000
-Message-ID: <202275.c1352885058@nixpkgs.nixlore.dev>
-In-Reply-To: <202275@nixpkgs.nixlore.dev>
-References: <202275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-language-nodejs: init at 3.47.0
+Date: Fri, 16 Dec 2022 21:26:16 +0000
+Message-ID: <202462.c1355633128@nixpkgs.nixlore.dev>
+In-Reply-To: <202462@nixpkgs.nixlore.dev>
+References: <202462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202275#issuecomment-1352885058
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202462#issuecomment-1355633128
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The I2P update works well for me.
+In the end I did not know how to test this but it compiles so I am willing to merge as is. Especially seeing a similar competing PR https://github.com/NixOS/nixpkgs/pull/206433
