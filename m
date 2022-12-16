@@ -1,113 +1,41 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmm: ensure libcuda can be found at runtime, disable cuda tests in sandbox
-Date: Fri, 16 Dec 2022 13:06:02 +0000
-Message-ID: <206397.patch.ccb8cfbb0dc4@nixpkgs.nixlore.dev>
-In-Reply-To: <206397@nixpkgs.nixlore.dev>
-References: <206397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] lgames: add updateScript, update
+Date: Fri, 16 Dec 2022 13:16:16 +0000
+Message-ID: <206398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206397/commits/ccb8cfbb0dc408c3e4963cf7ffa70c3300501e67
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206398
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openmm: editorconfig warning
+###### Description of changes
 
+A bunch of updateScripts, so we can get automatic updates. Tested by running the updaters and committing the result.
 
-openmm: review
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../science/chemistry/openmm/default.nix      | 48 ++++++++++++-------
- 1 file changed, 31 insertions(+), 17 deletions(-)
-
-diff --git a/pkgs/development/libraries/science/chemistry/openmm/default.nix b/pkgs/development/libraries/science/chemistry/openmm/default.nix
-index 16bb94246e42..cd105a1133d0 100644
---- a/pkgs/development/libraries/science/chemistry/openmm/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/openmm/default.nix
-@@ -6,10 +6,14 @@
- , fftwSinglePrec
- , doxygen
- , swig
--, python3Packages, enablePython ? false
--, opencl-headers, ocl-icd, enableOpencl ? false
--, clang, enableClang ? true
--, cudatoolkit, enableCuda ? false
-+, enablePython ? false
-+, python3Packages
-+, enableOpencl ? true
-+, opencl-headers
-+, ocl-icd
-+, enableCuda ? false
-+, cudaPackages
-+, addOpenGLRunpath
- }:
- 
- stdenv.mkDerivation rec {
-@@ -31,11 +35,17 @@ stdenv.mkDerivation rec {
-       serialization/tests/TestSerializeIntegrator.cpp
-   '';
- 
--  nativeBuildInputs = [ cmake gfortran swig doxygen python3Packages.python ];
-+  nativeBuildInputs = [
-+    cmake
-+    gfortran
-+    swig
-+    doxygen
-+    python3Packages.python
-+  ] ++ lib.optional enableCuda addOpenGLRunpath;
- 
-   buildInputs = [ fftwSinglePrec ]
-     ++ lib.optionals enableOpencl [ ocl-icd opencl-headers ]
--    ++ lib.optional enableCuda cudatoolkit;
-+    ++ lib.optional enableCuda cudaPackages.cudatoolkit;
- 
-   propagatedBuildInputs = lib.optionals enablePython (with python3Packages; [
-     python
-@@ -54,32 +64,36 @@ stdenv.mkDerivation rec {
-     "-DOPENMM_BUILD_SHARED_LIB=ON"
-   ] ++ lib.optionals enablePython [
-     "-DOPENMM_BUILD_PYTHON_WRAPPERS=ON"
--  ] ++ lib.optionals enableClang [
--    "-DCMAKE_C_COMPILER=${clang}/bin/clang"
--    "-DCMAKE_CXX_COMPILER=${clang}/bin/clang++"
-   ] ++ lib.optionals enableOpencl [
-     "-DOPENMM_BUILD_OPENCL_LIB=ON"
-     "-DOPENMM_BUILD_AMOEBA_OPENCL_LIB=ON"
-     "-DOPENMM_BUILD_DRUDE_OPENCL_LIB=ON"
-     "-DOPENMM_BUILD_RPMD_OPENCL_LIB=ON"
-   ] ++ lib.optionals enableCuda [
--    "-DCUDA_SDK_ROOT_DIR=${cudatoolkit}"
-+    "-DCUDA_SDK_ROOT_DIR=${cudaPackages.cudatoolkit}"
-     "-DOPENMM_BUILD_AMOEBA_CUDA_LIB=ON"
-     "-DOPENMM_BUILD_CUDA_LIB=ON"
-     "-DOPENMM_BUILD_DRUDE_CUDA_LIB=ON"
-     "-DOPENMM_BUILD_RPMD_CUDA_LIB=ON"
--    "-DCMAKE_LIBRARY_PATH=${cudatoolkit}/lib64/stubs"
-+    "-DCMAKE_LIBRARY_PATH=${cudaPackages.cudatoolkit}/lib64/stubs"
-   ];
- 
-   postInstall = lib.strings.optionalString enablePython ''
--    export OPENMM_LIB_PATH=$out/lib
--    export OPENMM_INCLUDE_PATH=$out/include
--    cd python
--    ${python3Packages.python.interpreter} setup.py build
--    ${python3Packages.python.interpreter} setup.py install --prefix=$out
-+      export OPENMM_LIB_PATH=$out/lib
-+      export OPENMM_INCLUDE_PATH=$out/include
-+      cd python
-+      ${python3Packages.python.interpreter} setup.py build
-+      ${python3Packages.python.interpreter} setup.py install --prefix=$out
-+    '';
-+
-+  postFixup = ''
-+    for lib in $out/lib/plugins/*CUDA.so $out/lib/plugins/*Cuda*.so; do
-+      addOpenGLRunpath "$lib"
-+    done
-   '';
- 
--  doCheck = true;
-+  # Couldn't get CUDA to run properly in the sandbox
-+  doCheck = !enableCuda && !enableOpencl;
- 
-   meta = with lib; {
-     description = "Toolkit for molecular simulation using high performance GPU code";
+GitHub: https://github.com/NixOS/nixpkgs/pull/206398
+base-commit: fbcb61bd7eb19914cbd88789c3586a63ff46b72b
