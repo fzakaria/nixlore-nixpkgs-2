@@ -1,29 +1,20 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/types: Introduce types.unconditional
-Date: Thu, 15 Dec 2022 23:50:00 +0000
-Message-ID: <160491.rc1050243897@nixpkgs.nixlore.dev>
-In-Reply-To: <160491.patch.c66b032a53d7@nixpkgs.nixlore.dev>
-References: <160491@nixpkgs.nixlore.dev> <160491.patch.c66b032a53d7@nixpkgs.nixlore.dev>
+Date: Fri, 16 Dec 2022 00:14:26 +0000
+Message-ID: <160491.c1353923352@nixpkgs.nixlore.dev>
+In-Reply-To: <160491@nixpkgs.nixlore.dev>
+References: <160491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160491#discussion_r1050243897
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160491#issuecomment-1353923352
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -162,6 +165,10 @@ rec {
->    # nixos/doc/manual/development/option-types.xml!
->    types = rec {
->  
-> +    unconditional = elemType: elemType // {
-> +      conditional = false;
+> Let's get this in while we wait for [NixOS/nix#4090](https://github.com/NixOS/nix/issues/4090)? I think this is a welcome simplification with no downsides.
 
-```suggestion
-      conditional = false;
-      description = "unconditional ${optionDescriptionPhrase (class: class == "noun" || class == "composite") elemType}";
-      descriptionClass = "composite";
-```
+That proposed change only allows access to attributes on the right hand side of `//` (or whatever can be translated into `//`s), and will still require evaluation of left hand sides when the attr is missing on the right. Crucially it will still force evaluation of all the attribute names when the selected attribute is missing, which is a problem because it elevates an easy to debug error (missing attribute) to a difficult error (infinite recursion, aka "uninformative" module system trace deluge).
+In case a self-reference is optional, `unconditional` is the only solution, because it allows `self.xyz or null` to actually return a `null` instead of an infinite recursion.
 
-Maybe? Or `lazy`? IDK
+(EDIT) haven't tested
