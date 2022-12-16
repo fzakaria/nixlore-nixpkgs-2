@@ -1,21 +1,26 @@
-From: "athre0z" <athre0z@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust toolchain can't build hello world crate on `aarch64-darwin`
-Date: Fri, 16 Dec 2022 13:27:53 +0000
-Message-ID: <206242.c1354765658@nixpkgs.nixlore.dev>
-In-Reply-To: <206242@nixpkgs.nixlore.dev>
-References: <206242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmm: ensure libcuda can be found at runtime, disable cuda tests in sandbox
+Date: Fri, 16 Dec 2022 13:27:58 +0000
+Message-ID: <206397.rc1050760385@nixpkgs.nixlore.dev>
+In-Reply-To: <206397.rc1050755680@nixpkgs.nixlore.dev>
+References: <206397@nixpkgs.nixlore.dev> <206397.rc1050755680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206242#issuecomment-1354765658
-X-GitHub-Login: athre0z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206397#discussion_r1050760385
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So this is going to sound weird, but does nix-shell -p libiconv properly set LIBRARY_PATH? (Not sure off the top of my head.)
+> diff --git a/pkgs/development/libraries/science/chemistry/openmm/default.nix b/pkgs/development/libraries/science/chemistry/openmm/default.nix
+> @@ -6,10 +6,16 @@
+>  , fftwSinglePrec
+>  , doxygen
+>  , swig
+> -, python3Packages, enablePython ? false
+> -, opencl-headers, ocl-icd, enableOpencl ? false
+> -, clang, enableClang ? true
 
-No, but it does set two more other environment variables: `NIX_CFLAGS_COMPILE` and `NIX_LDFLAGS` which makes things work. I'm guessing that `NIX_LDFLAGS` is probably picked up by the ld wrapper. Interesting, so it looks like the nix3-shell isn't really a full replacement yet. Anyway, that's certainly a topic for a separate issue!
+Hm I would assume so. We already had some discussion in the init of OpenMM regarding CLang: https://github.com/NixOS/nixpkgs/pull/188970#discussion_r959356443
 
-> The idiomatic method is to use per-project development environments by way of pkgs.mkShell ([manual](https://nixos.org/manual/nixpkgs/unstable/#sec-pkgs-mkShell)), which will definitely specify the library where it's needed.
-
-Thanks! I was trying to avoid that variant because I can't upstream Nix config for the project I'm working on, but I guess I can just keep a corresponding Nix expression outside the source tree.
+I think it will be completely fine to use an override of the stdenv if Clang is required. I will just remove the clang stuff.
