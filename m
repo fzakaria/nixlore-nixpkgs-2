@@ -1,41 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.twilio: 7.15.4 -> 7.16.0
-Date: Fri, 16 Dec 2022 08:08:41 +0000
-Message-ID: <206355.patch.c0adfa6a8395@nixpkgs.nixlore.dev>
-In-Reply-To: <206355@nixpkgs.nixlore.dev>
-References: <206355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pip-audit: 2.4.8 -> 2.4.10
+Date: Fri, 16 Dec 2022 08:09:18 +0000
+Message-ID: <206318.c1354360209@nixpkgs.nixlore.dev>
+In-Reply-To: <206318@nixpkgs.nixlore.dev>
+References: <206318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206355/commits/c0adfa6a8395e40a964f45bd7aa65ff099bb0f98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206318#issuecomment-1354360209
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/twilio/twilio-python/blob/7.16.0/CHANGES.md
----
- pkgs/development/python-modules/twilio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 206318` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
-index 64e7678bd2b7..11c036194720 100644
---- a/pkgs/development/python-modules/twilio/default.nix
-+++ b/pkgs/development/python-modules/twilio/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "twilio";
--  version = "7.15.4";
-+  version = "7.16.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "twilio";
-     repo = "twilio-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-V7JLFesMj0W6k9+svgIBAfemDWiyi7DGdFLBk4/wd+8=";
-+    hash = "sha256-+cbcINDnPmgNtZeQUOuTwU24Fe0i3xisxTYurV4GW7Y=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- pip-audit
