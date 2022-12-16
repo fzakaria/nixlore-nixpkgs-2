@@ -1,58 +1,28 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse: 22.8.5.29 -> 22.8.11.15
-Date: Fri, 16 Dec 2022 12:10:39 +0000
-Message-ID: <206390.patch.29b07eb02e64@nixpkgs.nixlore.dev>
-In-Reply-To: <206390@nixpkgs.nixlore.dev>
-References: <206390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lima: 0.13.0 -> 0.14.2
+Date: Fri, 16 Dec 2022 12:11:58 +0000
+Message-ID: <206285.r1220759965@nixpkgs.nixlore.dev>
+In-Reply-To: <206285@nixpkgs.nixlore.dev>
+References: <206285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206390/commits/29b07eb02e648e042824157fa3d59dc490045544
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206285#pullrequestreview-1220759965
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/clickhouse/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix     | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+Built and tested successfully (via colima and docker/docker-compose) on `x86_64-darwin`.
 
-diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-index b797951e4112..b3a1754dcab6 100644
---- a/pkgs/servers/clickhouse/default.nix
-+++ b/pkgs/servers/clickhouse/default.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clickhouse";
--  version = "22.8.5.29";
-+  version = "22.8.11.15";
- 
-   broken = stdenv.buildPlatform.is32bit; # not supposed to work on 32-bit https://github.com/ClickHouse/ClickHouse/pull/23959#issuecomment-835343685
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     repo   = "ClickHouse";
-     rev    = "v${version}-lts";
-     fetchSubmodules = true;
--    sha256 = "sha256-JRdZb5YgaumTnjJEYIXh9o3NSv67DAdl9gizVKvGTJI=";
-+    sha256 = "sha256-ZFS7RgeTV/eMSiI0o9WO1fHjRkPDNZs0Gm3w+blGsz0=";
-   };
- 
-   nativeBuildInputs = [ cmake libtool llvm-bintools ninja ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f6ee2814f487..9b546d30977b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23785,9 +23785,9 @@ with pkgs;
- 
-   clickhouse = callPackage ../servers/clickhouse {
-     # upstream requires llvm12 as of v22.3.2.2
--    inherit (llvmPackages_13) clang-unwrapped lld llvm;
--    llvm-bintools = llvmPackages_13.bintools;
--    stdenv = llvmPackages_13.stdenv;
-+    inherit (llvmPackages_14) clang-unwrapped lld llvm;
-+    llvm-bintools = llvmPackages_14.bintools;
-+    stdenv = llvmPackages_14.stdenv;
-   };
- 
-   clickhouse-cli = with python3Packages; toPythonApplication clickhouse-cli;
+But ofborg says `lima.passthru.tests on aarch64-darwin` failed:
+```
+> building
+> mkdir -p _output/bin
+> cp -a ./cmd/lima _output/bin/lima
+> # The hostagent must be compiled with CGO_ENABLED=1 so that net.LookupIP() in the DNS server
+> # calls the native resolver library and not the simplistic version in the Go library.
+> CGO_ENABLED=1 go build -ldflags="-s -w -X github.com/lima-vm/lima/pkg/version.Version=v0.14.1" -tags "no_vz" -o _output/bin/limactl ./cmd/limactl
+> codesign --entitlements vz.entitlements -s - ./_output/bin/limactl
+> libc++abi: terminating with uncaught exception of type std::runtime_error: file is already signed. pass -f to sign regardless.
+> make: *** [Makefile:182: codesign] Abort trap: 6
+```
