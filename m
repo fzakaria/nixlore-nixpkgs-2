@@ -1,15 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.122.0 -> 0.123.0
-Date: Fri, 16 Dec 2022 19:33:33 +0000
-Message-ID: <206412.c1355490489@nixpkgs.nixlore.dev>
-In-Reply-To: <206412@nixpkgs.nixlore.dev>
-References: <206412@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/21]_rocm-related:_5.4.0_=E2=86=92_5.4.1_&_various?= =?utf-8?q?_fixes/changes?=
+Date: Fri, 16 Dec 2022 19:34:24 +0000
+Message-ID: <206421.rc1051091173@nixpkgs.nixlore.dev>
+In-Reply-To: <206421@nixpkgs.nixlore.dev>
+References: <206421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206412#issuecomment-1355490489
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421#discussion_r1051091173
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1320,6 +1320,7 @@ mapAliases ({
+>    rng_tools = throw "'rng_tools' has been renamed to/replaced by 'rng-tools'"; # Converted to throw 2022-02-22
+>    robomongo = throw "'robomongo' has been renamed to/replaced by 'robo3t'"; # Converted to throw 2022-02-22
+>    rockbox_utility = rockbox-utility; # Added 2022-03-17
+> +  rocm-llvm-llvm = llvmPackages_rocm.llvm; # For update script
+
+Is this required for the updater? It should not rely on aliases.
