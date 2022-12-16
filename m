@@ -1,80 +1,31 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio: 1.1.72 -> 1.1.74
-Date: Fri, 16 Dec 2022 16:12:42 +0000
-Message-ID: <206425.patch.ba294ae64aa9@nixpkgs.nixlore.dev>
-In-Reply-To: <206425@nixpkgs.nixlore.dev>
-References: <206425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lima: 0.13.0 -> 0.14.2
+Date: Fri, 16 Dec 2022 16:14:49 +0000
+Message-ID: <206285.c1355158243@nixpkgs.nixlore.dev>
+In-Reply-To: <206285@nixpkgs.nixlore.dev>
+References: <206285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206425/commits/ba294ae64aa994c50a1b4b5dec9760fbbb1bccd3
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206285#issuecomment-1355158243
+X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/versions.json | 32 +++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+> Built and tested successfully (via colima and docker/docker-compose) on `x86_64-darwin`.
+> 
+> But ofborg says `lima.passthru.tests on aarch64-darwin` failed:
+> 
+> ```
+> > building
+> > mkdir -p _output/bin
+> > cp -a ./cmd/lima _output/bin/lima
+> > # The hostagent must be compiled with CGO_ENABLED=1 so that net.LookupIP() in the DNS server
+> > # calls the native resolver library and not the simplistic version in the Go library.
+> > CGO_ENABLED=1 go build -ldflags="-s -w -X github.com/lima-vm/lima/pkg/version.Version=v0.14.1" -tags "no_vz" -o _output/bin/limactl ./cmd/limactl
+> > codesign --entitlements vz.entitlements -s - ./_output/bin/limactl
+> > libc++abi: terminating with uncaught exception of type std::runtime_error: file is already signed. pass -f to sign regardless.
+> > make: *** [Makefile:182: codesign] Abort trap: 6
+> ```
 
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index 9897495efecf..629f18406846 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -2,20 +2,20 @@
-   "x86_64-linux": {
-     "alpha": {
-       "experimental": {
--        "name": "factorio_alpha_x64-1.1.72.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.74.tar.xz",
-         "needsAuth": true,
--        "sha256": "0hphx3jpmwwpyxyw4v4s7awy6vmcxi067sfl5j1ym5rdgsvr6n63",
-+        "sha256": "0ygnqlw92gz2s2c4pdhb11lvh86d7byhw5l3qw1fjsx0xv3qnxrs",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.72/alpha/linux64",
--        "version": "1.1.72"
-+        "url": "https://factorio.com/get-download/1.1.74/alpha/linux64",
-+        "version": "1.1.74"
-       },
-       "stable": {
--        "name": "factorio_alpha_x64-1.1.72.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.74.tar.xz",
-         "needsAuth": true,
--        "sha256": "0hphx3jpmwwpyxyw4v4s7awy6vmcxi067sfl5j1ym5rdgsvr6n63",
-+        "sha256": "0ygnqlw92gz2s2c4pdhb11lvh86d7byhw5l3qw1fjsx0xv3qnxrs",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.72/alpha/linux64",
--        "version": "1.1.72"
-+        "url": "https://factorio.com/get-download/1.1.74/alpha/linux64",
-+        "version": "1.1.74"
-       }
-     },
-     "demo": {
-@@ -38,20 +38,20 @@
-     },
-     "headless": {
-       "experimental": {
--        "name": "factorio_headless_x64-1.1.72.tar.xz",
-+        "name": "factorio_headless_x64-1.1.74.tar.xz",
-         "needsAuth": false,
--        "sha256": "1jbckp2d1zp6kxsqax367vxc1970kbs9apm8sdv9bfn8majial6a",
-+        "sha256": "1lqxprmai3vrm3hf9zdj9c9c6w05086nzn0vy88zy7xm2dgw7ylv",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.72/headless/linux64",
--        "version": "1.1.72"
-+        "url": "https://factorio.com/get-download/1.1.74/headless/linux64",
-+        "version": "1.1.74"
-       },
-       "stable": {
--        "name": "factorio_headless_x64-1.1.72.tar.xz",
-+        "name": "factorio_headless_x64-1.1.74.tar.xz",
-         "needsAuth": false,
--        "sha256": "1jbckp2d1zp6kxsqax367vxc1970kbs9apm8sdv9bfn8majial6a",
-+        "sha256": "1lqxprmai3vrm3hf9zdj9c9c6w05086nzn0vy88zy7xm2dgw7ylv",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.72/headless/linux64",
--        "version": "1.1.72"
-+        "url": "https://factorio.com/get-download/1.1.74/headless/linux64",
-+        "version": "1.1.74"
-       }
-     }
-   }
+I have a little feeling that it may be because the binary was already built and not cleaned up or something like that. I added a `rm -rf _output` and will try again.
