@@ -1,40 +1,17 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_gnome.gnome-characters:_43.0_=E2=86=92_43.1?=
-Date: Fri, 16 Dec 2022 15:04:43 +0000
-Message-ID: <206418.patch.bcf67afb930d@nixpkgs.nixlore.dev>
-In-Reply-To: <206418@nixpkgs.nixlore.dev>
-References: <206418@nixpkgs.nixlore.dev>
+Subject: Re: nodejs-14_x ships with broken node-gyp on darwin
+Date: Fri, 16 Dec 2022 15:05:32 +0000
+Message-ID: <206231.c1355024944@nixpkgs.nixlore.dev>
+In-Reply-To: <206231@nixpkgs.nixlore.dev>
+References: <206231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/bcf67afb930dff793dc72332fe2f5f35087a0ecd
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206231#issuecomment-1355024944
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-characters/-/compare/43.0...43.1
+It was supposed to be working on Node 14 after bbfc913c6aadc9f792f94340216012ac7b1587b2 and the patch is definitely still making it to the output of the `nodejs-14_x.x86_64-darwin` build on Hydra, but it looks like that patch never overrode the call to `CLTVersion` in `xcode_emulation.py` and that's what's producing the errors in the above log
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
-(cherry picked from commit a91db52d87517d2314601fe7c11fc8de29704637)
----
- pkgs/desktops/gnome/apps/gnome-characters/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/apps/gnome-characters/default.nix b/pkgs/desktops/gnome/apps/gnome-characters/default.nix
-index 9dc7d113571d..5617272acc33 100644
---- a/pkgs/desktops/gnome/apps/gnome-characters/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-characters/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-characters";
--  version = "43.0";
-+  version = "43.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-characters/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "poW5y/k1Re05EWjEHJ2L+DeFq7+0iWdYJ+5zQkcbqsg=";
-+    sha256 = "sj4V2VCXizY8gaRyYe4aO0fbPGaX7haf8hPuplcqeEE=";
-   };
- 
-   patches = [
+So it is possible that it just never worked or node2nix did something to work around that (making `nodePackages` unaffected). I suppose the patch could be adjusted to also avoid calling `CLTVersion` and set a static version, like the newer patch does
