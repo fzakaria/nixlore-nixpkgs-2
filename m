@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-kernels: 6.0.12 -> {6.0.13-lqx2,6.1-zen1}
-Date: Fri, 16 Dec 2022 10:33:26 +0000
-Message-ID: <206277.merged.1671186806@nixpkgs.nixlore.dev>
-In-Reply-To: <206277@nixpkgs.nixlore.dev>
-References: <206277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: 22.1.5 -> 22.1.6
+Date: Fri, 16 Dec 2022 10:34:13 +0000
+Message-ID: <206193.c1354529904@nixpkgs.nixlore.dev>
+In-Reply-To: <206193@nixpkgs.nixlore.dev>
+References: <206193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206277
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206193#issuecomment-1354529904
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f4db5189529ad467f98941cd616ccb38a0378aa.
+> Please fix the versions in the commit message.
+
+Doh! Done.
