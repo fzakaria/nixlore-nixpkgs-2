@@ -1,35 +1,30 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform: 1.3.5 -> 1.3.6
-Date: Fri, 16 Dec 2022 09:31:55 +0000
-Message-ID: <206370.patch.b23bba6e21e1@nixpkgs.nixlore.dev>
-In-Reply-To: <206370@nixpkgs.nixlore.dev>
-References: <206370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ta-lib: init at 0.4.0
+Date: Fri, 16 Dec 2022 09:33:15 +0000
+Message-ID: <206363.r1220513153@nixpkgs.nixlore.dev>
+In-Reply-To: <206363@nixpkgs.nixlore.dev>
+References: <206363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206370/commits/b23bba6e21e13d0aefc6ef709be33e6dab3f8eb1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206363#pullrequestreview-1220513153
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hashicorp/terraform/releases/tag/v1.3.6
-(cherry picked from commit 716a1ee54b6be9a1aa7cba1cd29b562d660c70c2)
----
- pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index b6601bb91bfe..fe105fa3b71a 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -168,8 +168,8 @@ rec {
-   mkTerraform = attrs: pluggable (generic attrs);
- 
-   terraform_1 = mkTerraform {
--    version = "1.3.5";
--    sha256 = "sha256-+jmZcIF9+vvjoA/PXWCc3F4l3YnlpZgxs0eGxchiIBE=";
-+    version = "1.3.6";
-+    sha256 = "sha256-aETsvcHoHSwqWCAdn9JPJLcX1Wi1umUghSjkq37OYDU=";
-     vendorSha256 = "sha256-fviukVGBkbxFs2fJpEp/tFMymXex7NRQdcGIIA9W88k=";
-     patches = [ ./provider-path-0_15.patch ];
-     passthru = {
+Other than that, it seems to build.
+
+```text
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/206363
+
+1 package built:
+ta-lib
+```
+
+```text
+$ result/bin/ta-lib-config --version
+0.4.0
+```
