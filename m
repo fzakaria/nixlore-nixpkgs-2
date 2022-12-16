@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dataexplorer: 3.6.2 -> 3.7.3
-Date: Fri, 16 Dec 2022 01:11:36 +0000
-Message-ID: <203304.c1354038026@nixpkgs.nixlore.dev>
-In-Reply-To: <203304@nixpkgs.nixlore.dev>
-References: <203304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
+Date: Fri, 16 Dec 2022 10:25:41 +0000
+Message-ID: <203433.c1354518831@nixpkgs.nixlore.dev>
+In-Reply-To: <203433@nixpkgs.nixlore.dev>
+References: <203433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203304#issuecomment-1354038026
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#issuecomment-1354518831
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #206326 for `release-22.11`.
+cc @SuperSandro2000 @ncfavier @ajs124
