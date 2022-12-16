@@ -1,39 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python310Packages.chat-downloader: 0.2.2 -> 0.2.3
-Date: Fri, 16 Dec 2022 15:03:56 +0000
-Message-ID: <206418.patch.869a98ba8ec3@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] Merge pull request #204981 from NixOS/backport-204974-to-release-22.11
+Date: Fri, 16 Dec 2022 15:03:57 +0000
+Message-ID: <206418.patch.fc387d3c367e@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/869a98ba8ec359b1e2fdd6c9cd7a86bc4dbfdba8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/fc387d3c367e6d090fb011e351cb14901568ec38
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xenova/chat-downloader/releases/tag/v0.2.3
-(cherry picked from commit 59bbb9ebbf5cc2aa67ef35ea84dbeb6dea50532a)
----
- pkgs/development/python-modules/chat-downloader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/chat-downloader/default.nix b/pkgs/development/python-modules/chat-downloader/default.nix
-index 5b8a75c7c123..741ed3791368 100644
---- a/pkgs/development/python-modules/chat-downloader/default.nix
-+++ b/pkgs/development/python-modules/chat-downloader/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "chat-downloader";
--  version = "0.2.2";
-+  version = "0.2.3";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version pname;
--    sha256 = "f095cd90c312eecec647de2ff49f3ef4cfc30e3935731d21315380f331bdd095";
-+    sha256 = "e19f961480b14b55d03d4d4aaa766d46131bdf2ea8a79b47d20037dfd980201a";
-   };
- 
-   propagatedBuildInputs = [
+[nixlore: commit fc387d3c367e6d090fb011e351cb14901568ec38 is a merge and has no patch of its own.]
