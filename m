@@ -1,15 +1,20 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] R,rPackages: R 4.2.1 -> 4.2.2
-Date: Fri, 16 Dec 2022 22:14:37 +0000
-Message-ID: <206157.c1355718964@nixpkgs.nixlore.dev>
-In-Reply-To: <206157@nixpkgs.nixlore.dev>
-References: <206157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] mautrix-whatsapp: 0.7.2 -> 0.8.0
+Date: Fri, 16 Dec 2022 22:18:02 +0000
+Message-ID: <206461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206157#issuecomment-1355718964
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206461
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python310Packages.cnvkit
+Bot-based backport to `release-22.11`, triggered by a label in #206442.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206461
+base-commit: 9d692a724e74d2a49f7c985132972f991d144254
