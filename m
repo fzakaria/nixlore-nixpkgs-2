@@ -1,110 +1,105 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/21] roctracer: init at 5.4.0
-Date: Fri, 16 Dec 2022 15:45:21 +0000
-Message-ID: <206421.patch.5b74e4ef126b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/21] rocsolver: init at 5.4.0
+Date: Fri, 16 Dec 2022 15:45:22 +0000
+Message-ID: <206421.patch.ecaaa49b651b@nixpkgs.nixlore.dev>
 In-Reply-To: <206421@nixpkgs.nixlore.dev>
 References: <206421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421/commits/5b74e4ef126b19831cdcaa6f3b7052fb4d637162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421/commits/ecaaa49b651b8385ba86e9ede313a8e337289d93
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/roctracer/default.nix           | 97 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 +
- 2 files changed, 102 insertions(+)
- create mode 100644 pkgs/development/libraries/roctracer/default.nix
+ .../libraries/rocsolver/default.nix           | 92 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +
+ 2 files changed, 96 insertions(+)
+ create mode 100644 pkgs/development/libraries/rocsolver/default.nix
 
-diff --git a/pkgs/development/libraries/roctracer/default.nix b/pkgs/development/libraries/roctracer/default.nix
+diff --git a/pkgs/development/libraries/rocsolver/default.nix b/pkgs/development/libraries/rocsolver/default.nix
 new file mode 100644
-index 000000000000..b8d1902d468d
+index 000000000000..dfb09f49cddc
 --- /dev/null
-+++ b/pkgs/development/libraries/roctracer/default.nix
-@@ -0,0 +1,97 @@
++++ b/pkgs/development/libraries/rocsolver/default.nix
+@@ -0,0 +1,92 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, rocmUpdateScript
 +, cmake
-+, clang
++, rocm-cmake
++, rocblas
 +, hip
-+, rocm-device-libs
-+, rocprofiler
-+, libxml2
-+, doxygen
-+, graphviz
-+, python3Packages
-+, buildDocs ? false # Nothing seems to be generated, so not making the output
++, fmt
++, gtest
++, gfortran
++, lapack-reference
 +, buildTests ? false
++, buildBenchmarks ? false
++, gpuTargets ? [ ] # gpuTargets = [ "gfx803" "gfx900" "gfx906:xnack-" ]
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "roctracer";
++  pname = "rocsolver";
 +  version = "5.4.0";
 +
 +  outputs = [
 +    "out"
-+  ] ++ lib.optionals buildDocs [
-+    "doc"
 +  ] ++ lib.optionals buildTests [
 +    "test"
++  ] ++ lib.optionals buildBenchmarks [
++    "benchmark"
 +  ];
 +
 +  src = fetchFromGitHub {
-+    owner = "ROCm-Developer-Tools";
-+    repo = "roctracer";
++    owner = "ROCmSoftwarePlatform";
++    repo = "rocSOLVER";
 +    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-hDo/tz39/m6lKqLg3UJi3LWWF7/QUtVDymZY1O8L4IQ=";
++    hash = "sha256-UHUcA9CVPuYFpE2DTvRrRMMj51yNPo5wMTKnByL2RTg=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
-+    clang
++    rocm-cmake
 +    hip
-+  ] ++ lib.optionals buildDocs [
-+    doxygen
-+    graphviz
++  ] ++ lib.optionals (buildTests || buildBenchmarks) [
++    gfortran
 +  ];
 +
 +  buildInputs = [
-+    rocm-device-libs
-+    rocprofiler
-+    libxml2
-+    python3Packages.python
-+    python3Packages.cppheaderparser
++    rocblas
++    fmt
++  ] ++ lib.optionals buildTests [
++    gtest
++  ] ++ lib.optionals (buildTests || buildBenchmarks) [
++    lapack-reference
 +  ];
 +
 +  cmakeFlags = [
-+    "-DCMAKE_MODULE_PATH=${hip}/hip/cmake"
++    "-DCMAKE_CXX_COMPILER=hipcc"
 +    # Manually define CMAKE_INSTALL_<DIR>
 +    # See: https://github.com/NixOS/nixpkgs/pull/197838
 +    "-DCMAKE_INSTALL_BINDIR=bin"
 +    "-DCMAKE_INSTALL_LIBDIR=lib"
 +    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++  ] ++ lib.optionals (gpuTargets != [ ]) [
++    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
++  ] ++ lib.optionals buildTests [
++    "-DBUILD_CLIENTS_TESTS=ON"
++  ] ++ lib.optionals buildBenchmarks [
++    "-DBUILD_CLIENTS_BENCHMARKS=ON"
 +  ];
 +
-+  postPatch = ''
-+    export HIP_DEVICE_LIB_PATH=${rocm-device-libs}/amdgcn/bitcode
-+  '' + lib.optionalString (!buildTests) ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace "add_subdirectory(test)" ""
-+  '';
-+
-+  # Tests always fail, probably need GPU
-+  # doCheck = buildTests;
-+
-+  postInstall = lib.optionalString buildDocs ''
-+    mkdir -p $doc
-+  '' + lib.optionalString buildTests ''
++  postInstall = lib.optionalString buildTests ''
 +    mkdir -p $test/bin
-+    # Not sure why this is an install target
-+    find $out/test -executable -type f -exec mv {} $test/bin \;
-+    rm $test/bin/{*.sh,*.py}
-+    patchelf --set-rpath $out/lib:${lib.makeLibraryPath (finalAttrs.buildInputs ++ [ hip ])} $test/bin/*
-+    rm -rf $out/test
++    mv $out/bin/rocsolver-test $test/bin
++  '' + lib.optionalString buildBenchmarks ''
++    mkdir -p $benchmark/bin
++    mv $out/bin/rocsolver-bench $benchmark/bin
++  '' + lib.optionalString (buildTests || buildBenchmarks) ''
++    rmdir $out/bin
 +  '';
 +
 +  passthru.updateScript = rocmUpdateScript {
@@ -114,26 +109,25 @@ index 000000000000..b8d1902d468d
 +  };
 +
 +  meta = with lib; {
-+    description = "Tracer callback/activity library";
-+    homepage = "https://github.com/ROCm-Developer-Tools/roctracer";
-+    license = with licenses; [ mit ]; # mitx11
++    description = "ROCm LAPACK implementation";
++    homepage = "https://github.com/ROCmSoftwarePlatform/rocSOLVER";
++    license = with licenses; [ bsd2 ];
 +    maintainers = teams.rocm.members;
 +    broken = finalAttrs.version != hip.version;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 228dc4a6b4d6..f08c9638029f 100644
+index f08c9638029f..ae593144acc9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15287,6 +15287,11 @@ with pkgs;
+@@ -15203,6 +15203,10 @@ with pkgs;
+     stdenv = rocmClangStdenv;
+   };
  
-   rocmUpdateScript = callPackage ../development/rocm-modules/update-script { };
- 
-+  # Requires GCC
-+  roctracer = callPackage ../development/libraries/roctracer {
-+    inherit (llvmPackages_rocm) clang;
++  rocsolver = callPackage ../development/libraries/rocsolver {
++    stdenv = rocmClangStdenv;
 +  };
 +
-   rtags = callPackage ../development/tools/rtags {
-     inherit (darwin) apple_sdk;
+   rocm-opencl-runtime = callPackage ../development/libraries/rocm-opencl-runtime {
+     stdenv = rocmClangStdenv;
    };
