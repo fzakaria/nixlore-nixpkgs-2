@@ -1,24 +1,45 @@
 From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to overwrite /lib/firmware/ath11k/WCN6855/hw2.0/board-2.bin with a custom file / update ath11k
-Date: Fri, 16 Dec 2022 11:07:14 +0000
-Message-ID: <206381@nixpkgs.nixlore.dev>
+Subject: Re: How to overwrite /lib/firmware/ath11k/WCN6855/hw2.0/board-2.bin with a custom file / update ath11k
+Date: Fri, 16 Dec 2022 11:10:11 +0000
+Message-ID: <206381.c1354571394@nixpkgs.nixlore.dev>
+In-Reply-To: <206381@nixpkgs.nixlore.dev>
+References: <206381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206381#issuecomment-1354571394
 X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey so the linux-firmware derivation already has that file existing but this specific firmware file doesn't work with the wifi card of the razer balde 14 2022, however there is a patched version here that does work : https://github.com/kvalo/ath11k-firmware
+also, here is the iso.nix file i made :
+```nix
+{ config, pkgs, ... }:
 
-so i know we can use hardware.firmware to add files that don't already exist.
-but is there a way to overwrite or patch existing files in /lib/firmware ?
-thanks ! :)
+let ath11_file = builtins.fetchurl {
+  url = "https://github.com/kvalo/ath11k-firmware/raw/771599eb9b6dfd6c7ccea875b550734fa0fcefc9/WCN6855/hw2.0/board-2.bin";
+  sha256 = "06hcgjr7qwfi1vh3rv11m0hkx5qdkbjjhny6yb0d7iyyrgs3zn8v";
+};
 
-i've been able to build a custom iso, but i hadn't got the time to time to test if it actually work yet as i haven't been at home for a few days.
+ath11k_blade = pkgs.runCommandNoCC "ath11k_blade" {} ''
+  mkdir -p $out/lib/firmware/WCN6855/hw2.0/
+  cp ${ath11_file} $out/lib/firmware/WCN6855/hw2.0/board-2.bin
+'';
+in
+  {
+    imports = [
+      <nixpkgs/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix>
 
-i did run it with qemu and i can see that both version of the files exist in the nix store so idk which one linux will actually load.
+    # Provide an initial copy of the NixOS channel so that the user
+    # doesn't need to run "nix-channel --update" first.
+    <nixpkgs/nixos/modules/installer/cd-dvd/channel.nix>
+  ];
+  isoImage.squashfsCompression = "gzip -Xcompression-level 1";
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/206381
+  # hardware.firmware = [ pkgs.wireless-regdb ath11k_blade ];
+  hardware.firmware = [ ath11k_blade ];
+  boot.kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackages;
+
+  console.keyMap = "fr";
+}
+```
