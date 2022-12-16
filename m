@@ -1,72 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.maestral: 1.6.4 -> 1.6.5
-Date: Fri, 16 Dec 2022 21:00:13 +0000
-Message-ID: <206453.patch.d62ef66317fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] maestral-gui: 1.6.4 -> 1.6.5
+Date: Fri, 16 Dec 2022 21:00:14 +0000
+Message-ID: <206453.patch.dbeea53715ca@nixpkgs.nixlore.dev>
 In-Reply-To: <206453@nixpkgs.nixlore.dev>
 References: <206453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206453/commits/d62ef66317fe1eddfe404a1f1b62c19b4522ecc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206453/commits/dbeea53715caf8730d6acf7d8b6a38d589daf12f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/maestral/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/maestral-qt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
-index 8c0dde7f9371..3effa9282562 100644
---- a/pkgs/development/python-modules/maestral/default.nix
-+++ b/pkgs/development/python-modules/maestral/default.nix
-@@ -9,6 +9,7 @@
- , desktop-notifier
- , dropbox
- , fasteners
-+, importlib-metadata
- , keyring
- , keyrings-alt
- , packaging
-@@ -20,14 +21,13 @@
- , survey
- , typing-extensions
- , watchdog
--, importlib-metadata
- , pytestCheckHook
- , nixosTests
- }:
+diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
+index 53994202d207..cc19511d87cc 100644
+--- a/pkgs/applications/networking/maestral-qt/default.nix
++++ b/pkgs/applications/networking/maestral-qt/default.nix
+@@ -7,14 +7,14 @@
  
- buildPythonPackage rec {
-   pname = "maestral";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "maestral-qt";
 -  version = "1.6.4";
 +  version = "1.6.5";
-   format = "pyproject";
+   disabled = python3.pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7";
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "SamSchott";
-     repo = "maestral";
+     repo = "maestral-qt";
      rev = "refs/tags/v${version}";
--    hash = "sha256-YKSZ87ue1jWItCa1aCnBw8+/2jlgTNc6Duc52ojUu1I=";
-+    hash = "sha256-YCPMPkvMaZ0uzTiiCbXFDpgDS0yGlfF0wKK2HhYmH+Y=";
+-    hash = "sha256-VoqZF2dJkKhaB2xSAtKLGbZJZjcfR1g8/aPcKnRuq8Y=";
++    hash = "sha256-yKsCM8LZ/GR/bc2WW+Ml1vSroB4iaxh09Az/B+aIVBU=";
    };
  
-   propagatedBuildInputs = [
-@@ -45,6 +45,7 @@ buildPythonPackage rec {
-     dbus-python
-     dropbox
-     fasteners
-+    importlib-metadata
-     keyring
-     keyrings-alt
-     packaging
-@@ -56,8 +57,6 @@ buildPythonPackage rec {
-     survey
-     typing-extensions
-     watchdog
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    importlib-metadata
-   ];
- 
-   makeWrapperArgs = [
+   format = "pyproject";
