@@ -1,48 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] pulseaudio: reference wrapped binaries in service files
-Date: Fri, 16 Dec 2022 15:03:18 +0000
-Message-ID: <206418.patch.6d3fc36c541a@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] Merge pull request #204655 from NixOS/backport-201792-to-release-22.11
+Date: Fri, 16 Dec 2022 15:03:19 +0000
+Message-ID: <206418.patch.6683dbadd5b3@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/6d3fc36c541ae715d43db5c1355890f39024b26f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/6683dbadd5b3d50480fe2f9c75b2ecf4c6ff55f1
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since commit 3871f8be8d6de48d5f094fbe90a09e42cc0b289c
-("pulseaudioFull: fix wrapGApp wrapping"), the pulseaudio service files
-have been referencing *unwrapped* binaries. This mostly hurts
-pulseaudioFull, where using unwrapped binaries means there's no High
-Fidelity A2DP profile at all. Plain pulseaudio (not -full) seems able to
-use A2DP profile with SBC codec, but not aptX, as the latter requires
-gstreamer / wrapper.
-
-Since the wrapping of pulseaudio is a bit complicated (see referenced
-commit), let's just fix the service files manually in preFixup.
-
-Ref https://github.com/NixOS/nixpkgs/issues/203919.
-
-(cherry picked from commit 9c17241ea426ab15f8fbba3bbf36d97c97ca7c2e)
----
- pkgs/servers/pulseaudio/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-index f1fc2a3573b7..056710a588f7 100644
---- a/pkgs/servers/pulseaudio/default.nix
-+++ b/pkgs/servers/pulseaudio/default.nix
-@@ -165,6 +165,11 @@ stdenv.mkDerivation rec {
-   + lib.optionalString (!libOnly) ''
-     mkdir -p $out/bin
-     ln -st $out/bin $out/.bin-unwrapped/*
-+
-+    # Ensure that service files use the wrapped binaries.
-+    find "$out" -name "*.service" | while read f; do
-+        substituteInPlace "$f" --replace "$out/.bin-unwrapped/" "$out/bin/"
-+    done
-   '';
- 
-   meta = {
+[nixlore: commit 6683dbadd5b3d50480fe2f9c75b2ecf4c6ff55f1 is a merge and has no patch of its own.]
