@@ -1,15 +1,15 @@
-From: "tacomilkshake" <tacomilkshake@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'NixOS:master' into master
-Date: Fri, 16 Dec 2022 20:31:13 +0000
-Message-ID: <206450.patch.a99eaf50d272@nixpkgs.nixlore.dev>
-In-Reply-To: <206450@nixpkgs.nixlore.dev>
-References: <206450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lgames: add updateScript, update
+Date: Fri, 16 Dec 2022 20:33:43 +0000
+Message-ID: <206398.merged.1671222823@nixpkgs.nixlore.dev>
+In-Reply-To: <206398@nixpkgs.nixlore.dev>
+References: <206398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206450/commits/a99eaf50d272ec66d89df1750192401d38d7a3f7
-X-GitHub-Login: tacomilkshake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206398
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a99eaf50d272ec66d89df1750192401d38d7a3f7 is a merge and has no patch of its own.]
+Merged into master as d895a5347be5cbc5c25368231df47cd632ba6f5f.
