@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "kilimnik" <kilimnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shadow: add tcb support
-Date: Fri, 16 Dec 2022 19:43:18 +0000
-Message-ID: <204836.c1355501241@nixpkgs.nixlore.dev>
-In-Reply-To: <204836@nixpkgs.nixlore.dev>
-References: <204836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-connect-go: 1.3.1 -> 1.4.1
+Date: Fri, 16 Dec 2022 20:04:42 +0000
+Message-ID: <204825.r1221398625@nixpkgs.nixlore.dev>
+In-Reply-To: <204825@nixpkgs.nixlore.dev>
+References: <204825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204836#issuecomment-1355501241
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204825#pullrequestreview-1221398625
+X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased PR.
+Approved.
+
+Reviewed-by: kilimnik <kilimnik@users.noreply.github.com>
