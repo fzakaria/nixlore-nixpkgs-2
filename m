@@ -1,27 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dumb-init: fix musl
-Date: Fri, 16 Dec 2022 17:38:42 +0000
-Message-ID: <206434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dumb-init: fix musl
+Date: Fri, 16 Dec 2022 17:38:43 +0000
+Message-ID: <206434.patch.9d302270e6d7@nixpkgs.nixlore.dev>
+In-Reply-To: <206434@nixpkgs.nixlore.dev>
+References: <206434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206434/commits/9d302270e6d78a69f8953aa25b808cc31d4150c1
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dumb-init: fix musl
-
-Tested in `linux-x86_64` as: `nix build .#pkgsMusl.dumb-init`
-
-Without this patch master fails as:
-![image](https://user-images.githubusercontent.com/5861043/208156742-078a9f3d-064f-475d-9de1-946d622e4109.png)
-
-Musl is supported: https://github.com/Yelp/dumb-init#building-with-musl
-
 ---
-This PR is ready for review. Feel free to review it.
+ pkgs/applications/virtualization/dumb-init/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/206434
-base-commit: bf4294b338a33ee6bdd3115601539a63f62372a9
+diff --git a/pkgs/applications/virtualization/dumb-init/default.nix b/pkgs/applications/virtualization/dumb-init/default.nix
+index bb265dc5488a..fa408cb910bc 100644
+--- a/pkgs/applications/virtualization/dumb-init/default.nix
++++ b/pkgs/applications/virtualization/dumb-init/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-aRh0xfmp+ToXIYjYaducTpZUHndZ5HlFZpFhzJ3yKgs=";
+   };
+ 
+-  buildInputs = [ glibc.static ];
++  buildInputs = lib.optionals (!stdenv.hostPlatform.isMusl) [ glibc.static ];
+ 
+   installPhase = ''
+     runHook preInstall
