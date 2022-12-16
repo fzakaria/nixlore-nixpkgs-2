@@ -1,15 +1,42 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] Merge pull request #204992 from NixOS/backport-204548-to-release-22.11
-Date: Fri, 16 Dec 2022 15:04:14 +0000
-Message-ID: <206418.patch.eefde5fef656@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] php82: 8.2.0-rc7 -> 8.2.0
+Date: Fri, 16 Dec 2022 15:04:15 +0000
+Message-ID: <206418.patch.dd438615f30f@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/eefde5fef6560c2067d851b40b48edd0d436c77a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/dd438615f30f664718e717b3d55191193f80b4e3
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit eefde5fef6560c2067d851b40b48edd0d436c77a is a merge and has no patch of its own.]
+(cherry picked from commit d7cf24f2fad97b023384946681b32082151aebdc)
+---
+ pkgs/development/interpreters/php/8.2.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
+index 6ea49852a40e..1ac48d7f0575 100644
+--- a/pkgs/development/interpreters/php/8.2.nix
++++ b/pkgs/development/interpreters/php/8.2.nix
+@@ -1,17 +1,9 @@
+ { callPackage, lib, stdenv, fetchurl, ... }@_args:
+ 
+ let
+-  hash = "sha256-MSBENMUl+F5k9manZvYjRDY3YWsYToZSQU9hmhJ8Xvc=";
+-
+   base = callPackage ./generic.nix (_args // {
+     version = "8.2.0";
+-    phpAttrsOverrides = attrs: attrs // {
+-      src = fetchurl {
+-        url = "https://downloads.php.net/~pierrick/php-8.2.0RC7.tar.xz";
+-        inherit hash;
+-      };
+-    };
+-    inherit hash;
++    hash = "sha256-G/T8pmP5PZ4LSQm9bq4Fg6HOOD5/Bd8Sbyjycvof1Ro=";
+   });
+ 
+ in
