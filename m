@@ -1,46 +1,19 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.73.1 -> 1.74.1
-Date: Fri, 16 Dec 2022 00:23:17 +0000
-Message-ID: <206324.patch.0f3ee1cc160c@nixpkgs.nixlore.dev>
-In-Reply-To: <206324@nixpkgs.nixlore.dev>
-References: <206324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustc: 1.65.0 -> 1.66.0
+Date: Fri, 16 Dec 2022 00:24:04 +0000
+Message-ID: <206270.c1353939573@nixpkgs.nixlore.dev>
+In-Reply-To: <206270@nixpkgs.nixlore.dev>
+References: <206270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206324/commits/0f3ee1cc160c4046b00ee8280942737dc7d9c5dc
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206270#issuecomment-1353939573
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Turns out building 11k packages wasn't needed to figure out the issue.
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 5f7204012762..1e1db2ea8937 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -18,17 +18,17 @@ let
-   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1m5mz6wdrivqrw699iivvh62bdn4yzm6hmph455sdyvk5icq59dq";
--    x86_64-darwin = "1zn0h9p05kb3fcn816fpxh8asaglycjmpiwkrmxd0s8jwjq7m4gn";
--    aarch64-linux = "1gs810iz08jxqfhcgi6ab41m46ib5h3m7i3pnyvlimxx99r5lirf";
--    aarch64-darwin = "1dvasr1h28snxi33m6yx95pp3jd4irwy6yav4ilwrcl22cf6ybvi";
--    armv7l-linux = "1j5vrpdaqihcr02pdsd5nz07zsk0027xmkfp30npnjy1gjrjvnim";
-+    x86_64-linux = "0f5l720gc47dygbk7mahx7pb088a8bfrnf69j3igvczbnfapx5sy";
-+    x86_64-darwin = "0qmji8bfnqvrxv4yk3rscvns1hk5wfwwdng8jblh5bilf657g1fc";
-+    aarch64-linux = "0qcmcsb97q303izhw8k4242nsb72my1vnf24hsfml4vr76f5qqbd";
-+    aarch64-darwin = "1cc8p5s8vr5bml715yx2lzkqa9q85rziswrhl1d11zagymvswjzn";
-+    armv7l-linux = "086c3wazjk30f8r8dgi0bjsvzcc6sa9d80cy4500pim7rb7s6ppn";
-   }.${system} or throwSystem;
- in
-   callPackage ./generic.nix rec {
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.73.1";
-+    version = "1.74.1";
-     pname = "vscode";
- 
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
+I've described the strategy for dealing with this in 70d39d1679e38e018a540de0a582f97e6a89cff7, as well as added a note that I *believe* is correct in ebce964b12f5c99d9f30b2bbe2e0f43e3c4e4713. Let me know if anything is unclear.
+
+cc @zowoq
