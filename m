@@ -1,60 +1,48 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] maintainers: remove and add hmenke
-Date: Fri, 16 Dec 2022 15:03:17 +0000
-Message-ID: <206418.patch.8cb3a6b4f5ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] pulseaudio: reference wrapped binaries in service files
+Date: Fri, 16 Dec 2022 15:03:18 +0000
+Message-ID: <206418.patch.6d3fc36c541a@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/8cb3a6b4f5eeb09684cdcaa5805477f6eba21c4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/6d3fc36c541ae715d43db5c1355890f39024b26f
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit da053d008fb0761a572cc1270b625c4e64c99da7)
----
- nixos/tests/alps.nix                   | 3 +++
- pkgs/os-specific/linux/zfs/default.nix | 2 +-
- pkgs/servers/alps/default.nix          | 2 +-
- 3 files changed, 5 insertions(+), 2 deletions(-)
+Since commit 3871f8be8d6de48d5f094fbe90a09e42cc0b289c
+("pulseaudioFull: fix wrapGApp wrapping"), the pulseaudio service files
+have been referencing *unwrapped* binaries. This mostly hurts
+pulseaudioFull, where using unwrapped binaries means there's no High
+Fidelity A2DP profile at all. Plain pulseaudio (not -full) seems able to
+use A2DP profile with SBC codec, but not aptX, as the latter requires
+gstreamer / wrapper.
 
-diff --git a/nixos/tests/alps.nix b/nixos/tests/alps.nix
-index 3c30be1c1887..9756f2d4da15 100644
---- a/nixos/tests/alps.nix
-+++ b/nixos/tests/alps.nix
-@@ -4,6 +4,9 @@ let
- in
- import ./make-test-python.nix ({ pkgs, ... }: {
-   name = "alps";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ hmenke ];
-+  };
+Since the wrapping of pulseaudio is a bit complicated (see referenced
+commit), let's just fix the service files manually in preFixup.
+
+Ref https://github.com/NixOS/nixpkgs/issues/203919.
+
+(cherry picked from commit 9c17241ea426ab15f8fbba3bbf36d97c97ca7c2e)
+---
+ pkgs/servers/pulseaudio/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+index f1fc2a3573b7..056710a588f7 100644
+--- a/pkgs/servers/pulseaudio/default.nix
++++ b/pkgs/servers/pulseaudio/default.nix
+@@ -165,6 +165,11 @@ stdenv.mkDerivation rec {
+   + lib.optionalString (!libOnly) ''
+     mkdir -p $out/bin
+     ln -st $out/bin $out/.bin-unwrapped/*
++
++    # Ensure that service files use the wrapped binaries.
++    find "$out" -name "*.service" | while read f; do
++        substituteInPlace "$f" --replace "$out/.bin-unwrapped/" "$out/bin/"
++    done
+   '';
  
-   nodes = {
-     server = {
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index b9fa8cff934b..eb4e8875f042 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -203,7 +203,7 @@ let
-         changelog = "https://github.com/openzfs/zfs/releases/tag/zfs-${version}";
-         license = lib.licenses.cddl;
-         platforms = lib.platforms.linux;
--        maintainers = with lib.maintainers; [ hmenke jcumming jonringer wizeman globin ];
-+        maintainers = with lib.maintainers; [ jcumming jonringer wizeman globin ];
-         mainProgram = "zfs";
-         # If your Linux kernel version is not yet supported by zfs, try zfsUnstable.
-         # On NixOS set the option boot.zfs.enableUnstable.
-diff --git a/pkgs/servers/alps/default.nix b/pkgs/servers/alps/default.nix
-index 6ce373dce268..7815cedd8c86 100644
---- a/pkgs/servers/alps/default.nix
-+++ b/pkgs/servers/alps/default.nix
-@@ -45,6 +45,6 @@ buildGoModule rec {
-     description = "A simple and extensible webmail.";
-     homepage = "https://git.sr.ht/~migadu/alps";
-     license = licenses.mit;
--    maintainers = with maintainers; [ gordias booklearner madonius ];
-+    maintainers = with maintainers; [ gordias booklearner madonius hmenke ];
-   };
- }
+   meta = {
