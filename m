@@ -1,22 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cudaPackages: add cudaFlags
-Date: Fri, 16 Dec 2022 07:47:54 +0000
-Message-ID: <205351.rc1050456116@nixpkgs.nixlore.dev>
-In-Reply-To: <205351.rc1044821911@nixpkgs.nixlore.dev>
-References: <205351@nixpkgs.nixlore.dev> <205351.rc1044821911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 16.4.0 -> 16.7.0
+Date: Fri, 16 Dec 2022 09:27:40 +0000
+Message-ID: <205313.merged.1671182860@nixpkgs.nixlore.dev>
+In-Reply-To: <205313@nixpkgs.nixlore.dev>
+References: <205313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205351#discussion_r1050456116
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205313
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -3,7 +3,6 @@
->    mklDnnSupport ? true, useSystemNccl ? true,
->    MPISupport ? false, mpi,
->    buildDocs ? false,
-> -  cudaArchList ? null,
-
-https://github.com/NixOS/nixpkgs/pull/205351#discussion_r1050455594
+Merged into master as c737ee25f3cec6a4c6a93f4eb85c0deb80724ff5.
