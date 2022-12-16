@@ -1,44 +1,51 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] ssm-agent: apply patch for CVE-2022-29527
-Date: Fri, 16 Dec 2022 15:04:17 +0000
-Message-ID: <206418.patch.83541866d169@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] imagemagick6: 6.9.12-26 -> 6.9.12-68
+Date: Fri, 16 Dec 2022 15:04:18 +0000
+Message-ID: <206418.patch.b3f03afc977d@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/83541866d169979f9db50c32f56984322c9a333d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/b3f03afc977db3a76a180eb3b66fe45ab1108b48
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2145ef28e265cc82bcca798c0a72b749c609de8b)
----
- pkgs/applications/networking/cluster/ssm-agent/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Fixes CVE-2022-1114, CVE-2022-1115, CVE-2022-3213, CVE-2022-32545, CVE-2022-32546 and CVE-2022-32547.
 
-diff --git a/pkgs/applications/networking/cluster/ssm-agent/default.nix b/pkgs/applications/networking/cluster/ssm-agent/default.nix
-index 86b48633c253..baf85847875c 100644
---- a/pkgs/applications/networking/cluster/ssm-agent/default.nix
-+++ b/pkgs/applications/networking/cluster/ssm-agent/default.nix
-@@ -3,6 +3,7 @@
- , buildGoPackage
- , makeWrapper
- , fetchFromGitHub
-+, fetchpatch
- , coreutils
- , nettools
- , dmidecode
-@@ -47,6 +48,12 @@ buildGoPackage rec {
-     # They used constants from another package that I couldn't figure
-     # out how to resolve, so hardcoded the constants.
-     ./0002-version-gen-don-t-use-unnecessary-constants.patch
-+
-+    (fetchpatch {
-+      name = "CVE-2022-29527.patch";
-+      url = "https://github.com/aws/amazon-ssm-agent/commit/0fe8ae99b2ff25649c7b86d3bc05fc037400aca7.patch";
-+      sha256 = "sha256-5g14CxhsHLIgs1Vkfw8FCKEJ4AebNqZKf3ZzoAN/T9U=";
-+    })
-   ];
+https://github.com/ImageMagick/Website6/blob/91af8aa460a43f8a3bb2be22922a8c35efbe8388/ChangeLog.md
+(cherry picked from commit a1f5263a86bc057901208398ae08252c5c974f78)
+---
+ pkgs/applications/graphics/ImageMagick/6.x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
+index d0b76706dc92..e09de1b25023 100644
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
++++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
+@@ -35,13 +35,13 @@ in
  
-   preConfigure = ''
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "6.9.12-26";
++  version = "6.9.12-68";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick6";
+     rev = version;
+-    sha256 = "sha256-oNorY/93jk1v5BS1T3wqctXuzV4o8JlyZtHnsNYmO4U=";
++    sha256 = "sha256-slQcA0cblxtG/1DiJx5swUh7Kfwgz5HG70eqJFLaQJI=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional libXtSupport libXt
+     ++ lib.optional libwebpSupport libwebp;
+ 
+-  doCheck = false; # fails 6 out of 76 tests
++  doCheck = false; # fails 2 out of 76 tests
+ 
+   postInstall = ''
+     (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
