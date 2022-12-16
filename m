@@ -1,39 +1,72 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] loccount: 1.2 -> 2.14
-Date: Fri, 16 Dec 2022 14:23:41 +0000
-Message-ID: <206410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] loccount: 1.2 -> 2.14
+Date: Fri, 16 Dec 2022 14:23:42 +0000
+Message-ID: <206410.patch.f914350e81dc@nixpkgs.nixlore.dev>
+In-Reply-To: <206410@nixpkgs.nixlore.dev>
+References: <206410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206410/commits/f914350e81dc038d518dd58c442beb8bfc38f5a1
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206410
-base-commit: 64d2ee501cdcc54b03f337d5a690a2f6ca3322ef
+ .../tools/misc/loccount/default.nix           | 30 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/loccount/default.nix b/pkgs/development/tools/misc/loccount/default.nix
+index 32a14404c606..5fd519eb06a5 100644
+--- a/pkgs/development/tools/misc/loccount/default.nix
++++ b/pkgs/development/tools/misc/loccount/default.nix
+@@ -1,18 +1,29 @@
+-{ lib, buildGoPackage, fetchFromGitLab }:
+-buildGoPackage rec {
++{ lib, buildGoModule, fetchFromGitLab, python3 }:
++buildGoModule rec {
+   pname = "loccount";
+-  version = "1.2";
+-
+-  goPackagePath = "gitlab.com/esr/loccount";
+-  excludedPackages = "tests";
++  version = "2.14";
+ 
+   src = fetchFromGitLab {
+     owner = "esr";
+     repo = "loccount";
+     rev = version;
+-    sha256 = "18z7ai7wy2k9yd3w65d37apfqs3h9bc2c15y7v1bydppi44zfsdk";
++    hash = "sha256-9tzDNwWM4uzxC+xqM603l8EIqYrGUUvZgSe6r1EyHi8=";
+   };
+ 
++  vendorHash = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
++
++  excludedPackages = "tests";
++
++  nativeBuildInputs = [ python3 ];
++
++  ldflags = [ "-s" "-w" ];
++
++  preBuild = ''
++    patchShebangs --build tablegen.py
++
++    go generate
++  '';
++
+   meta = with lib; {
+     description = "Re-implementation of sloccount in Go";
+     longDescription = ''
+@@ -26,10 +37,9 @@ buildGoPackage rec {
+       an exception; loccount corrects buggy counting of single-quote multiline
+       literals in sloccount 2.26.
+     '';
+-    homepage="https://gitlab.com/esr/loccount";
+-    downloadPage="https://gitlab.com/esr/loccount/tree/master";
++    homepage = "https://gitlab.com/esr/loccount";
++    downloadPage = "https://gitlab.com/esr/loccount/tree/master";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ calvertvl ];
+-    platforms = platforms.unix;
+   };
+ }
