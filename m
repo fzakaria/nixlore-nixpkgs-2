@@ -1,90 +1,84 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] rocprofiler: init at 5.4.0
-Date: Fri, 16 Dec 2022 15:45:20 +0000
-Message-ID: <206421.patch.b94354510967@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] roctracer: init at 5.4.0
+Date: Fri, 16 Dec 2022 15:45:21 +0000
+Message-ID: <206421.patch.5b74e4ef126b@nixpkgs.nixlore.dev>
 In-Reply-To: <206421@nixpkgs.nixlore.dev>
 References: <206421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421/commits/b943545109674c85163b9e034a6f4798262ef3c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421/commits/5b74e4ef126b19831cdcaa6f3b7052fb4d637162
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...0000-dont-require-hsa_amd_aqlprofile.patch | 20 ++++++
- .../libraries/rocprofiler/default.nix         | 65 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 3 files changed, 89 insertions(+)
- create mode 100644 pkgs/development/libraries/rocprofiler/0000-dont-require-hsa_amd_aqlprofile.patch
- create mode 100644 pkgs/development/libraries/rocprofiler/default.nix
+ .../libraries/roctracer/default.nix           | 97 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 +
+ 2 files changed, 102 insertions(+)
+ create mode 100644 pkgs/development/libraries/roctracer/default.nix
 
-diff --git a/pkgs/development/libraries/rocprofiler/0000-dont-require-hsa_amd_aqlprofile.patch b/pkgs/development/libraries/rocprofiler/0000-dont-require-hsa_amd_aqlprofile.patch
+diff --git a/pkgs/development/libraries/roctracer/default.nix b/pkgs/development/libraries/roctracer/default.nix
 new file mode 100644
-index 000000000000..b70163b08e48
+index 000000000000..b8d1902d468d
 --- /dev/null
-+++ b/pkgs/development/libraries/rocprofiler/0000-dont-require-hsa_amd_aqlprofile.patch
-@@ -0,0 +1,20 @@
-+diff --git a/src/util/hsa_rsrc_factory.cpp b/src/util/hsa_rsrc_factory.cpp
-+index 643ff16..c08d98f 100644
-+--- a/src/util/hsa_rsrc_factory.cpp
-++++ b/src/util/hsa_rsrc_factory.cpp
-+@@ -127,15 +127,6 @@ HsaRsrcFactory::HsaRsrcFactory(bool initialize_hsa) : initialize_hsa_(initialize
-+   if (cpu_pool_ == NULL) CHECK_STATUS("CPU memory pool is not found", HSA_STATUS_ERROR);
-+   if (kern_arg_pool_ == NULL) CHECK_STATUS("Kern-arg memory pool is not found", HSA_STATUS_ERROR);
-+
-+-  // Get AqlProfile API table
-+-  aqlprofile_api_ = {0};
-+-#ifdef ROCP_LD_AQLPROFILE
-+-  status = LoadAqlProfileLib(&aqlprofile_api_);
-+-#else
-+-  status = hsa_api_.hsa_system_get_major_extension_table(HSA_EXTENSION_AMD_AQLPROFILE, hsa_ven_amd_aqlprofile_VERSION_MAJOR, sizeof(aqlprofile_api_), &aqlprofile_api_);
-+-#endif
-+-  CHECK_STATUS("aqlprofile API table load failed", status);
-+-
-+   // Get Loader API table
-+   loader_api_ = {0};
-+   status = hsa_api_.hsa_system_get_major_extension_table(HSA_EXTENSION_AMD_LOADER, 1, sizeof(loader_api_), &loader_api_);
-diff --git a/pkgs/development/libraries/rocprofiler/default.nix b/pkgs/development/libraries/rocprofiler/default.nix
-new file mode 100644
-index 000000000000..0d0639edbe53
---- /dev/null
-+++ b/pkgs/development/libraries/rocprofiler/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/libraries/roctracer/default.nix
+@@ -0,0 +1,97 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, rocmUpdateScript
 +, cmake
-+, rocm-runtime
-+, rocm-thunk
-+, roctracer
-+, numactl
++, clang
++, hip
++, rocm-device-libs
++, rocprofiler
++, libxml2
++, doxygen
++, graphviz
++, python3Packages
++, buildDocs ? false # Nothing seems to be generated, so not making the output
++, buildTests ? false
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocprofiler";
++  pname = "roctracer";
 +  version = "5.4.0";
++
++  outputs = [
++    "out"
++  ] ++ lib.optionals buildDocs [
++    "doc"
++  ] ++ lib.optionals buildTests [
++    "test"
++  ];
 +
 +  src = fetchFromGitHub {
 +    owner = "ROCm-Developer-Tools";
-+    repo = "rocprofiler";
++    repo = "roctracer";
 +    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-CpD/+soMN8WTeSb5X7dsnZ596PMkw+4EVsVSvFtKCak=";
++    hash = "sha256-hDo/tz39/m6lKqLg3UJi3LWWF7/QUtVDymZY1O8L4IQ=";
 +  };
 +
-+  patches = [ ./0000-dont-require-hsa_amd_aqlprofile.patch ];
-+  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++    clang
++    hip
++  ] ++ lib.optionals buildDocs [
++    doxygen
++    graphviz
++  ];
 +
 +  buildInputs = [
-+    rocm-thunk
-+    rocm-runtime
-+    numactl
++    rocm-device-libs
++    rocprofiler
++    libxml2
++    python3Packages.python
++    python3Packages.cppheaderparser
 +  ];
 +
 +  cmakeFlags = [
-+    "-DPROF_API_HEADER_PATH=${roctracer.src}/inc/ext"
++    "-DCMAKE_MODULE_PATH=${hip}/hip/cmake"
 +    # Manually define CMAKE_INSTALL_<DIR>
 +    # See: https://github.com/NixOS/nixpkgs/pull/197838
 +    "-DCMAKE_INSTALL_BINDIR=bin"
@@ -93,14 +87,24 @@ index 000000000000..0d0639edbe53
 +  ];
 +
 +  postPatch = ''
-+    patchShebangs bin test
-+
-+    substituteInPlace cmake_modules/env.cmake \
-+      --replace "FATAL_ERROR \"AQL_PROFILE" "WARNING \"AQL_PROFILE"
++    export HIP_DEVICE_LIB_PATH=${rocm-device-libs}/amdgcn/bitcode
++  '' + lib.optionalString (!buildTests) ''
++    substituteInPlace CMakeLists.txt \
++      --replace "add_subdirectory(test)" ""
 +  '';
 +
-+  postInstall = ''
-+    patchelf --set-rpath $out/lib:${lib.makeLibraryPath finalAttrs.buildInputs} $out/lib/rocprofiler/librocprof-tool.so
++  # Tests always fail, probably need GPU
++  # doCheck = buildTests;
++
++  postInstall = lib.optionalString buildDocs ''
++    mkdir -p $doc
++  '' + lib.optionalString buildTests ''
++    mkdir -p $test/bin
++    # Not sure why this is an install target
++    find $out/test -executable -type f -exec mv {} $test/bin \;
++    rm $test/bin/{*.sh,*.py}
++    patchelf --set-rpath $out/lib:${lib.makeLibraryPath (finalAttrs.buildInputs ++ [ hip ])} $test/bin/*
++    rm -rf $out/test
 +  '';
 +
 +  passthru.updateScript = rocmUpdateScript {
@@ -110,25 +114,26 @@ index 000000000000..0d0639edbe53
 +  };
 +
 +  meta = with lib; {
-+    description = "Profiling with perf-counters and derived metrics";
-+    homepage = "https://github.com/ROCm-Developer-Tools/rocprofiler";
++    description = "Tracer callback/activity library";
++    homepage = "https://github.com/ROCm-Developer-Tools/roctracer";
 +    license = with licenses; [ mit ]; # mitx11
 +    maintainers = teams.rocm.members;
-+    broken = finalAttrs.version != stdenv.cc.version;
++    broken = finalAttrs.version != hip.version;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08f3d9f25ba2..228dc4a6b4d6 100644
+index 228dc4a6b4d6..f08c9638029f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15137,6 +15137,10 @@ with pkgs;
-     stdenv = rocmClangStdenv;
-   };
+@@ -15287,6 +15287,11 @@ with pkgs;
  
-+  rocprofiler = callPackage ../development/libraries/rocprofiler {
-+    stdenv = rocmClangStdenv;
+   rocmUpdateScript = callPackage ../development/rocm-modules/update-script { };
+ 
++  # Requires GCC
++  roctracer = callPackage ../development/libraries/roctracer {
++    inherit (llvmPackages_rocm) clang;
 +  };
 +
-   clang-ocl = callPackage ../development/libraries/clang-ocl {
-     stdenv = rocmClangStdenv;
+   rtags = callPackage ../development/tools/rtags {
+     inherit (darwin) apple_sdk;
    };
