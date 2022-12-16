@@ -1,23 +1,90 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust toolchain can't build hello world crate on `aarch64-darwin`
-Date: Fri, 16 Dec 2022 14:26:40 +0000
-Message-ID: <206242.c1354935521@nixpkgs.nixlore.dev>
-In-Reply-To: <206242@nixpkgs.nixlore.dev>
-References: <206242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Xfce 4.18
+Date: Fri, 16 Dec 2022 14:27:44 +0000
+Message-ID: <206282.c1354936955@nixpkgs.nixlore.dev>
+In-Reply-To: <206282@nixpkgs.nixlore.dev>
+References: <206282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206242#issuecomment-1354935521
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206282#issuecomment-1354936955
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So this is going to sound weird, but does nix-shell -p libiconv properly set LIBRARY_PATH? (Not sure off the top of my head.)
-> 
-> No, but it does set two more other environment variables: `NIX_CFLAGS_COMPILE` and `NIX_LDFLAGS` which makes things work. I'm guessing that `NIX_LDFLAGS` is probably picked up by the ld wrapper.
+Result of `nixpkgs-review pr 206282` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Correct, yup.
+  7 packages marked as broken and skipped:
 
-> Interesting, so it looks like the nix3-shell isn't really a full replacement yet. Anyway, that's certainly a topic for a separate issue!
+- catfish
+- lightdm_gtk_greeter
+- xfce.thunar-bare
+- xfce.xfce4-embed-plugin
+- xfce.xfce4-hardware-monitor-plugin
+- xfce.xfce4-namebar-plugin
+- xmonad_log_applet_xfce
 
-Yeah, they use completely different methods of adding dependencies to the shell. Feel free to file an issue at https://github.com/NixOS/nix if you'd like, even if just for clarification of why the behavior is different/if it's intentional or not :)
+  62 packages built:
+
+- caffeine-ng
+- lightdm-gtk-greeter
+- pragha
+- xfce.catfish
+- xfce.exo
+- xfce.garcon
+- xfce.gigolo
+- xfce.libxfce4ui
+- xfce.libxfce4util
+- xfce.mousepad
+- xfce.orage
+- xfce.parole
+- xfce.ristretto
+- xfce.thunar
+- xfce.thunar-archive-plugin
+- xfce.thunar-dropbox-plugin
+- xfce.thunar-media-tags-plugin
+- xfce.thunar-volman
+- xfce.tumbler
+- xfce.xfburn
+- xfce.xfce4-appfinder
+- xfce.xfce4-battery-plugin
+- xfce.xfce4-clipman-plugin
+- xfce.xfce4-cpufreq-plugin
+- xfce.xfce4-cpugraph-plugin
+- xfce.xfce4-datetime-plugin
+- xfce.xfce4-dev-tools
+- xfce.xfce4-dict
+- xfce.xfce4-dockbarx-plugin
+- xfce.xfce4-eyes-plugin
+- xfce.xfce4-fsguard-plugin
+- xfce.xfce4-genmon-plugin
+- xfce.xfce4-i3-workspaces-plugin
+- xfce.xfce4-mailwatch-plugin
+- xfce.xfce4-mpc-plugin
+- xfce.xfce4-netload-plugin
+- xfce.xfce4-notes-plugin
+- xfce.xfce4-notifyd
+- xfce.xfce4-panel
+- xfce.xfce4-panel-profiles
+- xfce.xfce4-power-manager
+- xfce.xfce4-pulseaudio-plugin
+- xfce.xfce4-screensaver
+- xfce.xfce4-screenshooter
+- xfce.xfce4-sensors-plugin
+- xfce.xfce4-session
+- xfce.xfce4-settings
+- xfce.xfce4-systemload-plugin
+- xfce.xfce4-taskmanager
+- xfce.xfce4-terminal
+- xfce.xfce4-time-out-plugin
+- xfce.xfce4-timer-plugin
+- xfce.xfce4-verve-plugin
+- xfce.xfce4-volumed-pulse
+- xfce.xfce4-weather-plugin
+- xfce.xfce4-whiskermenu-plugin
+- xfce.xfce4-windowck-plugin
+- xfce.xfce4-xkb-plugin
+- xfce.xfconf
+- xfce.xfdashboard
+- xfce.xfdesktop
+- xfce.xfwm4
