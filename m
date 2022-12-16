@@ -1,23 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fix splicing in overrideAttrs
-Date: Fri, 16 Dec 2022 19:01:02 +0000
-Message-ID: <201734.rc1051067719@nixpkgs.nixlore.dev>
-In-Reply-To: <201734@nixpkgs.nixlore.dev>
-References: <201734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maestro: 1.11.3 -> 1.17.2
+Date: Fri, 16 Dec 2022 19:02:36 +0000
+Message-ID: <201563.c1355439606@nixpkgs.nixlore.dev>
+In-Reply-To: <201563@nixpkgs.nixlore.dev>
+References: <201563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734#discussion_r1051067719
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201563#issuecomment-1355439606
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-> @@ -19,9 +19,9 @@ let
->        ff = f origArgs;
->        overrideWith = newArgs: origArgs // (if pkgs.lib.isFunction newArgs then newArgs origArgs else newArgs);
->      in
-> -      if builtins.isAttrs ff then (ff // {
-> +      if builtins.isAttrs ff then ff.overrideAttrs (previousAttrs: { passthru = (previousAttrs.passthru or {}) // {
+Result of `nixpkgs-review pr 201563` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For performance, it'd be better to `composeExtensions` (or similar) this to the `origArgs`. That way we don't evaluate all python packages twice.
+  1 package built:
+
+- maestro
