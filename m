@@ -1,125 +1,67 @@
 From: "Oleksandr Chupryna" <ochupryna@twingate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] twingate: init at 1.0.60
-Date: Fri, 16 Dec 2022 15:03:30 +0000
-Message-ID: <206418.patch.c5a8cecf397e@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] nixos/twingate: init module
+Date: Fri, 16 Dec 2022 15:03:31 +0000
+Message-ID: <206418.patch.186d9c11c830@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/c5a8cecf397e9b519c082b9a80ef1faa0902269c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/186d9c11c8300c8ac3c1a1c7d002ecb292c94d15
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3abe0af96b10f5a8737ac76bf75523aeab86be76)
+(cherry picked from commit acf17b3b4b2d42707078a6aedf9e3822b30fb7a9)
 ---
- .../from_md/release-notes/rl-2111.section.xml |  8 +++
- .../manual/release-notes/rl-2111.section.md   |  2 +
- .../networking/twingate/default.nix           | 51 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 63 insertions(+)
- create mode 100644 pkgs/applications/networking/twingate/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/services/networking/twingate.nix  | 28 +++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 nixos/modules/services/networking/twingate.nix
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index 688f0f47676c..9b6e755fd470 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -561,6 +561,14 @@
-           <link xlink:href="options.html#opt-services.prometheus.exporters.smartctl.enable">services.prometheus.exporters.smartctl</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://docs.twingate.com/docs/linux">twingate</link>,
-+          a high performance, easy to use zero trust solution that
-+          enables access to private resources from any device with
-+          better security than a VPN.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-incompatibilities">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 1ff2e826c601..fc4b44957c36 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -164,6 +164,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - [smartctl_exporter](https://github.com/prometheus-community/smartctl_exporter), a Prometheus exporter for [S.M.A.R.T.](https://en.wikipedia.org/wiki/S.M.A.R.T.) data. Available as [services.prometheus.exporters.smartctl](options.html#opt-services.prometheus.exporters.smartctl.enable).
- 
-+- [twingate](https://docs.twingate.com/docs/linux), a high performance, easy to use zero trust solution that enables access to private resources from any device with better security than a VPN.
-+
- ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
- 
- - The NixOS VM test framework, `pkgs.nixosTest`/`make-test-python.nix` (`pkgs.testers.nixosTest` since 22.05), now requires detaching commands such as `succeed("foo &")` and `succeed("foo | xclip -i")` to close stdout.
-diff --git a/pkgs/applications/networking/twingate/default.nix b/pkgs/applications/networking/twingate/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0beaf5a85a1c..f4e59c29b86d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -983,6 +983,7 @@
+   ./services/networking/tox-node.nix
+   ./services/networking/toxvpn.nix
+   ./services/networking/tvheadend.nix
++  ./services/networking/twingate.nix
+   ./services/networking/ucarp.nix
+   ./services/networking/unbound.nix
+   ./services/networking/unifi.nix
+diff --git a/nixos/modules/services/networking/twingate.nix b/nixos/modules/services/networking/twingate.nix
 new file mode 100644
-index 000000000000..33e0820bec9f
+index 000000000000..17140bffd218
 --- /dev/null
-+++ b/pkgs/applications/networking/twingate/default.nix
-@@ -0,0 +1,51 @@
-+{ autoPatchelfHook
-+, curl
-+, dpkg
-+, dbus
-+, fetchurl
-+, lib
-+, libnl
-+, udev
-+, cryptsetup
-+, stdenv
-+}:
++++ b/nixos/modules/services/networking/twingate.nix
+@@ -0,0 +1,28 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "twingate";
-+  version = "1.0.60";
++with lib;
 +
-+  src = fetchurl {
-+    url = "https://binaries.twingate.com/client/linux/DEB/${version}/twingate-amd64.deb";
-+    sha256 = "b308c422af8a33ecd58e21a10a72c353351a189df67006e38d1ec029a93d5678";
++let
++  cfg = config.services.twingate;
++
++in {
++
++  options.services.twingate = {
++    enable = mkEnableOption (lib.mdDoc "Twingate Client daemon");
 +  };
 +
-+  buildInputs = [ dbus curl libnl udev cryptsetup ];
-+  nativeBuildInputs = [ dpkg autoPatchelfHook ];
++  config = mkIf cfg.enable {
 +
-+  unpackCmd = "mkdir root ; dpkg-deb -x $curSrc root";
++    networking.firewall.checkReversePath = lib.mkDefault false;
++    networking.networkmanager.enable = true;
 +
-+  postPatch = ''
-+    while read file; do
-+      substituteInPlace "$file" \
-+        --replace "/usr/bin" "$out/bin" \
-+        --replace "/usr/sbin" "$out/bin"
-+    done < <(find etc usr/lib usr/share -type f)
-+  '';
++    environment.systemPackages = [ pkgs.twingate ]; # for the CLI
++    systemd.packages = [ pkgs.twingate ];
 +
-+  installPhase = ''
-+    mkdir $out
-+    mv etc $out/
-+    mv usr/bin $out/bin
-+    mv usr/sbin/* $out/bin
-+    mv usr/lib $out/lib
-+    mv usr/share $out/share
-+  '';
++    systemd.services.twingate.preStart = ''
++      cp -r -n ${pkgs.twingate}/etc/twingate/. /etc/twingate/
++    '';
 +
-+  meta = with lib; {
-+    description = "Twingate Client";
-+    homepage = "https://twingate.com";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ tonyshkurenko ];
-+    platforms = platforms.linux;
++    systemd.services.twingate.wantedBy = [ "multi-user.target" ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a89e54b2f56e..f94fdc407599 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25903,6 +25903,8 @@ with pkgs;
- 
-   twa = callPackage ../tools/networking/twa { };
- 
-+  twingate = callPackage ../applications/networking/twingate { };
-+
-   # Upstream U-Boots:
-   inherit (callPackage ../misc/uboot {})
-     buildUBoot
