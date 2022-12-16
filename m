@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rigsofrods: 0.4.7.0 -> 2022.12
-Date: Fri, 16 Dec 2022 10:10:03 +0000
-Message-ID: <198487.c1354503303@nixpkgs.nixlore.dev>
-In-Reply-To: <198487@nixpkgs.nixlore.dev>
-References: <198487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhash: 1.4.2 -> 1.4.3
+Date: Fri, 16 Dec 2022 21:57:40 +0000
+Message-ID: <198551.c1355703455@nixpkgs.nixlore.dev>
+In-Reply-To: <198551@nixpkgs.nixlore.dev>
+References: <198551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198487#issuecomment-1354503303
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198551#issuecomment-1355703455
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
