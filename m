@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ckbcomp: 1.210 -> 1.212
-Date: Fri, 16 Dec 2022 11:48:25 +0000
-Message-ID: <206387.patch.da13cc89fbe2@nixpkgs.nixlore.dev>
-In-Reply-To: <206387@nixpkgs.nixlore.dev>
-References: <206387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-tools-lunarg: fix CMake include path
+Date: Fri, 16 Dec 2022 11:49:43 +0000
+Message-ID: <206364.r1220733704@nixpkgs.nixlore.dev>
+In-Reply-To: <206364@nixpkgs.nixlore.dev>
+References: <206364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206387/commits/da13cc89fbe28e52ca5c2ac05aec62f41f367e7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206364#pullrequestreview-1220733704
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/ckbcomp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/X11/ckbcomp/default.nix b/pkgs/tools/X11/ckbcomp/default.nix
-index 6481971ed0f3..8f547a9501bc 100644
---- a/pkgs/tools/X11/ckbcomp/default.nix
-+++ b/pkgs/tools/X11/ckbcomp/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ckbcomp";
--  version = "1.210";
-+  version = "1.212";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = "console-setup";
-     rev = version;
--    sha256 = "sha256-Np1u8oYIRwWlGpnpp5+VvYkZOkphv225p34og4O+HDE=";
-+    sha256 = "sha256-ePWWBbMLXWZABztKeVV0nIfLfyO+9oBiSRNShbmOObw=";
-   };
- 
-   buildInputs = [ perl ];
+```console
+╭─pedrohlc at desktop in /home/pedrohlc/.cache/nixpkgs-review/pr-206364
+╰─λ cat ./results/vulkan-tools-lunarg/etc/vulkan/explicit_layer.d/VkLayer_demo_layer.json
+{
+  "file_format_version": "1.1.0",
+  "layer": {
+    "name": "VK_LAYER_LUNARG_demo_layer",
+    "type": "GLOBAL",
+    "library_path": "/nix/store/4p000zpdgwzsiazkwm56dm44a4a279nl-vulkan-tools-lunarg-1.3.231.0/lib/libVkLayer_demo_layer.so",
+    "api_version": "1.3.231",
+    "implementation_version": "1",
+    "description": "LunarG Validation Layer Factory Layer",
+    "instance_extensions": [
+      {
+        "name": "VK_EXT_debug_report",
+        "spec_version": "6"
+      }
+    ],
+    "device_extensions": [
+      {
+        "name": "VK_EXT_debug_marker",
+        "spec_version": "4",
+        "entrypoints": [
+          "vkDebugMarkerSetObjectTagEXT",
+          "vkDebugMarkerSetObjectNameEXT",
+          "vkCmdDebugMarkerBeginEXT",
+          "vkCmdDebugMarkerEndEXT",
+          "vkCmdDebugMarkerInsertEXT"
+        ]
+      }
+    ]
+  }
+}
+```
+
+LGTM...
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
