@@ -1,36 +1,45 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_010/100]_ocaml-ng.ocamlPackages=5F5=5F0:_5.0.0-=CE=B21_?= =?utf-8?q?=E2=86=92_5.0.0-=CE=B22?=
-Date: Fri, 16 Dec 2022 15:03:13 +0000
-Message-ID: <206418.patch.cf86f406c732@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] [Backport release-22.11] amiri: 0.900 -> 1.000 (#204744)
+Date: Fri, 16 Dec 2022 15:03:14 +0000
+Message-ID: <206418.patch.d472122993f6@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/cf86f406c732510fd3cfeec73d51d7c3b5691a19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/d472122993f661ef18110ba97fb6e55588b50bc2
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0c66d64a5bc787836a4601bd41d55b3aebcf2ef)
----
- pkgs/development/compilers/ocaml/5.0.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+* amiri: 0.900 -> 1.000
 
-diff --git a/pkgs/development/compilers/ocaml/5.0.nix b/pkgs/development/compilers/ocaml/5.0.nix
-index a36b3e31a427..f469be56445b 100644
---- a/pkgs/development/compilers/ocaml/5.0.nix
-+++ b/pkgs/development/compilers/ocaml/5.0.nix
-@@ -1,9 +1,9 @@
- import ./generic.nix {
-   major_version = "5";
-   minor_version = "0";
--  patch_version = "0-beta1";
-+  patch_version = "0-beta2";
-   src = fetchTarball {
--    url = "https://caml.inria.fr/pub/distrib/ocaml-5.0/ocaml-5.0.0~beta1.tar.xz";
--    sha256 = "sha256:1kwb53ra5qbwiiyrx5da7l5mqkjf0fr3rqgkrm3wr83l25scimj4";
-+    url = "https://caml.inria.fr/pub/distrib/ocaml-5.0/ocaml-5.0.0~beta2.tar.xz";
-+    sha256 = "sha256:1r76a3wadidca9306wkkcxdh5l0rk93pc6xmbs46cc1jfm6pgwas";
-   };
- }
+(cherry picked from commit 7c8f8c5563fada3d55bf7af054b88bf762b5a939)
+---
+ pkgs/data/fonts/amiri/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/fonts/amiri/default.nix b/pkgs/data/fonts/amiri/default.nix
+index 2c9acc391711..87185e8469fd 100644
+--- a/pkgs/data/fonts/amiri/default.nix
++++ b/pkgs/data/fonts/amiri/default.nix
+@@ -1,17 +1,16 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "0.900";
++  version = "1.000";
+ 
+ in fetchzip rec {
+   name = "Amiri-${version}";
+ 
+   url = "https://github.com/alif-type/amiri/releases/download/${version}/${name}.zip";
+ 
+-  sha256 = "sha256-FjuzWW9xVWDOxHBwYL4pmopQVc9KYHGHhye5tPdw68s=";
++  sha256 = "sha256-hG6m/zsGoGF5/xhHz9EHVL9Sg9dlQqfXpQ/lqNyI1vU=";
+ 
+   postFetch = ''
+-    rm -rf $out/otf
+     mkdir -p $out/share/fonts/truetype
+     mv $out/*.ttf $out/share/fonts/truetype/
+     mkdir -p $out/share/doc/${name}
