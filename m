@@ -1,27 +1,35 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-tools-lunarg: fix CMake include path
-Date: Fri, 16 Dec 2022 13:25:09 +0000
-Message-ID: <206364.rc1050758096@nixpkgs.nixlore.dev>
-In-Reply-To: <206364.patch.af2f4acd8f03@nixpkgs.nixlore.dev>
-References: <206364@nixpkgs.nixlore.dev> <206364.patch.af2f4acd8f03@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrsync: init at unstable-2022-05-08
+Date: Fri, 16 Dec 2022 13:27:26 +0000
+Message-ID: <206395.r1220850226@nixpkgs.nixlore.dev>
+In-Reply-To: <206395@nixpkgs.nixlore.dev>
+References: <206395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206364#discussion_r1050758096
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206395#pullrequestreview-1220850226
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/vulkan-tools-lunarg/gtest.patch b/pkgs/tools/graphics/vulkan-tools-lunarg/gtest.patch
-> @@ -0,0 +1,34 @@
-> [...]
-> +--- a/external/googletest/googlemock/CMakeLists.txt
-> ++++ b/external/googletest/googlemock/CMakeLists.txt
-> +@@ -111,10 +111,10 @@ endif()
-> + if (DEFINED CMAKE_VERSION AND NOT "${CMAKE_VERSION}" VERSION_LESS "2.8.11")
-> +   target_include_directories(gmock SYSTEM INTERFACE
-> +     "$<BUILD_INTERFACE:${gmock_build_include_dirs}>"
-> +-    "$<INSTALL_INTERFACE:$<INSTALL_PREFIX>/${CMAKE_INSTALL_INCLUDEDIR}>")
-> ++    "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+Built and tested successfully on `x86_64-linux` and `aarch64-linux`.
 
-How about using `CMAKE_INSTALL_FULL_INCLUDEDIR`, as it's more semantic?
+But it fails to build on darwin:
+```
+clang -g -W -Wall -Wextra -Wmissing-prototypes -Wstrict-prototypes -Wwrite-strings -Wno-unused-parameter   -c -o receiver.o receiver.c
+receiver.c:63:19: error: use of undeclared identifier 'UTIME_NOW'
+                ts[0].tv_nsec = UTIME_NOW;
+                                ^
+receiver.c:66:7: warning: implicit declaration of function 'futimens' is invalid in C99 [-Wimplicit-function-declaration]
+                if (futimens(fd, ts) == -1) {
+                    ^
+receiver.c:124:19: error: use of undeclared identifier 'UTIME_NOW'
+                ts[0].tv_nsec = UTIME_NOW;
+                                ^
+receiver.c:127:7: warning: implicit declaration of function 'utimensat' is invalid in C99 [-Wimplicit-function-declaration]
+                if (utimensat(rootfd, path, ts, AT_SYMLINK_NOFOLLOW) == -1) {
+                    ^
+2 warnings and 2 errors generated.
+make: *** [<builtin>: receiver.o] Error 1
+```
+So `meta.platforms` can't be `platforms.unix`. Maybe you want something like `platforms =  with platforms; linux ++ freebsd ++ netbsd ++ openbsd;`
