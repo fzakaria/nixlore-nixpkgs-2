@@ -1,39 +1,49 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] pantheon.elementary-camera: 6.2.0 -> 6.2.1
-Date: Fri, 16 Dec 2022 15:03:21 +0000
-Message-ID: <206418.patch.3341d2513838@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.django_4: 4.1.3 -> 4.1.4
+Date: Fri, 16 Dec 2022 15:03:22 +0000
+Message-ID: <206418.patch.b5c3b455e7d8@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/3341d25138380a655580db8ad8eedac7ebd3c070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/b5c3b455e7d8b85f13b8e67ddd1ac85b90391321
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fdaabfdb22076dd95a3341caf9e1d3a72c374133)
+https://docs.djangoproject.com/en/4.1/releases/4.1.4/
+(cherry picked from commit ccc0d0c14753936b870225d13d614ae61ca6974a)
 ---
- pkgs/desktops/pantheon/apps/elementary-camera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/django/4.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-index 9682f17a8162..b967341c468c 100644
---- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
+index 935abb99c8db..cb6f40e422ce 100644
+--- a/pkgs/development/python-modules/django/4.nix
++++ b/pkgs/development/python-modules/django/4.nix
+@@ -43,14 +43,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "elementary-camera";
--  version = "6.2.0";
-+  version = "6.2.1";
+ buildPythonPackage rec {
+   pname = "Django";
+-  version = "4.1.3";
++  version = "4.1.4";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "camera";
-     rev = version;
--    sha256 = "sha256-866Iky0GKQv2yUJVNY1McgXGeup5WqONN3gvoOlilGU=";
-+    sha256 = "sha256-ijzEMGXoH0gACem/3JaC/aOIaOQgP7Y7n48NgoDMKBk=";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Z4u/yGBOskbtVOIGPwdl8TsyGlBSa9yMsflD7af6MfE=";
++    hash = "sha256-04pOEI0jhsuWN9pmqC3I0HM8rt5Mg8Sv29p4r0IUIRs=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+@@ -113,6 +113,7 @@ buildPythonPackage rec {
+   '';
+ 
+   meta = with lib; {
++    changelog = "https://docs.djangoproject.com/en/${lib.versions.majorMinor version}/releases/${version}/";
+     description = "A high-level Python Web framework that encourages rapid development and clean, pragmatic design.";
+     homepage = "https://www.djangoproject.com";
+     license = licenses.bsd3;
