@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] volatility3: 2.0.1 -> 2.4.0
-Date: Fri, 16 Dec 2022 02:57:22 +0000
-Message-ID: <206331.patch.0a21b163eac3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] volatility3: add changelog to meta
+Date: Fri, 16 Dec 2022 02:57:23 +0000
+Message-ID: <206331.patch.4e4b2f8f2f25@nixpkgs.nixlore.dev>
 In-Reply-To: <206331@nixpkgs.nixlore.dev>
 References: <206331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206331/commits/0a21b163eac3d59e2f1089ffae6c2f51528fa27f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206331/commits/4e4b2f8f2f25a92bc5cccb42d9965cfd5c093be5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/volatility3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/volatility3/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/security/volatility3/default.nix b/pkgs/tools/security/volatility3/default.nix
-index e019d96129f5..d378010a8498 100644
+index d378010a8498..d5a7cc31eba6 100644
 --- a/pkgs/tools/security/volatility3/default.nix
 +++ b/pkgs/tools/security/volatility3/default.nix
-@@ -5,13 +5,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "volatility3";
--  version = "2.0.1";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "volatilityfoundation";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-rEqp+V5r4Sk4D+r2ukR1uy4IDj9XQGhYwoYSPeMyKpA=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-tbnyNxC4qyiHEeLzMgMJj9/uGLQTxDzNr1x22oSTM6k=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+@@ -36,6 +36,7 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Volatile memory extraction frameworks";
+     homepage = "https://www.volatilityfoundation.org/";
++    changelog = "https://github.com/volatilityfoundation/volatility3/releases/tag/v${version}";
+     license = {
+       # Volatility Software License 1.0
+       free = false;
