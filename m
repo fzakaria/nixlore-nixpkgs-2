@@ -1,39 +1,42 @@
-From: "luxus" <luxuspur@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] netbird: 0.11.3 -> 0.11.4
-Date: Fri, 16 Dec 2022 15:03:39 +0000
-Message-ID: <206418.patch.928305caef51@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] signal-desktop: 6.0.0 -> 6.0.1
+Date: Fri, 16 Dec 2022 15:03:40 +0000
+Message-ID: <206418.patch.d2d175f88d52@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/928305caef51117364ebb0f849c5c5afde355d8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/d2d175f88d523f5738d667f309319c5dfbd48310
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9dcf9cf5b63918edb3a78d2dacda23d5bcb67611)
+Changelog: https://github.com/signalapp/Signal-Desktop/releases/tag/v6.0.1
+(cherry picked from commit cb7184812c10c6de62defcf2ffedfba25bc2b316)
 ---
- pkgs/tools/networking/netbird/default.nix | 4 ++--
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 5f87a407bb02..80897a13679e 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -14,13 +14,13 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.11.3";
-+  version = "0.11.4";
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index a71cad3224af..cb7801d3896b 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -9,7 +9,7 @@
  
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZHDHTHi8NPXlLiLNkXh8k15C0DQ8pRMTo2kXkCbOc2o=";
-+    sha256 = "sha256-2luUuCRcFkoUqPCXHBn1g4T6TxmSzzhDESlFSetowsA=";
+ stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "6.0.0"; # Please backport all updates to the stable channel.
++  version = "6.0.1"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "sha256-aJLsRxxpLWKl0Y/91uR56nIUUOALd572LtXpqXGTXSg=";
++    sha256 = "sha256-7Cojhz3wBPd/13uVg2MgJXvR9QMPZcwBibk/sCrRMAE=";
    };
  
-   vendorSha256 = "sha256-TfHBvcG3e+yjifPVo0ZgcvLvD16fni4m71nCr4cCBD4=";
+   nativeBuildInputs = [
