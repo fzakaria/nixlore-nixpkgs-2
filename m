@@ -1,15 +1,39 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "luxus" <luxuspur@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_006/100]_Merge_remote-tracking_branch_'origin/release-22?= =?utf-8?q?.11'_into_staging-next=E2=80=A6?=
-Date: Fri, 16 Dec 2022 15:03:09 +0000
-Message-ID: <206418.patch.64638e181006@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] netbird: 0.11.1 -> 0.11.3
+Date: Fri, 16 Dec 2022 15:03:10 +0000
+Message-ID: <206418.patch.4e52739535e7@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/64638e1810065f17a76e979ac8d06ec69b902268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/4e52739535e7cc60596598b41af879967837c2f6
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 64638e1810065f17a76e979ac8d06ec69b902268 is a merge and has no patch of its own.]
+(cherry picked from commit 57d1829c5e9bc08315464de94bf2d1001ce5a350)
+---
+ pkgs/tools/networking/netbird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+index 7997962f3b97..5f87a407bb02 100644
+--- a/pkgs/tools/networking/netbird/default.nix
++++ b/pkgs/tools/networking/netbird/default.nix
+@@ -14,13 +14,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "netbird";
+-  version = "0.11.1";
++  version = "0.11.3";
+ 
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-9dp/OMHIA1qYM4XLWOTPmlUm6+7EOE9PFsIa8IcZ/8M=";
++    sha256 = "sha256-ZHDHTHi8NPXlLiLNkXh8k15C0DQ8pRMTo2kXkCbOc2o=";
+   };
+ 
+   vendorSha256 = "sha256-TfHBvcG3e+yjifPVo0ZgcvLvD16fni4m71nCr4cCBD4=";
