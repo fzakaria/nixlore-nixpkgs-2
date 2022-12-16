@@ -1,16 +1,27 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hedgedoc manage_users looks for a git repository, fails to start
-Date: Wed, 14 Dec 2022 02:19:16 +0000
-Message-ID: <189213.c1350265092@nixpkgs.nixlore.dev>
-In-Reply-To: <189213@nixpkgs.nixlore.dev>
-References: <189213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradience: init at 0.4.1
+Date: Fri, 16 Dec 2022 17:52:27 +0000
+Message-ID: <189542.rc1051012125@nixpkgs.nixlore.dev>
+In-Reply-To: <189542.rc1047392068@nixpkgs.nixlore.dev>
+References: <189542@nixpkgs.nixlore.dev> <189542.rc1047392068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189213#issuecomment-1350265092
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189542#discussion_r1051012125
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still broken on 22.11, now there is simply no error message printed.
-@WilliButz @SuperSandro2000
+> diff --git a/pkgs/development/python-modules/material-color-utilities/default.nix b/pkgs/development/python-modules/material-color-utilities/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    pillow
+> +    regex
+> +  ];
+> +
+> +  # No tests implemented.
+> +  doCheck = false;
+
+Done.
