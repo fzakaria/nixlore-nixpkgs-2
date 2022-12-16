@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cinnamon.bulky: 2.6 -> 2.7
-Date: Fri, 16 Dec 2022 13:48:14 +0000
-Message-ID: <206406.patch.37247ec53204@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cinnamon.warpinator: 1.4.2 -> 1.4.3
+Date: Fri, 16 Dec 2022 13:48:15 +0000
+Message-ID: <206406.patch.49158837f1b2@nixpkgs.nixlore.dev>
 In-Reply-To: <206406@nixpkgs.nixlore.dev>
 References: <206406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206406/commits/37247ec532046adaab2539704190a2e4ab2481ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206406/commits/49158837f1b27aeec0f44d61488149bdf9324cb3
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/bulky/compare/2.6...2.7
+https://github.com/linuxmint/warpinator/compare/1.4.2...1.4.3
 ---
- pkgs/desktops/cinnamon/bulky/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/warpinator/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/bulky/default.nix b/pkgs/desktops/cinnamon/bulky/default.nix
-index 5aec87bb79e1..822c40694217 100644
---- a/pkgs/desktops/cinnamon/bulky/default.nix
-+++ b/pkgs/desktops/cinnamon/bulky/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/desktops/cinnamon/warpinator/default.nix b/pkgs/desktops/cinnamon/warpinator/default.nix
+index 1db7a858bc78..8398df6b7c12 100644
+--- a/pkgs/desktops/cinnamon/warpinator/default.nix
++++ b/pkgs/desktops/cinnamon/warpinator/default.nix
+@@ -15,7 +15,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "bulky";
--  version = "2.6";
-+  version = "2.7";
+ python3.pkgs.buildPythonApplication rec  {
+   pname = "warpinator";
+-  version = "1.4.2";
++  version = "1.4.3";
  
-   src = fetchFromGitHub {
+   format = "other";
+ 
+@@ -23,7 +23,7 @@ python3.pkgs.buildPythonApplication rec  {
      owner = "linuxmint";
-     repo = "bulky";
+     repo = pname;
      rev = version;
--    hash = "sha256-OI7sIPMZOTmVoWj4Y7kEH0mxay4DwO5kPjclgRDVMus=";
-+    hash = "sha256-Ps7ql6EAdoljQ6S8D2JxNSh0+jtEVZpnQv3fpvWkQSk=";
+-    hash = "sha256-aiHlBeWGYqSaqvRtwL7smqt4iueIKzQoDawdFSCn6eg=";
++    hash = "sha256-blsDOAdfu0N6I+6ZvycL+BIIsZPIjwYm+sJnbZtHJE8=";
    };
  
    nativeBuildInputs = [
