@@ -1,82 +1,52 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] katriawm: init at 21.09
-Date: Fri, 16 Dec 2022 02:09:29 +0000
-Message-ID: <206328.patch.11282edfe7de@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/katriawm: add module
+Date: Fri, 16 Dec 2022 02:09:30 +0000
+Message-ID: <206328.patch.4a194173b0c2@nixpkgs.nixlore.dev>
 In-Reply-To: <206328@nixpkgs.nixlore.dev>
 References: <206328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206328/commits/11282edfe7de0c786c6f5ddc1ce5e370c1f08b38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206328/commits/4a194173b0c2d59cc83c0ab05ee95d7090f02968
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/katriawm/default.nix      | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/applications/window-managers/katriawm/default.nix
+ .../services/x11/window-managers/katriawm.nix | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 nixos/modules/services/x11/window-managers/katriawm.nix
 
-diff --git a/pkgs/applications/window-managers/katriawm/default.nix b/pkgs/applications/window-managers/katriawm/default.nix
+diff --git a/nixos/modules/services/x11/window-managers/katriawm.nix b/nixos/modules/services/x11/window-managers/katriawm.nix
 new file mode 100644
-index 000000000000..61a82f526d9e
+index 000000000000..106631792ff4
 --- /dev/null
-+++ b/pkgs/applications/window-managers/katriawm/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, stdenv
-+, fetchzip
-+, libX11
-+, libXft
-+, libXrandr
-+, pkg-config
-+}:
++++ b/nixos/modules/services/x11/window-managers/katriawm.nix
+@@ -0,0 +1,27 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "katriawm";
-+  version = "21.09";
-+
-+  src = fetchzip {
-+    name = finalAttrs.pname + "-" + finalAttrs.version;
-+    url = "https://www.uninformativ.de/git/katriawm/archives/katriawm-v${finalAttrs.version}.tar.gz";
-+    hash = "sha256-xt0sWEwTcCs5cwoB3wVbYcyAKL0jx7KyeCefEBVFhH8=";
++let
++  inherit (lib) mdDoc mkEnableOption mkIf mkPackageOption singleton;
++  cfg = config.services.xserver.windowManager.katriawm;
++in
++{
++  ###### interface
++  options = {
++    services.xserver.windowManager.katriawm = {
++      enable = mkEnableOption (mdDoc "katriawm");
++      package = mkPackageOption pkgs "katriawm" {};
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libX11
-+    libXft
-+    libXrandr
-+  ];
-+
-+  preBuild = ''
-+    cd src
-+  '';
-+
-+  installFlags = [ "prefix=$(out)" ];
-+
-+  meta = with lib; {
-+    homepage = "https://www.uninformativ.de/git/katriawm/file/README.html";
-+    description = "A non-reparenting, dynamic window manager with decorations";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    inherit (libX11.meta) platforms;
++  ###### implementation
++  config = mkIf cfg.enable {
++    services.xserver.windowManager.session = singleton {
++      name = "katriawm";
++      start = ''
++        ${cfg.package}/bin/katriawm &
++        waitPID=$!
++      '';
++    };
++    environment.systemPackages = [ cfg.package ];
 +  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ceaa4b28c1a9..2381736a3c08 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8503,6 +8503,8 @@ with pkgs;
- 
-   katana = callPackage ../tools/security/katana { };
- 
-+  katriawm = callPackage ../applications/window-managers/katriawm { };
-+
-   kbdd = callPackage ../applications/window-managers/kbdd { };
- 
-   kbs2 = callPackage ../tools/security/kbs2 {
++}
