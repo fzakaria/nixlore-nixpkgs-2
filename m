@@ -1,24 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sile 0.14.7
-Date: Fri, 16 Dec 2022 09:31:11 +0000
-Message-ID: <206284.rc1050538599@nixpkgs.nixlore.dev>
-In-Reply-To: <206284.rc1050535903@nixpkgs.nixlore.dev>
-References: <206284@nixpkgs.nixlore.dev> <206284.rc1050535903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] terraform: 1.3.5 -> 1.3.6
+Date: Fri, 16 Dec 2022 09:31:54 +0000
+Message-ID: <206370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206284#discussion_r1050538599
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206370
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/sile/default.nix b/pkgs/tools/typesetting/sile/default.nix
-> @@ -65,13 +65,12 @@ stdenv.mkDerivation rec {
->      harfbuzz
->      icu
->      fontconfig
-> +    libarchive
->      libiconv
-> +    poppler_utils
+Bot-based backport to `release-22.11`, triggered by a label in #203811.
 
-Also, `libarchive` should be present in the file's function arguments at the beginning - that's what makes ofborg's evaluation fail.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206370
+base-commit: f30da2c2622736aecdccac893666ea23cad90f2d
