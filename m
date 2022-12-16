@@ -1,106 +1,58 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] openrgb-plugin-hardwaresync: init at 0.8
-Date: Fri, 16 Dec 2022 13:38:02 +0000
-Message-ID: <206404.patch.2e03c5e81dd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] openrgb: add withPlugins
+Date: Fri, 16 Dec 2022 13:38:03 +0000
+Message-ID: <206404.patch.9aac134336f7@nixpkgs.nixlore.dev>
 In-Reply-To: <206404@nixpkgs.nixlore.dev>
 References: <206404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206404/commits/2e03c5e81dd265271234695a4b09cc9ed12e8bff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206404/commits/9aac134336f7596d8d2f7bb1a6f141673776a5db
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openrgb-plugins/hardwaresync/default.nix  | 67 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix
+ pkgs/applications/misc/openrgb/default.nix | 25 +++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix b/pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix
-new file mode 100644
-index 000000000000..539c203325fb
---- /dev/null
-+++ b/pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix
-@@ -0,0 +1,67 @@
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, fetchpatch
-+, qtbase
-+, openrgb
-+, glib
-+, libgtop
-+, lm_sensors
-+, qmake
-+, pkg-config
-+, wrapQtAppsHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "openrgb-plugin-hardwaresync";
-+  version = "0.8";
-+
-+  src = fetchFromGitLab {
-+    owner = "OpenRGBDevelopers";
-+    repo = "OpenRGBHardwareSyncPlugin";
-+    rev = "release_${version}";
-+    hash = "sha256-P+IitP8pQLUkBdMfcNw4fOggqyFfg6lNlnSfUGjddzo=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "use-pkgconfig";
-+      url = "https://gitlab.com/OpenRGBDevelopers/OpenRGBHardwareSyncPlugin/-/commit/df2869d679ea43119fb9b174cd0b2cb152022685.patch";
-+      hash = "sha256-oBtrHwpvB8Z3xYi4ucDSuw+5WijPEbgBW7vLGELFjfw=";
-+    })
-+    (fetchpatch {
-+      name = "add-install-rule";
-+      url = "https://gitlab.com/OpenRGBDevelopers/OpenRGBHardwareSyncPlugin/-/commit/bfbaa0a32ed05112e0cc8b6b2a8229945596e522.patch";
-+      hash = "sha256-76UMMzeXnyQRCEE1tGPNR5XSHTT480rQDnJ9hWhfIqY=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    # Use the source of openrgb from nixpkgs instead of the submodule
-+    rmdir OpenRGB
-+    ln -s ${openrgb.src} OpenRGB
-+    # Remove prebuilt stuff
-+    rm -r dependencies/lhwm-cpp-wrapper
-+  '';
-+
-+  buildInputs = [
-+    qtbase
-+    glib
-+    libgtop
-+    lm_sensors
-+  ];
-+
-+  nativeBuildInputs = [
-+    qmake
-+    pkg-config
-+    wrapQtAppsHook
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.com/OpenRGBDevelopers/OpenRGBHardwareSyncPlugin";
-+    description = "Sync your ARGB devices colors with hardware measures (CPU, GPU, fan speed, etc...)";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ fgaz ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff8c19b68e34..dee1e1b3b740 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10333,6 +10333,8 @@ with pkgs;
+diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
+index ea81b58a2098..bd1664e85ff5 100644
+--- a/pkgs/applications/misc/openrgb/default.nix
++++ b/pkgs/applications/misc/openrgb/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitLab, qmake, wrapQtAppsHook, libusb1, hidapi, pkg-config, coreutils, mbedtls_2, qtbase, qttools }:
++{ lib, stdenv, fetchFromGitLab, qmake, wrapQtAppsHook, libusb1, hidapi, pkg-config, coreutils, mbedtls_2, qtbase, qttools, symlinkJoin, openrgb }:
  
-   openrgb = libsForQt5.callPackage ../applications/misc/openrgb { };
+ stdenv.mkDerivation rec {
+   pname = "openrgb";
+@@ -25,6 +25,29 @@ stdenv.mkDerivation rec {
+     HOME=$TMPDIR $out/bin/openrgb --help > /dev/null
+   '';
  
-+  openrgb-plugin-hardwaresync = libsForQt5.callPackage ../applications/misc/openrgb-plugins/hardwaresync { };
++  passthru.withPlugins = plugins:
++    let pluginsDir = symlinkJoin {
++      name = "openrgb-plugins";
++      paths = plugins;
++      # Remove all library version symlinks except one,
++      # or they will result in duplicates in the UI.
++      # We leave the one pointing to the actual library, usually the most
++      # qualified one (eg. libOpenRGBHardwareSyncPlugin.so.1.0.0).
++      postBuild = ''
++        for f in $out/lib/*; do
++          if [ "$(dirname $(readlink "$f"))" == "." ]; then
++            rm "$f"
++          fi
++        done
++      '';
++    };
++    in openrgb.overrideAttrs (old: {
++      qmakeFlags = old.qmakeFlags or [] ++ [
++        # Welcome to Escape Hell, we have backslashes
++        ''DEFINES+=OPENRGB_EXTRA_PLUGIN_DIRECTORY=\\\""${lib.escape ["\\" "\"" " "] (toString pluginsDir)}/lib\\\""''
++      ];
++    });
 +
-   openrussian-cli = callPackage ../misc/openrussian-cli {
-     lua = lua5_3;
-   };
+   meta = with lib; {
+     description = "Open source RGB lighting control";
+     homepage = "https://gitlab.com/CalcProgrammer1/OpenRGB";
