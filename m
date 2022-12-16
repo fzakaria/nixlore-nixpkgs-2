@@ -1,17 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: 22.1.5 -> 22.1.6
-Date: Fri, 16 Dec 2022 10:34:13 +0000
-Message-ID: <206193.c1354529904@nixpkgs.nixlore.dev>
-In-Reply-To: <206193@nixpkgs.nixlore.dev>
-References: <206193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.coincurve: 17.0.0 -> 18.0.0
+Date: Fri, 16 Dec 2022 10:35:49 +0000
+Message-ID: <206150.c1354531434@nixpkgs.nixlore.dev>
+In-Reply-To: <206150@nixpkgs.nixlore.dev>
+References: <206150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206193#issuecomment-1354529904
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206150#issuecomment-1354531434
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please fix the versions in the commit message.
-
-Doh! Done.
+NACK. We should fix Electrum first.
