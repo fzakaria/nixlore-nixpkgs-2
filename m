@@ -1,15 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.packages.ghc902.haskell-language-server: fix
-Date: Thu, 15 Dec 2022 22:49:04 +0000
-Message-ID: <205902.merged.1671144544@nixpkgs.nixlore.dev>
-In-Reply-To: <205902@nixpkgs.nixlore.dev>
-References: <205902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-22.11] nodejs-{16,18,19}_x: backport npm pack fixes from npm v9
+Date: Fri, 16 Dec 2022 00:26:23 +0000
+Message-ID: <205999.r1220125154@nixpkgs.nixlore.dev>
+In-Reply-To: <205999@nixpkgs.nixlore.dev>
+References: <205999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205902
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205999#pullrequestreview-1220125154
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 0fe7b54b515ebfb0a652e5aabb80952d8bb2db8a.
+Approved.
+
+Thanks!
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
