@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seashells: init at 0.1.2
-Date: Fri, 16 Dec 2022 16:15:54 +0000
-Message-ID: <205939.c1355159669@nixpkgs.nixlore.dev>
-In-Reply-To: <205939@nixpkgs.nixlore.dev>
-References: <205939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pms: init at unstable-2022-11-12
+Date: Fri, 16 Dec 2022 16:15:55 +0000
+Message-ID: <205941.c1355159683@nixpkgs.nixlore.dev>
+In-Reply-To: <205941@nixpkgs.nixlore.dev>
+References: <205941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205939#issuecomment-1355159669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205941#issuecomment-1355159683
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
