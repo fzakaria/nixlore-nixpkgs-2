@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: only disable assembly on riscv-cross builds
-Date: Fri, 16 Dec 2022 10:22:40 +0000
-Message-ID: <206230.merged.1671186160@nixpkgs.nixlore.dev>
-In-Reply-To: <206230@nixpkgs.nixlore.dev>
-References: <206230@nixpkgs.nixlore.dev>
+Subject: openmm: build fails with `enableCuda = true`
+Date: Fri, 16 Dec 2022 10:22:44 +0000
+Message-ID: <206377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206230
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206377
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cb835f10719213900362cee310f45c889a252107.
+The build fails in the test phase when CUDA is enabled with errors like this:
+```
+/build/source/build/TestCudaCompiler: error while loading shared libraries: libcuda.so.1: cannot open shared object file: No such file or directory
+```
+
+Note that the [NixOS-QChem version](https://github.com/markuskowa/NixOS-QChem/blob/378628cee1405788bb54dafa83c412b43b8bf97c/pkgs/apps/openmm/default.nix) did not have this problem.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-build -A openmm --arg overlays '[(self: super: {openmm=super.openmm.override { enableCuda = true; };})]' `
+
+### Build log
+https://gist.github.com/markuskowa/e2c6a106f1022516fc047928ce89eccc
+
+### Notify maintainers
+@sheepforce
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/206377
