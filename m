@@ -1,117 +1,82 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] sxhkd: move to tools/X11
-Date: Fri, 16 Dec 2022 02:09:28 +0000
-Message-ID: <206328.patch.dc872f38d2d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] katriawm: init at 21.09
+Date: Fri, 16 Dec 2022 02:09:29 +0000
+Message-ID: <206328.patch.11282edfe7de@nixpkgs.nixlore.dev>
 In-Reply-To: <206328@nixpkgs.nixlore.dev>
 References: <206328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206328/commits/dc872f38d2d6ed14239c8c88a780f873eac7d8ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206328/commits/11282edfe7de0c786c6f5ddc1ce5e370c1f08b38
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After all, it isn't a window manager.
 ---
- .../window-managers/sxhkd/default.nix         | 27 ------------
- pkgs/tools/X11/sxhkd/default.nix              | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 43 insertions(+), 28 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/sxhkd/default.nix
- create mode 100644 pkgs/tools/X11/sxhkd/default.nix
+ .../window-managers/katriawm/default.nix      | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/katriawm/default.nix
 
-diff --git a/pkgs/applications/window-managers/sxhkd/default.nix b/pkgs/applications/window-managers/sxhkd/default.nix
-deleted file mode 100644
-index 427f4c92f7bd..000000000000
---- a/pkgs/applications/window-managers/sxhkd/default.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, asciidoc, libxcb, xcbutil, xcbutilkeysyms
--, xcbutilwm
--}:
--
--stdenv.mkDerivation rec {
--  pname = "sxhkd";
--  version = "0.6.2";
--
--  src = fetchFromGitHub {
--    owner = "baskerville";
--    repo = "sxhkd";
--    rev = version;
--    sha256 = "1winwzdy9yxvxnrv8gqpigl9y0c2px27mnms62bdilp4x6llrs9r";
--  };
--
--  buildInputs = [ asciidoc libxcb xcbutil xcbutilkeysyms xcbutilwm ];
--
--  makeFlags = [ "PREFIX=$(out)" ];
--
--  meta = with lib; {
--    description = "Simple X hotkey daemon";
--    homepage = "https://github.com/baskerville/sxhkd";
--    license = licenses.bsd2;
--    maintainers = with maintainers; [ vyp ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/tools/X11/sxhkd/default.nix b/pkgs/tools/X11/sxhkd/default.nix
+diff --git a/pkgs/applications/window-managers/katriawm/default.nix b/pkgs/applications/window-managers/katriawm/default.nix
 new file mode 100644
-index 000000000000..50e82643ac28
+index 000000000000..61a82f526d9e
 --- /dev/null
-+++ b/pkgs/tools/X11/sxhkd/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/applications/window-managers/katriawm/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, stdenv
-+, fetchFromGitHub
-+, asciidoc
-+, libxcb
-+, xcbutil
-+, xcbutilkeysyms
-+, xcbutilwm
++, fetchzip
++, libX11
++, libXft
++, libXrandr
++, pkg-config
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "sxhkd";
-+  version = "0.6.2";
++  pname = "katriawm";
++  version = "21.09";
 +
-+  src = fetchFromGitHub {
-+    owner = "baskerville";
-+    repo = "sxhkd";
-+    rev = finalAttrs.version;
-+    hash = "sha256-OelMqenk0tiWMLraekS/ggGf6IsXP7Sz7bv75NvnNvI=";
++  src = fetchzip {
++    name = finalAttrs.pname + "-" + finalAttrs.version;
++    url = "https://www.uninformativ.de/git/katriawm/archives/katriawm-v${finalAttrs.version}.tar.gz";
++    hash = "sha256-xt0sWEwTcCs5cwoB3wVbYcyAKL0jx7KyeCefEBVFhH8=";
 +  };
 +
 +  nativeBuildInputs = [
-+    asciidoc
++    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    libxcb
-+    xcbutil
-+    xcbutilkeysyms
-+    xcbutilwm
++    libX11
++    libXft
++    libXrandr
 +  ];
 +
-+  makeFlags = [ "PREFIX=$(out)" ];
++  preBuild = ''
++    cd src
++  '';
++
++  installFlags = [ "prefix=$(out)" ];
 +
 +  meta = with lib; {
-+    description = "Simple X hotkey daemon";
-+    homepage = "https://github.com/baskerville/sxhkd";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ vyp AndersonTorres ];
-+    platforms = platforms.linux;
++    homepage = "https://www.uninformativ.de/git/katriawm/file/README.html";
++    description = "A non-reparenting, dynamic window manager with decorations";
++    license = licenses.mit;
++    maintainers = with maintainers; [ AndersonTorres ];
++    inherit (libX11.meta) platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ebb0417f0f97..ceaa4b28c1a9 100644
+index ceaa4b28c1a9..2381736a3c08 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31031,7 +31031,7 @@ with pkgs;
+@@ -8503,6 +8503,8 @@ with pkgs;
  
-   sndpeek = callPackage ../applications/audio/sndpeek { };
+   katana = callPackage ../tools/security/katana { };
  
--  sxhkd = callPackage ../applications/window-managers/sxhkd { };
-+  sxhkd = callPackage ../tools/X11/sxhkd { };
++  katriawm = callPackage ../applications/window-managers/katriawm { };
++
+   kbdd = callPackage ../applications/window-managers/kbdd { };
  
-   mpop = callPackage ../applications/networking/mpop {
-     inherit (darwin.apple_sdk.frameworks) Security;
+   kbs2 = callPackage ../tools/security/kbs2 {
