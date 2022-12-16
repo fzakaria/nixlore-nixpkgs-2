@@ -1,57 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "jrgiacone" <jrgiacone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] Apply suggestions from code review
-Date: Fri, 16 Dec 2022 06:28:26 +0000
-Message-ID: <206347.patch.f35d4556c20d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] Merge branch 'NixOS:master' into master
+Date: Fri, 16 Dec 2022 06:28:27 +0000
+Message-ID: <206347.patch.c0f047473303@nixpkgs.nixlore.dev>
 In-Reply-To: <206347@nixpkgs.nixlore.dev>
 References: <206347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206347/commits/f35d4556c20d66d00dd8773f31df518847a204cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206347/commits/c0f0474733036cd880399ea5269cd17bb9ac4968
 X-GitHub-Login: jrgiacone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/polychromatic/default.nix            | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/applications/misc/polychromatic/default.nix b/pkgs/applications/misc/polychromatic/default.nix
-index d1cdc0df60c4..42143cbc9772 100644
---- a/pkgs/applications/misc/polychromatic/default.nix
-+++ b/pkgs/applications/misc/polychromatic/default.nix
-@@ -42,6 +42,15 @@ python3Packages.buildPythonApplication rec {
-   preConfigure = ''
-     scripts/build-styles.sh
-   '';
-+  nativeBuildInputs = with python3Packages; [
-+    gettext
-+    gobject-introspection
-+    meson
-+    ninja
-+    sassc
-+    wrapGAppsHook
-+    qt5.wrapQtAppsHook
-+  ];
- 
-   propagatedBuildInputs = with python3Packages; [
-     colorama
-@@ -58,18 +67,6 @@ python3Packages.buildPythonApplication rec {
-     usbutils
-   ];
- 
--  nativeBuildInputs = with python3Packages; [
--    gettext
--    gobject-introspection
--    meson
--    ninja
--    sassc
--    wrapGAppsHook
--    qt5.wrapQtAppsHook
--  ];
--
--
--
-   dontWrapGapps = true;
-   dontWrapQtApps = true;
- 
+[nixlore: commit c0f0474733036cd880399ea5269cd17bb9ac4968 is a merge and has no patch of its own.]
