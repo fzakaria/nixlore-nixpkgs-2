@@ -1,38 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] go_1_18: 1.18.8 -> 1.18.9
-Date: Fri, 16 Dec 2022 15:04:11 +0000
-Message-ID: <206418.patch.638a4312085e@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] Merge pull request #205016 from NixOS/backport-204844-to-release-22.11
+Date: Fri, 16 Dec 2022 15:04:12 +0000
+Message-ID: <206418.patch.2ced7ebf8fa9@nixpkgs.nixlore.dev>
 In-Reply-To: <206418@nixpkgs.nixlore.dev>
 References: <206418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/638a4312085e434018ca8c374a84038b5290de22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206418/commits/2ced7ebf8fa9b51cf2b8b3e40f1d5f530355735a
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/golang/go/releases/tag/go1.18.9
-(cherry picked from commit cfe50da2f378822e8381cb4ff64c2b5ca467a4de)
----
- pkgs/development/compilers/go/1.18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.18.nix b/pkgs/development/compilers/go/1.18.nix
-index 7f6e2ce6ace8..1bad4bba76e8 100644
---- a/pkgs/development/compilers/go/1.18.nix
-+++ b/pkgs/development/compilers/go/1.18.nix
-@@ -45,11 +45,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.18.8";
-+  version = "1.18.9";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${version}.src.tar.gz";
--    sha256 = "sha256-H3mAIwUBVHnnfYxkFTC8VOyZRlfVxSceAXLrcRg0ahI=";
-+    sha256 = "sha256-++fwm5aso9tvrq8YDai7Yyho7ASXMeNV/2FpUZfA4+o=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit 2ced7ebf8fa9b51cf2b8b3e40f1d5f530355735a is a merge and has no patch of its own.]
