@@ -1,27 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrsync: init at unstable-2022-05-08
-Date: Fri, 16 Dec 2022 21:12:26 +0000
-Message-ID: <206395.rc1051168330@nixpkgs.nixlore.dev>
-In-Reply-To: <206395.rc1051123988@nixpkgs.nixlore.dev>
-References: <206395@nixpkgs.nixlore.dev> <206395.rc1051123988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-language-nodejs: init at 3.49.0
+Date: Fri, 16 Dec 2022 21:25:14 +0000
+Message-ID: <206433.c1355630150@nixpkgs.nixlore.dev>
+In-Reply-To: <206433@nixpkgs.nixlore.dev>
+References: <206433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206395#discussion_r1051168330
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206433#issuecomment-1355630150
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/openrsync/default.nix b/pkgs/applications/networking/sync/openrsync/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  meta = with lib; {
-> +    homepage = "https://www.openrsync.org/";
-> +    description = "BSD-licensed implementation of rsync";
-> +    license = licenses.isc;
-> +    maintainers = with maintainers; [ fgaz ];
-> +    # https://github.com/kristapsdz/openrsync#portability
-> +    # https://github.com/kristapsdz/oconfigure#readme
-> +    platforms = with platforms; linux ++ freebsd ++ netbsd ++ openbsd;
-
-@SuperSandro2000 it doesn't build on darwin.
+duplicate of https://github.com/NixOS/nixpkgs/pull/202462 ?
