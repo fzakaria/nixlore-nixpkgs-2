@@ -1,31 +1,27 @@
-From: "Iztok Fister Jr" <iztok@iztok-jr-fister.eu>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update default.nix
-Date: Fri, 16 Dec 2022 13:16:56 +0000
-Message-ID: <206400.patch.149cbebf93cb@nixpkgs.nixlore.dev>
-In-Reply-To: <206400@nixpkgs.nixlore.dev>
-References: <206400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmm: ensure libcuda can be found at runtime, disable cuda tests in sandbox
+Date: Fri, 16 Dec 2022 13:17:04 +0000
+Message-ID: <206397.rc1050751587@nixpkgs.nixlore.dev>
+In-Reply-To: <206397.patch.ccb8cfbb0dc4@nixpkgs.nixlore.dev>
+References: <206397@nixpkgs.nixlore.dev> <206397.patch.ccb8cfbb0dc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206400/commits/149cbebf93cbf000f1689e44cdc3a1e24e6f5575
-X-GitHub-Login: firefly-cpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206397#discussion_r1050751587
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nianet/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/science/chemistry/openmm/default.nix b/pkgs/development/libraries/science/chemistry/openmm/default.nix
+> @@ -6,10 +6,16 @@
+> [...]
+> -, opencl-headers, ocl-icd, enableOpencl ? false
+> -, clang, enableClang ? true
+> -, cudatoolkit, enableCuda ? false
+> +, python3Packages
+> +, enablePython ? false
+> +, opencl-headers
+> +, ocl-icd
+> +, enableOpencl ? false
 
-diff --git a/pkgs/development/python-modules/nianet/default.nix b/pkgs/development/python-modules/nianet/default.nix
-index d57868c14f1a..4adca2e5b701 100644
---- a/pkgs/development/python-modules/nianet/default.nix
-+++ b/pkgs/development/python-modules/nianet/default.nix
-@@ -13,7 +13,7 @@
- }:
- 
- buildPythonPackage rec {
--  pname = "NiaNet";
-+  pname = "nianet";
-   version = "1.1.4";
-   format = "pyproject";
- 
+I have not tried OpenCL. Does this also try to run test against CL hardware?
