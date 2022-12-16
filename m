@@ -1,15 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "charlycoste" <charlycoste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: 22.1.5 -> 22.1.6
-Date: Fri, 16 Dec 2022 11:04:58 +0000
-Message-ID: <206193.merged.1671188698@nixpkgs.nixlore.dev>
-In-Reply-To: <206193@nixpkgs.nixlore.dev>
-References: <206193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: add missing compilation flags
+Date: Fri, 16 Dec 2022 11:05:51 +0000
+Message-ID: <206149.rc1050620099@nixpkgs.nixlore.dev>
+In-Reply-To: <206149.rc1050527095@nixpkgs.nixlore.dev>
+References: <206149@nixpkgs.nixlore.dev> <206149.rc1050527095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206193
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206149#discussion_r1050620099
+X-GitHub-Login: charlycoste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 458a75a71e4f0ffe9f6a7723cf74996e5e865c18.
+> diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
+> @@ -12,12 +12,20 @@ buildGoModule rec {
+>      sha256 = "sha256-GAsyI8I+tHFMV/LqwPx2ph+w3zaqKSn9vieVQcuO+y0=";
+>    };
+>  
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.version=${version}"
+
+I don’t really know if it should be considered as two different flags. If we wanted to add something like `main.channel` it would result in :  
+
+```
+ldflags = [
+  "-s"
+  "-w"
+  "-X"
+  "main.version=${version}"
+  "-X"
+  "main.channel=${channel}"
+]
+```
+
+instead of :  
+
+
+```
+ldflags = [
+  "-s"
+  "-w"
+  "-X main.version=${version}"
+  "-X main.channel=${channel}"
+]
+```
+
+I really don’t know what is the best for NixOS
