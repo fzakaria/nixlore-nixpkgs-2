@@ -1,31 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 4.7.3 -> 4.7.4
-Date: Sat, 17 Dec 2022 22:28:42 +0000
-Message-ID: <206624.patch.dd4554b16f26@nixpkgs.nixlore.dev>
-In-Reply-To: <206624@nixpkgs.nixlore.dev>
-References: <206624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] apacheHttpdPackages.mod_tile fix
+Date: Sat, 17 Dec 2022 22:29:54 +0000
+Message-ID: <206625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206624/commits/dd4554b16f2606292b77f7501b851524f5c0dd57
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206625
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/pdns-recursor/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #206121.
 
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index 4e9e2f014f9b..6bd8ebdb5947 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
--    sha256 = "sha256-IG12bMjwGJ951pr2TY2TfsxhpNE+jqZZTXj+MOYUBfI=";
-+    sha256 = "IG12bMjwGJ951pr2TY2TfsxhpNE+jqZZTXj+MOYUBfI=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206625
+base-commit: 0938d73bb143f4ae037143572f11f4338c7b2d1c
