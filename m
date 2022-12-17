@@ -1,44 +1,129 @@
-From: "jbgosselin" <jbgosselin@users.noreply.github.com>
+From: "JB Gosselin" <1536838+dennajort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] gimme-aws-creds: init at 2.5.0
-Date: Sat, 17 Dec 2022 19:39:26 +0000
-Message-ID: <206598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310Packages.ctap-keyring-device: init at 1.0.6
+Date: Sat, 17 Dec 2022 19:39:27 +0000
+Message-ID: <206598.patch.58191ef83684@nixpkgs.nixlore.dev>
+In-Reply-To: <206598@nixpkgs.nixlore.dev>
+References: <206598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598/commits/58191ef83684df3798ab7c9658dd91f53a2932e2
 X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Add python application `gimme-aws-creds` https://github.com/Nike-Inc/gimme-aws-creds
-- Add python library `okta` https://github.com/okta/okta-sdk-python
-- Add python library `ctap-keyring-device` https://github.com/dany74q/ctap-keyring-device with patch for missing `pyobjc`
-- Add python library `pytest-recording` https://github.com/kiwicom/pytest-recording
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206598
-base-commit: 9916ae28ef57dfc4347fbab2ab62564ce2743c8f
+ maintainers/maintainer-list.nix               |  7 ++
+ .../ctap-keyring-device/default.nix           | 71 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ctap-keyring-device/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3953a0f5fd68..65e50f34fafb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3601,6 +3601,13 @@
+     githubId = 62989;
+     name = "Demyan Rogozhin";
+   };
++  dennajort = {
++    email = "gosselinjb@gmail.com";
++    matrix = "@dennajort:matrix.org";
++    github = "dennajort";
++    githubId = 1536838;
++    name = "Jean-Baptiste Gosselin";
++  };
+   derchris = {
+     email = "derchris@me.com";
+     github = "derchrisuk";
+diff --git a/pkgs/development/python-modules/ctap-keyring-device/default.nix b/pkgs/development/python-modules/ctap-keyring-device/default.nix
+new file mode 100644
+index 000000000000..6406440aa963
+--- /dev/null
++++ b/pkgs/development/python-modules/ctap-keyring-device/default.nix
+@@ -0,0 +1,71 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonRelaxDepsHook
++, setuptools-scm
++# install requirements
++, fido2
++, keyring
++, cryptography
++# test requirements
++, pytestCheckHook
++}:
++
++let
++  fido2_0 = fido2.overridePythonAttrs (oldAttrs: rec {
++    version = "0.9.3";
++    src = fetchPypi {
++      inherit (oldAttrs) pname;
++      inherit version;
++      hash = "sha256-tF6JphCc/Lfxu1E3dqotZAjpXEgi+DolORi5RAg0Zuw=";
++    };
++  });
++in
++buildPythonPackage rec {
++  pname = "ctap-keyring-device";
++  version = "1.0.6";
++
++  src = fetchPypi {
++    inherit version pname;
++    sha256 = "sha256-pEJkuz0wxKt2PkowmLE2YC+HPYa2ZiENK7FAW14Ec/Y=";
++  };
++
++  # removing optional dependency needing pyobjc
++  postPatch = ''
++    substituteInPlace pytest.ini \
++      --replace "--flake8 --black --cov" ""
++  '';
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++    setuptools-scm
++  ];
++
++  pythonRemoveDeps = [
++    # This is a darwin requirement missing pyobjc
++    "pyobjc-framework-LocalAuthentication"
++  ];
++
++  propagatedBuildInputs = [
++    keyring
++    fido2_0
++    cryptography
++  ];
++
++  pythonImportsCheck = [ "ctap_keyring_device" ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    # Disabled tests that needs pyobjc or windows
++    "touch_id_ctap_user_verifier"
++    "windows_hello_ctap_user_verifier"
++  ];
++
++  meta = with lib; {
++    description = "CTAP (client-to-authenticator-protocol) device backed by python's keyring library";
++    homepage = "https://github.com/dany74q/ctap-keyring-device";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dennajort ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 259f5de93347..786049d35af8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2144,6 +2144,8 @@ self: super: with self; {
+ 
+   csvw = callPackage ../development/python-modules/csvw { };
+ 
++  ctap-keyring-device = callPackage ../development/python-modules/ctap-keyring-device { };
++
+   cu2qu = callPackage ../development/python-modules/cu2qu { };
+ 
+   cucumber-tag-expressions = callPackage ../development/python-modules/cucumber-tag-expressions { };
