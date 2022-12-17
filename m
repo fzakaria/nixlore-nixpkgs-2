@@ -1,18 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: 4.16 -> 4.18
-Date: Fri, 16 Dec 2022 23:50:05 +0000
-Message-ID: <206449.c1355841009@nixpkgs.nixlore.dev>
-In-Reply-To: <206449@nixpkgs.nixlore.dev>
-References: <206449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin-sipe: fix compile issue
+Date: Sat, 17 Dec 2022 00:02:24 +0000
+Message-ID: <206428.c1355850316@nixpkgs.nixlore.dev>
+In-Reply-To: <206428@nixpkgs.nixlore.dev>
+References: <206428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206449#issuecomment-1355841009
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206428#issuecomment-1355850316
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's wait until the following two patches got merged. The 202203 ACPICA release has a regression and shouldn't be used.
+> Sorry but I'm not sure why we would want to disable dbus.
 
-https://review.coreboot.org/c/coreboot/+/70856
-https://review.coreboot.org/c/coreboot/+/70857
+You changed the commit message to "[..] fix compile issue" -- that's a perfectly good reason to me :-)
