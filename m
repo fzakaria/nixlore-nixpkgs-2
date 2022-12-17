@@ -1,41 +1,20 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbedtls: 2.28.1 -> 2.28.2
-Date: Sat, 17 Dec 2022 10:32:21 +0000
-Message-ID: <206514.patch.cceb74609940@nixpkgs.nixlore.dev>
-In-Reply-To: <206514@nixpkgs.nixlore.dev>
-References: <206514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] firefox-unwrapped: 108.0 -> 108.0.1
+Date: Sat, 17 Dec 2022 10:34:02 +0000
+Message-ID: <206515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206514/commits/cceb746099400d3c5d07eead28b721f8561d432a
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206515
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Mbed-TLS/mbedtls/blob/mbedtls-2.28.2/ChangeLog
+Bot-based backport to `release-22.05`, triggered by a label in #206443.
 
-(cherry picked from commit aac46d7460e525938f99ecef888217f37ad2cda9)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/development/libraries/mbedtls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/mbedtls/default.nix b/pkgs/development/libraries/mbedtls/default.nix
-index 2bd924d870c7..d6accade4e6c 100644
---- a/pkgs/development/libraries/mbedtls/default.nix
-+++ b/pkgs/development/libraries/mbedtls/default.nix
-@@ -15,13 +15,13 @@ stdenv.mkDerivation rec {
-   # versions. See
-   #  * https://github.com/NixOS/nixpkgs/pull/119838#issuecomment-822100428
-   #  * https://github.com/NixOS/nixpkgs/commit/0ee02a9d42b5fe1825b0f7cee7a9986bb4ba975d
--  version = "2.28.1"; # nixpkgs-update: no auto update
-+  version = "2.28.2"; # nixpkgs-update: no auto update
- 
-   src = fetchFromGitHub {
-     owner = "ARMmbed";
-     repo = "mbedtls";
-     rev = "${pname}-${version}";
--    sha256 = "sha256-brbZB3fINDeVWXf50ct4bxYkoBVyD6bBBijZyFQSnyw=";
-+    sha256 = "sha256-rbWvPrFoY31QyW/TbMndPXTzAJS6qT/bo6J0IL6jRvQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja perl python3 ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/206515
+base-commit: d513b448cc2a6da2c8803e3c197c9fc7e67b19e3
