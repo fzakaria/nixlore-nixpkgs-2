@@ -1,17 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 2.0-1148 -> 2.0-1169
-Date: Fri, 16 Dec 2022 17:38:52 +0000
-Message-ID: <203540.c1355286795@nixpkgs.nixlore.dev>
-In-Reply-To: <203540@nixpkgs.nixlore.dev>
-References: <203540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: assert no force import with hibernation
+Date: Sat, 17 Dec 2022 00:37:25 +0000
+Message-ID: <203524.r1221616963@nixpkgs.nixlore.dev>
+In-Reply-To: <203524@nixpkgs.nixlore.dev>
+References: <203524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203540#issuecomment-1355286795
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203524#pullrequestreview-1221616963
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lovesegfault thanks for the review and merge! Do you use roon-server yourself? If so this fix might be of interest: #203872
+Approved.
 
-I do, merged that PR, thanks!
+Will merge in some days if no one oppose.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
