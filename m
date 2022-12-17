@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "meierw" <meierw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fast-downward: 22.06.1 -> 22.12.0
-Date: Sat, 17 Dec 2022 07:48:15 +0000
-Message-ID: <206494.patch.470662f51b04@nixpkgs.nixlore.dev>
-In-Reply-To: <206494@nixpkgs.nixlore.dev>
-References: <206494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-language-nodejs: init at 3.49.0
+Date: Sat, 17 Dec 2022 07:56:18 +0000
+Message-ID: <206433.c1356110000@nixpkgs.nixlore.dev>
+In-Reply-To: <206433@nixpkgs.nixlore.dev>
+References: <206433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206494/commits/470662f51b04519cb0d54eac378d22f3c48668fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206433#issuecomment-1356110000
+X-GitHub-Login: meierw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/fast-downward/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> duplicate of #202462 ?
 
-diff --git a/pkgs/applications/science/logic/fast-downward/default.nix b/pkgs/applications/science/logic/fast-downward/default.nix
-index ba0f3ee2e255..98db5682e7e7 100644
---- a/pkgs/applications/science/logic/fast-downward/default.nix
-+++ b/pkgs/applications/science/logic/fast-downward/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fast-downward";
--  version = "22.06.1";
-+  version = "22.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "aibasel";
-     repo = "downward";
-     rev = "release-${version}";
--    sha256 = "sha256-SBksyZoLR1MtyJUbGigGIbT72qVpN+nznU/bmJGYRz8=";
-+    sha256 = "sha256-GwZ5BGzLRMgWNBaA7M2D2p9OxvdyWqm+sTwxGpcI/qY=";
-   };
- 
-   nativeBuildInputs = [ cmake python3.pkgs.wrapPython ];
+Oh. Indeed it is. Looks like I unintentionally came up with an almost identical implementation to the other competing PR.
+
+The only difference being that I omitted `checkInputs` since I couldn't figure out from the documentation what effect it will actually have.
+
+I'm fine with the other PR being merged since it's been open for a while now. Then I can drop this one.
