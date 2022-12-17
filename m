@@ -1,17 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vulkan-sdk: 1.3.231.0 -> 1.3.236.0
-Date: Sat, 17 Dec 2022 00:52:10 +0000
-Message-ID: <206384.r1221621903@nixpkgs.nixlore.dev>
-In-Reply-To: <206384@nixpkgs.nixlore.dev>
-References: <206384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sox: create dev, lib and man outputs
+Date: Sat, 17 Dec 2022 00:55:20 +0000
+Message-ID: <206164.merged.1671238520@nixpkgs.nixlore.dev>
+In-Reply-To: <206164@nixpkgs.nixlore.dev>
+References: <206164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206384#pullrequestreview-1221621903
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206164
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+Merged into master as b48e53225c539383f8295ff4964e97e94c105e57.
