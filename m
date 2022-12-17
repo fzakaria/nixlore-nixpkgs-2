@@ -1,15 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubergrunt: 0.9.3 -> 0.10.0
-Date: Sat, 17 Dec 2022 21:52:03 +0000
-Message-ID: <206549.merged.1671313923@nixpkgs.nixlore.dev>
-In-Reply-To: <206549@nixpkgs.nixlore.dev>
-References: <206549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: init at 1.27.2.13801
+Date: Sat, 17 Dec 2022 21:59:25 +0000
+Message-ID: <206288.rc1051489036@nixpkgs.nixlore.dev>
+In-Reply-To: <206288.rc1050112206@nixpkgs.nixlore.dev>
+References: <206288@nixpkgs.nixlore.dev> <206288.rc1050112206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206549
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206288#discussion_r1051489036
+X-GitHub-Login: AnatolyPopov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8d502ad8bee32d185b81fcf35de45088cb95d2a.
+> diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    cp -r ${desktopItem}/share/applications/*  $out/share/applications/
+> +    makeWrapper ${appimage}/bin/${name} $out/bin/${name} --append-flags "--update-failed"
+> +  '';
+> +  meta = with lib; {
+> +    description = "Jetbrains Toolbox";
+> +    homepage = "https://jetbrains.com/";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ aipopov ];
+
+oh, yes, thanks! Fixed.
