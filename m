@@ -1,36 +1,43 @@
-From: "MathiasSven" <MathiasSven@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `yubioath-flutter` creates a `desktop` entry on `~/.local/share/applications` at build time
-Date: Sat, 17 Dec 2022 13:13:54 +0000
-Message-ID: <206532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] ungoogled-chromium: 108.0.5359.99 -> 108.0.5359.125
+Date: Sat, 17 Dec 2022 13:16:38 +0000
+Message-ID: <206533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206532
-X-GitHub-Login: MathiasSven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206533
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When I installed `yubioath-flutter` a symlink was created from `~/.local/share/applications` to the desktop entry inside the store, this was done outside of Nix.
+(cherry picked from commit 9adfad5eaab1f4a0b544fbd33e11c10c1b195854)
 
-### Expected behavior
-The desktop item should not be linked there as it breaks reproducibility. For example, changing the derivation (and thus its hash) or removing it does not delete the symlink as it is not managed by nix. I am not sure if this is a problem upstream or if the implementation of `mkFlutterApp` is somehow doing this.
+###### Description of changes
 
-### Notify maintainers
-@lukegb 
+Backport https://github.com/NixOS/nixpkgs/pull/206220.
 
-### Metadata
-```console
-~ ✦ ❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.82, NixOS, 23.05 (Stoat), 23.05pre434773.b9a0cd40ede`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(root): `"nixos"`
- - channels(mathiassven): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/206532
+GitHub: https://github.com/NixOS/nixpkgs/pull/206533
+base-commit: 8ac4d14fc64c39707e98421e84ed6a7160c06ecd
