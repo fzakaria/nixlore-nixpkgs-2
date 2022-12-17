@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxplay: 1.58 -> 1.59
-Date: Fri, 16 Dec 2022 09:14:43 +0000
-Message-ID: <199640.merged.1671182083@nixpkgs.nixlore.dev>
-In-Reply-To: <199640@nixpkgs.nixlore.dev>
-References: <199640@nixpkgs.nixlore.dev>
+Subject: Re: Connman module does not work
+Date: Sat, 17 Dec 2022 20:34:28 +0000
+Message-ID: <199753.c1356460036@nixpkgs.nixlore.dev>
+In-Reply-To: <199753@nixpkgs.nixlore.dev>
+References: <199753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199640
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199753#issuecomment-1356460036
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bc6f346d4d17469205ab23ec92f0222311fc354.
+I have installed a new machine, and in it I can't use connman too.
