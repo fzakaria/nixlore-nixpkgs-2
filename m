@@ -1,33 +1,22 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] musescore: Enable test only on x86_64-linux
-Date: Sat, 17 Dec 2022 15:13:34 +0000
-Message-ID: <206559.patch.3917d0235029@nixpkgs.nixlore.dev>
-In-Reply-To: <206559@nixpkgs.nixlore.dev>
-References: <206559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.faraday-plugins: 1.8.1 -> 1.9.0
+Date: Sat, 17 Dec 2022 15:22:21 +0000
+Message-ID: <206557.c1356306148@nixpkgs.nixlore.dev>
+In-Reply-To: <206557@nixpkgs.nixlore.dev>
+References: <206557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559/commits/3917d02350297844cafa09071bf4704efaf86c7e
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206557#issuecomment-1356306148
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 206557` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index fe51123f1d0f..d1f780155187 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -412,7 +412,9 @@ in {
-   mpv = handleTest ./mpv.nix {};
-   mtp = handleTest ./mtp.nix {};
-   mumble = handleTest ./mumble.nix {};
--  musescore = handleTest ./musescore.nix {};
-+  # Fails on aarch64-linux at the PDF creation step - need to debug this on an
-+  # aarch64 machine..
-+  musescore = handleTestOn ["x86_64-linux"] ./musescore.nix {};
-   munin = handleTest ./munin.nix {};
-   mutableUsers = handleTest ./mutable-users.nix {};
-   mxisd = handleTest ./mxisd.nix {};
+  4 packages built:
+
+- faraday-agent-dispatcher
+- faraday-cli
+- python310Packages.faraday-plugins
+- python39Packages.faraday-plugins
