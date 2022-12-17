@@ -1,47 +1,140 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musescore: 3.6.2 -> 4.0
-Date: Sat, 17 Dec 2022 21:25:11 +0000
-Message-ID: <206614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musescore: 3.6.2 -> 4.0
+Date: Sat, 17 Dec 2022 21:25:12 +0000
+Message-ID: <206614.patch.ba1e9e6b6249@nixpkgs.nixlore.dev>
+In-Reply-To: <206614@nixpkgs.nixlore.dev>
+References: <206614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206614/commits/ba1e9e6b6249b7fb358d8d050d545401124cbaf5
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated MuseScore to version 4
-
-Closes #206539.
-
-Still needs someone to test on Darwin. Should work but I don’t have a Mac.
-
-Did this relatively naively, please also check out #206559 for a different approach (but w/o updating the Darwin version)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206614
-base-commit: 2d9b5f9e049ee6a79ef1cdfb3539e7e39cd629b4
+ pkgs/applications/audio/musescore/darwin.nix  |  6 +--
+ pkgs/applications/audio/musescore/default.nix | 44 ++++++++-----------
+ .../remove_qtwebengine_install_hack.patch     | 19 --------
+ 3 files changed, 22 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/audio/musescore/remove_qtwebengine_install_hack.patch
+
+diff --git a/pkgs/applications/audio/musescore/darwin.nix b/pkgs/applications/audio/musescore/darwin.nix
+index add56f99d9b3..ce2dbb275615 100644
+--- a/pkgs/applications/audio/musescore/darwin.nix
++++ b/pkgs/applications/audio/musescore/darwin.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, undmg }:
+ 
+ let
+-  versionComponents = [ "3" "6" "2" "548020600" ];
++  versionComponents = [ "4" "0" "0" ];
+   appName = "MuseScore ${builtins.head versionComponents}";
+ in
+ 
+@@ -15,8 +15,8 @@ stdenv.mkDerivation rec {
+   sourceRoot = "${appName}.app";
+ 
+   src = fetchurl {
+-    url =  "https://github.com/musescore/MuseScore/releases/download/v${concatStringsSep "." (take 3 versionComponents)}/MuseScore-${version}.dmg";
+-    sha256 = "sha256-lHckfhTTrDzaGwlbnZ5w0O1gMPbRmrmgATIGMY517l0=";
++    url =  "https://github.com/musescore/MuseScore/releases/download/v${concatStringsSep "." (take 2 versionComponents)}/MuseScore-${version}.dmg";
++    hash = "sha256-9WSVJFZdA5IFH2KR3JJcTfsIIA/aGnHXPLRv4gMyjhw=";
+   };
+ 
+   buildInputs = [ undmg ];
+diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+index 573a78a92583..fc68c69839c3 100644
+--- a/pkgs/applications/audio/musescore/default.nix
++++ b/pkgs/applications/audio/musescore/default.nix
+@@ -1,46 +1,40 @@
+-{ mkDerivation, lib, fetchFromGitHub, cmake, pkg-config
+-, alsa-lib, freetype, libjack2, lame, libogg, libpulseaudio, libsndfile, libvorbis
+-, portaudio, portmidi, qtbase, qtdeclarative, qtgraphicaleffects
+-, qtquickcontrols2, qtscript, qtsvg, qttools
+-, qtwebengine, qtxmlpatterns
++{ stdenv, lib, fetchFromGitHub, cmake, pkg-config
++, libjack2, libpulseaudio
++, libvorbis, libogg
++, libsndfile, alsa-lib, openssl_1_1, lame
++, qtdeclarative, qtgraphicaleffects, qtscript, qtsvg, qtwebengine
++, qtnetworkauth, qtquickcontrols2, qtxmlpatterns, qttools, qtx11extras
++, wrapQtAppsHook, autoPatchelfHook
+ , nixosTests
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "musescore";
+-  version = "3.6.2";
++  version = "4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "musescore";
+     repo = "MuseScore";
+     rev = "v${version}";
+-    sha256 = "sha256-GBGAD/qdOhoNfDzI+O0EiKgeb86GFJxpci35T6tZ+2s=";
++    hash = "sha256-mc3FYLrzEyUHNFH/P57dWKKHl2Lxew1AQBu+70zmLJs=";
+   };
+ 
+-  patches = [
+-    ./remove_qtwebengine_install_hack.patch
++  nativeBuildInputs = [
++    cmake pkg-config
++    wrapQtAppsHook
++    autoPatchelfHook
+   ];
+ 
+   cmakeFlags = [
+     "-DMUSESCORE_BUILD_CONFIG=release"
+-    "-DUSE_SYSTEM_FREETYPE=ON"
+   ];
+ 
+-  qtWrapperArgs = [
+-    # MuseScore JACK backend loads libjack at runtime.
+-    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libjack2 ]}"
+-    # There are some issues with using the wayland backend, see:
+-    # https://musescore.org/en/node/321936
+-    "--set-default QT_QPA_PLATFORM xcb"
+-  ];
+-
+-  nativeBuildInputs = [ cmake pkg-config ];
+-
+   buildInputs = [
+-    alsa-lib libjack2 freetype lame libogg libpulseaudio libsndfile libvorbis
+-    portaudio portmidi # tesseract
+-    qtbase qtdeclarative qtgraphicaleffects qtquickcontrols2
+-    qtscript qtsvg qttools qtwebengine qtxmlpatterns
++    libjack2 libpulseaudio libvorbis libogg
++    lame libsndfile alsa-lib openssl_1_1
++    qtnetworkauth qtquickcontrols2 qtxmlpatterns qttools
++    qtx11extras qtdeclarative qtgraphicaleffects qtscript
++    qtsvg qtwebengine
+   ];
+ 
+   passthru.tests = nixosTests.musescore;
+diff --git a/pkgs/applications/audio/musescore/remove_qtwebengine_install_hack.patch b/pkgs/applications/audio/musescore/remove_qtwebengine_install_hack.patch
+deleted file mode 100644
+index 57a6092d5852..000000000000
+--- a/pkgs/applications/audio/musescore/remove_qtwebengine_install_hack.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+---- a/main/CMakeLists.txt
+-+++ b/main/CMakeLists.txt
+-@@ -220,16 +219,0 @@ else (MINGW)
+--      ## install qwebengine core
+--      if (NOT APPLE AND USE_WEBENGINE)
+--         install(PROGRAMS
+--            ${QT_INSTALL_LIBEXECS}/QtWebEngineProcess
+--            DESTINATION bin
+--            )
+--         install(DIRECTORY
+--            ${QT_INSTALL_DATA}/resources
+--            DESTINATION lib/qt5
+--            )
+--         install(DIRECTORY
+--            ${QT_INSTALL_TRANSLATIONS}/qtwebengine_locales
+--            DESTINATION lib/qt5/translations
+--            )
+--      endif(NOT APPLE AND USE_WEBENGINE)
+--
