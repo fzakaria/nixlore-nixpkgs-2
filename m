@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pmenke-de" <pmenke-de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nyan: init at 0.2.0
-Date: Sat, 17 Dec 2022 20:33:28 +0000
-Message-ID: <202714.r1221892596@nixpkgs.nixlore.dev>
-In-Reply-To: <202714@nixpkgs.nixlore.dev>
-References: <202714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrplay: add support for aarch64
+Date: Sat, 17 Dec 2022 22:08:13 +0000
+Message-ID: <202798.r1221903081@nixpkgs.nixlore.dev>
+In-Reply-To: <202798@nixpkgs.nixlore.dev>
+References: <202798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202714#pullrequestreview-1221892596
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202798#pullrequestreview-1221903081
+X-GitHub-Login: pmenke-de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Hi @zaninime, the PR works for me now :-)
+
+Reviewed-by: pmenke-de <pmenke-de@users.noreply.github.com>
