@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: use `intersectAttrs` instead of `intersectLists`
-Date: Sat, 17 Dec 2022 15:55:43 +0000
-Message-ID: <206525.merged.1671292543@nixpkgs.nixlore.dev>
-In-Reply-To: <206525@nixpkgs.nixlore.dev>
-References: <206525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: Cherry-pick nix#7473 for sqlite detailed message
+Date: Sat, 17 Dec 2022 16:05:15 +0000
+Message-ID: <206545.merged.1671293115@nixpkgs.nixlore.dev>
+In-Reply-To: <206545@nixpkgs.nixlore.dev>
+References: <206545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206525
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206545
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1fe4ad36e772de72ef4bb28a235dfc15f8e39a8d.
+Merged into master as fee02fd5c250db5e85da7569fc51e959d7bb42d6.
