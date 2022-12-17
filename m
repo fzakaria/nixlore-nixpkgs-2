@@ -1,46 +1,30 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nodejs: add helper patch for buildNpmPackage
-Date: Sat, 17 Dec 2022 03:54:45 +0000
-Message-ID: <206477.patch.47efc601572c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nodejs_16: add helper patch for buildNpmPackage
+Date: Sat, 17 Dec 2022 03:54:46 +0000
+Message-ID: <206477.patch.dd23a1203c9c@nixpkgs.nixlore.dev>
 In-Reply-To: <206477@nixpkgs.nixlore.dev>
 References: <206477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206477/commits/47efc601572c339052b60f1583653eb79040cb11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206477/commits/dd23a1203c9c5de6e847b7616cd456f71d235f3b
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../web/nodejs/fix-npm-patch-paths.sh         |  7 ++
- .../node-npm-build-npm-package-logic.patch    | 95 +++++++++++++++++++
- pkgs/development/web/nodejs/v18.nix           |  3 +-
- pkgs/development/web/nodejs/v20.nix           |  3 +-
- 4 files changed, 106 insertions(+), 2 deletions(-)
- create mode 100755 pkgs/development/web/nodejs/fix-npm-patch-paths.sh
- create mode 100644 pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
+ ...e-npm-build-npm-package-logic-node16.patch | 95 +++++++++++++++++++
+ pkgs/development/web/nodejs/v16.nix           |  1 +
+ 2 files changed, 96 insertions(+)
+ create mode 100644 pkgs/development/web/nodejs/node-npm-build-npm-package-logic-node16.patch
 
-diff --git a/pkgs/development/web/nodejs/fix-npm-patch-paths.sh b/pkgs/development/web/nodejs/fix-npm-patch-paths.sh
-new file mode 100755
-index 000000000000..5f57032807c7
---- /dev/null
-+++ b/pkgs/development/web/nodejs/fix-npm-patch-paths.sh
-@@ -0,0 +1,7 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p gnused
-+
-+sed -i "s| a/node_modules| a/deps/npm/node_modules|" node-npm-build-npm-package-logic.patch
-+sed -i "s| b/node_modules| b/deps/npm/node_modules|" node-npm-build-npm-package-logic.patch
-+sed -i "s| a/workspaces| a/deps/npm/node_modules/@npmcli|" node-npm-build-npm-package-logic.patch
-+sed -i "s| b/workspaces| b/deps/npm/node_modules/@npmcli|" node-npm-build-npm-package-logic.patch
-diff --git a/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch b/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
+diff --git a/pkgs/development/web/nodejs/node-npm-build-npm-package-logic-node16.patch b/pkgs/development/web/nodejs/node-npm-build-npm-package-logic-node16.patch
 new file mode 100644
-index 000000000000..a9ac6b0589ef
+index 000000000000..f4d3b0e32b1c
 --- /dev/null
-+++ b/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
++++ b/pkgs/development/web/nodejs/node-npm-build-npm-package-logic-node16.patch
 @@ -0,0 +1,95 @@
-+This patch is based off of npm tag v9.1.5.
++This patch is based off of npm tag v8.19.4.
 +
 +This introduces fixes for 4 issues:
 +
@@ -81,10 +65,10 @@ index 000000000000..a9ac6b0589ef
 +   const pathVal = pathArr.join(delimiter)
 + 
 +diff --git a/deps/npm/node_modules/pacote/lib/git.js b/deps/npm/node_modules/pacote/lib/git.js
-+index 1fa8b1f96..a026bb50d 100644
++index c4819b4fd..7efbeef05 100644
 +--- a/deps/npm/node_modules/pacote/lib/git.js
 ++++ b/deps/npm/node_modules/pacote/lib/git.js
-+@@ -188,6 +188,24 @@ class GitFetcher extends Fetcher {
++@@ -186,6 +186,24 @@ class GitFetcher extends Fetcher {
 +       }
 +       noPrepare.push(this.resolved)
 + 
@@ -110,10 +94,10 @@ index 000000000000..a9ac6b0589ef
 +       // All we have to do is put the deps in place so that it can succeed.
 +       return npm(
 +diff --git a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js
-+index 2ea66ac33..25e671318 100644
++index e9a8720d7..b29ad0185 100644
 +--- a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js
 ++++ b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js
-+@@ -740,7 +740,7 @@ This is a one-time fix-up, please be patient...
++@@ -744,7 +744,7 @@ This is a one-time fix-up, please be patient...
 +           node.package = { ...mani, _id: `${mani.name}@${mani.version}` }
 +         } catch (er) {
 +           const warning = `Could not fetch metadata for ${name}@${id}`
@@ -123,49 +107,26 @@ index 000000000000..a9ac6b0589ef
 +         this.finishTracker(t)
 +       })
 +diff --git a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js
-+index 6c3f917c6..ec21d2cc4 100644
++index 7ab65f5b0..12f563a50 100644
 +--- a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js
 ++++ b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js
-+@@ -147,7 +147,7 @@ module.exports = cls => class ActualLoader extends cls {
-+       this[_actualTree].assertRootOverrides()
++@@ -143,7 +143,7 @@ module.exports = cls => class ActualLoader extends cls {
++     this[_actualTree].assertRootOverrides()
 + 
-+       // if forceActual is set, don't even try the hidden lockfile
-+-      if (!forceActual) {
-++      if (!forceActual && !process.env['NIX_NODEJS_BUILDNPMPACKAGE']) {
-+         // Note: hidden lockfile will be rejected if it's not the latest thing
-+         // in the folder, or if any of the entries in the hidden lockfile are
-+         // missing.
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index bb3a2545ea5f..44411ea731f4 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -1,4 +1,4 @@
--{ callPackage, fetchpatch, openssl, python3, enableNpm ? true }:
-+{ callPackage, openssl, python3, enableNpm ? true }:
- 
- let
-   buildNodejs = callPackage ./nodejs.nix {
-@@ -15,5 +15,6 @@ buildNodejs {
-     ./disable-darwin-v8-system-instrumentation.patch
-     ./bypass-darwin-xcrun-node16.patch
-     ./revert-arm64-pointer-auth.patch
-+    ./node-npm-build-npm-package-logic.patch
-   ];
- }
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index 90bb75bb2a93..eca03e5d66e9 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -1,4 +1,4 @@
--{ callPackage, openssl, fetchpatch, python3, enableNpm ? true }:
-+{ callPackage, openssl, python3, enableNpm ? true }:
- 
- let
-   buildNodejs = callPackage ./nodejs.nix {
-@@ -15,5 +15,6 @@ buildNodejs {
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
-     ./bypass-darwin-xcrun-node16.patch
-+    ./node-npm-build-npm-package-logic.patch
-   ];
- }
++     // if forceActual is set, don't even try the hidden lockfile
++-    if (!forceActual) {
+++    if (!forceActual && !process.env['NIX_NODEJS_BUILDNPMPACKAGE']) {
++       // Note: hidden lockfile will be rejected if it's not the latest thing
++       // in the folder, or if any of the entries in the hidden lockfile are
++       // missing.
+diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
+index 2b8ee642f39f..8d5c5c1b11b6 100644
+--- a/pkgs/development/web/nodejs/v16.nix
++++ b/pkgs/development/web/nodejs/v16.nix
+@@ -15,5 +15,6 @@ in
+     patches = [
+       ./disable-darwin-v8-system-instrumentation.patch
+       ./bypass-darwin-xcrun-node16.patch
++      ./node-npm-build-npm-package-logic-node16.patch
+     ] ++ npmPatches;
+   }
