@@ -1,17 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgbrd-grabber: 7.9.1 -> 7.10.0
-Date: Sat, 17 Dec 2022 19:07:34 +0000
-Message-ID: <206466.r1221849472@nixpkgs.nixlore.dev>
-In-Reply-To: <206466@nixpkgs.nixlore.dev>
-References: <206466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] mbedtls: 2.28.1 -> 2.28.2
+Date: Sat, 17 Dec 2022 19:11:18 +0000
+Message-ID: <206514.c1356394165@nixpkgs.nixlore.dev>
+In-Reply-To: <206514@nixpkgs.nixlore.dev>
+References: <206514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206466#pullrequestreview-1221849472
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206514#issuecomment-1356394165
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: evanjs <evanjs@users.noreply.github.com>
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
