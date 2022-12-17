@@ -1,15 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "rei284" <rei284@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildNpmPackage: patch npm to always use bundled node-gyp
-Date: Sat, 17 Dec 2022 03:55:01 +0000
-Message-ID: <205232.closed.1671249301@nixpkgs.nixlore.dev>
-In-Reply-To: <205232@nixpkgs.nixlore.dev>
-References: <205232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-gtk: 0.2.7 -> 0.4.1
+Date: Sat, 17 Dec 2022 04:05:44 +0000
+Message-ID: <205364.rc1051307744@nixpkgs.nixlore.dev>
+In-Reply-To: <205364.rc1051189958@nixpkgs.nixlore.dev>
+References: <205364@nixpkgs.nixlore.dev> <205364.rc1051189958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205232
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205364#discussion_r1051307744
+X-GitHub-Login: rei284
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/data/themes/catppuccin-gtk/default.nix b/pkgs/data/themes/catppuccin-gtk/default.nix
+> @@ -4,64 +4,81 @@
+> [...]
+>    src = fetchFromGitHub {
+>      repo = "gtk";
+>      owner = "catppuccin";
+> -    rev = "v-${version}";
+> -    sha256 = "sha256-oTAfURHMWqlKHk4CNz5cn6vO/7GmQJM2rXXGDz2e+0w=";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-OFJeuwRBjqIGdP1vPX431DtpkPYZPgvUw3KFBrIsWnE=";
+> +    fetchSubmodules = true;
+
+uhh what's that supposed to mean
