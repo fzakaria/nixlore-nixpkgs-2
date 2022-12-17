@@ -1,15 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [22.11] openjdk/openjfx: bumps
-Date: Sat, 17 Dec 2022 12:14:24 +0000
-Message-ID: <206526.c1356229943@nixpkgs.nixlore.dev>
-In-Reply-To: <206526@nixpkgs.nixlore.dev>
-References: <206526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter/update: use `unionOfDisjoints`
+Date: Sat, 17 Dec 2022 12:16:59 +0000
+Message-ID: <206527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206526#issuecomment-1356229943
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206527
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See list of security issues/CVEs that this PR affects here: https://github.com/NixOS/nixpkgs/pull/205169#issuecomment-1356229430
+https://github.com/NixOS/nixpkgs/blob/2b534fee3d5bbee6944de149b312dbf3b4b71052/lib/attrsets.nix#L919-L931
+
+The semantics are slightly different (`unionOfDisjoint` is lazy: it won't fail until an overlapping attribute is accessed), but this doesn't matter because `allGrammars` is consumed strictly.
+
+This has better complexity than `intersectLists`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206527
+base-commit: 2b534fee3d5bbee6944de149b312dbf3b4b71052
