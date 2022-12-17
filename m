@@ -1,28 +1,17 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "kkharji" <kkharji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] forgejo: init at 1.18.0-rc1-1
-Date: Sat, 17 Dec 2022 19:12:49 +0000
-Message-ID: <206493.rc1051444701@nixpkgs.nixlore.dev>
-In-Reply-To: <206493.rc1051357346@nixpkgs.nixlore.dev>
-References: <206493@nixpkgs.nixlore.dev> <206493.rc1051357346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-chef: init at 0.1.50
+Date: Sat, 17 Dec 2022 19:21:08 +0000
+Message-ID: <206068.c1356402645@nixpkgs.nixlore.dev>
+In-Reply-To: <206068@nixpkgs.nixlore.dev>
+References: <206068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206493#discussion_r1051444701
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206068#issuecomment-1356402645
+X-GitHub-Login: kkharji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +
-> +  passthru.tests = nixosTests.gitea;
-> +
-> +  meta = with lib; {
-> +    description = "Beyond coding. We forge.";
-> +    homepage = "https://forgejo.org";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ disassembler kolaente ma27 techknowlogick ];
+> fixup the Update commits to the init commit
 
-Ah, whoops, I changed the maintainers on the module but forgot to on the package.
-Fixed. If you do want to be added as maintainers, let me know.
+Done
