@@ -1,31 +1,47 @@
-From: "Alex Ameen" <alex.ameen.tx@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fix typos
-Date: Sat, 17 Dec 2022 22:02:31 +0000
-Message-ID: <206619.patch.8c3b2d503d57@nixpkgs.nixlore.dev>
-In-Reply-To: <206619@nixpkgs.nixlore.dev>
-References: <206619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jellyfin: add options datadir, cachedir, logdir
+Date: Sat, 17 Dec 2022 22:05:59 +0000
+Message-ID: <206621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206619/commits/8c3b2d503d57a56545a96f1b8494eca74fa39327
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206621
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/customisation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index e5f94940332e..fc560793c51a 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -312,7 +312,7 @@ rec {
- 
- 
-   /* Non-overridable form of `callPackageWith'.
--     Applying matching args from `auto' and with `args' to function/file `f'.
-+     Applying matching args from `auto' with `args' to function/file `f'.
- 
-      nix-repl> f = lib.callWith { x = 1; y = 2; z = -1; } ( { x, y }: x + y )
-      nix-repl> f { x = 3; }
+Add options to specify the datadir, cachedir, and logdir options that Jellyfin takes as command-line parameters.
+
+I removed some copy-pasted systemd options that can break things or cause unexpected behavior.
+
+If you are running jellyfin on the same server that has sensitive information and jellyfin leaks that information that's not something you can blame on not enabling enough systemd options or not understanding how those options work.
+
+If jellyfin breaks your system because it exhausts the space or inodes of /var/lib that is also not something that can be blamed on not enabling enough systemd options. That happens because someone didn't realized which options were significant and which options were security configuration theatre.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206621
+base-commit: d673d429cd5c61fb34b304b37ca5245890fd7657
