@@ -1,39 +1,80 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librespot: unbreak on darwin
-Date: Sat, 17 Dec 2022 04:40:28 +0000
-Message-ID: <206480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librespot: unbreak on darwin
+Date: Sat, 17 Dec 2022 04:40:29 +0000
+Message-ID: <206480.patch.f01c9db4126e@nixpkgs.nixlore.dev>
+In-Reply-To: <206480@nixpkgs.nixlore.dev>
+References: <206480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206480/commits/f01c9db4126e96f4c1a00c491aaaf309ca596cb1
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206480
-base-commit: 067bfc6c90a301572cec7da48f09c447a9a8eae0
+ pkgs/applications/audio/librespot/default.nix | 37 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/audio/librespot/default.nix b/pkgs/applications/audio/librespot/default.nix
+index 5917739f2442..f477b811d70f 100644
+--- a/pkgs/applications/audio/librespot/default.nix
++++ b/pkgs/applications/audio/librespot/default.nix
+@@ -1,6 +1,17 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, withRodio ? true
+-, withALSA ? true, alsa-lib ? null, withPulseAudio ? false, libpulseaudio ? null
+-, withPortAudio ? false, portaudio ? null }:
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, stdenv
++, openssl
++, withALSA ? true
++, alsa-lib
++, withPortAudio ? false
++, portaudio
++, withPulseAudio ? false
++, libpulseaudio
++, withRodio ? true
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "librespot";
+@@ -15,26 +26,26 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "sha256-tbDlWP0sUIa0W9HhdYNOvo9cGeqFemclhA7quh7f/Rw=";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.isDarwin [
++    rustPlatform.bindgenHook
++  ];
+ 
+-  buildInputs = [ openssl ] ++ lib.optional withALSA alsa-lib
+-    ++ lib.optional withPulseAudio libpulseaudio
+-    ++ lib.optional withPortAudio portaudio;
++  buildInputs = [ openssl ]
++    ++ lib.optional withALSA alsa-lib
++    ++ lib.optional withPortAudio portaudio
++    ++ lib.optional withPulseAudio libpulseaudio;
+ 
+   buildNoDefaultFeatures = true;
+   buildFeatures = lib.optional withRodio "rodio-backend"
+     ++ lib.optional withALSA "alsa-backend"
+-    ++ lib.optional withPulseAudio "pulseaudio-backend"
+-    ++ lib.optional withPortAudio "portaudio-backend";
+-
+-  doCheck = false;
++    ++ lib.optional withPortAudio "portaudio-backend"
++    ++ lib.optional withPulseAudio "pulseaudio-backend";
+ 
+   meta = with lib; {
+     description = "Open Source Spotify client library and playback daemon";
+     homepage = "https://github.com/librespot-org/librespot";
++    changelog = "https://github.com/librespot-org/librespot/blob/v${version}/CHANGELOG.md";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ bennofs ];
+-    platforms = platforms.unix;
+-    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/librespot.x86_64-darwin
+   };
+ }
