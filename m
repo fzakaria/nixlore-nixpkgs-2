@@ -1,75 +1,43 @@
-From: "Ken Matsui" <26405363+ken-matsui@users.noreply.github.com>
+From: "ken-matsui" <ken-matsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitama-cpp-result: init at 9.3.0
-Date: Sat, 17 Dec 2022 04:42:56 +0000
-Message-ID: <206481.patch.166ae5256264@nixpkgs.nixlore.dev>
-In-Reply-To: <206481@nixpkgs.nixlore.dev>
-References: <206481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glob-cpp: init at 0.0.1
+Date: Sat, 17 Dec 2022 05:17:45 +0000
+Message-ID: <206482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206481/commits/166ae52562640917a2c3af0a0d6c833fa515bac8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206482
 X-GitHub-Login: ken-matsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/mitama-cpp-result/default.nix   | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/libraries/mitama-cpp-result/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/mitama-cpp-result/default.nix b/pkgs/development/libraries/mitama-cpp-result/default.nix
-new file mode 100644
-index 000000000000..9ae718de4db5
---- /dev/null
-+++ b/pkgs/development/libraries/mitama-cpp-result/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "mitama-cpp-result";
-+  version = "9.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "LoliGothick";
-+    repo = "mitama-cpp-result";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-CWYVPpmPIZZTsqXKh+Ft3SlQ4C9yjUof1mJ8Acn5kmM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/LoliGothick/mitama-cpp-result";
-+    description = "A Library that provides `result<T, E>` and `maybe<T>` and monadic functions for them";
-+    longDescription = ''
-+      mitama-cpp-result is the C++17 libraries for error handling without exceptions.
-+
-+      mitama-cpp-result provides `result<T, E>`, `maybe<T>`, and associated monadic functions
-+      (like Result and Option in Programming Language Rust).
-+    '';
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ken-matsui ];
-+    platforms = platforms.unix;
-+  };
-+})
-+# TODO [ ken-matsui ]: tests
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2381736a3c08..f091c3496efe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14961,6 +14961,8 @@ with pkgs;
- 
-   mint = callPackage ../development/compilers/mint { };
- 
-+  mitama-cpp-result = callPackage ../development/libraries/mitama-cpp-result { };
-+
-   mitscheme = callPackage ../development/compilers/mit-scheme
-     { stdenv = gcc10StdenvCompat; texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; }; };
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+* related to https://github.com/NixOS/nixpkgs/pull/178258
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206482
+base-commit: bf4b841370b89f8d2769a2119876ef09d7580167
