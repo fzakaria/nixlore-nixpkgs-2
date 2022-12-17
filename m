@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] open-stage-control: do not copy node_modules to reduce closure
-Date: Sat, 17 Dec 2022 04:04:13 +0000
-Message-ID: <206479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-stage-control: do not copy node_modules to reduce closure
+Date: Sat, 17 Dec 2022 04:04:14 +0000
+Message-ID: <206479.patch.3f65a56fa1b0@nixpkgs.nixlore.dev>
+In-Reply-To: <206479@nixpkgs.nixlore.dev>
+References: <206479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206479/commits/3f65a56fa1b00c54d3d011c9824ede7dccc46aa1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #206329.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 1dcae8f2d7938fb77d7401969eb14f86f8c8cd28)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206479
-base-commit: 9d692a724e74d2a49f7c985132972f991d144254
+ pkgs/applications/audio/open-stage-control/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
+index 3c57041e4558..3574dc2f5ac9 100644
+--- a/pkgs/applications/audio/open-stage-control/default.nix
++++ b/pkgs/applications/audio/open-stage-control/default.nix
+@@ -33,16 +33,13 @@ buildNpmPackage rec {
+   makeCacheWritable = true;
+   npmFlags = [ "--legacy-peer-deps" ];
+ 
+-  # Override installPhase so we can copy the only folders that matter (app and node_modules)
++  # Override installPhase so we can copy the only directory that matters (app)
+   installPhase = ''
+     runHook preInstall
+ 
+-    # prune unused deps
+-    npm prune --omit dev --no-save $npmFlags
+-
+     # copy built app and node_modules directories
+     mkdir -p $out/lib/node_modules/open-stage-control
+-    cp -r app node_modules $out/lib/node_modules/open-stage-control/
++    cp -r app $out/lib/node_modules/open-stage-control/
+ 
+     # copy icon
+     install -Dm644 resources/images/logo.png $out/share/icons/hicolor/256x256/apps/open-stage-control.png
