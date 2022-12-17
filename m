@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gitea: new options and settings refactor
-Date: Sat, 17 Dec 2022 22:16:43 +0000
-Message-ID: <206179.rc1051490568@nixpkgs.nixlore.dev>
+Date: Sat, 17 Dec 2022 22:17:01 +0000
+Message-ID: <206179.rc1051490578@nixpkgs.nixlore.dev>
 In-Reply-To: <206179.patch.70cf02924e65@nixpkgs.nixlore.dev>
 References: <206179@nixpkgs.nixlore.dev> <206179.patch.70cf02924e65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#discussion_r1051490568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#discussion_r1051490578
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -285,9 +265,15 @@ in
+> @@ -203,55 +220,18 @@ in
 > [...]
-> -        type = with types; submodule {
-> +        type = types.submodule {
->            freeformType = format.type;
->            options = {
-> +            APP_NAME = mkOption {
-> +              type = types.str;
-> +              default = "gitea: Gitea Service";
-> +              description = lib.mdDoc "Application name.";
+> -      staticRootPath = mkOption {
+> -        type = types.either types.str types.path;
+> -        default = gitea.data;
+> -        defaultText = literalExpression "package.data";
+> -        example = "/var/lib/gitea/data";
+> -        description = lib.mdDoc "Upper level of template and static files path.";
+> +        visible = false;
+> +        description = lib.mdDoc ''Exists for backwards compatibility. Use `settings.server.PROTOCOL = "http+unix";'';
 
-```suggestion
-              description = lib.mdDoc "Application title shown on the front page.";
-```
+Why not deprecate it then?
