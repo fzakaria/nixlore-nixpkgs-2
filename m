@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsMusl.jdk: fix build
-Date: Sat, 17 Dec 2022 17:27:41 +0000
-Message-ID: <206520.merged.1671298061@nixpkgs.nixlore.dev>
-In-Reply-To: <206520@nixpkgs.nixlore.dev>
-References: <206520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lefthook: 1.2.4 -> 1.2.6
+Date: Sat, 17 Dec 2022 17:32:26 +0000
+Message-ID: <206553.r1221831463@nixpkgs.nixlore.dev>
+In-Reply-To: <206553@nixpkgs.nixlore.dev>
+References: <206553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206520
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206553#pullrequestreview-1221831463
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77822a6afa212605e61911b5638656a6be380325.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
