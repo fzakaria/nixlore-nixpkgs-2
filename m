@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 7.1.0 -> 7.2.0
-Date: Sat, 17 Dec 2022 19:31:34 +0000
-Message-ID: <206163.c1356404596@nixpkgs.nixlore.dev>
-In-Reply-To: <206163@nixpkgs.nixlore.dev>
-References: <206163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pods: 1.0.0-beta.9 -> 1.0.0-rc.2
+Date: Sat, 17 Dec 2022 19:33:39 +0000
+Message-ID: <206430.merged.1671305619@nixpkgs.nixlore.dev>
+In-Reply-To: <206430@nixpkgs.nixlore.dev>
+References: <206430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206163#issuecomment-1356404596
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206430
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error message is awful. Can we check the kernel version before launching any vms on i686?
-
-I think if we check the version, and upgrade hydra, we have a reasonably good story for i686.
+Merged into master as b679a601bf096b08d48ffee0b8395f060642c6c1.
