@@ -1,15 +1,22 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gollum: add options for user and group of gollum process
-Date: Fri, 16 Dec 2022 23:56:05 +0000
-Message-ID: <203621.c1355845259@nixpkgs.nixlore.dev>
-In-Reply-To: <203621@nixpkgs.nixlore.dev>
-References: <203621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] qemu-vm: remove bootDisk, refactor using make-disk-image with better EFI support
+Date: Sat, 17 Dec 2022 01:07:08 +0000
+Message-ID: <203641.rc1051273672@nixpkgs.nixlore.dev>
+In-Reply-To: <203641.rc1039067884@nixpkgs.nixlore.dev>
+References: <203641@nixpkgs.nixlore.dev> <203641.rc1039067884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203621#issuecomment-1355845259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203641#discussion_r1051273672
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could I ask you to squash the commits and prefix it with `nixos/gollum: <add option for user and group options>` ?
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -70,6 +82,13 @@
+>  , # Disk image format, one of qcow2, qcow2-compressed, vdi, vpc, raw.
+>    format ? "raw"
+>  
+> +  # Whether to fix partitions GUIDs/UUIDs to arbitrary values.
+
+Done.
