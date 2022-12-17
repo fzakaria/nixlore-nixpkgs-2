@@ -1,15 +1,19 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 22.8.5.29 -> 22.8.11.15
-Date: Sat, 17 Dec 2022 23:05:08 +0000
-Message-ID: <206390.c1356494899@nixpkgs.nixlore.dev>
-In-Reply-To: <206390@nixpkgs.nixlore.dev>
-References: <206390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: 7.0 -> 7.1
+Date: Sat, 17 Dec 2022 23:06:55 +0000
+Message-ID: <206380.r1221908376@nixpkgs.nixlore.dev>
+In-Reply-To: <206380@nixpkgs.nixlore.dev>
+References: <206380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206390#issuecomment-1356494899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206380#pullrequestreview-1221908376
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message should be `clickhouse: 22.8.5.29 -> 22.8.11.15`
+Approved.
+
+`nixpkgs-review` happy, nano runs, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
