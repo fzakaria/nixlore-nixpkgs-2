@@ -1,113 +1,145 @@
 From: "JB Gosselin" <1536838+dennajort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.okta: init at 2.8.0
-Date: Sat, 17 Dec 2022 19:39:29 +0000
-Message-ID: <206598.patch.f7fb1b13e198@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gimme-aws-creds: init at 2.5.0
+Date: Sat, 17 Dec 2022 19:39:30 +0000
+Message-ID: <206598.patch.d72c372c0c65@nixpkgs.nixlore.dev>
 In-Reply-To: <206598@nixpkgs.nixlore.dev>
 References: <206598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598/commits/f7fb1b13e19800d770d6034329861cb0f96a5841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598/commits/d72c372c0c653bbae46d3f0c7e77696142b0238a
 X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/okta/default.nix           | 74 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 76 insertions(+)
- create mode 100644 pkgs/development/python-modules/okta/default.nix
+ pkgs/tools/admin/gimme-aws-creds/default.nix | 106 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |   2 +
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/tools/admin/gimme-aws-creds/default.nix
 
-diff --git a/pkgs/development/python-modules/okta/default.nix b/pkgs/development/python-modules/okta/default.nix
+diff --git a/pkgs/tools/admin/gimme-aws-creds/default.nix b/pkgs/tools/admin/gimme-aws-creds/default.nix
 new file mode 100644
-index 000000000000..13c2be3a809c
+index 000000000000..deec03e582c3
 --- /dev/null
-+++ b/pkgs/development/python-modules/okta/default.nix
-@@ -0,0 +1,74 @@
++++ b/pkgs/tools/admin/gimme-aws-creds/default.nix
+@@ -0,0 +1,106 @@
 +{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchPypi
-+# install requirements
-+, pycryptodome
-+, yarl
-+, flatdict
-+, python-jose
-+, aenum
-+, aiohttp
-+, pydash
-+, xmltodict
-+, pyyaml
-+# test requirements
-+, pytestCheckHook
-+, pytest-recording
-+, pytest-asyncio
-+, pytest-mock
-+, pyfakefs
++, python3
++, fetchFromGitHub
++, nix-update-script
++, testers
++, gimme-aws-creds
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "okta";
-+  version = "2.8.0";
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      fido2 = super.fido2.overridePythonAttrs (oldAttrs: rec {
++        version = "0.9.3";
++        src = self.fetchPypi {
++          inherit (oldAttrs) pname;
++          inherit version;
++          hash = "sha256-tF6JphCc/Lfxu1E3dqotZAjpXEgi+DolORi5RAg0Zuw=";
++        };
++      });
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-yIVJoKX9b9Y7Ydl28twHxgPbUa58LJ12Oz3tvpU7CAc=";
++      okta = super.okta.overridePythonAttrs (oldAttrs: rec {
++        version = "0.0.4";
++        src = self.fetchPypi {
++          inherit (oldAttrs) pname;
++          inherit version;
++          hash = "sha256-U+eSxo02hP9BQLTLHAKvOCEJA2j4EQ/eVMC9tjhEkzI=";
++        };
++        propagatedBuildInputs = [
++          self.six
++          self.python-dateutil
++          self.requests
++        ];
++        pythonImportsCheck = [ "okta" ];
++        doCheck = false; # no tests were included with this version
++      });
++    };
++  };
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "gimme-aws-creds";
++  version = "2.5.0"; # N.B: if you change this, check if overrides are still up-to-date
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "Nike-Inc";
++    repo = "gimme-aws-creds";
++    rev = "v${version}";
++    hash = "sha256-rU4guBXRRJOG3/JilvEF9DwXM5z2IUV80qj3YcV8Z/I=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    pycryptodome
-+    yarl
-+    flatdict
-+    python-jose
-+    aenum
-+    aiohttp
-+    pydash
-+    xmltodict
-+    pyyaml
++  nativeBuildInputs = with python.pkgs; [
++    pythonRelaxDepsHook
 +  ];
 +
-+  checkInputs = [
++  pythonRemoveDeps = [
++    "configparser"
++  ];
++
++  propagatedBuildInputs = with python.pkgs; [
++    boto3
++    fido2
++    beautifulsoup4
++    ctap-keyring-device
++    requests
++    okta
++  ];
++
++  checkInputs = with python.pkgs; [
 +    pytestCheckHook
-+    pytest-asyncio
-+    pytest-mock
-+    pytest-recording
-+    pyfakefs
++    nose
++    responses
 +  ];
-+
-+  pytestFlagsArray = [ "tests/" ];
 +
 +  disabledTests = [
-+    "test_client_raise_exception"
++    "test_build_factor_name_webauthn_registered"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "okta"
-+    "okta.cache"
-+    "okta.client"
-+    "okta.exceptions"
-+    "okta.http_client"
-+    "okta.models"
-+    "okta.request_executor"
++    "gimme_aws_creds"
 +  ];
 +
++  postInstall = ''
++    rm $out/bin/gimme-aws-creds.cmd
++    chmod +x $out/bin/gimme-aws-creds
++  '';
++
++  passthru = {
++    inherit python;
++    updateScript = nix-update-script {
++      attrPath = pname;
++    };
++    tests.version = testers.testVersion {
++      package = gimme-aws-creds;
++      command = ''touch tmp.conf && OKTA_CONFIG="tmp.conf" gimme-aws-creds --version'';
++      version = "gimme-aws-creds ${version}";
++    };
++  };
++
 +  meta = with lib; {
-+    description = "Python SDK for the Okta Management API";
-+    homepage = "https://github.com/okta/okta-sdk-python";
++    homepage = "https://github.com/Nike-Inc/gimme-aws-creds";
++    changelog = "https://github.com/Nike-Inc/gimme-aws-creds/releases";
++    description = "A CLI that utilizes Okta IdP via SAML to acquire temporary AWS credentials";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ dennajort ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 07740943d74b..67d81d72892d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6643,6 +6643,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05ffb5c2b6e0..03a3f825ae06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16997,6 +16997,8 @@ with pkgs;
  
-   oemthermostat = callPackage ../development/python-modules/oemthermostat { };
+   gImageReader = callPackage ../applications/misc/gImageReader { };
  
-+  okta = callPackage ../development/python-modules/okta { };
++  gimme-aws-creds = callPackage ../tools/admin/gimme-aws-creds { };
 +
-   olefile = callPackage ../development/python-modules/olefile { };
+   guile_1_8 = callPackage ../development/interpreters/guile/1.8.nix { };
  
-   oletools = callPackage ../development/python-modules/oletools { };
+   # Needed for autogen
