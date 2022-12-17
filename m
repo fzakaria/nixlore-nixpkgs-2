@@ -1,15 +1,17 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prefetch-npm-deps: download dev deps for git deps with install scripts
-Date: Sat, 17 Dec 2022 03:56:50 +0000
-Message-ID: <206476.c1356015194@nixpkgs.nixlore.dev>
-In-Reply-To: <206476@nixpkgs.nixlore.dev>
-References: <206476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-stage-control: do not copy node_modules to reduce closure
+Date: Sat, 17 Dec 2022 03:57:14 +0000
+Message-ID: <206329.r1221668397@nixpkgs.nixlore.dev>
+In-Reply-To: <206329@nixpkgs.nixlore.dev>
+References: <206329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476#issuecomment-1356015194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206329#pullrequestreview-1221668397
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if I should combine this and #206477... hm.
+Approved.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
