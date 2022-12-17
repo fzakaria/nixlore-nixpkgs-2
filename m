@@ -1,17 +1,15 @@
-From: "mrvik" <mrvik@users.noreply.github.com>
+From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] implement fscrypt for PAM
-Date: Thu, 03 Nov 2022 06:08:39 +0000
-Message-ID: <101604.c1301685604@nixpkgs.nixlore.dev>
-In-Reply-To: <101604@nixpkgs.nixlore.dev>
-References: <101604@nixpkgs.nixlore.dev>
+Subject: Re: NixOS on RISC-V
+Date: Sat, 17 Dec 2022 08:18:55 +0000
+Message-ID: <101651.c1356115993@nixpkgs.nixlore.dev>
+In-Reply-To: <101651@nixpkgs.nixlore.dev>
+References: <101651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101604#issuecomment-1301685604
-X-GitHub-Login: mrvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101651#issuecomment-1356115993
+X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I marked this as stale due to inactivity. → [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
-
-Still important. Any updates on this?
+Just got my VisionFive 2, where do I start? Is there a Matrix room specifically for RISC-V?
