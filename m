@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: fix missing `inherit os` in build-tools
-Date: Sat, 17 Dec 2022 09:18:36 +0000
-Message-ID: <206483.merged.1671268716@nixpkgs.nixlore.dev>
-In-Reply-To: <206483@nixpkgs.nixlore.dev>
-References: <206483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xorgserver: apply CVE patches
+Date: Sat, 17 Dec 2022 09:18:37 +0000
+Message-ID: <206420.merged.1671268717@nixpkgs.nixlore.dev>
+In-Reply-To: <206420@nixpkgs.nixlore.dev>
+References: <206420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206420
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52bb86fa2fede82d9d46ac2b51ab09a4b399a770.
+Merged into master as 39812f47c445999cf84493856d17fb33b0be016f.
