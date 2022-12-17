@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pysigma-backend-qradar: 0.2.1 -> 0.3.0
-Date: Sat, 17 Dec 2022 15:00:37 +0000
-Message-ID: <206542.merged.1671289237@nixpkgs.nixlore.dev>
-In-Reply-To: <206542@nixpkgs.nixlore.dev>
-References: <206542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] mkYarnPackage: fix meta
+Date: Sat, 17 Dec 2022 15:03:27 +0000
+Message-ID: <206555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206542
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206555
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 741776d2bff102c89fdd04eb734866134ee7c63e.
+Bot-based backport to `release-22.11`, triggered by a label in #202328.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206555
+base-commit: 8ac4d14fc64c39707e98421e84ed6a7160c06ecd
