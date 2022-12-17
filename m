@@ -1,27 +1,26 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nasmfmt: unstable-2021-04-24 -> unstable-2022-09-15
-Date: Sat, 17 Dec 2022 00:24:49 +0000
-Message-ID: <206414.rc1051262181@nixpkgs.nixlore.dev>
-In-Reply-To: <206414.rc1051198543@nixpkgs.nixlore.dev>
-References: <206414@nixpkgs.nixlore.dev> <206414.rc1051198543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitea: new options and settings refactor
+Date: Sat, 17 Dec 2022 00:30:33 +0000
+Message-ID: <206179.rc1051264200@nixpkgs.nixlore.dev>
+In-Reply-To: <206179.rc1049177658@nixpkgs.nixlore.dev>
+References: <206179@nixpkgs.nixlore.dev> <206179.rc1049177658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206414#discussion_r1051262181
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#discussion_r1051264200
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/nasmfmt/default.nix b/pkgs/development/tools/nasmfmt/default.nix
-> @@ -1,22 +1,27 @@
-> [...]
-> +    rev = "127dbe8e72376c67d7dff89010ccfb49fc7b533e";
-> +    hash = "sha256-1c7ZOdoM0/Us7cnTT3sds2P5pcCedrCfl0GqQBnf9Rk=";
->    };
->  
-> -  goPackagePath = "github.com/yamnikov-oleg/nasmfmt";
-> +  vendorHash = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
-> +
-> +  preBuild = ''
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -92,6 +92,10 @@ rec {
+>      # Alternative to listsAsDuplicateKeys, converts list to non-list
+>      # listToValue :: [IniAtom] -> IniAtom
+>      listToValue ? null,
+> +    # Allows atoms directly at the root
+> +    globalSection ? false,
+> +    # Appended to generated text
+> +    extraConfig ? null, # null or string
 
-Unfortunately, not working.
+Yeah definitely understand we'd want to deprecate it first. So I think the `generateText` is the best realistic approach and would appreciate feedback on it.  
+@infinisil is probably one the best people to do so, thanks for mentioning them!
