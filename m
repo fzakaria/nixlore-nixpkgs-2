@@ -1,13 +1,13 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] stdenv/check-meta: deep type checks
-Date: Sat, 17 Dec 2022 16:46:45 +0000
-Message-ID: <204840.rc1051427236@nixpkgs.nixlore.dev>
+Date: Sat, 17 Dec 2022 18:27:16 +0000
+Message-ID: <204840.rc1051439799@nixpkgs.nixlore.dev>
 In-Reply-To: <204840.rc1051424873@nixpkgs.nixlore.dev>
 References: <204840@nixpkgs.nixlore.dev> <204840.rc1051424873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204840#discussion_r1051427236
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204840#discussion_r1051439799
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +  in merged.mergedValue;
 
-I'm not entirely sure what you mean by type inputs and outputs. Is this about my earlier comment about `mkIf`? I don't really see a solution to that that doesn't involve a deep refactoring of the module system.
+Yes, `mkIf` is one of the differences between type inputs and outputs.
+They're not really types but functions, the way they're part of the module system. We try to write idempotent types, but that's not a guarantee.
+
+> deep refactoring
+
+A simple change would be to add a new method to the types; to consider output checking as a completely new use case for types that's distinct from types' use in the module system.
+I don't think the module system's merging and checking should be decoupled, because it's better to check the inputs, for better error messages, and it's better not to check the output and rely on a correct merge implementation, because otherwise, we're checking things twice (or perhaps even quadratically), which is slow for no real benefit.
