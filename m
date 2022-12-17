@@ -1,21 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .
-Date: Sat, 17 Dec 2022 06:39:27 +0000
-Message-ID: <206469.c1356074273@nixpkgs.nixlore.dev>
-In-Reply-To: <206469@nixpkgs.nixlore.dev>
-References: <206469@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.11.0_=E2=86=92_2.12.0?=
+Date: Sat, 17 Dec 2022 06:51:46 +0000
+Message-ID: <206297.c1356077374@nixpkgs.nixlore.dev>
+In-Reply-To: <206297@nixpkgs.nixlore.dev>
+References: <206297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206469#issuecomment-1356074273
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206297#issuecomment-1356077374
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @nanophilip,
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I looked into it, but I'm not sure why libreoffice doesn't show all the fonts from the other applications. I haven't found any obvious reasons, nor did I find anything helpful online.
-
-Could you provide a specific font which is missing in libreoffice, but not in gimp?
-
-Btw, I'm not the maintainer, but @7c6f434c is
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1561
