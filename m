@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.afsapi: 0.2.7 -> 0.2.8
-Date: Sat, 17 Dec 2022 09:07:59 +0000
-Message-ID: <206486.r1221772541@nixpkgs.nixlore.dev>
-In-Reply-To: <206486@nixpkgs.nixlore.dev>
-References: <206486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildNpmPackage: patch npm to work around various roadblocks
+Date: Sat, 17 Dec 2022 09:08:50 +0000
+Message-ID: <206477.c1356133671@nixpkgs.nixlore.dev>
+In-Reply-To: <206477@nixpkgs.nixlore.dev>
+References: <206477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206486#pullrequestreview-1221772541
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206477#issuecomment-1356133671
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Big <3 on this PR, I wanted this recently
