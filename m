@@ -1,19 +1,17 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgbrd-grabber: 7.9.1 -> 7.10.0
-Date: Sat, 17 Dec 2022 18:56:57 +0000
-Message-ID: <206466.rc1051442938@nixpkgs.nixlore.dev>
-In-Reply-To: <206466.rc1051438337@nixpkgs.nixlore.dev>
-References: <206466@nixpkgs.nixlore.dev> <206466.rc1051438337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 7.1.0 -> 7.2.0
+Date: Sat, 17 Dec 2022 18:57:35 +0000
+Message-ID: <206163.c1356385586@nixpkgs.nixlore.dev>
+In-Reply-To: <206163@nixpkgs.nixlore.dev>
+References: <206163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206466#discussion_r1051442938
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206163#issuecomment-1356385586
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/imgbrd-grabber/default.nix b/pkgs/applications/graphics/imgbrd-grabber/default.nix
-> @@ -71,6 +71,10 @@ stdenv.mkDerivation rec {
->      sed "s|strict\": true|strict\": false|g" -i ./sites/tsconfig.json
+I think this kernel commit is supposed to fix the problem: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=1739c7017fb1d759965dcbab925ff5980a5318cb
 
-I think so.
+So (after verifying that) we probably want to get Hydra running on a kernel including that patch ASAP.  What's the fastest way to do that?
