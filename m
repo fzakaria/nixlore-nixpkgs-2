@@ -1,41 +1,56 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "timothy" <git@timothyklim.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.11] postgresql_15: build with support for zstd compression
-Date: Sat, 17 Dec 2022 15:11:33 +0000
-Message-ID: <206558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql_15: build with support for zstd compression
+Date: Sat, 17 Dec 2022 15:11:34 +0000
+Message-ID: <206558.patch.dcf781fe124f@nixpkgs.nixlore.dev>
+In-Reply-To: <206558@nixpkgs.nixlore.dev>
+References: <206558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206558/commits/dcf781fe124fcf02927924c1061d4073324704a8
 X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 621bb272a16599e1bf12d35dffed1840187e3b77)
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206558
-base-commit: 8ac4d14fc64c39707e98421e84ed6a7160c06ecd
+ pkgs/servers/sql/postgresql/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 1da94ceebd7d..a8415b558e47 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -3,7 +3,7 @@ let
+   generic =
+       # dependencies
+       { stdenv, lib, fetchurl, makeWrapper
+-      , glibc, zlib, readline, openssl, icu, lz4, systemd, libossp_uuid
++      , glibc, zlib, readline, openssl, icu, lz4, zstd, systemd, libossp_uuid
+       , pkg-config, libxml2, tzdata, libkrb5
+ 
+       # This is important to obtain a version of `libpq` that does not depend on systemd.
+@@ -22,6 +22,7 @@ let
+   let
+     atLeast = lib.versionAtLeast version;
+     lz4Enabled = atLeast "14";
++    zstdEnabled = atLeast "15";
+ 
+   in stdenv.mkDerivation rec {
+     pname = "postgresql";
+@@ -45,6 +46,7 @@ let
+       icu
+     ]
+       ++ lib.optionals lz4Enabled [ lz4 ]
++      ++ lib.optionals zstdEnabled [ zstd ]
+       ++ lib.optionals enableSystemd [ systemd ]
+       ++ lib.optionals gssSupport [ libkrb5 ]
+       ++ lib.optionals (!stdenv.isDarwin) [ libossp_uuid ];
+@@ -76,6 +78,7 @@ let
+       (lib.optionalString enableSystemd "--with-systemd")
+       (if stdenv.isDarwin then "--with-uuid=e2fs" else "--with-ossp-uuid")
+     ] ++ lib.optionals lz4Enabled [ "--with-lz4" ]
++      ++ lib.optionals zstdEnabled [ "--with-zstd" ]
+       ++ lib.optionals gssSupport [ "--with-gssapi" ]
+       ++ lib.optionals stdenv.hostPlatform.isRiscV [ "--disable-spinlocks" ];
+ 
