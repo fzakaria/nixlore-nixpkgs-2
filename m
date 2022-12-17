@@ -1,34 +1,22 @@
-From: "A-Walrus" <A-Walrus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Musescore out of date
-Date: Sat, 17 Dec 2022 13:57:01 +0000
-Message-ID: <206539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.govee-ble: 0.19.1 -> 0.19.3
+Date: Sat, 17 Dec 2022 14:04:41 +0000
+Message-ID: <206512.c1356272840@nixpkgs.nixlore.dev>
+In-Reply-To: <206512@nixpkgs.nixlore.dev>
+References: <206512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206539
-X-GitHub-Login: A-Walrus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206512#issuecomment-1356272840
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Result of `nixpkgs-review pr 206512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+  4 packages built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: musescore
-
-current version: 3.6.2
-desired version: 4.0
-
-###### Notify maintainers
-
-maintainers: @doronbehar @turion @vandenoever
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/206539
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.tilt_ble
+- python310Packages.govee-ble
+- python39Packages.govee-ble
