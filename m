@@ -1,35 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hubstaff: 1.6.7-5c6fee47 -> 1.6.12-da9418f3
-Date: Sat, 17 Dec 2022 23:42:28 +0000
-Message-ID: <206637.patch.70963ca667e8@nixpkgs.nixlore.dev>
-In-Reply-To: <206637@nixpkgs.nixlore.dev>
-References: <206637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyfin: add options datadir, cachedir, logdir
+Date: Sat, 17 Dec 2022 23:43:41 +0000
+Message-ID: <206621.c1356500585@nixpkgs.nixlore.dev>
+In-Reply-To: <206621@nixpkgs.nixlore.dev>
+References: <206621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206637/commits/70963ca667e8e5f526c50c21f6ffab9d9e7142d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206621#issuecomment-1356500585
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hubstaff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> If you are running jellyfin on the same server that has sensitive information and jellyfin leaks that information that's not something you can blame on not enabling enough systemd options or not understanding how those options work.
+> If jellyfin breaks your system because it exhausts the space or inodes of /var/lib that is also not something that can be blamed on not enabling enough systemd options. That happens because someone didn't realized which options were significant and which options were security configuration theatre.
 
-diff --git a/pkgs/applications/misc/hubstaff/default.nix b/pkgs/applications/misc/hubstaff/default.nix
-index 3916e97a6962..4f3859e2e22b 100644
---- a/pkgs/applications/misc/hubstaff/default.nix
-+++ b/pkgs/applications/misc/hubstaff/default.nix
-@@ -4,9 +4,9 @@
- , curl, writeShellScript, common-updater-scripts }:
- 
- let
--  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.6.7-5c6fee47/Hubstaff-1.6.7-5c6fee47.sh";
--  version = "1.6.7-5c6fee47";
--  sha256 = "0i0xlabdi4xhjkfwb6s4bwjnl4k3dj15k7aqjilmq5wb4rhhfpws";
-+  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.6.12-da9418f3/Hubstaff-1.6.12-da9418f3.sh";
-+  version = "1.6.12-da9418f3";
-+  sha256 = "1iz81g0r20215z65mj6bfls7h0dp1k5kk8q10fjbdfj82rpwbfws";
- 
-   rpath = lib.makeLibraryPath
-     [ libX11 zlib libSM libICE libXext freetype libXrender fontconfig libXft
+I'm not sure what exactly you are referencing to, e.g. your personal experience or `PrivateUsers` or the `*Mode` + `UMask` options.
+
+Though, please, if there can be constructive information from this snarky (?) comment, elaborate :P
