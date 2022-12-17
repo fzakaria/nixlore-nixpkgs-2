@@ -1,25 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] sqlite: add patch for CVE-2022-46908
-Date: Sat, 17 Dec 2022 17:21:28 +0000
-Message-ID: <205966.c1356340995@nixpkgs.nixlore.dev>
-In-Reply-To: <205966@nixpkgs.nixlore.dev>
-References: <205966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
+Date: Sat, 17 Dec 2022 18:08:36 +0000
+Message-ID: <205636.rc1051437919@nixpkgs.nixlore.dev>
+In-Reply-To: <205636.rc1045327368@nixpkgs.nixlore.dev>
+References: <205636@nixpkgs.nixlore.dev> <205636.rc1045327368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205966#issuecomment-1356340995
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1051437919
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
+> @@ -0,0 +1,189 @@
+> [...]
+> +        default = defaultUser;
+> +        description = mdDoc ''
+> +          Webhook will be run under this group (group will be created if it doesn't exist. This can be your group name).
+> +        '';
+> +      };
+> +      ip = mkOption {
+> +        type = types.str;
+> +        default = "0.0.0.0";
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-205966-to-release-22.05 origin/release-22.05
-cd .worktree/backport-205966-to-release-22.05
-git checkout -b backport-205966-to-release-22.05
-ancref=$(git merge-base 79db445db5f6303922501597171bd16816736719 a7a2489afd1a5d30a33d5673bcc46d700b224f32)
-git cherry-pick -x $ancref..a7a2489afd1a5d30a33d5673bcc46d700b224f32
-```
+Added an `openFirewall` option in https://github.com/NixOS/nixpkgs/pull/205636/commits/c5501723ef2ab062bccc7cdb8ecd433fc549434b
+
+It'll be up to the user to decide whether they want to reverse proxy it or not
