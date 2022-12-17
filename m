@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cleo: clean up crashtest patch
-Date: Sat, 17 Dec 2022 17:58:57 +0000
-Message-ID: <205377.c1356355548@nixpkgs.nixlore.dev>
-In-Reply-To: <205377@nixpkgs.nixlore.dev>
-References: <205377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catfs: unstable-2020-03-21 -> 0.9.0
+Date: Sat, 17 Dec 2022 18:02:35 +0000
+Message-ID: <205379.r1221838238@nixpkgs.nixlore.dev>
+In-Reply-To: <205379@nixpkgs.nixlore.dev>
+References: <205379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205377#issuecomment-1356355548
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205379#pullrequestreview-1221838238
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1564
+LGTM
+
+Result of nixpkgs-review pr 205379 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- catfs
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
