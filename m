@@ -1,17 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] mkYarnPackage: fix meta
-Date: Sat, 17 Dec 2022 15:07:44 +0000
-Message-ID: <206555.r1221813878@nixpkgs.nixlore.dev>
-In-Reply-To: <206555@nixpkgs.nixlore.dev>
-References: <206555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldapnomnom: 1.0.7 -> 1.1.0
+Date: Sat, 17 Dec 2022 15:13:03 +0000
+Message-ID: <206552.r1221817509@nixpkgs.nixlore.dev>
+In-Reply-To: <206552@nixpkgs.nixlore.dev>
+References: <206552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206555#pullrequestreview-1221813878
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206552#pullrequestreview-1221817509
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
