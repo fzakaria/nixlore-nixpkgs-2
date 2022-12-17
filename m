@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snappymail: 2.22.6 -> 2.23.0
-Date: Sat, 17 Dec 2022 08:45:52 +0000
-Message-ID: <205597.merged.1671266752@nixpkgs.nixlore.dev>
-In-Reply-To: <205597@nixpkgs.nixlore.dev>
-References: <205597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] circup: 1.1.3 -> 1.1.4
+Date: Sat, 17 Dec 2022 09:24:41 +0000
+Message-ID: <205773.r1221773780@nixpkgs.nixlore.dev>
+In-Reply-To: <205773@nixpkgs.nixlore.dev>
+References: <205773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205597
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205773#pullrequestreview-1221773780
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97e5df8949c346bb3dde7691a7bb732672cd12b6.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
