@@ -1,19 +1,32 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: use `intersectAttrs` instead of `intersectLists`
-Date: Sat, 17 Dec 2022 12:06:57 +0000
-Message-ID: <206525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: use `intersectAttrs` instead of `intersectLists`
+Date: Sat, 17 Dec 2022 12:06:58 +0000
+Message-ID: <206525.patch.0b067316d408@nixpkgs.nixlore.dev>
+In-Reply-To: <206525@nixpkgs.nixlore.dev>
+References: <206525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206525/commits/0b067316d40845426bc6f6dd44aa74c0b7f66028
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Better complexity.
-
-Will need to be retargeted to `staging-next` if the branch-off happens before this is merged.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206525
-base-commit: 392cc9b8fef346c0d5fe9e6627bca4864ac50874
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index db6d7e83f595..34bd70ad2624 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -483,7 +483,7 @@ else let
+ 
+   checkedEnv =
+     let
+-      overlappingNames = lib.intersectLists (lib.attrNames env) (lib.attrNames derivationArg);
++      overlappingNames = lib.attrNames (builtins.intersectAttrs env derivationArg);
+     in
+     assert lib.assertMsg envIsExportable
+       "When using structured attributes, `env` must be an attribute set of environment variables.";
