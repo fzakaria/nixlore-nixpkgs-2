@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-swag: 1.8.8 -> 1.8.9
-Date: Sat, 17 Dec 2022 09:53:34 +0000
-Message-ID: <206508.patch.f68fca939b66@nixpkgs.nixlore.dev>
-In-Reply-To: <206508@nixpkgs.nixlore.dev>
-References: <206508@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.11.0_=E2=86=92_2.12.0?=
+Date: Sat, 17 Dec 2022 10:02:38 +0000
+Message-ID: <206297.merged.1671271358@nixpkgs.nixlore.dev>
+In-Reply-To: <206297@nixpkgs.nixlore.dev>
+References: <206297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206508/commits/f68fca939b66037149c1db3b0657669d725a13ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206297
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-swag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/go-swag/default.nix b/pkgs/development/tools/go-swag/default.nix
-index 49ffef19f779..0417f8d567de 100644
---- a/pkgs/development/tools/go-swag/default.nix
-+++ b/pkgs/development/tools/go-swag/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-swag";
--  version = "1.8.8";
-+  version = "1.8.9";
- 
-   src = fetchFromGitHub {
-     owner = "swaggo";
-     repo = "swag";
-     rev = "v${version}";
--    sha256 = "sha256-xERuD15NEmBqosNAUmWEGqWVXc9jLA9HrbZrqmzhLFA=";
-+    sha256 = "sha256-8UnDrWZ0gQlhPQLDqA5DLBBeHqQFlNxK7+y4qlUk/fI=";
-   };
- 
-   vendorSha256 = "sha256-iu4rSgB7Gu5n1Sgu0jU9QwdwvuZ5rAqysvKuBnJd2jQ=";
+Merged into master as 40f79f003b6377bd2f4ed4027dde1f8f922995dd.
