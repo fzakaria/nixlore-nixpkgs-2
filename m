@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] level-zero: 1.8.8 -> 1.8.12
-Date: Sat, 17 Dec 2022 15:00:29 +0000
-Message-ID: <206554.patch.58c058f61d68@nixpkgs.nixlore.dev>
-In-Reply-To: <206554@nixpkgs.nixlore.dev>
-References: <206554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pysigma-backend-qradar: 0.2.1 -> 0.3.0
+Date: Sat, 17 Dec 2022 15:00:37 +0000
+Message-ID: <206542.merged.1671289237@nixpkgs.nixlore.dev>
+In-Reply-To: <206542@nixpkgs.nixlore.dev>
+References: <206542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206554/commits/58c058f61d685957917d363c2344ba59451a2dba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206542
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/level-zero/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/level-zero/default.nix b/pkgs/development/libraries/level-zero/default.nix
-index 592260c0a467..85a803c010b1 100644
---- a/pkgs/development/libraries/level-zero/default.nix
-+++ b/pkgs/development/libraries/level-zero/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "level-zero";
--  version = "1.8.8";
-+  version = "1.8.12";
- 
-   src = fetchFromGitHub {
-     owner = "oneapi-src";
-     repo = "level-zero";
-     rev = "v${version}";
--    sha256 = "sha256-hfbTgEbvrhWkZEi8Km7KaxJBAc9X1kA/T2DLooKa7KQ=";
-+    sha256 = "sha256-87fnucPg8JygYo3QSuA6ll0acbHQvmWzNLEp4dqkAH8=";
-   };
- 
-   nativeBuildInputs = [ cmake addOpenGLRunpath ];
+Merged into master as 741776d2bff102c89fdd04eb734866134ee7c63e.
