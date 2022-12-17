@@ -1,16 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] mbedtls: 2.28.1 -> 2.28.2
-Date: Sat, 17 Dec 2022 17:17:24 +0000
-Message-ID: <206514.c1356339609@nixpkgs.nixlore.dev>
-In-Reply-To: <206514@nixpkgs.nixlore.dev>
-References: <206514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsMusl.jdk: fix build
+Date: Sat, 17 Dec 2022 17:27:41 +0000
+Message-ID: <206520.merged.1671298061@nixpkgs.nixlore.dev>
+In-Reply-To: <206520@nixpkgs.nixlore.dev>
+References: <206520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206514#issuecomment-1356339609
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206520
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2022-46393
-https://nvd.nist.gov/vuln/detail/CVE-2022-46392
+Merged into master as 77822a6afa212605e61911b5638656a6be380325.
