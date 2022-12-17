@@ -1,19 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: assert no force import with hibernation
-Date: Sat, 17 Dec 2022 00:37:25 +0000
-Message-ID: <203524.r1221616963@nixpkgs.nixlore.dev>
-In-Reply-To: <203524@nixpkgs.nixlore.dev>
-References: <203524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/zfs: Ensure pool has datasets to decrypt
+Date: Sat, 17 Dec 2022 03:49:13 +0000
+Message-ID: <203171.c1356014097@nixpkgs.nixlore.dev>
+In-Reply-To: <203171@nixpkgs.nixlore.dev>
+References: <203171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203524#pullrequestreview-1221616963
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203171#issuecomment-1356014097
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Let me know if you would like the more generic changes split out into their own commit.
 
-Will merge in some days if no one oppose.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+I'd appreciate it just to make the changes more clear, yeah -- unless you think I'm being too picky here.
