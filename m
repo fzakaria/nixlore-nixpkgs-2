@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/samba-wsdd: Add `openFirewall` option
-Date: Sat, 17 Dec 2022 00:17:29 +0000
-Message-ID: <206088.c1355861213@nixpkgs.nixlore.dev>
-In-Reply-To: <206088@nixpkgs.nixlore.dev>
-References: <206088@nixpkgs.nixlore.dev>
+Subject: Re: RFC: `ensure`-style options in NixOS modules
+Date: Sat, 17 Dec 2022 00:22:29 +0000
+Message-ID: <206467.c1355866112@nixpkgs.nixlore.dev>
+In-Reply-To: <206467@nixpkgs.nixlore.dev>
+References: <206467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206088#issuecomment-1355861213
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206467#issuecomment-1355866112
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converted to draft until it can be tested properly.
+You can write a silly, uninformed, non-community-consensus driven RFC all you want. I have done so three times :)
