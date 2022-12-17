@@ -1,43 +1,102 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] feedbackd: 0.0.1 -> 0.1.0
-Date: Sat, 17 Dec 2022 23:29:10 +0000
-Message-ID: <206634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] feedbackd: 0.0.1 -> 0.0.3
+Date: Sat, 17 Dec 2022 23:29:11 +0000
+Message-ID: <206634.patch.012434d4815a@nixpkgs.nixlore.dev>
+In-Reply-To: <206634@nixpkgs.nixlore.dev>
+References: <206634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206634/commits/012434d4815a7a3221c2f8b9568cb6285e810059
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+depsBuildBuild pkg-config is for build time tool detection
 
-https://source.puri.sm/Librem5/feedbackd/-/releases/v0.1.0
+https://source.puri.sm/Librem5/feedbackd/-/releases/v0.0.2
 
-Tested on my Pinephone.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://source.puri.sm/Librem5/feedbackd/-/releases/v0.0.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206634
-base-commit: f3e2afda1176449499bf809219b603c5a8a2f656
+ pkgs/applications/misc/feedbackd/default.nix | 35 ++++++++++++++------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
+index b2c5dfe2ccfe..b19cec6f7e5d 100644
+--- a/pkgs/applications/misc/feedbackd/default.nix
++++ b/pkgs/applications/misc/feedbackd/default.nix
+@@ -2,6 +2,8 @@
+ , stdenv
+ , fetchFromGitLab
+ , docbook-xsl-nons
++, docutils
++, gi-docgen
+ , gobject-introspection
+ , gtk-doc
+ , libxslt
+@@ -28,24 +30,27 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "feedbackd";
+-  # Not an actual upstream project release,
+-  # only a Debian package release that is tagged in the upstream repo
+-  version = "0.0.1";
++  version = "0.0.3";
+ 
+-  outputs = [ "out" "dev" ]
+-    # remove if cross-compiling gobject-introspection works
+-    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
++  outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchFromGitLab {
+     domain = "source.puri.sm";
+     owner = "Librem5";
+     repo = "feedbackd";
+     rev = "v${version}";
+-    hash = "sha256-l1FhECLPq8K9lzQ50sI/aH7fwR9xW1ATyk7EWRmLzuQ=";
++    hash = "sha256-ehWLC9PDDcD+muUPruzp8UvNddJBdrmW6gFxKVouY3c=";
++    fetchSubmodules = true;
+   };
+ 
++  depsBuildBuild = [
++    pkg-config
++  ];
++
+   nativeBuildInputs = [
+     docbook-xsl-nons
++    docutils # for rst2man
++    gi-docgen
+     gobject-introspection
+     gtk-doc
+     libxslt
+@@ -64,11 +69,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   mesonFlags = [
+-    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
++    "-Dgtk_doc=true"
+     "-Dman=true"
+-    # TODO(mindavi): introspection broken due to https://github.com/NixOS/nixpkgs/issues/72868
+-    #                can be removed if cross-compiling gobject-introspection works.
+-    "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "enabled" else "disabled"}"
+   ];
+ 
+   checkInputs = [
+@@ -83,6 +85,17 @@ stdenv.mkDerivation rec {
+     cp ${themes}/data/* $out/share/feedbackd/themes/
+   '';
+ 
++  postFixup = ''
++    # Move developer documentation to devdoc output.
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    if [[ -d "$out/share/doc" ]]; then
++        find -L "$out/share/doc" -type f -regex '.*\.devhelp2?' -print0 \
++          | while IFS= read -r -d ''' file; do
++            moveToOutput "$(dirname "''${file/"$out/"/}")" "$devdoc"
++        done
++    fi
++  '';
++
+   meta = with lib; {
+     description = "A daemon to provide haptic (and later more) feedback on events";
+     homepage = "https://source.puri.sm/Librem5/feedbackd";
