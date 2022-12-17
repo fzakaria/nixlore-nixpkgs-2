@@ -1,20 +1,19 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: 3.22.10 -> 3.22.13
-Date: Sat, 17 Dec 2022 12:01:12 +0000
-Message-ID: <205575.r1221787646@nixpkgs.nixlore.dev>
-In-Reply-To: <205575@nixpkgs.nixlore.dev>
-References: <205575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-gui: patch to work with Gradle 6
+Date: Sat, 17 Dec 2022 12:28:32 +0000
+Message-ID: <205841.c1356235795@nixpkgs.nixlore.dev>
+In-Reply-To: <205841@nixpkgs.nixlore.dev>
+References: <205841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205575#pullrequestreview-1221787646
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205841#issuecomment-1356235795
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 205841` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-:+1: Change and commit look good to me.
-:heavy_check_mark: I've built (same way as https://github.com/NixOS/nixpkgs/pull/205575#issuecomment-1346875284) and tested it. (Without a thorough functionality check, though, just whether the application can be launched.)
+  1 package built:
 
-Reviewed-by: das-g <das-g@users.noreply.github.com>
+- jd-gui
