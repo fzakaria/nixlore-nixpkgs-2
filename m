@@ -1,198 +1,127 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] prefetch-npm-deps: download dev deps for git deps with install scripts
-Date: Sat, 17 Dec 2022 03:52:57 +0000
-Message-ID: <206476.patch.7e247e6fecdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] prefetch-npm-deps: throw better error when unsupported git service is used
+Date: Sat, 17 Dec 2022 03:52:58 +0000
+Message-ID: <206476.patch.e1d64c19411e@nixpkgs.nixlore.dev>
 In-Reply-To: <206476@nixpkgs.nixlore.dev>
 References: <206476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476/commits/7e247e6fecdb539911ddc7fafdbcf6db18506b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476/commits/e1d64c19411e38790765338ac0e68f290f43bbe2
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git dependencies with install scripts are built isolated from the main
-package, so their development dependencies are required.
-
-To take advantage of this, #206477 is needed.
+See https://github.com/NixOS/nixpkgs/pull/206476#discussion_r1058689383.
 ---
- .../node/build-npm-package/default.nix        |  5 +-
- .../node/fetch-npm-deps/default.nix           | 11 +++-
- .../node/fetch-npm-deps/src/main.rs           |  2 +-
- .../node/fetch-npm-deps/src/parse/mod.rs      | 65 +++++++++++++++++--
- 4 files changed, 73 insertions(+), 10 deletions(-)
+ .../node/fetch-npm-deps/src/parse/mod.rs      | 46 ++++++++++---------
+ 1 file changed, 25 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-index 26cc678c571e..1c3fb6a74efc 100644
---- a/pkgs/build-support/node/build-npm-package/default.nix
-+++ b/pkgs/build-support/node/build-npm-package/default.nix
-@@ -12,6 +12,9 @@
-   # The output hash of the dependencies for this project.
-   # Can be calculated in advance with prefetch-npm-deps.
- , npmDepsHash ? ""
-+  # Whether to force the usage of Git dependencies that have install scripts, but not a lockfile.
-+  # Use with care.
-+, forceGitDeps ? false
-   # Whether to make the cache writable prior to installing dependencies.
-   # Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
- , makeCacheWritable ? false
-@@ -32,7 +35,7 @@
- 
- let
-   npmDeps = fetchNpmDeps {
--    inherit src srcs sourceRoot prePatch patches postPatch;
-+    inherit forceGitDeps src srcs sourceRoot prePatch patches postPatch;
-     name = "${name}-npm-deps";
-     hash = npmDepsHash;
-   };
-diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
-index d87071d8559f..41cad9d12ee6 100644
---- a/pkgs/build-support/node/fetch-npm-deps/default.nix
-+++ b/pkgs/build-support/node/fetch-npm-deps/default.nix
-@@ -36,8 +36,8 @@
-           '';
-         };
- 
--        makeTest = { name, src, hash }: testers.invalidateFetcherByDrvHash fetchNpmDeps {
--          inherit name hash;
-+        makeTest = { name, src, hash, forceGitDeps ? false }: testers.invalidateFetcherByDrvHash fetchNpmDeps {
-+          inherit name hash forceGitDeps;
- 
-           src = makeTestSrc { inherit name src; };
-         };
-@@ -108,6 +108,8 @@
-           };
- 
-           hash = "sha256-+KA8/orSBJ4EhuSyQO8IKSxsN/FAsYU3lOzq+awuxNQ=";
-+
-+          forceGitDeps = true;
-         };
-       };
- 
-@@ -121,6 +123,7 @@
-   fetchNpmDeps =
-     { name ? "npm-deps"
-     , hash ? ""
-+    , forceGitDeps ? false
-     , ...
-     } @ args:
-     let
-@@ -131,6 +134,8 @@
-           outputHash = "";
-           outputHashAlgo = "sha256";
-         };
-+
-+      forceGitDeps_ = lib.optionalAttrs forceGitDeps { FORCE_GIT_DEPS = true; };
-     in
-     stdenvNoCC.mkDerivation (args // {
-       inherit name;
-@@ -161,5 +166,5 @@
-       dontInstall = true;
- 
-       outputHashMode = "recursive";
--    } // hash_);
-+    } // hash_ // forceGitDeps_);
- }
-diff --git a/pkgs/build-support/node/fetch-npm-deps/src/main.rs b/pkgs/build-support/node/fetch-npm-deps/src/main.rs
-index 068a6d2bcd60..57725a922dfd 100644
---- a/pkgs/build-support/node/fetch-npm-deps/src/main.rs
-+++ b/pkgs/build-support/node/fetch-npm-deps/src/main.rs
-@@ -97,7 +97,7 @@ fn main() -> anyhow::Result<()> {
-         (out_tempdir.path(), true)
-     };
- 
--    let packages = parse::lockfile(&lock_content)?;
-+    let packages = parse::lockfile(&lock_content, env::var("FORCE_GIT_DEPS").is_ok())?;
- 
-     let cache = Cache::new(out.join("_cacache"));
- 
 diff --git a/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs b/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
-index 95f876017bdd..9ed4bbecc215 100644
+index 9ed4bbecc215..387b3add7ec9 100644
 --- a/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
 +++ b/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
-@@ -1,6 +1,7 @@
- use anyhow::{anyhow, bail, Context};
- use lock::UrlOrString;
- use rayon::prelude::*;
-+use serde_json::{Map, Value};
- use std::{
-     fs, io,
-     process::{Command, Stdio},
-@@ -10,17 +11,71 @@ use url::Url;
+@@ -101,7 +101,7 @@ impl Package {
+             UrlOrString::String(_) => panic!("at this point, all packages should have URLs"),
+         };
  
- mod lock;
+-        let specifics = match get_hosted_git_url(&resolved) {
++        let specifics = match get_hosted_git_url(&resolved)? {
+             Some(hosted) => {
+                 let mut body = ureq::get(hosted.as_str()).call()?.into_reader();
  
--pub fn lockfile(lockfile: &str) -> anyhow::Result<Vec<Package>> {
--    let packages = lock::packages(lockfile).context("failed to extract packages from lockfile")?;
--
--    packages
-+pub fn lockfile(content: &str, force_git_deps: bool) -> anyhow::Result<Vec<Package>> {
-+    let mut packages = lock::packages(content)
-+        .context("failed to extract packages from lockfile")?
-         .into_par_iter()
-         .map(|p| {
-             let n = p.name.clone().unwrap();
- 
-             Package::from_lock(p).with_context(|| format!("failed to parse data for {n}"))
-         })
--        .collect()
-+        .collect::<anyhow::Result<Vec<_>>>()?;
-+
-+    let mut new = Vec::new();
-+
-+    for pkg in packages
-+        .iter()
-+        .filter(|p| matches!(p.specifics, Specifics::Git { .. }))
-+    {
-+        let dir = match &pkg.specifics {
-+            Specifics::Git { workdir } => workdir,
-+            Specifics::Registry { .. } => unimplemented!(),
-+        };
-+
-+        let path = dir.path().join("package");
-+
-+        let lockfile_contents = fs::read_to_string(path.join("package-lock.json"));
-+
-+        let package_json_path = path.join("package.json");
-+        let mut package_json: Map<String, Value> =
-+            serde_json::from_str(&fs::read_to_string(package_json_path)?)?;
-+
-+        if let Some(scripts) = package_json
-+            .get_mut("scripts")
-+            .and_then(Value::as_object_mut)
-+        {
-+            // https://github.com/npm/pacote/blob/272edc1bac06991fc5f95d06342334bbacfbaa4b/lib/git.js#L166-L172
-+            for typ in [
-+                "postinstall",
-+                "build",
-+                "preinstall",
-+                "install",
-+                "prepack",
-+                "prepare",
-+            ] {
-+                if scripts.contains_key(typ) && lockfile_contents.is_err() && !force_git_deps {
-+                    bail!("Git dependency {} contains install scripts, but has no lockfile, which is something that will probably break. Open an issue if you can't feasibly patch this dependency out, and we'll come up with a workaround.\nIf you'd like to attempt to try to use this dependency anyways, set `forceGitDeps = true`.", pkg.name);
-+                }
-+            }
-+        }
-+
-+        if let Ok(lockfile_contents) = lockfile_contents {
-+            new.append(&mut lockfile(&lockfile_contents, force_git_deps)?);
-+        }
-+    }
-+
-+    packages.append(&mut new);
-+
-+    packages.par_sort_by(|x, y| {
-+        x.url
-+            .partial_cmp(&y.url)
-+            .expect("resolved should be comparable")
-+    });
-+
-+    packages.dedup_by(|x, y| x.url == y.url);
-+
-+    Ok(packages)
+@@ -190,11 +190,13 @@ impl Package {
  }
  
- #[derive(Debug)]
+ #[allow(clippy::case_sensitive_file_extension_comparisons)]
+-fn get_hosted_git_url(url: &Url) -> Option<Url> {
+-    if ["git", "http", "git+ssh", "git+https", "ssh", "https"].contains(&url.scheme()) {
+-        let mut s = url.path_segments()?;
++fn get_hosted_git_url(url: &Url) -> anyhow::Result<Option<Url>> {
++    if ["git", "git+ssh", "git+https", "ssh"].contains(&url.scheme()) {
++        let mut s = url
++            .path_segments()
++            .ok_or_else(|| anyhow!("bad URL: {url}"))?;
+ 
+-        match url.host_str()? {
++        let mut get_url = || match url.host_str()? {
+             "github.com" => {
+                 let user = s.next()?;
+                 let mut project = s.next()?;
+@@ -243,7 +245,7 @@ fn get_hosted_git_url(url: &Url) -> Option<Url> {
+                 )
+             }
+             "gitlab.com" => {
+-                let path = &url.path()[1..];
++                /* let path = &url.path()[1..];
+ 
+                 if path.contains("/~/") || path.contains("/archive.tar.gz") {
+                     return None;
+@@ -263,7 +265,10 @@ fn get_hosted_git_url(url: &Url) -> Option<Url> {
+                     "https://gitlab.com/{user}/{project}/repository/archive.tar.gz?ref={commit}"
+                 ))
+                     .ok()?,
+-                )
++                ) */
++
++                // lmao: https://github.com/npm/hosted-git-info/pull/109
++                None
+             }
+             "git.sr.ht" => {
+                 let user = s.next()?;
+@@ -288,9 +293,14 @@ fn get_hosted_git_url(url: &Url) -> Option<Url> {
+                 )
+             }
+             _ => None,
++        };
++
++        match get_url() {
++            Some(u) => Ok(Some(u)),
++            None => Err(anyhow!("This lockfile either contains a Git dependency with an unsupported host, or a malformed URL in the lockfile: {url}"))
+         }
+     } else {
+-        None
++        Ok(None)
+     }
+ }
+ 
+@@ -322,32 +332,26 @@ mod tests {
+                 "git+ssh://git@github.com/castlabs/electron-releases.git#fc5f78d046e8d7cdeb66345a2633c383ab41f525",
+                 Some("https://codeload.github.com/castlabs/electron-releases/tar.gz/fc5f78d046e8d7cdeb66345a2633c383ab41f525"),
+             ),
+-            (
+-                "https://user@github.com/foo/bar#fix/bug",
+-                Some("https://codeload.github.com/foo/bar/tar.gz/fix/bug")
+-            ),
+-            (
+-                "https://github.com/eligrey/classList.js/archive/1.2.20180112.tar.gz",
+-                None
+-            ),
+             (
+                 "git+ssh://bitbucket.org/foo/bar#branch",
+                 Some("https://bitbucket.org/foo/bar/get/branch.tar.gz")
+             ),
+-            (
+-                "ssh://git@gitlab.com/foo/bar.git#fix/bug",
+-                Some("https://gitlab.com/foo/bar/repository/archive.tar.gz?ref=fix/bug")
+-            ),
+             (
+                 "git+ssh://git.sr.ht/~foo/bar#branch",
+                 Some("https://git.sr.ht/~foo/bar/archive/branch.tar.gz")
+             ),
+         ] {
+             assert_eq!(
+-                get_hosted_git_url(&Url::parse(input).unwrap()),
++                get_hosted_git_url(&Url::parse(input).unwrap()).unwrap(),
+                 expected.map(|u| Url::parse(u).unwrap())
+             );
+         }
++
++        assert!(
++            get_hosted_git_url(&Url::parse("ssh://git@gitlab.com/foo/bar.git#fix/bug").unwrap())
++                .is_err(),
++            "GitLab URLs should be marked as invalid (lol)"
++        );
+     }
+ 
+     #[test]
