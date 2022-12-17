@@ -1,33 +1,39 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl.go: mark broken
-Date: Sat, 17 Dec 2022 12:37:30 +0000
-Message-ID: <206528.patch.d9caff5c7d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <206528@nixpkgs.nixlore.dev>
-References: <206528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.LaTeXML: 0.8.6 -> 0.8.7
+Date: Sat, 17 Dec 2022 12:41:53 +0000
+Message-ID: <206529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206528/commits/d9caff5c7d0dc07c141598f5d5bbf2e312e4e83f
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206529
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/binary.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Description of changes
+Long awaited 0.8.7 release: https://github.com/brucemiller/LaTeXML/releases/tag/v0.8.7
 
-diff --git a/pkgs/development/compilers/go/binary.nix b/pkgs/development/compilers/go/binary.nix
-index 352e0e395206..4d0e4ca4c75f 100644
---- a/pkgs/development/compilers/go/binary.nix
-+++ b/pkgs/development/compilers/go/binary.nix
-@@ -37,4 +37,10 @@ stdenv.mkDerivation rec {
-     ln -s $out/share/go/bin/go $out/bin/go
-     runHook postInstall
-   '';
-+
-+  # The official Go binary distribution does not provide a musl version.
-+  # But `pkgsCross.musl64.go` can bootstrap a Go compiler by using glibc.
-+  # Consider using `pkgsCross.musl64.go` instead of `pkgsMusl.go`.
-+  # https://github.com/NixOS/nixpkgs/issues/196111#issuecomment-1355879744
-+  meta.broken = stdenv.buildPlatform.isMusl;
- }
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206529
+base-commit: 2bc8a16a751aab4939df91e527ab5fdff2240c5c
