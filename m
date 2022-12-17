@@ -1,104 +1,44 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] decker: init at 1.31
-Date: Sat, 17 Dec 2022 02:50:49 +0000
-Message-ID: <206472.patch.f2fb24e097b9@nixpkgs.nixlore.dev>
-In-Reply-To: <206472@nixpkgs.nixlore.dev>
-References: <206472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] gimme-aws-creds: init at 2.4.4
+Date: Sat, 17 Dec 2022 02:51:33 +0000
+Message-ID: <206473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206472/commits/f2fb24e097b993a70eacbad482bc6f66c8acd1af
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206473
+X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/decker/package.nix | 79 ++++++++++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/de/decker/package.nix
+###### Description of changes
 
-diff --git a/pkgs/by-name/de/decker/package.nix b/pkgs/by-name/de/decker/package.nix
-new file mode 100644
-index 000000000000..84c08eaaa38d
---- /dev/null
-+++ b/pkgs/by-name/de/decker/package.nix
-@@ -0,0 +1,79 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, SDL2
-+, SDL2_image
-+, unixtools
-+, multimarkdown
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "decker";
-+  version = "1.31";
-+
-+  src = fetchFromGitHub {
-+    owner = "JohnEarnest";
-+    repo = "Decker";
-+    rev = "v${version}";
-+    hash = "sha256-9utCIf7LO/ms46QqagkcXZ3BuvRuLa6nE78MgkbaEjA=";
-+  };
-+
-+  buildInputs = [
-+    SDL2
-+    SDL2_image
-+    multimarkdown
-+    unixtools.xxd
-+  ];
-+
-+  doCheck = true;
-+
-+  postPatch = ''
-+    patchShebangs ./scripts
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    make lilt
-+    make decker
-+    make docs
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm0755 ./c/build/lilt -t $out/bin
-+    install -Dm0755 ./c/build/decker -t $out/bin
-+    install -Dm0644 ./syntax/vim/ftdetect/lil.vim -t $out/share/vim-plugins/decker/ftdetect
-+    install -Dm0644 ./syntax/vim/syntax/lil.vim -t $out/share/vim-plugins/decker/syntax
-+
-+    # Fixing the permissions of the installed files on the documentation.
-+    chmod a-x ./docs/images/* \
-+              ./docs/*.md \
-+              ./examples/decks/*.deck \
-+              ./examples/lilt/*.lil
-+
-+    # This example has a shebang so we'll leave it as an executable.
-+    chmod a+x ./examples/lilt/podcasts.lil
-+
-+    mkdir -p $out/share/doc/decker
-+    cp -r ./docs/*.html ./docs/images ./examples $out/share/doc/decker
-+
-+    runHook postInstall
-+  '';
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    make test
-+    runHook postCheck
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://beyondloom.com/decker";
-+    description = "Multimedia platform for creating and sharing interactive documents";
-+    license = licenses.mit;
-+    mainProgram = "decker";
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ foo-dogsquared ];
-+  };
-+}
+- Add python application `gimme-aws-creds` https://github.com/Nike-Inc/gimme-aws-creds
+- Add python library `okta` https://github.com/okta/okta-sdk-python
+- Add python library `ctap-keyring-device` https://github.com/dany74q/ctap-keyring-device with patch for missing `pyobjc`
+- Add python library `pytest-recording` https://github.com/kiwicom/pytest-recording
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206473
+base-commit: 2954100e5beea6a25a307d8b1658385a43035759
