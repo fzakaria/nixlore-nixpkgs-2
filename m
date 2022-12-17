@@ -1,15 +1,27 @@
-From: "luizirber" <luizirber@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maturin: 0.13.0 -> 0.14.5
-Date: Sat, 17 Dec 2022 21:35:28 +0000
-Message-ID: <205211.c1356476657@nixpkgs.nixlore.dev>
-In-Reply-To: <205211@nixpkgs.nixlore.dev>
-References: <205211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] root: 6.26.08 -> 6.26.10; add xrootd support and workaround
+Date: Sat, 17 Dec 2022 21:35:42 +0000
+Message-ID: <205394.c1356476680@nixpkgs.nixlore.dev>
+In-Reply-To: <205394@nixpkgs.nixlore.dev>
+References: <205394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205211#issuecomment-1356476657
-X-GitHub-Login: luizirber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205394#issuecomment-1356476680
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for spamming here, but is the etiquette to keep the branch updated with `staging` while it is not approved/merged, or that would just cause CI churn?
+Result of `nixpkgs-review pr 205394` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- xfitter
+
+  5 packages built:
+
+- hepmc3
+- python310Packages.hepmc3
+- python39Packages.hepmc3
+- root
+- yoda-with-root
