@@ -1,47 +1,95 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jellyfin: add options datadir, cachedir, logdir
-Date: Sat, 17 Dec 2022 22:05:59 +0000
-Message-ID: <206621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jellyfin: add options datadir, cachedir, logdir
+Date: Sat, 17 Dec 2022 22:06:00 +0000
+Message-ID: <206621.patch.bde745485041@nixpkgs.nixlore.dev>
+In-Reply-To: <206621@nixpkgs.nixlore.dev>
+References: <206621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206621/commits/bde7454850413f51560ef6eddf1960c03410f1d2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add options to specify the datadir, cachedir, and logdir options that Jellyfin takes as command-line parameters.
-
-I removed some copy-pasted systemd options that can break things or cause unexpected behavior.
-
-If you are running jellyfin on the same server that has sensitive information and jellyfin leaks that information that's not something you can blame on not enabling enough systemd options or not understanding how those options work.
-
-If jellyfin breaks your system because it exhausts the space or inodes of /var/lib that is also not something that can be blamed on not enabling enough systemd options. That happens because someone didn't realized which options were significant and which options were security configuration theatre.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Remove some systemd options that break UNIX semantics or are
+otherwise useless.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206621
-base-commit: d673d429cd5c61fb34b304b37ca5245890fd7657
+ nixos/modules/services/misc/jellyfin.nix | 39 +++++++++++++++++++-----
+ 1 file changed, 31 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index f49657a07533..0363d5b701b0 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -40,10 +40,35 @@ in
+           only be used if they are unchanged.
+         '';
+       };
++
++      datadir = mkOption {
++        type = types.str;
++        default = "/var/lib/jellyfin";
++        description = "Path to use for the data folder (database files, etc.).";
++      };
++
++      cachedir = mkOption {
++        type = types.str;
++        default = "/var/cache/jellyfin";
++        description = "Path to use for caching.";
++      };
++
++      logdir = mkOption {
++        type = types.str;
++        default = "/var/log/jellyfin";
++        description = "Path to use for writing log files.";
++      };
+     };
+   };
+ 
+   config = mkIf cfg.enable {
++    systemd.tmpfiles.rules =
++      map (dir: "d ${dir} 0770 ${cfg.user} ${cfg.group} -") [
++        cfg.datadir
++        cfg.cachedir
++        cfg.logdir
++      ];
++
+     systemd.services.jellyfin = {
+       description = "Jellyfin Media Server";
+       after = [ "network.target" ];
+@@ -55,13 +80,11 @@ in
+         Type = "simple";
+         User = cfg.user;
+         Group = cfg.group;
+-        StateDirectory = "jellyfin";
+-        StateDirectoryMode = "0700";
+-        CacheDirectory = "jellyfin";
+-        CacheDirectoryMode = "0700";
+-        UMask = "0077";
+-        WorkingDirectory = "/var/lib/jellyfin";
+-        ExecStart = "${cfg.package}/bin/jellyfin --datadir '/var/lib/${StateDirectory}' --cachedir '/var/cache/${CacheDirectory}'";
++        StateDirectory = cfg.datadir;
++        CacheDirectory = cfg.cachedir;
++        LogsDirectory = cfg.logdir;
++        WorkingDirectory = cfg.datadir;
++        ExecStart = "${cfg.package}/bin/jellyfin --datadir '${cfg.datadir}' --cachedir '${cfg.cachedir}' --logdir '${cfg.logdir}'";
+         Restart = "on-failure";
+         TimeoutSec = 15;
+         SuccessExitStatus = ["0" "143"];
+@@ -83,7 +106,6 @@ in
+         PrivateTmp = !config.boot.isContainer;
+         # needed for hardware accelaration
+         PrivateDevices = false;
+-        PrivateUsers = true;
+         RemoveIPC = true;
+ 
+         SystemCallFilter = [
+@@ -111,6 +133,7 @@ in
+       jellyfin = {
+         group = cfg.group;
+         isSystemUser = true;
++        home = cfg.datadir;
+       };
+     };
+ 
