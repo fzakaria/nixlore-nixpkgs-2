@@ -1,27 +1,29 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING: loose squash merging rules
-Date: Sat, 17 Dec 2022 15:18:04 +0000
-Message-ID: <204988.rc1051417725@nixpkgs.nixlore.dev>
-In-Reply-To: <204988.rc1051412034@nixpkgs.nixlore.dev>
-References: <204988@nixpkgs.nixlore.dev> <204988.rc1051412034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv/check-meta: deep type checks
+Date: Sat, 17 Dec 2022 16:21:03 +0000
+Message-ID: <204840.rc1051424873@nixpkgs.nixlore.dev>
+In-Reply-To: <204840.r1221824341@nixpkgs.nixlore.dev>
+References: <204840@nixpkgs.nixlore.dev> <204840.r1221824341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204988#discussion_r1051417725
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204840#discussion_r1051424873
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -53,9 +53,9 @@ In addition to writing properly formatted commit messages, it's important to inc
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -772,6 +772,23 @@ rec {
 > [...]
->  Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
->  
-> -We prefer not to use the "squash merge" feature in nixpkgs: in order to keep as much information as possible in the commit history, we expect pull requests to consist of self-contained commits as described above.
-> -This means that, after addressing review comments and before the PR is merged, you will sometimes need to rewrite your branch's history and then force-push it with `git push --force-with-lease`.
-> -Useful commands to be comfortable with are `git commit --amend`, `git commit --fixup` and `git rebase -i` (and don't forget that git lets you define aliases!).
-> +Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
-> +This means that, when addressing review comments in order to keep the pull request in an always mergeable status, you will sometimes need to rewrite your branch's history and then force-push it with `git push --force-with-lease`.
-> +Useful git commands that can help a lot with this are `git commit --patch --amend` and `git rebase --interactive @~3`. For more details consult the git man pages.
+> +  /* Evaluates to `value`, type-checking it lazily against `type`, and raising an
+> +     error if the type doesn't match.
+> +  */
+> +  typeChecking = { type, value, pos ? builtins.unsafeGetAttrPos "value" args, loc ? [ "value" ] }@args: let
+> +    merged = mergeDefinitions loc type [
+> +      { file = pos.file or unknownModule; inherit value; }
+> +    ];
+> +  in merged.mergedValue;
 
-I like the idea of omitting `@~3` and linking each git command to its manual (or third-party documentation).
+The names of types describe the output type, and it would be reasonable to expect this to check what the name of the type suggests.
+However, as you know, this checks module system definition inputs, and not type outputs. This is not an acceptable implementation; at least not for `lib`.
+If you don't want to implement an output checking method on the types, you may choose to move these functions to check-meta, with an explanatory comment.
