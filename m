@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.11.0_=E2=86=92_2.12.0?=
-Date: Sat, 17 Dec 2022 10:02:38 +0000
-Message-ID: <206297.merged.1671271358@nixpkgs.nixlore.dev>
-In-Reply-To: <206297@nixpkgs.nixlore.dev>
-References: <206297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix dcmkt build
+Date: Sat, 17 Dec 2022 10:04:14 +0000
+Message-ID: <206265.rc1051378529@nixpkgs.nixlore.dev>
+In-Reply-To: <206265.rc1049824636@nixpkgs.nixlore.dev>
+References: <206265@nixpkgs.nixlore.dev> <206265.rc1049824636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206297
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206265#discussion_r1051378529
+X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40f79f003b6377bd2f4ed4027dde1f8f922995dd.
+> diff --git a/pkgs/applications/science/medicine/dcmtk/0001-Fix-cmake.patch b/pkgs/applications/science/medicine/dcmtk/0001-Fix-cmake.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> +index 13c79c0..f27acaa 100644
+> +--- a/CMake/dcmtk.pc.in
+> ++++ b/CMake/dcmtk.pc.in
+> +@@ -1,6 +1,6 @@
+> +  prefix="@CMAKE_INSTALL_PREFIX@"
+> +  exec_prefix="${prefix}"
+> +- libdir="${prefix}/@CMAKE_INSTALL_LIBDIR@"
+> ++ libdir="@CMAKE_INSTALL_LIBDIR@"
+
+Done https://github.com/DCMTK/dcmtk/pull/75
