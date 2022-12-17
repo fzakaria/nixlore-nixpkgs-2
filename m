@@ -1,42 +1,44 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] openjdk8: 322-ga -> 352-ga
-Date: Sat, 17 Dec 2022 12:08:46 +0000
-Message-ID: <206526.patch.29e26e272d9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] openjdk11: 11.0.15+10 -> 11.0.17+8
+Date: Sat, 17 Dec 2022 12:08:47 +0000
+Message-ID: <206526.patch.3300e1a95c82@nixpkgs.nixlore.dev>
 In-Reply-To: <206526@nixpkgs.nixlore.dev>
 References: <206526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206526/commits/29e26e272d9ed33083ffe4dcf97da0ed1d6b30da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206526/commits/3300e1a95c8287b8a201bf729b721f1d5c6aea5a
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 64b335ce75a0115920adb033d7d2d90288fc2294)
-(cherry picked from commit e64bf8ebc9a2a44f7e53a9c641f2d91b5f9ee768)
+(cherry picked from commit 951304c4598f293b1028c76f2d30d66d1a595246)
+(cherry picked from commit a772277439a5bde6347474869be564dd38bd5d74)
 ---
- pkgs/development/compilers/openjdk/8.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/openjdk/11.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
-index c232b1f01f16..653d1e327da4 100644
---- a/pkgs/development/compilers/openjdk/8.nix
-+++ b/pkgs/development/compilers/openjdk/8.nix
-@@ -20,7 +20,7 @@ let
-     powerpc64le-linux = "ppc64le";
-   }.${stdenv.system} or (throw "Unsupported platform ${stdenv.system}");
+diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
+index 820469ab8f15..8a8443b96f49 100644
+--- a/pkgs/development/compilers/openjdk/11.nix
++++ b/pkgs/development/compilers/openjdk/11.nix
+@@ -11,8 +11,8 @@
+ let
+   major = "11";
+   minor = "0";
+-  update = "15";
+-  build = "10";
++  update = "17";
++  build = "8";
  
--  update = "322";
-+  update = "352";
-   build = "ga";
- 
-   openjdk8 = stdenv.mkDerivation rec {
-@@ -31,7 +31,7 @@ let
+   openjdk = stdenv.mkDerivation rec {
+     pname = "openjdk" + lib.optionalString headless "-headless";
+@@ -22,7 +22,7 @@ let
        owner = "openjdk";
-       repo = "jdk8u";
-       rev = "jdk${version}";
--      sha256 = "sha256-e39Yv+NDQG7z6fGmpKEnkKd5MoHZ50SXlq/Q7lzWcDA=";
-+      sha256 = "sha256-xDiiALDjStD9IPhbBr997rm/v2Q/WdS10cILBCmdJIQ=";
+       repo = "jdk${major}u";
+       rev = "jdk-${version}";
+-      sha256 = "le2JDxPJPSuga4JxLJNRZwCaodptSb2kh4TsJXumTXs=";
++      sha256 = "sha256-kvgLYqQZPqyuigVyzbDHc3TMff0clvzM8IdzYLYcxPU=";
      };
-     outputs = [ "out" "jre" ];
  
+     nativeBuildInputs = [ pkg-config autoconf unzip ];
