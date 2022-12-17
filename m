@@ -1,31 +1,27 @@
-From: "Vanilla" <osu_Vanilla@126.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidenv: fix missing `inherit os` in build-tools
-Date: Sat, 17 Dec 2022 05:26:48 +0000
-Message-ID: <206483.patch.32c1e7d7db94@nixpkgs.nixlore.dev>
-In-Reply-To: <206483@nixpkgs.nixlore.dev>
-References: <206483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: use callPackage instead of import & fix infinite recursion
+Date: Sat, 17 Dec 2022 05:26:59 +0000
+Message-ID: <206184.rc1051319676@nixpkgs.nixlore.dev>
+In-Reply-To: <206184.rc1051299702@nixpkgs.nixlore.dev>
+References: <206184@nixpkgs.nixlore.dev> <206184.rc1051299702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206483/commits/32c1e7d7db94bb07b8ef807df8c32a6a5c8d75ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206184#discussion_r1051319676
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/androidenv/compose-android-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+> @@ -115,25 +112,24 @@ let
+> [...]
+>      package = packages.platform-tools.${platformToolsVersion};
+>    };
+>  
+>    build-tools = map (version:
+> -    import ./build-tools.nix {
+> -      inherit deployAndroidPackage os autoPatchelfHook makeWrapper pkgs pkgs_i686 lib;
+> +    callPackage ./build-tools.nix {
+> +      inherit deployAndroidPackage;
 
-diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-index 6f3cd94a7791..e6e29aa98479 100644
---- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
-+++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-@@ -123,7 +123,7 @@ rec {
- 
-   build-tools = map (version:
-     callPackage ./build-tools.nix {
--      inherit deployAndroidPackage;
-+      inherit deployAndroidPackage os;
-       package = packages.build-tools.${version};
-     }
-   ) buildToolsVersions;
+#206483
