@@ -1,17 +1,27 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firewall reload on NixOS upgrade kills networking
-Date: Sat, 17 Dec 2022 11:55:58 +0000
-Message-ID: <201614.c1356225316@nixpkgs.nixlore.dev>
-In-Reply-To: <201614@nixpkgs.nixlore.dev>
-References: <201614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix splicing in overrideAttrs
+Date: Sat, 17 Dec 2022 22:25:59 +0000
+Message-ID: <201734.rc1051491736@nixpkgs.nixlore.dev>
+In-Reply-To: <201734@nixpkgs.nixlore.dev>
+References: <201734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201614#issuecomment-1356225316
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734#discussion_r1051491736
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that's the default behavior for podman when setting up port redirects, but I agree, we can't have it running around breaking firewalls.
+> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+> @@ -17,11 +17,16 @@ let
+> [...]
+>        ff = f origArgs;
+> +      args = lib.fix (lib.extends
+> +        (_: previousAttrs: {
+> +          passthru = (previousAttrs.passthru or { }) // {
+> +            overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
+> +          };
+> +        })
+> +        (_: origArgs));
 
-As a workaround I'll try to move Podman to a NixOS container, where the firewall is much simpler.
+is this correct @roberth ?
