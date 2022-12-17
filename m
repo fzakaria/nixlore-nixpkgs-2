@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-stage-control: do not copy node_modules to reduce closure
-Date: Sat, 17 Dec 2022 04:04:15 +0000
-Message-ID: <206329.c1356016427@nixpkgs.nixlore.dev>
-In-Reply-To: <206329@nixpkgs.nixlore.dev>
-References: <206329@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager crashes trying to connect to Wi-Fi
+Date: Sat, 17 Dec 2022 04:10:16 +0000
+Message-ID: <206478.c1356017784@nixpkgs.nixlore.dev>
+In-Reply-To: <206478@nixpkgs.nixlore.dev>
+References: <206478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206329#issuecomment-1356016427
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206478#issuecomment-1356017784
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #206479 for `release-22.11`.
+Hi, can you please help test #205687?
