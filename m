@@ -1,35 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: set `enableParallelBuilding` explicitly if `enableParallelBuildingByDefault` is set
-Date: Sat, 17 Dec 2022 22:24:31 +0000
-Message-ID: <206623.patch.428107f83766@nixpkgs.nixlore.dev>
-In-Reply-To: <206623@nixpkgs.nixlore.dev>
-References: <206623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] pdns-recursor: 4.7.3 -> 4.7.4
+Date: Sat, 17 Dec 2022 22:28:41 +0000
+Message-ID: <206624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206623/commits/428107f8376695a51c2eb1376ca968f781cf965f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206624
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change we don't propagate `enableParallelBuilding = true`
-and leave most builds sequential.
+###### Description of changes
 
-Noticed on `mythtv` package which did not specify parallelism and
-`config.enableParallelBuildingByDefault = true` had no effect.
+Version bump
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested via `pdns-recursor.tests`
+- [x] Tested compilation of all packages that depend on this change
+- [x] Tested basic functionality of all binary files
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/stdenv/generic/make-derivation.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 34bd70ad2624..81fc31d67289 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -418,6 +418,7 @@ else let
-       outputHashAlgo = attrs.outputHashAlgo or "sha256";
-       outputHashMode = attrs.outputHashMode or "recursive";
-     } // lib.optionalAttrs (enableParallelBuilding) {
-+      inherit enableParallelBuilding;
-       enableParallelChecking = attrs.enableParallelChecking or true;
-     } // lib.optionalAttrs (hardeningDisable != [] || hardeningEnable != [] || stdenv.hostPlatform.isMusl) {
-       NIX_HARDENING_ENABLE = enabledHardeningOptions;
+GitHub: https://github.com/NixOS/nixpkgs/pull/206624
+base-commit: 0938d73bb143f4ae037143572f11f4338c7b2d1c
