@@ -1,24 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jc: 1.22.2 -> 1.22.3
-Date: Sat, 17 Dec 2022 18:02:49 +0000
-Message-ID: <206531.r1221838252@nixpkgs.nixlore.dev>
-In-Reply-To: <206531@nixpkgs.nixlore.dev>
-References: <206531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] androidenv: fix missing `inherit os` in build-tools
+Date: Sat, 17 Dec 2022 18:04:42 +0000
+Message-ID: <206541.merged.1671300282@nixpkgs.nixlore.dev>
+In-Reply-To: <206541@nixpkgs.nixlore.dev>
+References: <206541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206531#pullrequestreview-1221838252
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206541
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 206531` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- jc (python310Packages.jc)
-- python39Packages.jc
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into release-22.11 as 2a5d0ef704bdf32ba94be2a491851f4e57f32bdf.
