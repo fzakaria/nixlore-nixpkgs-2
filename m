@@ -1,27 +1,27 @@
 From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gitea: new options and settings refactor
-Date: Sat, 17 Dec 2022 22:58:41 +0000
-Message-ID: <206179.rc1051494582@nixpkgs.nixlore.dev>
-In-Reply-To: <206179.rc1051490397@nixpkgs.nixlore.dev>
-References: <206179@nixpkgs.nixlore.dev> <206179.rc1051490397@nixpkgs.nixlore.dev>
+Date: Sat, 17 Dec 2022 23:00:07 +0000
+Message-ID: <206179.rc1051494689@nixpkgs.nixlore.dev>
+In-Reply-To: <206179.rc1051490280@nixpkgs.nixlore.dev>
+References: <206179@nixpkgs.nixlore.dev> <206179.rc1051490280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#discussion_r1051494582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#discussion_r1051494689
 X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -303,6 +289,46 @@ in
+> @@ -452,31 +473,33 @@ in
 > [...]
-> +                type = types.str;
-> +                default = "localhost";
-> +                description = lib.mdDoc "Domain name of your server.";
-> +              };
-> +
-> +              ROOT_URL = mkOption {
-> +                type = types.str;
-> +                default = "http://${cfg.settings.server.DOMAIN}:${toString cfg.settings.server.HTTP_PORT}/";
+> +      "d '${cfg.stateDir}/log' 0750 ${cfg.user} ${cfg.group} - -"
+> +      "z '${cfg.stateDir}' 0750 ${cfg.user} ${cfg.group} - -"
+> +      "z '${cfg.stateDir}/.ssh' 0700 ${cfg.user} ${cfg.group} - -"
+> +      "z '${cfg.stateDir}/conf' 0750 ${cfg.user} ${cfg.group} - -"
+> +      "z '${cfg.customDir}' 0750 ${cfg.user} ${cfg.group} - -"
+> +      "z '${cfg.customDir}/conf' 0750 ${cfg.user} ${cfg.group} - -"
+> +      "z '${cfg.stateDir}/log' 0750 ${cfg.user} ${cfg.group} - -"
+> +      "Z '${cfg.stateDir}' - ${cfg.user} ${cfg.group} - -"
 
-Don't understand what you mean, sorry!
+I only changed the group to be configurable here. Do you have a suggestion to improve this?
