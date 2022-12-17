@@ -1,43 +1,85 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [22.11] openjdk/openjfx: bumps
-Date: Sat, 17 Dec 2022 12:08:44 +0000
-Message-ID: <206526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] openjfx{11,15,17}: use ffmpeg_4-headless
+Date: Sat, 17 Dec 2022 12:08:45 +0000
+Message-ID: <206526.patch.c654653f8c4b@nixpkgs.nixlore.dev>
+In-Reply-To: <206526@nixpkgs.nixlore.dev>
+References: <206526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206526/commits/c654653f8c4b7e703dfbfeed3a4eddbc5df73fd7
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+A quick glance at the source shows it only uses libavcodec.
 
-Manual backport of PR: https://github.com/NixOS/nixpkgs/pull/205169
-
-Did not backport the `openjfx15: gradle_5 -> gradle_6` changes. Not needed to `release-22.11` though, since the reason for it is the future `gradle_5` [removal](https://github.com/NixOS/nixpkgs/issues/205455). Also, `openjfx15` will be marked as EOL anyway after the merge of this PR.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit e7bce809ef956ab9b8cd58976ea511def621b07a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206526
-base-commit: 9cdb7eec361c859c4b614f4b8ac949b956c53395
+ pkgs/development/compilers/openjdk/openjfx/11.nix | 4 ++--
+ pkgs/development/compilers/openjdk/openjfx/15.nix | 4 ++--
+ pkgs/development/compilers/openjdk/openjfx/17.nix | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+index 7a01486e2dd9..f67c18289134 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/11.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, writeText, gradle_4, pkg-config, perl, cmake
+-, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib, ffmpeg_4, python2, ruby
++, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib, ffmpeg_4-headless, python2, ruby
+ , openjdk11-bootstrap }:
+ 
+ let
+@@ -19,7 +19,7 @@ let
+       sha256 = "1h7qsylr7rnwnbimqjyn3whszp9kv4h3gpicsrb3mradxc9yv194";
+     };
+ 
+-    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4 ];
++    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless ];
+     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python2 ruby ];
+ 
+     dontUseCmakeConfigure = true;
+diff --git a/pkgs/development/compilers/openjdk/openjfx/15.nix b/pkgs/development/compilers/openjdk/openjfx/15.nix
+index 74f83fdabf1a..4ffe8abd47b9 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/15.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/15.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, writeText, openjdk11_headless, gradle_5
+ , pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib
+-, ffmpeg_4, python3, ruby }:
++, ffmpeg_4-headless, python3, ruby }:
+ 
+ let
+   major = "15";
+@@ -21,7 +21,7 @@ let
+       sha256 = "019glq8rhn6amy3n5jc17vi2wpf1pxpmmywvyz1ga8n09w7xscq1";
+     };
+ 
+-    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4 ];
++    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless ];
+     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
+ 
+     dontUseCmakeConfigure = true;
+diff --git a/pkgs/development/compilers/openjdk/openjfx/17.nix b/pkgs/development/compilers/openjdk/openjfx/17.nix
+index 734f4d079ef0..1c1fb89ce8e1 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/17.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/17.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, writeText, openjdk17_headless, gradle_7
+ , pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib
+-, ffmpeg_4, python3, ruby, icu68 }:
++, ffmpeg_4-headless, python3, ruby, icu68 }:
+ 
+ let
+   major = "17";
+@@ -21,7 +21,7 @@ let
+       sha256 = "sha256-PSiE9KbF/4u9VyBl9PAMLGzKyGFB86/XByeh7vhL6Kw=";
+     };
+ 
+-    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4 icu68 ];
++    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
+     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
+ 
+     dontUseCmakeConfigure = true;
