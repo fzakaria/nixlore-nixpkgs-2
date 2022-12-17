@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maestro: 1.11.3 -> 1.17.2
-Date: Fri, 16 Dec 2022 19:42:31 +0000
-Message-ID: <201563.merged.1671219751@nixpkgs.nixlore.dev>
-In-Reply-To: <201563@nixpkgs.nixlore.dev>
-References: <201563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] noto-fonts-lgc-plus: init at 20201206-phase3
+Date: Sat, 17 Dec 2022 00:21:26 +0000
+Message-ID: <201951.c1355864977@nixpkgs.nixlore.dev>
+In-Reply-To: <201951@nixpkgs.nixlore.dev>
+References: <201951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201563
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201951#issuecomment-1355864977
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79f210e5cdd6240ea0561a57fb6681ce8cb267b6.
+@emilazy I implemented your first two points. regarding the last one: kde wants noto sans. It's their default font. You could probably still use the programs without it, but I think it's reasonable to keep it as it is now. See: https://develop.kde.org/hig/style/typography/
