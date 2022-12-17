@@ -1,47 +1,62 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre: Fix File Open Dialog
-Date: Sat, 17 Dec 2022 18:20:48 +0000
-Message-ID: <206580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre: Fix File Open Dialog
+Date: Sat, 17 Dec 2022 18:20:49 +0000
+Message-ID: <206580.patch.889395b1588c@nixpkgs.nixlore.dev>
+In-Reply-To: <206580@nixpkgs.nixlore.dev>
+References: <206580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206580/commits/889395b1588c53f025d72bd97965f42ee4c86a1f
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+add wrapGAppsHook (back) to include gsettings.
+Without, calibre dumps core because of missing
+gsettings.
 
-add wrapGAppsHook (back) to include gsettings. The wrapper got removed in #194912. Testing this pr on current master with `nixpkgs-review`  also fails (tested with i3).
-
-Without, calibre dumps core when opening the file dialog because of missing gsettings. (Same as #161399)
-
-Adding the gappswrapper back solves the issue.
-
-ping at @kilianar (original PR author) and maintainer @pSub and @AndersonTorres
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206580
-base-commit: 9f684b1517a9dc1a456134a26493df7874027dd9
+ pkgs/applications/misc/calibre/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index 2074addb1b21..f9a1faaf036d 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -25,6 +25,7 @@
+ , sqlite
+ , wrapQtAppsHook
+ , xdg-utils
++, wrapGAppsHook
+ , unrarSupport ? false
+ }:
+ 
+@@ -71,6 +72,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     qmake
+     removeReferencesTo
++    wrapGAppsHook
+     wrapQtAppsHook
+   ];
+ 
+@@ -169,6 +171,7 @@ stdenv.mkDerivation rec {
+ 
+   # Wrap manually
+   dontWrapQtApps = true;
++  dontWrapGApps = true;
+ 
+   # Remove some references to shrink the closure size. This reference (as of
+   # 2018-11-06) was a single string like the following:
+@@ -178,7 +181,9 @@ stdenv.mkDerivation rec {
+       $out/lib/calibre/calibre/plugins/podofo.so
+ 
+     for program in $out/bin/*; do
+-      wrapQtApp $program \
++      wrapProgram $program \
++        ''${qtWrapperArgs[@]} \
++        ''${gappsWrapperArgs[@]} \
+         --prefix PYTHONPATH : $PYTHONPATH \
+         --prefix PATH : ${poppler_utils.out}/bin
+     done
