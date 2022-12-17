@@ -1,78 +1,42 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Failing to start xdg-desktop-portal-gnome after logging on Gnome
-Date: Sat, 17 Dec 2022 23:00:40 +0000
-Message-ID: <206630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] datafusion-cli: unstable-2022-04-08 -> 15.0.0
+Date: Sat, 17 Dec 2022 23:00:51 +0000
+Message-ID: <206631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206630
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206631
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-I’m using NixOS Unstable with Gnome (Wayland) and NVidia proprietary driver. In [my config](https://github.com/tfmoraes/nixoscfg/) I have enabled xdg-portal and since I use Gnome the xdg-portal used is the gnome one (xdg-desktop-portal-gnome). But when I log into Gnome Systemd tries to start xdg-desktop-portal-gnome but it fails with this error:
-```console
-$ journalctl --user -u xdg-desktop-portal-gnome.service -b
-dez 17 19:50:57 watchmen systemd[2187]: Starting Portal service (GNOME implementation)...
-dez 17 19:50:57 watchmen .xdg-desktop-po[2476]: cannot open display: 
-dez 17 19:50:57 watchmen systemd[2187]: xdg-desktop-portal-gnome.service: Main process exited, code=exited, status=1/FAILURE
-dez 17 19:50:57 watchmen systemd[2187]: xdg-desktop-portal-gnome.service: Failed with result 'exit-code'.
-dez 17 19:50:57 watchmen systemd[2187]: Failed to start Portal service (GNOME implementation).
-```
-If I restart the xdg-desktop-portal-gnome:
-```console
-systemctl restart --user xdg-desktop-portal-gnome.service
-```
-It starts correctly:
-```console
-● xdg-desktop-portal-gnome.service - Portal service (GNOME implementation)
-     Loaded: loaded (/etc/systemd/user/xdg-desktop-portal-gnome.service; static)
-     Active: active (running) since Sat 2022-12-17 19:52:58 -03; 3min 13s ago
-   Main PID: 4084 (.xdg-desktop-po)
-      Tasks: 4 (limit: 57700)
-     Memory: 8.1M
-        CPU: 137ms
-     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/xdg-desktop-portal-gnome.service
-             └─4084 /nix/store/qxsxkmsck793lhfl62qy5zarb7wymwxx-xdg-desktop-portal-gnome-43.1/libexec/xdg-desktop-portal-gnome
+https://github.com/apache/arrow-datafusion/compare/9cbde6d0e30fd29f59b0a16e309bdb0843cc7c64...15.0.0
+https://github.com/apache/arrow-datafusion/blob/15.0.0/datafusion/CHANGELOG.md
 
-dez 17 19:52:58 watchmen systemd[2187]: Starting Portal service (GNOME implementation)...
-dez 17 19:52:58 watchmen systemd[2187]: Started Portal service (GNOME implementation).
-```
-The problem is Firefox and other apps are taking a lot of time to start the first time. If I restart xdg-desktop-portal-gnome before start firefox the first time, it starts quickly.
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable `xdg.portal.enable = true;`
-2. Reboot
-3. Log into gnome with wayland
-
-### Expected behavior
-
-`xdg-desktop-portal-gnome` start after loggin on gnome.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@NixOS/gnome
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.0, NixOS, 23.05 (Stoat), 23.05.20221216.757b822`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - nixpkgs: `/etc/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/206630
+GitHub: https://github.com/NixOS/nixpkgs/pull/206631
+base-commit: 0a457d1ec8ecde516a45db2f25ad07a4c673ecdf
