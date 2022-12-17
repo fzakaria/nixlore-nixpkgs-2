@@ -1,39 +1,114 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yambar: 1.8.0 -> 1.9.0
-Date: Sat, 17 Dec 2022 13:19:19 +0000
-Message-ID: <206537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yambar: 1.8.0 -> 1.9.0
+Date: Sat, 17 Dec 2022 13:19:20 +0000
+Message-ID: <206537.patch.920161999c7d@nixpkgs.nixlore.dev>
+In-Reply-To: <206537@nixpkgs.nixlore.dev>
+References: <206537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206537/commits/920161999c7dffc70845741ca901e21ea4a11778
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206537
-base-commit: b43f29bdc27e3f14ba0416a2a8492a3f35e6cd58
+ pkgs/applications/misc/yambar/default.nix | 33 ++++++++++++++---------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/misc/yambar/default.nix b/pkgs/applications/misc/yambar/default.nix
+index 88b5046d1797..f2696c36dbe6 100644
+--- a/pkgs/applications/misc/yambar/default.nix
++++ b/pkgs/applications/misc/yambar/default.nix
+@@ -2,15 +2,19 @@
+ , stdenv
+ , fetchFromGitea
+ , alsa-lib
++, bison
+ , fcft
++, flex
+ , json_c
+ , libmpdclient
+ , libxcb
+ , libyaml
+ , meson
+ , ninja
++, pipewire
+ , pixman
+ , pkg-config
++, pulseaudio
+ , scdoc
+ , tllist
+ , udev
+@@ -26,26 +30,27 @@
+ }:
+ 
+ let
+-  # Courtesy of sternenseemann and FRidh
+-  mesonFeatureFlag = feature: flag:
+-    "-D${feature}=${if flag then "enabled" else "disabled"}";
++  inherit (lib) mesonEnable;
+ in
+-stdenv.mkDerivation rec {
++assert (x11Support || waylandSupport);
++stdenv.mkDerivation (finalAttrs: {
+   pname = "yambar";
+-  version = "1.8.0";
++  version = "1.9.0";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "dnkl";
+     repo = "yambar";
+-    rev = version;
+-    hash = "sha256-zXhIXT3JrVSllnYheDU2KK3NE2VYa+xuKufIXjdMFjU=";
++    rev = finalAttrs.version;
++    hash = "sha256-0bgRnZYLGWJ9PE62i04hPBcgzWyd30DK7AUuejSgta4=";
+   };
+ 
+   nativeBuildInputs = [
+-    pkg-config
++    bison
++    flex
+     meson
+     ninja
++    pkg-config
+     scdoc
+     wayland-scanner
+   ];
+@@ -56,7 +61,9 @@ stdenv.mkDerivation rec {
+     json_c
+     libmpdclient
+     libyaml
++    pipewire
+     pixman
++    pulseaudio
+     tllist
+     udev
+   ] ++ lib.optionals (waylandSupport) [
+@@ -72,13 +79,13 @@ stdenv.mkDerivation rec {
+   mesonBuildType = "release";
+ 
+   mesonFlags = [
+-    (mesonFeatureFlag "backend-x11" x11Support)
+-    (mesonFeatureFlag "backend-wayland" waylandSupport)
++    (mesonEnable "backend-x11" x11Support)
++    (mesonEnable "backend-wayland" waylandSupport)
+   ];
+ 
+   meta = with lib; {
+     homepage = "https://codeberg.org/dnkl/yambar";
+-    changelog = "https://codeberg.org/dnkl/yambar/releases/tag/${version}";
++    changelog = "https://codeberg.org/dnkl/yambar/releases/tag/${finalAttrs.version}";
+     description = "Modular status panel for X11 and Wayland";
+     longDescription = ''
+       yambar is a lightweight and configurable status panel (bar, for short) for
+@@ -107,6 +114,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.mit;
+     maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = with platforms; unix;
++    platforms = platforms.linux;
+   };
+-}
++})
