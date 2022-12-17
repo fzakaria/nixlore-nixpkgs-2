@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: fix build on darwin
-Date: Sat, 17 Dec 2022 15:00:03 +0000
-Message-ID: <205243.c1356294057@nixpkgs.nixlore.dev>
-In-Reply-To: <205243@nixpkgs.nixlore.dev>
-References: <205243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manpages: Explain nixos-rebuild -I option and how to build manpages
+Date: Sat, 17 Dec 2022 15:58:23 +0000
+Message-ID: <205311.merged.1671292703@nixpkgs.nixlore.dev>
+In-Reply-To: <205311@nixpkgs.nixlore.dev>
+References: <205311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205243#issuecomment-1356294057
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205311
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's just built against staging...
+Merged into master as a23134f464d23d69cd30938349b64d29fbe670bf.
