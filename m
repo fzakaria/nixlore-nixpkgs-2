@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.quadprog: init at 0.1.11
-Date: Sat, 17 Dec 2022 21:47:25 +0000
-Message-ID: <206316.rc1051487986@nixpkgs.nixlore.dev>
-In-Reply-To: <206316.rc1051374386@nixpkgs.nixlore.dev>
-References: <206316@nixpkgs.nixlore.dev> <206316.rc1051374386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubergrunt: 0.9.3 -> 0.10.0
+Date: Sat, 17 Dec 2022 21:51:38 +0000
+Message-ID: <206549.c1356479082@nixpkgs.nixlore.dev>
+In-Reply-To: <206549@nixpkgs.nixlore.dev>
+References: <206549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206316#discussion_r1051487986
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206549#issuecomment-1356479082
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/quadprog/default.nix b/pkgs/development/python-modules/quadprog/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    inherit pname version;
-> +    hash = "sha256-jjIPn38UZhQeMX5hc26BCHIOatuuU/nWlg9ybv73iNk=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    numpy
-> +  ];
-> +
+Result of `nixpkgs-review pr 206549` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The tests don't seem to be present on PyPI. Switched to fetchFromGitHub for now.
+  1 package built:
+
+- kubergrunt
