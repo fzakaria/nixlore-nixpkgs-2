@@ -1,39 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] matrix-conduit: add NixOS Test to passthru.tests
-Date: Sat, 17 Dec 2022 18:46:31 +0000
-Message-ID: <206587.patch.fd95e78bd2ba@nixpkgs.nixlore.dev>
-In-Reply-To: <206587@nixpkgs.nixlore.dev>
-References: <206587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.aiomisc: 16.2 -> 16.2.10
+Date: Sat, 17 Dec 2022 18:47:30 +0000
+Message-ID: <206588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206587/commits/fd95e78bd2bad40386c3be7f73979c130f676aa7
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-conduit/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/matrix-conduit/default.nix b/pkgs/servers/matrix-conduit/default.nix
-index 165bdaf77372..20de61bbc834 100644
---- a/pkgs/servers/matrix-conduit/default.nix
-+++ b/pkgs/servers/matrix-conduit/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rustPlatform, fetchFromGitLab, stdenv, darwin }:
-+{ lib, rustPlatform, fetchFromGitLab, stdenv, darwin, nixosTests }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "matrix-conduit";
-@@ -24,6 +24,10 @@ rustPlatform.buildRustPackage rec {
-   # tests failed on x86_64-darwin with SIGILL: illegal instruction
-   doCheck = !(stdenv.isx86_64 && stdenv.isDarwin);
- 
-+  passthru.tests = {
-+    inherit (nixosTests) matrix-conduit;
-+  };
-+
-   meta = with lib; {
-     description = "A Matrix homeserver written in Rust";
-     homepage = "https://conduit.rs/";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206588
+base-commit: c2f988a51cf304d97772e6c39ca2d881c224ef9c
