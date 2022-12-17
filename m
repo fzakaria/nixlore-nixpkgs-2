@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catfs: unstable-2020-03-21 -> 0.9.0
-Date: Sat, 17 Dec 2022 17:58:56 +0000
-Message-ID: <205379.c1356355546@nixpkgs.nixlore.dev>
-In-Reply-To: <205379@nixpkgs.nixlore.dev>
-References: <205379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cleo: clean up crashtest patch
+Date: Sat, 17 Dec 2022 17:58:57 +0000
+Message-ID: <205377.c1356355548@nixpkgs.nixlore.dev>
+In-Reply-To: <205377@nixpkgs.nixlore.dev>
+References: <205377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205379#issuecomment-1356355546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205377#issuecomment-1356355548
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
