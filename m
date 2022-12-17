@@ -1,13 +1,13 @@
-From: "rei284" <rei284@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] catppuccin-gtk: 0.2.7 -> 0.4.1
-Date: Sat, 17 Dec 2022 04:05:44 +0000
-Message-ID: <205364.rc1051307744@nixpkgs.nixlore.dev>
+Date: Sat, 17 Dec 2022 04:17:31 +0000
+Message-ID: <205364.rc1051309708@nixpkgs.nixlore.dev>
 In-Reply-To: <205364.rc1051189958@nixpkgs.nixlore.dev>
 References: <205364@nixpkgs.nixlore.dev> <205364.rc1051189958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205364#discussion_r1051307744
-X-GitHub-Login: rei284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205364#discussion_r1051309708
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-OFJeuwRBjqIGdP1vPX431DtpkPYZPgvUw3KFBrIsWnE=";
 > +    fetchSubmodules = true;
 
-uhh what's that supposed to mean
+Why use the vendored copy of colloid (which is included in the repo as a submodule) over our copy is what he's asking.
