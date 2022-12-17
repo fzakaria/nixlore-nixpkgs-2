@@ -1,22 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jaconv: 0.3 -> 0.3.1
-Date: Sat, 17 Dec 2022 18:03:06 +0000
-Message-ID: <206568.c1356356472@nixpkgs.nixlore.dev>
-In-Reply-To: <206568@nixpkgs.nixlore.dev>
-References: <206568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dnfile: 0.12.0 -> 0.13.0
+Date: Sat, 17 Dec 2022 18:04:28 +0000
+Message-ID: <206556.r1221838721@nixpkgs.nixlore.dev>
+In-Reply-To: <206556@nixpkgs.nixlore.dev>
+References: <206556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206568#issuecomment-1356356472
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206556#pullrequestreview-1221838721
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 206568` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM
 
-- python310Packages.jaconv
-- python310Packages.pykakasi
-- python39Packages.jaconv
-- python39Packages.pykakasi
+Result of nixpkgs-review pr 206556 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
+
+- python310Packages.dnfile
+- python310Packages.karton-autoit-ripper
+- python310Packages.karton-config-extractor
+- python310Packages.malduck
+- python39Packages.dnfile
+- python39Packages.karton-autoit-ripper
+- python39Packages.karton-config-extractor
+- python39Packages.malduck
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
