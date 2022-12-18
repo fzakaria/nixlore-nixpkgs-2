@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeRustPlatform: inherit cargo in import-cargo-lock
-Date: Sat, 17 Dec 2022 08:44:43 +0000
-Message-ID: <194388.merged.1671266683@nixpkgs.nixlore.dev>
-In-Reply-To: <194388@nixpkgs.nixlore.dev>
-References: <194388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl-impersonate: init at 0.5.4 and replace curl-impersonate-bin
+Date: Sun, 18 Dec 2022 17:49:23 +0000
+Message-ID: <194310.c1356844399@nixpkgs.nixlore.dev>
+In-Reply-To: <194310@nixpkgs.nixlore.dev>
+References: <194310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194388
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194310#issuecomment-1356844399
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0213fb14384d396860ca74f64fbf0c47ca57858.
+That last push was just a minor nit in the NixOS test, but functionally nothing is different. I only changed `#!/bin/sh` in the test script to `#!${pkgs.runtimeShell}`
+
+Edit: I forget that `pkgs.writeShellScript` exists and automatically uses `pkgs.runtimeShell` so I just pushed again to use that instead
