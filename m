@@ -1,19 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 19 -> 20; GHC 9.0.2 -> 9.2.4
-Date: Sun, 18 Dec 2022 00:39:35 +0000
-Message-ID: <202022.c1356577894@nixpkgs.nixlore.dev>
-In-Reply-To: <202022@nixpkgs.nixlore.dev>
-References: <202022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix splicing in overrideAttrs
+Date: Sun, 18 Dec 2022 00:46:46 +0000
+Message-ID: <201734.rc1051505349@nixpkgs.nixlore.dev>
+In-Reply-To: <201734.rc1051491736@nixpkgs.nixlore.dev>
+References: <201734@nixpkgs.nixlore.dev> <201734.rc1051491736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022#issuecomment-1356577894
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734#discussion_r1051505349
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a reminder that we're planning on merging this branch around December 22nd, so if any of your packages are still not building at that time, they will likely be marked broken.
+> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+> @@ -17,11 +17,16 @@ let
+> [...]
+>        ff = f origArgs;
+> +      args = lib.fix (lib.extends
+> +        (_: previousAttrs: {
+> +          passthru = (previousAttrs.passthru or { }) // {
+> +            overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
+> +          };
+> +        })
+> +        (_: origArgs));
 
-You can find the current build status of all maintained packages here:
-
-https://github.com/cdepillabout/nix-haskell-updates-status
+![image](https://user-images.githubusercontent.com/56650223/208271773-6d9bab65-626e-4cf2-a043-1d455d7c33ed.png)
