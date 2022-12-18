@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fix splicing in overrideAttrs
-Date: Sun, 18 Dec 2022 00:17:43 +0000
-Message-ID: <201734.rc1051502015@nixpkgs.nixlore.dev>
+Date: Sun, 18 Dec 2022 00:20:34 +0000
+Message-ID: <201734.rc1051502364@nixpkgs.nixlore.dev>
 In-Reply-To: <201734.rc1051491736@nixpkgs.nixlore.dev>
 References: <201734@nixpkgs.nixlore.dev> <201734.rc1051491736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734#discussion_r1051502015
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734#discussion_r1051502364
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        })
 > +        (_: origArgs));
 
-![image](https://user-images.githubusercontent.com/56650223/208271036-9719c4ca-817f-4ef0-8986-d4c9792f870b.png)
+We should probably bench this manually anyway, since cross is not part of ofborg's eval I think.
