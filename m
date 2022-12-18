@@ -1,48 +1,60 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add devShell attribute to darwin too
-Date: Sun, 18 Dec 2022 17:44:30 +0000
-Message-ID: <206728.patch.0999d997a1e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Flatten the devShell derivation
+Date: Sun, 18 Dec 2022 17:44:31 +0000
+Message-ID: <206728.patch.628563aa5763@nixpkgs.nixlore.dev>
 In-Reply-To: <206728@nixpkgs.nixlore.dev>
 References: <206728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206728/commits/0999d997a1e3bc0bdd9530f8bd6efb92c43d1dee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206728/commits/628563aa57633027542c13cd4f3c1a8a2c064fe7
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/darwin/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/stdenv/devShell.nix | 33 ++++++++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 9a7cd9aa9dee..a9f2c420d1b7 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -34,6 +34,7 @@
-       cpio = fetch { file = "cpio"; sha256 = "sha256-SWkwvLaFyV44kLKL2nx720SvcL4ej/p2V/bX3uqAGO0="; };
-       tarball = fetch { file = "bootstrap-tools.cpio.bz2"; sha256 = "sha256-kRC/bhCmlD4L7KAvJQgcukk7AinkMz4IwmG1rqlh5tA="; executable = false; };
-     }
-+, defaultDevShell
- }:
- 
- assert crossSystem == localSystem;
-@@ -149,7 +150,7 @@ rec {
-       thisStdenv = import ../generic {
-         name = "${name}-stdenv-darwin";
- 
--        inherit config shell extraBuildInputs;
-+        inherit config shell extraBuildInputs defaultDevShell;
- 
-         extraNativeBuildInputs = extraNativeBuildInputs ++ lib.optionals doUpdateAutoTools [
-           last.pkgs.updateAutotoolsGnuConfigScriptsHook
-@@ -668,7 +669,7 @@ rec {
-     import ../generic rec {
-       name = "stdenv-darwin";
- 
--      inherit config;
-+      inherit config defaultDevShell;
-       inherit (pkgs.stdenv) fetchurlBoot;
- 
-       buildPlatform = localSystem;
+diff --git a/pkgs/stdenv/devShell.nix b/pkgs/stdenv/devShell.nix
+index 8b233c8546a9..4cbaf1751253 100644
+--- a/pkgs/stdenv/devShell.nix
++++ b/pkgs/stdenv/devShell.nix
+@@ -7,17 +7,24 @@ assert drv?drvPath && drv.type or null == "derivation";
+ # TODO: fork and improve nix-shell logic
+ (pkgs.buildPackages.writeScriptBin "devShell" ''
+   #!${pkgs.buildPackages.runtimeShell}
+-  ${pkgs.buildPackages.nix}/bin/nix-shell ${builtins.unsafeDiscardOutputDependency drv.drvPath}
+-'').overrideAttrs (finalAttrs: prevAttrs: {
+-  passthru = prevAttrs.passthru or {} // {
+-    shellData = pkgs.runCommandLocal "devShell-data" {
+-      # inputDerivation can only produce one file without breaking back compat
+-      # hence, we only use its implementation and improve its interface.
+-      # TODO: expose the structured attrs files?
+-      inherit (drv) inputDerivation;
+-    } ''
+-      mkdir $out
+-      cp $inputDerivation $out/environment.sh
+-    '';
+-  };
++
++  # TODO replicate in bash
++  exec ${pkgs.buildPackages.nix}/bin/nix-shell ${builtins.unsafeDiscardOutputDependency drv.drvPath}
++
++'').overrideAttrs (prevAttrs: {
++  buildCommand = ''
++    # Write the bin/devShell command
++    ${prevAttrs.buildCommand}
++    mkdir -p $out
++
++    # environment.sh exposes the environment, but no bash functions
++    cp $inputDerivation $out/environment.sh
++
++    # TODO implement this and use it in the devShell command
++    #      should this have a different name?
++    # setup.sh loads the derivation-like environment variables and stdenv/setup.sh
++    echo '# TODO' >$out/setup.sh
++  '';
++  # TODO not sure if these must be equal; may want to reimplement this, maybe?
++  inherit (drv) inputDerivation;
+ })
