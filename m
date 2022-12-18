@@ -1,24 +1,20 @@
-From: "khaled" <khaled@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: osv-scanner
-Date: Sun, 18 Dec 2022 15:17:49 +0000
-Message-ID: <206715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] kubernetes-helm: 3.10.2 -> 3.10.3
+Date: Sun, 18 Dec 2022 15:18:49 +0000
+Message-ID: <206716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206715
-X-GitHub-Login: khaled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206716
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Vulnerability scanner written in Go which uses the data provided by https://osv.dev/
+Bot-based backport to `release-22.11`, triggered by a label in #206116.
 
-**Metadata**
-
-* homepage URL: https://github.com/google/osv-scanner
-* source URL: https://github.com/google/osv-scanner
-* license: asl20
-* platforms: linux, darwin
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/206715
+GitHub: https://github.com/NixOS/nixpkgs/pull/206716
+base-commit: 3f7aa2fe39778dce61ff918e146b88bbc829c382
