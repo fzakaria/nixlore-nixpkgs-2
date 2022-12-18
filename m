@@ -1,41 +1,83 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinegrow: add version 7, keep version 6
-Date: Sun, 18 Dec 2022 15:22:24 +0000
-Message-ID: <206717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinegrow: add version 7, keep version 6
+Date: Sun, 18 Dec 2022 15:22:25 +0000
+Message-ID: <206717.patch.65d2d4d6de72@nixpkgs.nixlore.dev>
+In-Reply-To: <206717@nixpkgs.nixlore.dev>
+References: <206717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206717/commits/65d2d4d6de724be96bcd8af7db99c757cbb970c5
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+version 7 requires a new license, so we keep version 6 around
+for folks who don't want to buy a new license (yet).
 
-version 7 requires a new license, so we keep version 6 around for folks who don't want to buy a new license (yet).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206717
-base-commit: c2d23d1de3b0984a4f0528717e4136ecc91fb79e
+ .../applications/editors/pinegrow/default.nix | 28 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/pinegrow/default.nix b/pkgs/applications/editors/pinegrow/default.nix
+index e94fb02fcd99..7117e8f193c5 100644
+--- a/pkgs/applications/editors/pinegrow/default.nix
++++ b/pkgs/applications/editors/pinegrow/default.nix
+@@ -10,18 +10,36 @@
+ , gtk3
+ , wrapGAppsHook
+ , makeWrapper
++, pinegrowVersion ? "7"
+ }:
+ 
++let
++  # major version upgrade requires a new license. So keep version 6 around.
++  versions = {
++    "6" = {
++      version = "6.8";
++      src = fetchurl {
++        url = "https://download.pinegrow.com/PinegrowLinux64.${versions."6".version}.zip";
++        sha256 = "sha256-gqRmu0VR8Aj57UwYYLKICd4FnYZMhM6pTTSGIY5MLMk=";
++      };
++    };
++    "7" = {
++      version = "7.03";
++      src = fetchurl {
++        url = "https://download.pinegrow.com/PinegrowLinux64.${versions."7".version}.zip";
++        sha256 = "sha256-MdaJBmOPr1+J235IZPd3EBzbDTiORginyVKsjSkKbpE=";
++      };
++    };
++  };
++in
++
+ stdenv.mkDerivation rec {
+   pname = "pinegrow";
+   # deactivate auto update, because an old 6.21 version is getting mixed up
+   # see e.g. https://github.com/NixOS/nixpkgs/pull/184460
+-  version = "6.8"; # nixpkgs-update: no auto update
++  version = versions.${pinegrowVersion}.version; # nixpkgs-update: no auto update
+ 
+-  src = fetchurl {
+-    url = "https://download.pinegrow.com/PinegrowLinux64.${version}.zip";
+-    sha256 = "sha256-gqRmu0VR8Aj57UwYYLKICd4FnYZMhM6pTTSGIY5MLMk=";
+-  };
++  src = versions.${pinegrowVersion}.src;
+ 
+   nativeBuildInputs = [
+     unzip
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5a7f43fbae1f..73e08d8dfb70 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30932,6 +30932,8 @@ with pkgs;
+ 
+   pijuice = with python3Packages; toPythonApplication pijuice;
+ 
++  pinegrow6 = callPackage ../applications/editors/pinegrow { pinegrowVersion = "6"; };
++
+   pinegrow = callPackage ../applications/editors/pinegrow { };
+ 
+   piper = callPackage ../os-specific/linux/piper { };
