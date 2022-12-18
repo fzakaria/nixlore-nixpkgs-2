@@ -1,22 +1,19 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "welteki" <welteki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] treewide: switch to nativeCheckInputs
-Date: Sun, 18 Dec 2022 19:39:51 +0000
-Message-ID: <206742.patch.33afbf39f6f2@nixpkgs.nixlore.dev>
-In-Reply-To: <206742@nixpkgs.nixlore.dev>
-References: <206742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3sup: 0.12.10 -> 0.12.11
+Date: Sun, 18 Dec 2022 19:41:54 +0000
+Message-ID: <206726.c1356861910@nixpkgs.nixlore.dev>
+In-Reply-To: <206726@nixpkgs.nixlore.dev>
+References: <206726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742/commits/33afbf39f6f2a6b37e99f070ba7d17a28c416d02
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206726#issuecomment-1356861910
+X-GitHub-Login: welteki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-checkInputs used to be added to nativeBuildInputs. Now we have
-nativeCheckInputs to do that instead. Doing this treewide change allows
-to keep hashes identical to before the introduction of
-nativeCheckInputs.
----
-[nixlore: this commit changes 4183 files, too many to show as a patch.]
+Result of `nixpkgs-review pr 206726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/33afbf39f6f2a6b37e99f070ba7d17a28c416d02.patch
+  1 package built:
+
+- k3sup
