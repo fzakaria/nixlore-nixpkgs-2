@@ -1,15 +1,17 @@
-From: "simoneruffini" <simoneruffini@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] way-displays: 1.6.0 -> 1.6.1
-Date: Sun, 18 Dec 2022 23:07:23 +0000
-Message-ID: <205674.r1222107280@nixpkgs.nixlore.dev>
-In-Reply-To: <205674@nixpkgs.nixlore.dev>
-References: <205674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jpylyzer: skip `test_testfiles` by default
+Date: Sun, 18 Dec 2022 23:20:30 +0000
+Message-ID: <205846.r1222109481@nixpkgs.nixlore.dev>
+In-Reply-To: <205846@nixpkgs.nixlore.dev>
+References: <205846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205674#pullrequestreview-1222107280
-X-GitHub-Login: simoneruffini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205846#pullrequestreview-1222109481
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK
+Approved.
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
