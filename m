@@ -1,27 +1,17 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib: add apply and callWith
-Date: Sun, 18 Dec 2022 18:09:05 +0000
-Message-ID: <206619.rc1051643674@nixpkgs.nixlore.dev>
-In-Reply-To: <206619.rc1051500873@nixpkgs.nixlore.dev>
-References: <206619@nixpkgs.nixlore.dev> <206619.rc1051500873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve: fix build on aarch64-darwin
+Date: Sun, 18 Dec 2022 18:11:45 +0000
+Message-ID: <206725.r1222070092@nixpkgs.nixlore.dev>
+In-Reply-To: <206725@nixpkgs.nixlore.dev>
+References: <206725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206619#discussion_r1051643674
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206725#pullrequestreview-1222070092
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -296,4 +296,32 @@ rec {
-> [...]
->      in self;
->  
-> +
-> +
-> +  /* Apply a function to an attrset or potential args, automatically filtering
-> +     the set to those the function can accept.
-> +     NOTE: This is strictly meant to be used with functions that accept attrsets
-> +     as their argument, and is best suited for use with `setFunctionArgs'.
+Approved.
 
-I went with `applyArgs`. Let me know if that needs further review.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
