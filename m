@@ -1,52 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] nixos/sane: add openFirewall option
-Date: Sun, 18 Dec 2022 11:07:59 +0000
-Message-ID: <206691.patch.0cf8b1c078e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] Merge pull request #203934 from NixOS/backport-203927-to-release-22.11
+Date: Sun, 18 Dec 2022 11:08:00 +0000
+Message-ID: <206691.patch.7d3c315c3407@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/0cf8b1c078e5564ee3a6abf5b07e656c424f0ea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/7d3c315c3407c299a25e1a9dcc09045dca07778b
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Open ports needed for discovery of scanners on the local network, e.g.
-needed for Canon scanners (BJNP protocol).
-
-Ref. https://github.com/NixOS/nixpkgs/issues/28406.
-
-(cherry picked from commit c3cff074f8dc3aaa4739ae0f60d0b3c907aba164)
----
- nixos/modules/services/hardware/sane.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
-index dd5c65b1f6a6..fe6dd268df60 100644
---- a/nixos/modules/services/hardware/sane.nix
-+++ b/nixos/modules/services/hardware/sane.nix
-@@ -126,6 +126,15 @@ in
-       '';
-     };
- 
-+    hardware.sane.openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = lib.mdDoc ''
-+        Open ports needed for discovery of scanners on the local network, e.g.
-+        needed for Canon scanners (BJNP protocol).
-+      '';
-+    };
-+
-     services.saned.enable = mkOption {
-       type = types.bool;
-       default = false;
-@@ -163,6 +172,7 @@ in
-       services.udev.packages = backends;
- 
-       users.groups.scanner.gid = config.ids.gids.scanner;
-+      networking.firewall.allowedUDPPorts = mkIf config.hardware.sane.openFirewall [ 8612 ];
-     })
- 
-     (mkIf config.services.saned.enable {
+[nixlore: commit 7d3c315c3407c299a25e1a9dcc09045dca07778b is a merge and has no patch of its own.]
