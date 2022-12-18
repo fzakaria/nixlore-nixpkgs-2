@@ -1,54 +1,111 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nativeCheckInputs
-Date: Sun, 18 Dec 2022 19:39:43 +0000
-Message-ID: <206742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] mkDerivation: introduce native checkInputs and nativeCheckInputs
+Date: Sun, 18 Dec 2022 19:39:44 +0000
+Message-ID: <206742.patch.f39abbc35004@nixpkgs.nixlore.dev>
+In-Reply-To: <206742@nixpkgs.nixlore.dev>
+References: <206742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742/commits/f39abbc3500451fc00c80fed71b0f6f7bba8b6a4
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/161570
-
-tl;dr: checkInputs used to be added to nativeBuildInputs, which means they are added to PATH but one cannot link to them when strictDeps is set. As linking to check-only libs is possible (quite common for ocaml for example) we need to distinguish
-* checkInputs, added to buildInputs when doCheck is set. One can link against them.
-* nativeCheckInputs, added to nativeBuildInputs when doCheck is set. They are added to PATH.
-(same for installCheck)
-
-The PR contains manual commits to adapt the builders (mkDerivation, buildPythonPackage notably), a commit to use the new feature in ocamlPackages.batteries, and a treewide search-and-replace from checkInputs to nativeCheckInputs.
-
-**as a result hashes are unchanged** except for the reverse-dependencies of ocamlPackages.batteries (8).
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/185406/files
-
-This PR will inevitably accumulate merge conflicts. When it obtains enough positive reviews, I will regenerate the treewide commit and merge immediately. Maybe this can be done just after staging-next is merged?
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When strictDeps is set, only nativeCheckInputs are added to PATH and
+only checkInputs can be linked against. See https://github.com/NixOS/nixpkgs/issues/161570
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206742
-base-commit: 2272f206cd8063ab87fbb8e47df5d1e2c7788826
+ pkgs/stdenv/generic/make-derivation.nix | 55 ++++++++++++++-----------
+ 1 file changed, 31 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 81fc31d67289..517cfc03aea5 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -85,24 +85,26 @@ let
+ 
+ # TODO(@Ericson2314): Stop using legacy dep attribute names
+ 
+-#                           host offset -> target offset
+-  depsBuildBuild              ? [] # -1 -> -1
+-, depsBuildBuildPropagated    ? [] # -1 -> -1
+-, nativeBuildInputs           ? [] # -1 ->  0  N.B. Legacy name
+-, propagatedNativeBuildInputs ? [] # -1 ->  0  N.B. Legacy name
+-, depsBuildTarget             ? [] # -1 ->  1
+-, depsBuildTargetPropagated   ? [] # -1 ->  1
+-
+-, depsHostHost                ? [] #  0 ->  0
+-, depsHostHostPropagated      ? [] #  0 ->  0
+-, buildInputs                 ? [] #  0 ->  1  N.B. Legacy name
+-, propagatedBuildInputs       ? [] #  0 ->  1  N.B. Legacy name
+-
+-, depsTargetTarget            ? [] #  1 ->  1
+-, depsTargetTargetPropagated  ? [] #  1 ->  1
+-
+-, checkInputs                 ? []
+-, installCheckInputs          ? []
++#                                 host offset -> target offset
++  depsBuildBuild                    ? [] # -1 -> -1
++, depsBuildBuildPropagated          ? [] # -1 -> -1
++, nativeBuildInputs                 ? [] # -1 ->  0  N.B. Legacy name
++, propagatedNativeBuildInputs       ? [] # -1 ->  0  N.B. Legacy name
++, depsBuildTarget                   ? [] # -1 ->  1
++, depsBuildTargetPropagated         ? [] # -1 ->  1
++
++, depsHostHost                      ? [] #  0 ->  0
++, depsHostHostPropagated            ? [] #  0 ->  0
++, buildInputs                       ? [] #  0 ->  1  N.B. Legacy name
++, propagatedBuildInputs             ? [] #  0 ->  1  N.B. Legacy name
++
++, depsTargetTarget                  ? [] #  1 ->  1
++, depsTargetTargetPropagated        ? [] #  1 ->  1
++
++, checkInputs                       ? []
++, installCheckInputs                ? []
++, nativeCheckInputs                 ? []
++, nativeInstallCheckInputs          ? []
+ 
+ # Configure Phase
+ , configureFlags ? []
+@@ -206,6 +208,14 @@ then abort ("mkDerivation was called with unsupported hardening flags: " + lib.g
+ else let
+   doCheck = doCheck';
+   doInstallCheck = doInstallCheck';
++  buildInputs' = buildInputs
++         ++ lib.optionals doCheck checkInputs
++         ++ lib.optionals doInstallCheck installCheckInputs;
++  nativeBuildInputs' = nativeBuildInputs
++         ++ lib.optional separateDebugInfo' ../../build-support/setup-hooks/separate-debug-info.sh
++         ++ lib.optional stdenv.hostPlatform.isWindows ../../build-support/setup-hooks/win-dll-link.sh
++         ++ lib.optionals doCheck nativeCheckInputs
++         ++ lib.optionals doInstallCheck nativeInstallCheckInputs;
+ 
+   outputs = outputs';
+ 
+@@ -215,16 +225,12 @@ else let
+   dependencies = map (map lib.chooseDevOutputs) [
+     [
+       (map (drv: drv.__spliced.buildBuild or drv) (checkDependencyList "depsBuildBuild" depsBuildBuild))
+-      (map (drv: drv.__spliced.buildHost or drv) (checkDependencyList "nativeBuildInputs" nativeBuildInputs
+-         ++ lib.optional separateDebugInfo' ../../build-support/setup-hooks/separate-debug-info.sh
+-         ++ lib.optional stdenv.hostPlatform.isWindows ../../build-support/setup-hooks/win-dll-link.sh
+-         ++ lib.optionals doCheck checkInputs
+-         ++ lib.optionals doInstallCheck' installCheckInputs))
++      (map (drv: drv.__spliced.buildHost or drv) (checkDependencyList "nativeBuildInputs" nativeBuildInputs'))
+       (map (drv: drv.__spliced.buildTarget or drv) (checkDependencyList "depsBuildTarget" depsBuildTarget))
+     ]
+     [
+       (map (drv: drv.__spliced.hostHost or drv) (checkDependencyList "depsHostHost" depsHostHost))
+-      (map (drv: drv.__spliced.hostTarget or drv) (checkDependencyList "buildInputs" buildInputs))
++      (map (drv: drv.__spliced.hostTarget or drv) (checkDependencyList "buildInputs" buildInputs'))
+     ]
+     [
+       (map (drv: drv.__spliced.targetTarget or drv) (checkDependencyList "depsTargetTarget" depsTargetTarget))
+@@ -271,6 +277,7 @@ else let
+     (removeAttrs attrs
+       (["meta" "passthru" "pos"
+        "checkInputs" "installCheckInputs"
++       "nativeCheckInputs" "nativeInstallCheckInputs"
+        "__darwinAllowLocalNetworking"
+        "__impureHostDeps" "__propagatedImpureHostDeps"
+        "sandboxProfile" "propagatedSandboxProfile"]
