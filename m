@@ -1,105 +1,155 @@
-From: "M. A" <mak@nyantec.com>
+From: "=" <jslight90@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Revert "nixos/gitlab: Use Git 2.35.x to work around git bug"
-Date: Sun, 18 Dec 2022 11:08:06 +0000
-Message-ID: <206691.patch.6ca9e5a066a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] gitlab: 15.6.0 -> 15.6.1
+Date: Sun, 18 Dec 2022 11:08:07 +0000
+Message-ID: <206691.patch.844c646f6add@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/6ca9e5a066a200d530d2a9b54c7997b4b0fd5e5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/844c646f6add4c6e6c3021f6330eba5301089398
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f94d14899d70150abcf2823e243524397b0c1806.
-
-git 2.35.x became unsupported by gitaly and makes the gitaly systemd
-service fail.
-
-(cherry picked from commit 6b3629a3a29773f28f4069d24fc7cbc872c783dc)
+(cherry picked from commit bbe555774f187a32aabbb96e3071e5c4f08b5744)
 ---
- nixos/modules/services/misc/gitlab.nix | 28 ++++++--------------------
- 1 file changed, 6 insertions(+), 22 deletions(-)
+ pkgs/applications/version-management/gitlab/data.json  | 10 +++++-----
+ .../version-management/gitlab/gitaly/default.nix       |  4 ++--
+ .../gitlab/gitlab-workhorse/default.nix                |  2 +-
+ .../version-management/gitlab/rubyEnv/Gemfile          |  2 +-
+ .../version-management/gitlab/rubyEnv/Gemfile.lock     |  4 ++--
+ .../version-management/gitlab/rubyEnv/gemset.nix       |  9 ++++++---
+ 6 files changed, 17 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 13453d9cc785..e206d5bb7c6d 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -16,22 +16,6 @@ let
-                       else
-                         pkgs.postgresql_12;
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index dafea4640cb6..fe0bed84b505 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,15 +1,15 @@
+ {
+-  "version": "15.6.0",
+-  "repo_hash": "sha256-7Pjksu1l2QfhpYieEGB9coypSt/0iMfptCa69Iaoe3s=",
++  "version": "15.6.1",
++  "repo_hash": "sha256-cdwfljmJvApU2q0pmWSmcMnHkQH4hfN7+cld5oP880g=",
+   "yarn_hash": "0lgl8rs9mlrwpzq75rywdbjbiib17wxvzlv1jibnx66iw1ym2rvh",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v15.6.0-ee",
++  "rev": "v15.6.1-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "15.6.0",
++    "GITALY_SERVER_VERSION": "15.6.1",
+     "GITLAB_PAGES_VERSION": "1.63.0",
+     "GITLAB_SHELL_VERSION": "14.13.0",
+-    "GITLAB_WORKHORSE_VERSION": "15.6.0"
++    "GITLAB_WORKHORSE_VERSION": "15.6.1"
+   },
+   "vendored_gems": [
+     "bundler-checksum",
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index fcd505482216..14e9344b1854 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -11,7 +11,7 @@ let
+     gemdir = ./.;
+   };
  
--  # Git 2.36.1 seemingly contains a commit-graph related bug which is
--  # easily triggered through GitLab, so we downgrade it to 2.35.x
--  # until this issue is solved. See
--  # https://gitlab.com/gitlab-org/gitlab/-/issues/360783#note_992870101.
--  gitPackage =
--    let
--      version = "2.35.4";
--    in
--      pkgs.git.overrideAttrs (oldAttrs: rec {
--        inherit version;
--        src = pkgs.fetchurl {
--          url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--          sha256 = "sha256-mv13OdNkXggeKQkJ+47QcJ6lYmcw6Qjri1ZJ2ETCTOk=";
--        };
--      });
--
-   gitlabSocket = "${cfg.statePath}/tmp/sockets/gitlab.socket";
-   gitalySocket = "${cfg.statePath}/tmp/sockets/gitaly.socket";
-   pathUrlQuote = url: replaceStrings ["/"] ["%2F"] url;
-@@ -60,7 +44,7 @@ let
-     prometheus_listen_addr = "localhost:9236"
+-  version = "15.6.0";
++  version = "15.6.1";
+   package_version = "v${lib.versions.major version}";
+   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
  
-     [git]
--    bin_path = "${gitPackage}/bin/git"
-+    bin_path = "${pkgs.git}/bin/git"
+@@ -22,7 +22,7 @@ let
+       owner = "gitlab-org";
+       repo = "gitaly";
+       rev = "v${version}";
+-      sha256 = "sha256-MQFvDSQhmlCz+ox9TFFEd+q2beDUXYVhIyEWWnxn7r0=";
++      sha256 = "sha256-mzX+6kMXqdrxqMaUwN2tG5kJgKSRv0/tNN8ibHqBbzU=";
+     };
  
-     [gitaly-ruby]
-     dir = "${cfg.packages.gitaly.ruby}"
-@@ -157,7 +141,7 @@ let
-       };
-       workhorse.secret_file = "${cfg.statePath}/.gitlab_workhorse_secret";
-       gitlab_kas.secret_file = "${cfg.statePath}/.gitlab_kas_secret";
--      git.bin_path = "${gitPackage}/bin/git";
-+      git.bin_path = "git";
-       monitoring = {
-         ip_whitelist = [ "127.0.0.0/8" "::1/128" ];
-         sidekiq_exporter = {
-@@ -1325,7 +1309,7 @@ in {
-       });
-       path = with pkgs; [
-         postgresqlPackage
--        gitPackage
-+        git
-         ruby
-         openssh
-         nodejs
-@@ -1356,7 +1340,7 @@ in {
-       path = with pkgs; [
-         openssh
-         procps  # See https://gitlab.com/gitlab-org/gitaly/issues/1562
--        gitPackage
-+        git
-         cfg.packages.gitaly.rubyEnv
-         cfg.packages.gitaly.rubyEnv.wrappedRuby
-         gzip
-@@ -1402,7 +1386,7 @@ in {
-       path = with pkgs; [
-         remarshal
-         exiftool
--        gitPackage
-+        git
-         gnutar
-         gzip
-         openssh
-@@ -1475,7 +1459,7 @@ in {
-       environment = gitlabEnv;
-       path = with pkgs; [
-         postgresqlPackage
--        gitPackage
-+        git
-         openssh
-         nodejs
-         procps
+     vendorSha256 = "sha256-SEPfso27PHHpvnQwdeMQYECw/CZIa/NdpMBSTRJEwIo=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+index 1dedab8cb071..be226c94f43b 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+@@ -5,7 +5,7 @@ in
+ buildGoModule rec {
+   pname = "gitlab-workhorse";
+ 
+-  version = "15.6.0";
++  version = "15.6.1";
+ 
+   src = fetchFromGitLab {
+     owner = data.owner;
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
+index 57d7e83750fe..cf08454a6496 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
++++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
+@@ -500,7 +500,7 @@ gem 'ssh_data', '~> 1.3'
+ gem 'spamcheck', '~> 1.0.0'
+ 
+ # Gitaly GRPC protocol definitions
+-gem 'gitaly', '~> 15.5.0'
++gem 'gitaly', '~> 15.5.2'
+ 
+ # KAS GRPC protocol definitions
+ gem 'kas-grpc', '~> 0.0.2'
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
+index d75df6327bbd..2174cec05f8a 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
++++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
+@@ -554,7 +554,7 @@ GEM
+       rails (>= 3.2.0)
+     git (1.11.0)
+       rchardet (~> 1.8)
+-    gitaly (15.5.0)
++    gitaly (15.5.2)
+       grpc (~> 1.0)
+     gitlab (4.16.1)
+       httparty (~> 0.14, >= 0.14.0)
+@@ -1663,7 +1663,7 @@ DEPENDENCIES
+   gettext (~> 3.3)
+   gettext_i18n_rails (~> 1.8.0)
+   gettext_i18n_rails_js (~> 1.3)
+-  gitaly (~> 15.5.0)
++  gitaly (~> 15.5.2)
+   gitlab-chronic (~> 0.10.5)
+   gitlab-dangerfiles (~> 3.6.2)
+   gitlab-experiment (~> 0.7.1)
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
+index edeb6eeb4d1d..7512104eef8c 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
++++ b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
+@@ -290,6 +290,9 @@
+     };
+     version = "0.2.0";
+   };
++  attr_encrypted = {
++    dependencies = ["encryptor"];
++  };
+   attr_required = {
+     groups = ["default"];
+     platforms = [];
+@@ -1093,7 +1096,7 @@
+     version = "4.8.1";
+   };
+   devise-two-factor = {
+-    dependencies = ["activesupport" "devise" "railties" "rotp"];
++    dependencies = ["activesupport" "attr_encrypted" "devise" "railties" "rotp"];
+     groups = ["default"];
+     platforms = [];
+     source = {
+@@ -2018,10 +2021,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0hpgljz05rhik15z081ghxw9pw83vz78p12wjdgxj3qz1a4x8pfq";
++      sha256 = "10bq1l9445b9ff921kyayrn5w1b0f7qm1sjia3wmnl54jq2vxfk2";
+       type = "gem";
+     };
+-    version = "15.5.0";
++    version = "15.5.2";
+   };
+   gitlab = {
+     dependencies = ["httparty" "terminal-table"];
