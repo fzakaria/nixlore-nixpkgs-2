@@ -1,64 +1,52 @@
-From: "06kellyjac" <dev@j-k.io>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] deno: 1.28.2 -> 1.28.3
-Date: Sun, 18 Dec 2022 11:07:58 +0000
-Message-ID: <206691.patch.f295f20ca679@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] nixos/sane: add openFirewall option
+Date: Sun, 18 Dec 2022 11:07:59 +0000
+Message-ID: <206691.patch.0cf8b1c078e5@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/f295f20ca6795009f06cbd20bfd01f92dfafecb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/0cf8b1c078e5564ee3a6abf5b07e656c424f0ea1
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 554648019bf3bf69b1027c33f56d8df3aac7c63e)
----
- pkgs/development/web/deno/default.nix     |  6 +++---
- pkgs/development/web/deno/librusty_v8.nix | 10 +++++-----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+Open ports needed for discovery of scanners on the local network, e.g.
+needed for Canon scanners (BJNP protocol).
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index c27b3b645e3f..ef7f7a6dc69c 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -17,15 +17,15 @@
+Ref. https://github.com/NixOS/nixpkgs/issues/28406.
+
+(cherry picked from commit c3cff074f8dc3aaa4739ae0f60d0b3c907aba164)
+---
+ nixos/modules/services/hardware/sane.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
+index dd5c65b1f6a6..fe6dd268df60 100644
+--- a/nixos/modules/services/hardware/sane.nix
++++ b/nixos/modules/services/hardware/sane.nix
+@@ -126,6 +126,15 @@ in
+       '';
+     };
  
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.28.2";
-+  version = "1.28.3";
++    hardware.sane.openFirewall = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Open ports needed for discovery of scanners on the local network, e.g.
++        needed for Canon scanners (BJNP protocol).
++      '';
++    };
++
+     services.saned.enable = mkOption {
+       type = types.bool;
+       default = false;
+@@ -163,6 +172,7 @@ in
+       services.udev.packages = backends;
  
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-gmDR8KNpx+M66Rv8fooTQOY42ekYl+KwIQ/5jDvYQho=";
-+    sha256 = "sha256-Rkzr5Y50Z2A+TeWCrrC6GUvu8/x6IgDxvd8D6mKbIGE=";
-   };
--  cargoSha256 = "sha256-emf6Q3WQM8W0yPvuNXPeuRC7FOt8QJ/+b5kMzyd3ZCU=";
-+  cargoSha256 = "sha256-n2K0CghobLri69oMrs8nCNSwq/5eH3YlzLtC9JRriQ8=";
+       users.groups.scanner.gid = config.ids.gids.scanner;
++      networking.firewall.allowedUDPPorts = mkIf config.hardware.sane.openFirewall [ 8612 ];
+     })
  
-   postPatch = ''
-     # upstream uses lld on aarch64-darwin for faster builds
-diff --git a/pkgs/development/web/deno/librusty_v8.nix b/pkgs/development/web/deno/librusty_v8.nix
-index 32e2edccce1a..1de5bc0b541d 100644
---- a/pkgs/development/web/deno/librusty_v8.nix
-+++ b/pkgs/development/web/deno/librusty_v8.nix
-@@ -11,11 +11,11 @@ let
-   };
- in
- fetch_librusty_v8 {
--  version = "0.55.0";
-+  version = "0.58.0";
-   shas = {
--    x86_64-linux = "sha256-HztOb1r/9tWh0w4zQveBLOh3d6OfnSwQZkIx6drXJ7M=";
--    aarch64-linux = "sha256-rP0K875V4f4yHe7unUCpMCQbi7Fips6474gFZph73Ys=";
--    x86_64-darwin = "sha256-iiYttjs9h84YqZG8prxudTTi588BuoqA3zc2LkEks5E=";
--    aarch64-darwin = "sha256-RBA3fl3YdCqxb00xgl6KTYdbvl75U5Kgrux5N+dZg/g=";
-+    x86_64-linux = "sha256-x4KLjexiLobbrLBvrE99XsVIw2LcUuu2Huk7nRBLRM4=";
-+    aarch64-linux = "sha256-HSRLRF86nriU5ZkuZhQcqLFFMO4bstP8bR2tgF2XvbU=";
-+    x86_64-darwin = "sha256-dHrotM/my1DQYGvHHQm726JgaLbC64IvwJGKgw9kZMM=";
-+    aarch64-darwin = "sha256-QDBF/ssxXMIWEZHSv7e/E75XZVPx/MvGvGI/C45q2bE=";
-   };
- }
+     (mkIf config.services.saned.enable {
