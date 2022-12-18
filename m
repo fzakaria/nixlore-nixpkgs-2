@@ -1,217 +1,146 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] doc: fix typos
-Date: Sun, 18 Dec 2022 00:48:34 +0000
-Message-ID: <206646.patch.403e25e3e313@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lib: fix typos
+Date: Sun, 18 Dec 2022 00:48:35 +0000
+Message-ID: <206646.patch.695d4bc76b9a@nixpkgs.nixlore.dev>
 In-Reply-To: <206646@nixpkgs.nixlore.dev>
 References: <206646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206646/commits/403e25e3e31319146c3e6ab478485a9c33efa07f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206646/commits/695d4bc76b9abdc3208a9475d71fdf0f41e925c8
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/contributing/reviewing-contributions.chapter.md | 2 +-
- doc/doc-support/lib-function-docs.nix               | 2 +-
- doc/languages-frameworks/beam.section.md            | 2 +-
- doc/languages-frameworks/coq.section.md             | 2 +-
- doc/languages-frameworks/cuda.section.md            | 2 +-
- doc/languages-frameworks/cuelang.section.md         | 4 ++--
- doc/languages-frameworks/hy.section.md              | 4 ++--
- doc/languages-frameworks/index.xml                  | 2 +-
- doc/languages-frameworks/python.section.md          | 4 ++--
- doc/languages-frameworks/rust.section.md            | 2 +-
- doc/old/cross.txt                                   | 2 +-
- doc/stdenv/multiple-output.chapter.md               | 2 +-
- doc/stdenv/stdenv.chapter.md                        | 4 ++--
- 13 files changed, 17 insertions(+), 17 deletions(-)
+ lib/attrsets.nix              | 2 +-
+ lib/derivations.nix           | 2 +-
+ lib/modules.nix               | 2 +-
+ lib/strings.nix               | 4 ++--
+ lib/systems/architectures.nix | 2 +-
+ lib/systems/default.nix       | 4 ++--
+ lib/systems/flake-systems.nix | 2 +-
+ lib/tests/modules.sh          | 2 +-
+ 8 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/doc/contributing/reviewing-contributions.chapter.md b/doc/contributing/reviewing-contributions.chapter.md
-index 0e6a0dd5b530..6685c5b60a2c 100644
---- a/doc/contributing/reviewing-contributions.chapter.md
-+++ b/doc/contributing/reviewing-contributions.chapter.md
-@@ -185,7 +185,7 @@ Sample template for a new module review is provided below.
- ##### Comments
- ```
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 511d619a1dc2..4b663db2ce4a 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -757,7 +757,7 @@ rec {
+        matchAttrs :: AttrSet -> AttrSet -> Bool
+   */
+   matchAttrs =
+-    # Attribute set strucutre to match
++    # Attribute set structure to match
+     pattern:
+     # Attribute set to find patterns in
+     attrs:
+diff --git a/lib/derivations.nix b/lib/derivations.nix
+index 9a88087f2e34..dce98b46ddb9 100644
+--- a/lib/derivations.nix
++++ b/lib/derivations.nix
+@@ -17,7 +17,7 @@ in
+     situations below.
  
--## Individual maintainer list {#reviewing-contributions-indvidual-maintainer-list}
-+## Individual maintainer list {#reviewing-contributions-individual-maintainer-list}
+     For illustration and/or testing, we define derivation such that its
+-    evaluation is very noticable.
++    evaluation is very noticeable.
  
- When adding users to `maintainers/maintainer-list.nix`, the following
- checks should be performed:
-diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
-index 64f5ed56843c..4e67609e23fb 100644
---- a/doc/doc-support/lib-function-docs.nix
-+++ b/doc/doc-support/lib-function-docs.nix
-@@ -1,4 +1,4 @@
--# Generates the documentation for library functons via nixdoc. To add
-+# Generates the documentation for library functions via nixdoc. To add
- # another library function file to this list, the include list in the
- # file `doc/functions/library.xml` must also be updated.
+         let derivation = throw "This won't be evaluated.";
  
-diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
-index 65204757b4a2..63f49adccb2c 100644
---- a/doc/languages-frameworks/beam.section.md
-+++ b/doc/languages-frameworks/beam.section.md
-@@ -93,7 +93,7 @@ Practical steps:
- - run `mix2nix > mix_deps.nix` in the upstream repo.
- - pass `mixNixDeps = with pkgs; import ./mix_deps.nix { inherit lib beamPackages; };` as an argument to mixRelease.
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 8cc8d67d600b..caabfee5710e 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -479,7 +479,7 @@ rec {
+       ) (lib.functionArgs f);
  
--If there are git depencencies.
-+If there are git dependencies.
+       # Note: we append in the opposite order such that we can add an error
+-      # context on the explicited arguments of "args" too. This update
++      # context on the explicit arguments of "args" too. This update
+       # operator is used to make the "args@{ ... }: with args.lib;" notation
+       # works.
+     in f (args // extraArgs)
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 64bf5bbafd3d..8a19bc56ed5c 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -185,7 +185,7 @@ rec {
+   */
+   makeBinPath = makeSearchPathOutput "bin" "bin";
  
- - You'll need to fix the version artificially in mix.exs and regenerate the mix.lock with fixed version (on upstream). This will enable you to run `mix2nix > mix_deps.nix`.
- - From the mix_deps.nix file, remove the dependencies that had git versions and pass them as an override to the import function.
-diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
-index a939a67f09fd..e359acb3a809 100644
---- a/doc/languages-frameworks/coq.section.md
-+++ b/doc/languages-frameworks/coq.section.md
-@@ -8,7 +8,7 @@ The Coq derivation is overridable through the `coq.override overrides`, where ov
- * `customOCamlPackages` (optional, defaults to `null`, which lets Coq choose a version automatically), which can be set to any of the ocaml packages attribute of `ocaml-ng` (such as `ocaml-ng.ocamlPackages_4_10` which is the default for Coq 8.11 for example).
- * `coq-version` (optional, defaults to the short version e.g. "8.10"), is a version number of the form "x.y" that indicates which Coq's version build behavior to mimic when using a source which is not a release. E.g. `coq.override { version = "d370a9d1328a4e1cdb9d02ee032f605a9d94ec7a"; coq-version = "8.10"; }`.
+-  /* Normalize path, removing extranous /s
++  /* Normalize path, removing extraneous /s
  
--The associated package set can be optained using `mkCoqPackages coq`, where `coq` is the derivation to use.
-+The associated package set can be obtained using `mkCoqPackages coq`, where `coq` is the derivation to use.
+      Type: normalizePath :: string -> string
  
- ## Coq packages attribute sets: `coqPackages` {#coq-packages-attribute-sets-coqpackages}
+@@ -330,7 +330,7 @@ rec {
+   */
+   escape = list: replaceStrings list (map (c: "\\${c}") list);
  
-diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
-index 27bae33bc71c..6300904c61c8 100644
---- a/doc/languages-frameworks/cuda.section.md
-+++ b/doc/languages-frameworks/cuda.section.md
-@@ -38,7 +38,7 @@ want to target for in terms of SASS (real hardware) or PTX (JIT kernels).
+-  /* Escape occurence of the element of `list` in `string` by
++  /* Escape occurrence of the element of `list` in `string` by
+      converting to its ASCII value and prefixing it with \\x.
+      Only works for printable ascii characters.
  
- Nixpkgs tries to target support real architecture defaults based on the
- CUDA toolkit version with PTX support for future hardware.  Experienced
--users may optmize this configuration for a variety of reasons such as
-+users may optimize this configuration for a variety of reasons such as
- reducing binary size and compile time, supporting legacy hardware, or
- optimizing for specific hardware.
- 
-diff --git a/doc/languages-frameworks/cuelang.section.md b/doc/languages-frameworks/cuelang.section.md
-index 93c94027ae29..ef408c7bb19b 100644
---- a/doc/languages-frameworks/cuelang.section.md
-+++ b/doc/languages-frameworks/cuelang.section.md
-@@ -37,9 +37,9 @@ pkgs.writeCueValidator
- ```
- 
- - The first parameter is the Cue schema file.
--- The second paramter is an options parameter, currently, only: `document` can be passed.
-+- The second parameter is an options parameter, currently, only: `document` can be passed.
- 
--`document` : match your input data against this fragment of structure or definition, e.g. you may use the same schema file but differents documents based on the data you are validating.
-+`document` : match your input data against this fragment of structure or definition, e.g. you may use the same schema file but different documents based on the data you are validating.
- 
- Another example, given the following `validator.nix` :
- ```
-diff --git a/doc/languages-frameworks/hy.section.md b/doc/languages-frameworks/hy.section.md
-index a851ff24dfc2..49309e4819f5 100644
---- a/doc/languages-frameworks/hy.section.md
-+++ b/doc/languages-frameworks/hy.section.md
-@@ -4,10 +4,10 @@
- 
- ### Installation without packages {#installation-without-packages}
- 
--You can install `hy` via nix-env or by adding it to `configuration.nix` by reffering to it as a `hy` attribute. This kind of installation adds `hy` to your environment and it succesfully works with `python3`.
-+You can install `hy` via nix-env or by adding it to `configuration.nix` by referring to it as a `hy` attribute. This kind of installation adds `hy` to your environment and it successfully works with `python3`.
- 
- ::: {.caution}
--Packages that are installed with your python derivation, are not accesible by `hy` this way.
-+Packages that are installed with your python derivation, are not accessible by `hy` this way.
- :::
- 
- ### Installation with packages {#installation-with-packages}
-diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
-index 7df241436ff5..7d404643d369 100644
---- a/doc/languages-frameworks/index.xml
-+++ b/doc/languages-frameworks/index.xml
-@@ -3,7 +3,7 @@
-          xml:id="chap-language-support">
-  <title>Languages and frameworks</title>
-  <para>
--  The <link linkend="chap-stdenv">standard build environment</link> makes it easy to build typical Autotools-based packages with very little code. Any other kind of package can be accomodated by overriding the appropriate phases of <literal>stdenv</literal>. However, there are specialised functions in Nixpkgs to easily build packages for other programming languages, such as Perl or Haskell. These are described in this chapter.
-+  The <link linkend="chap-stdenv">standard build environment</link> makes it easy to build typical Autotools-based packages with very little code. Any other kind of package can be accommodated by overriding the appropriate phases of <literal>stdenv</literal>. However, there are specialised functions in Nixpkgs to easily build packages for other programming languages, such as Perl or Haskell. These are described in this chapter.
-  </para>
-  <xi:include href="agda.section.xml" />
-  <xi:include href="android.section.xml" />
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index c8aec2e1e9cd..ab5ba4289585 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -605,7 +605,7 @@ been removed, in this case, it's recommended to use `pytestCheckHook`.
- `test` command for a `checkPhase` which runs `pytest`. This is also beneficial
- when a package may need many items disabled to run the test suite.
- 
--Using the example above, the analagous `pytestCheckHook` usage would be:
-+Using the example above, the analogous `pytestCheckHook` usage would be:
- 
- ```
-   checkInputs = [ pytestCheckHook ];
-@@ -624,7 +624,7 @@ Using the example above, the analagous `pytestCheckHook` usage would be:
-   ];
- ```
- 
--This is expecially useful when tests need to be conditionally disabled,
-+This is especially useful when tests need to be conditionally disabled,
- for example:
- 
- ```
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index 3ede908fe089..a9d8e54cafd8 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -319,7 +319,7 @@ The above are just guidelines, and exceptions may be granted on a case-by-case b
- However, please check if it's possible to disable a problematic subset of the
- test suite and leave a comment explaining your reasoning.
- 
--This can be achived with `--skip` in `checkFlags`:
-+This can be achieved with `--skip` in `checkFlags`:
- 
- ```nix
- rustPlatform.buildRustPackage {
-diff --git a/doc/old/cross.txt b/doc/old/cross.txt
-index 11292edccaf2..0f958e772b78 100644
---- a/doc/old/cross.txt
-+++ b/doc/old/cross.txt
-@@ -303,7 +303,7 @@ One of the compiler flags that GCC uses for this compiler is called X_CFLAGS.
- This is used by the Nix build process to set the dynamic linker, glibc
- in the case of i686-linux using the default Nix packages collection.
- 
--Obiously, since we need to compile libstc++ for arm-linux with uClibc linking
-+Obviously, since we need to compile libstc++ for arm-linux with uClibc linking
- will not be done correctly: you can't link object files built for arm-linux
- with a glibc built for i686-linux.
- 
-diff --git a/doc/stdenv/multiple-output.chapter.md b/doc/stdenv/multiple-output.chapter.md
-index 65156816b991..c19d497ab61e 100644
---- a/doc/stdenv/multiple-output.chapter.md
-+++ b/doc/stdenv/multiple-output.chapter.md
-@@ -29,7 +29,7 @@ NixOS provides two ways to select the outputs to install for packages listed in
- `nix-env` lacks an easy way to select the outputs to install. When installing a package, `nix-env` always installs the outputs listed in `meta.outputsToInstall`, even when the user explicitly selects an output.
- 
- ::: {.warning}
--`nix-env` silenty disregards the outputs selected by the user, and instead installs the outputs from `meta.outputsToInstall`. For example,
-+`nix-env` silently disregards the outputs selected by the user, and instead installs the outputs from `meta.outputsToInstall`. For example,
- 
- ```ShellSession
- $ nix-env -iA nixpkgs.coreutils.info
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index e3d874ef507e..c28bb26baa4a 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -719,11 +719,11 @@ If set, libraries and executables are not stripped. By default, they are.
- 
- ##### `dontStripHost` {#var-stdenv-dontStripHost}
- 
--Like `dontStrip`, but only affects the `strip` command targetting the package’s host platform. Useful when supporting cross compilation, but otherwise feel free to ignore.
-+Like `dontStrip`, but only affects the `strip` command targeting the package’s host platform. Useful when supporting cross compilation, but otherwise feel free to ignore.
- 
- ##### `dontStripTarget` {#var-stdenv-dontStripTarget}
- 
--Like `dontStrip`, but only affects the `strip` command targetting the packages’ target platform. Useful when supporting cross compilation, but otherwise feel free to ignore.
-+Like `dontStrip`, but only affects the `strip` command targeting the packages’ target platform. Useful when supporting cross compilation, but otherwise feel free to ignore.
- 
- ##### `dontMoveSbin` {#var-stdenv-dontMoveSbin}
- 
+diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+index ddc320d24e0a..94127fa90b35 100644
+--- a/lib/systems/architectures.nix
++++ b/lib/systems/architectures.nix
+@@ -67,7 +67,7 @@ rec {
+     #
+     # Note:
+     #
+-    # - The succesors of `skylake` (`cannonlake`, `icelake`, etc) use `avx512`
++    # - The successors of `skylake` (`cannonlake`, `icelake`, etc) use `avx512`
+     #   which no current AMD Zen michroarch support.
+     # - `znver1` uses `ABM`, `CLZERO`, `CX16`, `MWAITX`, and `SSE4A` which no
+     #   current Intel microarch support.
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index ca5186ca4768..4c1e9d9f2536 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -20,7 +20,7 @@ rec {
+   # necessary.
+   #
+   # `parsed` is inferred from args, both because there are two options with one
+-  # clearly prefered, and to prevent cycles. A simpler fixed point where the RHS
++  # clearly preferred, and to prevent cycles. A simpler fixed point where the RHS
+   # always just used `final.*` would fail on both counts.
+   elaborate = args': let
+     args = if lib.isString args' then { system = args'; }
+@@ -62,7 +62,7 @@ rec {
+       linker =
+         /**/ if final.useLLVM or false      then "lld"
+         else if final.isDarwin              then "cctools"
+-        # "bfd" and "gold" both come from GNU binutils. The existance of Gold
++        # "bfd" and "gold" both come from GNU binutils. The existence of Gold
+         # is why we use the more obscure "bfd" and not "binutils" for this
+         # choice.
+         else                                     "bfd";
+diff --git a/lib/systems/flake-systems.nix b/lib/systems/flake-systems.nix
+index 74124c32e836..b1988c6a4fbb 100644
+--- a/lib/systems/flake-systems.nix
++++ b/lib/systems/flake-systems.nix
+@@ -1,6 +1,6 @@
+ # See [RFC 46] for mandated platform support and ../../pkgs/stdenv for
+ # implemented platform support. This list is mainly descriptive, i.e. all
+-# system doubles for platforms where nixpkgs can do native compiliation
++# system doubles for platforms where nixpkgs can do native compilation
+ # reasonably well are included.
+ #
+ # [RFC 46]: https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 75b316c97212..cde4da643937 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -246,7 +246,7 @@ checkConfigError 'A definition for option .* is not of type .*' \
+ ## Freeform modules
+ # Assigning without a declared option should work
+ checkConfigOutput '^"24"$' config.value ./freeform-attrsOf.nix ./define-value-string.nix
+-# No freeform assigments shouldn't make it error
++# No freeform assignments shouldn't make it error
+ checkConfigOutput '^{ }$' config ./freeform-attrsOf.nix
+ # but only if the type matches
+ checkConfigError 'A definition for option .* is not of type .*' config.value ./freeform-attrsOf.nix ./define-value-list.nix
