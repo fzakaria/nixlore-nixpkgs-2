@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "justanotherariel" <justanotherariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
-Date: Sun, 18 Dec 2022 12:56:25 +0000
-Message-ID: <205636.rc1051595457@nixpkgs.nixlore.dev>
-In-Reply-To: <205636.rc1051495123@nixpkgs.nixlore.dev>
-References: <205636@nixpkgs.nixlore.dev> <205636.rc1051495123@nixpkgs.nixlore.dev>
+Subject: Re: leftwm: doesn't register HotKeys
+Date: Sun, 18 Dec 2022 13:21:38 +0000
+Message-ID: <205847.c1356797405@nixpkgs.nixlore.dev>
+In-Reply-To: <205847@nixpkgs.nixlore.dev>
+References: <205847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1051595457
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205847#issuecomment-1356797405
+X-GitHub-Login: justanotherariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +        description = mdDoc "This specifies the HTTP status code to be returned upon a successful hook call.";
-> +      };
-> +
-> +      # TODO: add other options from https://github.com/adnanh/webhook/blob/master/docs/Hook-Definition.md
-> +    };
-> +  };
-> +
-> +  imports = [];
-
-Done
+This bug is fixed with PR: #197018
