@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyoverkiz: 1.7.2 -> 1.7.3
-Date: Sun, 18 Dec 2022 12:29:52 +0000
-Message-ID: <206686.merged.1671366592@nixpkgs.nixlore.dev>
-In-Reply-To: <206686@nixpkgs.nixlore.dev>
-References: <206686@nixpkgs.nixlore.dev>
+Subject: Re: RetroArch UI missing icons / looks ugly
+Date: Sun, 18 Dec 2022 12:30:13 +0000
+Message-ID: <206696.c1356788260@nixpkgs.nixlore.dev>
+In-Reply-To: <206696@nixpkgs.nixlore.dev>
+References: <206696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206686
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206696#issuecomment-1356788260
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18350da8e637e2d5194643f7175553cd1fdf1df7.
+This is expected, we don't ship assets at all since RetroArch itself can download the assets. Just run `Online Updater -> Update Assets` and the issue should be fixed.
