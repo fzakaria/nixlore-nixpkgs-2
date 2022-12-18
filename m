@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
-Date: Sun, 18 Dec 2022 16:36:52 +0000
-Message-ID: <203433.rc1051630570@nixpkgs.nixlore.dev>
+Date: Sun, 18 Dec 2022 16:41:58 +0000
+Message-ID: <203433.rc1051631264@nixpkgs.nixlore.dev>
 In-Reply-To: <203433.rc1051574754@nixpkgs.nixlore.dev>
 References: <203433@nixpkgs.nixlore.dev> <203433.rc1051574754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#discussion_r1051630570
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#discussion_r1051631264
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    pushd $out
 > +    patch -p1 < ${./nginx-fix-duplicates.patch}
 
-Can't we write a short program which detects those automatically and filters them out?
+I don't know how to program. It's easier for me to manually check changes and add them to patch.
