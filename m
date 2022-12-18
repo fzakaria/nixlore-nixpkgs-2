@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
-Date: Sat, 17 Dec 2022 23:23:31 +0000
-Message-ID: <205636.rc1051496654@nixpkgs.nixlore.dev>
-In-Reply-To: <205636.rc1051495084@nixpkgs.nixlore.dev>
-References: <205636@nixpkgs.nixlore.dev> <205636.rc1051495084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: 3.22.10 -> 3.22.13
+Date: Sun, 18 Dec 2022 01:06:57 +0000
+Message-ID: <205575.r1221925119@nixpkgs.nixlore.dev>
+In-Reply-To: <205575@nixpkgs.nixlore.dev>
+References: <205575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1051496654
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205575#pullrequestreview-1221925119
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +  # We might merge with "or" (perhaps?), but until then, allow only a single definition.
-> +  typeTriggerRule = types.uniq types.attrs;
-> +
-> +in {
-> +  options = {
-> +    services.webhook = {
-> +      enable = mkEnableOption (mdDoc ''
-> +        [Webhook] is server written in Go, that allows you to create HTTP endpoints (hooks),
+Approved.
 
-Lgtm, but it's good to check. I think there's a formatting improvement to be made a bit further down ;)
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
