@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] openjdk*: disable openjfx by default; openjfx*: add with{Media,Webkit} options
-Date: Sun, 18 Dec 2022 00:27:16 +0000
-Message-ID: <205059.c1356557847@nixpkgs.nixlore.dev>
+Date: Sun, 18 Dec 2022 00:28:06 +0000
+Message-ID: <205059.c1356559463@nixpkgs.nixlore.dev>
 In-Reply-To: <205059@nixpkgs.nixlore.dev>
 References: <205059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205059#issuecomment-1356557847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205059#issuecomment-1356559463
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
