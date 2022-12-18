@@ -1,39 +1,89 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cachix: 1.0.1 -> 1.1
-Date: Sun, 18 Dec 2022 09:38:03 +0000
-Message-ID: <206684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cachix: 1.0.1 -> 1.1
+Date: Sun, 18 Dec 2022 09:38:04 +0000
+Message-ID: <206684.patch.6c3fbca325f6@nixpkgs.nixlore.dev>
+In-Reply-To: <206684@nixpkgs.nixlore.dev>
+References: <206684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206684/commits/6c3fbca325f6d24504c2c1d5511a3e874617c59c
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206684
-base-commit: 95407e7c09787d8905a12f7072666d579877bd94
+ .../haskell-modules/configuration-common.nix  |  3 +--
+ .../haskell-modules/configuration-nix.nix     | 27 ++++++++++++++++++-
+ .../haskell-modules/patches/cachix.patch      | 10 -------
+ 3 files changed, 27 insertions(+), 13 deletions(-)
+ delete mode 100755 pkgs/development/haskell-modules/patches/cachix.patch
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 55bf787c2f41..8267a47ff7e9 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -132,8 +132,7 @@ self: super: {
+     postPatch = "sed -i s/home/tmp/ test/Spec.hs";
+   }) super.shell-conduit;
+ 
+-  # https://github.com/cachix/cachix/pull/451
+-  cachix = appendPatch ./patches/cachix.patch super.cachix;
++  cachix = self.generateOptparseApplicativeCompletions [ "cachix" ] super.cachix;
+ 
+   # https://github.com/froozen/kademlia/issues/2
+   kademlia = dontCheck super.kademlia;
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index d37fd3f7e6a5..3815c91edf2c 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -907,7 +907,32 @@ self: super: builtins.intersectAttrs super {
+     (overrideCabal { doCheck = pkgs.postgresql.doCheck; })
+   ];
+ 
+-  cachix = self.generateOptparseApplicativeCompletions [ "cachix" ] (super.cachix.override { nix = pkgs.nixVersions.nix_2_9; });
++  cachix = overrideCabal (drv: {
++    version = "1.1";
++    src = pkgs.fetchFromGitHub {
++      owner = "cachix";
++      repo = "cachix";
++      rev = "v1.1";
++      sha256 = "sha256-lML+E5RR5Pk2Do85+8Qs7mMVqp7ImlCIqEYjUAS08W4=";
++    };
++    buildDepends = [ self.conduit-zstd ];
++    postUnpack = "sourceRoot=$sourceRoot/cachix";
++    postPatch = ''
++      sed -i 's/1.0.1/1.1/' cachix.cabal
++    '';
++  }) (super.cachix.override { nix = pkgs.nixVersions.nix_2_9; });
++  cachix-api = overrideCabal (drv: {
++    version = "1.1";
++    src = pkgs.fetchFromGitHub {
++      owner = "cachix";
++      repo = "cachix";
++      rev = "v1.1";
++      sha256 = "sha256-lML+E5RR5Pk2Do85+8Qs7mMVqp7ImlCIqEYjUAS08W4=";
++    };
++    buildDepends = [ self.stm-chans ];
++    postUnpack = "sourceRoot=$sourceRoot/cachix-api";
++  }) super.cachix-api;
++
+ 
+   hercules-ci-agent = super.hercules-ci-agent.override { nix = pkgs.nixVersions.nix_2_9; };
+   hercules-ci-cnix-expr =
+diff --git a/pkgs/development/haskell-modules/patches/cachix.patch b/pkgs/development/haskell-modules/patches/cachix.patch
+deleted file mode 100755
+index 21f1496933a7..000000000000
+--- a/pkgs/development/haskell-modules/patches/cachix.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+---- a/src/Cachix/Client/OptionsParser.hs
+-+++ b/src/Cachix/Client/OptionsParser.hs
+-@@ -15,7 +15,7 @@
+- import qualified Cachix.Client.URI as URI
+- import qualified Cachix.Deploy.OptionsParser as DeployOptions
+- import Options.Applicative
+--import Protolude hiding (toS)
+-+import Protolude hiding (option, toS)
+- import Protolude.Conv
+- import qualified URI.ByteString as URI
