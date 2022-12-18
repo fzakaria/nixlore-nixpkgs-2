@@ -1,42 +1,41 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: add missing wayland runtimeDependency
-Date: Sun, 18 Dec 2022 12:25:50 +0000
-Message-ID: <206695.patch.ad83b5e7c336@nixpkgs.nixlore.dev>
-In-Reply-To: <206695@nixpkgs.nixlore.dev>
-References: <206695@nixpkgs.nixlore.dev>
+Subject: RetroArch UI missing icons / looks ugly
+Date: Sun, 18 Dec 2022 12:27:09 +0000
+Message-ID: <206696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206695/commits/ad83b5e7c3366a21d4764a346b705e4f50bf77ed
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206696
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On wayland it tries to dlopen libwayland-cursor.so.1 and fails to start
-if this library is not provided.
----
- pkgs/applications/editors/vscode/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+RetroArch from Nixpkgs lacks icons / assets (see screenshots below) and looks ugly.
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 59910c89428b..a87097547d32 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, makeDesktopItem
- , unzip, libsecret, libXScrnSaver, libxshmfence, wrapGAppsHook, makeWrapper
- , atomEnv, at-spi2-atk, autoPatchelfHook
--, systemd, fontconfig, libdbusmenu, glib, buildFHSUserEnvBubblewrap
-+, systemd, fontconfig, libdbusmenu, glib, buildFHSUserEnvBubblewrap, wayland
- 
- # Populate passthru.tests
- , tests
-@@ -66,7 +66,7 @@ let
-     buildInputs = [ libsecret libXScrnSaver libxshmfence ]
-       ++ lib.optionals (!stdenv.isDarwin) ([ at-spi2-atk ] ++ atomEnv.packages);
- 
--    runtimeDependencies = lib.optionals stdenv.isLinux [ (lib.getLib systemd) fontconfig.lib libdbusmenu ];
-+    runtimeDependencies = lib.optionals stdenv.isLinux [ (lib.getLib systemd) fontconfig.lib libdbusmenu wayland ];
- 
-     nativeBuildInputs = [ unzip ]
-       ++ lib.optionals stdenv.isLinux [
+I believe it's been like this for years, but I thought it'd be good to document. AFAIR, upstream mixes user data and program data in their config (e.g. `~/.config/retroarch/retroarch.cfg`), which could mean that we might need fix some of this upstream. (IMHO, assets is part of the program, not user data.)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-build -A retroarch` (or `nix-build -A retroarchFull`)
+2. `./result/bin/retroarch`
+3. Look at the ugly UI without icons.
+
+### Expected behavior
+I expect the UI to have icons and look OK, like it does with the flatpak package.
+
+### Screenshots
+RetroArch from Nixpkgs (bad):
+![retroarch](https://user-images.githubusercontent.com/133602/208297751-79806030-2be4-41b3-989b-6b0eec8b52c3.png)
+
+RetroArch from flathub (good):
+![retroarch-flatpak](https://user-images.githubusercontent.com/133602/208297830-fa16d8c2-c1c8-4d9b-8ee3-d10bbdbff414.png)
+
+### Notify maintainers
+@thiagokokada @matthewbauer @kolbycrouch @aanderse @edwtjo @MP2E 
+
+### Metadata
+Nixpkgs master and release-22.11. (And probably all the way back to the initial Nix expression.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/206696
