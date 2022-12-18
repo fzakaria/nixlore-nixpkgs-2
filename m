@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] qemu: add patches for CVE-2022-4172 & CVE-2022-4144
-Date: Sun, 18 Dec 2022 01:15:28 +0000
-Message-ID: <206544.c1356611186@nixpkgs.nixlore.dev>
-In-Reply-To: <206544@nixpkgs.nixlore.dev>
-References: <206544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.autofaiss: init at 2.15.3
+Date: Sun, 18 Dec 2022 01:24:50 +0000
+Message-ID: <206352.merged.1671326690@nixpkgs.nixlore.dev>
+In-Reply-To: <206352@nixpkgs.nixlore.dev>
+References: <206352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206544#issuecomment-1356611186
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206352
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/nix/store/bc2r9j263m985zxprha75z03jix823ci-virtualbox-6.1.40.drv` builds successfully for me. I wonder if you may have an impurely-broken openwatcom package.
+Merged into master as af87c010d402e951518e29357896855aaf9e090e.
