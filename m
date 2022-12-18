@@ -1,45 +1,46 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "KFears" <kfearsoff@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] mattermost: 7.4.0 -> 7.5.1
-Date: Sun, 18 Dec 2022 11:07:04 +0000
-Message-ID: <206691.patch.7fd595deb634@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] nixos/openrgb: fix linking in release notes
+Date: Sun, 18 Dec 2022 11:07:05 +0000
+Message-ID: <206691.patch.8b8d92ecec71@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/7fd595deb6348eb9219cf3fa67c4c69f03cb6dc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/8b8d92ecec715dfb5e5a5d7f028a9540a7d30446
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f7e4c1882d0b077fa426f8ef9ed05c7f9ed1b23f)
+(cherry picked from commit bb4cc151b6dfee792e98f53a30895b66cf7b4a48)
 ---
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 2 +-
+ nixos/doc/manual/release-notes/rl-2211.section.md          | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index e71cd6a84bb4..1d5386e89e1a 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -7,18 +7,18 @@
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 4e4b0923db6c..bfc9dd658325 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -355,7 +355,7 @@
+         <para>
+           <link xlink:href="https://gitlab.com/CalcProgrammer1/OpenRGB/-/tree/master">OpenRGB</link>,
+           a FOSS tool for controlling RGB lighting. Available as
+-          <link xlink:href="options.html#opt-services-hardware-openrgb-enable">services.hardware.openrgb.enable</link>.
++          <link xlink:href="options.html#opt-services.hardware.openrgb.enable">services.hardware.openrgb.enable</link>.
+         </para>
+       </listitem>
+       <listitem>
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index fccb00ff0156..f939de1b078c 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -127,7 +127,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - [languagetool](https://languagetool.org/), a multilingual grammar, style, and spell checker.
+   Available as [services.languagetool](options.html#opt-services.languagetool.enable).
  
- buildGoModule rec {
-   pname = "mattermost";
--  version = "7.4.0";
-+  version = "7.5.1";
+-- [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB/-/tree/master), a FOSS tool for controlling RGB lighting. Available as [services.hardware.openrgb.enable](options.html#opt-services-hardware-openrgb-enable).
++- [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB/-/tree/master), a FOSS tool for controlling RGB lighting. Available as [services.hardware.openrgb.enable](options.html#opt-services.hardware.openrgb.enable).
  
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mattermost-server";
-     rev = "v${version}";
--    sha256 = "sha256-GgspsSzfr1DKcSaLO6tDguCTQlK1c9SuTzRZmTvoNG4=";
-+    sha256 = "sha256-uaud5yCJTV3/+5eqHvIurxM1EPtetTWeFTjkPKYmFiA=";
-   };
+ - [Outline](https://www.getoutline.com/), a wiki and knowledge base similar to Notion. Available as [services.outline](#opt-services.outline.enable).
  
-   webapp = fetchurl {
-     url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--    sha256 = "sha256-N4wvgrTmg1J06IPmpLlPHOHNNB+bH2BBQgEsv9GWCN0=";
-+    sha256 = "sha256-DdQjXo3n13qt62iFWhSWuTcEXJiHLGdkWn8ulqvzTI0=";
-   };
- 
-   vendorSha256 = "sha256-qZQXNVbJZDddVE+xk6F8XJCEg5dhhuXz68wcn2Uvmxk=";
