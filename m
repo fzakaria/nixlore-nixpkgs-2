@@ -1,12 +1,12 @@
 From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] catppuccin-gtk: 0.2.7 -> 0.4.1
-Date: Sun, 18 Dec 2022 12:24:14 +0000
-Message-ID: <205364.rc1051590583@nixpkgs.nixlore.dev>
+Date: Sun, 18 Dec 2022 12:24:44 +0000
+Message-ID: <205364.rc1051590650@nixpkgs.nixlore.dev>
 In-Reply-To: <205364.rc1051189958@nixpkgs.nixlore.dev>
 References: <205364@nixpkgs.nixlore.dev> <205364.rc1051189958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205364#discussion_r1051590583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205364#discussion_r1051590650
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-OFJeuwRBjqIGdP1vPX431DtpkPYZPgvUw3KFBrIsWnE=";
 > +    fetchSubmodules = true;
 
-> chmod +x the install script
+> Maybe upstream wants a specific revision of colloid to build the catppuccin gtk theme.
 
-```
-› l /tmp/nix-build-catppuccin-gtk-0.4.0.drv-4/source/colloid/install.sh
-.r-xr-xr-x 19k nixbld1 17 Dec 14:12  /tmp/nix-build-catppuccin-gtk-0.4.0.drv-4/source/colloid/install.sh
-```
-
-It's already executable, so it must be something else.
+I've thought about it as well, maybe @rubyowo knows more.
