@@ -1,37 +1,73 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Prometheus ipsec exporter
-Date: Sun, 18 Dec 2022 11:43:37 +0000
-Message-ID: <206694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus-ipsec-exporter: init at 0.4.0
+Date: Sun, 18 Dec 2022 11:43:38 +0000
+Message-ID: <206694.patch.127caa18f0b5@nixpkgs.nixlore.dev>
+In-Reply-To: <206694@nixpkgs.nixlore.dev>
+References: <206694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206694/commits/127caa18f0b59e691e498d27a43afc3d43ca272b
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206694
-base-commit: a3c953a376e664b156b498012a7253ac5e969fb1
+ .../monitoring/prometheus/ipsec-exporter.nix  | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/ipsec-exporter.nix
+
+diff --git a/pkgs/servers/monitoring/prometheus/ipsec-exporter.nix b/pkgs/servers/monitoring/prometheus/ipsec-exporter.nix
+new file mode 100644
+index 000000000000..82d9956dccad
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/ipsec-exporter.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  makeWrapper,
++  buildGoModule,
++  fetchFromGitHub,
++  libreswan,
++  nixosTests,
++}:
++buildGoModule rec {
++  pname = "ipsec-exporter";
++  version = "0.4.0";
++  rev = "v${version}";
++
++  src = fetchFromGitHub {
++    inherit rev;
++    owner = "dennisstritzke";
++    repo = "ipsec_exporter";
++    sha256 = "sha256-t094iWEVhjxHj55yVDafsz/C8kYgLrWz8QQxRzHXEKU=";
++  };
++
++  vendorSha256 = "sha256-Bwmz/LLCWdtcl5PfvyMjlT68vBvgWvKeGIsMNw6tMhw=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    wrapProgram $out/bin/ipsec_exporter --prefix PATH : ${lib.makeBinPath [ libreswan ]}
++  '';
++
++  meta = with lib; {
++    description = "Prometheus exporter for IPsec metrics.";
++    homepage = "https://github.com/dennisstritzke/ipsec_exporter";
++    changelog = "https://github.com/dennisstritzke/ipsec_exporter/blob/master/CHANGELOG.md";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8ccdec4f5573..5b8b5022e4a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24543,6 +24543,7 @@ with pkgs;
+   prometheus-haproxy-exporter = callPackage ../servers/monitoring/prometheus/haproxy-exporter.nix { };
+   prometheus-influxdb-exporter = callPackage ../servers/monitoring/prometheus/influxdb-exporter.nix { };
+   prometheus-ipmi-exporter = callPackage ../servers/monitoring/prometheus/ipmi-exporter.nix { };
++  prometheus-ipsec-exporter = callPackage ../servers/monitoring/prometheus/ipsec-exporter.nix { };
+   prometheus-jitsi-exporter = callPackage ../servers/monitoring/prometheus/jitsi-exporter.nix { };
+   prometheus-jmx-httpserver = callPackage ../servers/monitoring/prometheus/jmx-httpserver.nix {  };
+   prometheus-json-exporter = callPackage ../servers/monitoring/prometheus/json-exporter.nix { };
