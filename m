@@ -1,32 +1,20 @@
-From: "figsoda" <figsoda@pm.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/pgpkeyserver-lite: fix typo
-Date: Sun, 18 Dec 2022 00:48:38 +0000
-Message-ID: <206646.patch.d48c2fd1ca35@nixpkgs.nixlore.dev>
-In-Reply-To: <206646@nixpkgs.nixlore.dev>
-References: <206646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] qgis-ltr: 3.22.10 -> 3.22.13
+Date: Sun, 18 Dec 2022 01:14:00 +0000
+Message-ID: <206647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206646/commits/d48c2fd1ca35acb86d3c756215fbe4d878fc8d4b
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206647
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Valentin Gagarin <valentin.gagarin@tweag.io>
----
- nixos/modules/services/web-apps/pgpkeyserver-lite.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #205575.
 
-diff --git a/nixos/modules/services/web-apps/pgpkeyserver-lite.nix b/nixos/modules/services/web-apps/pgpkeyserver-lite.nix
-index cf7b8fc4f879..dd51bacd75ea 100644
---- a/nixos/modules/services/web-apps/pgpkeyserver-lite.nix
-+++ b/nixos/modules/services/web-apps/pgpkeyserver-lite.nix
-@@ -41,7 +41,7 @@ in
-         defaultText = literalExpression "head config.${sksOpt.hkpAddress}";
-         type = types.str;
-         description = lib.mdDoc ''
--          Which ip address the sks-keyserver is listening on.
-+          Which IP address the sks-keyserver is listening on.
-         '';
-       };
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206647
+base-commit: 986254b3f254c51772bea01defd9f17cc2fe3a5d
