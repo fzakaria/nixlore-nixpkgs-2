@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: Fix publishing graph
-Date: Sun, 18 Dec 2022 14:25:23 +0000
-Message-ID: <205057.c1356810489@nixpkgs.nixlore.dev>
-In-Reply-To: <205057@nixpkgs.nixlore.dev>
-References: <205057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cleo: clean up crashtest patch
+Date: Sun, 18 Dec 2022 16:26:10 +0000
+Message-ID: <205377.merged.1671380770@nixpkgs.nixlore.dev>
+In-Reply-To: <205377@nixpkgs.nixlore.dev>
+References: <205377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205057#issuecomment-1356810489
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205377
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you review this change please @weihua-lu?
+Merged into master as d17bdc22d5377619856f920f8a285db4fe494a33.
