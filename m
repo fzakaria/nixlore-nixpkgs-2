@@ -1,45 +1,72 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] retroarch: add with{Assets,CoreInfo} options, libretro: unstable-2022-11-21 -> unstable-2022-12-20
-Date: Sun, 18 Dec 2022 13:57:06 +0000
-Message-ID: <206707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] retroarch-assets: init at unstable-2022-10-24
+Date: Sun, 18 Dec 2022 13:57:07 +0000
+Message-ID: <206707.patch.cb93ebaeec23@nixpkgs.nixlore.dev>
+In-Reply-To: <206707@nixpkgs.nixlore.dev>
+References: <206707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206707/commits/cb93ebaeec23e0f4814667a6e1c956bb0db08783
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See https://github.com/NixOS/nixpkgs/issues/206696.
-
-This PR adds `withAssets` option to `retroarch` and enables it by default. This will use the `retroarch-assets` derivation (also introduced in this PR) to have high quality assets without needing to download them manually (instead of the ugly fonts/icons that you have when the assets are not available).
-
-Keep in mind that if you have already have a working `retroarch.cfg`, it will point to the previous default location (at `$HOME/.config/retroarch/assets`), so no assets will be loaded. If you want to change this, just delete the previous config.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206707
-base-commit: a7428fc296233233e94ac3e87faa485f6061e19f
+ .../emulators/retroarch/retroarch-assets.nix  | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/emulators/retroarch/retroarch-assets.nix
+
+diff --git a/pkgs/applications/emulators/retroarch/retroarch-assets.nix b/pkgs/applications/emulators/retroarch/retroarch-assets.nix
+new file mode 100644
+index 000000000000..265b82757718
+--- /dev/null
++++ b/pkgs/applications/emulators/retroarch/retroarch-assets.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "retroarch-assets";
++  version = "unstable-2022-10-24";
++
++  src = fetchFromGitHub {
++    owner = "libretro";
++    repo = "retroarch-assets";
++    rev = "4ec80faf1b5439d1654f407805bb66141b880826";
++    hash = "sha256-j1npVKEknq7hpFr/XfST2GNHI5KnEYjZAM0dw4tMsYk=";
++  };
++
++  makeFlags = [
++    "PREFIX=$(out)"
++    # By default install in $(PREFIX)/share/libretro/assets
++    # that is not in RetroArch's assets path
++    "INSTALLDIR=$(PREFIX)/share/retroarch/assets"
++  ];
++
++  dontBuild = true;
++
++  meta = with lib; {
++    description = "Assets needed for RetroArch";
++    homepage = "https://libretro.com";
++    license = licenses.mit;
++    maintainers = with maintainers; teams.libretro.members ++ [ ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8ccdec4f5573..dcecfc976f9c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2195,6 +2195,8 @@ with pkgs;
+ 
+   retroarch = wrapRetroArch { retroarch = retroarchBare; };
+ 
++  retroarch-assets = callPackage ../applications/emulators/retroarch/retroarch-assets.nix { };
++
+   libretro = recurseIntoAttrs
+     (callPackage ../applications/emulators/retroarch/cores.nix {
+       retroarch = retroarchBare;
