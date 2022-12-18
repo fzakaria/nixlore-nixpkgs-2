@@ -1,15 +1,20 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: 3.6.0.1 -> 3.6.1
-Date: Sun, 18 Dec 2022 20:25:55 +0000
-Message-ID: <206272.merged.1671395155@nixpkgs.nixlore.dev>
-In-Reply-To: <206272@nixpkgs.nixlore.dev>
-References: <206272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btcpayserver: 1.7.1 -> 1.7.2
+Date: Sun, 18 Dec 2022 20:27:39 +0000
+Message-ID: <206408.r1222084243@nixpkgs.nixlore.dev>
+In-Reply-To: <206408@nixpkgs.nixlore.dev>
+References: <206408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206272
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206408#pullrequestreview-1222084243
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4eb3edf07faa672e6ec99d264c4cf13878c92a76.
+Approved.
+
+- [x] `refetch=1 pkgs/applications/blockchains/btcpayserver/update.sh` produces the same content as this PR.
+- [x] The [nix-bitcoin VM test](https://gist.github.com/bded4208153a310b95366c22c6518627) succeeds on `x86_64-linux`.
+
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
