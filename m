@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] kubernetes-helm: 3.10.2 -> 3.10.3
-Date: Sun, 18 Dec 2022 15:18:49 +0000
-Message-ID: <206716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helm: 3.10.2 -> 3.10.3
+Date: Sun, 18 Dec 2022 15:18:50 +0000
+Message-ID: <206716.patch.038fff824882@nixpkgs.nixlore.dev>
+In-Reply-To: <206716@nixpkgs.nixlore.dev>
+References: <206716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206716/commits/038fff82488285aac8f6410c160cd7c361894a76
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #206116.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+Diff: https://github.com/helm/helm/compare/v3.10.2...v3.10.3
+(cherry picked from commit 480e4ebdaa4a2abe3a1d6a0171984693bda18d1e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206716
-base-commit: 3f7aa2fe39778dce61ff918e146b88bbc829c382
+ pkgs/applications/networking/cluster/helm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index bfc05e38a679..609113c72211 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "kubernetes-helm";
+-  version = "3.10.2";
++  version = "3.10.3";
+ 
+   src = fetchFromGitHub {
+     owner = "helm";
+     repo = "helm";
+     rev = "v${version}";
+-    sha256 = "sha256-ly48zSsi+dV4te68LX8NtaJ9eLC46sSakExR2a+3b5U=";
++    sha256 = "sha256-SUPa6bbops2rrzzzYM5fH0l4DT7/rIkOqc396lTesao=";
+   };
+   vendorSha256 = "sha256-vyHT/N5lat/vqM2jK4Q+jJOtZpS52YCYGcJqfa5e0KM=";
+ 
