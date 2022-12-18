@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sqlmap: 1.6.11 -> 1.6.12
-Date: Sun, 18 Dec 2022 02:29:59 +0000
-Message-ID: <206656.patch.ee9715db0d0f@nixpkgs.nixlore.dev>
-In-Reply-To: <206656@nixpkgs.nixlore.dev>
-References: <206656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 3.6.2 -> 4.0
+Date: Sun, 18 Dec 2022 02:40:20 +0000
+Message-ID: <206614.rc1051513953@nixpkgs.nixlore.dev>
+In-Reply-To: <206614.patch.ba1e9e6b6249@nixpkgs.nixlore.dev>
+References: <206614@nixpkgs.nixlore.dev> <206614.patch.ba1e9e6b6249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206656/commits/ee9715db0d0f56e0dc05caf0e2be288ff98c475d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206614#discussion_r1051513953
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/musescore/darwin.nix b/pkgs/applications/audio/musescore/darwin.nix
+> @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+>    sourceRoot = "${appName}.app";
+>  
+>    src = fetchurl {
+> -    url =  "https://github.com/musescore/MuseScore/releases/download/v${concatStringsSep "." (take 3 versionComponents)}/MuseScore-${version}.dmg";
+> +    url =  "https://github.com/musescore/MuseScore/releases/download/v${concatStringsSep "." (take 2 versionComponents)}/MuseScore-${version}.dmg";
+>      sha256 = "sha256-lHckfhTTrDzaGwlbnZ5w0O1gMPbRmrmgATIGMY517l0=";
 
-diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
-index 791da716c56b..f6378cfce9ed 100644
---- a/pkgs/development/python-modules/sqlmap/default.nix
-+++ b/pkgs/development/python-modules/sqlmap/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "sqlmap";
--  version = "1.6.11";
-+  version = "1.6.12";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-/zucBRLf5qnRURS0YS3Zv4jxRZYOIGtzPBepQ7a2nvs=";
-+    sha256 = "sha256-RHDW2A9mC0zIpjNqUUhXvWDBWj7r4O+9FTFRYUqoAXw=";
-   };
- 
-   postPatch = ''
+This hash needs to be updated.
