@@ -1,29 +1,19 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
-Date: Sun, 18 Dec 2022 17:10:54 +0000
-Message-ID: <205636.rc1051637202@nixpkgs.nixlore.dev>
-In-Reply-To: <205636.patch.e8e932bc8071@nixpkgs.nixlore.dev>
-References: <205636@nixpkgs.nixlore.dev> <205636.patch.e8e932bc8071@nixpkgs.nixlore.dev>
+Date: Sun, 18 Dec 2022 17:13:30 +0000
+Message-ID: <205636.r1222063768@nixpkgs.nixlore.dev>
+In-Reply-To: <205636@nixpkgs.nixlore.dev>
+References: <205636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1051637202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#pullrequestreview-1222063768
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +          ExecStart = ''
-> +            ${cfg.package}/bin/webhook \
-> +              -hooks ${hooksFile} \
-> +              ${if cfg.enableTemplate then "-template" else ""} \
-> +              -ip ${cfg.ip} \
-> +              -port ${toString cfg.port} \
-> +              -urlprefix ${cfg.urlPrefix}
-> +          # '';
+Approved.
 
-```suggestion
-          '';
-```
+LGTM, covers everything my PR did. Sorry for being unresponsive.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
