@@ -1,40 +1,32 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nixos: disable systemd-oomd when enableUnifiedCgroupHierarchy is false
-Date: Sun, 18 Dec 2022 11:07:55 +0000
-Message-ID: <206691.patch.074059ab30f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] manylinux: use libxcrypt for libcrypt.so.1
+Date: Sun, 18 Dec 2022 11:07:56 +0000
+Message-ID: <206691.patch.36bea3c98876@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/074059ab30f261bf91d3717bd9337bc0871871fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/36bea3c988764dd46e46b53e2b61e380259a381d
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or else systemd-oomd gets marked as failed due to
-"Userspace Out-Of-Memory (OOM) Killer was skipped because of a failed condition check (ConditionControlGroupController=v2)."
-and cause the system to enter degraded state.
-
-Ref https://github.com/NixOS/nixpkgs/issues/195085
-
-(cherry picked from commit 43ee81aa254ba9cf858643c607735051b8c42a38)
+(cherry picked from commit b244310a9ce1334d95ec2cacd8f3e32849026db3)
 ---
- nixos/modules/system/boot/systemd.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/interpreters/python/manylinux/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 8f1086c9c539..e37ed8531810 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -612,6 +612,10 @@ in
+diff --git a/pkgs/development/interpreters/python/manylinux/default.nix b/pkgs/development/interpreters/python/manylinux/default.nix
+index a44ead23752b..04f077961807 100644
+--- a/pkgs/development/interpreters/python/manylinux/default.nix
++++ b/pkgs/development/interpreters/python/manylinux/default.nix
+@@ -65,7 +65,7 @@ let
+   manylinux1Libs = getLibOutputs(manylinux2010Libs // (with pkgs; {
+     "libpanelw.so.5" = ncurses5;
+     "libncursesw.so.5" = ncurses5;
+-    "libcrypt.so.1" = glibc;
++    "libcrypt.so.1" = libxcrypt;
+     }));
  
-     boot.kernelParams = optional (!cfg.enableUnifiedCgroupHierarchy) "systemd.unified_cgroup_hierarchy=0";
- 
-+    # Avoid potentially degraded system state due to
-+    # "Userspace Out-Of-Memory (OOM) Killer was skipped because of a failed condition check (ConditionControlGroupController=v2)."
-+    systemd.services.systemd-oomd.enable = mkIf (!cfg.enableUnifiedCgroupHierarchy) false;
-+
-     services.logrotate.settings = {
-       "/var/log/btmp" = mapAttrs (_: mkDefault) {
-         frequency = "monthly";
+ in {
