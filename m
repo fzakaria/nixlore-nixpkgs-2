@@ -1,23 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove buildPackages usage in nativeBuildInputs
-Date: Sun, 18 Dec 2022 22:39:10 +0000
-Message-ID: <206766.rc1051678274@nixpkgs.nixlore.dev>
-In-Reply-To: <206766.rc1051676769@nixpkgs.nixlore.dev>
-References: <206766@nixpkgs.nixlore.dev> <206766.rc1051676769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] btcpayserver: 1.7.1 -> 1.7.2
+Date: Sun, 18 Dec 2022 22:47:00 +0000
+Message-ID: <206776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206766#discussion_r1051678274
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206776
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/protobuf/generic-v3.nix b/pkgs/development/libraries/protobuf/generic-v3.nix
-> @@ -30,7 +30,7 @@ mkProtobufDerivation = buildProtobuf: stdenv: stdenv.mkDerivation {
->        --replace 'tmpnam(b)' '"'$TMPDIR'/foo"'
->    '';
->  
-> -  nativeBuildInputs = [ autoreconfHook buildPackages.which buildPackages.stdenv.cc buildProtobuf ];
-> +  nativeBuildInputs = [ autoreconfHook which buildPackages.stdenv.cc buildProtobuf ];
+Bot-based backport to `release-22.11`, triggered by a label in #206408.
 
-none unless I forgot something how stdenv works.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206776
+base-commit: 09e8ac77744dd036e58ab2284e6f5c03a6d6ed41
