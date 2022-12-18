@@ -1,39 +1,21 @@
-From: "Dacio Romero" <dacioromero@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-vaapi-driver: unstable-2022-12-01 -> 0.0.8
-Date: Sun, 18 Dec 2022 08:47:16 +0000
-Message-ID: <206673.patch.e00c04989763@nixpkgs.nixlore.dev>
-In-Reply-To: <206673@nixpkgs.nixlore.dev>
-References: <206673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zamg: 0.2.0 -> 0.2.1
+Date: Sun, 18 Dec 2022 08:49:58 +0000
+Message-ID: <206584.c1356740043@nixpkgs.nixlore.dev>
+In-Reply-To: <206584@nixpkgs.nixlore.dev>
+References: <206584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206673/commits/e00c04989763ef0c9649509b5c5d4c62d67d0f1a
-X-GitHub-Login: dacioromero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206584#issuecomment-1356740043
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nvidia-vaapi-driver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 206584` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/nvidia-vaapi-driver/default.nix b/pkgs/development/libraries/nvidia-vaapi-driver/default.nix
-index eb7e1e9acc9b..ca09af9ef233 100644
---- a/pkgs/development/libraries/nvidia-vaapi-driver/default.nix
-+++ b/pkgs/development/libraries/nvidia-vaapi-driver/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nvidia-vaapi-driver";
--  version = "unstable-2022-12-01";
-+  version = "0.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "elFarto";
-     repo = pname;
--    rev = "6e8b0d067c52c3a7e0c3de745337e6e733c59207";
--    sha256 = "sha256-HL/sjNPsLhzl8NZ/9l8in27vUrMkyUIcNr/+HhiaTT0=";
-+    rev = "v${version}";
-+    sha256 = "sha256-RMFkClaWoFNeSglV5otS/rzI6JNQMiAHDzH3DoEHA5I=";
-   };
- 
-   nativeBuildInputs = [
+  3 packages built:
+
+- home-assistant-component-tests.zamg
+- python310Packages.zamg
+- python39Packages.zamg
