@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.awacs: 2.2.0 -> 2.3.0
-Date: Sun, 18 Dec 2022 08:03:42 +0000
-Message-ID: <206669.patch.1c872e198a3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.awacs: add changelog to meta
+Date: Sun, 18 Dec 2022 08:03:43 +0000
+Message-ID: <206669.patch.f81e05bfe239@nixpkgs.nixlore.dev>
 In-Reply-To: <206669@nixpkgs.nixlore.dev>
 References: <206669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206669/commits/1c872e198a3d4411e016087111468e8eff883f29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206669/commits/f81e05bfe239fabeaafed819277caf9906df14fd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/awacs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/awacs/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/awacs/default.nix b/pkgs/development/python-modules/awacs/default.nix
-index 38ca2a11563c..666e31cc6fdf 100644
+index 666e31cc6fdf..54e7b32825fe 100644
 --- a/pkgs/development/python-modules/awacs/default.nix
 +++ b/pkgs/development/python-modules/awacs/default.nix
-@@ -10,13 +10,13 @@
+@@ -3,8 +3,6 @@
+ , fetchPypi
+ , pythonOlder
+ , python
+-
+-  # python dependencies
+ , typing-extensions
+ }:
  
- buildPythonPackage rec {
-   pname = "awacs";
--  version = "2.2.0";
-+  version = "2.3.0";
+@@ -27,12 +25,15 @@ buildPythonPackage rec {
+     ${python.interpreter} -m unittest discover
+   '';
  
-   disabled = pythonOlder "3.7";
+-  pythonImportsCheck = [ "awacs" ];
++  pythonImportsCheck = [
++    "awacs"
++  ];
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zWRQHxjHogmSKSqnvQLJCdoilkOlJ07p00lN+U46WkU=";
-+    hash = "sha256-0tizZWcHe1qbLxpXS/IngExaFFUHZyXXlksWcNL/vEw=";
+   meta = with lib; {
+     description = "AWS Access Policy Language creation library";
+-    maintainers = with maintainers; [ jlesquembre ];
+-    license = licenses.bsd2;
+     homepage = "https://github.com/cloudtools/awacs";
++    changelog = "https://github.com/cloudtools/awacs/blob/${version}/CHANGELOG.md";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ jlesquembre ];
    };
- 
-   propagatedBuildInputs = lib.lists.optionals (pythonOlder "3.8") [
+ }
