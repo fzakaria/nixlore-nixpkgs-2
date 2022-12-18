@@ -1,37 +1,20 @@
-From: "kilianar" <mail@kilianar.de>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: 0.59.5 -> 0.60.0
-Date: Sun, 18 Dec 2022 21:17:26 +0000
-Message-ID: <206764.patch.1336dec317f0@nixpkgs.nixlore.dev>
-In-Reply-To: <206764@nixpkgs.nixlore.dev>
-References: <206764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive: use version info from tlpdb instead of hardcoding
+Date: Sun, 18 Dec 2022 21:19:43 +0000
+Message-ID: <206763.rc1051667675@nixpkgs.nixlore.dev>
+In-Reply-To: <206763@nixpkgs.nixlore.dev>
+References: <206763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206764/commits/1336dec317f0a010df6162b415f0d1b2cce8912f
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206763#discussion_r1051667675
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/buchen/portfolio/releases/tag/0.60.0
----
- pkgs/applications/office/portfolio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/typesetting/tex/texlive/tlVersion.nix b/pkgs/tools/typesetting/tex/texlive/tlVersion.nix
+> @@ -0,0 +1,15 @@
+> +{
+> +  year = "2021";
 
-diff --git a/pkgs/applications/office/portfolio/default.nix b/pkgs/applications/office/portfolio/default.nix
-index 6e5941bd3eef..64dc3f400ec1 100644
---- a/pkgs/applications/office/portfolio/default.nix
-+++ b/pkgs/applications/office/portfolio/default.nix
-@@ -27,11 +27,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "PortfolioPerformance";
--  version = "0.59.5";
-+  version = "0.60.0";
- 
-   src = fetchurl {
-     url = "https://github.com/buchen/portfolio/releases/download/${version}/PortfolioPerformance-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "sha256-6AEc9wc3/8AubPvqq8s9R1RnO+P8+92UsNEt6AdQv+w=";
-+    sha256 = "sha256-L4ZLlxHsnJrvrrrX56Z+agjnaMl472Izm4Un1uaNqZA=";
-   };
- 
-   nativeBuildInputs = [
+First mistake: texlive year and snapshot year are not the same thing. So a better approach is to have attributes mirrors, bin, tlpdb, where bin and tlpdb have their own year/month/day.
