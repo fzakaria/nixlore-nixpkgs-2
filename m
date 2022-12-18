@@ -1,38 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dj-database-url: 1.0.0 -> 1.2.0
-Date: Sun, 18 Dec 2022 14:47:16 +0000
-Message-ID: <205884.r1222039152@nixpkgs.nixlore.dev>
-In-Reply-To: <205884@nixpkgs.nixlore.dev>
-References: <205884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
+Date: Sun, 18 Dec 2022 15:10:06 +0000
+Message-ID: <205636.rc1051619411@nixpkgs.nixlore.dev>
+In-Reply-To: <205636.rc1051495084@nixpkgs.nixlore.dev>
+References: <205636@nixpkgs.nixlore.dev> <205636.rc1051495084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205884#pullrequestreview-1222039152
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1051619411
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
+> @@ -0,0 +1,221 @@
+> [...]
+> +  # We might merge with "or" (perhaps?), but until then, allow only a single definition.
+> +  typeTriggerRule = types.uniq types.attrs;
+> +
+> +in {
+> +  options = {
+> +    services.webhook = {
+> +      enable = mkEnableOption (mdDoc ''
+> +        [Webhook] is server written in Go, that allows you to create HTTP endpoints (hooks),
 
-LGTM
-
-Result of nixpkgs-review pr 205884 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  16 packages built:
-
-- ansible-doctor (python310Packages.ansible-doctor)
-- baserow
-- peering-manager
-- python310Packages.deezer-python
-- python310Packages.dj-database-url
-- python310Packages.django-polymorphic
-- python310Packages.django-rest-polymorphic
-- python310Packages.drf-spectacular
-- python310Packages.environs
-- python39Packages.ansible-doctor
-- python39Packages.deezer-python
-- python39Packages.dj-database-url
-- python39Packages.django-polymorphic
-- python39Packages.django-rest-polymorphic
-- python39Packages.drf-spectacular
-- python39Packages.environs
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+You could build the manual locally: https://nixos.org/manual/nixos/unstable/#chap-contributing
+I don't know if search.nixos.org has extra demands. @ncfavier?
