@@ -1,17 +1,27 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: fix build on aarch64-darwin
-Date: Sun, 18 Dec 2022 17:29:56 +0000
-Message-ID: <206725.r1222065616@nixpkgs.nixlore.dev>
-In-Reply-To: <206725@nixpkgs.nixlore.dev>
-References: <206725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 3.6.2 -> 4.0
+Date: Sun, 18 Dec 2022 17:35:52 +0000
+Message-ID: <206614.rc1051639882@nixpkgs.nixlore.dev>
+In-Reply-To: <206614.rc1051542498@nixpkgs.nixlore.dev>
+References: <206614@nixpkgs.nixlore.dev> <206614.rc1051542498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206725#pullrequestreview-1222065616
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206614#discussion_r1051639882
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+> @@ -1,46 +1,39 @@
+> [...]
+> -    qtbase qtdeclarative qtgraphicaleffects qtquickcontrols2
+> -    qtscript qtsvg qttools qtwebengine qtxmlpatterns
+> +    libjack2 libpulseaudio libvorbis libogg
+> +    lame libsndfile alsa-lib openssl_1_1
+> +    qtnetworkauth qtquickcontrols2 qtxmlpatterns qttools
+> +    qtx11extras qtdeclarative qtgraphicaleffects qtscript
+> +    qtsvg qtwebengine
+> +    autoPatchelfHook wrapQtAppsHook
 
-Reviewed-by: bobrik <bobrik@users.noreply.github.com>
+I see.
