@@ -1,15 +1,27 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] groestlcoin: 23.0 -> 24.0.1
-Date: Sun, 18 Dec 2022 18:12:25 +0000
-Message-ID: <205786.c1356847738@nixpkgs.nixlore.dev>
-In-Reply-To: <205786@nixpkgs.nixlore.dev>
-References: <205786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
+Date: Sun, 18 Dec 2022 19:29:40 +0000
+Message-ID: <205636.rc1051653406@nixpkgs.nixlore.dev>
+In-Reply-To: <205636.rc1051619834@nixpkgs.nixlore.dev>
+References: <205636@nixpkgs.nixlore.dev> <205636.rc1051619834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205786#issuecomment-1356847738
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1051653406
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we get this on 22.11 please @SuperSandro2000 ?
+> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +        [Webhook]: https://github.com/adnanh/webhook
+> +      '');
+> +
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.webhook;
+> +        defaultText = "pkgs.webhook";
+> +        example = literalExample "pkgs.webhook";
+
+Out of curiosity, what's the difference?
