@@ -1,40 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] chromiumBeta: 108.0.5359.48 -> 108.0.5359.71 (#203681)
-Date: Sun, 18 Dec 2022 11:07:23 +0000
-Message-ID: <206691.patch.96c0178fe526@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] Merge pull request #203645 from NixOS/backport-203398-to-release-22.11
+Date: Sun, 18 Dec 2022 11:07:24 +0000
+Message-ID: <206691.patch.66f98cb43bc8@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/96c0178fe5268e8f9c5e4f9cfc2d1ad4c9f81311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/66f98cb43bc8e0df805c1c1f1d0e6b2cac815751
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* chromiumBeta: 108.0.5359.48 -> 108.0.5359.62
-
-* chromiumBeta: 108.0.5359.62 -> 108.0.5359.71
-
-(cherry picked from commit ed4a7faf43c35d35f144baede6644c1ae382729c)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index c7ee4b263dfb..0dcd4c96c219 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "108.0.5359.48",
--    "sha256": "0nk33rv4q22kgr9197y6a4w8yazgifsm5qvmmia41nnl24sqik57",
--    "sha256bin64": "062anw2i8rfi4v8zl0jdqxzn24xzl3ny24cbiyk8dyyf55r914v0",
-+    "version": "108.0.5359.71",
-+    "sha256": "0pgzf6xrd71is1dld1arhq366vjp8p54x75zyx6y7vcjqj0a0v6b",
-+    "sha256bin64": "14sarqyw2pdcnkk2xnsdq58wg0s576fjvqfg0ishprm7ndks1z6m",
-     "deps": {
-       "gn": {
-         "version": "2022-10-05",
+[nixlore: commit 66f98cb43bc8e0df805c1c1f1d0e6b2cac815751 is a merge and has no patch of its own.]
