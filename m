@@ -1,29 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] static-web-server: init at 2.14.1
-Date: Sun, 18 Dec 2022 07:17:30 +0000
-Message-ID: <206662.rc1051544242@nixpkgs.nixlore.dev>
-In-Reply-To: <206662.patch.8c1dd61cf884@nixpkgs.nixlore.dev>
-References: <206662@nixpkgs.nixlore.dev> <206662.patch.8c1dd61cf884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: Fix File Open Dialog
+Date: Sun, 18 Dec 2022 07:18:00 +0000
+Message-ID: <206580.rc1051544318@nixpkgs.nixlore.dev>
+In-Reply-To: <206580.rc1051442110@nixpkgs.nixlore.dev>
+References: <206580@nixpkgs.nixlore.dev> <206580.rc1051442110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206662#discussion_r1051544242
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206580#discussion_r1051544318
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/static-web-server/default.nix b/pkgs/servers/static-web-server/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    # TODO: investigate why these tests fail
-> +    "--skip=tests::handle_byte_ranges_if_range_too_old"
-> +    "--skip=tests::handle_not_modified"
-> +    "--skip=handle_precondition"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "An asynchronus web server for static files-serving.";
+> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+> @@ -71,7 +72,7 @@ stdenv.mkDerivation rec {
+>      pkg-config
+>      qmake
+>      removeReferencesTo
+> -    wrapQtAppsHook
 
-```suggestion
-    description = "An asynchronus web server for static files-serving";
+Overriding `XDG_DATA_DIRS` before starting calibre still results in a working program (just with a warning about missing icon) :
 ```
+> result/bin/calibre
+
+(python:111418): Gtk-WARNING **: 07:49:04.768: Could not find the icon 'user-home-symbolic-ltr'. The 'hicolor' theme
+was not found either, perhaps you need to install it.
+You can get a copy from:
+        http://icon-theme.freedesktop.org/releases
+```
+Your question prompted me to question, whether we need the `wrapQtAppsHook` at all. Turns out, we don't. Calibre compiles and runs just fine without `wrapQtAppsHook`.
