@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "justanotherariel" <justanotherariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mmsd: init at 1.12.1 with module
-Date: Sat, 17 Dec 2022 18:31:36 +0000
-Message-ID: <196965.merged.1671301896@nixpkgs.nixlore.dev>
-In-Reply-To: <196965@nixpkgs.nixlore.dev>
-References: <196965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leftwm: fix to also patchelf lefthk-worker
+Date: Sun, 18 Dec 2022 13:22:25 +0000
+Message-ID: <197018.c1356797549@nixpkgs.nixlore.dev>
+In-Reply-To: <197018@nixpkgs.nixlore.dev>
+References: <197018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196965
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197018#issuecomment-1356797549
+X-GitHub-Login: justanotherariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d813242264334000f159a4f4336bad0ef71876de.
+Can confirm that this patch fixes the package leftwm.
