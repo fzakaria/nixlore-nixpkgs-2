@@ -1,159 +1,89 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] retroarchBare: add with{Assets,CoreInfo} options
-Date: Sun, 18 Dec 2022 13:57:08 +0000
-Message-ID: <206707.patch.8df751645014@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] libretro: make update_core.py script run concurrently
+Date: Sun, 18 Dec 2022 13:57:09 +0000
+Message-ID: <206707.patch.5dd47333afdf@nixpkgs.nixlore.dev>
 In-Reply-To: <206707@nixpkgs.nixlore.dev>
 References: <206707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206707/commits/8df7516450144813e0b67acc027c0e2425366446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206707/commits/5dd47333afdfdddfabe574b7bae830fcc13af0a8
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/default.nix           | 19 +++++-
- ...arch-assets-to-retroarch_assets_path.patch | 60 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  7 ++-
- 3 files changed, 82 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/move-retroarch-assets-to-retroarch_assets_path.patch
+ .../emulators/retroarch/update_cores.py       | 31 +++++++++++++------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/emulators/retroarch/default.nix b/pkgs/applications/emulators/retroarch/default.nix
-index 5512fa276e82..d43c124fca49 100644
---- a/pkgs/applications/emulators/retroarch/default.nix
-+++ b/pkgs/applications/emulators/retroarch/default.nix
-@@ -2,6 +2,8 @@
- , stdenv
- , nixosTests
- , enableNvidiaCgToolkit ? false
-+, withAssets ? false
-+, withCoreInfo ? false
- , withGamemode ? stdenv.isLinux
- , withVulkan ? stdenv.isLinux
- , withWayland ? stdenv.isLinux
-@@ -30,6 +32,7 @@
- , nvidia_cg_toolkit
- , pkg-config
- , python3
-+, retroarch-assets
- , SDL2
- , substituteAll
- , udev
-@@ -54,12 +57,16 @@ stdenv.mkDerivation rec {
-     rev = "v${version}";
-   };
+diff --git a/pkgs/applications/emulators/retroarch/update_cores.py b/pkgs/applications/emulators/retroarch/update_cores.py
+index b546569d283f..4ed9dbf34080 100755
+--- a/pkgs/applications/emulators/retroarch/update_cores.py
++++ b/pkgs/applications/emulators/retroarch/update_cores.py
+@@ -2,12 +2,15 @@
+ #!nix-shell -I nixpkgs=../../../../ -i python3 -p "python3.withPackages (ps: with ps; [ requests nix-prefetch-github ])" -p "git"
  
--  patches = [
-+  patches = lib.optional withAssets
-+    (substituteAll {
-+      src = ./move-retroarch-assets-to-retroarch_assets_path.patch;
-+      retroarch_assets_path = retroarch-assets;
-+    })
-+  ++ lib.optional withCoreInfo
-     (substituteAll {
-       src = ./use-fixed-path-for-libretro_core_info.patch;
-       libretro_info_path = libretro-core-info;
--    })
--  ];
-+    });
+ import json
+-import sys
++import os
+ import subprocess
++import sys
+ from pathlib import Path
++from concurrent.futures import ThreadPoolExecutor
  
-   nativeBuildInputs = [ pkg-config ] ++
-     lib.optional withWayland wayland ++
-@@ -103,6 +110,12 @@ stdenv.mkDerivation rec {
-     "--disable-builtinzlib"
-     "--disable-builtinflac"
-   ] ++
-+  lib.optionals withAssets [
-+    "--disable-update_assets"
-+    # TODO: investigate why we also need this patch:
-+    # ./move-retroarch-assets-to-retroarch_assets_path.patch
-+    "--with-assets_dir=${retroarch-assets}"
-+  ] ++
-   lib.optionals stdenv.isLinux [
-     "--enable-dbus"
-     "--enable-egl"
-diff --git a/pkgs/applications/emulators/retroarch/move-retroarch-assets-to-retroarch_assets_path.patch b/pkgs/applications/emulators/retroarch/move-retroarch-assets-to-retroarch_assets_path.patch
-new file mode 100644
-index 000000000000..477cc4c626fb
---- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/move-retroarch-assets-to-retroarch_assets_path.patch
-@@ -0,0 +1,60 @@
-+From b3ccf05014f4a79800d8bed05b0dcfdc010e191c Mon Sep 17 00:00:00 2001
-+From: Thiago Kenji Okada <thiagokokada@gmail.com>
-+Date: Sun, 18 Dec 2022 22:06:48 +0000
-+Subject: [PATCH 2/2] Move retroarch assets path to @retroarch_assets_path@
+ SCRIPT_PATH = Path(__file__).absolute().parent
+ HASHES_PATH = SCRIPT_PATH / "hashes.json"
++GET_REPO_THREADS = int(os.environ.get("GET_REPO_THREADS", 8))
+ CORES = {
+     "atari800": {"repo": "libretro-atari800"},
+     "beetle-gba": {"repo": "beetle-gba-libretro"},
+@@ -27,7 +30,7 @@ CORES = {
+     "bsnes": {"repo": "bsnes-libretro"},
+     "bsnes-hd": {"repo": "bsnes-hd", "owner": "DerKoun"},
+     "bsnes-mercury": {"repo": "bsnes-mercury"},
+-    "citra": { "repo": "citra", "fetch_submodules": True },
++    "citra": {"repo": "citra", "fetch_submodules": True},
+     "desmume": {"repo": "desmume"},
+     "desmume2015": {"repo": "desmume2015"},
+     "dolphin": {"repo": "dolphin"},
+@@ -141,16 +144,23 @@ def get_repo_hash(fetcher="fetchFromGitHub", **kwargs):
+         raise ValueError(f"Unsupported fetcher: {fetcher}")
+ 
+ 
+-def get_repo_hashes(cores_to_update=[]):
++def get_repo_hashes(cores={}):
++    def get_repo_hash_from_core_def(core_def):
++        core, repo = core_def
++        info(f"Getting repo hash for '{core}'...")
++        result = core, get_repo_hash(**repo)
++        info(f"Got repo hash for '{core}'!")
++        return result
 +
-+---
-+ configuration.c                  |  2 +-
-+ frontend/drivers/platform_unix.c | 16 ++++++++--------
-+ 2 files changed, 9 insertions(+), 9 deletions(-)
+     with open(HASHES_PATH) as f:
+         repo_hashes = json.loads(f.read())
+ 
+-    for core, repo in CORES.items():
+-        if core in cores_to_update:
+-            info(f"Getting repo hash for '{core}'...")
+-            repo_hashes[core] = get_repo_hash(**repo)
+-        else:
+-            info(f"Skipping '{core}'...")
++    info(f"Running with {GET_REPO_THREADS} threads!")
++    with ThreadPoolExecutor(max_workers=GET_REPO_THREADS) as executor:
++        new_repo_hashes = executor.map(get_repo_hash_from_core_def, cores.items())
 +
-+diff --git a/configuration.c b/configuration.c
-+index 06a99236c2..15b575d8a2 100644
-+--- a/configuration.c
-++++ b/configuration.c
-+@@ -1539,7 +1539,7 @@ static struct config_path_setting *populate_settings_path(
-+    SETTING_PATH("core_assets_directory",
-+          settings->paths.directory_core_assets, true, NULL, true);
-+    SETTING_PATH("assets_directory",
-+-         settings->paths.directory_assets, true, NULL, true);
-++         settings->paths.directory_assets, true, NULL, false);
-+    SETTING_PATH("dynamic_wallpapers_directory",
-+          settings->paths.directory_dynamic_wallpapers, true, NULL, true);
-+    SETTING_PATH("thumbnails_directory",
-+diff --git a/frontend/drivers/platform_unix.c b/frontend/drivers/platform_unix.c
-+index 43ea5f80c9..01b6cccbcc 100644
-+--- a/frontend/drivers/platform_unix.c
-++++ b/frontend/drivers/platform_unix.c
-+@@ -1778,21 +1778,21 @@ static void frontend_unix_get_env(int *argc,
-+    fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_AUTOCONFIG], base_path,
-+          "autoconfig", sizeof(g_defaults.dirs[DEFAULT_DIR_AUTOCONFIG]));
-+ 
-+-   if (path_is_directory("/usr/local/share/retroarch/assets"))
-++   if (path_is_directory("@retroarch_assets_path@/local/share/retroarch/assets"))
-+       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_ASSETS],
-+-            "/usr/local/share/retroarch",
-++            "@retroarch_assets_path@/local/share/retroarch",
-+             "assets", sizeof(g_defaults.dirs[DEFAULT_DIR_ASSETS]));
-+-   else if (path_is_directory("/usr/share/retroarch/assets"))
-++   else if (path_is_directory("@retroarch_assets_path@/share/retroarch/assets"))
-+       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_ASSETS],
-+-            "/usr/share/retroarch",
-++            "@retroarch_assets_path@/share/retroarch",
-+             "assets", sizeof(g_defaults.dirs[DEFAULT_DIR_ASSETS]));
-+-   else if (path_is_directory("/usr/local/share/games/retroarch/assets"))
-++   else if (path_is_directory("@retroarch_assets_path@/local/share/games/retroarch/assets"))
-+       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_ASSETS],
-+-            "/usr/local/share/games/retroarch",
-++            "@retroarch_assets_path@/local/share/games/retroarch",
-+             "assets", sizeof(g_defaults.dirs[DEFAULT_DIR_ASSETS]));
-+-   else if (path_is_directory("/usr/share/games/retroarch/assets"))
-++   else if (path_is_directory("@retroarch_assets_path@/share/games/retroarch/assets"))
-+       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_ASSETS],
-+-            "/usr/share/games/retroarch",
-++            "@retroarch_assets_path@/share/games/retroarch",
-+             "assets", sizeof(g_defaults.dirs[DEFAULT_DIR_ASSETS]));
-+    else
-+       fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_ASSETS], base_path,
-+-- 
-+2.38.1
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dcecfc976f9c..660da1445615 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2193,7 +2193,12 @@ with pkgs;
-     callPackage ../applications/emulators/retroarch/wrapper.nix
-       { inherit retroarch; };
++    for core, repo in new_repo_hashes:
++        repo_hashes[core] = repo
  
--  retroarch = wrapRetroArch { retroarch = retroarchBare; };
-+  retroarch = wrapRetroArch {
-+    retroarch = retroarchBare.override {
-+      withAssets = true;
-+      withCoreInfo = true;
-+    };
-+  };
+     return repo_hashes
  
-   retroarch-assets = callPackage ../applications/emulators/retroarch/retroarch-assets.nix { };
+@@ -164,7 +174,8 @@ def main():
+     else:
+         cores_to_update = CORES.keys()
  
+-    repo_hashes = get_repo_hashes(cores_to_update)
++    cores = {core: repo for core, repo in CORES.items() if core in cores_to_update}
++    repo_hashes = get_repo_hashes(cores)
+     info(f"Generating '{HASHES_PATH}'...")
+     with open(HASHES_PATH, "w") as f:
+         f.write(json.dumps(dict(sorted(repo_hashes.items())), indent=4))
