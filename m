@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] texlive.combine: no-effect clean up of script
-Date: Sun, 18 Dec 2022 20:20:05 +0000
-Message-ID: <206708.c1356868129@nixpkgs.nixlore.dev>
-In-Reply-To: <206708@nixpkgs.nixlore.dev>
-References: <206708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qradiolink: 0.8.7-1 -> 0.8.8-1
+Date: Sun, 18 Dec 2022 20:22:13 +0000
+Message-ID: <206743.merged.1671394933@nixpkgs.nixlore.dev>
+In-Reply-To: <206743@nixpkgs.nixlore.dev>
+References: <206743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206708#issuecomment-1356868129
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206743
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tests.texlive
+Merged into master as 4fdff75b52fa761d262c927e4ce2d0762694bc4c.
