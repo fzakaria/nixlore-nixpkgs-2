@@ -1,19 +1,15 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.8.1_=E2=86=92_1.8.9?=
-Date: Sun, 18 Dec 2022 13:15:22 +0000
-Message-ID: <206653.r1222019656@nixpkgs.nixlore.dev>
-In-Reply-To: <206653@nixpkgs.nixlore.dev>
-References: <206653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 3.6.2 -> 4.0
+Date: Sun, 18 Dec 2022 13:17:58 +0000
+Message-ID: <206614.c1356796733@nixpkgs.nixlore.dev>
+In-Reply-To: <206614@nixpkgs.nixlore.dev>
+References: <206614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206653#pullrequestreview-1222019656
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206614#issuecomment-1356796733
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks a lot!
-
-Reviewed-by: spacefrogg <spacefrogg@users.noreply.github.com>
+Can we decide whether we want to continue here or in https://github.com/NixOS/nixpkgs/pull/206559?
