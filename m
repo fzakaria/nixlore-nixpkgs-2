@@ -1,29 +1,19 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuner: init at 1.5.1
-Date: Sun, 18 Dec 2022 14:04:31 +0000
-Message-ID: <206687.rc1051609273@nixpkgs.nixlore.dev>
-In-Reply-To: <206687.patch.55c8cbb4c2a4@nixpkgs.nixlore.dev>
-References: <206687@nixpkgs.nixlore.dev> <206687.patch.55c8cbb4c2a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] apacheHttpdPackages.mod_tile fix
+Date: Sun, 18 Dec 2022 14:04:53 +0000
+Message-ID: <206625.r1222032684@nixpkgs.nixlore.dev>
+In-Reply-To: <206625@nixpkgs.nixlore.dev>
+References: <206625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206687#discussion_r1051609273
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206625#pullrequestreview-1222032684
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tuner/default.nix b/pkgs/applications/audio/tuner/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    gst_all_1.gst-plugins-base
-> +    gst_all_1.gst-plugins-bad
-> +    gst_all_1.gst-plugins-good
-> +    gst_all_1.gst-plugins-ugly
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://wiki.gnome.org/Apps/Rhythmbox";
+Approved.
 
-```suggestion
-    homepage = "https://github.com/louis77/tuner";
-```
+Builds for me, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
