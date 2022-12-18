@@ -1,30 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.sphinxcontrib-katex: add changelog to meta
-Date: Sun, 18 Dec 2022 05:27:12 +0000
-Message-ID: <206665.patch.2890f92ac2ef@nixpkgs.nixlore.dev>
-In-Reply-To: <206665@nixpkgs.nixlore.dev>
-References: <206665@nixpkgs.nixlore.dev>
+Subject: Re: Xorg segfaulting on login (after greeter) with nvidia drivers
+Date: Sun, 18 Dec 2022 05:29:05 +0000
+Message-ID: <206663.c1356677723@nixpkgs.nixlore.dev>
+In-Reply-To: <206663@nixpkgs.nixlore.dev>
+References: <206663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206665/commits/2890f92ac2ef3ffb90df65c01a0d9acb412ef5f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206663#issuecomment-1356677723
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sphinxcontrib-katex/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Trying this overlay to see if it helps:
+```
+  nixpkgs.overlays = [ (final: prev: {
+    xorg = prev.xorg.overrideScope (xfinal: xprev: {
+      xorgserver = xprev.xorgserver.overrideAttrs (oldAttrs: {
+	patches = oldAttrs.patches or [] ++ [ (builtins.toFile "xserver-segfault-fix.patch" ''                                                                                                                      
+diff --git a/present/present_scmd.c b/present/present_scmd.c                                                                                                                                                        
+index da836ea6b..239055bc1 100644                                                                                                                                                                                   
+--- a/present/present_scmd.c                                                                                                                                                                                        
++++ b/present/present_scmd.c                                                                                                                                                                                        
+@@ -158,6 +158,9 @@ present_scmd_get_crtc(present_screen_priv_ptr screen_priv, WindowPtr window)                                                                                                                    
+     if (!screen_priv->info)                                                                                                                                                                                        
+         return NULL;                                                                                                                                                                                               
+                                                                                                                                                                                                                    
++    if (!screen_priv->info->get_crtc)                                                                                                                                                                              
++        return NULL;                                                                                                                                                                                               
++                                                                                                                                                                                                                   
+     return (*screen_priv->info->get_crtc)(window);                                                                                                                                                                 
+ }                                                                                                                                                                                                                  
+                                                                                                                                                                                                                    
+@@ -196,6 +199,9 @@ present_flush(WindowPtr window)                                                                                                                                                                 
+     if (!screen_priv->info)                                                                                                                                                                                        
+         return;                                                                                                                                                                                                    
+                                                                                                                                                                                                                    
++    if (!screen_priv->info->flush)                                                                                                                                                                                 
++        return;                                                                                                                                                                                                    
++                                                                                                                                                                                                                   
+     (*screen_priv->info->flush) (window);                                                                                                                                                                          
+ }                                                                                                                                                                                                                  
+'') ];  
+      });
+    });
+  }) ];
+```
+The patch is from the gitlab issue mentioned above.
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
-index fd322da16b10..93dc258cc6b0 100644
---- a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
-@@ -31,6 +31,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Sphinx extension using KaTeX to render math in HTML";
-     homepage = "https://github.com/hagenw/sphinxcontrib-katex";
-+    changelog = "https://github.com/hagenw/sphinxcontrib-katex/blob/v${version}/CHANGELOG.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; [ jluttine ];
-   };
+The rebuild is going to take a while, though (webkitgtk >.<), so I'm going to bed. I'll see how it goes in the morning.
