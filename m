@@ -1,88 +1,20 @@
-From: "Walter Meiren" <valters.meirens@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumiPackages.pulumi-language-nodejs: 3.47.0 -> 3.49.0
-Date: Sun, 18 Dec 2022 09:38:47 +0000
-Message-ID: <206685.patch.e2488c88cb1e@nixpkgs.nixlore.dev>
-In-Reply-To: <206685@nixpkgs.nixlore.dev>
-References: <206685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2022.12.3 -> 2022.12.4
+Date: Sun, 18 Dec 2022 09:38:53 +0000
+Message-ID: <206682.c1356757775@nixpkgs.nixlore.dev>
+In-Reply-To: <206682@nixpkgs.nixlore.dev>
+References: <206682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206685/commits/e2488c88cb1e5c8bf0cfe2d62100a58d8035a51a
-X-GitHub-Login: meierw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206682#issuecomment-1356757775
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/pulumi-packages/default.nix                | 2 +-
- pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix | 4 ++--
- pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix | 4 ++--
- pkgs/tools/admin/pulumi/default.nix                         | 3 +++
- 4 files changed, 8 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 206682` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/pulumi-packages/default.nix b/pkgs/tools/admin/pulumi-packages/default.nix
-index caf9ce9c581a..c1c76934945f 100644
---- a/pkgs/tools/admin/pulumi-packages/default.nix
-+++ b/pkgs/tools/admin/pulumi-packages/default.nix
-@@ -6,7 +6,7 @@ in
- {
-   pulumi-aws-native = callPackage' ./pulumi-aws-native.nix { };
-   pulumi-azure-native = callPackage' ./pulumi-azure-native.nix { };
--  pulumi-language-python = callPackage ./pulumi-language-python.nix { };
-   pulumi-language-nodejs = callPackage ./pulumi-language-nodejs.nix { };
-+  pulumi-language-python = callPackage ./pulumi-language-python.nix { };
-   pulumi-random = callPackage' ./pulumi-random.nix { };
- }
-diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix b/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
-index 828483c22859..c599d6e0a9d1 100644
---- a/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
-+++ b/pkgs/tools/admin/pulumi-packages/pulumi-language-nodejs.nix
-@@ -4,13 +4,13 @@
- , nodejs
- }:
- buildGoModule rec {
--  inherit (pulumi) version src;
-+  inherit (pulumi) version src sdkVendorHash;
- 
-   pname = "pulumi-language-nodejs";
- 
-   sourceRoot = "${src.name}/sdk";
- 
--  vendorHash = "sha256-IZIdLmNGMFjRdkLPoE9UyON3pX/GBIgz/rv108v8iLY=";
-+  vendorHash = sdkVendorHash;
- 
-   subPackages = [
-     "nodejs/cmd/pulumi-language-nodejs"
-diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix b/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix
-index 1bd996e88b41..2f0810b04b83 100644
---- a/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix
-+++ b/pkgs/tools/admin/pulumi-packages/pulumi-language-python.nix
-@@ -4,13 +4,13 @@
- , python3
- }:
- buildGoModule rec {
--  inherit (pulumi) version src;
-+  inherit (pulumi) version src sdkVendorHash;
- 
-   pname = "pulumi-language-python";
- 
-   sourceRoot = "${src.name}/sdk";
- 
--  vendorHash = "sha256-gM3VpX6r/BScUyvk/XefAfbx0qYzdzSBGaWZN+89BS8=";
-+  vendorHash = sdkVendorHash;
- 
-   postPatch = ''
-     # Requires network
-diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
-index d487d60437b1..ddfbfee6107f 100644
---- a/pkgs/tools/admin/pulumi/default.nix
-+++ b/pkgs/tools/admin/pulumi/default.nix
-@@ -16,6 +16,9 @@ buildGoModule rec {
-   pname = "pulumi";
-   version = "3.49.0";
- 
-+  # Used in pulumi-language packages, which inherit this prop
-+  sdkVendorHash = "sha256-gM3VpX6r/BScUyvk/XefAfbx0qYzdzSBGaWZN+89BS8=";
-+
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
+  2 packages built:
+
+- python310Packages.hahomematic
+- python39Packages.hahomematic
