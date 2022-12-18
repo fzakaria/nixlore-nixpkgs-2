@@ -1,60 +1,43 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Flatten the devShell derivation
-Date: Sun, 18 Dec 2022 17:44:31 +0000
-Message-ID: <206728.patch.628563aa5763@nixpkgs.nixlore.dev>
-In-Reply-To: <206728@nixpkgs.nixlore.dev>
-References: <206728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/keycloak: add realmImportsDirectory config
+Date: Sun, 18 Dec 2022 17:46:06 +0000
+Message-ID: <206729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206728/commits/628563aa57633027542c13cd4f3c1a8a2c064fe7
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206729
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/devShell.nix | 33 ++++++++++++++++++++-------------
- 1 file changed, 20 insertions(+), 13 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/stdenv/devShell.nix b/pkgs/stdenv/devShell.nix
-index 8b233c8546a9..4cbaf1751253 100644
---- a/pkgs/stdenv/devShell.nix
-+++ b/pkgs/stdenv/devShell.nix
-@@ -7,17 +7,24 @@ assert drv?drvPath && drv.type or null == "derivation";
- # TODO: fork and improve nix-shell logic
- (pkgs.buildPackages.writeScriptBin "devShell" ''
-   #!${pkgs.buildPackages.runtimeShell}
--  ${pkgs.buildPackages.nix}/bin/nix-shell ${builtins.unsafeDiscardOutputDependency drv.drvPath}
--'').overrideAttrs (finalAttrs: prevAttrs: {
--  passthru = prevAttrs.passthru or {} // {
--    shellData = pkgs.runCommandLocal "devShell-data" {
--      # inputDerivation can only produce one file without breaking back compat
--      # hence, we only use its implementation and improve its interface.
--      # TODO: expose the structured attrs files?
--      inherit (drv) inputDerivation;
--    } ''
--      mkdir $out
--      cp $inputDerivation $out/environment.sh
--    '';
--  };
-+
-+  # TODO replicate in bash
-+  exec ${pkgs.buildPackages.nix}/bin/nix-shell ${builtins.unsafeDiscardOutputDependency drv.drvPath}
-+
-+'').overrideAttrs (prevAttrs: {
-+  buildCommand = ''
-+    # Write the bin/devShell command
-+    ${prevAttrs.buildCommand}
-+    mkdir -p $out
-+
-+    # environment.sh exposes the environment, but no bash functions
-+    cp $inputDerivation $out/environment.sh
-+
-+    # TODO implement this and use it in the devShell command
-+    #      should this have a different name?
-+    # setup.sh loads the derivation-like environment variables and stdenv/setup.sh
-+    echo '# TODO' >$out/setup.sh
-+  '';
-+  # TODO not sure if these must be equal; may want to reimplement this, maybe?
-+  inherit (drv) inputDerivation;
- })
+Adding an option to the keycloak nixos module that allows for importing/updating realms via nixos configuration. This uses https://www.keycloak.org/server/importExport in keycloak.
+
+###### Things done
+
+Added option `services.keycloak.realmImportsDirectory`
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206729
+base-commit: e83d9efe4d520414346248dfcdb883701048c847
