@@ -1,42 +1,106 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "axeltlarsson" <axeltlarsson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocketbase: 0.9.2 -> 0.10.1
-Date: Sun, 18 Dec 2022 22:58:51 +0000
-Message-ID: <206778.patch.de91285f3d1b@nixpkgs.nixlore.dev>
-In-Reply-To: <206778@nixpkgs.nixlore.dev>
-References: <206778@nixpkgs.nixlore.dev>
+Subject: Cannot build with parcel - /dev/tty device not configured, failed to resolve src/index.html
+Date: Sun, 18 Dec 2022 23:14:09 +0000
+Message-ID: <206779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206778/commits/de91285f3d1b83ba1430a8b1f4151ec035b02709
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206779
+X-GitHub-Login: axeltlarsson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pocketbase/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Using `parcel build` in `stdenv.mkDerivation` fails with build log error:
+```
+Opening `/dev/tty` failed (6): Device not configured
+🚨 Build failed.
 
-diff --git a/pkgs/servers/pocketbase/default.nix b/pkgs/servers/pocketbase/default.nix
-index 8859b8c7e11e..ae3825c3907d 100644
---- a/pkgs/servers/pocketbase/default.nix
-+++ b/pkgs/servers/pocketbase/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "pocketbase";
--  version = "0.9.2";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "pocketbase";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Z+FZ5AtxgO+tCB9HHZhyttXt8LXbCi/6tG8WkNRuhgk=";
-+    sha256 = "sha256-IFyiopURkza22VYW5VM23hZ+GAKr+ykxn7r/MyQfGAI=";
-   };
- 
--  vendorSha256 = "sha256-AQX4O25PR0icR0Llz66t+2AdJm58RDimhOO5NBMRu7s=";
-+  vendorSha256 = "sha256-5iT67xJ9pH/QhkMTKvYIU0NsMWg6KVum+trNyt2a2rg=";
- 
-   # This is the released subpackage from upstream repo
-   subPackages = [ "examples/base" ];
+@parcel/core: Failed to resolve 'src/index.html'
+@parcel/resolver-default: Got unexpected undefined.
+```
+Full log
+```
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/7dhi8rs2mmz9aia094k1gahjdjhcy25z-yabyj5dmnl69jdf6a1ac8mvcpl3ib5>
+source root is yabyj5dmnl69jdf6a1ac8mvcpl3ib53q-source
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+Opening `/dev/tty` failed (6): Device not configured
+🚨 Build failed.
+
+@parcel/core: Failed to resolve 'src/index.html'
+@parcel/resolver-default: Got unexpected undefined
+
+  Error: Got unexpected undefined
+      at nullthrows
+  (/nix/store/imwm0zd87jj2w573c4ff303ymlr27f32-parcel-2.8.0/lib/node_modules/parcel/node_modules/nu>
+      at Object.<anonymous>
+  (/nix/store/imwm0zd87jj2w573c4ff303ymlr27f32-parcel-2.8.0/lib/node_modules/parcel/node_modules/@p>
+      at Module._compile
+  (/nix/store/imwm0zd87jj2w573c4ff303ymlr27f32-parcel-2.8.0/lib/node_modules/parcel/node_modules/v8>
+      at Module._extensions..js (node:internal/modules/cjs/loader:1213:10)
+      at Module.load (node:internal/modules/cjs/loader:1037:32)
+      at NodePackageManager.load
+  (/nix/store/imwm0zd87jj2w573c4ff303ymlr27f32-parcel-2.8.0/lib/node_modules/parcel/node_modules/@p>
+      at NodePackageManager.requireSync
+  (/nix/store/imwm0zd87jj2w573c4ff303ymlr27f32-parcel-2.8.0/lib/node_modules/parcel/node_modules/@p>
+      at m.require
+  (/nix/store/imwm0zd87jj2w573c4ff303ymlr27f32-parcel-2.8.0/lib/node_modules/parcel/node_modules/@p>
+      at require
+  (/nix/store/imwm0zd87jj2w573c4ff303ymlr27f32-parcel-2.8.0/lib/node_modules/parcel/node_modules/v8>
+      at Object.<anonymous>
+  (/nix/store/imwm0zd87jj2w573c4ff303ymlr27f32-parcel-2.8.0/lib/node_modules/parcel/node_modules/@p>
+
+
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. A minimal viable parcel "hello world" project (src/index.html, src/index.js and src/styles.css) with vanillla js, a flake.nix with output:
+```nix
+        packages.default = pkgs.stdenv.mkDerivation {
+          name = "my-parcel-app";
+          src = ./.;
+          buildInputs = [ pkgs.nodePackages.parcel ];
+          buildPhase = ''
+            # Build the distribution bundle in "dist"
+            rm -rf dist
+            parcel build ./src/index.html
+            cp -R dist/* $out/
+          '';
+          installPhase = "";
+        };
+```
+3. `nix build`
+
+### Expected behavior
+The build to succeed.
+
+### Notify maintainers
+
+@afreakk @mweinelt
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"aarch64-darwin"`
+ - host os: `Darwin 22.1.0, macOS 13.0.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(axel): `""`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+Using flakes though.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/206779
