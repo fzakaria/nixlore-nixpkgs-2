@@ -1,19 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankisyncd: 2.2.0 -> 2.4.0
-Date: Sun, 18 Dec 2022 08:03:20 +0000
-Message-ID: <204267.c1356726238@nixpkgs.nixlore.dev>
-In-Reply-To: <204267@nixpkgs.nixlore.dev>
-References: <204267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-brother-hll2375dw: init at 4.0.0-1
+Date: Sun, 18 Dec 2022 15:23:34 +0000
+Message-ID: <204306.c1356821352@nixpkgs.nixlore.dev>
+In-Reply-To: <204306@nixpkgs.nixlore.dev>
+References: <204306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204267#issuecomment-1356726238
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204306#issuecomment-1356821352
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unknown version:
-```
-[2022-12-18 10:59:54,957]:INFO:ankisyncd:ankisyncd [unknown version] (https://github.com/ankicommunity/anki-sync-server.git)
-```
-See https://github.com/ankicommunity/anki-sync-server/blob/3be70a1c92e95f438cc1bebcbd63827f510a7a75/src/ankisyncd/__init__.py#L8
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1567
