@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-network: 22.0.0 -> 22.2.0
-Date: Sat, 17 Dec 2022 17:20:37 +0000
-Message-ID: <197617.r1221830353@nixpkgs.nixlore.dev>
-In-Reply-To: <197617@nixpkgs.nixlore.dev>
-References: <197617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coder: fix web frontend building
+Date: Sun, 18 Dec 2022 10:31:39 +0000
+Message-ID: <197613.c1356768505@nixpkgs.nixlore.dev>
+In-Reply-To: <197613@nixpkgs.nixlore.dev>
+References: <197613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197617#pullrequestreview-1221830353
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#issuecomment-1356768505
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 197617 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- azure-cli
-- python310Packages.azure-mgmt-network
-- python39Packages.azure-mgmt-network
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+can you update the pr title and description?
