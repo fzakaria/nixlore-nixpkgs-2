@@ -1,15 +1,54 @@
-From: "iopq" <iopq@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] Merge pull request #203834 from NixOS/backport-203595-to-release-22.11
-Date: Sun, 18 Dec 2022 11:07:29 +0000
-Message-ID: <206691.patch.69ced099b29b@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] mujs: 1.2.0 -> 1.3.2
+Date: Sun, 18 Dec 2022 11:07:30 +0000
+Message-ID: <206691.patch.de71b0b5ce0d@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/69ced099b29bfc33bd28fad0f18f3e8dbe939958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/de71b0b5ce0db437d766936aeed1ccc5ffe4df84
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 69ced099b29bfc33bd28fad0f18f3e8dbe939958 is a merge and has no patch of its own.]
+Fixes CVE-2022-44789.
+
+https://git.ghostscript.com/?p=mujs.git;a=shortlog;h=refs/tags/1.3.2
+(cherry picked from commit 47aefa51ccf896247c72dd3b6b2860f309282b32)
+---
+ pkgs/development/interpreters/mujs/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/mujs/default.nix b/pkgs/development/interpreters/mujs/default.nix
+index 062647416b15..1c0db241c1c8 100644
+--- a/pkgs/development/interpreters/mujs/default.nix
++++ b/pkgs/development/interpreters/mujs/default.nix
+@@ -1,14 +1,24 @@
+-{ lib, stdenv, fetchurl, readline }:
++{ lib, stdenv, fetchurl, fetchpatch, readline }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mujs";
+-  version = "1.2.0";
++  version = "1.3.2";
+ 
+   src = fetchurl {
+     url = "https://mujs.com/downloads/mujs-${version}.tar.xz";
+-    sha256 = "sha256-ZpdtHgajUnVKI0Kvc9Guy7U8x82uK2jNoBO33c+SMjM=";
++    sha256 = "sha256-SIZZP8aIsM3M0x5ey+Wv560b7iOqaeZnuHGv1d/GQMM=";
+   };
+ 
++  patches = lib.optionals stdenv.isDarwin [
++    (fetchpatch {
++      # ld: library not found for -l:libmujs.a
++      name = "darwin-failures.patch";
++      url = "https://git.ghostscript.com/?p=mujs.git;a=patch;h=d592c785c0b2f9fea982ac3fe7b88fdd7c4817fc";
++      sha256 = "sha256-/57A7S65LWZFyQIGe+LtqDMu85K1N/hbztXB+/nCDJk=";
++      revert = true;
++    })
++  ];
++
+   buildInputs = [ readline ];
+ 
+   makeFlags = [ "prefix=$(out)" ];
