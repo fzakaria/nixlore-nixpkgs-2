@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-containerservice: 20.7.0 -> 21.0.0
-Date: Sun, 18 Dec 2022 12:50:44 +0000
-Message-ID: <206499.merged.1671367844@nixpkgs.nixlore.dev>
-In-Reply-To: <206499@nixpkgs.nixlore.dev>
-References: <206499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brillo: 1.4.10 -> 1.4.11
+Date: Sun, 18 Dec 2022 13:24:42 +0000
+Message-ID: <206392.merged.1671369882@nixpkgs.nixlore.dev>
+In-Reply-To: <206392@nixpkgs.nixlore.dev>
+References: <206392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206499
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206392
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76672661b9b8cf731e2cd87984f701937e8df655.
+Merged into master as 4b3364fcb79630494c6e4a800244a1575e6adb7f.
