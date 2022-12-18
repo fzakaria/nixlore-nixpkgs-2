@@ -1,35 +1,20 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib: add apply and callWith
-Date: Sun, 18 Dec 2022 16:43:15 +0000
-Message-ID: <206619.rc1051631379@nixpkgs.nixlore.dev>
-In-Reply-To: <206619.rc1051500873@nixpkgs.nixlore.dev>
-References: <206619@nixpkgs.nixlore.dev> <206619.rc1051500873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] strace: 6.0 -> 6.1
+Date: Sun, 18 Dec 2022 16:45:01 +0000
+Message-ID: <206723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206619#discussion_r1051631379
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206723
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -296,4 +296,32 @@ rec {
-> [...]
->      in self;
->  
-> +
-> +
-> +  /* Apply a function to an attrset or potential args, automatically filtering
-> +     the set to those the function can accept.
-> +     NOTE: This is strictly meant to be used with functions that accept attrsets
-> +     as their argument, and is best suited for use with `setFunctionArgs'.
+Bot-based backport to `release-22.11`, triggered by a label in #206699.
 
-How about :
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-`applyArgs` ( my favorite ) 
-
-`fnApply`
-
-`applyFn`
-
-`functionApply`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206723
+base-commit: 47cad89941489a91e5bbda8326fec064904a9036
