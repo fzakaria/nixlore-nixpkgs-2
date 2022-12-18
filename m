@@ -1,40 +1,15 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] nixos/nix-daemon: allow registry paths to be... paths
-Date: Sun, 18 Dec 2022 11:07:28 +0000
-Message-ID: <206691.patch.d9449adefa6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] Merge pull request #203834 from NixOS/backport-203595-to-release-22.11
+Date: Sun, 18 Dec 2022 11:07:29 +0000
+Message-ID: <206691.patch.69ced099b29b@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/d9449adefa6bf687441f6d5e5ba904dd331df44c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/69ced099b29bfc33bd28fad0f18f3e8dbe939958
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently paths are handled by `types.package`, whose semantics are a
-bit of a mess. In particular, it converts path values to derivations
-using `toDerivation`, which will lead to problems when flake `outPath`s
-become paths in https://github.com/NixOS/nix/pull/6530.
-
-This change makes the "incompatible changes" section in the above PR
-obsolete: `nix.registry.nixpkgs.flake = nixpkgs;` works as expected (the
-flake is copied to the store).
-
-(cherry picked from commit bcb5f0decca13c2bd666ee0a2b306b162117bd71)
----
- nixos/modules/services/misc/nix-daemon.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index 26e7cbfca733..8eb1ed53d0c7 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -414,6 +414,7 @@ in
-               str
-               int
-               bool
-+              path
-               package
-             ]);
-           in
+[nixlore: commit 69ced099b29bfc33bd28fad0f18f3e8dbe939958 is a merge and has no patch of its own.]
