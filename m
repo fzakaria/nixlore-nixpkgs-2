@@ -1,15 +1,33 @@
-From: "iopq" <iopq@users.noreply.github.com>
+From: "Shadaj Laddad" <shadaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] Merge pull request #203820 from NixOS/backport-203787-to-release-22.11
-Date: Sun, 18 Dec 2022 11:07:31 +0000
-Message-ID: <206691.patch.73deccfeb28b@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] racket: mark as unbroken on darwin
+Date: Sun, 18 Dec 2022 11:07:32 +0000
+Message-ID: <206691.patch.bb50c3162daa@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/73deccfeb28b125bb5ca6afa1eb7393e473468d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/bb50c3162daac0bbcfb5d7015cb232e664547540
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 73deccfeb28b125bb5ca6afa1eb7393e473468d2 is a merge and has no patch of its own.]
+#203587 fixed failures on darwin, so the package now builds fine
+
+(cherry picked from commit 3b1c417a3f493850b0a6d08cdf87aa0d205050f0)
+---
+ pkgs/development/interpreters/racket/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
+index 41e196d00fb5..577f4c0fcf2c 100644
+--- a/pkgs/development/interpreters/racket/default.nix
++++ b/pkgs/development/interpreters/racket/default.nix
+@@ -136,7 +136,6 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = false;
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "A programmable programming language";
+     longDescription = ''
+       Racket is a full-spectrum programming language. It goes beyond
