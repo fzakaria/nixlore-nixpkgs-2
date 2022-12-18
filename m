@@ -1,41 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] appthreat-depscan: 3.4.0 -> 3.5.0
-Date: Sun, 18 Dec 2022 09:31:30 +0000
-Message-ID: <206681.patch.4bc5058ff195@nixpkgs.nixlore.dev>
-In-Reply-To: <206681@nixpkgs.nixlore.dev>
-References: <206681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.hahomematic: 2022.12.3 -> 2022.12.4
+Date: Sun, 18 Dec 2022 09:36:06 +0000
+Message-ID: <206682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206681/commits/4bc5058ff195a4b48ed5457ee9fe9b1142b961c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206682
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AppThreat/dep-scan/compare/refs/tags/v3.4.0...v3.5.0
+Diff: https://github.com/danielperna84/hahomematic/compare/refs/tags/2022.12.3...2022.12.4
 
-Changelog: https://github.com/AppThreat/dep-scan/releases/tag/v3.5.0
+Changelog: https://github.com/danielperna84/hahomematic/releases/tag/2022.12.4
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/appthreat-depscan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/appthreat-depscan/default.nix b/pkgs/development/tools/appthreat-depscan/default.nix
-index 8544dffb22e4..63d7a3919511 100644
---- a/pkgs/development/tools/appthreat-depscan/default.nix
-+++ b/pkgs/development/tools/appthreat-depscan/default.nix
-@@ -5,13 +5,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "appthreat-depscan";
--  version = "3.4.0";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "AppThreat";
-     repo = "dep-scan";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Gp0JXjtU8TZl/k6HHWvMvdggIgyn4zqLyyBqiPtlkA8=";
-+    hash = "sha256-kwur74jaAjGch4Jruq6OX1lWqX8b3NZYvxxNsp+n/TI=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+GitHub: https://github.com/NixOS/nixpkgs/pull/206682
+base-commit: dbf4ff8fbf618ffca869cf4f82d83dfc61ed4eb8
