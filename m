@@ -1,51 +1,98 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xorg segfaulting on login (after greeter) with nvidia drivers
-Date: Sun, 18 Dec 2022 05:29:05 +0000
-Message-ID: <206663.c1356677723@nixpkgs.nixlore.dev>
-In-Reply-To: <206663@nixpkgs.nixlore.dev>
-References: <206663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ryujinx: 1.1.373 -> 1.1.489
+Date: Sun, 18 Dec 2022 05:37:39 +0000
+Message-ID: <206666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206663#issuecomment-1356677723
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206666
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying this overlay to see if it helps:
-```
-  nixpkgs.overlays = [ (final: prev: {
-    xorg = prev.xorg.overrideScope (xfinal: xprev: {
-      xorgserver = xprev.xorgserver.overrideAttrs (oldAttrs: {
-	patches = oldAttrs.patches or [] ++ [ (builtins.toFile "xserver-segfault-fix.patch" ''                                                                                                                      
-diff --git a/present/present_scmd.c b/present/present_scmd.c                                                                                                                                                        
-index da836ea6b..239055bc1 100644                                                                                                                                                                                   
---- a/present/present_scmd.c                                                                                                                                                                                        
-+++ b/present/present_scmd.c                                                                                                                                                                                        
-@@ -158,6 +158,9 @@ present_scmd_get_crtc(present_screen_priv_ptr screen_priv, WindowPtr window)                                                                                                                    
-     if (!screen_priv->info)                                                                                                                                                                                        
-         return NULL;                                                                                                                                                                                               
-                                                                                                                                                                                                                    
-+    if (!screen_priv->info->get_crtc)                                                                                                                                                                              
-+        return NULL;                                                                                                                                                                                               
-+                                                                                                                                                                                                                   
-     return (*screen_priv->info->get_crtc)(window);                                                                                                                                                                 
- }                                                                                                                                                                                                                  
-                                                                                                                                                                                                                    
-@@ -196,6 +199,9 @@ present_flush(WindowPtr window)                                                                                                                                                                 
-     if (!screen_priv->info)                                                                                                                                                                                        
-         return;                                                                                                                                                                                                    
-                                                                                                                                                                                                                    
-+    if (!screen_priv->info->flush)                                                                                                                                                                                 
-+        return;                                                                                                                                                                                                    
-+                                                                                                                                                                                                                   
-     (*screen_priv->info->flush) (window);                                                                                                                                                                          
- }                                                                                                                                                                                                                  
-'') ];  
-      });
-    });
-  }) ];
-```
-The patch is from the gitlab issue mentioned above.
+Automatic update generated by [nixpkgs-update](https://github.com/ryantm/nixpkgs-update) tools. This update was made based on information from passthru.updateScript.
 
-The rebuild is going to take a while, though (webkitgtk >.<), so I'm going to bed. I'll see how it goes in the morning.
+meta.description for ryujinx is: "Experimental Nintendo Switch Emulator written in C#"
+
+meta.homepage for ryujinx is: "https://ryujinx.org/"
+
+meta.changelog for ryujinx is: "https://github.com/Ryujinx/Ryujinx/wiki/Changelog"
+
+###### Updates performed
+- Ran passthru.UpdateScript
+
+###### To inspect upstream changes
+
+- [Compare changes on GitHub](https://github.com/Ryujinx/Ryujinx/compare/567c64e149f1ec3487dea34abdffc7bfa2f55400...8c50943a2e0a303e8fdb2bf418283a376ad3ce6f)
+
+###### Impact
+
+**Checks done** (click to expand)
+---
+
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 1.1.476 with grep in /nix/store/cy19gwig1fvlvhrk4g9xi0712xsqvdfx-ryujinx-1.1.476
+- found 1.1.476 in filename of file in /nix/store/cy19gwig1fvlvhrk4g9xi0712xsqvdfx-ryujinx-1.1.476
+
+---
+
+**Rebuild report** (if merged into master) (click to expand)
+```
+1 total rebuild path(s)
+
+1 package rebuild(s)
+
+First fifty rebuilds by attrpath
+ryujinx
+```
+**Instructions to test this update** (click to expand)
+---
+
+Either **download from Cachix**:
+```
+nix-store -r /nix/store/cy19gwig1fvlvhrk4g9xi0712xsqvdfx-ryujinx-1.1.476 \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
+  --option trusted-public-keys '
+  nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(The Cachix cache is only trusted for this store-path realization.)
+For the Cachix download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+
+Or, **build yourself**:
+```
+nix-build -A ryujinx https://github.com/r-ryantm/nixpkgs/archive/5e83b5e4bba0629ca4262a2001edea57a7c7ce8d.tar.gz
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/cy19gwig1fvlvhrk4g9xi0712xsqvdfx-ryujinx-1.1.476
+ls -la /nix/store/cy19gwig1fvlvhrk4g9xi0712xsqvdfx-ryujinx-1.1.476/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ryujinx
+
+---
+
+###### Maintainer pings
+
+cc @IvarWithoutBones @06kellyjac for [testing](https://github.com/ryantm/nixpkgs-update/blob/master/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206666
+base-commit: 6c2f10db3037986cf08f4f7da804fd8bdfaaec18
