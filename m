@@ -1,13 +1,13 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Sun, 18 Dec 2022 11:02:54 +0000
-Message-ID: <197613.rc1051577282@nixpkgs.nixlore.dev>
+Date: Sun, 18 Dec 2022 11:07:02 +0000
+Message-ID: <197613.rc1051578293@nixpkgs.nixlore.dev>
 In-Reply-To: <197613.rc1051573779@nixpkgs.nixlore.dev>
 References: <197613@nixpkgs.nixlore.dev> <197613.rc1051573779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1051577282
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1051578293
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +buildGoModule rec {
 > +  inherit pname version src;
 
-Adopted. I didn't know that you can directly reference src a line below it :).
+> https://nixos.org/manual/nix/stable/language/constructs.html#recursive-sets
 
-Many thanks for your review, learned more Nix tricks and felt a little bit stupid asking :)
+yeah, they are really cool; and it has been my pleasure!
+
+EDIT: it is just `rec { /*...*/ }` attrsets, not normal ones
