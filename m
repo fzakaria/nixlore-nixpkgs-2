@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mygui: add darwin support
-Date: Sun, 18 Dec 2022 19:42:27 +0000
-Message-ID: <205265.c1356861999@nixpkgs.nixlore.dev>
-In-Reply-To: <205265@nixpkgs.nixlore.dev>
-References: <205265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.tuxedo-keyboard: 3.0.9 -> 3.1.1
+Date: Sun, 18 Dec 2022 19:47:05 +0000
+Message-ID: <205343.c1356862733@nixpkgs.nixlore.dev>
+In-Reply-To: <205343@nixpkgs.nixlore.dev>
+References: <205343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205265#issuecomment-1356861999
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205343#issuecomment-1356862733
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1569
+This update needs to be backported, because it is a requirement for Tuxedo Control Center, which is an essential tool on Tuxedo laptops.
