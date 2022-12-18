@@ -1,43 +1,27 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hwloc: allow for optional build with CUDA
-Date: Sun, 18 Dec 2022 19:30:21 +0000
-Message-ID: <206739.patch.317cb9dba3ef@nixpkgs.nixlore.dev>
-In-Reply-To: <206739@nixpkgs.nixlore.dev>
-References: <206739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/man-db: use nativeBuildInputs
+Date: Sun, 18 Dec 2022 19:31:18 +0000
+Message-ID: <206709.rc1051653583@nixpkgs.nixlore.dev>
+In-Reply-To: <206709.patch.a6fa6abb15c2@nixpkgs.nixlore.dev>
+References: <206709@nixpkgs.nixlore.dev> <206709.patch.a6fa6abb15c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206739/commits/317cb9dba3ef1986f86ccca8593719d4c043607d
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206709#discussion_r1051653583
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hwloc/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/misc/man-db.nix b/nixos/modules/misc/man-db.nix
+> @@ -52,13 +52,11 @@ in
+> [...]
+>      environment.etc."man_db.conf".text =
+>        let
+> -        mandbForBuild = if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
+> -                          cfg.package
+> -                        else
+> -                          pkgs.buildPackages.man-db;
+> -        manualCache = pkgs.runCommand "man-cache" { } ''
+> +        manualCache = pkgs.runCommand "man-cache" {
 
-diff --git a/pkgs/development/libraries/hwloc/default.nix b/pkgs/development/libraries/hwloc/default.nix
-index b0803900e319..426f87047cd6 100644
---- a/pkgs/development/libraries/hwloc/default.nix
-+++ b/pkgs/development/libraries/hwloc/default.nix
-@@ -1,5 +1,9 @@
- { lib, stdenv, fetchurl, pkg-config, expat, ncurses, pciutils, numactl
--, x11Support ? false, libX11, cairo
-+, x11Support ? false
-+, libX11
-+, cairo
-+, enableCuda ? false
-+, cudaPackages
- }:
- 
- stdenv.mkDerivation rec {
-@@ -21,7 +25,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ expat ncurses ]
-     ++ lib.optionals x11Support [ cairo libX11 ]
--    ++ lib.optionals stdenv.isLinux [ numactl ];
-+    ++ lib.optionals stdenv.isLinux [ numactl ]
-+    ++ lib.optional enableCuda cudaPackages.cudatoolkit;
- 
-   # Since `libpci' appears in `hwloc.pc', it must be propagated.
-   propagatedBuildInputs = lib.optional stdenv.isLinux pciutils;
+For splicing to work correctly you need to put the man cache in a separate file and use callPackage to pull in man-db. However we cannot use callPackage here because `cfg.package` will also not work with splicing and always pull in the architecture that one tries to build for.
