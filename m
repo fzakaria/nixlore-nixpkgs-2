@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/i3lock: i3lock program with u2fSupport option
-Date: Sun, 18 Dec 2022 20:17:28 +0000
-Message-ID: <205578.rc1051659083@nixpkgs.nixlore.dev>
+Date: Sun, 18 Dec 2022 20:17:38 +0000
+Message-ID: <205578.rc1051659109@nixpkgs.nixlore.dev>
 In-Reply-To: <205578.patch.1cd6b0681e36@nixpkgs.nixlore.dev>
 References: <205578@nixpkgs.nixlore.dev> <205578.patch.1cd6b0681e36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205578#discussion_r1051659083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205578#discussion_r1051659109
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/programs/i3lock.nix b/nixos/modules/programs/i3lock.nix
 > @@ -0,0 +1,58 @@
 > [...]
-> +    security.wrappers.i3lock = {
-> +      setuid = true;
-> +      owner = "root";
-> +      group = "root";
-> +      source = "${cfg.package.out}/bin/i3lock";
-> +    };
 > +
-> +    security.pam.services.i3lock.u2fAuth = true;
+> +  ###### implementation
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    security.wrappers.i3lock = {
 
-it seems to be enabled always
+it is always a suid binary now
