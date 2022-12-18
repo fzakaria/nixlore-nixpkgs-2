@@ -1,27 +1,15 @@
-From: "rei284" <rei284@users.noreply.github.com>
+From: "IzumiRaine" <IzumiRaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-gtk: 0.2.7 -> 0.4.1
-Date: Sun, 18 Dec 2022 03:57:36 +0000
-Message-ID: <205364.rc1051521725@nixpkgs.nixlore.dev>
-In-Reply-To: <205364.rc1051189958@nixpkgs.nixlore.dev>
-References: <205364@nixpkgs.nixlore.dev> <205364.rc1051189958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: add option "patterns"
+Date: Sun, 18 Dec 2022 05:51:43 +0000
+Message-ID: <205479.c1356680317@nixpkgs.nixlore.dev>
+In-Reply-To: <205479@nixpkgs.nixlore.dev>
+References: <205479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205364#discussion_r1051521725
-X-GitHub-Login: rei284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205479#issuecomment-1356680317
+X-GitHub-Login: IzumiRaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/catppuccin-gtk/default.nix b/pkgs/data/themes/catppuccin-gtk/default.nix
-> @@ -4,64 +4,81 @@
-> [...]
->    src = fetchFromGitHub {
->      repo = "gtk";
->      owner = "catppuccin";
-> -    rev = "v-${version}";
-> -    sha256 = "sha256-oTAfURHMWqlKHk4CNz5cn6vO/7GmQJM2rXXGDz2e+0w=";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-OFJeuwRBjqIGdP1vPX431DtpkPYZPgvUw3KFBrIsWnE=";
-> +    fetchSubmodules = true;
-
-chmod +x the install script
+Could we backport this to 22.11? (Since this PR only adds an option without changing existing behavior.)
