@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rei284" <rei284@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] clash-geoip: 20220912 -> 20221212
-Date: Sun, 18 Dec 2022 01:57:59 +0000
-Message-ID: <205275.c1356624990@nixpkgs.nixlore.dev>
-In-Reply-To: <205275@nixpkgs.nixlore.dev>
-References: <205275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-gtk: 0.2.7 -> 0.4.1
+Date: Sun, 18 Dec 2022 03:57:36 +0000
+Message-ID: <205364.rc1051521725@nixpkgs.nixlore.dev>
+In-Reply-To: <205364.rc1051189958@nixpkgs.nixlore.dev>
+References: <205364@nixpkgs.nixlore.dev> <205364.rc1051189958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205275#issuecomment-1356624990
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205364#discussion_r1051521725
+X-GitHub-Login: rei284
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 @Mic92 @Mic92
+> diff --git a/pkgs/data/themes/catppuccin-gtk/default.nix b/pkgs/data/themes/catppuccin-gtk/default.nix
+> @@ -4,64 +4,81 @@
+> [...]
+>    src = fetchFromGitHub {
+>      repo = "gtk";
+>      owner = "catppuccin";
+> -    rev = "v-${version}";
+> -    sha256 = "sha256-oTAfURHMWqlKHk4CNz5cn6vO/7GmQJM2rXXGDz2e+0w=";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-OFJeuwRBjqIGdP1vPX431DtpkPYZPgvUw3KFBrIsWnE=";
+> +    fetchSubmodules = true;
+
+chmod +x the install script
