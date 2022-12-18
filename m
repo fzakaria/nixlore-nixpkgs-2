@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-cts: init at 1.3.4.1
-Date: Sun, 18 Dec 2022 14:11:38 +0000
-Message-ID: <202854.rc1051610366@nixpkgs.nixlore.dev>
-In-Reply-To: <202854.patch.0b7ec912c93e@nixpkgs.nixlore.dev>
-References: <202854@nixpkgs.nixlore.dev> <202854.patch.0b7ec912c93e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-modemmanager-exporter: 0.1.0 -> 0.2.0
+Date: Sun, 18 Dec 2022 14:31:59 +0000
+Message-ID: <202849.merged.1671373919@nixpkgs.nixlore.dev>
+In-Reply-To: <202849@nixpkgs.nixlore.dev>
+References: <202849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202854#discussion_r1051610366
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202849
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/vulkan-cts/default.nix b/pkgs/tools/graphics/vulkan-cts/default.nix
-> @@ -0,0 +1,143 @@
-> [...]
-> +    hash = "sha256-t1UMJnYONWOtOxc9zUgxr901QFNvqkgurjpFA8UzhYc=";
-> +  };
-> +  vulkan-docs = fetchFromGitHub {
-> +    owner = "KhronosGroup";
-> +    repo = "Vulkan-Docs";
-> +    rev = "135da3a538263ef0d194cab25e2bb091119bdc42";
-> +    hash = "sha256-VZ8JxIuOEG7IjsVcsJOcC+EQeZbd16/+czLcO9t7dY4=";
-> +  };
-
-At least a few of those dependencies are already packaged in `nixpkgs`. Why not use them?
+Merged into master as d716d64a8ed3a47e6cd064a533d151af50efa5e1.
