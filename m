@@ -1,26 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 24.3 -> 25.1
-Date: Sun, 18 Dec 2022 12:12:09 +0000
-Message-ID: <205988.c1356785211@nixpkgs.nixlore.dev>
-In-Reply-To: <205988@nixpkgs.nixlore.dev>
-References: <205988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
+Date: Sun, 18 Dec 2022 12:54:57 +0000
+Message-ID: <205636.rc1051595252@nixpkgs.nixlore.dev>
+In-Reply-To: <205636.rc1051495119@nixpkgs.nixlore.dev>
+References: <205636@nixpkgs.nixlore.dev> <205636.rc1051495119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205988#issuecomment-1356785211
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1051595252
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Please let me know if this is not OK and the patch should be fixed :)
+> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
+> @@ -0,0 +1,221 @@
+> [...]
+> +
+> +      successHttpResponseCode = mkOption {
+> +        type = types.nullOr types.ints.positive;
+> +        default = null;
+> +        description = mdDoc "This specifies the HTTP status code to be returned upon a successful hook call.";
+> +      };
+> +
+> +      # TODO: add other options from https://github.com/adnanh/webhook/blob/master/docs/Hook-Definition.md
 
-ofBorg complaining:
-
-> [ 82%] Building CXX object Source/CMakeFiles/CMakeLib.dir/cmGlobalXCodeGenerator.cxx.o
-> /tmp/nix-build-cmake-boot-3.25.1.drv-0/cmake-3.25.1/Source/cmGlobalXCodeGenerator.cxx:61:14: fatal error: 'ApplicationServices/ApplicationServices.h' file not found
-> \#    include <ApplicationServices/ApplicationServices.h>
->              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-> 1 error generated.
-> make[2]: *** [Source/CMakeFiles/CMakeLib.dir/build.make:4696: Source/CMakeFiles/CMakeLib.dir/cmGlobalXCodeGenerator.cxx.o] Error 1
-> make[1]: *** [CMakeFiles/Makefile2:2115: Source/CMakeFiles/CMakeLib.dir/all] Error 2
-> make: *** [Makefile:166: all] Error 2
+The hooks are now freeform
