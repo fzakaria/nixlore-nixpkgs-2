@@ -1,88 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.tablib: use optional-dependencies
-Date: Sun, 18 Dec 2022 18:50:49 +0000
-Message-ID: <206735.patch.8ccd98536a52@nixpkgs.nixlore.dev>
-In-Reply-To: <206735@nixpkgs.nixlore.dev>
-References: <206735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] srsran: 22.04.1 -> 2.10
+Date: Sun, 18 Dec 2022 18:51:05 +0000
+Message-ID: <206736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206735/commits/8ccd98536a523a83273308c874a52af097dcc9f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206736
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tablib/default.nix         | 47 +++++++++++++++----
- 1 file changed, 37 insertions(+), 10 deletions(-)
+###### Description of changes
+https://github.com/srsran/srsRAN/blob/master/CHANGELOG
 
-diff --git a/pkgs/development/python-modules/tablib/default.nix b/pkgs/development/python-modules/tablib/default.nix
-index 25631f3b4cb0..f07691abdca7 100644
---- a/pkgs/development/python-modules/tablib/default.nix
-+++ b/pkgs/development/python-modules/tablib/default.nix
-@@ -1,14 +1,14 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, pythonOlder
- , odfpy
- , openpyxl
- , pandas
--, setuptools-scm
- , pytestCheckHook
--, pytest-cov
-+, pythonOlder
- , pyyaml
-+, setuptools-scm
-+, tabulate
- , unicodecsv
- , xlrd
- , xlwt
-@@ -35,13 +35,40 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
--    odfpy
--    openpyxl
--    pyyaml
--    xlrd
--    xlwt
--  ];
-+  passthru.optional-dependencies = {
-+    all = [
-+      # markuppy
-+      odfpy
-+      openpyxl
-+      pandas
-+      pyyaml
-+      tabulate
-+      xlrd
-+      xlwt
-+    ];
-+    cli = [
-+      tabulate
-+    ];
-+    html = [
-+      # markuppy
-+    ];
-+    ods = [
-+      odfpy
-+    ];
-+    pandas = [
-+      pandas
-+    ];
-+    xls = [
-+      xlrd
-+      xlwt
-+    ];
-+    xlsx = [
-+      openpyxl
-+    ];
-+    yaml = [
-+      pyyaml
-+    ];
-+  };
- 
-   checkInputs = [
-     pandas
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206736
+base-commit: 94e02f5bd2cd07e89539fa03ca62e56263ac2e40
