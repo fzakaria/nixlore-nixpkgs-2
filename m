@@ -1,29 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
-Date: Sun, 18 Dec 2022 15:14:55 +0000
-Message-ID: <205636.rc1051620276@nixpkgs.nixlore.dev>
-In-Reply-To: <205636.rc1051495084@nixpkgs.nixlore.dev>
-References: <205636@nixpkgs.nixlore.dev> <205636.rc1051495084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/i3lock: i3lock program with u2fSupport option
+Date: Sun, 18 Dec 2022 16:29:15 +0000
+Message-ID: <205578.c1356832280@nixpkgs.nixlore.dev>
+In-Reply-To: <205578@nixpkgs.nixlore.dev>
+References: <205578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1051620276
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205578#issuecomment-1356832280
+X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +  # We might merge with "or" (perhaps?), but until then, allow only a single definition.
-> +  typeTriggerRule = types.uniq types.attrs;
-> +
-> +in {
-> +  options = {
-> +    services.webhook = {
-> +      enable = mkEnableOption (mdDoc ''
-> +        [Webhook] is server written in Go, that allows you to create HTTP endpoints (hooks),
-
-```suggestion
-        [Webhook] is a server written in Go that allows you to create HTTP endpoints (hooks),
-```
+@RaitoBezarius What do you think about that?
+Tested all the edited packages and everything seems to be working nicely.
+Also thanks to your recommendations it looks much cleaner as well.
