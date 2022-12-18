@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kapp: 0.54.0 -> 0.54.1
-Date: Sun, 18 Dec 2022 10:34:46 +0000
-Message-ID: <205444.merged.1671359686@nixpkgs.nixlore.dev>
-In-Reply-To: <205444@nixpkgs.nixlore.dev>
-References: <205444@nixpkgs.nixlore.dev>
+Subject: Re: Libreoffice fails to evaluate on i686-linux
+Date: Sun, 18 Dec 2022 11:47:44 +0000
+Message-ID: <205415.c1356781126@nixpkgs.nixlore.dev>
+In-Reply-To: <205415@nixpkgs.nixlore.dev>
+References: <205415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205444
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205415#issuecomment-1356781126
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04f574a1c0fde90b51bf68198e2297ca4e7cccf4.
+If there is no working JDK on i686-linux, maybe link the issue about this fact here…
