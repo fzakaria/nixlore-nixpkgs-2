@@ -1,40 +1,37 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] acl2: remove python2 usage
-Date: Sun, 18 Dec 2022 11:08:23 +0000
-Message-ID: <206691.patch.88f3d5447617@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] babashka: 1.0.166 -> 1.0.167
+Date: Sun, 18 Dec 2022 11:08:24 +0000
+Message-ID: <206691.patch.6a31721355ad@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/88f3d54476175e3d089971343cf274c5af9938a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/6a31721355ad1e474a8565e5c4f0179a7888b62d
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7163503e90b12a35bbe47c7e657a140cd14c5b0c)
+(cherry picked from commit 6242ca0d36deda3d36326df6c68dc516ea9fe453)
 ---
- pkgs/development/interpreters/acl2/default.nix | 4 ++--
+ pkgs/development/interpreters/clojure/babashka.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
-index e42f26f0bdaf..9953eaa3144c 100644
---- a/pkgs/development/interpreters/acl2/default.nix
-+++ b/pkgs/development/interpreters/acl2/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, callPackage, fetchFromGitHub, runCommandLocal, makeWrapper, substituteAll
- , sbcl, bash, which, perl, hostname
--, openssl, glucose, minisat, abc-verifier, z3, python2
-+, openssl, glucose, minisat, abc-verifier, z3, python3
- , certifyBooks ? true
- } @ args:
+diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
+index c44628401a80..3cc287c50352 100644
+--- a/pkgs/development/interpreters/clojure/babashka.nix
++++ b/pkgs/development/interpreters/clojure/babashka.nix
+@@ -2,11 +2,11 @@
  
-@@ -50,7 +50,7 @@ in stdenv.mkDerivation rec {
-     which perl hostname
-     # Some of the books require one or more of these external tools:
-     glucose minisat abc-verifier libipasir
--    z3 (python2.withPackages (ps: [ ps.z3 ]))
-+    z3 (python3.withPackages (ps: [ ps.z3 ]))
-   ];
+ buildGraalvmNativeImage rec {
+   pname = "babashka";
+-  version = "1.0.166";
++  version = "1.0.167";
  
-   # NOTE: Parallel building can be memory-intensive depending on the number of
+   src = fetchurl {
+     url = "https://github.com/babashka/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
+-    sha256 = "sha256-MrUs6pXu/+QodQl7eatXwmMMsgarxMy2q4o51cxugBA=";
++    sha256 = "sha256-tqhl2d0HZJNVP3EX2y5YiOmCgJsXegUUO91+f9MxQyU=";
+   };
+ 
+   executable = "bb";
