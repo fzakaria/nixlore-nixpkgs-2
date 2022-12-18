@@ -1,33 +1,62 @@
-From: "Shadaj Laddad" <shadaj@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] racket: mark as unbroken on darwin
-Date: Sun, 18 Dec 2022 11:07:32 +0000
-Message-ID: <206691.patch.bb50c3162daa@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.tensorflow: 2.10.0 -> 2.10.1
+Date: Sun, 18 Dec 2022 11:07:33 +0000
+Message-ID: <206691.patch.dbdfc8637429@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/bb50c3162daac0bbcfb5d7015cb232e664547540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/dbdfc86374295652fa7d79ae3bdfc2ed13af3ce3
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#203587 fixed failures on darwin, so the package now builds fine
-
-(cherry picked from commit 3b1c417a3f493850b0a6d08cdf87aa0d205050f0)
+(cherry picked from commit 5a5c6d3fdc0fdb5bef79699f09b346582cefe1f7)
 ---
- pkgs/development/interpreters/racket/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../python-modules/tensorflow/default.nix       | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 41e196d00fb5..577f4c0fcf2c 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -136,7 +136,6 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = false;
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index c8308b2f80ac..9cfcdd0cd6be 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -76,7 +76,7 @@ let
  
-   meta = with lib; {
--    broken = stdenv.isDarwin;
-     description = "A programmable programming language";
-     longDescription = ''
-       Racket is a full-spectrum programming language. It goes beyond
+   tfFeature = x: if x then "1" else "0";
+ 
+-  version = "2.10.0";
++  version = "2.10.1";
+   variant = if cudaSupport then "-gpu" else "";
+   pname = "tensorflow${variant}";
+ 
+@@ -190,7 +190,7 @@ let
+       owner = "tensorflow";
+       repo = "tensorflow";
+       rev = "v${version}";
+-      hash = "sha256-Y6cujiMoQXKQlsLBr7d0T278ltdd00IfsTRycJbRVN4=";
++      hash = "sha256-AYHUtJEXYZdVDigKZo7mQnV+PDeQg8mi45YH18qXHZA=";
+     };
+ 
+     # On update, it can be useful to steal the changes from gentoo
+@@ -369,13 +369,14 @@ let
+     fetchAttrs = {
+       # cudaSupport causes fetch of ncclArchive, resulting in different hashes
+       sha256 = if cudaSupport then
+-        "sha256-KtVReqHL3zxE8TPrqIerSOt59Mgke/ftoFZKMzgX/u8="
++        "sha256-SudzMTxfifKJJso6haCgOD2dXeAhYSXHA2nzq1ErTHg="
++      else if stdenv.isDarwin then
++        # FIXME: this checksum is currently wrong, since the tensorflow dependency fetch is broken on darwin
++        "sha256-j2k9Q+k41444nP1VjjkkNjXRov1uAda4RCMDMAthjr0="
++      else if stdenv.isAarch64 then
++        "sha256-ZbCNZSHF9of+KGTNEqFdKQ44MVNto/rTyo2XEsKXISg="
+       else
+-        if stdenv.isDarwin then
+-          # FIXME: this checksum is currently wrong, since the tensorflow dependency fetch is broken on darwin
+-          "sha256-j2k9Q+k41nq5nP1VjjkkNjXRov1uAda4RCMDMAthjr0="
+-        else
+-          "sha256-zH3xNFEU2JR0Ww8bpD4mCiorGtao0WVPP4vklVMgS4A=";
++        "sha256-bwZwK24DlUevN5gIdKmBkq1dJpn0i2H4hq+IN77BzjE=";
+     };
+ 
+     buildAttrs = {
