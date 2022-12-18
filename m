@@ -1,25 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: build ldb/sst_dump tools
-Date: Sun, 18 Dec 2022 16:48:13 +0000
-Message-ID: <206354.c1356834782@nixpkgs.nixlore.dev>
-In-Reply-To: <206354@nixpkgs.nixlore.dev>
-References: <206354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 1.1.72 -> 1.1.74
+Date: Sun, 18 Dec 2022 16:51:00 +0000
+Message-ID: <206425.c1356835130@nixpkgs.nixlore.dev>
+In-Reply-To: <206425@nixpkgs.nixlore.dev>
+References: <206425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206354#issuecomment-1356834782
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206425#issuecomment-1356835130
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though this breaks `pkgsStatic.rocksdb`:
+Result of `nixpkgs-review pr 206425` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-installing
-patchelf: cannot find section '.dynamic'. The input file is most likely statically linked
-patchelf: cannot find section '.dynamic'. The input file is most likely statically linked
-```
+  2 packages built:
 
-Probably have to skip the `patchelf` in this case.
-
-@ofborg build pkgsStatic.rocksdb
+- factorio (factorio-experimental)
+- factorio-headless (factorio-headless-experimental)
