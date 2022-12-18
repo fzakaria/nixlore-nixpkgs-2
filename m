@@ -1,15 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] xivlauncher: 1.0.1.0 -> 1.0.2
-Date: Sat, 17 Dec 2022 19:49:13 +0000
-Message-ID: <199054.closed.1671306553@nixpkgs.nixlore.dev>
-In-Reply-To: <199054@nixpkgs.nixlore.dev>
-References: <199054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-server: 4.0.1 -> 4.8.3
+Date: Sun, 18 Dec 2022 19:27:50 +0000
+Message-ID: <198791.merged.1671391670@nixpkgs.nixlore.dev>
+In-Reply-To: <198791@nixpkgs.nixlore.dev>
+References: <198791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199054
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198791
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 510e1ed5ebd503e4573afcb5c8c95686e70d74af.
