@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: Fix File Open Dialog
-Date: Sun, 18 Dec 2022 15:23:36 +0000
-Message-ID: <206580.c1356821358@nixpkgs.nixlore.dev>
-In-Reply-To: <206580@nixpkgs.nixlore.dev>
-References: <206580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinegrow: add version 7, keep version 6
+Date: Sun, 18 Dec 2022 15:23:37 +0000
+Message-ID: <206717.c1356821361@nixpkgs.nixlore.dev>
+In-Reply-To: <206717@nixpkgs.nixlore.dev>
+References: <206717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206580#issuecomment-1356821358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206717#issuecomment-1356821361
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
