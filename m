@@ -1,91 +1,39 @@
-From: "Aaqa Ishtyaq" <aaqaishtyaq@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iay: init at v0.4.0
-Date: Sun, 18 Dec 2022 10:13:27 +0000
-Message-ID: <206688.patch.1bf3622e485e@nixpkgs.nixlore.dev>
-In-Reply-To: <206688@nixpkgs.nixlore.dev>
-References: <206688@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_martin:_0.6.1_=E2=86=92_0.6.2?=
+Date: Sun, 18 Dec 2022 10:16:27 +0000
+Message-ID: <206689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206688/commits/1bf3622e485e7fc724ca3e1fb98b0b2aa1fc14c3
-X-GitHub-Login: aaqaishtyaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206689
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add bash/zsh prompt (aaqaishtyaq/iay).
+###### Description of changes
+[Changelog](https://github.com/maplibre/martin/releases/tag/v0.6.2)
 
-Signed-off-by: Aaqa Ishtyaq <aaqaishtyaq@gmail.com>
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/iay/default.nix | 47 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  4 +++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/tools/misc/iay/default.nix
-
-diff --git a/pkgs/tools/misc/iay/default.nix b/pkgs/tools/misc/iay/default.nix
-new file mode 100644
-index 000000000000..9c8b0a47ab86
---- /dev/null
-+++ b/pkgs/tools/misc/iay/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, openssl
-+, pkg-config
-+, AppKit
-+, Cocoa
-+, Foundation
-+, Security
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "iay";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "aaqaishtyaq";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0r2yp34gxkh32amrysfj1jg543dh0kyqxzcx0zyi6a8y9232d8ky";
-+  };
-+
-+  cargoHash = "sha256-SMqiwM6LrXXjV4Mb2BY9WbeKKPkxiYxPyZ4aepVIAqU=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    openssl
-+  ]
-+  ++ lib.optionals stdenv.isDarwin [
-+    AppKit
-+    Cocoa
-+    Foundation
-+    Security
-+  ];
-+
-+  NIX_LDFLAGS = lib.optionals stdenv.isDarwin [ "-framework" "AppKit" ];
-+
-+  meta = with lib; {
-+    description =
-+      "Minimalistic, blazing-fast, and extendable prompt for bash and zsh";
-+    homepage = "https://github.com/aaqaishtyaq/iay";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ aaqaishtyaq ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ccdec4f5573..6a329deb0a6c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14624,6 +14624,10 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
-+  iay = callPackage ../tools/misc/iay {
-+    inherit (darwin.apple_sdk.frameworks) AppKit Security Foundation Cocoa;
-+  };
-+
-   idrisPackages = dontRecurseIntoAttrs (callPackage ../development/idris-modules {
-     idris-no-deps = haskellPackages.idris;
-   });
+GitHub: https://github.com/NixOS/nixpkgs/pull/206689
+base-commit: 22801996532436424d67588e0869669bb2133db3
