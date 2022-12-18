@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] evcc: 0.108.2 -> 0.108.3
-Date: Sun, 18 Dec 2022 11:08:16 +0000
-Message-ID: <206691.patch.2daf274e97fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] Merge pull request #204008 from NixOS/backport-204007-to-release-22.11
+Date: Sun, 18 Dec 2022 11:08:17 +0000
+Message-ID: <206691.patch.da12bb299b29@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/2daf274e97fd3212e67d96baaed1f01d10aace67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/da12bb299b2941299b1de24fbd92c5dd35de40e9
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7b16c6ed61dff729e30c964365c3a4a49e671ec4)
----
- pkgs/servers/home-automation/evcc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
-index f9726fb62d72..bd611627908e 100644
---- a/pkgs/servers/home-automation/evcc/default.nix
-+++ b/pkgs/servers/home-automation/evcc/default.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule rec {
-   pname = "evcc";
--  version = "0.108.2";
-+  version = "0.108.3";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = pname;
-     rev = version;
--    hash = "sha256-vhgqsKwgK27cbmyoTdR6QFCKrG5tRfSutp6DsDDsCTU=";
-+    hash = "sha256-jBUKMsSpcMoW4v9S5pCpojoYzFASj8hmWPzUcqL3doQ=";
-   };
- 
-   vendorHash = "sha256-10W1BNHcdP77m7lJ/mc+jQeUigoUid3K0wI4bUm5y+s=";
+[nixlore: commit da12bb299b2941299b1de24fbd92c5dd35de40e9 is a merge and has no patch of its own.]
