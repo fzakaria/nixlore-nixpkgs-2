@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "aaqaishtyaq" <aaqaishtyaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pciutils: 3.8.0 -> 3.9.0
-Date: Sun, 18 Dec 2022 13:09:40 +0000
-Message-ID: <206701.c1356795202@nixpkgs.nixlore.dev>
-In-Reply-To: <206701@nixpkgs.nixlore.dev>
-References: <206701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iay: init at 0.4.0
+Date: Sun, 18 Dec 2022 13:10:14 +0000
+Message-ID: <206688.rc1051597813@nixpkgs.nixlore.dev>
+In-Reply-To: <206688.rc1051595100@nixpkgs.nixlore.dev>
+References: <206688@nixpkgs.nixlore.dev> <206688.rc1051595100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206701#issuecomment-1356795202
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206688#discussion_r1051597813
+X-GitHub-Login: aaqaishtyaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for the review spam. 0 days since I picked the wrong target branch /o\
+> diff --git a/pkgs/tools/misc/iay/default.nix b/pkgs/tools/misc/iay/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    sha256 = "0r2yp34gxkh32amrysfj1jg543dh0kyqxzcx0zyi6a8y9232d8ky";
+> +  };
+> +
+> +  cargoHash = "sha256-SMqiwM6LrXXjV4Mb2BY9WbeKKPkxiYxPyZ4aepVIAqU=";
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "iay! The minimalistic, blazing-fast, and extendable prompt for bash and zsh.";
+
+Done. Thank you.
