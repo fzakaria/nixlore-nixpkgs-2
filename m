@@ -1,76 +1,104 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-aggregate-exporter: init at 3.0.0
-Date: Sun, 18 Dec 2022 13:27:03 +0000
-Message-ID: <206703.patch.d1b9e0a550d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prometheus-aggregate-exporter: add module
+Date: Sun, 18 Dec 2022 13:27:04 +0000
+Message-ID: <206703.patch.3f13bed53c42@nixpkgs.nixlore.dev>
 In-Reply-To: <206703@nixpkgs.nixlore.dev>
 References: <206703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206703/commits/d1b9e0a550d822262f93af37536decebc532fe2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206703/commits/3f13bed53c42fca1694e8d1d6938638ef1acf551
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../prometheus/aggregate-exporter.nix         | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/servers/monitoring/prometheus/aggregate-exporter.nix
+ .../monitoring/prometheus/exporters.nix       |  1 +
+ .../prometheus/exporters/aggregate.nix        | 41 +++++++++++++++++++
+ nixos/tests/prometheus-exporters.nix          | 13 ++++++
+ 3 files changed, 55 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/aggregate.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/aggregate-exporter.nix b/pkgs/servers/monitoring/prometheus/aggregate-exporter.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 2451f46ba7d7..97258697c7c0 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -21,6 +21,7 @@ let
+   #  `serviceOpts.script` or `serviceOpts.serviceConfig.ExecStart`
+ 
+   exporterOpts = genAttrs [
++    "aggregate"
+     "apcupsd"
+     "artifactory"
+     "bind"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/aggregate.nix b/nixos/modules/services/monitoring/prometheus/exporters/aggregate.nix
 new file mode 100644
-index 000000000000..4d127fcef655
+index 000000000000..7648a5283b58
 --- /dev/null
-+++ b/pkgs/servers/monitoring/prometheus/aggregate-exporter.nix
-@@ -0,0 +1,38 @@
-+{ lib, buildGoModule, fetchFromGitHub, nixosTests, fetchpatch
++++ b/nixos/modules/services/monitoring/prometheus/exporters/aggregate.nix
+@@ -0,0 +1,41 @@
++{
++  config,
++  lib,
++  pkgs,
++  options,
 +}:
-+buildGoModule rec {
-+  pname = "prometheus-aggregate-exporter";
-+  version = "3.0.0";
++with lib; let
++  cfg = config.services.prometheus.exporters.aggregate;
 +
-+  patches = [(fetchpatch {
-+    url = "https://github.com/kampka/prometheus-aggregate-exporter/commit/723520f41773fff9ff1c0d0db71c0f3aa4ce55d1.patch";
-+    sha256 = "sha256-j2niNPsL9y7g0bZ/LRSNSU2neKrTzcUcsuwiR+xQ7sI=";
-+  })];
-+
-+  src = fetchFromGitHub {
-+    owner = "warmans";
-+    repo = "prometheus-aggregate-exporter";
-+    rev = "v${version}";
-+    sha256 = "sha256-514Ti07HQLBife2lqGmISsAgN+EJLF8KLL7rwBG6Amo=";
++  enabledExporters = lib.filterAttrs (name: value: value.enable) (lib.filterAttrs (name: value: name != "aggregate" && name != "assertions" && name != "warnings") config.services.prometheus.exporters);
++in {
++  port = 9999;
++  extraOpts = {
++    enableLocalExporters = mkOption {
++      type = types.bool;
++      default = true;
++      description = lib.mdDoc ''
++        Enables aggregation for all locally enabled exporters
++      '';
++    };
++    exporters = mkOption {
++      type = types.listOf types.str;
++      default = [];
++      example = ["http://localhost:8080/metrics"];
++      description = lib.mdDoc ''
++        Addresses of additional exporters to be aggregated.
++      '';
++    };
 +  };
-+
-+  vendorSha256 = "sha256-EejTaOq/25q5cA10IiWFOhB0GplnS4oiKSjt7DJAo/I=";
-+
-+  postBuild = ''
-+    mv $GOPATH/bin/cmd $GOPATH/bin/aggregate_exporter
-+    rm $GOPATH/bin/fixture
-+  '';
-+  ldflags = [
-+    "-X main.Version=${version}"
-+  ];
-+  doCheck = false;
-+
-+  passthru.tests = { inherit (nixosTests.prometheus-exporters) aggregate; };
-+
-+  meta = with lib; {
-+    description = "Aggregate prometheus exporters into a single endpoint";
-+    homepage = "https://github.com/warmans/prometheus-aggregate-exporter";
-+    changelog = "https://github.com/warmans/prometheus-aggregate-exporter/releases";
-+    license = licenses.mit;
++  serviceOpts = {
++    serviceConfig = {
++      ExecStart = let
++        aggregates = lib.concatStringsSep "," ((lib.attrValues (lib.mapAttrs (name: value: "${name}=http://localhost:${builtins.toString value.port}/metrics") enabledExporters)) ++ cfg.exporters);
++      in ''
++        ${pkgs.prometheus-aggregate-exporter}/bin/aggregate_exporter \
++          -targets "${aggregates}" \
++          -server.bind ${cfg.listenAddress}:${toString cfg.port} ${concatStringsSep " " cfg.extraFlags}
++      '';
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ccdec4f5573..ef62a3e6e92b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24524,6 +24524,7 @@ with pkgs;
-   prom2json = callPackage ../servers/monitoring/prometheus/prom2json.nix { };
-   prometheus = callPackage ../servers/monitoring/prometheus { };
-   prometheus-alertmanager = callPackage ../servers/monitoring/prometheus/alertmanager.nix { };
-+  prometheus-aggregate-exporter = callPackage ../servers/monitoring/prometheus/aggregate-exporter.nix { };
-   prometheus-apcupsd-exporter = callPackage ../servers/monitoring/prometheus/apcupsd-exporter.nix { };
-   prometheus-artifactory-exporter = callPackage ../servers/monitoring/prometheus/artifactory-exporter.nix { };
-   prometheus-aws-s3-exporter = callPackage ../servers/monitoring/prometheus/aws-s3-exporter.nix { };
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 7264bd5a498a..e0c797ee009c 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -59,6 +59,19 @@ let
+   */
+ 
+   exporterTests = {
++    aggregate = {
++      exporterConfig = {
++        enable = true;
++      };
++      metricProvider = {
++        services.prometheus.exporters.node.enable = true;
++      };
++      exporterTest = ''
++        wait_for_unit("prometheus-aggregate-exporter.service")
++        wait_for_open_port(9999)
++        succeed("curl -sSf http://localhost:9999/metrics | grep 'node_procs_running'")
++      '';
++    };
+     apcupsd = {
+       exporterConfig = {
+         enable = true;
