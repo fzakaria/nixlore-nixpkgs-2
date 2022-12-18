@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .
-Date: Sun, 18 Dec 2022 11:39:39 +0000
-Message-ID: <206469.c1356779842@nixpkgs.nixlore.dev>
-In-Reply-To: <206469@nixpkgs.nixlore.dev>
-References: <206469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgbrd-grabber: 7.9.1 -> 7.10.0
+Date: Sun, 18 Dec 2022 11:52:10 +0000
+Message-ID: <206466.merged.1671364330@nixpkgs.nixlore.dev>
+In-Reply-To: <206466@nixpkgs.nixlore.dev>
+References: <206466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206469#issuecomment-1356779842
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206466
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have always assumed LibreOffice just finds the fonts fontconfig finds, I am surprised if the outcome is otherwise. Are the fonts LibreOffice does find installed system-wide or also into profile? (But maybe there are some nontrivial Chinese-related features LibreOffice fails to understand? Not qualified to say)
+Merged into master as 58a02bb65da886e526e0ea37f84d34dbd4308323.
