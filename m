@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infra: 0.17.1 -> 0.20.0
-Date: Sun, 18 Dec 2022 14:35:29 +0000
-Message-ID: <203008.merged.1671374129@nixpkgs.nixlore.dev>
-In-Reply-To: <203008@nixpkgs.nixlore.dev>
-References: <203008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxyHTTP3: add http/3 support
+Date: Sun, 18 Dec 2022 15:46:17 +0000
+Message-ID: <202922.closed.1671378377@nixpkgs.nixlore.dev>
+In-Reply-To: <202922@nixpkgs.nixlore.dev>
+References: <202922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203008
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202922
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daaeb2a5269cbff4a88a162fed8a4c20943896c4.
+Closed without merging.
