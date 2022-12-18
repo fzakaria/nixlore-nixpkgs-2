@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] ft2-clone: 1.61 -> 1.62
-Date: Sun, 18 Dec 2022 11:08:26 +0000
-Message-ID: <206691.patch.46ed76799ceb@nixpkgs.nixlore.dev>
-In-Reply-To: <206691@nixpkgs.nixlore.dev>
-References: <206691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xray: 1.6.1 -> 1.6.6-2
+Date: Sun, 18 Dec 2022 11:21:39 +0000
+Message-ID: <206692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/46ed76799ceb3d1f52ec7b0ab583353821105f78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206692
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b3f7ea4e42887ff826af7a3b02a749a0f0ecf517)
----
- pkgs/applications/audio/ft2-clone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+…/v1.6.6-2
 
-diff --git a/pkgs/applications/audio/ft2-clone/default.nix b/pkgs/applications/audio/ft2-clone/default.nix
-index 5b1fbbb2d7df..d4584e191d50 100644
---- a/pkgs/applications/audio/ft2-clone/default.nix
-+++ b/pkgs/applications/audio/ft2-clone/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ft2-clone";
--  version = "1.61";
-+  version = "1.62";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "ft2-clone";
-     rev = "v${version}";
--    sha256 = "sha256-dm+l+CECsr3TzL1ZGAqW+NLQXNh5JRtdYVROKOjKMXY=";
-+    sha256 = "sha256-PHDkCE30sVAFXHjG8d/4ETSDS2KO/j43iMMW0PhCFgI=";
-   };
- 
-   # Adapt the linux-only CMakeLists to darwin (more reliable than make-macos.sh)
+###### Description of changes
+
+new version with important functionality (xtls-vision)
+
+https://github.com/XTLS/Xray-core/releases/tag/v1.6.6-2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206692
+base-commit: 04f574a1c0fde90b51bf68198e2297ca4e7cccf4
