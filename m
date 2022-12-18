@@ -1,19 +1,22 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fsautocomplete: init at 0.58.2
-Date: Sun, 18 Dec 2022 09:45:36 +0000
-Message-ID: <206407.rc1051564645@nixpkgs.nixlore.dev>
-In-Reply-To: <206407.patch.618b935c67a9@nixpkgs.nixlore.dev>
-References: <206407@nixpkgs.nixlore.dev> <206407.patch.618b935c67a9@nixpkgs.nixlore.dev>
+Date: Sun, 18 Dec 2022 09:53:13 +0000
+Message-ID: <206407.rc1051565989@nixpkgs.nixlore.dev>
+In-Reply-To: <206407.rc1051564479@nixpkgs.nixlore.dev>
+References: <206407@nixpkgs.nixlore.dev> <206407.rc1051564479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206407#discussion_r1051564645
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206407#discussion_r1051565989
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/fsautocomplete/default.nix b/pkgs/development/tools/fsautocomplete/default.nix
-> @@ -0,0 +1,53 @@
-> +{ buildDotnetModule, mkNugetDeps, emptyFile, lib, dotnet-sdk }:
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
+> @@ -54,11 +55,12 @@ in
+>      } ./dotnet-install-hook.sh) { };
+>  
+>    dotnetFixupHook = callPackage ({ }:
+> +    let dep = if isDotnetTool then dotnet-sdk else dotnet-runtime; in
 
-Overall looks ok, however I would really prefer if the package was built from source instead of downloaded from nuget
+All dotnet tools need full sdk in order to work. I guess it's logical because usually tools are used at build-time.
