@@ -1,17 +1,19 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/21]_rocm-related:_5.4.0_=E2=86=92_5.4.1_&_various?= =?utf-8?q?_fixes/changes?=
-Date: Sun, 18 Dec 2022 14:40:29 +0000
-Message-ID: <206421.c1356813613@nixpkgs.nixlore.dev>
-In-Reply-To: <206421@nixpkgs.nixlore.dev>
-References: <206421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvc5: 1.0.2 -> 1.0.3
+Date: Sun, 18 Dec 2022 14:57:09 +0000
+Message-ID: <206302.r1222040276@nixpkgs.nixlore.dev>
+In-Reply-To: <206302@nixpkgs.nixlore.dev>
+References: <206302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206421#issuecomment-1356813613
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206302#pullrequestreview-1222040276
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marking ready for review.
-Rebuilt everything, ``nixpkgs-review`` is too large to fully do.
-Will post results of a subset soon.
+Approved.
+
+`nixpkgs-review` happy, binary runs, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
