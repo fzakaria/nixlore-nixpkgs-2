@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib: add apply and callWith
-Date: Sun, 18 Dec 2022 18:20:21 +0000
-Message-ID: <206619.rc1051644902@nixpkgs.nixlore.dev>
+Date: Sun, 18 Dec 2022 18:21:22 +0000
+Message-ID: <206619.rc1051644981@nixpkgs.nixlore.dev>
 In-Reply-To: <206619.rc1051501050@nixpkgs.nixlore.dev>
 References: <206619@nixpkgs.nixlore.dev> <206619.rc1051501050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206619#discussion_r1051644902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206619#discussion_r1051644981
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +     nix-repl> lib.apply ( { x, y }: x + y ) { x = 1; y = 2; z = -1; }
 > +     3
 
-I don't think yours actually makes it lazy though?
-
-```
-nix-repl> lib.fix (lib.applyArgs ({ a, b }: { a = b; b = 1; }) )
-error: infinite recursion encountered
-```
-
-Maybe this looks like making up requirements, which in a way it is, but I'm concerned about function sprawl. As in [the Fairbairn threshold](https://wiki.haskell.org/Fairbairn_threshold).
+It's a real tragedy that we have an incentive to inline frequently called functions like this to gain better performance.
