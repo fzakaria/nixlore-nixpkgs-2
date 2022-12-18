@@ -1,36 +1,42 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] ocamlPackages.batteries: set strictDeps
-Date: Sun, 18 Dec 2022 19:39:47 +0000
-Message-ID: <206742.patch.74beb55f91a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] buildLuaPackage: adapt to native check inputs
+Date: Sun, 18 Dec 2022 19:39:48 +0000
+Message-ID: <206742.patch.b7042dc36ab6@nixpkgs.nixlore.dev>
 In-Reply-To: <206742@nixpkgs.nixlore.dev>
 References: <206742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742/commits/74beb55f91a1a48b90bab55937926dbded752d33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742/commits/b7042dc36ab6f812068a59c0dd9fb459841a93f4
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/batteries/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/lua-5/build-lua-package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/batteries/default.nix b/pkgs/development/ocaml-modules/batteries/default.nix
-index f9cb31e9ca9c..38a28eafae8d 100644
---- a/pkgs/development/ocaml-modules/batteries/default.nix
-+++ b/pkgs/development/ocaml-modules/batteries/default.nix
-@@ -18,10 +18,11 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/development/interpreters/lua-5/build-lua-package.nix b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+index a15a12dd284d..c86e71ad366b 100644
+--- a/pkgs/development/interpreters/lua-5/build-lua-package.nix
++++ b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+@@ -20,8 +20,8 @@
+ , buildInputs ? []
  
-   nativeBuildInputs = [ ocaml findlib ocamlbuild ];
--  checkInputs = [ qtest qcheck ];
-+  nativeCheckInputs = [ qtest ];
-+  checkInputs = [ qcheck ];
-   propagatedBuildInputs = [ camlp-streams num ];
+ # Dependencies needed for running the checkPhase.
+-# These are added to buildInputs when doCheck = true.
+-, checkInputs ? []
++# These are added to nativeBuildInputs when doCheck = true.
++, nativeCheckInputs ? []
  
--  strictDeps = !doCheck;
-+  strictDeps = true;
+ # propagate build dependencies so in case we have A -> B -> C,
+ # C can import package A propagated by B
+@@ -114,7 +114,7 @@ let
+   nativeBuildInputs = [
+     wrapLua
+     luarocks
+-  ] ++ lib.optionals doCheck ([ luarocksCheckHook ] ++ self.checkInputs);
++  ] ++ lib.optionals doCheck ([ luarocksCheckHook ] ++ self.nativeCheckInputs);
  
-   inherit doCheck;
-   checkTarget = "test";
+   buildInputs = buildInputs
+     ++ (map (d: d.dep) externalDeps');
