@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smiley-sans: init at 1.0.0
-Date: Sun, 18 Dec 2022 00:52:24 +0000
-Message-ID: <205307.c1356594856@nixpkgs.nixlore.dev>
-In-Reply-To: <205307@nixpkgs.nixlore.dev>
-References: <205307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] root: 6.26.08 -> 6.26.10; add xrootd support and workaround
+Date: Sun, 18 Dec 2022 00:58:37 +0000
+Message-ID: <205394.merged.1671325117@nixpkgs.nixlore.dev>
+In-Reply-To: <205394@nixpkgs.nixlore.dev>
+References: <205394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205307#issuecomment-1356594856
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205394
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@figsoda I fixed, thanks
+Merged into master as 199975755e7f49f54ee61eee0a1d48fe2999e1de.
