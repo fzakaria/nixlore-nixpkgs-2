@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyvmomi: 8.0.0.1.1 -> 8.0.0.1.2
-Date: Sun, 18 Dec 2022 07:33:32 +0000
-Message-ID: <206668.patch.5612f555c650@nixpkgs.nixlore.dev>
-In-Reply-To: <206668@nixpkgs.nixlore.dev>
-References: <206668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 3.6.2 -> 4.0
+Date: Sun, 18 Dec 2022 07:38:25 +0000
+Message-ID: <206614.rc1051546512@nixpkgs.nixlore.dev>
+In-Reply-To: <206614.rc1051542498@nixpkgs.nixlore.dev>
+References: <206614@nixpkgs.nixlore.dev> <206614.rc1051542498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206668/commits/5612f555c6508a366788b128d6f5b2b073de15f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206614#discussion_r1051546512
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvmomi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+> @@ -1,46 +1,39 @@
+> [...]
+> -    qtbase qtdeclarative qtgraphicaleffects qtquickcontrols2
+> -    qtscript qtsvg qttools qtwebengine qtxmlpatterns
+> +    libjack2 libpulseaudio libvorbis libogg
+> +    lame libsndfile alsa-lib openssl_1_1
+> +    qtnetworkauth qtquickcontrols2 qtxmlpatterns qttools
+> +    qtx11extras qtdeclarative qtgraphicaleffects qtscript
+> +    qtsvg qtwebengine
+> +    autoPatchelfHook wrapQtAppsHook
 
-diff --git a/pkgs/development/python-modules/pyvmomi/default.nix b/pkgs/development/python-modules/pyvmomi/default.nix
-index 54ee52c347bf..a2ce4e068688 100644
---- a/pkgs/development/python-modules/pyvmomi/default.nix
-+++ b/pkgs/development/python-modules/pyvmomi/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyvmomi";
--  version = "8.0.0.1.1";
-+  version = "8.0.0.1.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "vmware";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-K3gCG4TYyCiHKhrixPwBtBZ4s0bNd7Z4f3CLGnqCDG0=";
-+    hash = "sha256-t54FUgEXEUpb3SqayY7gCmj1egavIaoXMfuShDL9dBo=";
-   };
- 
-   propagatedBuildInputs = [
+> > Also, why did you switch from `mkDerivation` to `stdenv.mkDerivation` and manually insert `wrapQtAppsHook`?
+> 
+> FTR this does align with the [currently recommended convention](https://nixos.org/manual/nixpkgs/stable/#qt-default-nix) as of [02924cf](https://github.com/NixOS/nixpkgs/commit/02924cf9514f1bb4cf8d82f80fba64c830afe54d).
+
+The manual doesn't specifically says it's preferred to use `stdenv.mkDerivation` with `wrapQtAppsHook` over `mkDerivation`. I assume that part of the docs was written before the wrapper `mkDerivation` function was created. Otherwise, what would have been the point in defining `mkDerivation`?
