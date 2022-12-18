@@ -1,54 +1,32 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] nixos/rl-2211: remove reference to nowhere
-Date: Sun, 18 Dec 2022 11:08:21 +0000
-Message-ID: <206691.patch.2643cd28638a@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] z3: use python3
+Date: Sun, 18 Dec 2022 11:08:22 +0000
+Message-ID: <206691.patch.2f1600667e04@nixpkgs.nixlore.dev>
 In-Reply-To: <206691@nixpkgs.nixlore.dev>
 References: <206691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/2643cd28638a073e63eb58457e27a991fafb954d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206691/commits/2f1600667e047055e75bcd4dc06b716bc1b57355
 X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The note this originally referred to was moved to the “Internal Changes”
-section and later trimmed down, so the referenced content is no longer
-there.
-
-(cherry picked from commit c19ca15c415403461368ee6e9eb863c68ab42c7e)
+(cherry picked from commit 0f49f88a87a9771c1e041ce2ba7c1e19354a4552)
 ---
- nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 5 +----
- nixos/doc/manual/release-notes/rl-2211.section.md          | 3 +--
- 2 files changed, 2 insertions(+), 6 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 61ba5e7a36bc..6a4573f6711f 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -314,10 +314,7 @@
-           generated using <literal>lib.systems.elaborate</literal>. In
-           most cases you will want to use the new
-           <literal>canExecute</literal> predicate instead which also
--          considers the kernel / syscall interface. It is briefly
--          described in the release’s
--          <link linkend="sec-release-22.11-highlights">highlights
--          section</link>.
-+          takes the kernel / syscall interface into account.
-           <literal>lib.systems.parse.isCompatible</literal> still
-           exists, but has changed semantically: Architectures with
-           differing endianness modes are <emphasis>no longer considered
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index c7dc68f54d54..aedc3c7831c1 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -90,8 +90,7 @@ In addition to numerous new and upgraded packages, this release includes the fol
- - The `isCompatible` predicate checking CPU compatibility is no longer exposed
-   by the platform sets generated using `lib.systems.elaborate`. In most cases
-   you will want to use the new `canExecute` predicate instead which also
--  considers the kernel / syscall interface. It is briefly described in the
--  release's [highlights section](#sec-release-22.11-highlights).
-+  takes the kernel / syscall interface into account.
-   `lib.systems.parse.isCompatible` still exists, but has changed semantically:
-   Architectures with differing endianness modes are *no longer considered compatible*.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5c1aa5ec025c..e863bd222d4d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35954,7 +35954,7 @@ with pkgs;
+   };
  
+ 
+-  inherit (callPackages ../applications/science/logic/z3 { python = python2; })
++  inherit (callPackages ../applications/science/logic/z3 { python = python3; })
+     z3_4_11
+     z3_4_8
+     z3_4_7;
