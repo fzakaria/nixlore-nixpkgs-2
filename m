@@ -1,18 +1,22 @@
-From: "meierw" <meierw@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumiPackages.pulumi-language-nodejs: init at 3.49.0
-Date: Sun, 18 Dec 2022 09:43:49 +0000
-Message-ID: <206433.c1356759495@nixpkgs.nixlore.dev>
-In-Reply-To: <206433@nixpkgs.nixlore.dev>
-References: <206433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsautocomplete: init at 0.58.2
+Date: Sun, 18 Dec 2022 09:44:39 +0000
+Message-ID: <206407.rc1051564479@nixpkgs.nixlore.dev>
+In-Reply-To: <206407.patch.618b935c67a9@nixpkgs.nixlore.dev>
+References: <206407@nixpkgs.nixlore.dev> <206407.patch.618b935c67a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206433#issuecomment-1356759495
-X-GitHub-Login: meierw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206407#discussion_r1051564479
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winterqt 
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
+> @@ -54,11 +55,12 @@ in
+>      } ./dotnet-install-hook.sh) { };
+>  
+>    dotnetFixupHook = callPackage ({ }:
+> +    let dep = if isDotnetTool then dotnet-sdk else dotnet-runtime; in
 
-Not at all dissuaded. In fact I just now posted a PR https://github.com/NixOS/nixpkgs/pull/206685, which fixes an issue with this newly added 
-pulumiPackages.pulumi-language-nodejs, that occurred due to a `version` and `vendorHash` mismatch.
+Why is this needed?
