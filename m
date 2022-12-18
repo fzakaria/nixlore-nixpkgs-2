@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: init at 4.1.1
-Date: Sun, 18 Dec 2022 06:19:45 +0000
-Message-ID: <204031.c1356684967@nixpkgs.nixlore.dev>
-In-Reply-To: <204031@nixpkgs.nixlore.dev>
-References: <204031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-watcom-v2-unwrapped: unstable-2022-10-03 -> unstable-2023-01-30, more platforms
+Date: Sun, 18 Dec 2022 12:33:14 +0000
+Message-ID: <203943.c1356788693@nixpkgs.nixlore.dev>
+In-Reply-To: <203943@nixpkgs.nixlore.dev>
+References: <203943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204031#issuecomment-1356684967
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203943#issuecomment-1356788693
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I'll pin it to electron 21 for now then
+@ofborg build open-watcom-v2-unwrapped
