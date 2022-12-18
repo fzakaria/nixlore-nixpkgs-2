@@ -1,56 +1,60 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] buildPythonPackage: support nativeCheckInputs
-Date: Sun, 18 Dec 2022 19:39:45 +0000
-Message-ID: <206742.patch.339a5491bbab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] mkTclDerivation: support nativeCheckInputs
+Date: Sun, 18 Dec 2022 19:39:46 +0000
+Message-ID: <206742.patch.dcfdd9d8da7d@nixpkgs.nixlore.dev>
 In-Reply-To: <206742@nixpkgs.nixlore.dev>
 References: <206742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742/commits/339a5491bbab587d6cb84a960377f88546ffb535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742/commits/dcfdd9d8da7d25cf3753ba35983e13581e07eeac
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/python/mk-python-derivation.nix          | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../development/interpreters/tcl/mk-tcl-derivation.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index bdb4969bf164..971eacb71d9c 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -39,6 +39,7 @@
- # Dependencies needed for running the checkPhase.
- # These are added to buildInputs when doCheck = true.
+diff --git a/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix b/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
+index 0e44eb358593..57d60f0f2a65 100644
+--- a/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
++++ b/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
+@@ -10,6 +10,7 @@
+ , nativeBuildInputs ? []
+ , propagatedBuildInputs ? []
  , checkInputs ? []
 +, nativeCheckInputs ? []
  
- # propagate build dependencies so in case we have A -> B -> C,
- # C can import package A propagated by B
-@@ -114,7 +115,7 @@ let
-   name_ = name;
+ # true if we should skip the configuration phase altogether
+ , dontConfigure ? false
+@@ -27,7 +28,7 @@
  
-   self = toPythonModule (stdenv.mkDerivation ((builtins.removeAttrs attrs [
--    "disabled" "checkPhase" "checkInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "format"
-+    "disabled" "checkPhase" "checkInputs" "nativeCheckInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "format"
-     "disabledTestPaths" "outputs"
+ let
+   inherit (tcl) stdenv;
+-  inherit (lib) getBin optionalAttrs optionals;
++  inherit (lib) getBin optionalAttrs;
+ 
+   defaultTclPkgConfigureFlags = [
+     "--with-tcl=${tcl}/lib"
+@@ -36,7 +37,7 @@ let
+   ];
+ 
+   self = (stdenv.mkDerivation ((builtins.removeAttrs attrs [
+-    "addTclConfigureFlags" "checkPhase" "checkInputs" "doCheck"
++    "addTclConfigureFlags" "checkPhase" "checkInputs" "nativeCheckInputs" "doCheck"
    ]) // {
  
-@@ -169,13 +170,14 @@ let
-     # Python packages don't have a checkPhase, only an installCheckPhase
-     doCheck = false;
-     doInstallCheck = attrs.doCheck or true;
--    installCheckInputs = [
-+    nativeInstallCheckInputs = [
-     ] ++ lib.optionals (format == "setuptools") [
-       # Longer-term we should get rid of this and require
-       # users of this function to set the `installCheckPhase` or
-       # pass in a hook that sets it.
-       setuptoolsCheckHook
--    ] ++ checkInputs;
-+    ] ++ nativeCheckInputs;
-+    installCheckInputs = checkInputs;
+     buildInputs = buildInputs ++ [ tcl.tclPackageHook ];
+@@ -47,8 +48,9 @@ let
  
-     postFixup = lib.optionalString (!dontWrapPythonPrograms) ''
-       wrapPythonPrograms
+     # Run tests after install, at which point we've done all TCLLIBPATH setup
+     doCheck = false;
+-    doInstallCheck = attrs.doCheck or ((attrs ? doInstallCheck) && attrs.doInstallCheck);
+-    installCheckInputs = checkInputs ++ (optionals (attrs ? installCheckInputs) attrs.installCheckInputs);
++    doInstallCheck = attrs.doCheck or (attrs.doInstallCheck or false);
++    installCheckInputs = checkInputs ++ (attrs.installCheckInputs or []);
++    nativeInstallCheckInputs = nativeCheckInputs ++ (attrs.nativeInstallCheckInputs or []);
+ 
+     # Add typical values expected by TEA for configureFlags
+     configureFlags =
