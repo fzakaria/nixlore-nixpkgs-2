@@ -1,15 +1,28 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: 0.3.0 -> 0.3.1
-Date: Sun, 18 Dec 2022 00:04:58 +0000
-Message-ID: <206605.merged.1671321898@nixpkgs.nixlore.dev>
-In-Reply-To: <206605@nixpkgs.nixlore.dev>
-References: <206605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib: add apply and callWith
+Date: Sun, 18 Dec 2022 00:05:40 +0000
+Message-ID: <206619.rc1051500873@nixpkgs.nixlore.dev>
+In-Reply-To: <206619.patch.8c3b2d503d57@nixpkgs.nixlore.dev>
+References: <206619@nixpkgs.nixlore.dev> <206619.patch.8c3b2d503d57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206605
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206619#discussion_r1051500873
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06db865023568be36737d2dd09bfbdd68c7f6c1c.
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -296,4 +296,32 @@ rec {
+> [...]
+>      in self;
+>  
+> +
+> +
+> +  /* Apply a function to an attrset or potential args, automatically filtering
+> +     the set to those the function can accept.
+> +     NOTE: This is strictly meant to be used with functions that accept attrsets
+> +     as their argument, and is best suited for use with `setFunctionArgs'.
+
+Then the name is too general.
+I expected a function called `apply` to be like `merge = a: b: a // b;`, so `apply = f: a: f a`. Something you may use in folding function.
