@@ -1,39 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal: add missing wayland lib as runtime dependency
-Date: Sun, 18 Dec 2022 19:05:05 +0000
-Message-ID: <206737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal: add missing wayland lib as runtime dependency
+Date: Sun, 18 Dec 2022 19:05:06 +0000
+Message-ID: <206737.patch.639401568bbd@nixpkgs.nixlore.dev>
+In-Reply-To: <206737@nixpkgs.nixlore.dev>
+References: <206737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206737/commits/639401568bbd77055af6e32e817cb880d2f28074
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206737
-base-commit: 0cd235bc689c2ddc6304b1291b2ffa8bac4d76ee
+ .../networking/instant-messengers/signal-desktop/generic.nix    | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+index a0384895d507..ee1d6b8aed1f 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+@@ -47,6 +47,7 @@
+ , libdbusmenu
+ , libpulseaudio
+ , xdg-utils
++, wayland
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -112,6 +113,7 @@ stdenv.mkDerivation rec {
+     libnotify
+     libdbusmenu
+     xdg-utils
++    wayland
+   ];
+ 
+   unpackPhase = "dpkg-deb -x $src .";
