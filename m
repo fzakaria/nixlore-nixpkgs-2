@@ -1,29 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gruvbox-gtk-theme: init at unstable-2022-12-09
-Date: Mon, 19 Dec 2022 23:35:38 +0000
-Message-ID: <206936.rc1052730866@nixpkgs.nixlore.dev>
-In-Reply-To: <206936.patch.19ae60662f76@nixpkgs.nixlore.dev>
-References: <206936@nixpkgs.nixlore.dev> <206936.patch.19ae60662f76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_3.1: 3.1.425 -> 3.1.426
+Date: Mon, 19 Dec 2022 23:36:25 +0000
+Message-ID: <206765.r1223667779@nixpkgs.nixlore.dev>
+In-Reply-To: <206765@nixpkgs.nixlore.dev>
+References: <206765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206936#discussion_r1052730866
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206765#pullrequestreview-1223667779
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/gruvbox-gtk-theme/default.nix b/pkgs/data/themes/gruvbox-gtk-theme/default.nix
-> @@ -0,0 +1,38 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, gtk-engine-murrine
+Approved.
 
-```suggestion
-, gnome-themes-extra
-, gtk-engine-murrine
-```
-
-It is mentioned in the [README.md](https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme#installing-themes) file:
-
-> Before applying the themes you need to check if the Murrine Engine and gnome-themes-extra or gnome-themes-standard packages are already installed on your distro, as it is necessary for the correct rendering of the themes.
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
