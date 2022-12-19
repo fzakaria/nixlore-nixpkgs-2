@@ -1,42 +1,39 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prismlauncher: 6.0 -> 6.1
-Date: Mon, 19 Dec 2022 17:15:02 +0000
-Message-ID: <206877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prismlauncher: 6.0 -> 6.1
+Date: Mon, 19 Dec 2022 17:15:03 +0000
+Message-ID: <206877.patch.92cdce932696@nixpkgs.nixlore.dev>
+In-Reply-To: <206877@nixpkgs.nixlore.dev>
+References: <206877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206877/commits/92cdce932696e0138554920c1c24330fd7befc8d
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-
-###### Description of changes
-Changelog: https://github.com/PrismLauncher/PrismLauncher/releases/tag/6.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206877
-base-commit: b0012cf58a83029b304e50a91d611531f8f4180b
+ pkgs/games/prismlauncher/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
+index 17fe569deb63..57d173440eb4 100644
+--- a/pkgs/games/prismlauncher/default.nix
++++ b/pkgs/games/prismlauncher/default.nix
+@@ -34,13 +34,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "prismlauncher";
+-  version = "6.0";
++  version = "6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "PrismLauncher";
+     repo = "PrismLauncher";
+     rev = version;
+-    sha256 = "sha256-Kwj1GvlT12jRcf84WMSnD4xkgGL3X9AVqdGDCxMmS4E=";
++    sha256 = "sha256-aIBaenSnssv0/r2+UT5R4nBwo2QBGZ1Zp0CWOeiaeDE=";
+   };
+ 
+   nativeBuildInputs = [ extra-cmake-modules cmake file jdk wrapQtAppsHook ];
