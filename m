@@ -1,42 +1,15 @@
-From: "Luiz Irber" <contact+github@luizirber.org>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] maturin: 0.13.0 -> 0.14.5
-Date: Mon, 19 Dec 2022 11:39:13 +0000
-Message-ID: <206845.patch.ba25f45c729c@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] Merge staging-next into staging
+Date: Mon, 19 Dec 2022 11:39:14 +0000
+Message-ID: <206845.patch.278e5b3d125d@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/ba25f45c729cf7fed14b683f2cd6cea44e281646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/278e5b3d125d60c7c548beeaaa241cb27d690c32
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/maturin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
-index b276a618110f..384030c903d9 100644
---- a/pkgs/development/tools/rust/maturin/default.nix
-+++ b/pkgs/development/tools/rust/maturin/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "0.13.0";
-+  version = "0.14.5";
- 
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-uKpYI+Oc49xgoIZCh72baBMZLcpMXk7g2Jb1DQxW9lk=";
-+    hash = "sha256-3TEEmraQ9KGx29ok7IUdVzTW0ilaAci1dOZUlKvQYJE=";
-   };
- 
--  cargoHash = "sha256-levBWghFIXOXe+NGXvwBqQpPmWeUK53ruSyLik1urSU=";
-+  cargoHash = "sha256-/biWBTNIysg6HDozyF8UdKoxlgkHl9tnyean8+333hI=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+[nixlore: commit 278e5b3d125d60c7c548beeaaa241cb27d690c32 is a merge and has no patch of its own.]
