@@ -1,58 +1,36 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "Math-42" <Math-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vtk_9: propagate libX11 and libGL on Linux
-Date: Mon, 19 Dec 2022 22:44:20 +0000
-Message-ID: <206935.patch.cf339f3d1446@nixpkgs.nixlore.dev>
-In-Reply-To: <206935@nixpkgs.nixlore.dev>
-References: <206935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gruvbox-gtk-theme: init at unstable-2022-12-09
+Date: Mon, 19 Dec 2022 22:50:28 +0000
+Message-ID: <206936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206935/commits/cf339f3d1446df83a8cedf3fda0c225ea997e162
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206936
+X-GitHub-Login: Math-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/f3d/default.nix | 4 +---
- pkgs/development/libraries/vtk/generic.nix | 6 +++---
- 2 files changed, 4 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
-index 42671599a643..d32662937aff 100644
---- a/pkgs/applications/graphics/f3d/default.nix
-+++ b/pkgs/applications/graphics/f3d/default.nix
-@@ -13,9 +13,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ vtk_9 ]
--    ++ lib.optionals stdenv.isLinux [ libGL libX11 ]
--    ++ lib.optionals stdenv.isDarwin [ Cocoa OpenGL ];
-+  buildInputs = [ vtk_9 ] ++ lib.optionals stdenv.isDarwin [ Cocoa OpenGL ];
- 
-   # conflict between VTK and Nixpkgs;
-   # see https://github.com/NixOS/nixpkgs/issues/89167
-diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-index 555e7d0a45de..1994e4ace114 100644
---- a/pkgs/development/libraries/vtk/generic.nix
-+++ b/pkgs/development/libraries/vtk/generic.nix
-@@ -30,8 +30,6 @@ in stdenv.mkDerivation rec {
-                            else  [ (qtEnv "qvtk-qt-env" [ qtx11extras qttools qtdeclarative ]) ])
-     ++ optionals stdenv.isLinux [
-       libGLU
--      libGL
--      libX11
-       xorgproto
-       libXt
-     ] ++ optionals stdenv.isDarwin [
-@@ -51,7 +49,9 @@ in stdenv.mkDerivation rec {
-     ] ++ optionals enablePython [
-       pythonInterpreter
-     ];
--  propagatedBuildInputs = optionals stdenv.isDarwin [ libobjc ];
-+  propagatedBuildInputs = optionals stdenv.isDarwin [ libobjc ]
-+    ++ optionals stdenv.isLinux [ libX11 libGL ];
-+    # see https://github.com/NixOS/nixpkgs/pull/178367#issuecomment-1238827254
- 
-   patches = map fetchpatch patchesToFetch;
- 
+Add a gruvbox theme for the gnome shell:
+Home page: https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme
+See also: https://www.pling.com/p/1681313/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206936
+base-commit: 79dbdc2138de65160b500b98bcd7f5b11f1bac04
