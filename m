@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-monitoring: 2.11.3 -> 2.12.0
-Date: Mon, 19 Dec 2022 23:30:16 +0000
-Message-ID: <206942.patch.a84ca329f6c8@nixpkgs.nixlore.dev>
-In-Reply-To: <206942@nixpkgs.nixlore.dev>
-References: <206942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_7.0: 7.0.100 -> 7.0.101
+Date: Mon, 19 Dec 2022 23:34:42 +0000
+Message-ID: <206768.r1223666813@nixpkgs.nixlore.dev>
+In-Reply-To: <206768@nixpkgs.nixlore.dev>
+References: <206768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206942/commits/a84ca329f6c88787b3db2b21c97aacb7679d63e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206768#pullrequestreview-1223666813
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-monitoring/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/google-cloud-monitoring/default.nix b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-index d6d3f5f9815d..935d82a410a2 100644
---- a/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-monitoring";
--  version = "2.11.3";
-+  version = "2.12.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Nm27yxdf6woQoP37CeNrHggM2Wobv9W9JrmTlx5A4uY=";
-+    hash = "sha256-J0I8P+5BQq1igzKEGtccv66KxPTrzmPErtpx3ornk24=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
