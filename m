@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-22.11] glibc: 2.35-163 -> 2.35-224
-Date: Mon, 19 Dec 2022 09:26:02 +0000
-Message-ID: <205272.merged.1671441962@nixpkgs.nixlore.dev>
-In-Reply-To: <205272@nixpkgs.nixlore.dev>
-References: <205272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport staging-22.11] python3Packages.certifi: Update and use system ca-bundle
+Date: Mon, 19 Dec 2022 09:34:03 +0000
+Message-ID: <205191.merged.1671442443@nixpkgs.nixlore.dev>
+In-Reply-To: <205191@nixpkgs.nixlore.dev>
+References: <205191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205191
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.11 as d2319ab1aa6b3e752b0aca7f5f11d6c710702842.
+Merged into staging-22.11 as 688945a890499508b2ab54eb315e7db54dbd424e.
