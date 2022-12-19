@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: add recommended brotli settings
-Date: Sun, 18 Dec 2022 11:27:50 +0000
-Message-ID: <188002.c1356777944@nixpkgs.nixlore.dev>
-In-Reply-To: <188002@nixpkgs.nixlore.dev>
-References: <188002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-system-tarball: use `pixz -t`
+Date: Mon, 19 Dec 2022 12:24:41 +0000
+Message-ID: <187817.c1357594563@nixpkgs.nixlore.dev>
+In-Reply-To: <187817@nixpkgs.nixlore.dev>
+References: <187817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002#issuecomment-1356777944
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187817#issuecomment-1357594563
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolve conflicts.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/switch-cache-nixos-org-to-zstd-to-fix-slow-nixos-updates-nix-downloads/23961/31
