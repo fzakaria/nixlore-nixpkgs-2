@@ -1,15 +1,28 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] linuxPackages.tuxedo-keyboard: 3.0.9 -> 3.1.1
-Date: Mon, 19 Dec 2022 14:19:44 +0000
-Message-ID: <206804.merged.1671459584@nixpkgs.nixlore.dev>
-In-Reply-To: <206804@nixpkgs.nixlore.dev>
-References: <206804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wsdd: 0.7.0 -> 0.7.1
+Date: Mon, 19 Dec 2022 14:20:58 +0000
+Message-ID: <206843.rc1052252478@nixpkgs.nixlore.dev>
+In-Reply-To: <206843.patch.376345c705ab@nixpkgs.nixlore.dev>
+References: <206843@nixpkgs.nixlore.dev> <206843.patch.376345c705ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206804
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206843#discussion_r1052252478
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 87b58217c9a05edcf7630b9be32570f889217aef.
+> diff --git a/pkgs/servers/wsdd/default.nix b/pkgs/servers/wsdd/default.nix
+> @@ -19,10 +21,15 @@ stdenv.mkDerivation rec {
+>      # Increase timeout to socket urlopen
+>      # See https://github.com/christgau/wsdd/issues/80#issuecomment-76848906
+>      ./increase_timeout.patch
+> +    # Implicitly use currently running asyncio loop
+> +    # The patch is based on this commit:
+> +    # https://github.com/christgau/wsdd/commit/0aef2d73c01162d746414c25f1556ae510289cf4
+> +    ./implicitly_yuse_currently_running_asyncio_loop.patch
+
+Typo in filename, the actual patch file name would also need to be changed.
+```suggestion
+    ./implicitly_use_currently_running_asyncio_loop.patch
+```
