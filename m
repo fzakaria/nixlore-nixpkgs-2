@@ -1,17 +1,20 @@
-From: "Dehumanizer77" <Dehumanizer77@users.noreply.github.com>
+From: "PedroAntunes178" <PedroAntunes178@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snipe-it: Fix a bug in the setup script
-Date: Mon, 19 Dec 2022 18:58:20 +0000
-Message-ID: <206869.c1358108902@nixpkgs.nixlore.dev>
-In-Reply-To: <206869@nixpkgs.nixlore.dev>
-References: <206869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtw89: unstable-2021-10-21 -> unstable-2022-12-18; There was no support for 8852BE, and 8853CE devices.
+Date: Mon, 19 Dec 2022 18:58:25 +0000
+Message-ID: <206855.c1358109080@nixpkgs.nixlore.dev>
+In-Reply-To: <206855@nixpkgs.nixlore.dev>
+References: <206855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206869#issuecomment-1358108902
-X-GitHub-Login: Dehumanizer77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206855#issuecomment-1358109080
+X-GitHub-Login: PedroAntunes178
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Dehumanizer77 Does that fix your issue?
+> Please adhere to the contributing guidelines regarding commit message structure, otherwise looks ok.
 
-I am on a vacation until Jan 2nd, but I'll let you know once I'll be back.
+Fixed it. 
+Thanks, I learned something new.  (How to fix commit messages and write multiple line messages)
+
+Initially I thought you were talking about the PR Title. I left the PR title as it was previously.
