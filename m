@@ -1,43 +1,52 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.5.20220921 -> 9.7.20221224
-Date: Mon, 19 Dec 2022 11:21:51 +0000
-Message-ID: <206844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghcHEAD: 9.5.20220921 -> 9.7.20221224
+Date: Mon, 19 Dec 2022 11:21:52 +0000
+Message-ID: <206844.patch.acf75ff7817f@nixpkgs.nixlore.dev>
+In-Reply-To: <206844@nixpkgs.nixlore.dev>
+References: <206844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206844/commits/acf75ff7817fed6d3b96c14496d9d1dcce6fb2b0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* [x] `haskell.compiler.ghcHEAD` builds
-* [x] Test cross
-* [ ] Get JS backend to work
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Finally building a cross compiler using hadrian is possible, but there
+are some outstanding issues regarding external libraries in the package
+db which causes issues with ghc-bignum.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206844
-base-commit: 5df77ad6ee332547670da30e1f9ba868356318b3
+ pkgs/development/compilers/ghc/common-hadrian.nix | 6 ------
+ pkgs/development/compilers/ghc/head.nix           | 6 +++---
+ 2 files changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 1ca3c9efde94..c54e6a4baf86 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -156,12 +156,6 @@
+ 
+ assert !enableNativeBignum -> gmp != null;
+ 
+-assert stdenv.hostPlatform == stdenv.targetPlatform || throw ''
+-  hadrian doesn't support building an installable GHC cross-compiler at the moment.
+-  Consider using GHC 9.4 or lower which support this via the make build system.
+-  See also: https://gitlab.haskell.org/ghc/ghc/-/issues/22090
+-'';
+-
+ let
+   src = (if rev != null then fetchgit else fetchurl) ({
+     inherit url sha256;
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 6158be43d810..19739ecbd14f 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -1,5 +1,5 @@
+ import ./common-hadrian.nix {
+-  version = "9.5.20220921";
+-  rev = "2463df2fe21b5b37ecada3df8c6726c534d24590";
+-  sha256 = "1k2h4myqbs31fdzw5n4iw0qn44mp7d33kjwrr15ix4r54r8yskzs";
++  version = "9.7.20221224";
++  rev = "a5bd0eb8dd1d03c54e1b0b476ebbc4cc886d6f19";
++  sha256 = "1rrds9alzpy4vyh2isan32h1zmf44nsr8552wbsn1y3fg6bnpbxi";
+ }
