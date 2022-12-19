@@ -1,131 +1,42 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Luiz Irber" <contact+github@luizirber.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] stdenv: detect the type of variable in {prepend,append}ToVar
-Date: Mon, 19 Dec 2022 11:39:12 +0000
-Message-ID: <206845.patch.11c3127e38da@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] maturin: 0.13.0 -> 0.14.5
+Date: Mon, 19 Dec 2022 11:39:13 +0000
+Message-ID: <206845.patch.ba25f45c729c@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/11c3127e38dafdf95ca71a85b1591a29b67e0c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/ba25f45c729cf7fed14b683f2cd6cea44e281646
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stdenv: error if using {prepend,append}ToVar on associative array
-
-i don't know how to prepend to associative array
 ---
- pkgs/stdenv/generic/setup.sh | 50 ++++++++++++++++++++++++++++++++++--
- pkgs/test/stdenv/default.nix | 19 +++++++++++---
- 2 files changed, 63 insertions(+), 6 deletions(-)
+ pkgs/development/tools/rust/maturin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 182f849cf525..5a64625e10d1 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -209,8 +209,31 @@ addToSearchPath() {
- # Expressions for individual packages should simply switch to array
- # syntax when they switch to setting __structuredAttrs = true.
- prependToVar() {
--    local -n nameref="$1"; shift
-+    local -n nameref="$1"
-+
-+    useArray=
-     if [ -n "$__structuredAttrs" ]; then
-+        useArray=true
-+    else
-+        useArray=false
-+    fi
-+
-+    # check if variable already exist and if it does then do extra checks
-+    if declare -p "$1" 2> /dev/null | grep -q '^'; then
-+        type="$(declare -p "$1")"
-+        if [[ "$type" =~ "declare -A" ]]; then
-+            echo "prependToVar(): ERROR: trying to use prependToVar on an associative array." >&2
-+            return 1
-+        elif [[ "$type" =~ "declare -a" ]]; then
-+            useArray=true
-+        else
-+            useArray=false
-+        fi
-+    fi
-+
-+    shift
-+
-+    if $useArray; then
-         nameref=( "$@" ${nameref+"${nameref[@]}"} )
-     else
-         nameref="$* ${nameref-}"
-@@ -219,8 +242,31 @@ prependToVar() {
+diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
+index b276a618110f..384030c903d9 100644
+--- a/pkgs/development/tools/rust/maturin/default.nix
++++ b/pkgs/development/tools/rust/maturin/default.nix
+@@ -11,16 +11,16 @@
  
- # Same as above
- appendToVar() {
--    local -n nameref="$1"; shift
-+    local -n nameref="$1"
-+
-+    useArray=
-     if [ -n "$__structuredAttrs" ]; then
-+        useArray=true
-+    else
-+        useArray=false
-+    fi
-+
-+    # check if variable already exist and if it does then do extra checks
-+    if declare -p "$1" 2> /dev/null | grep -q '^'; then
-+        type="$(declare -p "$1")"
-+        if [[ "$type" =~ "declare -A" ]]; then
-+            echo "appendToVar(): ERROR: trying to use appendToVar on an associative array, use variable+=([\"X\"]=\"Y\") instead." >&2
-+            return 1
-+        elif [[ "$type" =~ "declare -a" ]]; then
-+            useArray=true
-+        else
-+            useArray=false
-+        fi
-+    fi
-+
-+    shift
-+
-+    if $useArray; then
-         nameref=( ${nameref+"${nameref[@]}"} "$@" )
-     else
-         nameref="${nameref-} $*"
-diff --git a/pkgs/test/stdenv/default.nix b/pkgs/test/stdenv/default.nix
-index c5af468655ff..08e8eed118f9 100644
---- a/pkgs/test/stdenv/default.nix
-+++ b/pkgs/test/stdenv/default.nix
-@@ -60,10 +60,6 @@ let
-         };
+ rustPlatform.buildRustPackage rec {
+   pname = "maturin";
+-  version = "0.13.0";
++  version = "0.14.5";
  
-         passAsFile = [ "buildCommand" ] ++ lib.optionals (extraAttrs ? extraTest) [ "extraTest" ];
--        # FIXME: with structuredAttrs string is converted to a indexed array
--        # should a/pToVar check if the passed variable is a array or a string?
--        # declare -x string="testing-string"
--        # declare -ax string=([0]="world" [1]="testing-string" [2]="hello")
-         buildCommand = ''
-           declare -p string
-           appendToVar string hello
-@@ -71,8 +67,23 @@ let
-           prependToVar string "world"
-           declare -p string
+   src = fetchFromGitHub {
+     owner = "PyO3";
+     repo = "maturin";
+     rev = "v${version}";
+-    hash = "sha256-uKpYI+Oc49xgoIZCh72baBMZLcpMXk7g2Jb1DQxW9lk=";
++    hash = "sha256-3TEEmraQ9KGx29ok7IUdVzTW0ilaAci1dOZUlKvQYJE=";
+   };
  
-+          declare -A associativeArray=(["X"]="Y")
-+          [[ $(appendToVar associativeArray "fail" 2>&1) =~ "trying to use" ]] || (echo "prependToVar did not catch prepending associativeArray" && false)
-+          [[ $(prependToVar associativeArray "fail" 2>&1) =~ "trying to use" ]] || (echo "prependToVar did not catch prepending associativeArray" && false)
-+
-           [[ $string == "world testing-string hello" ]] || (echo "'\$string' was not 'world testing-string hello'" && false)
+-  cargoHash = "sha256-levBWghFIXOXe+NGXvwBqQpPmWeUK53ruSyLik1urSU=";
++  cargoHash = "sha256-/biWBTNIysg6HDozyF8UdKoxlgkHl9tnyean8+333hI=";
  
-+          # test appending to a unset variable
-+          appendToVar nonExistant created hello
-+          typeset -p nonExistant
-+          if [[ -n $__structuredAttrs ]]; then
-+            [[ "''${nonExistant[@]}" == "created hello" ]]
-+          else
-+            # there's a extra " " in front here and a extra " " in the end of prependToVar
-+            # shouldn't matter because these functions will mostly be used for $*Flags and the Flag variable will in most cases already exit
-+            [[ "$nonExistant" == " created hello" ]]
-+          fi
-+
-           eval "$extraTest"
+   nativeBuildInputs = [ pkg-config ];
  
-           touch $out
