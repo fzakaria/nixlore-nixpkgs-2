@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] python310Packages.cffi: patch closures to work on M1 machines
-Date: Mon, 19 Dec 2022 10:42:19 +0000
-Message-ID: <203450.merged.1671446539@nixpkgs.nixlore.dev>
-In-Reply-To: <203450@nixpkgs.nixlore.dev>
-References: <203450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmTools: update current maintained debian versions
+Date: Mon, 19 Dec 2022 16:48:22 +0000
+Message-ID: <203117.c1357946355@nixpkgs.nixlore.dev>
+In-Reply-To: <203117@nixpkgs.nixlore.dev>
+References: <203117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203450
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203117#issuecomment-1357946355
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next-22.11 as f47c2f4a0e845068573143cd20538cea0b1e63c7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1573
