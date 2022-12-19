@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] Merge staging-next-22.11 into staging-22.11
-Date: Mon, 19 Dec 2022 10:46:20 +0000
-Message-ID: <206838.patch.bd5bade10c3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] vapoursynth: 60 -> 61
+Date: Mon, 19 Dec 2022 10:46:21 +0000
+Message-ID: <206838.patch.9000f99e4581@nixpkgs.nixlore.dev>
 In-Reply-To: <206838@nixpkgs.nixlore.dev>
 References: <206838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838/commits/bd5bade10c3d42d26b2aefa669ad2e40cb0b2596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838/commits/9000f99e458161df40097acecea4396a322b3ccb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bd5bade10c3d42d26b2aefa669ad2e40cb0b2596 is a merge and has no patch of its own.]
+(cherry picked from commit e686d1226c315c8d3a054eaca3dfd9fb1a4a8bf8)
+---
+ pkgs/development/libraries/vapoursynth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
+index 0aa6fc39baad..3a88e3bd04b4 100644
+--- a/pkgs/development/libraries/vapoursynth/default.nix
++++ b/pkgs/development/libraries/vapoursynth/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vapoursynth";
+-  version = "60";
++  version = "61";
+ 
+   src = fetchFromGitHub {
+     owner  = "vapoursynth";
+     repo   = "vapoursynth";
+     rev    = "R${version}";
+-    sha256 = "sha256-E1uHNcGxBrwg00tNnY3qH6BpvXtBEGkX7QFy0aMLSnA=";
++    sha256 = "sha256-JJWq706GLywUO5voYKzxcOvMWF4/NXEbqOrj5uG4DWw=";
+   };
+ 
+   patches = [
