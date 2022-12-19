@@ -1,48 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] boehmgc: little cleanup
-Date: Mon, 19 Dec 2022 11:38:39 +0000
-Message-ID: <206845.patch.06c51c4604dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python310Packages.jsonschema: 4.17.0 -> 4.17.3
+Date: Mon, 19 Dec 2022 11:38:40 +0000
+Message-ID: <206845.patch.fa132338fd56@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/06c51c4604dc73feea77dd612ea4b3d85097fcc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/fa132338fd56264bc85019e5bb441b68d03fc3d0
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boehm-gc/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/jsonschema/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-index 34e26f547093..de5aff6c3b6e 100644
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ b/pkgs/development/libraries/boehm-gc/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchurl
--, autoreconfHook
- # doc: https://github.com/ivmai/bdwgc/blob/v8.2.2/doc/README.macros (LARGE_CONFIG)
- , enableLargeConfig ? false
- , enableMmap ? true
-@@ -36,14 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
-   # don't forget to disable the fix (and if the next release does
-   # not fix the problem the test failure will be a reminder to
-   # extend the set of versions requiring the workaround).
--  makeFlags = if (stdenv.hostPlatform.isPower64 &&
-+  makeFlags = lib.optionals (stdenv.hostPlatform.isPower64 &&
-                   finalAttrs.version == "8.2.2")
--    then [
-+    [
-       # do not use /proc primitives to track dirty bits; see:
-       # https://github.com/ivmai/bdwgc/issues/479#issuecomment-1279687537
-       # https://github.com/ivmai/bdwgc/blob/54522af853de28f45195044dadfd795c4e5942aa/include/private/gcconfig.h#L741
-       "CFLAGS_EXTRA=-DNO_SOFT_VDB"
--    ] else null;
-+    ];
+diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
+index 69dba8bd472e..833a76399edd 100644
+--- a/pkgs/development/python-modules/jsonschema/default.nix
++++ b/pkgs/development/python-modules/jsonschema/default.nix
+@@ -15,14 +15,14 @@
  
-   # `gctest` fails under emulation on aarch64-darwin
-   doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
+ buildPythonPackage rec {
+   pname = "jsonschema";
+-  version = "4.17.0";
++  version = "4.17.3";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-W/zyvKFqCHreF+ArKC00r3zNdJ73YkHn+b18DLipQk0=";
++    sha256 = "sha256-D4ZEN6uLYHa6ZwdFPvj5imoNUSqA6T+KvbZ29zfstg0=";
+   };
+ 
+   postPatch = ''
