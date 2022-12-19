@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapper: 0.10.3 -> 0.10.4
-Date: Mon, 19 Dec 2022 22:17:02 +0000
-Message-ID: <206916.merged.1671488222@nixpkgs.nixlore.dev>
-In-Reply-To: <206916@nixpkgs.nixlore.dev>
-References: <206916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.hahomematic: 2022.12.4 -> 2022.12.6
+Date: Mon, 19 Dec 2022 22:17:27 +0000
+Message-ID: <206919.merged.1671488247@nixpkgs.nixlore.dev>
+In-Reply-To: <206919@nixpkgs.nixlore.dev>
+References: <206919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206916
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206919
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1cdb5069970f1856b2be9cf9c3fa927fbe539e2.
+Merged into master as 60bcd6a639fbfe8de385819ae5fdd6ac131f0485.
