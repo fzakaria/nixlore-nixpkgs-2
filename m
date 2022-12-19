@@ -1,54 +1,102 @@
 From: "PrimaMateria" <PrimaMateria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vimPlugins.ChatGPT-nvim: init at 2022-12-19
-Date: Mon, 19 Dec 2022 23:08:59 +0000
-Message-ID: <206938.patch.c07b83d35cc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vimPlugins.nvim-treesitter: update grammars
+Date: Mon, 19 Dec 2022 23:09:00 +0000
+Message-ID: <206938.patch.e247ae0b9f5b@nixpkgs.nixlore.dev>
 In-Reply-To: <206938@nixpkgs.nixlore.dev>
 References: <206938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206938/commits/c07b83d35cc3690ec85f119182eed0005d6c016c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206938/commits/e247ae0b9f5b2f7de49f731456dcaa0c218b771d
 X-GitHub-Login: PrimaMateria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+ .../vim/plugins/nvim-treesitter/generated.nix | 30 +++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index c1fb53af838b..ea9fa59d72f9 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -27,6 +27,18 @@ final: prev:
-     meta.homepage = "https://github.com/vim-scripts/BufOnly.vim/";
+diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+index e942ed63634a..914a6f717472 100644
+--- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+@@ -27,12 +27,12 @@
    };
- 
-+  ChatGPT-nvim = buildVimPluginFrom2Nix {
-+    pname = "ChatGPT.nvim";
-+    version = "2022-12-19";
-+    src = fetchFromGitHub {
-+      owner = "jackMort";
-+      repo = "ChatGPT.nvim";
-+      rev = "ce7599398d8a5e3427d0344861006ed03b737fe4";
-+      sha256 = "0bc5ddgrdg97ir5xsgdk2nfzg48jai00i81s5f2xg58hak2g2ff9";
-+    };
-+    meta.homepage = "https://github.com/jackMort/ChatGPT.nvim/";
-+  };
-+
-   CheckAttach = buildVimPluginFrom2Nix {
-     pname = "CheckAttach";
-     version = "2019-05-08";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index dff2ab29a7f4..973143be19dd 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1,6 +1,7 @@
- repo,branch,alias
- https://github.com/euclidianAce/BetterLua.vim/,,
- https://github.com/vim-scripts/BufOnly.vim/,,
-+https://github.com/jackMort/ChatGPT.nvim/,HEAD,
- https://github.com/chrisbra/CheckAttach/,,
- https://github.com/vim-scripts/Colour-Sampler-Pack/,,
- https://github.com/whonore/Coqtail/,,
+   astro = buildGrammar {
+     language = "astro";
+-    version = "947e930";
++    version = "22697b0";
+     source = fetchFromGitHub {
+       owner = "virchau13";
+       repo = "tree-sitter-astro";
+-      rev = "947e93089e60c66e681eba22283f4037841451e7";
+-      hash = "sha256-q1ni++SPbq5y+47fPb6TryMw86gpULwNcXwi5yjXCWI=";
++      rev = "22697b0e2413464b7abaea9269c5e83a59e39a83";
++      hash = "sha256-vp2VjkfBEYEUwUCjBlbVjPIB49QIikdFAITzzFLZX+U=";
+     };
+     meta.homepage = "https://github.com/virchau13/tree-sitter-astro";
+   };
+@@ -104,12 +104,12 @@
+   };
+   c_sharp = buildGrammar {
+     language = "c_sharp";
+-    version = "8e4ec08";
++    version = "d83b3c6";
+     source = fetchFromGitHub {
+       owner = "tree-sitter";
+       repo = "tree-sitter-c-sharp";
+-      rev = "8e4ec08f1dae1d72f082df0f7e1176772f553d47";
+-      hash = "sha256-BIqfaFFwco3aE65N9tRtawxFEXvaVwQvoMgM3cg10/k=";
++      rev = "d83b3c661db34fde4dcd80e79ce1653d4524998d";
++      hash = "sha256-JWDtJeTPc9kQVMXXWmZ/TVJ9P/rIGlPA+1TfF0U7uNM=";
+     };
+     meta.homepage = "https://github.com/tree-sitter/tree-sitter-c-sharp";
+   };
+@@ -593,12 +593,12 @@
+   };
+   help = buildGrammar {
+     language = "help";
+-    version = "ce20f13";
++    version = "61c7505";
+     source = fetchFromGitHub {
+       owner = "neovim";
+       repo = "tree-sitter-vimdoc";
+-      rev = "ce20f13c3f12506185754888feaae3f2ad54c287";
+-      hash = "sha256-XklORrP4ToX4klXFYxMv2s63INWugDyjl3mtLDdUHlg=";
++      rev = "61c75058299f3d1cf565697e4073d7b2cc6a6d6c";
++      hash = "sha256-MTossQzmBoHqXu933suYUUyDbmb20uO5oZlV31BYqIA=";
+     };
+     meta.homepage = "https://github.com/neovim/tree-sitter-vimdoc";
+   };
+@@ -813,12 +813,12 @@
+   };
+   lua = buildGrammar {
+     language = "lua";
+-    version = "f5e84ff";
++    version = "0fc8996";
+     source = fetchFromGitHub {
+       owner = "MunifTanjim";
+       repo = "tree-sitter-lua";
+-      rev = "f5e84ffc2b06858401e0d2edf5dce009efbe34b3";
+-      hash = "sha256-9ig+F2W6MB5uSS3XFUL2OCW9PKYkb4KPpGN2DWKEdhY=";
++      rev = "0fc89962b7ff5c7d676b8592c1cbce1ceaa806fd";
++      hash = "sha256-MbNP1/NKdSkUTydmK819o8vMKUZFan1yE7d227xMsh4=";
+     };
+     meta.homepage = "https://github.com/MunifTanjim/tree-sitter-lua";
+   };
+@@ -1336,12 +1336,12 @@
+   };
+   swift = buildGrammar {
+     language = "swift";
+-    version = "693411c";
++    version = "f94e1d6";
+     source = fetchFromGitHub {
+       owner = "alex-pinkus";
+       repo = "tree-sitter-swift";
+-      rev = "693411cb5a1167311ccd84708348281630562726";
+-      hash = "sha256-KNmRR2Od2uTOHiENeCXoTKAp2jvzSsEhzqf9WmiL3Vo=";
++      rev = "f94e1d6dd8f4df6c7c8aa07da625e498ebb27d09";
++      hash = "sha256-DtcGcywpwCZoGNllZEetE+s1bwMNrRdooGdttAG3Ra0=";
+     };
+     generate = true;
+     meta.homepage = "https://github.com/alex-pinkus/tree-sitter-swift";
