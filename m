@@ -1,36 +1,48 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] matplotlib: Use ghostscript_headless
-Date: Mon, 19 Dec 2022 11:38:38 +0000
-Message-ID: <206845.patch.64c6e21de5a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] boehmgc: little cleanup
+Date: Mon, 19 Dec 2022 11:38:39 +0000
+Message-ID: <206845.patch.06c51c4604dc@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/64c6e21de5a3eb05303912eec356d9e1b6727119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/06c51c4604dc73feea77dd612ea4b3d85097fcc5
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-matplotlib does not seem to use ghostscript in its graphical /
-interactive capacity, based on quick scan through the docs and
-github code search.
-
-If this needs to be reverted, please state the graphical use case
-in a comment, so we don't make this mistake again.
 ---
- pkgs/top-level/python-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/boehm-gc/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99221acb73b1..705d12f26414 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5594,6 +5594,7 @@ self: super: with self; {
-   matplotlib = callPackage ../development/python-modules/matplotlib {
-     stdenv = if stdenv.isDarwin then pkgs.clangStdenv else pkgs.stdenv;
-     inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
-+    ghostscript = pkgs.ghostscript_headless;
-   };
+diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
+index 34e26f547093..de5aff6c3b6e 100644
+--- a/pkgs/development/libraries/boehm-gc/default.nix
++++ b/pkgs/development/libraries/boehm-gc/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, autoreconfHook
+ # doc: https://github.com/ivmai/bdwgc/blob/v8.2.2/doc/README.macros (LARGE_CONFIG)
+ , enableLargeConfig ? false
+ , enableMmap ? true
+@@ -36,14 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
+   # don't forget to disable the fix (and if the next release does
+   # not fix the problem the test failure will be a reminder to
+   # extend the set of versions requiring the workaround).
+-  makeFlags = if (stdenv.hostPlatform.isPower64 &&
++  makeFlags = lib.optionals (stdenv.hostPlatform.isPower64 &&
+                   finalAttrs.version == "8.2.2")
+-    then [
++    [
+       # do not use /proc primitives to track dirty bits; see:
+       # https://github.com/ivmai/bdwgc/issues/479#issuecomment-1279687537
+       # https://github.com/ivmai/bdwgc/blob/54522af853de28f45195044dadfd795c4e5942aa/include/private/gcconfig.h#L741
+       "CFLAGS_EXTRA=-DNO_SOFT_VDB"
+-    ] else null;
++    ];
  
-   matplotlib-inline = callPackage ../development/python-modules/matplotlib-inline { };
+   # `gctest` fails under emulation on aarch64-darwin
+   doCheck = !(stdenv.isDarwin && stdenv.isx86_64);
