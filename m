@@ -1,17 +1,21 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] linuxPackages.tuxedo-keyboard: 3.0.9 -> 3.1.1
-Date: Mon, 19 Dec 2022 10:42:47 +0000
-Message-ID: <206804.c1357444755@nixpkgs.nixlore.dev>
-In-Reply-To: <206804@nixpkgs.nixlore.dev>
-References: <206804@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-22.11 - iteration 2 - 2022-12-19
+Date: Mon, 19 Dec 2022 10:45:57 +0000
+Message-ID: <206838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206804#issuecomment-1357444755
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested this on my daily driver Tuxedo laptop and it works.
+- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-22.11/unstable#tabs-constituents
+- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-22.11
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-22.11 PR: https://github.com/NixOS/nixpkgs/pull/204471
 
-This backport is required to stay compatible with the most recent [Tuxedo Control Center](https://github.com/tuxedocomputers/tuxedo-control-center).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206838
+base-commit: 913a47cd064cc06440ea84e5e0452039a85781f0
