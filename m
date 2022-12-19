@@ -1,45 +1,69 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-pdf-sign: init at 0.1.0
-Date: Mon, 19 Dec 2022 21:24:15 +0000
-Message-ID: <206921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-pdf-sign: init at 0.1.0
+Date: Mon, 19 Dec 2022 21:24:16 +0000
+Message-ID: <206921.patch.083debc290b4@nixpkgs.nixlore.dev>
+In-Reply-To: <206921@nixpkgs.nixlore.dev>
+References: <206921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206921/commits/083debc290b445884184b1dfc4c2e87360cc405c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Useful tool to sign PDF: https://github.com/open-pdf-sign/open-pdf-sign/
-
-Test it by doing:  `nix run github:drupol/nixpkgs/feat/add-open-pdf-sign#open-pdf-sign`
-
-After the PR is merged, use ` nix run github:Nixos/nixpkgs#open-pdf-sign`
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206921
-base-commit: 04d98781c1a1ba8a48863d859aa07d04839fd166
+ pkgs/tools/misc/open-pdf-sign/default.nix | 30 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/misc/open-pdf-sign/default.nix
+
+diff --git a/pkgs/tools/misc/open-pdf-sign/default.nix b/pkgs/tools/misc/open-pdf-sign/default.nix
+new file mode 100644
+index 000000000000..ca72a2ca6b17
+--- /dev/null
++++ b/pkgs/tools/misc/open-pdf-sign/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchurl, makeWrapper, jre }:
++
++stdenv.mkDerivation rec {
++  version = "0.1.0";
++  pname = "open-pdf-sign";
++
++  src = fetchurl {
++    url = "https://github.com/open-pdf-sign/open-pdf-sign/releases/download/v${version}/open-pdf-sign.jar";
++    sha256 = "AfxpqDLIycXMQmYexRoFh5DD/UCBHrnGSMjfjljvKs4=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildCommand = ''
++    install -Dm644 $src $out/lib/open-pdf-sign.jar
++
++    mkdir -p $out/bin
++    makeWrapper ${jre}/bin/java $out/bin/open-pdf-sign \
++      --add-flags "-jar $out/lib/open-pdf-sign.jar"
++  '';
++
++  meta = with lib; {
++    description = "Digitally sign PDF files from your commandline";
++    homepage = "https://github.com/open-pdf-sign/open-pdf-sign";
++    sourceProvenance = with sourceTypes; [ binaryBytecode ];
++    license = licenses.asl20;
++    maintainers = with maintainers; [ drupol ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index da56bca83203..99ddb96b3f8e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10272,6 +10272,8 @@ with pkgs;
+ 
+   opae = callPackage ../development/libraries/opae { };
+ 
++  open-pdf-sign = callPackage ../tools/misc/open-pdf-sign { };
++
+   opentelemetry-collector = callPackage ../tools/misc/opentelemetry-collector { };
+   opentelemetry-collector-contrib = callPackage ../tools/misc/opentelemetry-collector/contrib.nix { };
+ 
