@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
-Date: Sun, 18 Dec 2022 23:28:45 +0000
-Message-ID: <205636.rc1051685320@nixpkgs.nixlore.dev>
-In-Reply-To: <205636.rc1051495084@nixpkgs.nixlore.dev>
-References: <205636@nixpkgs.nixlore.dev> <205636.rc1051495084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdal: 2.4.0 -> 2.4.3
+Date: Mon, 19 Dec 2022 00:05:55 +0000
+Message-ID: <205757.c1356909882@nixpkgs.nixlore.dev>
+In-Reply-To: <205757@nixpkgs.nixlore.dev>
+References: <205757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1051685320
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205757#issuecomment-1356909882
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +  # We might merge with "or" (perhaps?), but until then, allow only a single definition.
-> +  typeTriggerRule = types.uniq types.attrs;
-> +
-> +in {
-> +  options = {
-> +    services.webhook = {
-> +      enable = mkEnableOption (mdDoc ''
-> +        [Webhook] is server written in Go, that allows you to create HTTP endpoints (hooks),
-
-It works locally for me. I also applied @ncfavier's suggestion.
+Why the backport?
