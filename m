@@ -1,74 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.watchdog: add changelog to meta
-Date: Mon, 19 Dec 2022 09:51:54 +0000
-Message-ID: <206828.patch.811a1563a093@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.watchdog: 2.1.9 -> 2.2.0
+Date: Mon, 19 Dec 2022 09:51:55 +0000
+Message-ID: <206828.patch.dbecef299504@nixpkgs.nixlore.dev>
 In-Reply-To: <206828@nixpkgs.nixlore.dev>
 References: <206828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206828/commits/811a1563a0933254b909c41d7a7295232752e569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206828/commits/dbecef299504803e718f7e6b31f2c358f9365d0f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/gorakhargosh/watchdog/blob/v2.2.0/changelog.rst
 ---
- .../python-modules/watchdog/default.nix        | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/watchdog/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
-index f42645940aac..636b160dadde 100644
+index 636b160dadde..b4c8dcaf6b0c 100644
 --- a/pkgs/development/python-modules/watchdog/default.nix
 +++ b/pkgs/development/python-modules/watchdog/default.nix
-@@ -1,14 +1,15 @@
- { lib
- , stdenv
- , buildPythonPackage
-+, CoreServices
-+, fetchpatch
- , fetchPypi
--, pathtools
--, pyyaml
- , flaky
-+, pathtools
- , pytest-timeout
- , pytestCheckHook
--, CoreServices
--, fetchpatch
-+, pythonOlder
-+, pyyaml
- }:
+@@ -14,24 +14,18 @@
  
  buildPythonPackage rec {
-@@ -16,9 +17,11 @@ buildPythonPackage rec {
-   version = "2.1.9";
+   pname = "watchdog";
+-  version = "2.1.9";
++  version = "2.2.0";
    format = "setuptools";
  
-+  disabled = pythonOlder "3.7";
-+
+   disabled = pythonOlder "3.7";
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-Q84g67NqUfIfo3b3bR1GkkUrJSfM1gGVDWntNrniFgk=";
-+    hash = "sha256-Q84g67NqUfIfo3b3bR1GkkUrJSfM1gGVDWntNrniFgk=";
+-    hash = "sha256-Q84g67NqUfIfo3b3bR1GkkUrJSfM1gGVDWntNrniFgk=";
++    hash = "sha256-g8+Lxg2cYTtmpMAYBRhz1ic9nkXQQO7QbWqWJBvY7AE=";
    };
  
    patches = lib.optionals (stdenv.isDarwin && !stdenv.isAarch64) [
-@@ -31,7 +34,9 @@ buildPythonPackage rec {
-     })
+     ./force-kqueue.patch
+-  ] ++ [
+-    (fetchpatch {
+-      url = "https://github.com/gorakhargosh/watchdog/commit/255d1e45c17929dd5ba8a6f91aa28771109931cd.patch";
+-      sha256 = "sha256-gGgEGuB/0g+4Pv1dXMvIdObjqKruWKkxtufS/dzSlY8=";
+-      excludes = [ "changelog.rst" ];
+-    })
    ];
  
--  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    CoreServices
-+  ];
- 
-   propagatedBuildInputs = [
-     pathtools
-@@ -70,6 +75,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python API and shell utilities to monitor file system events";
-     homepage = "https://github.com/gorakhargosh/watchdog";
-+    changelog = "https://github.com/gorakhargosh/watchdog/blob/v${version}/changelog.rst";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ goibhniu ];
-   };
+   buildInputs = lib.optionals stdenv.isDarwin [
