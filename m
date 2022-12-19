@@ -1,38 +1,97 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.42.4 -> 0.42.5
-Date: Mon, 19 Dec 2022 18:38:02 +0000
-Message-ID: <206895.patch.ac56ec57898d@nixpkgs.nixlore.dev>
-In-Reply-To: <206895@nixpkgs.nixlore.dev>
-References: <206895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.w3lib: 2.0.1 -> 2.1.1
+Date: Mon, 19 Dec 2022 18:38:18 +0000
+Message-ID: <206871.c1358083432@nixpkgs.nixlore.dev>
+In-Reply-To: <206871@nixpkgs.nixlore.dev>
+References: <206871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206895/commits/ac56ec57898def490f38476bab5a13d1ffcc8059
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206871#issuecomment-1358083432
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 206871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
-index be2529f08720..60e12f1198c6 100644
---- a/pkgs/applications/networking/cluster/terragrunt/default.nix
-+++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "terragrunt";
--  version = "0.42.4";
-+  version = "0.42.5";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-PaCI39Z2WaHZ6IYRxFNZvG9c40pWzNbwoHrJFXLOqMk=";
-+    sha256 = "sha256-hF40Tb9NND8az9zOOvh9w/VyjbpVlKqnMT7J9oDJjBM=";
-   };
- 
-   vendorSha256 = "sha256-ByFn2j2m5dON0No6mt1QiYm4vMRSymS5Tezaws9B9c4=";
+  2 packages marked as broken and skipped:
+
+- paperless
+- paperless-ng
+
+  74 packages built:
+
+- aws-sam-cli
+- csvs-to-sqlite
+- gruut (python310Packages.gruut)
+- home-assistant-cli
+- home-assistant-component-tests.gdacs
+- home-assistant-component-tests.geo_rss_events
+- home-assistant-component-tests.ign_sismologia
+- home-assistant-component-tests.qld_bushfire
+- home-assistant-component-tests.renault
+- home-assistant-component-tests.unifiprotect
+- paperless-ngx
+- parsedmarc (python310Packages.parsedmarc)
+- python310Packages.aio-georss-client
+- python310Packages.aio-georss-gdacs
+- python310Packages.asf-search
+- python310Packages.dateparser
+- python310Packages.extruct
+- python310Packages.flask-common
+- python310Packages.georss-client
+- python310Packages.georss-generic-client
+- python310Packages.georss-ign-sismologia-client
+- python310Packages.georss-ingv-centro-nazionale-terremoti-client
+- python310Packages.georss-nrcan-earthquakes-client
+- python310Packages.georss-qld-bushfire-alert-client
+- python310Packages.georss-tfs-incidents-client
+- python310Packages.georss-wa-dfes-client
+- python310Packages.itemloaders
+- python310Packages.maya
+- python310Packages.parsel
+- python310Packages.python-binance
+- python310Packages.pyunifiprotect
+- python310Packages.recipe-scrapers
+- python310Packages.renault-api
+- python310Packages.scrapy
+- python310Packages.scrapy-deltafetch
+- python310Packages.scrapy-fake-useragent
+- python310Packages.scrapy-splash
+- python310Packages.secure
+- python310Packages.w3lib
+- python310Packages.wktutils
+- python39Packages.aio-georss-client
+- python39Packages.aio-georss-gdacs
+- python39Packages.asf-search
+- python39Packages.dateparser
+- python39Packages.extruct
+- python39Packages.flask-common
+- python39Packages.georss-client
+- python39Packages.georss-generic-client
+- python39Packages.georss-ign-sismologia-client
+- python39Packages.georss-ingv-centro-nazionale-terremoti-client
+- python39Packages.georss-nrcan-earthquakes-client
+- python39Packages.georss-qld-bushfire-alert-client
+- python39Packages.georss-tfs-incidents-client
+- python39Packages.georss-wa-dfes-client
+- python39Packages.gruut
+- python39Packages.itemloaders
+- python39Packages.maya
+- python39Packages.parsedmarc
+- python39Packages.parsel
+- python39Packages.python-binance
+- python39Packages.pyunifiprotect
+- python39Packages.recipe-scrapers
+- python39Packages.renault-api
+- python39Packages.scrapy
+- python39Packages.scrapy-deltafetch
+- python39Packages.scrapy-fake-useragent
+- python39Packages.scrapy-splash
+- python39Packages.secure
+- python39Packages.w3lib
+- python39Packages.wktutils
+- tandoor-recipes
+- tts
+- unifi-protect-backup
+- webmacs
