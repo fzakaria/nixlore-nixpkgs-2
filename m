@@ -1,79 +1,114 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/qemu-vm: allow use without a disk image
-Date: Mon, 19 Dec 2022 11:06:27 +0000
-Message-ID: <206839.patch.bf41254a8add@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] qemu-vm: use nixos module patterns for filesystems
+Date: Mon, 19 Dec 2022 11:06:28 +0000
+Message-ID: <206839.patch.246d09fea28c@nixpkgs.nixlore.dev>
 In-Reply-To: <206839@nixpkgs.nixlore.dev>
 References: <206839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206839/commits/bf41254a8add0d7255505afa3ff8068e0baf4127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206839/commits/246d09fea28c85de7a2f6223fad6927429c3697b
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ nixos/modules/virtualisation/qemu-vm.nix | 49 +++++++++++-------------
+ 1 file changed, 22 insertions(+), 27 deletions(-)
 
 diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 1b3c0e23f97d..30f3035941a7 100644
+index 30f3035941a7..f594e7ee9c5d 100644
 --- a/nixos/modules/virtualisation/qemu-vm.nix
 +++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -108,9 +108,9 @@ let
- 
-       set -e
- 
--      NIX_DISK_IMAGE=$(readlink -f "''${NIX_DISK_IMAGE:-${config.virtualisation.diskImage}}")
-+      NIX_DISK_IMAGE=$(readlink -f "''${NIX_DISK_IMAGE:-${toString config.virtualisation.diskImage}}") || test -z "$NIX_DISK_IMAGE"
- 
--      if ! test -e "$NIX_DISK_IMAGE"; then
-+      if test -n "$NIX_DISK_IMAGE" && ! test -e "$NIX_DISK_IMAGE"; then
-           ${qemu}/bin/qemu-img create -f qcow2 "$NIX_DISK_IMAGE" \
-             ${toString config.virtualisation.diskSize}M
-       fi
-@@ -346,7 +346,7 @@ in
- 
-     virtualisation.diskImage =
-       mkOption {
--        type = types.str;
-+        type = types.nullOr types.str;
-         default = "./${config.system.name}.qcow2";
-         defaultText = literalExpression ''"./''${config.system.name}.qcow2"'';
-         description =
-@@ -354,6 +354,9 @@ in
-             Path to the disk image containing the root filesystem.
-             The image will be created on startup if it does not
-             exist.
-+
-+            If null, a tmpfs will be used as the root filesystem and
-+            the VM's state will not be persistent.
-           '';
-       };
- 
-@@ -975,12 +978,12 @@ in
+@@ -1006,20 +1006,21 @@ in
+       }) cfg.emptyDiskImages)
      ];
  
-     virtualisation.qemu.drives = mkMerge [
--      [{
-+      (mkIf (cfg.diskImage != null) [{
-         name = "root";
-         file = ''"$NIX_DISK_IMAGE"'';
-         driveExtraOpts.cache = "writeback";
-         driveExtraOpts.werror = "report";
--      }]
-+      }])
-       (mkIf cfg.useNixStoreImage [{
-         name = "nix-store";
-         file = ''"$TMPDIR"/store.img'';
-@@ -1031,6 +1034,10 @@ in
-         "/".fsType = "ext4";
-         "/".autoFormat = true;
-       } //
-+      optionalAttrs (cfg.diskImage == null) {
-+        "/".device = "tmpfs";
-+        "/".fsType = "tmpfs";
-+      } //
-       optionalAttrs config.boot.tmpOnTmpfs {
-         "/tmp" = {
++    fileSystems = mkVMOverride cfg.fileSystems;
++
+     # Mount the host filesystem via 9P, and bind-mount the Nix store
+     # of the host into our own filesystem.  We use mkVMOverride to
+     # allow this module to be applied to "normal" NixOS system
+     # configuration, where the regular value for the `fileSystems'
+     # attribute should be disregarded for the purpose of building a VM
+     # test image (since those filesystems don't exist in the VM).
+-    fileSystems =
+-    let
++    virtualisation.fileSystems = let
+       mkSharedDir = tag: share:
+         {
+           name =
+             if tag == "nix-store" && cfg.writableStore
+-              then "/nix/.ro-store"
+-              else share.target;
++            then "/nix/.ro-store"
++            else share.target;
+           value.device = tag;
+           value.fsType = "9p";
+           value.neededForBoot = true;
+@@ -1027,48 +1028,42 @@ in
+             [ "trans=virtio" "version=9p2000.L"  "msize=${toString cfg.msize}" ]
+             ++ lib.optional (tag == "nix-store") "cache=loose";
+         };
+-    in
+-      mkVMOverride (cfg.fileSystems //
+-      optionalAttrs cfg.useDefaultFilesystems {
+-        "/".device = cfg.bootDevice;
+-        "/".fsType = "ext4";
+-        "/".autoFormat = true;
+-      } //
+-      optionalAttrs (cfg.diskImage == null) {
+-        "/".device = "tmpfs";
+-        "/".fsType = "tmpfs";
+-      } //
+-      optionalAttrs config.boot.tmpOnTmpfs {
+-        "/tmp" = {
++    in lib.mkMerge [
++      (lib.mapAttrs' mkSharedDir cfg.sharedDirectories)
++      {
++        "/" = lib.mkIf cfg.useDefaultFilesystems (if cfg.diskImage == null then {
++          device = "tmpfs";
++          fsType = "tmpfs";
++        } else {
++          device = cfg.bootDevice;
++          fsType = "ext4";
++          autoFormat = true;
++        });
++        "/tmp" = lib.mkIf config.boot.tmpOnTmpfs {
            device = "tmpfs";
+           fsType = "tmpfs";
+           neededForBoot = true;
+           # Sync with systemd's tmp.mount;
+           options = [ "mode=1777" "strictatime" "nosuid" "nodev" "size=${toString config.boot.tmpOnTmpfsSize}" ];
+         };
+-      } //
+-      optionalAttrs cfg.useNixStoreImage {
+-        "/nix/${if cfg.writableStore then ".ro-store" else "store"}" = {
++        "/nix/${if cfg.writableStore then ".ro-store" else "store"}" = lib.mkIf cfg.useNixStoreImage {
+           device = "${lookupDriveDeviceName "nix-store" cfg.qemu.drives}";
+           neededForBoot = true;
+           options = [ "ro" ];
+         };
+-      } //
+-      optionalAttrs (cfg.writableStore && cfg.writableStoreUseTmpfs) {
+-        "/nix/.rw-store" = {
++        "/nix/.rw-store" = lib.mkIf (cfg.writableStore && cfg.writableStoreUseTmpfs) {
+           fsType = "tmpfs";
+           options = [ "mode=0755" ];
+           neededForBoot = true;
+         };
+-      } //
+-      optionalAttrs cfg.useBootLoader {
+         # see note [Disk layout with `useBootLoader`]
+-        "/boot" = {
++        "/boot" = lib.mkIf cfg.useBootLoader {
+           device = "${lookupDriveDeviceName "boot" cfg.qemu.drives}2"; # 2 for e.g. `vdb2`, as created in `bootDisk`
+           fsType = "vfat";
+           noCheck = true; # fsck fails on a r/o filesystem
+         };
+-      } // lib.mapAttrs' mkSharedDir cfg.sharedDirectories);
++      }
++    ];
+ 
+     boot.initrd.systemd = lib.mkIf (config.boot.initrd.systemd.enable && cfg.writableStore) {
+       mounts = [{
