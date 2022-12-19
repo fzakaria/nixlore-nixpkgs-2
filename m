@@ -1,119 +1,74 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] libdevil: cleanup, add proper option for X support
-Date: Mon, 19 Dec 2022 11:38:20 +0000
-Message-ID: <206845.patch.d402e05f6a6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] gd: add withXorg flag, little cleanups
+Date: Mon, 19 Dec 2022 11:38:21 +0000
+Message-ID: <206845.patch.7c473eb699d1@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/d402e05f6a6a2b87b15cde6d04cf251d6ee94407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/7c473eb699d1c92db5f8aa1fe96d79eb2ae4aebc
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libdevil/default.nix            | 44 ++++++++++++-------
- pkgs/top-level/all-packages.nix               |  3 +-
- 2 files changed, 30 insertions(+), 17 deletions(-)
+ pkgs/development/libraries/gd/default.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdevil/default.nix b/pkgs/development/libraries/libdevil/default.nix
-index a79e5371c01b..35637512e0a5 100644
---- a/pkgs/development/libraries/libdevil/default.nix
-+++ b/pkgs/development/libraries/libdevil/default.nix
-@@ -1,22 +1,36 @@
--{ lib, stdenv, fetchurl, libjpeg, libpng, libmng, lcms1, libtiff, openexr, libGL
--, libX11, pkg-config, OpenGL
+diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
+index 7ea8ce6d29b4..c9845feb9678 100644
+--- a/pkgs/development/libraries/gd/default.nix
++++ b/pkgs/development/libraries/gd/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, fetchurl
 +{ lib
 +, stdenv
 +, fetchurl
-+, libjpeg
-+, libpng
-+, libmng
-+, lcms1
-+, libtiff
-+, openexr
-+, libGL
-+, libX11
-+, pkg-config
-+, OpenGL
-+, runtimeShell
+ , fetchpatch
+ , autoconf
+ , automake
+@@ -8,6 +10,7 @@
+ , libjpeg
+ , libwebp
+ , libtiff
 +, withXorg ? true
- }:
+ , libXpm
+ , libavif
+ , fontconfig
+@@ -33,20 +36,22 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--
-   pname = "libdevil";
-   version = "1.7.8";
+   hardeningDisable = [ "format" ];
  
-+  outputs = [ "out" "dev" ];
-+
-   src = fetchurl {
-     url = "mirror://sourceforge/openil/DevIL-${version}.tar.gz";
-     sha256 = "1zd850nn7nvkkhasrv7kn17kzgslr5ry933v6db62s4lr0zzlbv8";
-   };
+-  configureFlags =
+-    [
+-      "--enable-gd-formats"
+-    ]
++  configureFlags = [
++    "--enable-gd-formats"
++  ]
+     # -pthread gets passed to clang, causing warnings
+     ++ lib.optional stdenv.isDarwin "--enable-werror=no";
  
--  outputs = [ "out" "dev" ];
-+  nativeBuildInputs = [ pkg-config ];
+   nativeBuildInputs = [ autoconf automake pkg-config ];
  
--  buildInputs = [ libjpeg libpng libmng lcms1 libtiff openexr libGL libX11 ]
-+  buildInputs = [ libjpeg libpng libmng lcms1 libtiff openexr ]
-+    ++ lib.optionals withXorg [ libX11 libGL ]
-     ++ lib.optionals stdenv.isDarwin [ OpenGL ];
--  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ zlib fontconfig freetype libpng libjpeg libwebp libtiff libXpm libavif ];
++  buildInputs = [ zlib fontconfig freetype libpng libjpeg libwebp libtiff libavif ]
++    ++ lib.optional withXorg libXpm;
  
-   configureFlags = [ "--enable-ILU" "--enable-ILUT" ];
+   outputs = [ "bin" "dev" "out" ];
  
-@@ -31,29 +45,29 @@ stdenv.mkDerivation rec {
-     sed -i '/RESTRICT_KEYWORD/d' include/IL/config.h
-   '';
- 
--  patches =
--    [ ( fetchurl {
-+  patches = [
-+    (fetchurl {
-         url = "https://sources.debian.org/data/main/d/devil/1.7.8-10/debian/patches/03_CVE-2009-3994.diff";
-         sha256 = "0qkx2qfv02igbrmsn6z5a3lbrbwjfh3rb0c2sj54wy0j1f775hbc";
--      } )
--      ./ftbfs-libpng15.patch
--      ./il_endian.h.patch
--    ];
-+    })
-+    ./ftbfs-libpng15.patch
-+    ./il_endian.h.patch
-+  ];
+-  postFixup = ''moveToOutput "bin/gdlib-config" $dev'';
++  postFixup = ''
++    moveToOutput "bin/gdlib-config" $dev
++  '';
  
    enableParallelBuilding = true;
  
-   postPatch = ''
-     for a in test/Makefile.in test/format_test/format_checks.sh.in ; do
-       substituteInPlace $a \
--        --replace /bin/bash ${stdenv.shell}
-+        --replace /bin/bash ${runtimeShell}
-     done
-   '';
- 
-   meta = with lib; {
--    homepage = "http://openil.sourceforge.net/";
-+    homepage = "https://openil.sourceforge.net/";
-     description = "An image library which can can load, save, convert, manipulate, filter and display a wide variety of image formats";
-     license = licenses.lgpl2;
-     platforms = platforms.mesaPlatforms;
--    maintainers = [ ];
+@@ -57,5 +62,6 @@ stdenv.mkDerivation rec {
+     description = "A dynamic image creation library";
+     license = licenses.free; # some custom license
+     platforms = platforms.unix;
 +    maintainers = with maintainers; [ ];
    };
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f7e3a7f6002..5cee437b21ab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20275,8 +20275,7 @@ with pkgs;
-   };
- 
-   libdevil-nox = libdevil.override {
--    libX11 = null;
--    libGL = null;
-+    withXorg = false;
-   };
- 
-   libdecor = callPackage ../development/libraries/libdecor { };
