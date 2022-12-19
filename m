@@ -1,35 +1,59 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] make-symlinks-relative: fix no such file or directory if output is created in postFixup
-Date: Mon, 19 Dec 2022 11:38:24 +0000
-Message-ID: <206845.patch.6c01681679f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] rustPlatform.buildRustPackage: make it not auditable by default
+Date: Mon, 19 Dec 2022 11:38:25 +0000
+Message-ID: <206845.patch.0e5137f267ec@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/6c01681679f7d2da1d300b6d16d11d58ba8b2286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/0e5137f267ecf7dc0c9d68cc1b6fde13f5dc77ef
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wlroots(and others) have
-```
-wlroots> +++ find /nix/store/3a0xwszw8n5dzzhsgfnilvsqi4hk565s-wlroots-0.15.1-examples -type l -print0
-wlroots> find: '/nix/store/3a0xwszw8n5dzzhsgfnilvsqi4hk565s-wlroots-0.15.1-examples': No such file or directory
-```
-
-because the examples output is created in postFixup while this hook runs in fixupPhase
 ---
- pkgs/build-support/setup-hooks/make-symlinks-relative.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/rust/build-rust-package/default.nix  | 3 ++-
+ pkgs/development/compilers/rust/cargo.nix               | 2 +-
+ pkgs/development/tools/rust/cargo-auditable/default.nix | 4 +++-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/make-symlinks-relative.sh b/pkgs/build-support/setup-hooks/make-symlinks-relative.sh
-index 0608d3ca81c4..cd9c2eaa2d80 100644
---- a/pkgs/build-support/setup-hooks/make-symlinks-relative.sh
-+++ b/pkgs/build-support/setup-hooks/make-symlinks-relative.sh
-@@ -1,4 +1,4 @@
--fixupOutputHooks+=(_makeSymlinksRelative)
-+postFixupHooks+=(_makeSymlinksRelative)
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index a7a9d9b52fc0..6da9566f8813 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -43,7 +43,8 @@
+ , buildFeatures ? [ ]
+ , checkFeatures ? buildFeatures
+ , useNextest ? false
+-, auditable ? true
++, auditable ? false # TODO: change to true
++
+ , depsExtraArgs ? {}
  
- # For every symlink in $output that refers to another file in $output
- # ensure that the symlink is relative. This removes references to the output
+ # Toggles whether a custom sysroot is created when the target is a .json file.
+diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+index ec80533cc069..5571918fdc62 100644
+--- a/pkgs/development/compilers/rust/cargo.nix
++++ b/pkgs/development/compilers/rust/cargo.nix
+@@ -2,7 +2,7 @@
+ , file, curl, pkg-config, python3, openssl, cmake, zlib
+ , installShellFiles, makeWrapper, cacert, rustPlatform, rustc
+ , libiconv, CoreFoundation, Security
+-, auditable ? true
++, auditable ? false # TODO: change to true when this is the default
+ }:
+ 
+ rustPlatform.buildRustPackage {
+diff --git a/pkgs/development/tools/rust/cargo-auditable/default.nix b/pkgs/development/tools/rust/cargo-auditable/default.nix
+index 52d647b2b0a5..6d8424040d02 100644
+--- a/pkgs/development/tools/rust/cargo-auditable/default.nix
++++ b/pkgs/development/tools/rust/cargo-auditable/default.nix
+@@ -35,4 +35,6 @@ let
+   });
+ in
+ 
+-rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } args
++rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } (args // {
++  auditable = true; # TODO: remove when this is the default
++})
