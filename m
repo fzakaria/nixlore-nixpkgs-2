@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tio: 2.4 -> 2.5
-Date: Mon, 19 Dec 2022 21:04:06 +0000
-Message-ID: <206889.merged.1671483846@nixpkgs.nixlore.dev>
-In-Reply-To: <206889@nixpkgs.nixlore.dev>
-References: <206889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] static-web-server: init at 2.14.1
+Date: Mon, 19 Dec 2022 21:04:53 +0000
+Message-ID: <206662.c1358359023@nixpkgs.nixlore.dev>
+In-Reply-To: <206662@nixpkgs.nixlore.dev>
+References: <206662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206889
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206662#issuecomment-1358359023
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8f282042021db80d83646882a64c369382afc2d.
+Huh, merged before finishing review 😅
+Anyway, started server and it returned content as expected :)
