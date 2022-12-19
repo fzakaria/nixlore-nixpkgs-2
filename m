@@ -1,44 +1,55 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@doge-inc.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prismlauncher: use jdk17 instead of jdk
-Date: Mon, 19 Dec 2022 06:44:07 +0000
-Message-ID: <206806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prismlauncher: use jdk17 instead of jdk
+Date: Mon, 19 Dec 2022 06:44:08 +0000
+Message-ID: <206806.patch.3350d422445f@nixpkgs.nixlore.dev>
+In-Reply-To: <206806@nixpkgs.nixlore.dev>
+References: <206806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206806/commits/3350d422445fab17d302caa912d909ad947e2849
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Prism Launcher only officially supports jdk 17/18 for running newer versions of Minecraft, as they found that jdk 19 introduced a number of edge cases.
-I changed the 'upper' jdk version in use to be fixed at `jdk17`, which is guaranteed to work for building and for running the latest versions of Minecraft.
-This fixes an issue where the version of Java that the launcher proposes is incompatible with the launcher itself, leading to errors when running instances on newer versions of Minecraft.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Prism Launcher only officially supports jdk 17/18 for running newer
+versions of Minecraft, as they found that jdk 19 introduced a number of
+edge cases.
+This fixes an issue where the newer version of Java that the launcher
+proposes is incompatible with the launcher itself, leading to errors
+when running instances on newer versions of Minecraft.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206806
-base-commit: 1b33417f69610f1e9e9a031e412e6ddf24990375
+ pkgs/games/prismlauncher/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
+index 17fe569deb63..187ee544ab83 100644
+--- a/pkgs/games/prismlauncher/default.nix
++++ b/pkgs/games/prismlauncher/default.nix
+@@ -3,7 +3,7 @@
+ , fetchFromGitHub
+ , cmake
+ , jdk8
+-, jdk
++, jdk17
+ , zlib
+ , file
+ , wrapQtAppsHook
+@@ -20,7 +20,7 @@
+ , tomlplusplus
+ , ghc_filesystem
+ , msaClientID ? ""
+-, jdks ? [ jdk jdk8 ]
++, jdks ? [ jdk17 jdk8 ]
+ }:
+ 
+ let
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-Kwj1GvlT12jRcf84WMSnD4xkgGL3X9AVqdGDCxMmS4E=";
+   };
+ 
+-  nativeBuildInputs = [ extra-cmake-modules cmake file jdk wrapQtAppsHook ];
++  nativeBuildInputs = [ extra-cmake-modules cmake file jdk17 wrapQtAppsHook ];
+   buildInputs = [
+     qtbase
+     qtsvg
