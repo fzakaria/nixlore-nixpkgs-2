@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytorch-metric-learning: 1.6.2 -> 1.6.3
-Date: Mon, 19 Dec 2022 21:23:15 +0000
-Message-ID: <206210.merged.1671484995@nixpkgs.nixlore.dev>
-In-Reply-To: <206210@nixpkgs.nixlore.dev>
-References: <206210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] R,rPackages: R 4.2.1 -> 4.2.2
+Date: Mon, 19 Dec 2022 21:25:10 +0000
+Message-ID: <206157.merged.1671485110@nixpkgs.nixlore.dev>
+In-Reply-To: <206157@nixpkgs.nixlore.dev>
+References: <206157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206210
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206157
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04d98781c1a1ba8a48863d859aa07d04839fd166.
+Merged into master as fcae6a26560bd5744885a0e40f381ba55eecccad.
