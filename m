@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] R,rPackages: R 4.2.1 -> 4.2.2
-Date: Mon, 19 Dec 2022 21:25:10 +0000
-Message-ID: <206157.merged.1671485110@nixpkgs.nixlore.dev>
-In-Reply-To: <206157@nixpkgs.nixlore.dev>
-References: <206157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/no-x-libs: add libextractor
+Date: Mon, 19 Dec 2022 21:27:32 +0000
+Message-ID: <206454.merged.1671485252@nixpkgs.nixlore.dev>
+In-Reply-To: <206454@nixpkgs.nixlore.dev>
+References: <206454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206157
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206454
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcae6a26560bd5744885a0e40f381ba55eecccad.
+Merged into master as ace7950a793a0543556d39548a87b189370e1d41.
