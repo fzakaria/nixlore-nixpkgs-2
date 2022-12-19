@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_[staging]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
-Date: Mon, 19 Dec 2022 21:11:34 +0000
-Message-ID: <206907.c1358371529@nixpkgs.nixlore.dev>
-In-Reply-To: <206907@nixpkgs.nixlore.dev>
-References: <206907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl88x2bu: 2022-08-18 -> 2022-12-17
+Date: Mon, 19 Dec 2022 21:12:10 +0000
+Message-ID: <206912.r1223535947@nixpkgs.nixlore.dev>
+In-Reply-To: <206912@nixpkgs.nixlore.dev>
+References: <206912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#issuecomment-1358371529
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206912#pullrequestreview-1223535947
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By looking at this the upgrade might go relatively easily: https://gcc.gnu.org/gcc-12/porting_to.html
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
