@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dmarc-metrics-exporter: 0.6.1 -> 0.8.0
-Date: Mon, 19 Dec 2022 15:21:11 +0000
-Message-ID: <206523.rc1052335224@nixpkgs.nixlore.dev>
-In-Reply-To: <206523.patch.29ad89a851f2@nixpkgs.nixlore.dev>
-References: <206523@nixpkgs.nixlore.dev> <206523.patch.29ad89a851f2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_flatpak:_1.14.0_=E2=86=92_1.14.1?=
+Date: Mon, 19 Dec 2022 15:36:41 +0000
+Message-ID: <206248.merged.1671464201@nixpkgs.nixlore.dev>
+In-Reply-To: <206248@nixpkgs.nixlore.dev>
+References: <206248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206523#discussion_r1052335224
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206248
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uvicorn/tests.nix b/pkgs/development/python-modules/uvicorn/tests.nix
-> @@ -18,6 +18,8 @@ buildPythonPackage rec {
->  
->    src = uvicorn.testsout;
->  
-> +  format = "other";
-
-same here
+Merged into master as 0ec294ab031d731bdb957e4b94411802764c55ed.
