@@ -1,49 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python310Packages.poetry-core: 1.3.2 -> 1.4.0
-Date: Mon, 19 Dec 2022 11:39:58 +0000
-Message-ID: <206845.patch.29b38799e9dd@nixpkgs.nixlore.dev>
-In-Reply-To: <206845@nixpkgs.nixlore.dev>
-References: <206845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] cinnamon.nemo-with-extensions: init
+Date: Mon, 19 Dec 2022 11:42:34 +0000
+Message-ID: <206847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/29b38799e9ddd054411cf9fe79c981964a772e68
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206847
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-poetry/poetry-core/releases/tag/1.4.0
----
- pkgs/development/python-modules/poetry-core/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/poetry-core/default.nix b/pkgs/development/python-modules/poetry-core/default.nix
-index e90529dac6d0..c669de8b03f6 100644
---- a/pkgs/development/python-modules/poetry-core/default.nix
-+++ b/pkgs/development/python-modules/poetry-core/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "poetry-core";
--  version = "1.3.2";
-+  version = "1.4.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "python-poetry";
-     repo = pname;
-     rev = version;
--    hash = "sha256-3Ryfq0MwrL/mKP8DmkhLOyFlulf3c73z9fFIzMuqOrg=";
-+    hash = "sha256-SCzs2v0LIgx3vBYTavPqc7uwAQdWsdmkbDyHgIjOxrk=";
-   };
- 
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-@@ -58,6 +58,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/python-poetry/poetry-core/blob/${src.rev}/CHANGELOG.md";
-     description = "Core utilities for Poetry";
-     homepage = "https://github.com/python-poetry/poetry-core/";
-     license = licenses.mit;
+This PR adds initial support for nemo extensions. Also adds a regular extension (`nemo-fileroller`), a python extension loader (`nemo-python`) and a python extension (`folder-color-switcher`).
+
+I assume other extensions are basically a matter of fixing FHS paths and hardcoding gsettings, to make this PR easier to review let's do that later™
+
+Closes https://github.com/NixOS/nixpkgs/issues/78327
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206847
+base-commit: cc620a6e594ba1527227f158ee964c8eb607308e
