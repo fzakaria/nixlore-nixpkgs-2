@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport staging-22.11] python3Packages.certifi: Update and use system ca-bundle
-Date: Mon, 19 Dec 2022 09:34:03 +0000
-Message-ID: <205191.merged.1671442443@nixpkgs.nixlore.dev>
-In-Reply-To: <205191@nixpkgs.nixlore.dev>
-References: <205191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] enable Multi-Gen LRU in the linux kernel config
+Date: Mon, 19 Dec 2022 09:46:28 +0000
+Message-ID: <205269.c1357370994@nixpkgs.nixlore.dev>
+In-Reply-To: <205269@nixpkgs.nixlore.dev>
+References: <205269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205191
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205269#issuecomment-1357370994
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.11 as 688945a890499508b2ab54eb315e7db54dbd424e.
+This is already enabled in the xanmod [kernel](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/xanmod-kernels.nix#L36), considering that this is enabling lru for every kernel >= 6.1 it should be disabled for xanmod   [mainVariant](https://github.com/NixOS/nixpkgs/blob/0a95411b713688133b0227363fce49de48f32313/pkgs/os-specific/linux/kernel/xanmod-kernels.nix#L11) and enabled explicity only for [ltsvariant](https://github.com/NixOS/nixpkgs/blob/0a95411b713688133b0227363fce49de48f32313/pkgs/os-specific/linux/kernel/xanmod-kernels.nix#L11)
