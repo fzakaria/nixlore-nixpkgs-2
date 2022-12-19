@@ -1,15 +1,34 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] Merge pull request #205381 from tjni/h2
-Date: Mon, 19 Dec 2022 11:39:37 +0000
-Message-ID: <206845.patch.a2232d0c6b60@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python310Packages.h2: disable timing sensitive test
+Date: Mon, 19 Dec 2022 11:39:38 +0000
+Message-ID: <206845.patch.04701ab5f5c0@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/a2232d0c6b60aa90b8999cca5131258cf1b04bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/04701ab5f5c0e7320361c97061f1014027cd6582
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a2232d0c6b60aa90b8999cca5131258cf1b04bdd is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/h2/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/h2/default.nix b/pkgs/development/python-modules/h2/default.nix
+index 97ccb7b91206..cb03a837194e 100644
+--- a/pkgs/development/python-modules/h2/default.nix
++++ b/pkgs/development/python-modules/h2/default.nix
+@@ -30,6 +30,11 @@ buildPythonPackage rec {
+     hypothesis
+   ];
+ 
++  disabledTests = [
++    # timing sensitive
++    "test_changing_max_frame_size"
++  ];
++
+   pythonImportsCheck = [
+     "h2.connection"
+     "h2.config"
