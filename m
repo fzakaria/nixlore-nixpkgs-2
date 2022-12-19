@@ -1,41 +1,49 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: =?utf-8?q?Moritz_B=C3=B6hme?= <mail@moritzboeh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] synology-drive-client: 3.1.0-12923 -> 3.2.0-13258
-Date: Mon, 19 Dec 2022 14:26:56 +0000
-Message-ID: <206863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synology-drive-client: 3.1.0-12923 -> 3.2.0-13258
+Date: Mon, 19 Dec 2022 14:26:57 +0000
+Message-ID: <206863.patch.727e715e1cd5@nixpkgs.nixlore.dev>
+In-Reply-To: <206863@nixpkgs.nixlore.dev>
+References: <206863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206863/commits/727e715e1cd515aee5fecc3ac6ae831068c75241
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updated  `synology-drive-client` to latest version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206863
-base-commit: e37ef84b478fa8da0ced96522adfd956fde9047a
+ .../networking/synology-drive-client/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/synology-drive-client/default.nix b/pkgs/applications/networking/synology-drive-client/default.nix
+index f86be07dfecc..dea70ffacdce 100644
+--- a/pkgs/applications/networking/synology-drive-client/default.nix
++++ b/pkgs/applications/networking/synology-drive-client/default.nix
+@@ -2,7 +2,7 @@
+ let
+   pname = "synology-drive-client";
+   baseUrl = "https://global.download.synology.com/download/Utility/SynologyDriveClient";
+-  version = "3.1.0-12923";
++  version = "3.2.0-13258";
+   buildNumber = with lib; last (splitString "-" version);
+   meta = with lib; {
+     description = "Desktop application to synchronize files and folders between the computer and the Synology Drive server.";
+@@ -29,7 +29,7 @@ let
+ 
+     src = fetchurl {
+       url = "${baseUrl}/${version}/Ubuntu/Installer/x86_64/synology-drive-client-${buildNumber}.x86_64.deb";
+-      sha256 = "sha256-gL08uJbA2S+SuP1afMBmcJMIcu7QRzdiXgIMxSZQl/I=";
++      sha256 = "sha256-jnMwhirZphguW+hluhzD9aXDTQ9RuJgAtjh+Iy23c3w=";
+     };
+ 
+     nativeBuildInputs = [ autoPatchelfHook dpkg ];
+@@ -59,7 +59,7 @@ let
+ 
+     src = fetchurl {
+       url = "${baseUrl}/${version}/Mac/Installer/synology-drive-client-${buildNumber}.dmg";
+-      sha256 = "0pwm2xi1b9p9zmhy4dhix3aas49i183wxslyidfwvlaphic9qkxm";
++      sha256 = "0hv0vgbvgqhzayc4przqhnkyvsykhw40hrwk6imvla00nix853wy";
+     };
+ 
+     nativeBuildInputs = [ cpio xar undmg ];
