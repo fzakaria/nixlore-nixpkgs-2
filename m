@@ -1,22 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Mon, 19 Dec 2022 14:14:23 +0000
-Message-ID: <167670.rc1052244152@nixpkgs.nixlore.dev>
-In-Reply-To: <167670.rc1052222502@nixpkgs.nixlore.dev>
-References: <167670@nixpkgs.nixlore.dev> <167670.rc1052222502@nixpkgs.nixlore.dev>
+Date: Mon, 19 Dec 2022 14:47:17 +0000
+Message-ID: <167670.rc1052289739@nixpkgs.nixlore.dev>
+In-Reply-To: <167670.patch.6db96122047f@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev> <167670.patch.6db96122047f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1052244152
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1052289739
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/special/incremental-build.section.md b/doc/builders/special/incremental-build.section.md
-> @@ -0,0 +1,20 @@
-> +# pkgs.buildIncremental.*  {#sec-incremental-build}
+> diff --git a/pkgs/build-support/build-incremental.nix b/pkgs/build-support/build-incremental.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +      mkdir -p $out/sources
+> +      cp -r ./* $out/sources/
+> +    '';
 > +
-> +`pkgs.buildIncremental` provides a way to build derivations incrementally. It consists of two functions to make incremental builds using nix possible.
-> +**Attention** Incrementality can't be added in a transparent manner, so incrementality is added within the derivation paradigm. Nix is not able to manage the state, but the underlying build tool can delegate the state management to recursive nix.
+> +    installPhase = ''
+> +      mkdir -p $out/outputs
+> +      cp -r ./* $out/outputs/
+> +    '';
 
-(edited)
+Can you add comments here explaining what's going on?
