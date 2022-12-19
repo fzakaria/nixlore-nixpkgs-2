@@ -1,89 +1,72 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] labwc: 0.5.3 -> 0.6.0
-Date: Mon, 19 Dec 2022 01:26:59 +0000
-Message-ID: <206793.patch.c92ffdd222ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lightning: 2.1.3 -> 2.2.0
+Date: Mon, 19 Dec 2022 01:27:00 +0000
+Message-ID: <206793.patch.4f53647749c6@nixpkgs.nixlore.dev>
 In-Reply-To: <206793@nixpkgs.nixlore.dev>
 References: <206793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206793/commits/c92ffdd222ab8c10966c46970b163144228e7fb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206793/commits/4f53647749c6045c94f9e2af606fabbc39683caf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/labwc/default.nix         | 23 ++++++++++++-------
- pkgs/top-level/all-packages.nix               |  4 +---
- 2 files changed, 16 insertions(+), 11 deletions(-)
+ .../libraries/lightning/default.nix           | 33 ++++++++++---------
+ 1 file changed, 17 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/labwc/default.nix b/pkgs/applications/window-managers/labwc/default.nix
-index ba145b85286f..8bd0691450c7 100644
---- a/pkgs/applications/window-managers/labwc/default.nix
-+++ b/pkgs/applications/window-managers/labwc/default.nix
-@@ -15,19 +15,23 @@
- , scdoc
- , wayland
- , wayland-protocols
--, wlroots
-+, wlroots_0_16
-+, xcbutilwm
- , xwayland
- }:
- 
+diff --git a/pkgs/development/libraries/lightning/default.nix b/pkgs/development/libraries/lightning/default.nix
+index 5f8c71fa6aa3..8bfd67d05822 100644
+--- a/pkgs/development/libraries/lightning/default.nix
++++ b/pkgs/development/libraries/lightning/default.nix
+@@ -1,32 +1,33 @@
+-{ lib, stdenv, fetchurl, libopcodes }:
+-
+-with lib;
 -stdenv.mkDerivation rec {
-+let
-+  wlroots = wlroots_0_16;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "labwc";
--  version = "0.5.3";
-+  version = "0.6.0";
++{ lib
++, stdenv
++, fetchurl
++, libopcodes
++}:
  
-   src = fetchFromGitHub {
-     owner = "labwc";
--    repo = pname;
--    rev = version;
--    hash = "sha256-YD2bGxa7uss6KRvOGM0kn8dM+277ubaYeOB7ugRZCcY=";
-+    repo = "labwc";
-+    rev = finalAttrs.version;
-+    hash = "sha256-P1hKYTW++dpV3kdmI5nBGun080gVTrKzi2WOJKR84j4=";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "lightning";
+-  version = "2.1.3";
++  version = "2.2.0";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/lightning/${pname}-${version}.tar.gz";
+-    sha256 = "1jgxbq2cm51dzi3zhz38mmgwdcgs328mfl8iviw8dxn6dn36p1gd";
++    url = "mirror://gnu/lightning/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
++    hash = "sha256-TjmE/xzPC6MKmFIR1A/FwGsl8BTr3z2A0P49DIDdfA4=";
    };
  
-   nativeBuildInputs = [
-@@ -49,10 +53,13 @@ stdenv.mkDerivation rec {
-     wayland
-     wayland-protocols
-     wlroots
-+    xcbutilwm
-     xwayland
-   ];
+   checkInputs = [ libopcodes ];
  
--  mesonFlags = [ "-Dxwayland=enabled" ];
-+  mesonFlags = [
-+    (lib.mesonEnable "xwayland" true)
-+  ];
+   doCheck = true;
  
-   meta = with lib; {
-     homepage = "https://github.com/labwc/labwc";
-@@ -61,4 +68,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ AndersonTorres ];
-     inherit (wayland.meta) platforms;
+-  meta = {
++  meta = with lib; {
+     homepage = "https://www.gnu.org/software/lightning/";
+     description = "Run-time code generation library";
+     longDescription = ''
+-      GNU lightning is a library that generates assembly language code
+-      at run-time; it is very fast, making it ideal for Just-In-Time
+-      compilers, and it abstracts over the target CPU, as it exposes
+-      to the clients a standardized RISC instruction set inspired by
+-      the MIPS and SPARC chips.
++      GNU lightning is a library that generates assembly language code at
++      run-time; it is very fast, making it ideal for Just-In-Time compilers, and
++      it abstracts over the target CPU, as it exposes to the clients a
++      standardized RISC instruction set inspired by the MIPS and SPARC chips.
+     '';
+-    maintainers = [ maintainers.AndersonTorres ];
++    maintainers = with maintainers; [ AndersonTorres ];
+     license = licenses.lgpl3Plus;
+-    platforms = lib.platforms.all;
++    platforms = platforms.unix;
    };
 -}
 +})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a71bdc01d07..4d384c6dd086 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30161,9 +30161,7 @@ with pkgs;
- 
-   lame = callPackage ../development/libraries/lame { };
- 
--  labwc = callPackage ../applications/window-managers/labwc {
--    wlroots = wlroots_0_15;
--  };
-+  labwc = callPackage ../applications/window-managers/labwc { };
- 
-   larswm = callPackage ../applications/window-managers/larswm { };
- 
