@@ -1,27 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dmarc-metrics-exporter: 0.6.1 -> 0.8.0
-Date: Mon, 19 Dec 2022 23:07:20 +0000
-Message-ID: <206523.rc1052718222@nixpkgs.nixlore.dev>
-In-Reply-To: <206523.patch.8ec25c79d3e1@nixpkgs.nixlore.dev>
-References: <206523@nixpkgs.nixlore.dev> <206523.patch.8ec25c79d3e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsautocomplete: init at 0.58.2
+Date: Mon, 19 Dec 2022 23:40:02 +0000
+Message-ID: <206407.rc1052732804@nixpkgs.nixlore.dev>
+In-Reply-To: <206407.rc1051564479@nixpkgs.nixlore.dev>
+References: <206407@nixpkgs.nixlore.dev> <206407.rc1051564479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206523#discussion_r1052718222
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206407#discussion_r1052732804
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix b/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix
-> @@ -1,28 +1,33 @@
-> [...]
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
+> @@ -54,11 +55,12 @@ in
+>      } ./dotnet-install-hook.sh) { };
 >  
-> +  pythonRelaxDeps = true;
-> +
->    postPatch = ''
->      substituteInPlace pyproject.toml \
-> -      --replace 'uvicorn = {extras = ["standard"], version = "^0.15.0"}' 'uvicorn = {version = "^0.15.0"}' \
-> -      --replace '"^' '">='
-> +      --replace 'uvicorn = {extras = ["standard"],' 'uvicorn = {' \
+>    dotnetFixupHook = callPackage ({ }:
+> +    let dep = if isDotnetTool then dotnet-sdk else dotnet-runtime; in
 
-shouldn't be necessary once https://github.com/NixOS/nixpkgs/pull/206834 is merged
+Hmm, can you maybe make the flag a bit more generic? Like renaming it to 'useSdkAsRuntime', and of course documenting it properly in dotnet.section.md
