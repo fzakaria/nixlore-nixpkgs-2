@@ -1,93 +1,254 @@
-From: "James Brock" <jamesbrock@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add python-modules/re-wx 0.0.10
-Date: Mon, 19 Dec 2022 09:59:04 +0000
-Message-ID: <206829.patch.8719deafec64@nixpkgs.nixlore.dev>
-In-Reply-To: <206829@nixpkgs.nixlore.dev>
-References: <206829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.types-python-dateutil: 2.8.19.4 -> 2.8.19.5, python310Packages.types-redis: 4.3.21.3 -> 4.3.21.6, python310Packages.types-pytz: 2022.6.0.1 -> 2022.7.0.0
+Date: Mon, 19 Dec 2022 10:03:04 +0000
+Message-ID: <206820.c1357391156@nixpkgs.nixlore.dev>
+In-Reply-To: <206820@nixpkgs.nixlore.dev>
+References: <206820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206829/commits/8719deafec64349aac2329bc56e56c31555aa69a
-X-GitHub-Login: jamesdbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206820#issuecomment-1357391156
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/re-wx/default.nix          | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/re-wx/default.nix
+Result of `nixpkgs-review pr 206820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/re-wx/default.nix b/pkgs/development/python-modules/re-wx/default.nix
-new file mode 100644
-index 000000000000..1c9f402c7886
---- /dev/null
-+++ b/pkgs/development/python-modules/re-wx/default.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, wxPython_4_2
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+    pname = "re-wx";
-+    version = "0.0.10";
-+
-+    src = fetchPypi {
-+        inherit pname version;
-+        sha256 = "750d28e1987cb58ea580bee3b63178f5a1ee483a32682f95455628fe7429117e";
-+    };
-+
-+    buildInputs = [ wxPython_4_2 ];
-+
-+    doCheck = true;
-+    checkInputs = [ pytest ];
-+    checkPhase = ''
-+      # py.test tests/test_components/test_gauge.py # ModuleNotFoundError: No module named 'pip._vendor.contextlib2'
-+      # py.test tests/test_components/test_staticbitmap.py # ModuleNotFoundError: No module named 'pip._vendor.contextlib2'
-+      # py.test tests/test_components/test_textctrl.py # SystemExit: Unable to access the X Display
-+      py.test tests/test_create_element.py
-+      # py.test tests/test_nested_components.py # SystemExit: Unable to access the X Display
-+      # py.test tests/test_widgets.py # SystemExit: Unable to access the X Display
-+    '';
-+
-+    pythonImportsCheck = [
-+    "rewx"
-+    "rewx.components"
-+    "rewx.widgets"
-+    ];
-+
-+  meta = with lib; {
-+    # for python v3.10.6, re-wx fails during linking with
-+    #
-+    #     python3.10-wxPython-4.1.1/lib/python3.10/site-packages/wx/svg/_nanosvg.cpython-310-x86_64-linux-gnu.so: undefined symbol: _PyGen_Send
-+    #
-+    # https://github.com/wxWidgets/Phoenix/issues/2016
-+    # https://github.com/cython/cython/issues/3876
-+    #
-+    # This is fixed in wxPython v4.2.0.
-+    # https://github.com/wxWidgets/Phoenix/issues/2016
-+    #
-+    # So Python v3.10 requires wxPython v4.2.0
-+    description = "Modern declarative desktop applications with a wxPython virtualdom";
-+    homepage = "https://github.com/chriskiehl/re-wx";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 405b9de1c9db..0fbc414924a0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9815,6 +9815,8 @@ self: super: with self; {
- 
-   retworkx = callPackage ../development/python-modules/retworkx { };
- 
-+  re-wx = callPackage ../development/python-modules/re-wx { };
-+
-   rfc3339 = callPackage ../development/python-modules/rfc3339 { };
- 
-   rfc3339-validator = callPackage ../development/python-modules/rfc3339-validator { };
+  4 packages marked as broken and skipped:
+
+- python310Packages.tvdb_api
+- python39Packages.tvdb_api
+- truvari
+- tvnamer
+
+  1 package failed to build:
+
+- prospector
+
+  225 packages built:
+
+- adl
+- anime-downloader
+- apache-airflow (python310Packages.apache-airflow)
+- autosuspend
+- azure-cli
+- barman
+- buku
+- chia
+- coconut (python310Packages.coconut)
+- conan
+- cryptop
+- cura
+- cve-bin-tool
+- datadog-agent
+- datadog-process-agent
+- dvc-with-remotes
+- flitter
+- home-assistant-component-tests.plugwise
+- home-assistant-component-tests.ridwell
+- home-assistant-component-tests.sia
+- home-assistant-component-tests.simplisafe
+- isort (python310Packages.isort)
+- json-schema-for-humans (python310Packages.json-schema-for-humans)
+- keepmenu
+- mnamer
+- mycli
+- mypy (python310Packages.mypy)
+- napari (python310Packages.napari)
+- nix-pin
+- openai (python310Packages.openai)
+- paperless-ngx
+- parsedmarc (python310Packages.parsedmarc)
+- pgadmin4
+- pokete
+- portmod
+- pwndbg
+- pylint (python310Packages.pylint)
+- python310Packages.adlfs
+- python310Packages.aiokef
+- python310Packages.aioridwell
+- python310Packages.algebraic-data-types
+- python310Packages.angr
+- python310Packages.angrcli
+- python310Packages.angrop
+- python310Packages.applicationinsights
+- python310Packages.avro-python3
+- python310Packages.awkward
+- python310Packages.awkward-cpp
+- python310Packages.azure-identity
+- python310Packages.baselines
+- python310Packages.betterproto
+- python310Packages.cairo-lang
+- python310Packages.cattrs
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.concurrent-log-handler
+- python310Packages.dataclasses-json
+- python310Packages.diff-cover
+- python310Packages.diofant
+- python310Packages.django-stubs
+- python310Packages.dragonfly
+- python310Packages.duckdb
+- python310Packages.duckdb-engine
+- python310Packages.fingerprints
+- python310Packages.flake8-import-order
+- python310Packages.globus-sdk
+- python310Packages.gradient
+- python310Packages.ibis-framework
+- python310Packages.ics
+- python310Packages.immutables
+- python310Packages.jupytext
+- python310Packages.magicgui
+- python310Packages.mkdocs-jupyter
+- python310Packages.msal-extensions
+- python310Packages.mypy-boto3-builder
+- python310Packages.napari-npe2
+- python310Packages.numpy-stl
+- python310Packages.pandas-stubs
+- python310Packages.pipdeptree
+- python310Packages.pixelmatch
+- python310Packages.plugwise
+- python310Packages.portalocker
+- python310Packages.progressbar2
+- python310Packages.psygnal
+- python310Packages.pylama
+- python310Packages.pylint-celery
+- python310Packages.pylint-django
+- python310Packages.pylint-flask
+- python310Packages.pylint-plugin-utils
+- python310Packages.pyls-flake8
+- python310Packages.pyls-isort
+- python310Packages.pyls-spyder
+- python310Packages.pylsp-mypy
+- python310Packages.pynput
+- python310Packages.pyquil
+- python310Packages.pysiaalarm
+- python310Packages.pysychonaut
+- python310Packages.pytest-isort
+- python310Packages.pytest-mypy
+- python310Packages.pytest-mypy-plugins
+- python310Packages.pytest-pylint
+- python310Packages.python-lsp-black
+- python310Packages.python-lsp-server
+- python310Packages.python-utils
+- python310Packages.requests-cache
+- python310Packages.scancode-toolkit
+- python310Packages.scikit-build-core
+- python310Packages.setuptools-lint
+- python310Packages.simplisafe-python
+- spyder (python310Packages.spyder)
+- python310Packages.spyse-python
+- python310Packages.sqlglot
+- python310Packages.statmake
+- python310Packages.tatsu
+- python310Packages.typed-settings
+- python310Packages.types-python-dateutil
+- python310Packages.types-pytz
+- python310Packages.types-redis
+- python310Packages.types-typed-ast
+- python310Packages.typical
+- python310Packages.uproot
+- python310Packages.zimports
+- python39Packages.adlfs
+- python39Packages.aiokef
+- python39Packages.aioridwell
+- python39Packages.algebraic-data-types
+- python39Packages.angr
+- python39Packages.angrcli
+- python39Packages.angrop
+- python39Packages.apache-airflow
+- python39Packages.applicationinsights
+- python39Packages.avro-python3
+- python39Packages.awkward
+- python39Packages.awkward-cpp
+- python39Packages.azure-identity
+- python39Packages.baselines
+- python39Packages.betterproto
+- python39Packages.cairo-lang
+- python39Packages.cattrs
+- python39Packages.cirq
+- python39Packages.cirq-rigetti
+- python39Packages.coconut
+- python39Packages.concurrent-log-handler
+- python39Packages.dataclasses-json
+- python39Packages.diff-cover
+- python39Packages.diofant
+- python39Packages.django-stubs
+- python39Packages.dragonfly
+- python39Packages.duckdb
+- python39Packages.duckdb-engine
+- python39Packages.fingerprints
+- python39Packages.flake8-import-order
+- python39Packages.globus-sdk
+- python39Packages.gradient
+- python39Packages.ibis-framework
+- python39Packages.immutables
+- python39Packages.isort
+- python39Packages.json-schema-for-humans
+- python39Packages.jupytext
+- python39Packages.magicgui
+- python39Packages.mkdocs-jupyter
+- python39Packages.msal-extensions
+- python39Packages.mypy
+- python39Packages.napari
+- python39Packages.napari-npe2
+- python39Packages.numpy-stl
+- python39Packages.openai
+- python39Packages.pandas-stubs
+- python39Packages.parsedmarc
+- python39Packages.pipdeptree
+- python39Packages.pixelmatch
+- python39Packages.plugwise
+- python39Packages.portalocker
+- python39Packages.progressbar2
+- python39Packages.psygnal
+- python39Packages.pylama
+- python39Packages.pylint
+- python39Packages.pylint-celery
+- python39Packages.pylint-django
+- python39Packages.pylint-flask
+- python39Packages.pylint-plugin-utils
+- python39Packages.pyls-flake8
+- python39Packages.pyls-isort
+- python39Packages.pyls-spyder
+- python39Packages.pylsp-mypy
+- python39Packages.pynput
+- python39Packages.pyquil
+- python39Packages.pysiaalarm
+- python39Packages.pysychonaut
+- python39Packages.pytest-isort
+- python39Packages.pytest-mypy
+- python39Packages.pytest-mypy-plugins
+- python39Packages.pytest-pylint
+- python39Packages.python-lsp-black
+- python39Packages.python-lsp-server
+- python39Packages.python-utils
+- python39Packages.requests-cache
+- python39Packages.scancode-toolkit
+- python39Packages.scikit-build-core
+- python39Packages.setuptools-lint
+- python39Packages.simplisafe-python
+- python39Packages.spyder
+- python39Packages.sqlglot
+- python39Packages.statmake
+- python39Packages.typed-settings
+- python39Packages.types-python-dateutil
+- python39Packages.types-pytz
+- python39Packages.types-redis
+- python39Packages.types-typed-ast
+- python39Packages.uproot
+- python39Packages.zimports
+- qtile
+- refurb
+- remarkable-mouse
+- sqlfluff
+- streamdeck-ui
+- sublime-music
+- tests.testers.nixosTest-example
+- thonny
+- todoman
+- topydo
+- ulauncher
+- vimPlugins.vim-isort
+- vscode-extensions.ms-python.python
+- zfs-replicate
