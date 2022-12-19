@@ -1,19 +1,17 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "montchr" <montchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeseal: 0.19.2 -> 0.19.3
-Date: Sun, 18 Dec 2022 23:03:52 +0000
-Message-ID: <206550.r1222106520@nixpkgs.nixlore.dev>
-In-Reply-To: <206550@nixpkgs.nixlore.dev>
-References: <206550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 16.7.0 -> 16.8.0
+Date: Mon, 19 Dec 2022 00:01:18 +0000
+Message-ID: <206413.r1222115664@nixpkgs.nixlore.dev>
+In-Reply-To: <206413@nixpkgs.nixlore.dev>
+References: <206413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206550#pullrequestreview-1222106520
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206413#pullrequestreview-1222115664
+X-GitHub-Login: montchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: groodt <groodt@users.noreply.github.com>
+Reviewed-by: montchr <montchr@users.noreply.github.com>
