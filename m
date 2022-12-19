@@ -1,40 +1,34 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] librsvg: make auditable
-Date: Mon, 19 Dec 2022 11:38:35 +0000
-Message-ID: <206845.patch.4ab0618bc585@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] ghostscript_headless: init
+Date: Mon, 19 Dec 2022 11:38:36 +0000
+Message-ID: <206845.patch.e1b4c1f7bdf9@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/4ab0618bc585ce69c2f34c0e1f12c7d86522f114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/e1b4c1f7bdf9a568c034839998a2dd37671ded5d
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/librsvg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 6b174a7dfa4d..a60da602e070 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -15,7 +15,7 @@
- , rustPlatform
- , rustc
- , rust
--, cargo
-+, cargo-auditable-cargo-wrapper
- , gi-docgen
- , python3Packages
- , gnome
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-     gdk-pixbuf
-     pkg-config
-     rustc
--    cargo
-+    cargo-auditable-cargo-wrapper
-     python3Packages.docutils
-     vala
-     rustPlatform.cargoSetupHook
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 734cb670af49..e9b4d188a1da 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36639,6 +36639,11 @@ with pkgs;
+     x11Support = true;
+   };
+ 
++  ghostscript_headless = ghostscript.override {
++    cupsSupport = false;
++    x11Support = false;
++  };
++
+   glava = callPackage ../applications/misc/glava {};
+ 
+   gnuk = callPackage ../misc/gnuk {
