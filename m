@@ -1,37 +1,74 @@
 From: "Bastien Riviere" <me@babariviere.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: update babariviere
-Date: Mon, 19 Dec 2022 10:36:03 +0000
-Message-ID: <206835.patch.4b99e2671d2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] django-celery-results: init at 2.4.0
+Date: Mon, 19 Dec 2022 10:36:04 +0000
+Message-ID: <206835.patch.74bd5de88872@nixpkgs.nixlore.dev>
 In-Reply-To: <206835@nixpkgs.nixlore.dev>
 References: <206835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206835/commits/4b99e2671d2f29ea0e6e28816097b60ac253e3d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206835/commits/74bd5de888729eaef9641fe6116fc47ae2c3f065
 X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../django-celery-results/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-celery-results/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 97179337e778..378bc85576bb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1474,12 +1474,12 @@
-     }];
-   };
-   babariviere = {
--    email = "babathriviere@gmail.com";
-+    email = "me@babariviere.com";
-     github = "babariviere";
-     githubId = 12128029;
-     name = "Bastien Rivière";
-     keys = [{
--      fingerprint = "2F85 B362 B274 0012 37E2  81EE F202 AD3B 6EDF 4BD1";
-+      fingerprint = "74AA 9AB4 E6FF 872B 3C5A  CB3E 3903 5CC0 B75D 1142";
-     }];
-   };
-   babbaj = {
+diff --git a/pkgs/development/python-modules/django-celery-results/default.nix b/pkgs/development/python-modules/django-celery-results/default.nix
+new file mode 100644
+index 000000000000..1cb4b0f3b81f
+--- /dev/null
++++ b/pkgs/development/python-modules/django-celery-results/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, celery
++, django
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "django_celery_results";
++  version = "2.4.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-dapRlw21aRy/JCxqD/UMjN9BniZc0Om3cjNdBkNsS5k=";
++  };
++
++  propagatedBuildInputs = [
++    celery
++    django
++  ];
++
++  # Tests need access to a database.
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Celery result back end with django";
++    homepage = "https://github.com/celery/django-celery-results";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ babariviere ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 405b9de1c9db..76e073c703f9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2489,6 +2489,8 @@ self: super: with self; {
+ 
+   django-celery-email = callPackage ../development/python-modules/django-celery-email { };
+ 
++  django-celery-results = callPackage ../development/python-modules/django-celery-results { };
++
+   django_classytags = callPackage ../development/python-modules/django_classytags { };
+ 
+   django-cleanup = callPackage ../development/python-modules/django-cleanup { };
