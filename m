@@ -1,61 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.versioneer: 0.26 -> 0.27
-Date: Mon, 19 Dec 2022 14:46:36 +0000
-Message-ID: <206864.patch.04ebf457aecb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.versioneer: 0.27 -> 0.28
+Date: Mon, 19 Dec 2022 14:46:37 +0000
+Message-ID: <206864.patch.08a508da5d1b@nixpkgs.nixlore.dev>
 In-Reply-To: <206864@nixpkgs.nixlore.dev>
 References: <206864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206864/commits/04ebf457aecb4711666de3fdb53d46c7659de325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206864/commits/08a508da5d1b07daa7dca2ac0794715c6dccae59
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/python-versioneer/python-versioneer/blob/0.27/NEWS.md
+Diff: https://github.com/python-versioneer/python-versioneer/compare/refs/tags/0.27...0.28
+
+Changelog: https://github.com/python-versioneer/python-versioneer/blob/0.28/NEWS.md
 ---
- .../python-modules/versioneer/default.nix     | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/versioneer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/versioneer/default.nix b/pkgs/development/python-modules/versioneer/default.nix
-index 51af7a498346..454ea83962b8 100644
+index 454ea83962b8..5976a307bf0a 100644
 --- a/pkgs/development/python-modules/versioneer/default.nix
 +++ b/pkgs/development/python-modules/versioneer/default.nix
-@@ -1,21 +1,31 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pythonOlder
-+, setuptools
-+, tomli
- }:
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
    pname = "versioneer";
--  version = "0.26";
--  format = "setuptools";
-+  version = "0.27";
-+  format = "pyproject";
+-  version = "0.27";
++  version = "0.28";
+   format = "pyproject";
  
    disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-hPxymqKW0dJmRaj2LxeAGYhf9vmhBzsppKIoJwrFJXs=";
-+  src = fetchFromGitHub {
-+    owner = "python-versioneer";
-+    repo = "python-versioneer";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-yCO9dqqEUdvLDLAfHkYUA+dHwn2OLrFlubWeGbvlAbA=";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "python-versioneer";
+     repo = "python-versioneer";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-yCO9dqqEUdvLDLAfHkYUA+dHwn2OLrFlubWeGbvlAbA=";
++    hash = "sha256-Jy0c1I3kLgJAeGWzcgl5qVAWesf4EXaMIOW03B+1yWE=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ] ++ lib.optionals (pythonOlder "3.11") [
-+    tomli
-+  ];
-+
-   # Couldn't get tests to work because, for instance, they used virtualenv and pip
-   doCheck = false;
- 
+   nativeBuildInputs = [
