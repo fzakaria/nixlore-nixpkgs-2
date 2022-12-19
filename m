@@ -1,38 +1,42 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] mesa: Actually build more Vulkan drivers on aarch64-linux
-Date: Mon, 19 Dec 2022 10:46:10 +0000
-Message-ID: <206838.patch.efc3f4be8df5@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] meta: 22.2.3 -> 22.2.4
+Date: Mon, 19 Dec 2022 10:46:11 +0000
+Message-ID: <206838.patch.33ae7175b5d5@nixpkgs.nixlore.dev>
 In-Reply-To: <206838@nixpkgs.nixlore.dev>
 References: <206838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838/commits/efc3f4be8df596739fa8165281ab375537e1fb4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838/commits/33ae7175b5d559eec98e0aaca8104540c54056ce
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `auto` exists, the entire list of Vulkan drivers is replaced
-so our additions aren't honored:
-
-<https://gitlab.freedesktop.org/mesa/mesa/-/blob/ef168a57b9c87cc3c120e5a750adde582dc2cad1/meson.build#L258-277>
-
-Co-authored-by: K900 <me@0upti.me>
-(cherry picked from commit fa9f9f8361dcc87cbc496d76ff0cd6a40083c58f)
+https://docs.mesa3d.org/relnotes/22.2.4.html
+(cherry picked from commit caf8e0091d294c6f343e792a138d0397ffcf0919)
 ---
- pkgs/development/libraries/mesa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 54c1e8acf041..276df6082b00 100644
+index 54c1e8acf041..bcc34905a23f 100644
 --- a/pkgs/development/libraries/mesa/default.nix
 +++ b/pkgs/development/libraries/mesa/default.nix
-@@ -8,7 +8,7 @@
- , vulkan-loader, glslang
- , galliumDrivers ? ["auto"]
- # upstream Mesa defaults to only enabling swrast (aka lavapipe) on aarch64 for some reason, so force building the others
--, vulkanDrivers ? [ "auto" ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [ "broadcom" "freedreno" "panfrost" ]
-+, vulkanDrivers ? if (stdenv.isLinux && stdenv.isAarch64) then [ "swrast" "broadcom" "freedreno" "panfrost" ] else [ "auto" ]
- , eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" ]
- , vulkanLayers ? lib.optionals (!stdenv.isDarwin) [ "device-select" "overlay" ] # No Vulkan support on Darwin
- , OpenGL, Xplugin
+@@ -37,7 +37,7 @@ with lib;
+ let
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+-  version = "22.2.3";
++  version = "22.2.4";
+   branch  = versions.major version;
+ 
+ self = stdenv.mkDerivation {
+@@ -52,7 +52,7 @@ self = stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "ee7d026f7b1991dbae0861d359b671145c3a86f2a731353b885d2ea2d5c098d6";
++    sha256 = "sha256-ZddrU8pce0YBng6OW0FN5F0v7NP81xcH9sO8dpHJ96s=";
+   };
+ 
+   # TODO:
