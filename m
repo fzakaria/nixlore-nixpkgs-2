@@ -1,15 +1,35 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] Merge pull request #204686 from figsoda/auditable
-Date: Mon, 19 Dec 2022 11:39:04 +0000
-Message-ID: <206845.patch.cfc6213879a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] fluidsynth: fix build on aarch64-darwin
+Date: Mon, 19 Dec 2022 11:39:05 +0000
+Message-ID: <206845.patch.6be612f64b5c@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/cfc6213879a1b7db413074ff2ac7bf76c297ca67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/6be612f64b5c41623a6f5c4ac3aa4835fef79bfa
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cfc6213879a1b7db413074ff2ac7bf76c297ca67 is a merge and has no patch of its own.]
+---
+ pkgs/applications/audio/fluidsynth/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
+index 09abaa862f51..cbed4b36181e 100644
+--- a/pkgs/applications/audio/fluidsynth/default.nix
++++ b/pkgs/applications/audio/fluidsynth/default.nix
+@@ -20,7 +20,11 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals stdenv.isLinux [ alsa-lib libpulseaudio ]
+     ++ lib.optionals stdenv.isDarwin [ AudioUnit CoreAudio CoreMIDI CoreServices ];
+ 
+-  cmakeFlags = [ "-Denable-framework=off" ];
++  cmakeFlags = [
++    "-Denable-framework=off"
++    # set CMAKE_INSTALL_NAME_DIR to correct value on darwin
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++  ];
+ 
+   meta = with lib; {
+     description = "Real-time software synthesizer based on the SoundFont 2 specifications";
