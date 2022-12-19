@@ -1,42 +1,98 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] openjdk11: 11.0.15+10 -> 11.0.17+8
-Date: Mon, 19 Dec 2022 11:39:48 +0000
-Message-ID: <206845.patch.951304c4598f@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] openjfx11: 11.0.11+1 -> 11.0.17+1
+Date: Mon, 19 Dec 2022 11:39:49 +0000
+Message-ID: <206845.patch.9e5e9c57bb89@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/951304c4598f293b1028c76f2d30d66d1a595246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/9e5e9c57bb8958004134806eef8e31aed9375ea6
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/11.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../compilers/openjdk/openjfx/11.nix          | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
-index 850902cfd804..72b25bff777b 100644
---- a/pkgs/development/compilers/openjdk/11.nix
-+++ b/pkgs/development/compilers/openjdk/11.nix
-@@ -11,8 +11,8 @@
+diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+index 1bbb4e42dbc5..164677c3b8dc 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/11.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
+@@ -1,13 +1,13 @@
+-{ stdenv, lib, fetchurl, writeText, gradle_4, pkg-config, perl, cmake
+-, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib, ffmpeg_4-headless, python3, ruby
++{ stdenv, lib, fetchFromGitHub, writeText, gradle_7, pkg-config, perl, cmake
++, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib, ffmpeg_4-headless, python3, ruby, icu68
+ , openjdk11-bootstrap }:
+ 
  let
    major = "11";
-   minor = "0";
--  update = "15";
--  build = "10";
-+  update = "17";
-+  build = "8";
+-  update = ".0.11";
++  update = ".0.17";
+   build = "1";
+   repover = "${major}${update}+${build}";
+-  gradle_ = (gradle_4.override {
++  gradle_ = (gradle_7.override {
+     java = openjdk11-bootstrap;
+   });
  
-   openjdk = stdenv.mkDerivation rec {
-     pname = "openjdk" + lib.optionalString headless "-headless";
-@@ -22,7 +22,7 @@ let
-       owner = "openjdk";
-       repo = "jdk${major}u";
-       rev = "jdk-${version}";
--      sha256 = "le2JDxPJPSuga4JxLJNRZwCaodptSb2kh4TsJXumTXs=";
-+      sha256 = "sha256-kvgLYqQZPqyuigVyzbDHc3TMff0clvzM8IdzYLYcxPU=";
+@@ -24,12 +24,14 @@ let
+   makePackage = args: stdenv.mkDerivation ({
+     version = "${major}${update}-${build}";
+ 
+-    src = fetchurl {
+-      url = "https://hg.openjdk.java.net/openjfx/${major}-dev/rt/archive/${repover}.tar.gz";
+-      sha256 = "sha256-mbEALUxuwbtlGeZ2Xsm3m3aNDdthLYWd6QHmdkAILxc=";
++    src = fetchFromGitHub {
++      owner = "openjdk";
++      repo = "jfx${major}u";
++      rev = repover;
++      sha256 = "sha256-uKb6k+tIFdwy1BYiHWeGmKNz82X4CZjFlGYqLDpSFY0=";
      };
  
-     nativeBuildInputs = [ pkg-config autoconf unzip ];
+-    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless ];
++    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
+     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
+ 
+     dontUseCmakeConfigure = true;
+@@ -44,8 +46,6 @@ let
+       JDK_HOME = ${openjdk11-bootstrap.home}
+     '' + args.gradleProperties or "");
+ 
+-    inherit NIX_CFLAGS_COMPILE;
+-
+     buildPhase = ''
+       runHook preBuild
+ 
+@@ -74,10 +74,7 @@ let
+ 
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    # Downloaded AWT jars differ by platform.
+-    outputHash = {
+-      x86_64-linux = "sha256-syceJMUEknBDCHK8eGs6rUU3IQn+HnQfURfCrDxYPa8=";
+-    }.${stdenv.system} or (throw "Unsupported platform");
++    outputHash = "sha256-syceJMUEknBDCHK8eGs6rUU3IQn+HnQfURfCrDxYPa9=";
+   };
+ 
+ in makePackage {
+@@ -85,7 +82,7 @@ in makePackage {
+ 
+   gradleProperties = ''
+     COMPILE_MEDIA = true
+-    COMPILE_WEBKIT = true
++    COMPILE_WEBKIT = false
+   '';
+ 
+   preBuild = ''
+@@ -99,8 +96,6 @@ in makePackage {
+     cp -r build/modular-sdk $out
+   '';
+ 
+-  inherit NIX_CFLAGS_COMPILE;
+-
+   stripDebugList = [ "." ];
+ 
+   postFixup = ''
