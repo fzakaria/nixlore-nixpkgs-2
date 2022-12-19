@@ -1,40 +1,317 @@
-From: "Van Tuan Vo" <mail@tuan-vo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uniffi-bindgen: 0.21.0 -> 0.22.0
-Date: Mon, 19 Dec 2022 14:02:01 +0000
-Message-ID: <206862.patch.aa92b04cacaa@nixpkgs.nixlore.dev>
-In-Reply-To: <206862@nixpkgs.nixlore.dev>
-References: <206862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.websockets: 10.3 -> 10.4
+Date: Mon, 19 Dec 2022 14:02:17 +0000
+Message-ID: <206834.c1357716351@nixpkgs.nixlore.dev>
+In-Reply-To: <206834@nixpkgs.nixlore.dev>
+References: <206834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206862/commits/aa92b04cacaab8ac7105d1c2225e427b07797e68
-X-GitHub-Login: vtuan10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206834#issuecomment-1357716351
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/uniffi-bindgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 206834` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/uniffi-bindgen/default.nix b/pkgs/development/tools/uniffi-bindgen/default.nix
-index 8511d3c249aa..357ae08a5acc 100644
---- a/pkgs/development/tools/uniffi-bindgen/default.nix
-+++ b/pkgs/development/tools/uniffi-bindgen/default.nix
-@@ -11,14 +11,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "uniffi-bindgen";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-yVpxyYaFkX1HuFi4xcj45rsMbMIcdTHs9zfGvtcFdH8=";
-+    sha256 = "sha256-cUJsfAlzdoGMeFcdXwdPU0JcruneY60pssJPkJtb5gs=";
-   };
- 
--  cargoSha256 = "sha256-qn27aRVdD+/EWmCSF2t+CdMhtOknDCVnG9uDa2Rwf0A=";
-+  cargoSha256 = "sha256-k5uIR5rO4T1Xsu50vdLxCgSsVkNcxXHT4MitnMZkY6g=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+  22 packages marked as broken and skipped:
+
+- python310Packages.hug
+- python310Packages.pytest-sanic
+- python310Packages.qiskit
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-machine-learning
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-terra
+- python39Packages.hug
+- python39Packages.pytest-sanic
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-finance
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-machine-learning
+- python39Packages.qiskit-nature
+- python39Packages.qiskit-optimization
+- python39Packages.qiskit-terra
+
+  16 packages failed to build:
+
+- dyndnsc
+- python310Packages.dalle-mini
+- python310Packages.elastic-apm
+- python310Packages.elegy
+- python310Packages.entrance
+- python310Packages.entrance-with-router-features
+- python310Packages.json-logging
+- python310Packages.sanic
+- python310Packages.sanic-auth
+- python310Packages.sanic-testing
+- python310Packages.strawberry-graphql
+- python39Packages.dalle-mini
+- python39Packages.elegy
+- python39Packages.modeled
+- python39Packages.robotframework-tools
+- wolfram-notebook
+
+  255 packages built:
+
+- adl
+- ani-cli
+- anime-downloader
+- baserow
+- botamusique
+- celluloid
+- chia
+- clipgrab
+- cplay-ng
+- curseradio
+- dmarc-metrics-exporter
+- dmlive
+- faraday-agent-dispatcher
+- ff2mpv
+- gallery-dl
+- grab-site
+- gtk-pipe-viewer
+- haruna
+- home-assistant-component-tests.ambient_station
+- home-assistant-component-tests.emulated_kasa
+- home-assistant-component-tests.homematicip_cloud
+- home-assistant-component-tests.livisi
+- home-assistant-component-tests.roomba
+- home-assistant-component-tests.samsungtv
+- home-assistant-component-tests.sense
+- home-assistant-component-tests.simplisafe
+- home-assistant-component-tests.tibber
+- home-assistant-component-tests.twitch
+- home-assistant-component-tests.vallox
+- home-assistant-component-tests.volvooncall
+- home-assistant-component-tests.webostv
+- home-assistant-component-tests.whirlpool
+- hydrus
+- hypnotix
+- ihaskell
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jftui
+- jupyter
+- kismet
+- libsForQt5.audiotube (plasma5Packages.audiotube)
+- mailman
+- mailman-hyperkitty
+- manim
+- media-downloader
+- minitube
+- mpc-qt
+- mpv
+- mpvScripts.mpv-playlistmanager
+- mpvpaper
+- ntfy
+- opsdroid
+- paperless-ngx
+- pipe-viewer
+- plex-media-player
+- plex-mpv-shim
+- pylode
+- python310Packages.Nikola
+- python310Packages.Pweave
+- python310Packages.aioambient
+- python310Packages.aiohttp-apispec
+- python310Packages.aiolivisi
+- python310Packages.aiopylgtv
+- python310Packages.aiowebostv
+- python310Packages.amqtt
+- python310Packages.ansible-kernel
+- python310Packages.aqualogic
+- python310Packages.arviz
+- python310Packages.augmax
+- python310Packages.batchspawner
+- python310Packages.cairo-lang
+- python310Packages.datashader
+- python310Packages.dockerspawner
+- python310Packages.einops
+- python310Packages.falcon
+- python310Packages.folium
+- python310Packages.gehomesdk
+- python310Packages.gekitchen
+- python310Packages.gql
+- python310Packages.gradient
+- python310Packages.graphql-subscription-manager
+- python310Packages.homematicip
+- python310Packages.jupyter
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyter-sphinx
+- python310Packages.jupyter_server
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab_launcher
+- python310Packages.jupyterlab_server
+- python310Packages.jupytext
+- python310Packages.livelossplot
+- python310Packages.mattermostdriver
+- python310Packages.mkdocs-jupyter
+- python310Packages.mpv
+- python310Packages.nbclassic
+- python310Packages.nbconflux
+- python310Packages.nbconvert
+- python310Packages.nbdime
+- python310Packages.nbsmoke
+- python310Packages.nbsphinx
+- python310Packages.nix-kernel
+- python310Packages.notebook
+- python310Packages.notebook-shim
+- python310Packages.notedown
+- python310Packages.oauthenticator
+- python310Packages.openapi-core
+- python310Packages.osmnx
+- python310Packages.phik
+- python310Packages.pymc
+- python310Packages.pymoo
+- python310Packages.pyppeteer
+- python310Packages.python-binance
+- python310Packages.pytibber
+- python310Packages.roombapy
+- python310Packages.samsungtvws
+- python310Packages.sense-energy
+- python310Packages.simplisafe-python
+- python310Packages.slack-sdk
+- spyder (python310Packages.spyder)
+- python310Packages.systembridge
+- python310Packages.tago
+- python310Packages.treex
+- python310Packages.tubeup
+- python310Packages.twitchapi
+- python310Packages.vallox-websocket-api
+- python310Packages.vega
+- python310Packages.volvooncall
+- python310Packages.web3
+- python310Packages.webargs
+- python310Packages.websockets
+- python310Packages.whirlpool-sixth-sense
+- python310Packages.xarray-einstats
+- yt-dlp (python310Packages.yt-dlp)
+- yt-dlp-light (python310Packages.yt-dlp-light)
+- python39Packages.Nikola
+- python39Packages.Pweave
+- python39Packages.aioambient
+- python39Packages.aiohttp-apispec
+- python39Packages.aiolivisi
+- python39Packages.aiopylgtv
+- python39Packages.aiowebostv
+- python39Packages.amqtt
+- python39Packages.ansible-kernel
+- python39Packages.aqualogic
+- python39Packages.arviz
+- python39Packages.augmax
+- python39Packages.batchspawner
+- python39Packages.cairo-lang
+- python39Packages.datashader
+- python39Packages.dockerspawner
+- python39Packages.einops
+- python39Packages.elastic-apm
+- python39Packages.entrance
+- python39Packages.entrance-with-router-features
+- python39Packages.falcon
+- python39Packages.folium
+- python39Packages.gehomesdk
+- python39Packages.gekitchen
+- python39Packages.gql
+- python39Packages.gradient
+- python39Packages.graphql-subscription-manager
+- python39Packages.homematicip
+- python39Packages.json-logging
+- python39Packages.jupyter
+- python39Packages.jupyter-lsp
+- python39Packages.jupyter-server-mathjax
+- python39Packages.jupyter-sphinx
+- python39Packages.jupyter_server
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab-git
+- python39Packages.jupyterlab-lsp
+- python39Packages.jupyterlab_launcher
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.livelossplot
+- python39Packages.mattermostdriver
+- python39Packages.mkdocs-jupyter
+- python39Packages.moretools
+- python39Packages.mpv
+- python39Packages.nbclassic
+- python39Packages.nbconflux
+- python39Packages.nbconvert
+- python39Packages.nbdime
+- python39Packages.nbsmoke
+- python39Packages.nbsphinx
+- python39Packages.nix-kernel
+- python39Packages.notebook
+- python39Packages.notebook-shim
+- python39Packages.notedown
+- python39Packages.oauthenticator
+- python39Packages.openapi-core
+- python39Packages.osmnx
+- python39Packages.phik
+- python39Packages.pymc
+- python39Packages.pymoo
+- python39Packages.pyppeteer
+- python39Packages.python-binance
+- python39Packages.pytibber
+- python39Packages.roombapy
+- python39Packages.samsungtvws
+- python39Packages.sanic
+- python39Packages.sanic-auth
+- python39Packages.sanic-testing
+- python39Packages.sense-energy
+- python39Packages.simplisafe-python
+- python39Packages.slack-sdk
+- python39Packages.spyder
+- python39Packages.strawberry-graphql
+- python39Packages.systembridge
+- python39Packages.tago
+- python39Packages.treex
+- python39Packages.tubeup
+- python39Packages.twitchapi
+- python39Packages.vallox-websocket-api
+- python39Packages.vega
+- python39Packages.volvooncall
+- python39Packages.web3
+- python39Packages.webargs
+- python39Packages.websockets
+- python39Packages.whirlpool-sixth-sense
+- python39Packages.xarray-einstats
+- python39Packages.yt-dlp
+- python39Packages.yt-dlp-light
+- python39Packages.zetup
+- qimgv
+- quarto
+- radioboat
+- sage
+- sageWithDoc
+- sharedown
+- somafm-cli
+- soundux
+- spotdl
+- stremio
+- sublime-music
+- tandoor-recipes
+- tartube-yt-dlp
+- theharvester
+- tribler
+- urlwatch
+- wtwitch
+- ytcc
+- ytfzf
+- ytmdl
