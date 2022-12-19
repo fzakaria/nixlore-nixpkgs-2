@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] difftastic: 0.38.0 -> 0.39.0
-Date: Mon, 19 Dec 2022 17:38:54 +0000
-Message-ID: <206883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] difftastic: 0.38.0 -> 0.39.0
+Date: Mon, 19 Dec 2022 17:38:55 +0000
+Message-ID: <206883.patch.a05100b1c9ca@nixpkgs.nixlore.dev>
+In-Reply-To: <206883@nixpkgs.nixlore.dev>
+References: <206883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206883/commits/a05100b1c9ca9d854b923f2579b71877130e3a5b
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/wilfred/difftastic/compare/0.38.0...0.39.0
 
 Changelog: https://github.com/Wilfred/difftastic/raw/0.39.0/CHANGELOG.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206883
-base-commit: b10a520017ac319c1e57b07742efd2bcc918d160
+ pkgs/tools/text/difftastic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/difftastic/default.nix b/pkgs/tools/text/difftastic/default.nix
+index eb54d8ee6950..9eaa93473251 100644
+--- a/pkgs/tools/text/difftastic/default.nix
++++ b/pkgs/tools/text/difftastic/default.nix
+@@ -9,13 +9,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "difftastic";
+-  version = "0.38.0";
++  version = "0.39.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wilfred";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-NhuFyJvXk3N9G6LedAPwJIDdd0CfFs1rjYmC1tJTqB8=";
++    sha256 = "sha256-PyjgnO5LXV0UGNqpb2J39Ni077L5MjHc5ZkK/r8//II=";
+   };
+ 
+   depsExtraArgs = {
+@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
+       popd
+     '';
+   };
+-  cargoSha256 = "sha256-0XqLdjF9O8CRVyq7j7IvOqCUB0oCV2P703BcWwSlIx8=";
++  cargoSha256 = "sha256-jVs5KokgofAqhNLfr/RJ9qOHwBYMnkqc2EcAFezS9/0=";
+ 
+   passthru.tests.version = testers.testVersion { package = difftastic; };
+ 
