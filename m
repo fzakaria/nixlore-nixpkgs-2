@@ -1,58 +1,29 @@
-From: "donferi" <donferi@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vscode, vscodium: 1.73.1 -> 1.74.1
-Date: Mon, 19 Dec 2022 20:57:24 +0000
-Message-ID: <206007.c1358339934@nixpkgs.nixlore.dev>
-In-Reply-To: <206007@nixpkgs.nixlore.dev>
-References: <206007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc94.gi-gtk: unbreak dependencies and package
+Date: Mon, 19 Dec 2022 22:54:03 +0000
+Message-ID: <205814.c1358519379@nixpkgs.nixlore.dev>
+In-Reply-To: <205814@nixpkgs.nixlore.dev>
+References: <205814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206007#issuecomment-1358339934
-X-GitHub-Login: donferi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205814#issuecomment-1358519379
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My vscode loads without extensions in `1.74.1`.
+> it probably is worth investigating why it has more dependencies or at least why they aren't automatically picked up.
 
-Do I need to change the syntax, I see a comment on the description but I'm not sure if it's related or not. I do something like this on my config:
+Just wanted to say that I thought we should probably hold off on merging this until we figure this out.  It is somewhat concerning that the `gi-*` packages don't need these explicit overrides on ghc92, but they do on ghc94.  I'm interested if there is some sort of bug in our tooling that makes this necessary.
 
-```nix
-{ config, pkgs, lib, ... }:
+> in which directory is the code for determining the build dependencies of a package?
 
-let
-  profileDir = config.home.profileDirectory;
-in {
-  programs.vscode = {
-    enable = true;
-    enableUpdateCheck = true;
-    enableExtensionUpdateCheck = true;
+The actual derivations for a Haskell package are in https://github.com/NixOS/nixpkgs/blob/db01e7b2207e0de45d9c346036f22322495ab249/pkgs/development/haskell-modules/hackage-packages.nix (and you should be able to grep for things like `"gi-gtk"` and confirm that all system-level dependencies are passed correctly), and then there are various overrides in other files in that directory, most notably https://github.com/NixOS/nixpkgs/blob/db01e7b2207e0de45d9c346036f22322495ab249/pkgs/development/haskell-modules/configuration-common.nix and https://github.com/NixOS/nixpkgs/blob/db01e7b2207e0de45d9c346036f22322495ab249/pkgs/development/haskell-modules/configuration-nix.nix.
 
-    mutableExtensionsDir = false;
+The `hackage-packages.nix` file gets created with the tool https://github.com/NixOS/cabal2nix/tree/master/cabal2nix/hackage2nix, which is basically a wrapper around `cabal2nix`.
 
-    keybindings = lib.importJSON ./keybindings.json;
-    userSettings = import ./settings.nix { inherit profileDir; };
-    userTasks = "";
+You can play around with `cabal2nix` on the CLI with a command like:
 
-    extensions = import ./extensions.nix { inherit pkgs; };
-  };
-}
-```
-
-```nix
-{ pkgs, ... }:
-
-with pkgs.vscode-extensions;
-
-[
-  asvetliakov.vscode-neovim
-  bbenoist.nix
-  brettm12345.nixfmt-vscode
-  dbaeumer.vscode-eslint
-] ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
-  {
-    publisher = "chakrounanas";
-    name = "turbo-console-log";
-    version = "2.6.2";
-    sha256 = "0rjc67za0nd34qn7nbyzvxz82a8jkqw9gh36miin2arfi7mircgy";
-  };
+```console
+$ nix-shell -p cabal2nix --command 'cabal2nix cabal://gi-gtk'
 ```
