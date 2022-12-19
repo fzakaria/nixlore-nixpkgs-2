@@ -1,19 +1,19 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "vimpostor" <vimpostor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tut: 1.0.25 -> 1.0.26
-Date: Mon, 19 Dec 2022 21:56:07 +0000
-Message-ID: <206922.r1223583422@nixpkgs.nixlore.dev>
-In-Reply-To: <206922@nixpkgs.nixlore.dev>
-References: <206922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hotspot: 1.3.0 -> 1.4.0
+Date: Mon, 19 Dec 2022 21:58:12 +0000
+Message-ID: <206639.c1358454806@nixpkgs.nixlore.dev>
+In-Reply-To: <206639@nixpkgs.nixlore.dev>
+References: <206639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206922#pullrequestreview-1223583422
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206639#issuecomment-1358454806
+X-GitHub-Login: vimpostor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 206639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Logged in and checked my timeline. Seems to work.
+  1 package built:
 
-Reviewed-by: clerie <clerie@users.noreply.github.com>
+- hotspot
