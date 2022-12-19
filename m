@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snipe-it: Fix a bug in the setup script
-Date: Mon, 19 Dec 2022 15:58:18 +0000
-Message-ID: <206869.c1357881970@nixpkgs.nixlore.dev>
-In-Reply-To: <206869@nixpkgs.nixlore.dev>
-References: <206869@nixpkgs.nixlore.dev>
+Subject: Re: broadcom_sta fails to build
+Date: Mon, 19 Dec 2022 16:02:27 +0000
+Message-ID: <206867.c1357887509@nixpkgs.nixlore.dev>
+In-Reply-To: <206867@nixpkgs.nixlore.dev>
+References: <206867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206869#issuecomment-1357881970
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206867#issuecomment-1357887509
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Dehumanizer77 Does that fix your issue?
+Oh, I thought I checked, but I clearly failed, sorry.
+
+Thank you very much for the PR.
