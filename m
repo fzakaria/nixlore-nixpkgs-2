@@ -1,17 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add `haskell.lib.incremental` utility
-Date: Mon, 19 Dec 2022 17:11:08 +0000
-Message-ID: <204020.c1357977966@nixpkgs.nixlore.dev>
+Date: Mon, 19 Dec 2022 17:15:21 +0000
+Message-ID: <204020.c1357985044@nixpkgs.nixlore.dev>
 In-Reply-To: <204020@nixpkgs.nixlore.dev>
 References: <204020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204020#issuecomment-1357977966
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204020#issuecomment-1357985044
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to "merge" this feature into https://github.com/NixOS/nixpkgs/pull/167670?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Having multiple interfaces to achieve the same thing would be bad.
+https://discourse.nixos.org/t/nixpkgs-support-for-incremental-haskell-builds/24115/2
