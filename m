@@ -1,16 +1,18 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages using NIXOS_OZONE_WL need wayland dep.
-Date: Mon, 19 Dec 2022 13:30:14 +0000
-Message-ID: <206744.c1357674336@nixpkgs.nixlore.dev>
-In-Reply-To: <206744@nixpkgs.nixlore.dev>
-References: <206744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: 1.9.2 -> 1.10.2
+Date: Mon, 19 Dec 2022 13:30:28 +0000
+Message-ID: <206835.c1357674582@nixpkgs.nixlore.dev>
+In-Reply-To: <206835@nixpkgs.nixlore.dev>
+References: <206835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206744#issuecomment-1357674336
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206835#issuecomment-1357674582
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Croissong you're overriding the old rpath
-`rpath = old.rpath ++ super.lib.makeLibraryPath ...`
+[Minor formatting fixup](https://github.com/erikarvstedt/nixpkgs/commits/paperless-ngx-1.10.2-ea). Fetch with:
+```
+git fetch https://github.com/erikarvstedt/nixpkgs paperless-ngx-1.10.2-ea:paperless-ngx-1.10.2-ea
+```
