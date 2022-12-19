@@ -1,15 +1,19 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: build ldb/sst_dump tools
-Date: Mon, 19 Dec 2022 15:51:48 +0000
-Message-ID: <206354.c1357873808@nixpkgs.nixlore.dev>
-In-Reply-To: <206354@nixpkgs.nixlore.dev>
-References: <206354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broadcom_sta: fix build on linux 6.1
+Date: Mon, 19 Dec 2022 16:01:43 +0000
+Message-ID: <206200.r1223149296@nixpkgs.nixlore.dev>
+In-Reply-To: <206200@nixpkgs.nixlore.dev>
+References: <206200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206354#issuecomment-1357873808
-X-GitHub-Login: yihuang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206200#pullrequestreview-1223149296
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed linux static case, I'm not sure about the other platforms though (windows?), do we need to patch somehow?
+Approved.
+
+It builds. Thanks!
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>
