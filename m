@@ -1,30 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pyinfra: add changelog to meta
-Date: Mon, 19 Dec 2022 20:30:37 +0000
-Message-ID: <206914.patch.0b8f5bf3d419@nixpkgs.nixlore.dev>
-In-Reply-To: <206914@nixpkgs.nixlore.dev>
-References: <206914@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xorg.xorgserver:_1.20.14_=E2=86=92_21.1.7?=
+Date: Mon, 19 Dec 2022 20:34:22 +0000
+Message-ID: <206805.c1358280681@nixpkgs.nixlore.dev>
+In-Reply-To: <206805@nixpkgs.nixlore.dev>
+References: <206805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206914/commits/0b8f5bf3d419e13f67dce62057ce453693ce9472
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206805#issuecomment-1358280681
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyinfra/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> #170856 doesn't sound resolved. The upstream bug remained without comments.
 
-diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
-index 6b7416de9de9..dea53f6bb091 100644
---- a/pkgs/development/python-modules/pyinfra/default.nix
-+++ b/pkgs/development/python-modules/pyinfra/default.nix
-@@ -64,6 +64,7 @@ buildPythonPackage rec {
-       ad-hoc command execution, service deployment, configuration management and more.
-     '';
-     homepage = "https://github.com/Fizzadar/pyinfra";
-+    changelog = "https://github.com/Fizzadar/pyinfra/blob/v${version}/CHANGELOG.md";
-     maintainers = with maintainers; [ totoroot ];
-     license = licenses.mit;
-   };
+I am concerned with the lack of activity regarding that specific issue ticket/entry; it seems like either the circumstances were very specific (a very specific combination of configs, versions of other libraries, etc) or misconfiguration of screen indexes. (See the example to the associated proposed fix/patch: https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/869#note_1283960 )
+
+```
+Section "ServerLayout"
+    Identifier     "Layout0"
+    Screen      0  "Screen0"
+    Screen      2  "Screen1" RightOf "Screen0"
+EndSection
+```
+
+I think it is likely that a workaround for most users could be adjusting the screen indexes regardless and some more recent issues have emerged due staying on 1.20.z series: https://github.com/NixOS/nixpkgs/issues/206663
