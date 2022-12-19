@@ -1,74 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] gd: add withXorg flag, little cleanups
-Date: Mon, 19 Dec 2022 11:38:21 +0000
-Message-ID: <206845.patch.7c473eb699d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] dnsmasq: 2.87 -> 2.88
+Date: Mon, 19 Dec 2022 11:38:22 +0000
+Message-ID: <206845.patch.88800d588b6c@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/7c473eb699d1c92db5f8aa1fe96d79eb2ae4aebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/88800d588b6ccc28ff8dfa0bd7420945996e7cec
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gd/default.nix | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ pkgs/tools/networking/dnsmasq/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
-index 7ea8ce6d29b4..c9845feb9678 100644
---- a/pkgs/development/libraries/gd/default.nix
-+++ b/pkgs/development/libraries/gd/default.nix
-@@ -1,4 +1,6 @@
--{ lib, stdenv, fetchurl
-+{ lib
-+, stdenv
-+, fetchurl
- , fetchpatch
- , autoconf
- , automake
-@@ -8,6 +10,7 @@
- , libjpeg
- , libwebp
- , libtiff
-+, withXorg ? true
- , libXpm
- , libavif
- , fontconfig
-@@ -33,20 +36,22 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
+index 1eb8b85166fe..6d4e28f6cb6b 100644
+--- a/pkgs/tools/networking/dnsmasq/default.nix
++++ b/pkgs/tools/networking/dnsmasq/default.nix
+@@ -18,11 +18,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "dnsmasq";
+-  version = "2.87";
++  version = "2.88";
  
-   hardeningDisable = [ "format" ];
- 
--  configureFlags =
--    [
--      "--enable-gd-formats"
--    ]
-+  configureFlags = [
-+    "--enable-gd-formats"
-+  ]
-     # -pthread gets passed to clang, causing warnings
-     ++ lib.optional stdenv.isDarwin "--enable-werror=no";
- 
-   nativeBuildInputs = [ autoconf automake pkg-config ];
- 
--  buildInputs = [ zlib fontconfig freetype libpng libjpeg libwebp libtiff libXpm libavif ];
-+  buildInputs = [ zlib fontconfig freetype libpng libjpeg libwebp libtiff libavif ]
-+    ++ lib.optional withXorg libXpm;
- 
-   outputs = [ "bin" "dev" "out" ];
- 
--  postFixup = ''moveToOutput "bin/gdlib-config" $dev'';
-+  postFixup = ''
-+    moveToOutput "bin/gdlib-config" $dev
-+  '';
- 
-   enableParallelBuilding = true;
- 
-@@ -57,5 +62,6 @@ stdenv.mkDerivation rec {
-     description = "A dynamic image creation library";
-     license = licenses.free; # some custom license
-     platforms = platforms.unix;
-+    maintainers = with maintainers; [ ];
+   src = fetchurl {
+     url = "https://www.thekelleys.org.uk/dnsmasq/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-AijANkp/I1b9fn8VSZN8vzCZp407LrG6W7DDHiuJ3no=";
++    sha256 = "sha256-I1RN7aEDQMBTvqbxWpP+1up/WqqFMWv8Zx/6bSL7wbM=";
    };
- }
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
