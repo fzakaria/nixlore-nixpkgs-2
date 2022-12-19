@@ -1,15 +1,22 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Document interaction between `networking.useNetworkd` and `systemd.networkd.enable`
-Date: Sun, 04 Dec 2022 15:24:03 +0000
-Message-ID: <167871.merged.1670167443@nixpkgs.nixlore.dev>
-In-Reply-To: <167871@nixpkgs.nixlore.dev>
-References: <167871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
+Date: Mon, 19 Dec 2022 13:53:00 +0000
+Message-ID: <167670.rc1052222502@nixpkgs.nixlore.dev>
+In-Reply-To: <167670.r1222927459@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev> <167670.r1222927459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167871
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1052222502
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 170a98ba73fd2fd08505359b38edd43096063254.
+> diff --git a/doc/builders/special/incremental-build.section.md b/doc/builders/special/incremental-build.section.md
+> @@ -0,0 +1,20 @@
+> +# pkgs.buildIncremental.*  {#sec-incremental-build}
+> +
+> +`pkgs.buildIncremental` provides a way to build derivations incrementally. It consists of two functions to make incremental builds using nix possible.
+> +**Attention** Incrementality can't be added in a transparent manner, so incrementality is added within the derivation paradigm. Nix is not able to manage the state, but the underlying build tool can delegate the state management to recursive nix.
+
+I don't really understand what this is saying
