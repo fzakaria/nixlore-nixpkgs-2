@@ -1,19 +1,15 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tio: 2.4 -> 2.5
-Date: Mon, 19 Dec 2022 20:25:09 +0000
-Message-ID: <206889.c1358255397@nixpkgs.nixlore.dev>
-In-Reply-To: <206889@nixpkgs.nixlore.dev>
-References: <206889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsnake: init at 3.0.1
+Date: Mon, 19 Dec 2022 20:25:19 +0000
+Message-ID: <206906.c1358255743@nixpkgs.nixlore.dev>
+In-Reply-To: <206906@nixpkgs.nixlore.dev>
+References: <206906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206889#issuecomment-1358255397
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206906#issuecomment-1358255743
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 206889` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tio
+The game is playable so far, everything seems to work fine.
