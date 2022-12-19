@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_Merge_remote-tracking_branch_'upstream/nixos-unstab?= =?utf-8?q?le'_into_stateless=E2=80=A6?=
-Date: Mon, 19 Dec 2022 11:06:29 +0000
-Message-ID: <206839.patch.09f76e171e8e@nixpkgs.nixlore.dev>
-In-Reply-To: <206839@nixpkgs.nixlore.dev>
-References: <206839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.types-python-dateutil: 2.8.19.4 -> 2.8.19.5, python310Packages.types-redis: 4.3.21.3 -> 4.3.21.6, python310Packages.types-pytz: 2022.6.0.1 -> 2022.7.0.0
+Date: Mon, 19 Dec 2022 11:07:56 +0000
+Message-ID: <206820.merged.1671448076@nixpkgs.nixlore.dev>
+In-Reply-To: <206820@nixpkgs.nixlore.dev>
+References: <206820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206839/commits/09f76e171e8ecc4a350d71ae6162cc5c49c822c2
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206820
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 09f76e171e8ecc4a350d71ae6162cc5c49c822c2 is a merge and has no patch of its own.]
+Merged into master as f3ddf38d31059813ad6ba1228fc567a4bd4cc8fd.
