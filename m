@@ -1,19 +1,20 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsnake: init at 3.0.1
-Date: Mon, 19 Dec 2022 21:19:08 +0000
-Message-ID: <206906.r1223544779@nixpkgs.nixlore.dev>
-In-Reply-To: <206906@nixpkgs.nixlore.dev>
-References: <206906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] rtl88x2bu: 2022-08-18 -> 2022-12-17
+Date: Mon, 19 Dec 2022 21:20:20 +0000
+Message-ID: <206920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206906#pullrequestreview-1223544779
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206920
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #206912.
 
-LGTM
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206920
+base-commit: ba86945ee00a5c046f68451c1db279ea5e2bc797
