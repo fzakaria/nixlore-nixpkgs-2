@@ -1,15 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gruvbox-gtk-theme: init at unstable-2022-12-09
-Date: Mon, 19 Dec 2022 23:42:25 +0000
-Message-ID: <206936.r1223667332@nixpkgs.nixlore.dev>
-In-Reply-To: <206936@nixpkgs.nixlore.dev>
-References: <206936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] npmHooks.npmConfigHook: make diagnostic match prefetch-npm-deps
+Date: Mon, 19 Dec 2022 23:53:49 +0000
+Message-ID: <206946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206936#pullrequestreview-1223667332
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206946
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-22.11`, triggered by a label in #202930.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206946
+base-commit: ba86945ee00a5c046f68451c1db279ea5e2bc797
