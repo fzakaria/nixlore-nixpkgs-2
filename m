@@ -1,33 +1,34 @@
-From: "ajs124" <git@ajs124.de>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] nss_latest: 3.85 -> 3.86
-Date: Mon, 19 Dec 2022 10:46:32 +0000
-Message-ID: <206838.patch.3d06e6a8866e@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] openldap: try to fix test error
+Date: Mon, 19 Dec 2022 10:46:33 +0000
+Message-ID: <206838.patch.90dbd7005dd6@nixpkgs.nixlore.dev>
 In-Reply-To: <206838@nixpkgs.nixlore.dev>
 References: <206838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838/commits/3d06e6a8866eb0c911485776874c7eae810d98e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838/commits/90dbd7005dd67f2463e7c32b6d2f360e1d594063
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/NqCkaX216zY/m/QAUPTaBWCgAJ
-(cherry picked from commit c13ed541dbd016b9132de3ba55f88b5b1b626d3b)
+(cherry picked from commit c1e0845d84a0442eacb06c5748461af06eef17d7)
 ---
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/openldap/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 56d6c0e47103..72c86bf41a81 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,6 +5,6 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index 97a84356f818..ad4654d88b3e 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -38,7 +38,9 @@ stdenv.mkDerivation rec {
+   ];
  
- import ./generic.nix {
--  version = "3.85";
--  hash = "sha256-r9nWRRCxFU3rvWyrNXHp/2SjNziY4DSD5Mhc2toT0pc=";
-+  version = "3.86";
-+  hash = "sha256-PzhfxoZHa7uoEQNfpoIbVCR11VdHsYwgwiHU1mVzuXU=";
- }
+   buildInputs = [
+-    cyrus_sasl
++    (cyrus_sasl.override {
++      inherit openssl;
++    })
+     db
+     libsodium
+     libtool
