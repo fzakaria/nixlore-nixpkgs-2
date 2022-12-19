@@ -1,24 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.versioneer: 0.26 -> 0.28
-Date: Mon, 19 Dec 2022 15:03:11 +0000
-Message-ID: <206864.c1357800234@nixpkgs.nixlore.dev>
-In-Reply-To: <206864@nixpkgs.nixlore.dev>
-References: <206864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cinnamon.nemo-with-extensions: init
+Date: Mon, 19 Dec 2022 15:08:18 +0000
+Message-ID: <206847.c1357809175@nixpkgs.nixlore.dev>
+In-Reply-To: <206847@nixpkgs.nixlore.dev>
+References: <206847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206864#issuecomment-1357800234
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206847#issuecomment-1357809175
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 206864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Override the `nemo-with-extensions` package to add/remove some extensions. Extensions can also be disabled in the settings:
 
-  6 packages built:
+https://user-images.githubusercontent.com/20080233/208465933-54b4a958-ac07-498c-924d-203aefc6b53e.png
 
-- python310Packages.devito
-- python310Packages.pyrevolve
-- python310Packages.versioneer
-- python39Packages.devito
-- python39Packages.pyrevolve
-- python39Packages.versioneer
+It is now possible to change folder colors:
+
+https://user-images.githubusercontent.com/20080233/208456515-ac6a9b2d-5a7c-4561-84ca-da46a877a3b2.png
+
+@ofborg test cinnamon
