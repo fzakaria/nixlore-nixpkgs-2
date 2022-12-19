@@ -1,15 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Mesa 22.3.1
-Date: Mon, 19 Dec 2022 18:40:25 +0000
-Message-ID: <204125.c1358085410@nixpkgs.nixlore.dev>
+Date: Mon, 19 Dec 2022 18:42:30 +0000
+Message-ID: <204125.c1358087526@nixpkgs.nixlore.dev>
 In-Reply-To: <204125@nixpkgs.nixlore.dev>
 References: <204125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#issuecomment-1358085410
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125#issuecomment-1358087526
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's https://github.com/NixOS/nixpkgs/pull/194634
+Ooh nice, past the LLVM version the new mesa works 100% fine on my side as well (though with OpenCL disabled)
+```
+OpenGL vendor string: AMD
+OpenGL renderer string: AMD Radeon Graphics (gfx1100, LLVM 15.0.0, DRM 3.49, 6.1.0)
+OpenGL core profile version string: 4.6 (Core Profile) Mesa 22.3.1
+OpenGL core profile shading language version string: 4.60
+OpenGL core profile context flags: (none)
+OpenGL core profile profile mask: core profile
+OpenGL core profile extensions:
+OpenGL version string: 4.6 (Compatibility Profile) Mesa 22.3.1
+OpenGL shading language version string: 4.60
+OpenGL context flags: (none)
+OpenGL profile mask: compatibility profile
+OpenGL extensions:
+OpenGL ES profile version string: OpenGL ES 3.2 Mesa 22.3.1
+OpenGL ES profile shading language version string: OpenGL ES GLSL ES 3.20
+OpenGL ES profile extensions:
+```
