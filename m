@@ -1,130 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openresty: 1.19.9 -> 1.21.4
-Date: Mon, 19 Dec 2022 07:39:03 +0000
-Message-ID: <206811.patch.7f2d5f369ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <206811@nixpkgs.nixlore.dev>
-References: <206811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luajit_openresty: init at 2.1-20220915
+Date: Mon, 19 Dec 2022 07:41:36 +0000
+Message-ID: <206812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206811/commits/7f2d5f369ce7a386c51c505dc08e21a8e94255f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206812
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/generic.nix     | 13 ++++++++-----
- pkgs/servers/http/openresty/default.nix | 21 ++++++++++++---------
- 2 files changed, 20 insertions(+), 14 deletions(-)
+Depends on https://github.com/NixOS/nixpkgs/pull/206807
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index a18b771aa1c3..67e08a66695c 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -18,9 +18,11 @@ outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib, pcre, libxml2, libxslt
- , src ? null # defaults to upstream nginx ${version}
- , sha256 ? null # when not specifying src
- , configureFlags ? []
-+, nativeBuildInputs ? []
- , buildInputs ? []
- , extraPatches ? []
- , fixPatch ? p: p
-+, postPatch ? ""
- , preConfigure ? ""
- , postInstall ? ""
- , meta ? null
-@@ -48,9 +50,7 @@ assert assertMsg (unique moduleNames == moduleNames)
-   "nginx: duplicate modules: ${concatStringsSep ", " moduleNames}. A common cause for this is that services.nginx.additionalModules adds a module which the nixos module itself already adds.";
- 
- stdenv.mkDerivation {
--  inherit pname;
--  inherit version;
--  inherit nginxVersion;
-+  inherit pname version nginxVersion;
- 
-   outputs = ["out" "doc"];
- 
-@@ -59,6 +59,9 @@ stdenv.mkDerivation {
-     inherit sha256;
-   };
- 
-+  nativeBuildInputs = [ removeReferencesTo ]
-+    ++ nativeBuildInputs;
-+
-   buildInputs = [ openssl zlib pcre libxml2 libxslt gd geoip perl ]
-     ++ buildInputs
-     ++ mapModules "inputs";
-@@ -155,6 +158,8 @@ stdenv.mkDerivation {
-   ] ++ mapModules "patches")
-     ++ extraPatches;
- 
-+  inherit postPatch;
-+
-   hardeningEnable = optional (!stdenv.isDarwin) "pie";
- 
-   enableParallelBuilding = true;
-@@ -164,8 +169,6 @@ stdenv.mkDerivation {
-     cp -r ${nginx-doc}/* $doc
-   '';
- 
--  nativeBuildInputs = [ removeReferencesTo ];
--
-   disallowedReferences = map (m: m.src) modules;
- 
-   postInstall =
-diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
-index 5c852de5b64a..433d8fd3969b 100644
---- a/pkgs/servers/http/openresty/default.nix
-+++ b/pkgs/servers/http/openresty/default.nix
-@@ -2,6 +2,7 @@
- , runCommand
- , lib
- , fetchurl
-+, perl
- , postgresql
- , nixosTests
- , ...
-@@ -9,17 +10,17 @@
- 
- callPackage ../nginx/generic.nix args rec {
-   pname = "openresty";
--  nginxVersion = "1.19.9";
-+  nginxVersion = "1.21.4";
-   version = "${nginxVersion}.1";
- 
-   src = fetchurl {
-     url = "https://openresty.org/download/openresty-${version}.tar.gz";
--    sha256 = "1xn1d0x2y63z0mi0qq3js6lz6ziba92r7vyyfkj1qc738vjz8vsp";
-+    sha256 = "sha256-DFCTtk94IehQZcmeXU5swxggz9fze5oN7IQgnYeir5k=";
-   };
- 
--  # generic.nix applies fixPatch on top of every patch defined there.  This
--  # allows updating the patch destination, as openresty has nginx source code
--  # in a different folder.
-+  # generic.nix applies fixPatch on top of every patch defined there.
-+  # This allows updating the patch destination, as openresty has
-+  # nginx source code in a different folder.
-   fixPatch = patch:
-     let name = patch.name or (builtins.baseNameOf patch); in
-     runCommand "openresty-${name}" { src = patch; } ''
-@@ -28,14 +29,16 @@ callPackage ../nginx/generic.nix args rec {
-         --replace "b/" "b/bundle/nginx-${nginxVersion}/"
-     '';
- 
--  buildInputs = [ postgresql ];
-+  nativeBuildInputs = [ perl ];
- 
--  configureFlags = [ "--with-http_postgres_module" ];
-+  buildInputs = [ postgresql ];
- 
--  preConfigure = ''
--    patchShebangs .
-+  postPatch = ''
-+    patchShebangs configure bundle/
-   '';
- 
-+  configureFlags = [ "--with-http_postgres_module" ];
-+
-   postInstall = ''
-     ln -s $out/luajit/bin/luajit-2.1.0-beta3 $out/bin/luajit-openresty
-     ln -s $out/nginx/sbin/nginx $out/bin/nginx
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206812
+base-commit: ec827584b78a0c5c3c4b464820a9959f1685e18a
