@@ -1,80 +1,61 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nginxModules.pagespeed: cleanup
-Date: Mon, 19 Dec 2022 07:47:29 +0000
-Message-ID: <206814.patch.c2b2f29d2b96@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nginxModules.lua: 0.10.15 -> 0.10.22
+Date: Mon, 19 Dec 2022 07:47:30 +0000
+Message-ID: <206814.patch.0e25cc73c831@nixpkgs.nixlore.dev>
 In-Reply-To: <206814@nixpkgs.nixlore.dev>
 References: <206814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206814/commits/c2b2f29d2b96b9d9bde49f522c4cb9b9a06f4adb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206814/commits/0e25cc73c831e8af11b72aa6a84f99ef21dd4de7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/nginx/modules.nix | 45 ++++++++++++-----------------
- 1 file changed, 18 insertions(+), 27 deletions(-)
+ pkgs/servers/http/nginx/modules.nix | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index a6e1aab804fb..ea293e3c0b70 100644
+index ea293e3c0b70..6b4268d54801 100644
 --- a/pkgs/servers/http/nginx/modules.nix
 +++ b/pkgs/servers/http/nginx/modules.nix
-@@ -370,39 +370,30 @@ let self = {
-     inputs = [ opentracing-cpp ];
+@@ -257,19 +257,33 @@ let self = {
+     };
    };
  
--  pagespeed =
--    let
--      version = pkgs.psol.version;
--
-+  pagespeed = {
-+    name = "pagespeed";
-+    src = let
-       moduleSrc = fetchFromGitHub {
-         name = "pagespeed";
-         owner = "pagespeed";
-         repo = "ngx_pagespeed";
--        rev = "v${version}-stable";
-+        rev = "v${psol.version}-stable";
-         sha256 = "0ry7vmkb2bx0sspl1kgjlrzzz6lbz07313ks2lr80rrdm2zb16wp";
-       };
--
--      ngx_pagespeed = pkgs.runCommand
--        "ngx_pagespeed"
--        {
--          meta = {
--            description = "PageSpeed module for Nginx";
--            homepage = "https://developers.google.com/speed/pagespeed/module/";
--            license = pkgs.lib.licenses.asl20;
--          };
--        }
--        ''
--          cp -r "${moduleSrc}" "$out"
--          chmod -R +w "$out"
--          ln -s "${pkgs.psol}" "$out/psol"
--        '';
--    in
--    {
--      name = "pagespeed";
--      src = ngx_pagespeed;
--      inputs = [ pkgs.zlib pkgs.libuuid ]; # psol deps
--      allowMemoryWriteExecute = true;
--    };
-+    in runCommand "ngx_pagespeed" {
-+      meta = {
-+        description = "PageSpeed module for Nginx";
-+        homepage = "https://developers.google.com/speed/pagespeed/module/";
-+        license = lib.licenses.asl20;
+-  lua = {
++  lua = rec {
+     name = "lua";
+     src = fetchFromGitHub {
+       name = "lua";
+       owner = "openresty";
+       repo = "lua-nginx-module";
+-      rev = "v0.10.15";
+-      sha256 = "1j216isp0546hycklbr5wi8mlga5hq170hk7f2sm16sfavlkh5gz";
++      rev = "v0.10.22";
++      sha256 = "sha256-TyeTL7/0dI2wS2eACS4sI+9tu7UpDq09aemMaklkUss=";
+     };
+     inputs = [ luajit ];
+-    preConfigure = ''
++    preConfigure = let
++      # fix compilation against nginx 1.23.0
++      nginx-1-23-patch = fetchpatch {
++        url = "https://github.com/openresty/lua-nginx-module/commit/b6d167cf1a93c0c885c28db5a439f2404874cb26.patch";
++        sha256 = "sha256-l7GHFNZXg+RG2SIBjYJO1JHdGUtthWnzLIqEORJUNr4=";
 +      };
-+    } ''
-+      cp -r "${moduleSrc}" "$out"
-+      chmod -R +w "$out"
-+      ln -s "${psol}" "$out/psol"
-+    '';
-+    inputs = [ zlib libuuid ]; # psol deps
-+    allowMemoryWriteExecute = true;
-+  };
- 
-   pam = {
-     name = "pam";
++    in ''
+       export LUAJIT_LIB="${luajit}/lib"
+-      export LUAJIT_INC="${luajit}/include/luajit-2.0"
++      export LUAJIT_INC="$(realpath ${luajit}/include/luajit-*)"
++
++      # make source directory writable to allow generating src/ngx_http_lua_autoconf.h
++      lua_src=$TMPDIR/lua-src
++      cp -r "${src}/" "$lua_src"
++      chmod -R +w "$lua_src"
++      patch -p1 -d $lua_src -i ${nginx-1-23-patch}
++      export configureFlags="''${configureFlags/"${src}"/"$lua_src"}"
++      unset lua_src
+     '';
+     allowMemoryWriteExecute = true;
+   };
