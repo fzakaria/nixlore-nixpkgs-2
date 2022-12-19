@@ -1,15 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 6.0 -> 6.1
-Date: Mon, 19 Dec 2022 18:53:13 +0000
-Message-ID: <206877.merged.1671475993@nixpkgs.nixlore.dev>
-In-Reply-To: <206877@nixpkgs.nixlore.dev>
-References: <206877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] nixos/grafana: allow `@chown` syscalls when using unix sockets
+Date: Mon, 19 Dec 2022 18:54:25 +0000
+Message-ID: <206899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206877
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206899
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f69e21f8a81617894d78485dde54117f02f670c.
+Bot-based backport to `release-22.11`, triggered by a label in #205865.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206899
+base-commit: ba86945ee00a5c046f68451c1db279ea5e2bc797
