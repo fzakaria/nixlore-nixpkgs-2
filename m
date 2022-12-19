@@ -1,49 +1,47 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wsdd: add man
-Date: Mon, 19 Dec 2022 11:18:38 +0000
-Message-ID: <206843.patch.e8c9c38ddedf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wsdd: 0.7.0 -> 0.7.1
+Date: Mon, 19 Dec 2022 11:18:39 +0000
+Message-ID: <206843.patch.376345c705ab@nixpkgs.nixlore.dev>
 In-Reply-To: <206843@nixpkgs.nixlore.dev>
 References: <206843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206843/commits/e8c9c38ddedfa7361fb85d19e236a0b2d108f51d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206843/commits/376345c705ab9dfaf68cfcba68648d9c1aa71b4b
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/wsdd/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/servers/wsdd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/wsdd/default.nix b/pkgs/servers/wsdd/default.nix
-index a0a8421a7c2b..9c6df7fedce4 100644
+index 9c6df7fedce4..8e1f61dc5dd3 100644
 --- a/pkgs/servers/wsdd/default.nix
 +++ b/pkgs/servers/wsdd/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, makeWrapper, nixosTests, python3 }:
-+{ lib, stdenv, fetchFromGitHub, installShellFiles, makeWrapper, nixosTests, python3 }:
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
    pname = "wsdd";
-@@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-9cwzkF2mg6yOIsurLMXTLoEIOsKbPIWMicpWBQ0XVhE=";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "christgau";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-9cwzkF2mg6yOIsurLMXTLoEIOsKbPIWMicpWBQ0XVhE=";
++    hash = "sha256-xfZVGi3OxuRI+Zh6L3Ru4J4j5BB1EAN3fllRCVA/c5o=";
    };
  
--  nativeBuildInputs = [ makeWrapper ];
-+  outputs = [ "out" "man" ];
-+
-+  nativeBuildInputs = [ installShellFiles makeWrapper ];
- 
-   buildInputs = [ python3 ];
- 
-@@ -22,7 +24,8 @@ stdenv.mkDerivation rec {
-   ];
+   outputs = [ "out" "man" ];
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
  
    installPhase = ''
--    install -Dm0755 src/wsdd.py $out/bin/wsdd
-+    install -Dm0555 src/wsdd.py $out/bin/wsdd
-+    installManPage man/wsdd.1
+     install -Dm0555 src/wsdd.py $out/bin/wsdd
+-    installManPage man/wsdd.1
++    installManPage man/wsdd.8
      wrapProgram $out/bin/wsdd --prefix PYTHONPATH : "$PYTHONPATH"
    '';
  
