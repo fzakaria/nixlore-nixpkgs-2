@@ -1,41 +1,48 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] warp: 0.3.1 -> 0.3.2
-Date: Mon, 19 Dec 2022 18:48:50 +0000
-Message-ID: <206898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warp: 0.3.1 -> 0.3.2
+Date: Mon, 19 Dec 2022 18:48:51 +0000
+Message-ID: <206898.patch.85e642a0f297@nixpkgs.nixlore.dev>
+In-Reply-To: <206898@nixpkgs.nixlore.dev>
+References: <206898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206898/commits/85e642a0f297fb21b739b8c997e5fd2d776b54c5
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.gnome.org/World/warp/-/compare/v0.3.1...v0.3.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206898
-base-commit: d38c3c84845cc9faef97e7f68f488bffa4f34ee1
+ pkgs/applications/networking/warp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/warp/default.nix b/pkgs/applications/networking/warp/default.nix
+index 5a1a59d7c6e1..0c47fc323a64 100644
+--- a/pkgs/applications/networking/warp/default.nix
++++ b/pkgs/applications/networking/warp/default.nix
+@@ -17,14 +17,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "warp";
+-  version = "0.3.1";
++  version = "0.3.2";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-0zjtaF0RwI7Sj2D5vRaiBJI+Bp/F17VO9ywMRqZyqxI=";
++    hash = "sha256-oKkZC9fi5xPnLTI00MnG2gMjzMZHMNFI77ztbR4KQo4=";
+   };
+ 
+   postPatch = ''
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-HotArxXfmT6Gw6ZZZQ4X6bTx0EFb6vZLbXxhddmGID8=";
++    hash = "sha256-sbyAyjxpol2SBxoLUsiPGfkP2diBPgJW0vEDHYWgmLU=";
+   };
+ 
+   nativeBuildInputs = [
