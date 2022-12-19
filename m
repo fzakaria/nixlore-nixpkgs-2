@@ -1,97 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.w3lib: 2.0.1 -> 2.1.1
-Date: Mon, 19 Dec 2022 18:38:18 +0000
-Message-ID: <206871.c1358083432@nixpkgs.nixlore.dev>
-In-Reply-To: <206871@nixpkgs.nixlore.dev>
-References: <206871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pytube: 12.1.0 -> 12.1.2
+Date: Mon, 19 Dec 2022 18:40:41 +0000
+Message-ID: <206896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206871#issuecomment-1358083432
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206896
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 206871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+###### Description of changes
+Diff: https://github.com/pytube/pytube/compare/v12.1.0...v12.1.2
 
-- paperless
-- paperless-ng
+###### Things done
 
-  74 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- aws-sam-cli
-- csvs-to-sqlite
-- gruut (python310Packages.gruut)
-- home-assistant-cli
-- home-assistant-component-tests.gdacs
-- home-assistant-component-tests.geo_rss_events
-- home-assistant-component-tests.ign_sismologia
-- home-assistant-component-tests.qld_bushfire
-- home-assistant-component-tests.renault
-- home-assistant-component-tests.unifiprotect
-- paperless-ngx
-- parsedmarc (python310Packages.parsedmarc)
-- python310Packages.aio-georss-client
-- python310Packages.aio-georss-gdacs
-- python310Packages.asf-search
-- python310Packages.dateparser
-- python310Packages.extruct
-- python310Packages.flask-common
-- python310Packages.georss-client
-- python310Packages.georss-generic-client
-- python310Packages.georss-ign-sismologia-client
-- python310Packages.georss-ingv-centro-nazionale-terremoti-client
-- python310Packages.georss-nrcan-earthquakes-client
-- python310Packages.georss-qld-bushfire-alert-client
-- python310Packages.georss-tfs-incidents-client
-- python310Packages.georss-wa-dfes-client
-- python310Packages.itemloaders
-- python310Packages.maya
-- python310Packages.parsel
-- python310Packages.python-binance
-- python310Packages.pyunifiprotect
-- python310Packages.recipe-scrapers
-- python310Packages.renault-api
-- python310Packages.scrapy
-- python310Packages.scrapy-deltafetch
-- python310Packages.scrapy-fake-useragent
-- python310Packages.scrapy-splash
-- python310Packages.secure
-- python310Packages.w3lib
-- python310Packages.wktutils
-- python39Packages.aio-georss-client
-- python39Packages.aio-georss-gdacs
-- python39Packages.asf-search
-- python39Packages.dateparser
-- python39Packages.extruct
-- python39Packages.flask-common
-- python39Packages.georss-client
-- python39Packages.georss-generic-client
-- python39Packages.georss-ign-sismologia-client
-- python39Packages.georss-ingv-centro-nazionale-terremoti-client
-- python39Packages.georss-nrcan-earthquakes-client
-- python39Packages.georss-qld-bushfire-alert-client
-- python39Packages.georss-tfs-incidents-client
-- python39Packages.georss-wa-dfes-client
-- python39Packages.gruut
-- python39Packages.itemloaders
-- python39Packages.maya
-- python39Packages.parsedmarc
-- python39Packages.parsel
-- python39Packages.python-binance
-- python39Packages.pyunifiprotect
-- python39Packages.recipe-scrapers
-- python39Packages.renault-api
-- python39Packages.scrapy
-- python39Packages.scrapy-deltafetch
-- python39Packages.scrapy-fake-useragent
-- python39Packages.scrapy-splash
-- python39Packages.secure
-- python39Packages.w3lib
-- python39Packages.wktutils
-- tandoor-recipes
-- tts
-- unifi-protect-backup
-- webmacs
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206896
+base-commit: d38c3c84845cc9faef97e7f68f488bffa4f34ee1
