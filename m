@@ -1,39 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python310Packages.jsonschema: 4.17.0 -> 4.17.3
-Date: Mon, 19 Dec 2022 11:38:40 +0000
-Message-ID: <206845.patch.fa132338fd56@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] cargo-auditable: unstable-2022-12-07 -> 0.6.0
+Date: Mon, 19 Dec 2022 11:38:41 +0000
+Message-ID: <206845.patch.0f4a7276c484@nixpkgs.nixlore.dev>
 In-Reply-To: <206845@nixpkgs.nixlore.dev>
 References: <206845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/fa132338fd56264bc85019e5bb441b68d03fc3d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845/commits/0f4a7276c4840bfe1db3dd4467eece3e76d4ee43
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsonschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/cargo-auditable/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonschema/default.nix b/pkgs/development/python-modules/jsonschema/default.nix
-index 69dba8bd472e..833a76399edd 100644
---- a/pkgs/development/python-modules/jsonschema/default.nix
-+++ b/pkgs/development/python-modules/jsonschema/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/tools/rust/cargo-auditable/default.nix b/pkgs/development/tools/rust/cargo-auditable/default.nix
+index b60c0fe62050..1c621276021a 100644
+--- a/pkgs/development/tools/rust/cargo-auditable/default.nix
++++ b/pkgs/development/tools/rust/cargo-auditable/default.nix
+@@ -3,16 +3,16 @@
+ let
+   args = rec {
+     pname = "cargo-auditable";
+-    version = "unstable-2022-12-07";
++    version = "0.6.0";
  
- buildPythonPackage rec {
-   pname = "jsonschema";
--  version = "4.17.0";
-+  version = "4.17.3";
-   format = "pyproject";
+     src = fetchFromGitHub {
+       owner = "rust-secure-code";
+       repo = pname;
+-      rev = "246468da22d619c816227797fb176c44026c7105";
+-      sha256 = "sha256-tZ6qA20TM+mZa2bYWWdFeM+6104e+hVE9Swst2n6Mx8=";
++      rev = "v${version}";
++      sha256 = "sha256-mSiEC+9QtRjWmywJnGgUqp+q8fhY0qUYrgjrAVaY114=";
+     };
  
-   disabled = pythonOlder "3.7";
+-    cargoSha256 = "sha256-LkFP/m/pTIDnIueNDwM89lk7FNXnT4Fl8EIdXgR9oOg=";
++    cargoSha256 = "sha256-Wz5My/QxPpZVsPBUe3KHT3ttD6CTU8NCY8rhFEC+UlA=";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-W/zyvKFqCHreF+ArKC00r3zNdJ73YkHn+b18DLipQk0=";
-+    sha256 = "sha256-D4ZEN6uLYHa6ZwdFPvj5imoNUSqA6T+KvbZ29zfstg0=";
-   };
- 
-   postPatch = ''
+     meta = with lib; {
+       description = "A tool to make production Rust binaries auditable";
