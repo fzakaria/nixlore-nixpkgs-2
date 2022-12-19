@@ -1,42 +1,40 @@
-From: "vtuan10" <vtuan10@users.noreply.github.com>
+From: "Van Tuan Vo" <mail@tuan-vo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uniffi-bindgen: 0.21.0 -> 0.22.0
-Date: Mon, 19 Dec 2022 14:02:00 +0000
-Message-ID: <206862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uniffi-bindgen: 0.21.0 -> 0.22.0
+Date: Mon, 19 Dec 2022 14:02:01 +0000
+Message-ID: <206862.patch.aa92b04cacaa@nixpkgs.nixlore.dev>
+In-Reply-To: <206862@nixpkgs.nixlore.dev>
+References: <206862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206862/commits/aa92b04cacaab8ac7105d1c2225e427b07797e68
 X-GitHub-Login: vtuan10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates `uniffi-bindgen` to latest version with support for external types for Swift.
-Complete Changelog: https://github.com/mozilla/uniffi-rs/blob/main/CHANGELOG.md#v0220---2022-12-16
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206862
-base-commit: e37ef84b478fa8da0ced96522adfd956fde9047a
+ pkgs/development/tools/uniffi-bindgen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/uniffi-bindgen/default.nix b/pkgs/development/tools/uniffi-bindgen/default.nix
+index 8511d3c249aa..357ae08a5acc 100644
+--- a/pkgs/development/tools/uniffi-bindgen/default.nix
++++ b/pkgs/development/tools/uniffi-bindgen/default.nix
+@@ -11,14 +11,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "uniffi-bindgen";
+-  version = "0.21.0";
++  version = "0.22.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-yVpxyYaFkX1HuFi4xcj45rsMbMIcdTHs9zfGvtcFdH8=";
++    sha256 = "sha256-cUJsfAlzdoGMeFcdXwdPU0JcruneY60pssJPkJtb5gs=";
+   };
+ 
+-  cargoSha256 = "sha256-qn27aRVdD+/EWmCSF2t+CdMhtOknDCVnG9uDa2Rwf0A=";
++  cargoSha256 = "sha256-k5uIR5rO4T1Xsu50vdLxCgSsVkNcxXHT4MitnMZkY6g=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
