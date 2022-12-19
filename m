@@ -1,22 +1,24 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPlugins.lua-resty-lrucache: init at 0.13; luaPlugins.lua-resty-core: init at 0.1.24
-Date: Mon, 19 Dec 2022 15:02:53 +0000
-Message-ID: <206813.rc1052313962@nixpkgs.nixlore.dev>
-In-Reply-To: <206813.patch.e33fb7418d39@nixpkgs.nixlore.dev>
-References: <206813@nixpkgs.nixlore.dev> <206813.patch.e33fb7418d39@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.versioneer: 0.26 -> 0.28
+Date: Mon, 19 Dec 2022 15:03:11 +0000
+Message-ID: <206864.c1357800234@nixpkgs.nixlore.dev>
+In-Reply-To: <206864@nixpkgs.nixlore.dev>
+References: <206864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206813#discussion_r1052313962
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206864#issuecomment-1357800234
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-> @@ -59,6 +59,46 @@ in
->    # a fork of luarocks used to generate nix lua derivations from rockspecs
->    luarocks-nix = callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { };
->  
-> + lua-resty-core = callPackage ({ fetchFromGitHub }: buildLuaPackage rec {
+Result of `nixpkgs-review pr 206864` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-both are available on luarocks: https://luarocks.org/search?q=lua-resty-core+ https://luarocks.org/modules/avlubimov/lua-resty-lrucache , can we generate them instead please ? makes maintainance easier.
+  6 packages built:
+
+- python310Packages.devito
+- python310Packages.pyrevolve
+- python310Packages.versioneer
+- python39Packages.devito
+- python39Packages.pyrevolve
+- python39Packages.versioneer
