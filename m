@@ -1,37 +1,24 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] incremental builds: add derivation override functions
-Date: Mon, 19 Dec 2022 14:50:45 +0000
-Message-ID: <167670.rc1052295282@nixpkgs.nixlore.dev>
-In-Reply-To: <167670.patch.6db96122047f@nixpkgs.nixlore.dev>
-References: <167670@nixpkgs.nixlore.dev> <167670.patch.6db96122047f@nixpkgs.nixlore.dev>
+Date: Mon, 19 Dec 2022 14:54:02 +0000
+Message-ID: <167670.rc1052300482@nixpkgs.nixlore.dev>
+In-Reply-To: <167670.r1223029387@nixpkgs.nixlore.dev>
+References: <167670@nixpkgs.nixlore.dev> <167670.r1223029387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1052295282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167670#discussion_r1052300482
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-incremental.nix b/pkgs/build-support/build-incremental.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  */
-> +  mkIncrementalBuild = drv: previousBuildArtifacts: drv.overrideAttrs (old: {
-> +    preBuild = (old.preBuild or "") + ''
-> +      set +e
-> +      diff -ur ${previousBuildArtifacts}/sources ./ > sourceDifference.patch
-> +      set -e
-> +      shopt -s extglob
-> +      rm -r !("sourceDifference.patch")
+> diff --git a/doc/builders/special/incremental-build.section.md b/doc/builders/special/incremental-build.section.md
+> @@ -0,0 +1,20 @@
+> +# pkgs.buildIncremental.*  {#sec-incremental-build}
+> +
+> +`pkgs.buildIncremental` provides a way to build derivations incrementally. It consists of two functions to make incremental builds using nix possible.
+> +**Attention** Incrementality can't be added in a transparent manner, so incrementality is added within the derivation paradigm. Nix is not able to manage the state, but the underlying build tool can delegate the state management to recursive nix.
+> +
+> +## Building a project incrementally
 
-I think this could work:
-```suggestion
-      {
-        set +e
-        diff -ur ${previousBuildArtifacts}/sources ./
-        set -e
-        rm -r *
-      } > sourceDifference.patch
-```
-
-What about dotfiles though? Maybe `dotglob` should be enabled
+This documentation needs to be clearer about how it can be used. It should come with an example showing users how it can be set up for a specific nixpkgs package, with code and commands that can be run and showing how much faster the build becomes.
