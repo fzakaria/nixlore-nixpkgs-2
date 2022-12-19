@@ -1,15 +1,18 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "chaoticryptidz" <chaoticryptidz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] libfaketime: 0.9.9 -> 0.9.10
-Date: Mon, 19 Dec 2022 13:40:36 +0000
-Message-ID: <206845.closed.1671457236@nixpkgs.nixlore.dev>
-In-Reply-To: <206845@nixpkgs.nixlore.dev>
-References: <206845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add chaoticryptidz to maintainers list.
+Date: Mon, 19 Dec 2022 13:50:55 +0000
+Message-ID: <206859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206845
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206859
+X-GitHub-Login: chaoticryptidz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Description of changes
+Added ourselves to the maintainers list in preparation for a PR to be later submitted by another user.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206859
+base-commit: e9c5340efe034359aff545854e00b136574a4f81
