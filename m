@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duplicacy: 3.0.1 -> 3.1.0
-Date: Mon, 19 Dec 2022 12:06:43 +0000
-Message-ID: <206853.patch.016553e5c3b4@nixpkgs.nixlore.dev>
-In-Reply-To: <206853@nixpkgs.nixlore.dev>
-References: <206853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keycloak: add realmImportsDirectory config
+Date: Mon, 19 Dec 2022 12:09:07 +0000
+Message-ID: <206729.c1357563237@nixpkgs.nixlore.dev>
+In-Reply-To: <206729@nixpkgs.nixlore.dev>
+References: <206729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206853/commits/016553e5c3b499f0d04b5f63ef41b1eba7d24a36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206729#issuecomment-1357563237
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/duplicacy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi! Thanks for working on this.
 
-diff --git a/pkgs/tools/backup/duplicacy/default.nix b/pkgs/tools/backup/duplicacy/default.nix
-index ea6a1ffa88ee..1b7cdf3d0d30 100644
---- a/pkgs/tools/backup/duplicacy/default.nix
-+++ b/pkgs/tools/backup/duplicacy/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "duplicacy";
--  version = "3.0.1";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "gilbertchen";
-     repo = "duplicacy";
-     rev = "v${version}";
--    sha256 = "sha256-7VCgXUmmAlmv0UwSM3Hs9t586gJWvFWsP/0BJXze1r4=";
-+    sha256 = "sha256-PYUfECxtUG2WuLmYLtE3Ugcr8GeQMQwQa4uFzcl1RoY=";
-   };
- 
--  vendorSha256 = "sha256-3vzx2SCgJAhSwW8DRtkQ6pywquFwwou0HZ6a1dmHhPY=";
-+  vendorSha256 = "sha256-90NWpMEUlPo5+G7DnqFrZyTlAYDAFfZrsctNTaWVjX4=";
- 
-   doCheck = false;
- 
+One issue I can see arising from this is file/directory permissions - the service runs with `DynamicUser` set, so there's no globally available user to assign file ownership. We don't want to force the user to make the files world-readable, since they may contain sensitive data.
+
+A solution could be to treat them the same way we already do ssl certificates / keys and create `LoadCredential` entries for all realms. This would change the option type to a list of paths to single-file json realm specifications that we could then copy to `data/import` and start Keycloak with `--import-realm`. This would also mean that the realms wouldn't be overridden on every start, which is probably more useful, since this feature mostly seems like a "restore from a backup" thing you'd want to do once.
+
+Additionally, this should be added to the tests.
