@@ -1,12 +1,12 @@
 From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
-Date: Mon, 19 Dec 2022 14:01:37 +0000
-Message-ID: <205636.rc1052231101@nixpkgs.nixlore.dev>
+Date: Mon, 19 Dec 2022 14:03:30 +0000
+Message-ID: <205636.rc1052232858@nixpkgs.nixlore.dev>
 In-Reply-To: <205636.patch.e8e932bc8071@nixpkgs.nixlore.dev>
 References: <205636@nixpkgs.nixlore.dev> <205636.patch.e8e932bc8071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1052231101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1052232858
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
 > @@ -0,0 +1,160 @@
 > [...]
-> +  cfg = config.services.webhook;
-> +  defaultUser = "webhook";
 > +
-> +  hooksFile = pkgs.writeText "webhook-config" cfg.hooks;
+> +        [Webhook]: https://github.com/adnanh/webhook
+> +      '');
 > +
-> +  # https://github.com/adnanh/webhook/blob/master/docs/Hook-Rules.md
-> +  # We might merge with "or" (perhaps?), but until then, allow only a single definition.
-> +  typeTriggerRule = types.uniq types.attrs;
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.webhook;
+> +        defaultText = "pkgs.webhook";
 
-This is not used
+```suggestion
+        defaultText = literalExpression "pkgs.webhook";
+```
