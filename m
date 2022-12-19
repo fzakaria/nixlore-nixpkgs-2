@@ -1,17 +1,19 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "BrianHicks" <BrianHicks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wsdd: 0.7.0 -> 0.7.1
-Date: Mon, 19 Dec 2022 14:21:37 +0000
-Message-ID: <206843.r1222986390@nixpkgs.nixlore.dev>
-In-Reply-To: <206843@nixpkgs.nixlore.dev>
-References: <206843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devd: 0.9 -> unstable-2020-04-27
+Date: Mon, 19 Dec 2022 14:22:08 +0000
+Message-ID: <206654.r1222988250@nixpkgs.nixlore.dev>
+In-Reply-To: <206654@nixpkgs.nixlore.dev>
+References: <206654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206843#pullrequestreview-1222986390
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206654#pullrequestreview-1222988250
+X-GitHub-Login: BrianHicks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: MinerSebas <MinerSebas@users.noreply.github.com>
+seems good to me! I'm not sure about the right way to merge this, though! 😬
+
+Reviewed-by: BrianHicks <BrianHicks@users.noreply.github.com>
