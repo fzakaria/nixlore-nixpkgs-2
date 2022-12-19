@@ -1,41 +1,79 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/qemu-vm: allow use without a disk image
-Date: Mon, 19 Dec 2022 11:06:26 +0000
-Message-ID: <206839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/qemu-vm: allow use without a disk image
+Date: Mon, 19 Dec 2022 11:06:27 +0000
+Message-ID: <206839.patch.bf41254a8add@nixpkgs.nixlore.dev>
+In-Reply-To: <206839@nixpkgs.nixlore.dev>
+References: <206839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206839/commits/bf41254a8add0d7255505afa3ff8068e0baf4127
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Allows creating QEMU VMs without a disk image, using a tmpfs for /. <del>Draft, because I'm not happy with the interface. It's awkward to add filesystems to opt-in to persistence manually.</del> It's still a significant improvement from before.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206839
-base-commit: 9b97ad7b4330aacda9b2343396eb3df8a853b4fc
+ nixos/modules/virtualisation/qemu-vm.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 1b3c0e23f97d..30f3035941a7 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -108,9 +108,9 @@ let
+ 
+       set -e
+ 
+-      NIX_DISK_IMAGE=$(readlink -f "''${NIX_DISK_IMAGE:-${config.virtualisation.diskImage}}")
++      NIX_DISK_IMAGE=$(readlink -f "''${NIX_DISK_IMAGE:-${toString config.virtualisation.diskImage}}") || test -z "$NIX_DISK_IMAGE"
+ 
+-      if ! test -e "$NIX_DISK_IMAGE"; then
++      if test -n "$NIX_DISK_IMAGE" && ! test -e "$NIX_DISK_IMAGE"; then
+           ${qemu}/bin/qemu-img create -f qcow2 "$NIX_DISK_IMAGE" \
+             ${toString config.virtualisation.diskSize}M
+       fi
+@@ -346,7 +346,7 @@ in
+ 
+     virtualisation.diskImage =
+       mkOption {
+-        type = types.str;
++        type = types.nullOr types.str;
+         default = "./${config.system.name}.qcow2";
+         defaultText = literalExpression ''"./''${config.system.name}.qcow2"'';
+         description =
+@@ -354,6 +354,9 @@ in
+             Path to the disk image containing the root filesystem.
+             The image will be created on startup if it does not
+             exist.
++
++            If null, a tmpfs will be used as the root filesystem and
++            the VM's state will not be persistent.
+           '';
+       };
+ 
+@@ -975,12 +978,12 @@ in
+     ];
+ 
+     virtualisation.qemu.drives = mkMerge [
+-      [{
++      (mkIf (cfg.diskImage != null) [{
+         name = "root";
+         file = ''"$NIX_DISK_IMAGE"'';
+         driveExtraOpts.cache = "writeback";
+         driveExtraOpts.werror = "report";
+-      }]
++      }])
+       (mkIf cfg.useNixStoreImage [{
+         name = "nix-store";
+         file = ''"$TMPDIR"/store.img'';
+@@ -1031,6 +1034,10 @@ in
+         "/".fsType = "ext4";
+         "/".autoFormat = true;
+       } //
++      optionalAttrs (cfg.diskImage == null) {
++        "/".device = "tmpfs";
++        "/".fsType = "tmpfs";
++      } //
+       optionalAttrs config.boot.tmpOnTmpfs {
+         "/tmp" = {
+           device = "tmpfs";
