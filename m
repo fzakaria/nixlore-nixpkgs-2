@@ -1,17 +1,37 @@
-From: "ritave" <ritave@users.noreply.github.com>
+From: "felixzieger" <felixzieger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighthouse: fix validator service not setting arguments properly
-Date: Mon, 19 Dec 2022 12:39:01 +0000
-Message-ID: <206325.c1357608067@nixpkgs.nixlore.dev>
-In-Reply-To: <206325@nixpkgs.nixlore.dev>
-References: <206325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parallel: 20220322 -> 20221122
+Date: Mon, 19 Dec 2022 12:59:49 +0000
+Message-ID: <206262.c1357627735@nixpkgs.nixlore.dev>
+In-Reply-To: <206262@nixpkgs.nixlore.dev>
+References: <206262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206325#issuecomment-1357608067
-X-GitHub-Login: ritave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206262#issuecomment-1357627735
+X-GitHub-Login: felixzieger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @vcunat, this is my first PR to nixpkgs and NixOS ecosystem in general, while I tried following the CONTRIBUTING, I'm still quite confused about some steps, such as which branch should I merge into.
+> There seems to be an error in sandbox builds due to /usr/bin/env
+> 
+> Perhaps something like:
+> 
+> ```
+> diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
+> index 9e4af6c7498..72186c7aa87 100644
+> --- a/pkgs/tools/misc/parallel/default.nix
+> +++ b/pkgs/tools/misc/parallel/default.nix
+> @@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ makeWrapper ];
+>    buildInputs = [ perl procps ];
+>  
+> +  preInstall = ''
+> +    patchShebangs ./src/parallel
+> +  '';
+> +
+>    postInstall = ''
+>      wrapProgram $out/bin/parallel \
+>        --prefix PATH : "${lib.makeBinPath [ procps perl coreutils ]}"
+> ```
 
-Do I understand correctly that you want me to re-make this PR against `master` branch instead?
+Thanks for the suggestion! I only tested it with my darwin machine and without `sandbox=true`, so I am not sure if this fixed the sandbox errors.
