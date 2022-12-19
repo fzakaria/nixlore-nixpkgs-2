@@ -1,39 +1,55 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.bloomfilter: patch for GHC >= 9.2
-Date: Mon, 19 Dec 2022 11:17:28 +0000
-Message-ID: <206842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.bloomfilter: patch for GHC >= 9.2
+Date: Mon, 19 Dec 2022 11:17:29 +0000
+Message-ID: <206842.patch.189fa87ed29d@nixpkgs.nixlore.dev>
+In-Reply-To: <206842@nixpkgs.nixlore.dev>
+References: <206842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206842/commits/189fa87ed29d6e08dd942d8b884f78d5da7c863c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The applied patch seems sensible, using the stock unchecked shifting
+functions introduced in base 4.5 instead of a custom implementation
+based on GHC internal that changed in 9.2. Sadly upstream maintainer is
+inactive, so we need to take action.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Tested for 9.2 and 9.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206842
-base-commit: 465f0b483785d14e8760a38ca2fe1abcfa41e0e5
+ .../haskell-modules/configuration-common.nix  | 20 +++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 7d632e3c5ece..d6b0e1510e59 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -598,8 +598,24 @@ self: super: {
+   # https://github.com/basvandijk/concurrent-extra/issues/12
+   concurrent-extra = dontCheck super.concurrent-extra;
+ 
+-  # https://github.com/bos/bloomfilter/issues/7
+-  bloomfilter = appendPatch ./patches/bloomfilter-fix-on-32bit.patch super.bloomfilter;
++  bloomfilter = appendPatches [
++    # https://github.com/bos/bloomfilter/issues/7
++    ./patches/bloomfilter-fix-on-32bit.patch
++    # Fix build with GHC >= 9.2 by using stock unsafeShift* functions
++    # https://github.com/bos/bloomfilter/pull/20
++    (pkgs.fetchpatch {
++      name = "bloomfilter-ghc-9.2-shift.patch";
++      url = "https://github.com/bos/bloomfilter/pull/20/commits/fb79b39c44404fd791a3bed973e9d844fb084f1e.patch";
++      sha256 = "0clmr5iar4mhp8nbgh1c1rh4fl7dy0g2kbqqh0af8aqmhjpqzrq3";
++    })
++  ] (overrideCabal (drv: {
++    # Make sure GHC 9.2 patch applies correctly
++    revision = null;
++    editedCabalFile = null;
++    prePatch = drv.prePatch or "" + ''
++      "${pkgs.buildPackages.dos2unix}/bin/dos2unix" *.cabal
++    '';
++  }) super.bloomfilter);
+ 
+   # https://github.com/pxqr/base32-bytestring/issues/4
+   base32-bytestring = dontCheck super.base32-bytestring;
