@@ -1,17 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_[staging]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
-Date: Mon, 19 Dec 2022 21:08:53 +0000
-Message-ID: <206907.c1358367517@nixpkgs.nixlore.dev>
-In-Reply-To: <206907@nixpkgs.nixlore.dev>
-References: <206907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add `developDerivation`
+Date: Mon, 19 Dec 2022 21:09:38 +0000
+Message-ID: <206915.rc1052637027@nixpkgs.nixlore.dev>
+In-Reply-To: <206915.patch.55124707d7f3@nixpkgs.nixlore.dev>
+References: <206915@nixpkgs.nixlore.dev> <206915.patch.55124707d7f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#issuecomment-1358367517
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206915#discussion_r1052637027
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jobset: https://hydra.nixos.org/jobset/nixpkgs/pr-206907-gcc12
+> diff --git a/pkgs/stdenv/generic/get-env.sh.nix b/pkgs/stdenv/generic/get-env.sh.nix
+> @@ -0,0 +1,136 @@
+> +builtins.toFile "get-env.sh" ''
 
-For now just x86_64-linux with low priority.  It's likely to advance a lot while `staging-next-*` waits for `*-darwin` to catch up, but we'll see.
+Why this file?
+
+Isn't easier to just create a `get-env.sh` file and pass it to getEnvSh?
