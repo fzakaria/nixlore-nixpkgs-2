@@ -1,12 +1,12 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gruvbox-gtk-theme: init at unstable-2022-12-09
-Date: Mon, 19 Dec 2022 23:41:35 +0000
-Message-ID: <206936.rc1052733551@nixpkgs.nixlore.dev>
+Date: Mon, 19 Dec 2022 23:41:52 +0000
+Message-ID: <206936.rc1052733714@nixpkgs.nixlore.dev>
 In-Reply-To: <206936.patch.19ae60662f76@nixpkgs.nixlore.dev>
 References: <206936@nixpkgs.nixlore.dev> <206936.patch.19ae60662f76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206936#discussion_r1052733551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206936#discussion_r1052733714
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,11 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,38 @@
 > +{ lib
 > +, stdenv
+> +, fetchFromGitHub
+> +, gtk-engine-murrine
+> +}:
+> +stdenv.mkDerivation rec {
 
 ```suggestion
-, stdenvNoCC
+stdenvNoCC.mkDerivation rec {
 ```
-No need to use a stdenv with a full blown compilation system.
