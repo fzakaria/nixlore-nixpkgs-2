@@ -1,56 +1,39 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.xenstore:_2.1.1_=E2=86=92_2.2.0?=
-Date: Mon, 19 Dec 2022 09:22:53 +0000
-Message-ID: <206827.patch.d00493f0d062@nixpkgs.nixlore.dev>
-In-Reply-To: <206827@nixpkgs.nixlore.dev>
-References: <206827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.python-socketio: 5.7.1 -> 5.7.2
+Date: Mon, 19 Dec 2022 09:31:14 +0000
+Message-ID: <206825.c1357355497@nixpkgs.nixlore.dev>
+In-Reply-To: <206825@nixpkgs.nixlore.dev>
+References: <206825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206827/commits/d00493f0d062873169aef5352a101cb96e690da9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206825#issuecomment-1357355497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d7b2edf0195377bd55ee6bd4dc869983925a49e6)
----
- .../ocaml-modules/xenstore/default.nix           | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+Result of `nixpkgs-review pr 206825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ocaml-modules/xenstore/default.nix b/pkgs/development/ocaml-modules/xenstore/default.nix
-index 189920290e37..745752947232 100644
---- a/pkgs/development/ocaml-modules/xenstore/default.nix
-+++ b/pkgs/development/ocaml-modules/xenstore/default.nix
-@@ -1,25 +1,23 @@
- { lib, buildDunePackage, fetchurl
--, cstruct, ppx_cstruct, lwt, ounit, stdlib-shims
-+, cstruct, ppx_cstruct, lwt, ounit2
- }:
- 
- buildDunePackage rec {
-   pname = "xenstore";
--  version = "2.1.1";
-+  version = "2.2.0";
- 
--  minimumOCamlVersion = "4.04";
--
--  useDune2 = true;
-+  minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
--    url = "https://github.com/mirage/ocaml-xenstore/releases/download/${version}/xenstore-${version}.tbz";
--    sha256 = "283814ea21adc345c4d59cfcb17b2f7c1185004ecaecc3871557c961874c84f5";
-+    url = "https://github.com/mirage/ocaml-xenstore/releases/download/v${version}/xenstore-${version}.tbz";
-+    hash = "sha256-1Mnqtt5zHeRdYJHvhdQNjN8d4yxUEKD2cpwtoc7DGC0=";
-   };
- 
-   nativeBuildInputs = [ ppx_cstruct ];
--  propagatedBuildInputs = [ stdlib-shims cstruct lwt ];
-+  propagatedBuildInputs = [ cstruct lwt ];
- 
-   doCheck = true;
--  checkInputs = [ ounit ];
-+  checkInputs = [ ounit2 ];
- 
-   meta = with lib; {
-     description = "Xenstore protocol in pure OCaml";
+  1 package marked as broken and skipped:
+
+- pgadmin
+
+  17 packages built:
+
+- appdaemon
+- gdbgui
+- home-assistant-component-tests.ambient_station
+- onionshare
+- onionshare-gui
+- pgadmin4
+- python310Packages.aioambient
+- python310Packages.flask-socketio
+- python310Packages.python-socketio
+- python310Packages.ripe-atlas-cousteau
+- python310Packages.tago
+- python39Packages.aioambient
+- python39Packages.flask-socketio
+- python39Packages.python-socketio
+- python39Packages.ripe-atlas-cousteau
+- python39Packages.tago
+- ripe-atlas-tools
