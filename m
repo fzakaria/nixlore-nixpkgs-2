@@ -1,107 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPlugins: cleanups
-Date: Mon, 19 Dec 2022 07:36:39 +0000
-Message-ID: <206810.patch.2ffe90fd2eae@nixpkgs.nixlore.dev>
-In-Reply-To: <206810@nixpkgs.nixlore.dev>
-References: <206810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openresty: 1.19.9 -> 1.21.4
+Date: Mon, 19 Dec 2022 07:39:02 +0000
+Message-ID: <206811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206810/commits/2ffe90fd2eae51482e837480f8009a0a2fb2c9f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206811
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/overrides.nix |  9 ++++-----
- pkgs/top-level/lua-packages.nix            | 15 +++++++--------
- 2 files changed, 11 insertions(+), 13 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index fe6e304d9f31..fbab2d259ac1 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -376,7 +376,7 @@ with prev;
-     ];
-   });
- 
--  lush-nvim = prev.luaLib.overrideLuarocks prev.lush-nvim (drv: rec {
-+  lush-nvim = prev.luaLib.overrideLuarocks prev.lush-nvim (drv: {
-     doCheck = false;
-   });
- 
-@@ -398,10 +398,9 @@ with prev;
-     patches = [
-       ./luuid.patch
-     ];
--    postConfigure = let inherit (prev.luuid) version pname; in
--      ''
--        sed -Ei ''${rockspecFilename} -e 's|lua >= 5.2|lua >= 5.1,|'
--      '';
-+    postConfigure =  ''
-+      sed -Ei ''${rockspecFilename} -e 's|lua >= 5.2|lua >= 5.1,|'
-+    '';
-   });
- 
- 
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 261f92c498ca..73a4efae15b7 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -59,19 +59,19 @@ in
-   # a fork of luarocks used to generate nix lua derivations from rockspecs
-   luarocks-nix = callPackage ../development/tools/misc/luarocks/luarocks-nix.nix { };
- 
--  luxio = callPackage ({ fetchurl, which, pkg-config }: buildLuaPackage {
-+  luxio = callPackage ({ fetchurl, which, pkg-config }: buildLuaPackage rec {
-     pname = "luxio";
-     version = "13";
- 
-     src = fetchurl {
--      url = "https://git.gitano.org.uk/luxio.git/snapshot/luxio-luxio-13.tar.bz2";
-+      url = "https://git.gitano.org.uk/luxio.git/snapshot/luxio-luxio-${version}.tar.bz2";
-       sha256 = "1hvwslc25q7k82rxk461zr1a2041nxg7sn3sw3w0y5jxf0giz2pz";
-     };
- 
-     nativeBuildInputs = [ which pkg-config ];
- 
-     postPatch = ''
--      patchShebangs .
-+      patchShebangs const-proc.lua
-     '';
- 
-     preBuild = ''
-@@ -80,7 +80,7 @@ in
-         INST_LUADIR="$out/share/lua/${lua.luaversion}"
-         LUA_BINDIR="$out/bin"
-         INSTALL=install
--        );
-+      );
-     '';
- 
-     meta = with lib; {
-@@ -91,14 +91,14 @@ in
-       maintainers = with maintainers; [ richardipsum ];
-       platforms = platforms.unix;
-     };
--  });
-+  }) {};
- 
-   nfd = callPackage ../development/lua-modules/nfd {
-     inherit (pkgs.gnome) zenity;
-     inherit (pkgs.darwin.apple_sdk.frameworks) AppKit;
-   };
- 
--  vicious = (callPackage ({ fetchFromGitHub }: stdenv.mkDerivation rec {
-+  vicious = callPackage ({ fetchFromGitHub }: stdenv.mkDerivation rec {
-     pname = "vicious";
-     version = "2.5.1";
- 
-@@ -124,6 +124,5 @@ in
-       maintainers = with maintainers; [ makefu mic92 McSinyx ];
-       platforms = platforms.linux;
-     };
--  }) {});
--
-+  }) {};
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206811
+base-commit: 1b33417f69610f1e9e9a031e412e6ddf24990375
