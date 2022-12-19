@@ -1,42 +1,78 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] meta: 22.2.3 -> 22.2.4
-Date: Mon, 19 Dec 2022 10:46:11 +0000
-Message-ID: <206838.patch.33ae7175b5d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] buildRustCrate: Support `cargo:rustc-link-arg` and some friends from build.rs
+Date: Mon, 19 Dec 2022 10:46:12 +0000
+Message-ID: <206838.patch.ca29e8051569@nixpkgs.nixlore.dev>
 In-Reply-To: <206838@nixpkgs.nixlore.dev>
 References: <206838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838/commits/33ae7175b5d559eec98e0aaca8104540c54056ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838/commits/ca29e8051569bd99ced030434d8c005ca7413f0b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.mesa3d.org/relnotes/22.2.4.html
-(cherry picked from commit caf8e0091d294c6f343e792a138d0397ffcf0919)
----
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See https://doc.rust-lang.org/nightly/cargo/reference/build-scripts.html#rustc-link-argfor details. We are supporting:
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 54c1e8acf041..bcc34905a23f 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -37,7 +37,7 @@ with lib;
- let
-   # Release calendar: https://www.mesa3d.org/release-calendar.html
-   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
--  version = "22.2.3";
-+  version = "22.2.4";
-   branch  = versions.major version;
+ - `cargo:rustc-link-arg`
+ - `cargo:rustc-link-arg-bins`
+ - `cargo:rustc-link-arg-lib`
+
+at this time.
+
+`cargo:rustc-link-arg-bin` is left as future work because the per-binary
+flag keeping is more difficult.
+
+(cherry picked from commit fde3b57055a370dd43041b38ef07af66c86fbc3e)
+---
+ .../build-support/rust/build-rust-crate/configure-crate.nix | 5 ++++-
+ pkgs/build-support/rust/build-rust-crate/lib.sh             | 6 +++++-
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+index 473a91f9ce07..ea150c2fe85d 100644
+--- a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+@@ -186,7 +186,10 @@ in ''
+      set +e
+      EXTRA_BUILD=$(sed -n "s/^cargo:rustc-flags=\(.*\)/\1/p" target/build/${crateName}.opt | tr '\n' ' ' | sort -u)
+      EXTRA_FEATURES=$(sed -n "s/^cargo:rustc-cfg=\(.*\)/--cfg \1/p" target/build/${crateName}.opt | tr '\n' ' ')
+-     EXTRA_LINK=$(sed -n "s/^cargo:rustc-link-lib=\(.*\)/\1/p" target/build/${crateName}.opt | tr '\n' ' ')
++     EXTRA_LINK_ARGS=$(sed -n "s/^cargo:rustc-link-arg=\(.*\)/-C link-arg=\1/p" target/build/${crateName}.opt | tr '\n' ' ')
++     EXTRA_LINK_ARGS_BINS=$(sed -n "s/^cargo:rustc-link-arg-bins=\(.*\)/-C link-arg=\1/p" target/build/${crateName}.opt | tr '\n' ' ')
++     EXTRA_LINK_ARGS_LIB=$(sed -n "s/^cargo:rustc-link-arg-lib=\(.*\)/-C link-arg=\1/p" target/build/${crateName}.opt | tr '\n' ' ')
++     EXTRA_LINK_LIBS=$(sed -n "s/^cargo:rustc-link-lib=\(.*\)/\1/p" target/build/${crateName}.opt | tr '\n' ' ')
+      EXTRA_LINK_SEARCH=$(sed -n "s/^cargo:rustc-link-search=\(.*\)/\1/p" target/build/${crateName}.opt | tr '\n' ' ' | sort -u)
  
- self = stdenv.mkDerivation {
-@@ -52,7 +52,7 @@ self = stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-     ];
--    sha256 = "ee7d026f7b1991dbae0861d359b671145c3a86f2a731353b885d2ea2d5c098d6";
-+    sha256 = "sha256-ZddrU8pce0YBng6OW0FN5F0v7NP81xcH9sO8dpHJ96s=";
-   };
- 
-   # TODO:
+      # We want to read part of every line that has cargo:rustc-env= prefix and
+diff --git a/pkgs/build-support/rust/build-rust-crate/lib.sh b/pkgs/build-support/rust/build-rust-crate/lib.sh
+index 39f7d53f6f75..7f98701b5409 100644
+--- a/pkgs/build-support/rust/build-rust-crate/lib.sh
++++ b/pkgs/build-support/rust/build-rust-crate/lib.sh
+@@ -17,6 +17,8 @@ build_lib() {
+     -L dependency=target/deps \
+     --cap-lints allow \
+     $LINK \
++    $EXTRA_LINK_ARGS \
++    $EXTRA_LINK_ARGS_LIB \
+     $LIB_RUSTC_OPTS \
+     $BUILD_OUT_DIR \
+     $EXTRA_BUILD \
+@@ -47,6 +49,8 @@ build_bin() {
+     --out-dir target/bin \
+     -L dependency=target/deps \
+     $LINK \
++    $EXTRA_LINK_ARGS \
++    $EXTRA_LINK_ARGS_BINS \
+     $EXTRA_LIB \
+     --cap-lints allow \
+     $BUILD_OUT_DIR \
+@@ -94,7 +98,7 @@ setup_link_paths() {
+        done
+      fi
+   done
+-  echo "$EXTRA_LINK" | while read i; do
++  echo "$EXTRA_LINK_LIBS" | while read i; do
+      if [[ ! -z "$i" ]]; then
+        for library in $i; do
+          echo "-l $library" >> target/link
