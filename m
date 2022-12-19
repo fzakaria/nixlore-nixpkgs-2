@@ -1,41 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python311: revert asyncio changes done in 3.11.1
-Date: Mon, 19 Dec 2022 10:46:43 +0000
-Message-ID: <206838.patch.62fc88878ca3@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] Merge release-22.11 into staging-next-22.11
+Date: Mon, 19 Dec 2022 10:46:44 +0000
+Message-ID: <206838.patch.f0a7df007918@nixpkgs.nixlore.dev>
 In-Reply-To: <206838@nixpkgs.nixlore.dev>
 References: <206838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838/commits/62fc88878ca300cfd93e930d50011f120575344e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838/commits/f0a7df007918a6a706698d4710ca718e7713fa67
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost same as in the parent commit.
-
-(cherry picked from commit 1a5af953677c61b4724b2d3843f4650c00688fd8)
----
- pkgs/development/interpreters/python/cpython/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index a457d5de8f13..82ceaa2707df 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -212,6 +212,15 @@ in with passthru; stdenv.mkDerivation {
-   patches = optionals (version == "3.10.9") [
-     # https://github.com/python/cpython/issues/100160
-     ./3.10/asyncio-deprecation.patch
-+  ] ++ optionals (version == "3.11.1") [
-+    # https://github.com/python/cpython/issues/100160
-+    (fetchpatch {
-+      name = "asyncio-deprecation-3.11.patch";
-+      url = "https://github.com/python/cpython/commit/3fae04b10e2655a20a3aadb5e0d63e87206d0c67.diff";
-+      revert = true;
-+      excludes = [ "Misc/NEWS.d/*" ];
-+      sha256 = "sha256-PmkXf2D9trtW1gXZilRIWgdg2Y47JfELq1z4DuG3wJY=";
-+    })
-   ] ++ [
-     # Disable the use of ldconfig in ctypes.util.find_library (since
-     # ldconfig doesn't work on NixOS), and don't use
+[nixlore: commit f0a7df007918a6a706698d4710ca718e7713fa67 is a merge and has no patch of its own.]
