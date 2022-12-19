@@ -1,19 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.mkDerivation: run dos2unix on revised cabal files
-Date: Mon, 19 Dec 2022 11:11:38 +0000
-Message-ID: <206840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] mendeley: 1.19.5 -> 2.80.1
+Date: Mon, 19 Dec 2022 11:12:33 +0000
+Message-ID: <206841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206840
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206841
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally we'll detect if a cabal file uses DOS file endings before applying cabal revisions. If not, we should run dos2unix after applying a revision to prevent patches failing to apply later.
+Bot-based backport to `release-22.11`, triggered by a label in #205967.
 
-https://github.com/haskell/hackage-server/issues/316
-https://github.com/commercialhaskell/all-cabal-files/issues/11
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/206840
+GitHub: https://github.com/NixOS/nixpkgs/pull/206841
+base-commit: d3cf188b498a7dc936de67254ba2fdafcf5a1368
