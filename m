@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge release-22.11 into staging-next-22.11
-Date: Mon, 19 Dec 2022 10:47:37 +0000
-Message-ID: <206838.patch.ca03ea21ddcb@nixpkgs.nixlore.dev>
-In-Reply-To: <206838@nixpkgs.nixlore.dev>
-References: <206838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: use jdk17 instead of jdk
+Date: Mon, 19 Dec 2022 10:58:06 +0000
+Message-ID: <206806.r1222692541@nixpkgs.nixlore.dev>
+In-Reply-To: <206806@nixpkgs.nixlore.dev>
+References: <206806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838/commits/ca03ea21ddcba97faf7bbcf7f02b7e931f6f9f69
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206806#pullrequestreview-1222692541
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ca03ea21ddcba97faf7bbcf7f02b7e931f6f9f69 is a merge and has no patch of its own.]
+Approved.
+
+LGTM
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
