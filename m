@@ -1,63 +1,66 @@
-From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xrootd.passthru.test-xrdcp: init
-Date: Tue, 20 Dec 2022 06:41:38 +0000
-Message-ID: <206969.patch.4f424907226c@nixpkgs.nixlore.dev>
-In-Reply-To: <206969@nixpkgs.nixlore.dev>
-References: <206969@nixpkgs.nixlore.dev>
+Subject: Mountable folders from GNOME online accounts disappear and must be disabled and enabled to appear again
+Date: Tue, 20 Dec 2022 06:50:04 +0000
+Message-ID: <206970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206969/commits/4f424907226c783b9203c5cddcd0a5276980dc79
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206970
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/xrootd/default.nix    |  7 ++++++-
- pkgs/tools/networking/xrootd/test-xrdcp.nix | 19 +++++++++++++++++++
- 2 files changed, 25 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/networking/xrootd/test-xrdcp.nix
+### Describe the bug
 
-diff --git a/pkgs/tools/networking/xrootd/default.nix b/pkgs/tools/networking/xrootd/default.nix
-index 0f32ae4ab714..b6fa0bab28d3 100644
---- a/pkgs/tools/networking/xrootd/default.nix
-+++ b/pkgs/tools/networking/xrootd/default.nix
-@@ -36,7 +36,12 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "bin" "out" "dev" "man" ];
- 
--  passthru.tests = lib.optionalAttrs enableTests && stdenv.isLinux {
-+  passthru.tests = lib.optionalAttrs enableTests {
-+    test-xrdcp = callPackage ./test-xrdcp.nix {
-+      url = "root://eospublic.cern.ch//eos/opendata/alice/2010/LHC10h/000138275/ESD/0000/AliESDs.root";
-+      hash = "sha256-tIcs2oi+8u/Qr+P7AAaPTbQT+DEt26gEdc4VNerlEHY=";
-+    };
-+  } // lib.optionalAttrs stdenv.isLinux {
-     test-runner = callPackage ./test-runner.nix { };
-   };
- 
-diff --git a/pkgs/tools/networking/xrootd/test-xrdcp.nix b/pkgs/tools/networking/xrootd/test-xrdcp.nix
-new file mode 100644
-index 000000000000..3b29e195813a
---- /dev/null
-+++ b/pkgs/tools/networking/xrootd/test-xrdcp.nix
-@@ -0,0 +1,19 @@
-+{ lib
-+, runCommandLocal
-+, buildPlatform
-+, xrootd
-+, url
-+, hash
-+}: runCommandLocal (baseNameOf url)
-+{
-+  nativeBuildInputs = [ xrootd ];
-+  outputHashAlgo = null;
-+  outputHashMode = "flat";
-+  outputHash = hash;
-+  inherit url;
-+}
-+# Set [DY]LD_LIBRARY_PATH to workaround #169677
-+# TODO: Remove the library path after #200830 get merged
-+''
-+  ${lib.optionalString buildPlatform.isDarwin "DY"}LD_LIBRARY_PATH=${lib.makeLibraryPath [ xrootd ]} xrdcp --force "$url" "$out"
-+''
+I have two google accounts in my gnome "online accounts" dialog in the GNOME settings configured.
+The "Files" setting is activated for them.
+
+Typically, the "Files" application then shows me the folders in its sidebar like this:
+
+![Screenshot from 2022-12-20 07-40-05-](https://user-images.githubusercontent.com/29044/208600857-419b636b-89a9-4576-9465-01743e704cdf.png)
+
+When i suspend&wakeup my laptop or reboot it, the remote folders disappear from the sidebar:
+
+![Screenshot from 2022-12-20 07-39-34](https://user-images.githubusercontent.com/29044/208600929-30a9e8a7-1948-46ab-ae10-054d22ade4e8.png)
+
+In order to fix it, i need to *disable* one account in the "online accounts" dialog, which then *freezes*. After restarting the GNOME settings app and entering "online accounts" again, i can enable the account again.
+After doing this with only one of both google accounts, *both* of them appear in the file application's sidebar again.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Configure at least one Google account, i guess, and activate "files" access
+2. Check that the "Files" app shows the folder in the left sidebar
+3. reboot the laptop
+4. Observe that the item disappeared from the sidebar.
+5. Disable & enable the "files" access from this account. The GNOME Settings app will freeze while doing that.
+6. "Files" app sidebar icon is back again.
+
+### Expected behavior
+
+The files access to this account in the "Files" app should never disappear.
+The GNOME Settings "Online Accounts" dialog should never freeze when unchecking settings of a google account
+
+### Screenshots
+
+-already embedded in the text-
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.83, NixOS, 22.11 (Raccoon)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"home-manager-21.11.tar.gz, nixos-21.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/206970
