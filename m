@@ -1,170 +1,45 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/4]_ocamlPackages.opium:_0.18.0_=E2=86=92_0.20.0?=
-Date: Tue, 20 Dec 2022 08:31:50 +0000
-Message-ID: <206977.patch.cb63dda5b34d@nixpkgs.nixlore.dev>
-In-Reply-To: <206977@nixpkgs.nixlore.dev>
-References: <206977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron: add missing wayland runtimeDependency
+Date: Tue, 20 Dec 2022 08:33:38 +0000
+Message-ID: <206978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206977/commits/cb63dda5b34d1b2ef9d166736c54d7298cb88ce4
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206978
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/opium/default.nix           | 68 +++++++++++++------
- .../ocaml-modules/opium_kernel/default.nix    | 44 ------------
- pkgs/top-level/ocaml-packages.nix             |  2 -
- 3 files changed, 49 insertions(+), 65 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/opium_kernel/default.nix
+when using --ozone-platform-hint=wayland it will dlopen this library.
 
-diff --git a/pkgs/development/ocaml-modules/opium/default.nix b/pkgs/development/ocaml-modules/opium/default.nix
-index 5db3d1b4a241..b98d892696ec 100644
---- a/pkgs/development/ocaml-modules/opium/default.nix
-+++ b/pkgs/development/ocaml-modules/opium/default.nix
-@@ -1,32 +1,62 @@
- { buildDunePackage
--
--, ppx_sexp_conv
--, ppx_fields_conv
--
-+, lib
-+, fetchurl
-+, astring
-+, base64
- , cmdliner
--, cohttp-lwt-unix
-+, fmt
-+, httpaf
-+, httpaf-lwt-unix
- , logs
- , magic-mime
--, opium_kernel
--, stringext
--
--, alcotest
-+, mirage-crypto
-+, mtime
-+, multipart-form-data
-+, ptime
-+, re
-+, rock
-+, tyxml
-+, uri
-+, yojson
-+, alcotest-lwt
- }:
- 
--buildDunePackage {
-+buildDunePackage rec {
-   pname = "opium";
--  inherit (opium_kernel) version src meta minimumOCamlVersion;
-+  minimalOCamlVersion = "4.08";
-+  duneVersion = "3";
- 
--  useDune2 = true;
--
--  doCheck = true;
-+  inherit (rock) src version;
- 
--  buildInputs = [
--    ppx_sexp_conv ppx_fields_conv
--    alcotest
-+  propagatedBuildInputs = [
-+    astring
-+    base64
-+    cmdliner
-+    fmt
-+    httpaf
-+    httpaf-lwt-unix
-+    logs
-+    magic-mime
-+    mirage-crypto
-+    mtime
-+    multipart-form-data
-+    ptime
-+    re
-+    rock
-+    tyxml
-+    uri
-+    yojson
-   ];
- 
--  propagatedBuildInputs = [
--    opium_kernel cmdliner cohttp-lwt-unix magic-mime logs stringext
-+  doCheck = true;
-+  checkInputs = [
-+    alcotest-lwt
-   ];
-+
-+  meta = {
-+    description = "OCaml web framework";
-+    homepage = "https://github.com/rgrinberg/opium";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.pmahoney ];
-+  };
- }
-diff --git a/pkgs/development/ocaml-modules/opium_kernel/default.nix b/pkgs/development/ocaml-modules/opium_kernel/default.nix
-deleted file mode 100644
-index 6b51443df232..000000000000
---- a/pkgs/development/ocaml-modules/opium_kernel/default.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{ lib
--, buildDunePackage
--, fetchurl
--
--, ppx_fields_conv
--, ppx_sexp_conv
--
--, cohttp-lwt
--, ezjsonm
--, hmap
--, sexplib
--, fieldslib
--}:
--
--buildDunePackage rec {
--  pname = "opium_kernel";
--  version = "0.18.0";
--
--  useDune2 = true;
--
--  minimumOCamlVersion = "4.04.1";
--
--  src = fetchurl {
--    url = "https://github.com/rgrinberg/opium/releases/download/${version}/opium-${version}.tbz";
--    sha256 = "0a2y9gw55psqhqli3a5ps9mfdab8r46fnbj882r2sp366sfcy37q";
--  };
--
--  doCheck = true;
--
--  buildInputs = [
--    ppx_sexp_conv ppx_fields_conv
--  ];
--
--  propagatedBuildInputs = [
--    hmap cohttp-lwt ezjsonm sexplib fieldslib
--  ];
--
--  meta = {
--    description = "Sinatra like web toolkit for OCaml based on cohttp & lwt";
--    homepage = "https://github.com/rgrinberg/opium";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.pmahoney ];
--  };
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 566b407114c4..6090fdbcb1e6 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1108,8 +1108,6 @@ let
- 
-     opium = callPackage ../development/ocaml-modules/opium { };
- 
--    opium_kernel = callPackage ../development/ocaml-modules/opium_kernel { };
--
-     opti = callPackage ../development/ocaml-modules/opti { };
- 
-     optint = callPackage ../development/ocaml-modules/optint { };
+Adding wayland to rpath does not increase the closure size since gtk3 already should have wayland in its closure.
+
+This fixes element-desktop for example.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206978
+base-commit: 3014c6792181eba45af6d6e282bb5819044c4367
