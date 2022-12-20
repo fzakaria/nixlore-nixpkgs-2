@@ -1,72 +1,40 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sensor-state-data: 2.12.1 -> 2.13.0
-Date: Tue, 20 Dec 2022 15:53:06 +0000
-Message-ID: <207015.c1359600856@nixpkgs.nixlore.dev>
-In-Reply-To: <207015@nixpkgs.nixlore.dev>
-References: <207015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python310Packages.pep8-naming: 0.13.1 -> 0.13.3, prospector: 1.7.7 -> 1.8.3
+Date: Tue, 20 Dec 2022 15:57:26 +0000
+Message-ID: <207020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207015#issuecomment-1359600856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207020
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 207015` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+Fix build (https://hydra.nixos.org/build/202173952)
 
-  54 packages built:
+###### Things done
 
-- home-assistant-component-tests.bluemaestro
-- home-assistant-component-tests.bthome
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.kegtron
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.oralb
-- home-assistant-component-tests.qingping
-- home-assistant-component-tests.ruuvitag_ble
-- home-assistant-component-tests.sensorpro
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.thermobeacon
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tilt_ble
-- home-assistant-component-tests.xiaomi_ble
-- python310Packages.atc-ble
-- python310Packages.bluemaestro-ble
-- python310Packages.bluetooth-sensor-state-data
-- python310Packages.bthome-ble
-- python310Packages.govee-ble
-- python310Packages.inkbird-ble
-- python310Packages.kegtron-ble
-- python310Packages.moat-ble
-- python310Packages.oralb-ble
-- python310Packages.pysnooz
-- python310Packages.qingping-ble
-- python310Packages.ruuvitag-ble
-- python310Packages.sensor-state-data
-- python310Packages.sensorpro-ble
-- python310Packages.sensorpush-ble
-- python310Packages.thermobeacon-ble
-- python310Packages.thermopro-ble
-- python310Packages.tilt-ble
-- python310Packages.xiaomi-ble
-- python39Packages.atc-ble
-- python39Packages.bluemaestro-ble
-- python39Packages.bluetooth-sensor-state-data
-- python39Packages.bthome-ble
-- python39Packages.govee-ble
-- python39Packages.inkbird-ble
-- python39Packages.kegtron-ble
-- python39Packages.moat-ble
-- python39Packages.oralb-ble
-- python39Packages.pysnooz
-- python39Packages.qingping-ble
-- python39Packages.ruuvitag-ble
-- python39Packages.sensor-state-data
-- python39Packages.sensorpro-ble
-- python39Packages.sensorpush-ble
-- python39Packages.thermobeacon-ble
-- python39Packages.thermopro-ble
-- python39Packages.tilt-ble
-- python39Packages.xiaomi-ble
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207020
+base-commit: 997d9f10ad1e4ed8f2836ad3eeb0bbfa3b43c2e4
