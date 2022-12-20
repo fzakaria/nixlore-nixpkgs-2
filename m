@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] redmine: 4.2.8 -> 4.2.9
-Date: Tue, 20 Dec 2022 00:43:53 +0000
-Message-ID: <206947.c1358684334@nixpkgs.nixlore.dev>
-In-Reply-To: <206947@nixpkgs.nixlore.dev>
-References: <206947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-theme: 20220405 -> 20221218
+Date: Tue, 20 Dec 2022 00:47:48 +0000
+Message-ID: <206874.merged.1671497268@nixpkgs.nixlore.dev>
+In-Reply-To: <206874@nixpkgs.nixlore.dev>
+References: <206874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206947#issuecomment-1358684334
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206874
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test redmine.mysql redmine.pgsql
+Merged into master as d20ef044ebd339921c6b4d3515dc83e20a9ad291.
