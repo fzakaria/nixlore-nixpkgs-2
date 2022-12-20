@@ -1,37 +1,37 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] hercules-ci-agent: Patch for cachix 1.1
-Date: Tue, 20 Dec 2022 00:37:07 +0000
-Message-ID: <206950.patch.50da22497914@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cachix: Make sure hercules-ci-agent builds
+Date: Tue, 20 Dec 2022 00:37:08 +0000
+Message-ID: <206950.patch.b81c610ae44e@nixpkgs.nixlore.dev>
 In-Reply-To: <206950@nixpkgs.nixlore.dev>
 References: <206950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206950/commits/50da22497914903fd0b01ff247fe59556bd5aefc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206950/commits/b81c610ae44efc47d935ae3d4dbc492edf6beeca
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/all-packages.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f3347f681e45..21da355e546f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1733,6 +1733,14 @@ self: super: {
-         sha256 = "sha256-0dtmNL1rqzeXvXWinfANc57a5LIM3uNnhR3A+p8mH0A=";
-         stripLen = 1;
-       })
-+      # haskell-updates branch, will be merged in 0.9.10
-+      (fetchpatch2 {
-+        name = "hercules-ci-agent-cachix-1.1";
-+        url = "https://github.com/hercules-ci/hercules-ci-agent/commit/b76d888548da37a96ae47f1be871de6605d38edd.patch";
-+        sha256 = "sha256-kqEkDHbatcYS8LuQlGV/1j/6LXWviQoDQAHDr6DBbDU=";
-+        stripLen = 1;
-+        includes = [ "*.hs" ];
-+      })
-     ])
-     (self.generateOptparseApplicativeCompletions [ "hercules-ci-agent" ])
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ba55fe01ec16..5882a0e7719a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18628,7 +18628,13 @@ with pkgs;
+   c-blosc = callPackage ../development/libraries/c-blosc { };
+ 
+   # justStaticExecutables is needed due to https://github.com/NixOS/nix/issues/2990
+-  cachix = haskell.lib.compose.justStaticExecutables haskellPackages.cachix;
++  cachix = (haskell.lib.compose.justStaticExecutables haskellPackages.cachix).overrideAttrs(o: {
++    passthru = o.passthru or {} // {
++      tests = o.passthru.tests or {} // {
++        inherit hci;
++      };
++    };
++  });
+ 
+   cubeb = callPackage ../development/libraries/audio/cubeb { };
+ 
