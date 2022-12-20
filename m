@@ -1,12 +1,12 @@
 From: "Pawel Peregud" <paulperegud@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] obsidian: 1.0.3 -> 1.1.8
-Date: Tue, 20 Dec 2022 16:57:50 +0000
-Message-ID: <207022.patch.36ee125efe68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] obsidian: 1.1.8 -> 1.1.9
+Date: Tue, 20 Dec 2022 16:57:51 +0000
+Message-ID: <207022.patch.93e794c979d8@nixpkgs.nixlore.dev>
 In-Reply-To: <207022@nixpkgs.nixlore.dev>
 References: <207022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207022/commits/36ee125efe686918f7753de341e440c3358040b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207022/commits/93e794c979d8d60c6ab81af76fffba44a5973088
 X-GitHub-Login: paulperegud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-index 55aba845b0c0..1eee1a03783e 100644
+index 1eee1a03783e..51841f9852a5 100644
 --- a/pkgs/applications/misc/obsidian/default.nix
 +++ b/pkgs/applications/misc/obsidian/default.nix
 @@ -12,7 +12,7 @@
  let
    inherit (stdenv.hostPlatform) system;
    pname = "obsidian";
--  version = "1.0.3";
-+  version = "1.1.8";
+-  version = "1.1.8";
++  version = "1.1.9";
    appname = "Obsidian";
    meta = with lib; {
      description = "A powerful knowledge base that works on top of a local folder of plain text Markdown files";
@@ -33,8 +33,8 @@ index 55aba845b0c0..1eee1a03783e 100644
    filename = if stdenv.isDarwin then "Obsidian-${version}-universal.dmg" else "obsidian-${version}.tar.gz";
    src = fetchurl {
      url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
--    sha256 = if stdenv.isDarwin then "sha256-DYF9fEpZaP4tD/eeZAegDahR7UZyroqNB9bn2U7sgXs=" else "sha256-MpQk5g4184ZkCAjLU5Ug0ReWgVADskS1QuMcnPdNofs=";
-+    sha256 = if stdenv.isDarwin then "sha256-eq8xJCYAmKPM4AZYSUbPFCXklXHvqF3ccX3owzzF7BA=" else "sha256-EGSftd1APwLnCu05sYd2LSe7mGi2nEv8PI9mxS5MFN0=";
+-    sha256 = if stdenv.isDarwin then "sha256-eq8xJCYAmKPM4AZYSUbPFCXklXHvqF3ccX3owzzF7BA=" else "sha256-EGSftd1APwLnCu05sYd2LSe7mGi2nEv8PI9mxS5MFN0=";
++    sha256 = if stdenv.isDarwin then "sha256-x+9WG938YQFP/HF7B9xENOXFSdOrPFOJ1ufxXj3kXps=" else "sha256-dFR7LaDRJwpxrNyPNseGi66gIAHOKf5Au2VXl7SBGSE=";
    };
  
    icon = fetchurl {
