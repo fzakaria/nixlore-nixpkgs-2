@@ -1,113 +1,72 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] rocdbgapi: init at 5.4.1
-Date: Tue, 20 Dec 2022 11:41:44 +0000
-Message-ID: <206995.patch.089bf2e38a98@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] rocgdb: init at 5.4.1
+Date: Tue, 20 Dec 2022 11:41:45 +0000
+Message-ID: <206995.patch.1564b189736c@nixpkgs.nixlore.dev>
 In-Reply-To: <206995@nixpkgs.nixlore.dev>
 References: <206995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/089bf2e38a9834291c5451fec371262b8079250c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/1564b189736c5777a9a5571b36e486022de4acf0
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/rocdbgapi/default.nix           | 100 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   4 +
- 2 files changed, 104 insertions(+)
- create mode 100644 pkgs/development/libraries/rocdbgapi/default.nix
+ .../development/tools/misc/rocgdb/default.nix | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 ++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/rocgdb/default.nix
 
-diff --git a/pkgs/development/libraries/rocdbgapi/default.nix b/pkgs/development/libraries/rocdbgapi/default.nix
+diff --git a/pkgs/development/tools/misc/rocgdb/default.nix b/pkgs/development/tools/misc/rocgdb/default.nix
 new file mode 100644
-index 000000000000..bc12491bb8c6
+index 000000000000..f9dd1d169176
 --- /dev/null
-+++ b/pkgs/development/libraries/rocdbgapi/default.nix
-@@ -0,0 +1,100 @@
++++ b/pkgs/development/tools/misc/rocgdb/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, rocmUpdateScript
-+, cmake
-+, rocm-cmake
-+, git
-+, rocm-comgr
-+, rocm-runtime
-+, texlive
-+, doxygen
-+, graphviz
-+, buildDocs ? true
++, pkg-config
++, texinfo
++, bison
++, flex
++, zlib
++, elfutils
++, gmp
++, ncurses
++, expat
 +}:
 +
-+let
-+  latex = lib.optionalAttrs buildDocs texlive.combine {
-+    inherit (texlive) scheme-small
-+    latexmk
-+    varwidth
-+    multirow
-+    hanging
-+    adjustbox
-+    collectbox
-+    stackengine
-+    enumitem
-+    alphalph
-+    wasysym
-+    sectsty
-+    tocloft
-+    newunicodechar
-+    etoc
-+    helvetic
-+    wasy
-+    courier;
-+  };
-+in stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocdbgapi";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rocgdb";
 +  version = "5.4.1";
-+
-+  outputs = [
-+    "out"
-+  ] ++ lib.optionals buildDocs [
-+    "doc"
-+  ];
 +
 +  src = fetchFromGitHub {
 +    owner = "ROCm-Developer-Tools";
-+    repo = "ROCdbgapi";
++    repo = "ROCgdb";
 +    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-KoFa6JzoEPT5/ns9X/hMfu8bOh29HD9n2qGJ3gzhiBA=";
++    hash = "sha256-DORPvfon32+rIk+YcO9LlUefNvvC7trmiTswg9MMuIs=";
 +  };
 +
 +  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    git
-+  ] ++ lib.optionals buildDocs [
-+    latex
-+    doxygen
-+    graphviz
++    pkg-config
++    texinfo # For makeinfo
++    bison
++    flex
 +  ];
 +
 +  buildInputs = [
-+    rocm-comgr
-+    rocm-runtime
++    zlib
++    elfutils
++    gmp
++    ncurses
++    expat
 +  ];
 +
-+  # Unfortunately, it seems like we have to call make on this manually
-+  postBuild = lib.optionalString buildDocs ''
-+    export HOME=$(mktemp -d)
-+    make -j$NIX_BUILD_CORES doc
-+  '';
-+
-+  postInstall = ''
-+    substituteInPlace $out/lib/cmake/amd-dbgapi/amd-dbgapi-config.cmake \
-+      --replace "/build/source/build/" ""
-+
-+    substituteInPlace $out/lib/cmake/amd-dbgapi/amd-dbgapi-targets.cmake \
-+      --replace "/build/source/build" "$out"
-+  '' + lib.optionalString buildDocs ''
-+    mv $out/share/html/amd-dbgapi $doc/share/doc/amd-dbgapi/html
-+    rmdir $out/share/html
-+  '';
++  # `-Wno-format-nonliteral` doesn't work
++  NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
 +
 +  passthru.updateScript = rocmUpdateScript {
 +    name = finalAttrs.pname;
@@ -116,26 +75,25 @@ index 000000000000..bc12491bb8c6
 +  };
 +
 +  meta = with lib; {
-+    description = "Debugger support for control of execution and inspection state";
-+    homepage = "https://github.com/ROCm-Developer-Tools/ROCdbgapi";
-+    license = with licenses; [ mit ];
++    description = "ROCm source-level debugger for Linux, based on GDB";
++    homepage = "https://github.com/ROCm-Developer-Tools/ROCgdb";
++    license = with licenses; [ gpl2 gpl3 bsd3 ];
 +    maintainers = teams.rocm.members;
-+    platforms = platforms.linux;
-+    broken = finalAttrs.version != stdenv.cc.version;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db91b1c4b850..b235ecc44f7b 100644
+index b235ecc44f7b..71abf4d7ab9d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15376,6 +15376,10 @@ with pkgs;
+@@ -15376,6 +15376,11 @@ with pkgs;
      stdenv = rocmClangStdenv;
    };
  
-+  rocdbgapi = callPackage ../development/libraries/rocdbgapi {
-+    stdenv = rocmClangStdenv;
++  # Best just use GCC here
++  rocgdb = callPackage ../development/tools/misc/rocgdb {
++    elfutils = elfutils.override { enableDebuginfod = true; };
 +  };
 +
-   rocmlir-rock = rocmlir.override {
-     buildRockCompiler = true;
+   rocdbgapi = callPackage ../development/libraries/rocdbgapi {
+     stdenv = rocmClangStdenv;
    };
