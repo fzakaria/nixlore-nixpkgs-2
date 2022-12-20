@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "davidkna" <davidkna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: transmission leaks memory
-Date: Tue, 20 Dec 2022 22:17:12 +0000
-Message-ID: <207047.c1360391019@nixpkgs.nixlore.dev>
-In-Reply-To: <207047@nixpkgs.nixlore.dev>
-References: <207047@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation.oci-containers: --cidfile flag breaks podman containers running in rootless mode.
+Date: Tue, 20 Dec 2022 22:20:35 +0000
+Message-ID: <207050.c1360393296@nixpkgs.nixlore.dev>
+In-Reply-To: <207050@nixpkgs.nixlore.dev>
+References: <207050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207047#issuecomment-1360391019
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207050#issuecomment-1360393296
+X-GitHub-Login: davidkna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect there's still some upstream issue, even if it's only triggered by some combination of versions (and config, etc.)  but either way, getting more details will probably help with fixing it.
+I think `--cidfile=%t/%n.ctr-id` might work, assuming systemd expands it to something sensible for rootless containers. This would require moving to `ExecStart` because it's a systemd variable.  `podman generate systemd --new` uses it for both in case of root and rootless containers.
