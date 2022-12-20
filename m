@@ -1,15 +1,17 @@
-From: "balacij" <balacij@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `texlive.combined.scheme-full` fails to build due to `clisp` build error
-Date: Tue, 20 Dec 2022 04:36:51 +0000
-Message-ID: <206960.c1358830896@nixpkgs.nixlore.dev>
-In-Reply-To: <206960@nixpkgs.nixlore.dev>
-References: <206960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_3.1: 3.1.425 -> 3.1.426
+Date: Tue, 20 Dec 2022 05:23:47 +0000
+Message-ID: <206765.c1358857568@nixpkgs.nixlore.dev>
+In-Reply-To: <206765@nixpkgs.nixlore.dev>
+References: <206765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206960#issuecomment-1358830896
-X-GitHub-Login: balacij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206765#issuecomment-1358857568
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wow, it looks like that was created right as I was writing this ticket! Thank you @peterhoeg!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1576
