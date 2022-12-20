@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-prefetch-vscode-marketplace, nix-prefetch-openvsx: init at 0.1.0
-Date: Sun, 04 Dec 2022 12:42:54 +0000
-Message-ID: <161369.c1336402798@nixpkgs.nixlore.dev>
-In-Reply-To: <161369@nixpkgs.nixlore.dev>
-References: <161369@nixpkgs.nixlore.dev>
+Subject: Re: services.gnome.gnome-keyring.enable = true; needs dconf as well
+Date: Tue, 20 Dec 2022 16:18:56 +0000
+Message-ID: <161224.c1359658789@nixpkgs.nixlore.dev>
+In-Reply-To: <161224@nixpkgs.nixlore.dev>
+References: <161224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161369#issuecomment-1336402798
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161224#issuecomment-1359658789
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Weird, I do not see any mention of GSettings in GNOME Keyring or libsecret. Though the former contains `org.gnome.crypto.cache`, it does not appear to be used.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1507
+GCr contained schemas before 4.0, which are used by Seahorse.
