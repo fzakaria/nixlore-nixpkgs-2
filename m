@@ -1,31 +1,33 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] maintainers/scripts/ec2/amazon-image: bump disk size to 2252MB
-Date: Tue, 20 Dec 2022 21:06:46 +0000
-Message-ID: <207043.patch.486bf1ea687b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] nixos/qemu-vm: refactor bootDisk generation using make-disk-image
+Date: Tue, 20 Dec 2022 21:06:47 +0000
+Message-ID: <207043.patch.f0bfcb6ddb66@nixpkgs.nixlore.dev>
 In-Reply-To: <207043@nixpkgs.nixlore.dev>
 References: <207043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207043/commits/486bf1ea687b9fd2cbf87fa18d9f27e5135a429d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207043/commits/f0bfcb6ddb66e49797b25c0f322bcbdb886dfdc8
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/maintainers/scripts/ec2/amazon-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/virtualisation/qemu-vm.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index 0db0f4d0dcca..08e9ecc4d331 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -43,7 +43,7 @@ in {
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 2b859af96ab7..a4b01e7783ad 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -244,6 +244,10 @@ let
+     copyChannel = false;
+   };
  
-     sizeMB = mkOption {
-       type = with types; either (enum [ "auto" ]) int;
--      default = 2048;
-+      default = 2252;
-       example = 8192;
-       description = lib.mdDoc "The size in MB of the image";
-     };
++  OVMF_fd = (pkgs.OVMF.override {
++    secureBoot = cfg.useSecureBoot;
++  }).fd;
++
+ in
+ 
+ {
