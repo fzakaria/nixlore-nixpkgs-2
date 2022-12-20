@@ -1,19 +1,19 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "aaqaishtyaq" <aaqaishtyaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gobuster: 3.3.0 -> 3.4.0
-Date: Tue, 20 Dec 2022 15:09:36 +0000
-Message-ID: <206981.c1359537885@nixpkgs.nixlore.dev>
-In-Reply-To: <206981@nixpkgs.nixlore.dev>
-References: <206981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iay: init at 0.4.0
+Date: Tue, 20 Dec 2022 15:11:47 +0000
+Message-ID: <206688.c1359541440@nixpkgs.nixlore.dev>
+In-Reply-To: <206688@nixpkgs.nixlore.dev>
+References: <206688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206981#issuecomment-1359537885
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206688#issuecomment-1359541440
+X-GitHub-Login: aaqaishtyaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 206981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+>Why?
 
-  1 package built:
+Sorry, I thought we have to post in discourse for PR review. Apologies. 
 
-- gobuster
+Thank you for merging the PR.
