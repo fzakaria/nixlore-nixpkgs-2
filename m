@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cinnamon.nemo: duplicate right-click menu items
-Date: Sat, 17 Dec 2022 03:52:40 +0000
-Message-ID: <190781.c1356014586@nixpkgs.nixlore.dev>
-In-Reply-To: <190781@nixpkgs.nixlore.dev>
-References: <190781@nixpkgs.nixlore.dev>
+Subject: Re: "NixOS Manual" icon is distorted on GNOME
+Date: Tue, 20 Dec 2022 16:31:21 +0000
+Message-ID: <190867.c1359685421@nixpkgs.nixlore.dev>
+In-Reply-To: <190867@nixpkgs.nixlore.dev>
+References: <190867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190781#issuecomment-1356014586
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190867#issuecomment-1359685421
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Err, I guess upstream is busying with LM 21.1 bug squash run and will unlikely review the PR soon. I think I want to commit a workaround to nixpkgs for now, I assume this is something that is quite annoying for users (at least for me?)
+Looks like the icon is not a square:
+
+```ShellSession
+$ file /nix/store/f3jfvl215b5szs0408vxnqmhfyvb6a2j-nixos-icons-2021-02-24/share/icons/hicolor/512x512/apps/nix-snowflake.png
+/nix/store/f3jfvl215b5szs0408vxnqmhfyvb6a2j-nixos-icons-2021-02-24/share/icons/hicolor/512x512/apps/nix-snowflake.png: PNG image data, 512 x 444, 16-bit/color RGBA, non-interlaced
+```
+
+And GNOME Shell [assumes icons are square](https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/3652).
+
+[Icon theming spec](https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html) does not really say that icons must be square but there is only a single size parameter so I would not be surprised if more apps make this assumption.
