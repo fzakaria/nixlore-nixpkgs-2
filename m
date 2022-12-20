@@ -1,19 +1,15 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-bug: tweaks; git-bug-migration: init at 0.3.4
-Date: Tue, 20 Dec 2022 02:38:48 +0000
-Message-ID: <202095.c1358761952@nixpkgs.nixlore.dev>
-In-Reply-To: <202095@nixpkgs.nixlore.dev>
-References: <202095@nixpkgs.nixlore.dev>
+Subject: Re: Python 3.10.8 pointer being freed was not allocated
+Date: Tue, 20 Dec 2022 12:19:50 +0000
+Message-ID: <202155.c1359278188@nixpkgs.nixlore.dev>
+In-Reply-To: <202155@nixpkgs.nixlore.dev>
+References: <202155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202095#issuecomment-1358761952
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202155#issuecomment-1359278188
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on master.
-
-#205328 preempted the version update, but I think disabling the unneeded builds and installing fish completions is still useful.
-
-git-bug-migration is still a new package.
+I confirm that this is fixed in unstable now (the issue originally being reproducible by resizing the window a couple of times or moving the terminal emulator to another display and back).
