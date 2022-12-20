@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb_lite: 7.7.3 -> 7.8.3
-Date: Tue, 20 Dec 2022 21:33:01 +0000
-Message-ID: <206659.merged.1671571981@nixpkgs.nixlore.dev>
-In-Reply-To: <206659@nixpkgs.nixlore.dev>
-References: <206659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rmrl: switch to naturale0 fork
+Date: Tue, 20 Dec 2022 21:39:55 +0000
+Message-ID: <207011.merged.1671572395@nixpkgs.nixlore.dev>
+In-Reply-To: <207011@nixpkgs.nixlore.dev>
+References: <207011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206659
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207011
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8d359b09310e26e64e7cae3e80218642c112628.
+Merged into master as 218e4677631ec61602827aa7b639161ddb8c5d41.
