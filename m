@@ -1,51 +1,57 @@
-From: "V" <v@anomalous.eu>
+From: "balacij" <balacij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] par: 1.52 -> 1.53.0
-Date: Tue, 20 Dec 2022 01:17:35 +0000
-Message-ID: <206959.patch.6c30280f3b6d@nixpkgs.nixlore.dev>
-In-Reply-To: <206959@nixpkgs.nixlore.dev>
-References: <206959@nixpkgs.nixlore.dev>
+Subject: `texlive.combined.scheme-full` fails to build due to `clisp` build error
+Date: Tue, 20 Dec 2022 01:18:58 +0000
+Message-ID: <206960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206959/commits/6c30280f3b6d7698139efae646d101d11d8a895c
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206960
+X-GitHub-Login: balacij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change-Id: I7d5b110ea0fa627953c29015ae8cd71978e8b524
----
- pkgs/tools/text/par/default.nix | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build `texlive.combined.scheme-full`
 
-diff --git a/pkgs/tools/text/par/default.nix b/pkgs/tools/text/par/default.nix
-index e4c6c5d0c086..49994d2dfa48 100644
---- a/pkgs/tools/text/par/default.nix
-+++ b/pkgs/tools/text/par/default.nix
-@@ -1,23 +1,14 @@
- {lib, stdenv, fetchurl, fetchpatch}:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "par";
--  version = "1.52";
-+  version = "1.53.0";
- 
-   src = fetchurl {
--    url = "http://www.nicemice.net/par/Par152.tar.gz";
--    sha256 = "33dcdae905f4b4267b4dc1f3efb032d79705ca8d2122e17efdecfd8162067082";
-+    url = "http://www.nicemice.net/par/Par-${version}.tar.gz";
-+    sha256 = "sha256-yAnGIOuCtYlVOsVLmJjI2lUZbSYjOdE8BG8r5ErEeAQ=";
-   };
- 
--  patches = [
--    # A patch by Jérôme Pouiller that adds support for multibyte
--    # charsets (like UTF-8), plus Debian packaging.
--    (fetchpatch {
--      url = "http://sysmic.org/dl/par/par-1.52-i18n.4.patch";
--      sha256 = "0alw44lf511jmr38jnh4j0mpp7vclgy0grkxzqf7q158vzdb6g23";
--    })
--  ];
--
-   makefile = "protoMakefile";
-   preBuild = ''
-     makeFlagsArray+=(CC="${stdenv.cc.targetPrefix}cc -c" LINK1=${stdenv.cc.targetPrefix}cc)
+### Build log
+Important bit
+```
+base/lisp.run -B . -M base/lispinit.mem -norc -q -i i18n/i18n -i syscalls/posix -i regexp/regexp -i readline/readline -x (saveinitmem "base/lispinit.mem")
+;; Loading file /build/clisp-2.49/builddir/i18n/i18n.fas ...
+;; Loaded file /build/clisp-2.49/builddir/i18n/i18n.fas
+;; Loading file /build/clisp-2.49/builddir/syscalls/posix.fas ...
+;; Loaded file /build/clisp-2.49/builddir/syscalls/posix.fas
+;; Loading file /build/clisp-2.49/builddir/regexp/regexp.fas ...
+;; Loaded file /build/clisp-2.49/builddir/regexp/regexp.fas
+;; Loading file /build/clisp-2.49/builddir/readline/readline.fas ...
+*** - FFI::FIND-FOREIGN-VARIABLE: foreign variable
+      #<FOREIGN-VARIABLE "rl_readline_state" #x00007FFFF7FBC640> does not have
+      the required size or alignment
+
+./clisp-link: failed in /build/clisp-2.49/builddir
+make: *** [Makefile:2623: base] Error 1
+error: builder for '/nix/store/rbykd92038rp80a71diyxqmbiz4m8f60-clisp-2.49.drv' failed with exit code 2
+error: 1 dependencies of derivation '/nix/store/5v7rahkfv6hvc6ikgab8in2h6fwiz915-texlive-xindy.bin-2021.drv' failed to build
+building '/nix/store/1qxyxlh4l10d514iwx65s3dm0yggf9bv-enummapset-0.6.0.3.drv'...
+error: 1 dependencies of derivation '/nix/store/zfx0nfhqc59s4jz579wdmjx3c9vqbyr0-texlive-combined-full-2021-final.drv' failed to build
+```
+### Notify maintainers
+@7c6f434c (raskin)
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ ~/my-machines/ main nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.11, NixOS, 23.05 (Stoat), 23.05pre432338.6e51c97f1c8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"home-manager, nixos"`
+ - channels(user): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/206960
