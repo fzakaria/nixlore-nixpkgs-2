@@ -1,39 +1,51 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] par: 1.52 -> 1.53.0
-Date: Tue, 20 Dec 2022 01:17:34 +0000
-Message-ID: <206959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] par: 1.52 -> 1.53.0
+Date: Tue, 20 Dec 2022 01:17:35 +0000
+Message-ID: <206959.patch.6c30280f3b6d@nixpkgs.nixlore.dev>
+In-Reply-To: <206959@nixpkgs.nixlore.dev>
+References: <206959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206959/commits/6c30280f3b6d7698139efae646d101d11d8a895c
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Change-Id: I7d5b110ea0fa627953c29015ae8cd71978e8b524
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206959
-base-commit: 144b059ad3dd1961a32d99d5836158ebd7d14c61
+ pkgs/tools/text/par/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/text/par/default.nix b/pkgs/tools/text/par/default.nix
+index e4c6c5d0c086..49994d2dfa48 100644
+--- a/pkgs/tools/text/par/default.nix
++++ b/pkgs/tools/text/par/default.nix
+@@ -1,23 +1,14 @@
+ {lib, stdenv, fetchurl, fetchpatch}:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "par";
+-  version = "1.52";
++  version = "1.53.0";
+ 
+   src = fetchurl {
+-    url = "http://www.nicemice.net/par/Par152.tar.gz";
+-    sha256 = "33dcdae905f4b4267b4dc1f3efb032d79705ca8d2122e17efdecfd8162067082";
++    url = "http://www.nicemice.net/par/Par-${version}.tar.gz";
++    sha256 = "sha256-yAnGIOuCtYlVOsVLmJjI2lUZbSYjOdE8BG8r5ErEeAQ=";
+   };
+ 
+-  patches = [
+-    # A patch by Jérôme Pouiller that adds support for multibyte
+-    # charsets (like UTF-8), plus Debian packaging.
+-    (fetchpatch {
+-      url = "http://sysmic.org/dl/par/par-1.52-i18n.4.patch";
+-      sha256 = "0alw44lf511jmr38jnh4j0mpp7vclgy0grkxzqf7q158vzdb6g23";
+-    })
+-  ];
+-
+   makefile = "protoMakefile";
+   preBuild = ''
+     makeFlagsArray+=(CC="${stdenv.cc.targetPrefix}cc -c" LINK1=${stdenv.cc.targetPrefix}cc)
