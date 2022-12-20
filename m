@@ -1,15 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "rickhull" <rickhull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
-Date: Sun, 18 Dec 2022 00:21:14 +0000
-Message-ID: <176950.c1356521990@nixpkgs.nixlore.dev>
-In-Reply-To: <176950@nixpkgs.nixlore.dev>
-References: <176950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: Add schema_version
+Date: Tue, 20 Dec 2022 00:33:11 +0000
+Message-ID: <176701.c1358678466@nixpkgs.nixlore.dev>
+In-Reply-To: <176701@nixpkgs.nixlore.dev>
+References: <176701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#issuecomment-1356521990
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176701#issuecomment-1358678466
+X-GitHub-Login: rickhull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As suggested, I changed the NixOS test to use two VMs. Also I clarified in the documentation that credentials would be visible to all users if used on a multi-user system (`nix-daemon`), which is a clear risk with this approach.
+> A config that just specifies services.adguardhome.enable = true; fails to work, because the cfg.settings is no longer an empty map, so the assertions trigger.
+
+Can we make a test for this?
