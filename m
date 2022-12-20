@@ -1,19 +1,24 @@
-From: "aaqaishtyaq" <aaqaishtyaq@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iay: init at 0.4.0
-Date: Tue, 20 Dec 2022 04:13:08 +0000
-Message-ID: <206688.c1358817502@nixpkgs.nixlore.dev>
-In-Reply-To: <206688@nixpkgs.nixlore.dev>
-References: <206688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve: fix build on aarch64-darwin
+Date: Tue, 20 Dec 2022 04:24:43 +0000
+Message-ID: <206725.rc1052894845@nixpkgs.nixlore.dev>
+In-Reply-To: <206725.patch.da56c131984f@nixpkgs.nixlore.dev>
+References: <206725@nixpkgs.nixlore.dev> <206725.patch.da56c131984f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206688#issuecomment-1358817502
-X-GitHub-Login: aaqaishtyaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206725#discussion_r1052894845
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @AndersonTorres, `passthru.tests` for `aarch64-darwin` is stuck in the queue. 
+> diff --git a/pkgs/development/misc/resholve/default.nix b/pkgs/development/misc/resholve/default.nix
+> @@ -16,13 +16,11 @@ let
+>      self = python27';
+>      pkgsBuildHost = pkgsBuildHost // { python27 = python27'; };
+>      # strip down that python version as much as possible
+> -    openssl = null;
 
-I have excluded the `aarch64-darwin` from my program. Should it affect the `passthru` tests?
+I added this back since I thought "why would this be required?", and was able to build resholve + a script that uses it just fine.
 
-Can you help, please?
+Should I PR, or is there something I'm missing? (I suspect you removed it to test, but never tested with just libffi removed.)
