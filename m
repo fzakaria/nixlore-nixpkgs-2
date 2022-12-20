@@ -1,65 +1,39 @@
-From: "Elinvention" <Elinvention@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Minetest with PostgreSQL backend
-Date: Tue, 20 Dec 2022 11:55:11 +0000
-Message-ID: <206996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sequoia-chameleon-gnupg: init at 0.1.1
+Date: Tue, 20 Dec 2022 12:01:56 +0000
+Message-ID: <206997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206996
-X-GitHub-Login: Elinvention
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206997
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-If I try to run a Minetest server with PostgreSQL back-end, I get an error: `ERROR[Main]: /build/source/src/main.cpp:105: int main(int, char**): A fatal error occurred: Database backend postgresql not supported.`.
+###### Description of changes
 
-In https://github.com/NixOS/nixpkgs/blob/cf4a841d71e2c711e1e71af4884412250b9cd27e/pkgs/games/minetest/default.nix#L103 postgresql is correctly specified as a buildInput, but it is not used because of a missing cmake flag: `-DENABLE_POSTGRESQL=ON`.
+###### Things done
 
-I wrote this overlay to get through this issue:
-```nix
-(self: super:
-{
-  minetestserver = super.minetestserver.overrideAttrs (old: {
-    cmakeFlags = old.cmakeFlags ++ [
-      "-DENABLE_POSTGRESQL=ON"
-    ];
-  });
-})
-```
-I also had to change the script in the module https://github.com/NixOS/nixpkgs/blob/8d0ca353f834f21dd4886ad31985b9bcdcc74e93/nixos/modules/services/games/minetest-server.nix#L100-L104 because it uses the minetest package, instead of the minetestserver package.
-```nix
-systemd.services.minetest-server.script = lib.mkForce ''
-  cd /var/lib/minetest
-  exec ${pkgs.minetestserver}/bin/minetestserver ${lib.concatStrings flags}
-'';
-```
-This also probably affects other optional back-ends like leveldb but I didn't check. See https://wiki.minetest.net/Database_backends
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. create a Minetest world
-2. edit world.mt and set the database back-end to postgres
-3. start Minetest
-
-### Expected behavior
-Minetest server should also run with PostgreSQL back-end.
-
-### Notify maintainers
-
-@PyroLagus @fpletz @fgaz
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
-- host os: `Linux 5.15.83-hardened1, NixOS, 22.11 (Raccoon), 22.11.1008.0938d73bb14`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.11.0`
-- channels(root): `"nixos-22.11, nixos-unstable"`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/206996
+GitHub: https://github.com/NixOS/nixpkgs/pull/206997
+base-commit: 9269a0e15385ce1a1b007b3c901499eb499549cc
