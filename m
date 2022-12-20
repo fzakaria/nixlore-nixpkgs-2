@@ -1,27 +1,19 @@
-From: "aaqaishtyaq" <aaqaishtyaq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iay: init at 0.4.0
-Date: Tue, 20 Dec 2022 13:35:16 +0000
-Message-ID: <206688.rc1053323407@nixpkgs.nixlore.dev>
-In-Reply-To: <206688.rc1053266638@nixpkgs.nixlore.dev>
-References: <206688@nixpkgs.nixlore.dev> <206688.rc1053266638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terrascan: 1.17.0 -> 1.17.1
+Date: Tue, 20 Dec 2022 13:38:54 +0000
+Message-ID: <207002.c1359366813@nixpkgs.nixlore.dev>
+In-Reply-To: <207002@nixpkgs.nixlore.dev>
+References: <207002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206688#discussion_r1053323407
-X-GitHub-Login: aaqaishtyaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207002#issuecomment-1359366813
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/iay/default.nix b/pkgs/tools/misc/iay/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  NIX_LDFLAGS = lib.optionals stdenv.isDarwin [ "-framework" "AppKit" ];
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "Minimalistic, blazing-fast, and extendable prompt for bash and zsh";
-> +    homepage = "https://github.com/aaqaishtyaq/iay";
-> +    license = licenses.mit;
-> +    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
+Result of `nixpkgs-review pr 207002` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I have removed `platforms`. Please re-review.
+  1 package built:
+
+- terrascan
