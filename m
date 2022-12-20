@@ -1,38 +1,29 @@
-From: "Konstantin Astafurov" <konstantin.astafurov@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] chickenPackages_5: Remove ocaml dependency, switch to TOML
-Date: Tue, 20 Dec 2022 00:35:38 +0000
-Message-ID: <206949.patch.ca0335c064e5@nixpkgs.nixlore.dev>
-In-Reply-To: <206949@nixpkgs.nixlore.dev>
-References: <206949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gruvbox-gtk-theme: init at unstable-2022-12-09
+Date: Tue, 20 Dec 2022 00:36:40 +0000
+Message-ID: <206936.rc1052755650@nixpkgs.nixlore.dev>
+In-Reply-To: <206936.patch.19ae60662f76@nixpkgs.nixlore.dev>
+References: <206936@nixpkgs.nixlore.dev> <206936.patch.19ae60662f76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206949/commits/ca0335c064e5cc5fd643be34e427c297da91f75a
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206936#discussion_r1052755650
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .gitattributes                                |    1 +
- .../compilers/chicken/5/chicken.nix           |    2 +-
- .../compilers/chicken/5/default.nix           |   19 +-
- .../development/compilers/chicken/5/deps.json | 5543 -----------------
- .../development/compilers/chicken/5/deps.toml | 3879 ++++++++++++
- .../compilers/chicken/5/read-egg.scm          |   40 +
- .../development/compilers/chicken/5/update.sh |   24 +-
- 7 files changed, 3940 insertions(+), 5568 deletions(-)
- delete mode 100644 pkgs/development/compilers/chicken/5/deps.json
- create mode 100644 pkgs/development/compilers/chicken/5/deps.toml
- create mode 100755 pkgs/development/compilers/chicken/5/read-egg.scm
+> diff --git a/pkgs/data/themes/gruvbox-gtk-theme/default.nix b/pkgs/data/themes/gruvbox-gtk-theme/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +}:
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "gruvbox-gtk-theme";
+> +  version = "unstable-2022-12-09";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Fausto-Korpsvart";
+> +    repo = " Gruvbox-GTK-Theme";
 
-[nixlore: this patch is 276202 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/.gitattributes b/.gitattributes
-diff --git a/pkgs/development/compilers/chicken/5/chicken.nix b/pkgs/development/compilers/chicken/5/chicken.nix
-diff --git a/pkgs/development/compilers/chicken/5/default.nix b/pkgs/development/compilers/chicken/5/default.nix
-diff --git a/pkgs/development/compilers/chicken/5/deps.json b/pkgs/development/compilers/chicken/5/deps.json
-diff --git a/pkgs/development/compilers/chicken/5/deps.toml b/pkgs/development/compilers/chicken/5/deps.toml
-diff --git a/pkgs/development/compilers/chicken/5/read-egg.scm b/pkgs/development/compilers/chicken/5/read-egg.scm
-diff --git a/pkgs/development/compilers/chicken/5/update.sh b/pkgs/development/compilers/chicken/5/update.sh
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ca0335c064e5cc5fd643be34e427c297da91f75a.patch
+```suggestion
+    repo = "Gruvbox-GTK-Theme";
+```
