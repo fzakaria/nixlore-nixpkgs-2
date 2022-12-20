@@ -1,28 +1,28 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] hipsolver: init at 5.4.1
-Date: Tue, 20 Dec 2022 11:41:50 +0000
-Message-ID: <206995.patch.af0f9dc06648@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] hipblas: init at 5.4.1
+Date: Tue, 20 Dec 2022 11:41:51 +0000
+Message-ID: <206995.patch.ea30b3f7c852@nixpkgs.nixlore.dev>
 In-Reply-To: <206995@nixpkgs.nixlore.dev>
 References: <206995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/af0f9dc06648aeaf2fe1fa6c8c13bd40c04a3478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/ea30b3f7c8529aca7cd2384e8e15d49979c8e757
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/hipsolver/default.nix           | 99 +++++++++++++++++++
+ .../development/libraries/hipblas/default.nix | 99 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  4 +
  2 files changed, 103 insertions(+)
- create mode 100644 pkgs/development/libraries/hipsolver/default.nix
+ create mode 100644 pkgs/development/libraries/hipblas/default.nix
 
-diff --git a/pkgs/development/libraries/hipsolver/default.nix b/pkgs/development/libraries/hipsolver/default.nix
+diff --git a/pkgs/development/libraries/hipblas/default.nix b/pkgs/development/libraries/hipblas/default.nix
 new file mode 100644
-index 000000000000..bcf07f9a3fdd
+index 000000000000..4cf42f3bc2d2
 --- /dev/null
-+++ b/pkgs/development/libraries/hipsolver/default.nix
++++ b/pkgs/development/libraries/hipblas/default.nix
 @@ -0,0 +1,99 @@
 +{ lib
 +, stdenv
@@ -41,9 +41,9 @@ index 000000000000..bcf07f9a3fdd
 +, buildSamples ? false
 +}:
 +
-+# Can also use cuSOLVER
++# Can also use cuBLAS
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "hipsolver";
++  pname = "hipblas";
 +  version = "5.4.1";
 +
 +  outputs = [
@@ -58,9 +58,9 @@ index 000000000000..bcf07f9a3fdd
 +
 +  src = fetchFromGitHub {
 +    owner = "ROCmSoftwarePlatform";
-+    repo = "hipSOLVER";
++    repo = "hipBLAS";
 +    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-p9hgKqRALLItv/HTpVlTsu+m9wlwCBYPYnJcm8StIao=";
++    hash = "sha256-mSZCq8UaiffMzWVflW1nAX6CQZ1DqwWJaSIzKslZSEk=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -97,15 +97,14 @@ index 000000000000..bcf07f9a3fdd
 +
 +  postInstall = lib.optionalString buildTests ''
 +    mkdir -p $test/bin
-+    mv $out/bin/hipsolver-test $test/bin
++    mv $out/bin/hipblas-test $test/bin
 +  '' + lib.optionalString buildBenchmarks ''
 +    mkdir -p $benchmark/bin
-+    mv $out/bin/hipsolver-bench $benchmark/bin
++    mv $out/bin/hipblas-bench $benchmark/bin
 +  '' + lib.optionalString buildSamples ''
 +    mkdir -p $sample/bin
-+    mv clients/staging/example-* $sample/bin
-+    patchelf $sample/bin/example-* --shrink-rpath --allowed-rpath-prefixes /nix/store
-+  '' + lib.optionalString (buildTests || buildBenchmarks) ''
++    mv $out/bin/example-* $sample/bin
++  '' + lib.optionalString (buildTests || buildBenchmarks || buildSamples) ''
 +    rmdir $out/bin
 +  '';
 +
@@ -116,22 +115,23 @@ index 000000000000..bcf07f9a3fdd
 +  };
 +
 +  meta = with lib; {
-+    description = "ROCm SOLVER marshalling library";
-+    homepage = "https://github.com/ROCmSoftwarePlatform/hipSOLVER";
++    description = "ROCm BLAS marshalling library";
++    homepage = "https://github.com/ROCmSoftwarePlatform/hipBLAS";
 +    license = with licenses; [ mit ];
 +    maintainers = teams.rocm.members;
-+    broken = finalAttrs.version != hip.version;
++    # Fixed in develop branch by using C++17 and related refactor
++    broken = finalAttrs.version != hip.version || buildTests || buildBenchmarks || buildSamples;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eacf1ce9c519..b05e28b6bce8 100644
+index b05e28b6bce8..42721d9defc0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15332,6 +15332,10 @@ with pkgs;
+@@ -15336,6 +15336,10 @@ with pkgs;
      stdenv = rocmClangStdenv;
    };
  
-+  hipsolver = callPackage ../development/libraries/hipsolver {
++  hipblas = callPackage ../development/libraries/hipblas {
 +    stdenv = rocmClangStdenv;
 +  };
 +
