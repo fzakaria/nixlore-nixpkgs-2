@@ -1,33 +1,43 @@
-From: "placek" <placek@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rtw89-firmware-unstable 2022-12-18 fail to build
-Date: Tue, 20 Dec 2022 10:36:59 +0000
-Message-ID: <206988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mimir: 2.4.0 -> 2.5.0
+Date: Tue, 20 Dec 2022 10:44:16 +0000
+Message-ID: <206989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206988
-X-GitHub-Login: placek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206989
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Build log
-```
-error: builder for '/nix/store/mg1xjg8v5lnm076c5nr1yy2wglmq32ri-rtw89-firmware-unstable-2022-12-18.drv' failed with exit code 1;
-       last 9 log lines:
-       > unpacking sources
-       > unpacking source archive /nix/store/0wkx1wcb3nmg20fkbd8kdsy1kqr6cw49-source
-       > source root is source
-       > patching sources
-       > configuring
-       > no configure script, doing nothing
-       > installing
-       > cp: missing destination file operand after '/nix/store/24g6mmjnlgw2yvg9fvsvfgahxnyg9nl5-rtw89-firmware-unstable-2022-12-18/lib/firmware/rtw89'
-       > Try 'cp --help' for more information.
-       For full logs, run 'nix log /nix/store/mg1xjg8v5lnm076c5nr1yy2wglmq32ri-rtw89-firmware-unstable-2022-12-18.drv'.
-error: 1 dependencies of derivation '/nix/store/kyvjzkq3dw82h8bbf3vqkf45z2hikh86-rtw89-firmware-unstable-2022-12-18-xz.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/qx45vny3mkjrkp9k8k34a7x63vmggb11-firmware.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1pdnri7qgcghaynd1wx8hx1qvsy1v4a2-nixos-system-omega-23.05.20221220.762426b.drv' failed to build
-```
+###### Description of changes
+
+Diff: https://github.com/grafana/mimir/compare/mimir-2.4.0...mimir-2.5.0
+
+Updated using `nix-update --commit --build --version-regex 'mimir-([0-9.]+)' mimir`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/206988
+GitHub: https://github.com/NixOS/nixpkgs/pull/206989
+base-commit: 762426b0dcf065a8badbc0f7b4b868980ff8ace0
