@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-54 -> 7.1.0-55
-Date: Tue, 20 Dec 2022 03:04:45 +0000
-Message-ID: <206888.merged.1671505485@nixpkgs.nixlore.dev>
-In-Reply-To: <206888@nixpkgs.nixlore.dev>
-References: <206888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: merge concatMapAttrs recursively
+Date: Tue, 20 Dec 2022 03:05:10 +0000
+Message-ID: <206965.c1358776947@nixpkgs.nixlore.dev>
+In-Reply-To: <206965@nixpkgs.nixlore.dev>
+References: <206965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206888
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206965#issuecomment-1358776947
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6d4fad0a8f27ecfc7dbca768b1d9313a0361b0f.
+Also skip ahead to the `concatMapAttrsRecursiveUntil` variant, because recursive merging/updating without knowing the meaning of the attrsets is bad.
+For example, you might accidentally merge packages, where an attribute that's unique to the lower package ends up in the end result that's mostly the upper package. Good luck figuring out that bug.
