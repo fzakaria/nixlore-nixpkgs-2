@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.pep8-naming: 0.13.1 -> 0.13.3, prospector: 1.7.7 -> 1.8.3
-Date: Tue, 20 Dec 2022 16:41:47 +0000
-Message-ID: <207020.c1359699957@nixpkgs.nixlore.dev>
-In-Reply-To: <207020@nixpkgs.nixlore.dev>
-References: <207020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srsran: 22.04.1 -> 2.10
+Date: Tue, 20 Dec 2022 16:51:47 +0000
+Message-ID: <206736.merged.1671555107@nixpkgs.nixlore.dev>
+In-Reply-To: <206736@nixpkgs.nixlore.dev>
+References: <206736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207020#issuecomment-1359699957
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206736
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build prospector
+Merged into master as 336e2e71453ee557f624993039532564b7fad2bc.
