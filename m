@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PrimaMateria" <PrimaMateria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.httpie: disable failing tests
-Date: Tue, 20 Dec 2022 20:39:13 +0000
-Message-ID: <207035.c1360165824@nixpkgs.nixlore.dev>
-In-Reply-To: <207035@nixpkgs.nixlore.dev>
-References: <207035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: add ChatGPT.nvim
+Date: Tue, 20 Dec 2022 20:42:43 +0000
+Message-ID: <206938.c1360174130@nixpkgs.nixlore.dev>
+In-Reply-To: <206938@nixpkgs.nixlore.dev>
+References: <206938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207035#issuecomment-1360165824
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206938#issuecomment-1360174130
+X-GitHub-Login: PrimaMateria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 207035` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- http-prompt
-- httpie (python310Packages.httpie)
-- python310Packages.httpie-ntlm
-- python39Packages.httpie
-- python39Packages.httpie-ntlm
+I have added the dependencies to the `overrides.nix`. But this will only install them to the store, and it will not automatically include them to the list of plugins used in neovim. So, the user will still need to explicitly list them in their configuration. At least, it didn't work with my flake I have used for testing.
