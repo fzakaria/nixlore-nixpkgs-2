@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jboyens" <jboyens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.w3lib: 2.0.1 -> 2.1.1
-Date: Tue, 20 Dec 2022 07:04:07 +0000
-Message-ID: <206871.merged.1671519847@nixpkgs.nixlore.dev>
-In-Reply-To: <206871@nixpkgs.nixlore.dev>
-References: <206871@nixpkgs.nixlore.dev>
+Subject: Re: clisp fails to build
+Date: Tue, 20 Dec 2022 07:06:32 +0000
+Message-ID: <206958.c1358922915@nixpkgs.nixlore.dev>
+In-Reply-To: <206958@nixpkgs.nixlore.dev>
+References: <206958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206871
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206958#issuecomment-1358922915
+X-GitHub-Login: jboyens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4137f3e93caa09a330f86cd17696fd961e90583.
+Confirmed (on my systems at least) slamming the fix mentioned in https://github.com/NixOS/nixpkgs/pull/206745 into an overlay fixes my build.
