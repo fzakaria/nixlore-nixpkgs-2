@@ -1,25 +1,15 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabnzbd: 3.7.0 -> 3.7.1
-Date: Tue, 20 Dec 2022 09:27:39 +0000
-Message-ID: <206638.r1224159186@nixpkgs.nixlore.dev>
-In-Reply-To: <206638@nixpkgs.nixlore.dev>
-References: <206638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.tabula-py: 2.5.1 -> 2.6.0
+Date: Tue, 20 Dec 2022 09:30:15 +0000
+Message-ID: <206848.merged.1671528615@nixpkgs.nixlore.dev>
+In-Reply-To: <206848@nixpkgs.nixlore.dev>
+References: <206848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206638#pullrequestreview-1224159186
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206848
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Build and runs fine.
-
-Result of `nixpkgs-review pr 206638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- sabnzbd
-
-Reviewed-by: jojosch <jojosch@users.noreply.github.com>
+Merged into master as cf4a841d71e2c711e1e71af4884412250b9cd27e.
