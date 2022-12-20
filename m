@@ -1,28 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jakobkukla" <jakobkukla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing to start xdg-desktop-portal-gnome after logging on Gnome
-Date: Tue, 20 Dec 2022 03:28:27 +0000
-Message-ID: <206630.c1358790932@nixpkgs.nixlore.dev>
-In-Reply-To: <206630@nixpkgs.nixlore.dev>
-References: <206630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] androidenv: fix missing `inherit os` and default emulatorVersion
+Date: Tue, 20 Dec 2022 03:36:53 +0000
+Message-ID: <206968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206630#issuecomment-1358790932
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206968
+X-GitHub-Login: jakobkukla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like nextcloud-client is starting it:
+###### Description of changes
 
-```
-dez 19 23:17:02 watchmen nextcloud[2357]: qt.qpa.xcb: could not connect to display
-dez 19 23:17:02 watchmen nextcloud[2357]: qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
-dez 19 23:17:02 watchmen nextcloud[2357]: This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-dez 19 23:17:02 watchmen nextcloud[2357]: Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
-dez 19 23:17:02 watchmen dbus-daemon[2170]: [session uid=1000 pid=2170] Activating via systemd: service name='org.freedesktop.portal.Desktop' unit='xdg-desktop-portal.service' requested by ':1.14' (uid=1000 pid=2357 comm="/nix/store/5ld7kpm43hpyraaqlp95nz88bc7rm0fq-nextcl" label="kernel")
-dez 19 23:17:02 watchmen systemd[2161]: Starting Portal service...
-```
+Similar to #206483. An `inherit os` was missing and the default emulator version used in `compose-android-packages.nix` didn't exist in the repo file. Also fixed a small documentation issue.
 
-Perhaps this is too soon:
+###### Things done
 
-https://github.com/nix-community/home-manager/blob/e7eba9cc46547ae86642ad3c6a9a4fb22c07bc26/modules/services/nextcloud-client.nix#L39
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206968
+base-commit: 13e43fc0bc527373f50cbf9fb802c0da7d56ab81
