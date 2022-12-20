@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] imagemagick: 7.1.0-54 -> 7.1.0-55
-Date: Tue, 20 Dec 2022 15:09:31 +0000
-Message-ID: <206967.merged.1671548971@nixpkgs.nixlore.dev>
-In-Reply-To: <206967@nixpkgs.nixlore.dev>
-References: <206967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gobuster: 3.3.0 -> 3.4.0
+Date: Tue, 20 Dec 2022 15:09:36 +0000
+Message-ID: <206981.c1359537885@nixpkgs.nixlore.dev>
+In-Reply-To: <206981@nixpkgs.nixlore.dev>
+References: <206981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206967
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206981#issuecomment-1359537885
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 5d806470dff7f43c1cea567e2db66b1ba3a4ec9c.
+Result of `nixpkgs-review pr 206981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gobuster
