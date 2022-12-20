@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iay: init at 0.4.0
-Date: Tue, 20 Dec 2022 14:40:52 +0000
-Message-ID: <206688.c1359471738@nixpkgs.nixlore.dev>
-In-Reply-To: <206688@nixpkgs.nixlore.dev>
-References: <206688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mimir: 2.4.0 -> 2.5.0
+Date: Tue, 20 Dec 2022 14:43:55 +0000
+Message-ID: <206989.c1359479317@nixpkgs.nixlore.dev>
+In-Reply-To: <206989@nixpkgs.nixlore.dev>
+References: <206989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206688#issuecomment-1359471738
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206989#issuecomment-1359479317
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 206989` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1579
+  1 package built:
+
+- mimir
