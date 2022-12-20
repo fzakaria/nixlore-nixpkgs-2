@@ -1,36 +1,46 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_gnome.cheese:_43.alpha_=E2=86=92_43.0?=
-Date: Tue, 20 Dec 2022 10:02:35 +0000
-Message-ID: <206986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clutter-gst: Add patch from Arch Linux to fix corrupted display with Cheese
+Date: Tue, 20 Dec 2022 10:02:36 +0000
+Message-ID: <206986.patch.ecbfab132896@nixpkgs.nixlore.dev>
+In-Reply-To: <206986@nixpkgs.nixlore.dev>
+References: <206986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206986/commits/ecbfab132896c26a59b71d7fc78fdeaa5b9b3667
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-https://gitlab.gnome.org/GNOME/cheese/-/compare/43.alpha...43.0
-
-~~Change log is still TODO~~ The only non-translation change is "Remove glibc debug environment variables".
-
-Also patch clutter-gst with a mostly-patched-in-every-downstream [^1][^2][^3][^4] patch to resolve [an old cheese issue](https://gitlab.gnome.org/GNOME/cheese/-/issues/51).
-
-[^1]: https://build.opensuse.org/package/view_file/openSUSE:Factory/clutter-gst/0001-video-sink-Remove-RGBx-BGRx-support.patch
-[^2]: https://github.com/archlinux/svntogit-packages/blob/packages/clutter-gst/trunk/0001-video-sink-Remove-RGBx-BGRx-support.patch
-[^3]: https://salsa.debian.org/gnome-team/clutter-gst/-/blob/debian/master/debian/patches/video-sink-Remove-RGBx-BGRx-support.patch
-[^4]: https://src.fedoraproject.org/rpms/clutter-gst3/blob/rawhide/f/remove-rgbx-bgrx-support.patch
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The upstream project is archived.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206986
-base-commit: 6844c91781fdad8ad523b77ec9d1f35ff407a8e6
+ pkgs/development/libraries/clutter-gst/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/clutter-gst/default.nix b/pkgs/development/libraries/clutter-gst/default.nix
+index 71e32e074c8f..e00cda47da6d 100644
+--- a/pkgs/development/libraries/clutter-gst/default.nix
++++ b/pkgs/development/libraries/clutter-gst/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, lib, stdenv, pkg-config, clutter, gtk3, glib, cogl, gnome, gdk-pixbuf }:
++{ fetchurl, fetchpatch, lib, stdenv, pkg-config, clutter, gtk3, glib, cogl, gnome, gdk-pixbuf }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "clutter-gst";
+@@ -11,6 +11,16 @@ stdenv.mkDerivation rec {
+     sha256 = "17czmpl92dzi4h3rn5rishk015yi3jwiw29zv8qan94xcmnbssgy";
+   };
+ 
++  patches = [
++    # Add patch from Arch Linux to fix corrupted display with Cheese
++    # https://gitlab.gnome.org/GNOME/cheese/-/issues/51
++    # https://github.com/archlinux/svntogit-packages/tree/packages/clutter-gst/trunk
++    (fetchpatch {
++      url = "https://github.com/archlinux/svntogit-packages/raw/c4dd0bbda35aa603ee790676f6e15541f71b6d36/trunk/0001-video-sink-Remove-RGBx-BGRx-support.patch";
++      sha256 = "sha256-k1fCiM/u7q81UrDYgbqhN/C+q9DVQ+qOyq6vmA3hbSQ=";
++    })
++  ];
++
+   propagatedBuildInputs = [ clutter gtk3 glib cogl gdk-pixbuf ];
+   nativeBuildInputs = [ pkg-config ];
+ 
