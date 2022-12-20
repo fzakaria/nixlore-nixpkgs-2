@@ -1,43 +1,57 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xrootd: provide fuse support (xrootdfs) for Darwin and fix the tests
-Date: Tue, 20 Dec 2022 06:41:35 +0000
-Message-ID: <206969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xrootd: provide fuse support (xrootdfs) for Darwin
+Date: Tue, 20 Dec 2022 06:41:36 +0000
+Message-ID: <206969.patch.a5b4e5b9d64c@nixpkgs.nixlore.dev>
+In-Reply-To: <206969@nixpkgs.nixlore.dev>
+References: <206969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206969/commits/a5b4e5b9d64c577853487fa6dbf8f93c2a4cd0bf
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Pass `fuse` into `buildInputs` by defaults and use `fuse = osxfuse` on Darwin.
-
-This should bring no change to the Linux package. However, the Linux package also rebuilds due to the change of the `buildInputs` order.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206969
-base-commit: 762426b0dcf065a8badbc0f7b4b868980ff8ace0
+ pkgs/tools/networking/xrootd/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix          | 7 ++++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/xrootd/default.nix b/pkgs/tools/networking/xrootd/default.nix
+index 93683bc6f7fa..c6df60f2ee0f 100644
+--- a/pkgs/tools/networking/xrootd/default.nix
++++ b/pkgs/tools/networking/xrootd/default.nix
+@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     curl
++    fuse
+     libkrb5
+     libuuid
+     libxcrypt
+@@ -56,7 +57,6 @@ stdenv.mkDerivation rec {
+     zlib
+   ]
+   ++ lib.optionals stdenv.isLinux [
+-    fuse
+     systemd
+     voms
+   ]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 46face91cab1..70363e3afc8a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1514,7 +1514,12 @@ with pkgs;
+ 
+   xpaste = callPackage ../tools/text/xpaste { };
+ 
+-  xrootd = callPackage ../tools/networking/xrootd { };
++  xrootd = callPackage ../tools/networking/xrootd {
++    fuse =
++      if hostPlatform.isDarwin then osxfuse
++      else if hostPlatform.isLinux then fuse
++      else null;
++  };
+ 
+   xtrt = callPackage ../tools/archivers/xtrt { };
+ 
