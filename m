@@ -1,141 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.labelbox: 3.24.1 -> 3.33.1
-Date: Tue, 20 Dec 2022 08:58:56 +0000
-Message-ID: <206980.patch.ac66bd13ee74@nixpkgs.nixlore.dev>
-In-Reply-To: <206980@nixpkgs.nixlore.dev>
-References: <206980@nixpkgs.nixlore.dev>
+Subject: Re: kwin becomes unresponsive, upstream bug?
+Date: Tue, 20 Dec 2022 09:01:36 +0000
+Message-ID: <206868.c1359032474@nixpkgs.nixlore.dev>
+In-Reply-To: <206868@nixpkgs.nixlore.dev>
+References: <206868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206980/commits/ac66bd13ee742c39b0371dde8fb361f87ad020cf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206868#issuecomment-1359032474
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Labelbox/labelbox-python/blob/v.3.33.1/CHANGELOG.md
----
- .../python-modules/labelbox/default.nix       | 66 +++++++++++++++----
- 1 file changed, 52 insertions(+), 14 deletions(-)
+> With mesa-22.2.5 it's still broken?
 
-diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
-index 08a1fa5ca5ea..15c533c91fce 100644
---- a/pkgs/development/python-modules/labelbox/default.nix
-+++ b/pkgs/development/python-modules/labelbox/default.nix
-@@ -1,65 +1,103 @@
- { lib
- , backoff
--, backports-datetime-fromisoformat
- , buildPythonPackage
- , fetchFromGitHub
-+, geojson
- , google-api-core
--, jinja2
-+, imagesize
- , ndjson
-+, numpy
-+, opencv
-+  # , opencv-python
-+, packaging
- , pillow
- , pydantic
-+  # , pygeotile
-+, pyproj
- , pytest-cases
- , pytestCheckHook
- , pythonOlder
-+, pythonRelaxDepsHook
- , rasterio
- , requests
- , shapely
-+, tqdm
-+, typeguard
-+, typing-extensions
- }:
- 
- buildPythonPackage rec {
-   pname = "labelbox";
--  version = "3.24.1";
-+  version = "3.33.1";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "Labelbox";
-     repo = "labelbox-python";
-     rev = "refs/tags/v.${version}";
--    sha256 = "sha256-pcIbCtVOr6pwodgNv8aGZ+k2Z9cQPCQm1UBJWJAlj/o=";
-+    hash = "sha256-lYhgBELeVtNUp6ZvcSTIeKp2YkaGt6MH8BbzSERGHXw=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pytest.ini \
-+      --replace "-s -vv -x --reruns 5 --reruns-delay 10 --durations=20" "-s -vv -x --durations=20"
-+  '';
-+
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "backoff"
-+  ];
-+
-   propagatedBuildInputs = [
-     backoff
--    backports-datetime-fromisoformat
-     google-api-core
--    jinja2
-     ndjson
--    pillow
-     pydantic
--    rasterio
-     requests
--    shapely
-+    tqdm
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py --replace "pydantic==1.8" "pydantic>=1.8"
--  '';
-+  passthru.optional-dependencies = {
-+    data = [
-+      shapely
-+      geojson
-+      numpy
-+      pillow
-+      # opencv-python
-+      typeguard
-+      imagesize
-+      pyproj
-+      # pygeotile
-+      typing-extensions
-+      packaging
-+    ];
-+  };
- 
-   checkInputs = [
-     pytest-cases
-     pytestCheckHook
--  ];
-+  ] ++ passthru.optional-dependencies.data;
- 
-   disabledTestPaths = [
-     # Requires network access
-     "tests/integration"
-+    # Missing requirements
-+    "tests/data"
-   ];
- 
--  pythonImportsCheck = [ "labelbox" ];
-+  pythonImportsCheck = [
-+    "labelbox"
-+  ];
- 
-   meta = with lib; {
-     description = "Platform API for LabelBox";
-     homepage = "https://github.com/Labelbox/labelbox-python";
-+    changelog = "https://github.com/Labelbox/labelbox-python/blob/v.${version}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ rakesh4g ];
-   };
+As far as I understand yes. Further upstream, they assert that 22.3.0 will contain the fix: https://gitlab.freedesktop.org/mesa/mesa/-/issues/7674#note_1680853
+
+I have to add that I'm not completely convinced yet that this is the whole story of the bug, because I have two Lenovo ThinkPads with nearly identical config, and on one I experience the bug and on the other one, not. This may be because I'm using one of them more, though. Long story short, it would be good if other people on Nixos can confirm they experience this bug on up-to-date nixos-unstable or nixos-22.11 and KDE.
