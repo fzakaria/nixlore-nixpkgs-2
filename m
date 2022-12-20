@@ -1,22 +1,23 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] qemu-vm: remove bootDisk, refactor using make-disk-image with better EFI support
-Date: Tue, 20 Dec 2022 19:58:08 +0000
-Message-ID: <203641.rc1053696765@nixpkgs.nixlore.dev>
-In-Reply-To: <203641.rc1053055472@nixpkgs.nixlore.dev>
-References: <203641@nixpkgs.nixlore.dev> <203641.rc1053055472@nixpkgs.nixlore.dev>
+Date: Tue, 20 Dec 2022 19:59:08 +0000
+Message-ID: <203641.rc1053697520@nixpkgs.nixlore.dev>
+In-Reply-To: <203641.rc1053054077@nixpkgs.nixlore.dev>
+References: <203641@nixpkgs.nixlore.dev> <203641.rc1053054077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203641#discussion_r1053696765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203641#discussion_r1053697520
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images.xml b/doc/builders/images.xml
-> @@ -10,4 +10,5 @@
->   <xi:include href="images/ocitools.section.xml" />
->   <xi:include href="images/snaptools.section.xml" />
->   <xi:include href="images/portableservice.section.xml" />
-> + <xi:include href="images/makediskimage.section.xml" />
+> diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+> @@ -43,7 +43,7 @@ in {
+>  
+>      sizeMB = mkOption {
+>        type = with types; either (enum [ "auto" ]) int;
+> -      default = 2048;
+> +      default = 2252;
 
-Yes, I added parameters.
+Indeed, the Amazon test was broken due to not enough disk space, I don't know if it was induced by me or in-between latest release and master. Will double check.
