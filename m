@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-pdf-sign: init at 0.1.0
-Date: Tue, 20 Dec 2022 14:56:03 +0000
-Message-ID: <206921.merged.1671548163@nixpkgs.nixlore.dev>
-In-Reply-To: <206921@nixpkgs.nixlore.dev>
-References: <206921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "mimir: 2.4.0 -> 2.5.0"
+Date: Tue, 20 Dec 2022 14:57:43 +0000
+Message-ID: <206985.c1359516821@nixpkgs.nixlore.dev>
+In-Reply-To: <206985@nixpkgs.nixlore.dev>
+References: <206985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206921
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206985#issuecomment-1359516821
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8d177029a1a65f987d8010fe5a6f55e72d32264.
+The update was done automatically anymore by nixpkgs thats why i added the script. Personally as long as the update happens automatically im happy with it.
+Thanks for fixing this !
