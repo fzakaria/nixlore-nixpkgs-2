@@ -1,27 +1,36 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dcpj315w{lpr, -cupswrapper}: init at 1.1.3
-Date: Mon, 12 Dec 2022 07:05:07 +0000
-Message-ID: <162871.rc1045464940@nixpkgs.nixlore.dev>
-In-Reply-To: <162871.rc1038751771@nixpkgs.nixlore.dev>
-References: <162871@nixpkgs.nixlore.dev> <162871.rc1038751771@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: GameScope
+Date: Tue, 20 Dec 2022 14:14:16 +0000
+Message-ID: <162562.c1359427407@nixpkgs.nixlore.dev>
+In-Reply-To: <162562@nixpkgs.nixlore.dev>
+References: <162562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162871#discussion_r1045464940
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162562#issuecomment-1359427407
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/brother/dcpj315w/default.nix b/pkgs/misc/cups/drivers/brother/dcpj315w/default.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    unpackPhase = "dpkg-deb -x $src $out";
-> +
-> +    installPhase = ''
-> +      substituteInPlace $out/opt/brother/Printers/${model}/lpd/filter${model} \
-> +      --replace /opt "$out/opt"
-> +
-> +      substituteInPlace $out/opt/brother/Printers/${model}/inf/brdcpj315wrc \
-> +      --replace "Letter" "A4"
+Using xorg & SDDM, and I _do_ seem to have to `sudo chown shados /tmp/.X11-unix` for gamescope launched from within Steam to work. But, that directory *is* owned by root on my system, so why doesn't it work? Quick check of what things look like within steam's FHS env namespace reveals the issue:
+```
+shados@dreamlogic[~] λ ls -lah /tmp/.X11-unix
+total 42K
+drwxrwxrwt  2 root root  3 Dec 21 00:25 .
+drwxrwxrwt 18 root root 30 Dec 21 00:30 ..
+srwxrwxrwx  1 root root  0 Dec 20 22:45 X0
+shados@dreamlogic[~] λ steam-run ls -lah /tmp/.X11-unix
+total 42K
+drwxrwxrwt  2 nobody nogroup  3 Dec 21 00:25 .
+drwxrwxrwt 18 nobody nogroup 30 Dec 21 00:30 ..
+srwxrwxrwx  1 nobody nogroup  0 Dec 20 22:45 X0
+shados@dreamlogic[~] λ sudo chown shados /tmp/.X11-unix
+[sudo] password for shados:
+shados@dreamlogic[~] λ steam-run ls -lah /tmp/.X11-unix
+total 42K
+drwxrwxrwt  2 shados nogroup  3 Dec 21 00:25 .
+drwxrwxrwt 18 nobody nogroup 30 Dec 21 00:30 ..
+srwxrwxrwx  1 nobody nogroup  0 Dec 20 22:45 X0
+```
 
-yeah, we likely need more users with hardware to confirm anything for sure. I will defer to your judgement on what packages to expose, but I would be keen to keep a "default version" of this driver around, even if you are not using it. (feel free to fix things up and I will throw you a review.)
+It appears that Steam's namespace maps all instances of users *other* than the current one in to `nobody`, and this causes the issue. This is also why it works fine for me if I use it outside of Steam. This behaviour is coming from bubblewrap, which `buildFHSUserEnv` uses under the hood, but I'm not sure how to fix this. I believe Flatpak also uses bubblewrap for sandboxing, so if this is working with Flatpak Steam, it may be worth taking a look at what it's doing...
