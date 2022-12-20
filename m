@@ -1,27 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] make-disk-image: documentation, UEFI variables recording, improved determinism
-Date: Tue, 20 Dec 2022 23:06:23 +0000
-Message-ID: <207038.rc1053830945@nixpkgs.nixlore.dev>
-In-Reply-To: <207038.rc1053731336@nixpkgs.nixlore.dev>
-References: <207038@nixpkgs.nixlore.dev> <207038.rc1053731336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/git: add extraConfig option
+Date: Tue, 20 Dec 2022 23:10:37 +0000
+Message-ID: <207049.c1360435095@nixpkgs.nixlore.dev>
+In-Reply-To: <207049@nixpkgs.nixlore.dev>
+References: <207049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207038#discussion_r1053830945
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207049#issuecomment-1360435095
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-> @@ -70,6 +82,22 @@
-> [...]
-> +  #   - GPT Disk Unique Identifier (diskGUID)
-> +  #   - GPT Partition Unique Identifier: depends on the layout, root partition UUID can be controlled through `rootGPUID` option
-> +  #   - GPT Partition Type Identifier: fixed according to the layout, e.g. ESP partition, etc. through `parted` invocation.
-> +  #   - Filesystem Unique Identifier when fsType = ext4 for *root partition*.
-> +  # BIOS/MBR support is "best effort" at the moment.
-> +  # Boot partitions may not be deterministic.
-> +  # Also, to fix last time checked of the ext4 partition if fsType = ext4.
-> +, deterministic ? true
+As I understand it config that comes after the include statement is only considered if the include statement is true?
 
-Also, I assume deterministic mode could introduce unwanted side effects, turning it off would be an escape hatch for users, but I do not have any example on top of my mind.
+Then we would need to extend the module so one can make includes and have the config for the include appear after the include.
