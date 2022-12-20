@@ -1,52 +1,38 @@
-From: "jackwoodside" <jackwoodside@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: clisp fails to build
-Date: Tue, 20 Dec 2022 01:13:55 +0000
-Message-ID: <206958@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cachix: Make sure hercules-ci-agent builds
+Date: Tue, 20 Dec 2022 01:13:56 +0000
+Message-ID: <206957.patch.eb1fd75c3b7a@nixpkgs.nixlore.dev>
+In-Reply-To: <206957@nixpkgs.nixlore.dev>
+References: <206957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206958
-X-GitHub-Login: jackwoodside
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206957/commits/eb1fd75c3b7adc918918bc9e4dca4517b4f23816
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build *clisp*
-
-### Build log
-```
-base/lisp.run -B . -M base/lispinit.mem -norc -q -i i18n/i18n -i syscalls/posix -i regexp/regexp -i readline/readline -x (saveinitmem "base/lispinit.mem")
-;; Loading file /build/clisp-2.49/builddir/i18n/i18n.fas ...
-;; Loaded file /build/clisp-2.49/builddir/i18n/i18n.fas
-;; Loading file /build/clisp-2.49/builddir/syscalls/posix.fas ...
-;; Loaded file /build/clisp-2.49/builddir/syscalls/posix.fas
-;; Loading file /build/clisp-2.49/builddir/regexp/regexp.fas ...
-;; Loaded file /build/clisp-2.49/builddir/regexp/regexp.fas
-;; Loading file /build/clisp-2.49/builddir/readline/readline.fas ...
-*** - FFI::FIND-FOREIGN-VARIABLE: foreign variable
-      #<FOREIGN-VARIABLE "rl_readline_state" #x00007FFFF7FBC640> does not have
-      the required size or alignment
-
-./clisp-link: failed in /build/clisp-2.49/builddir
-make: *** [Makefile:2623: base] Error 1
-error: builder for '/nix/store/rbykd92038rp80a71diyxqmbiz4m8f60-clisp-2.49.drv' failed with exit code 2;
-```
-### Notify maintainers
-@7c6f434c
-
-### Metadata
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.82, NixOS, 23.05 (Stoat), 23.05pre435935.04f574a1c0f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(user): `"home-manager"`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
+(cherry picked from commit b81c610ae44efc47d935ae3d4dbc492edf6beeca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/206958
+ pkgs/top-level/all-packages.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f8fd1efc5f7..99e1104a2eda 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18363,7 +18363,13 @@ with pkgs;
+   c-blosc = callPackage ../development/libraries/c-blosc { };
+ 
+   # justStaticExecutables is needed due to https://github.com/NixOS/nix/issues/2990
+-  cachix = haskell.lib.compose.justStaticExecutables haskellPackages.cachix;
++  cachix = (haskell.lib.compose.justStaticExecutables haskellPackages.cachix).overrideAttrs(o: {
++    passthru = o.passthru or {} // {
++      tests = o.passthru.tests or {} // {
++        inherit hci;
++      };
++    };
++  });
+ 
+   cubeb = callPackage ../development/libraries/audio/cubeb { };
+ 
