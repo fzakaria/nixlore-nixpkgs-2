@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: 3.10.4.0 -> 3.10.5.0
-Date: Tue, 20 Dec 2022 17:24:07 +0000
-Message-ID: <206979.c1359852873@nixpkgs.nixlore.dev>
-In-Reply-To: <206979@nixpkgs.nixlore.dev>
-References: <206979@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_xorg.xorgserver:_1.20.14_=E2=86=92_21.1.7?=
+Date: Tue, 20 Dec 2022 17:32:26 +0000
+Message-ID: <206805.c1359878986@nixpkgs.nixlore.dev>
+In-Reply-To: <206805@nixpkgs.nixlore.dev>
+References: <206805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206979#issuecomment-1359852873
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206805#issuecomment-1359878986
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the tests!
+ > Though, what weirds me out is that I don't understand how the `Section "Files"` header and `EndSection` footer could be missing altogether even if `modules` or `fonts.fonts` are null or misconfigured.
+
+@jyooru how exactly did you obtain the `xserver.conf` files? Can you check the build log of your configuration (e.g. with `nix log`), if those lines are really not written?
