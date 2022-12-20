@@ -1,39 +1,52 @@
-From: "TyberiusPrime" <TyberiusPrime@users.noreply.github.com>
+From: "Florian Finkernagel" <finkernagel@imt.uni-marburg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kent: restore building version 404
-Date: Tue, 20 Dec 2022 10:48:54 +0000
-Message-ID: <206991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kent: restore building version 404
+Date: Tue, 20 Dec 2022 10:48:55 +0000
+Message-ID: <206991.patch.b3dd4ac8abd6@nixpkgs.nixlore.dev>
+In-Reply-To: <206991@nixpkgs.nixlore.dev>
+References: <206991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206991/commits/b3dd4ac8abd6563342c4dc52325c9bf71944cff5
 X-GitHub-Login: TyberiusPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This restores building kent version 404, and closes #195704.
-
-This is affecting unstable and 22.11.
+Changes in compiler ecosystem require a minor patch.
 
 See https://github.com/ucscGenomeBrowser/kent/pull/54
 
-###### Things done
-
-Patching 'jmp_buf htmlRecover' to 'extern jmp_buf htmlRecover'.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-
-- [ ] Tested, as applicable:
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-      (they do print their help)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes [195704].
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206991
-base-commit: b8588dbde31c79548693d39d9f827b924ceb615d
+ pkgs/applications/science/biology/kent/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/biology/kent/default.nix b/pkgs/applications/science/biology/kent/default.nix
+index 12bbfa09c251..1d36831f8069 100644
+--- a/pkgs/applications/science/biology/kent/default.nix
++++ b/pkgs/applications/science/biology/kent/default.nix
+@@ -10,6 +10,7 @@
+ , bash
+ , fetchFromGitHub
+ , which
++, fetchpatch
+ }:
+ stdenv.mkDerivation rec {
+   pname = "kent";
+@@ -24,13 +25,15 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ libpng libuuid zlib bzip2 xz openssl curl libmysqlclient ];
+ 
+-  patchPhase = ''
++  prePatch = ''
+     substituteInPlace ./src/checkUmask.sh \
+       --replace "/bin/bash" "${bash}/bin/bash"
+ 
+     substituteInPlace ./src/hg/sqlEnvTest.sh \
+       --replace "which mysql_config" "${which}/bin/which ${libmysqlclient}/bin/mysql_config"
++
+   '';
++  patches = [(fetchpatch { url = "https://github.com/ucscGenomeBrowser/kent/commit/316e4fd40f53c96850128fd65097a42623d1e736.patch"; sha256 = "sha256-wr3NP5qoSonKz1TLKtQyrTPErCOk2gC1RimcX0tE7cM="; })];
+ 
+   buildPhase = ''
+     export MACHTYPE=$(uname -m)
