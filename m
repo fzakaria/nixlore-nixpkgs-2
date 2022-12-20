@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.sensorpro-ble: 0.5.0 -> 0.5.1
-Date: Tue, 20 Dec 2022 19:20:56 +0000
-Message-ID: <207016.r1225016506@nixpkgs.nixlore.dev>
-In-Reply-To: <207016@nixpkgs.nixlore.dev>
-References: <207016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rmrl: switch to naturale0 fork
+Date: Tue, 20 Dec 2022 19:21:11 +0000
+Message-ID: <207011.c1360047856@nixpkgs.nixlore.dev>
+In-Reply-To: <207011@nixpkgs.nixlore.dev>
+References: <207011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207016#pullrequestreview-1225016506
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207011#issuecomment-1360047856
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 207016 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- home-assistant-component-tests.sensorpro
-- python310Packages.sensorpro-ble
-- python39Packages.sensorpro-ble
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@dotlambda done!
