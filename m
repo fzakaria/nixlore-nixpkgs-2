@@ -1,23 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsCross.musl64.go: fix build
-Date: Tue, 20 Dec 2022 12:12:21 +0000
-Message-ID: <202856.rc1053248691@nixpkgs.nixlore.dev>
-In-Reply-To: <202856.rc1052444823@nixpkgs.nixlore.dev>
-References: <202856@nixpkgs.nixlore.dev> <202856.rc1052444823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-cts: init at 1.3.4.1
+Date: Tue, 20 Dec 2022 13:01:27 +0000
+Message-ID: <202854.rc1053290606@nixpkgs.nixlore.dev>
+In-Reply-To: <202854.rc1051610366@nixpkgs.nixlore.dev>
+References: <202854@nixpkgs.nixlore.dev> <202854.rc1051610366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202856#discussion_r1053248691
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202854#discussion_r1053290606
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
-> @@ -141,13 +141,13 @@ stdenv.mkDerivation rec {
->      # Contains the wrong perl shebang when cross compiling,
->      # since it is not used for anything we can deleted as well.
->      rm src/regexp/syntax/make_perl_groups.pl
-> -  '' + (if (stdenv.buildPlatform != stdenv.hostPlatform) then ''
-> +  '' + (if (stdenv.buildPlatform.system != stdenv.hostPlatform.system) then ''
+> diff --git a/pkgs/tools/graphics/vulkan-cts/default.nix b/pkgs/tools/graphics/vulkan-cts/default.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +    hash = "sha256-t1UMJnYONWOtOxc9zUgxr901QFNvqkgurjpFA8UzhYc=";
+> +  };
+> +  vulkan-docs = fetchFromGitHub {
+> +    owner = "KhronosGroup";
+> +    repo = "Vulkan-Docs";
+> +    rev = "135da3a538263ef0d194cab25e2bb091119bdc42";
+> +    hash = "sha256-VZ8JxIuOEG7IjsVcsJOcC+EQeZbd16/+czLcO9t7dY4=";
+> +  };
 
-Okay, that is not obvious. Maybe this should be floated out in a `goThinksWeAreCrossCompiling` binding or similar.
+Please add this information as comment.
