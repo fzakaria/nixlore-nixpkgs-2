@@ -1,17 +1,17 @@
-From: "Lysanleo" <Lysanleo@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jetbrains IDEA crash on start
-Date: Tue, 20 Dec 2022 08:40:10 +0000
-Message-ID: <206110.c1359010467@nixpkgs.nixlore.dev>
-In-Reply-To: <206110@nixpkgs.nixlore.dev>
-References: <206110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-doctor: 1.4.7 -> 1.4.8
+Date: Tue, 20 Dec 2022 08:50:51 +0000
+Message-ID: <206224.r1224098678@nixpkgs.nixlore.dev>
+In-Reply-To: <206224@nixpkgs.nixlore.dev>
+References: <206224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206110#issuecomment-1359010467
-X-GitHub-Login: Lysanleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206224#pullrequestreview-1224098678
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tested on unstable with sway (Wayland) and it works fine. Keep in mind if you guys use Wayland then the `_JAVA_AWT_WM_NONREPARENTING=1;` env variable must be set
+Approved.
 
-thx, I did use gnome with Wayland and I've tried set this env variable with `environment.variable`, but the idea still didn't shown up.
+Reviewed-by: tboerger <tboerger@users.noreply.github.com>
