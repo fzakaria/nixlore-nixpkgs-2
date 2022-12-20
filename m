@@ -1,45 +1,42 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mimir: add update script
-Date: Tue, 20 Dec 2022 10:44:19 +0000
-Message-ID: <206989.patch.d278d4ae022c@nixpkgs.nixlore.dev>
-In-Reply-To: <206989@nixpkgs.nixlore.dev>
-References: <206989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: 2022.12.1 -> 2022.12.3
+Date: Tue, 20 Dec 2022 10:44:23 +0000
+Message-ID: <206990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206989/commits/d278d4ae022c349299d69aed16dfd177da1da672
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206990
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/mimir/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+https://github.com/esphome/esphome/releases/tag/2022.12.2
+https://github.com/esphome/esphome/releases/tag/2022.12.3
 
-diff --git a/pkgs/servers/monitoring/mimir/default.nix b/pkgs/servers/monitoring/mimir/default.nix
-index 267f3447285a..d456fc3a543f 100644
---- a/pkgs/servers/monitoring/mimir/default.nix
-+++ b/pkgs/servers/monitoring/mimir/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
-+{ lib, buildGoModule, fetchFromGitHub, nixosTests, nix-update-script }:
- buildGoModule rec {
-   pname = "mimir";
-   version = "2.5.0";
-@@ -17,8 +17,14 @@ buildGoModule rec {
-     "cmd/mimirtool"
-   ];
- 
--  passthru.tests = {
--    inherit (nixosTests) mimir;
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = pname;
-+      extraArgs = [ "--version-regex" "mimir-([0-9.]+)" ];
-+    };
-+    tests = {
-+      inherit (nixosTests) mimir;
-+    };
-   };
- 
-   ldflags = let t = "github.com/grafana/mimir/pkg/util/version";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206990
+base-commit: 762426b0dcf065a8badbc0f7b4b868980ff8ace0
