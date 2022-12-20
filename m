@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "sephalon" <sephalon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firewalld
-Date: Mon, 28 Nov 2022 03:31:17 +0000
-Message-ID: <165882.c1328489456@nixpkgs.nixlore.dev>
-In-Reply-To: <165882@nixpkgs.nixlore.dev>
-References: <165882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicost: init at 1.1.15
+Date: Tue, 20 Dec 2022 18:51:03 +0000
+Message-ID: <165666.rc1053644776@nixpkgs.nixlore.dev>
+In-Reply-To: <165666.rc846830083@nixpkgs.nixlore.dev>
+References: <165666@nixpkgs.nixlore.dev> <165666.rc846830083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165882#issuecomment-1328489456
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165666#discussion_r1053644776
+X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just having it packaged isn't enough. We need it integrated into the NixOS module system. I haven't had a strong motivation to actually work on that since nftables works well enough for my use cases. But yes, we absolutely should have proper support for firewalld.
+> diff --git a/pkgs/applications/science/electronics/kicost/default.nix b/pkgs/applications/science/electronics/kicost/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    XlsxWriter
+> +    tqdm
+> +    requests
+> +    validators
+> +    wxPython_4_1
+> +    colorama
+> +  ];
+> +
+
+@SuperSandro2000 Sorry, got distracted with other projects… I have updated to the latest release 1.1.15. Tests cannot be run though because test (artifacts) are missing in the Python source distribution (both with KiCost and the new dependency kicost-digikey-api-v3). I will get in touch with the maintainers to get this fixed in future releases.
