@@ -1,36 +1,22 @@
 From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Packaging Request: GameScope
-Date: Tue, 20 Dec 2022 14:14:16 +0000
-Message-ID: <162562.c1359427407@nixpkgs.nixlore.dev>
+Date: Tue, 20 Dec 2022 14:39:18 +0000
+Message-ID: <162562.c1359467957@nixpkgs.nixlore.dev>
 In-Reply-To: <162562@nixpkgs.nixlore.dev>
 References: <162562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162562#issuecomment-1359427407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162562#issuecomment-1359467957
 X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using xorg & SDDM, and I _do_ seem to have to `sudo chown shados /tmp/.X11-unix` for gamescope launched from within Steam to work. But, that directory *is* owned by root on my system, so why doesn't it work? Quick check of what things look like within steam's FHS env namespace reveals the issue:
+gamescope does work in Flatpak Steam, I did some digging and [what Flatpak is doing](https://github.com/flatpak/flatpak/blob/60e2cceb8cc12d84bfd0b98e83bc22a4507a4089/common/flatpak-run.c#L337-L345) is _mostly_ equivalent to passing
 ```
-shados@dreamlogic[~] λ ls -lah /tmp/.X11-unix
-total 42K
-drwxrwxrwt  2 root root  3 Dec 21 00:25 .
-drwxrwxrwt 18 root root 30 Dec 21 00:30 ..
-srwxrwxrwx  1 root root  0 Dec 20 22:45 X0
-shados@dreamlogic[~] λ steam-run ls -lah /tmp/.X11-unix
-total 42K
-drwxrwxrwt  2 nobody nogroup  3 Dec 21 00:25 .
-drwxrwxrwt 18 nobody nogroup 30 Dec 21 00:30 ..
-srwxrwxrwx  1 nobody nogroup  0 Dec 20 22:45 X0
-shados@dreamlogic[~] λ sudo chown shados /tmp/.X11-unix
-[sudo] password for shados:
-shados@dreamlogic[~] λ steam-run ls -lah /tmp/.X11-unix
-total 42K
-drwxrwxrwt  2 shados nogroup  3 Dec 21 00:25 .
-drwxrwxrwt 18 nobody nogroup 30 Dec 21 00:30 ..
-srwxrwxrwx  1 nobody nogroup  0 Dec 20 22:45 X0
+  extraBwrapArgs = [
+    "--tmpfs /tmp/.X11-unix"
+    "--ro-bind /tmp/.X11-unix/X0 /tmp/.X11-unix/X0"
+  ];
 ```
-
-It appears that Steam's namespace maps all instances of users *other* than the current one in to `nobody`, and this causes the issue. This is also why it works fine for me if I use it outside of Steam. This behaviour is coming from bubblewrap, which `buildFHSUserEnv` uses under the hood, but I'm not sure how to fix this. I believe Flatpak also uses bubblewrap for sandboxing, so if this is working with Flatpak Steam, it may be worth taking a look at what it's doing...
+in `steam-fhsenv`'s call to `buildFHSUserEnv`, [but with some code to parse `$DISPLAY`](https://github.com/flatpak/flatpak/blob/60e2cceb8cc12d84bfd0b98e83bc22a4507a4089/common/flatpak-run.c#L229-L274) for the appropriate socket name instead of just assuming `X0`, and some sanity checks on ensuring it actually exists to begin with. I don't think it's currently possible to replicate that code in nixpkgs; I *think* we'd need the ability to prepend some additional bash to `buildFHSUserEnv`'s `bwrapCmd`.
