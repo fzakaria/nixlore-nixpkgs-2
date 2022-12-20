@@ -1,44 +1,39 @@
 From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] biliass: 1.3.5 -> 1.3.7
-Date: Tue, 20 Dec 2022 10:35:44 +0000
-Message-ID: <206987.patch.22c3f220abbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] yutto: 2.0.0b16 -> 2.0.0b17
+Date: Tue, 20 Dec 2022 10:35:45 +0000
+Message-ID: <206987.patch.bba2e330b01c@nixpkgs.nixlore.dev>
 In-Reply-To: <206987@nixpkgs.nixlore.dev>
 References: <206987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206987/commits/22c3f220abbe9ebd6798f010436accd11e71bb90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206987/commits/bba2e330b01c44fde4fe2f0e0b4ba9e174cba59c
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/biliass/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/yutto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/biliass/default.nix b/pkgs/development/python-modules/biliass/default.nix
-index 617b87bc12f1..bd7d1ccf425d 100644
---- a/pkgs/development/python-modules/biliass/default.nix
-+++ b/pkgs/development/python-modules/biliass/default.nix
-@@ -7,14 +7,18 @@
+diff --git a/pkgs/tools/misc/yutto/default.nix b/pkgs/tools/misc/yutto/default.nix
+index 3452277c1fe5..11db07c34635 100644
+--- a/pkgs/tools/misc/yutto/default.nix
++++ b/pkgs/tools/misc/yutto/default.nix
+@@ -9,14 +9,14 @@ with python3.pkgs;
  
- buildPythonPackage rec {
-   pname = "biliass";
--  version = "1.3.5";
--  disabled = pythonOlder "3.6";
-+  version = "1.3.7";
-+  disabled = pythonOlder "3.7";
+ buildPythonApplication rec {
+   pname = "yutto";
+-  version = "2.0.0b16";
++  version = "2.0.0b17";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-kgoQUX2l5YENEozcnfluwvcAO1ZSxlfHPVIa9ABW6IU=";
-+    sha256 = "sha256-P7K3bt8MXD6HoJ7duQ9lG99yj0lVwn9SqEEC/TUudK4=";
+-    hash = "sha256-aGmayZGXmEyVuUKDKrgcYuPKsib/c5ou5CZ+Sag6Evk=";
++    hash = "sha256-gtpB/VWBTfC1WsoK+Gdojt6LAn3hO7dd5uF6PdKgyK0=";
    };
  
-+  postPatch = ''
-+    sed -i -e 's/4.21.9/4.21.8/' setup.py
-+  '';
-+
-   propagatedBuildInputs = [ protobuf ];
- 
-   pythonImportsCheck = [ "biliass" ];
+   nativeBuildInputs = [
