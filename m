@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabnzbd: 3.7.0 -> 3.7.1
-Date: Tue, 20 Dec 2022 14:05:21 +0000
-Message-ID: <206638.c1359415977@nixpkgs.nixlore.dev>
-In-Reply-To: <206638@nixpkgs.nixlore.dev>
-References: <206638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 6.0.9 -> 6.0.10
+Date: Tue, 20 Dec 2022 14:11:12 +0000
+Message-ID: <206861.r1224558646@nixpkgs.nixlore.dev>
+In-Reply-To: <206861@nixpkgs.nixlore.dev>
+References: <206861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206638#issuecomment-1359415977
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206861#pullrequestreview-1224558646
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
