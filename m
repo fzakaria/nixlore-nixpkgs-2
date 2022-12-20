@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dmarc-metrics-exporter: 0.6.1 -> 0.8.0
-Date: Tue, 20 Dec 2022 18:10:24 +0000
-Message-ID: <206523.c1359938260@nixpkgs.nixlore.dev>
-In-Reply-To: <206523@nixpkgs.nixlore.dev>
-References: <206523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: build ldb/sst_dump tools
+Date: Tue, 20 Dec 2022 19:47:20 +0000
+Message-ID: <206354.r1225045418@nixpkgs.nixlore.dev>
+In-Reply-To: <206354@nixpkgs.nixlore.dev>
+References: <206354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206523#issuecomment-1359938260
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206354#pullrequestreview-1225045418
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Done! :)
+Approved.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
