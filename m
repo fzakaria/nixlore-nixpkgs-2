@@ -1,16 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtw89: unstable-2021-10-21 -> unstable-2022-12-18; There was no support for 8852BE, and 8853CE devices.
-Date: Tue, 20 Dec 2022 19:44:12 +0000
-Message-ID: <206855.c1360069571@nixpkgs.nixlore.dev>
-In-Reply-To: <206855@nixpkgs.nixlore.dev>
-References: <206855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usql: 0.13.1 -> 0.13.3
+Date: Tue, 20 Dec 2022 19:45:33 +0000
+Message-ID: <206905.r1225043484@nixpkgs.nixlore.dev>
+In-Reply-To: <206905@nixpkgs.nixlore.dev>
+References: <206905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206855#issuecomment-1360069571
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206905#pullrequestreview-1225043484
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This caused an issue, but I understand it was very easy to miss.  See commit 3c6d63d22ca
-Also /cc the maintainer @TvoroG
+Result of `nixpkgs-review pr 206905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- usql
