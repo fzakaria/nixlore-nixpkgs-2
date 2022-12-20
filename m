@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: add glacambre/firenvim
-Date: Tue, 20 Dec 2022 01:32:36 +0000
-Message-ID: <206931.merged.1671499956@nixpkgs.nixlore.dev>
-In-Reply-To: <206931@nixpkgs.nixlore.dev>
-References: <206931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] redmine: 4.2.8 -> 4.2.9
+Date: Tue, 20 Dec 2022 01:34:18 +0000
+Message-ID: <206947.c1358714950@nixpkgs.nixlore.dev>
+In-Reply-To: <206947@nixpkgs.nixlore.dev>
+References: <206947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206931
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206947#issuecomment-1358714950
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56480a23a18c3acf5782db2da3ae42c1787618c2.
+`nixpkgs-review` happy, nixos tests pass, aarch64-linux
