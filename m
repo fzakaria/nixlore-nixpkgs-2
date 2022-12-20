@@ -1,15 +1,17 @@
-From: "viq" <viq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: make module conform with rfc42 and upstream (0.17.1) config.
-Date: Tue, 20 Dec 2022 10:46:10 +0000
-Message-ID: <203938.c1359166463@nixpkgs.nixlore.dev>
-In-Reply-To: <203938@nixpkgs.nixlore.dev>
-References: <203938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add `haskell.lib.incremental` utility
+Date: Tue, 20 Dec 2022 12:47:44 +0000
+Message-ID: <204020.c1359304902@nixpkgs.nixlore.dev>
+In-Reply-To: <204020@nixpkgs.nixlore.dev>
+References: <204020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203938#issuecomment-1359166463
-X-GitHub-Login: viq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204020#issuecomment-1359304902
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anything else need to happen for this to be merged?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgs-support-for-incremental-haskell-builds/24115/7
