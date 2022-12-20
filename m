@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broadcom_sta fails to build
-Date: Tue, 20 Dec 2022 00:48:16 +0000
-Message-ID: <206867.closed.1671497296@nixpkgs.nixlore.dev>
-In-Reply-To: <206867@nixpkgs.nixlore.dev>
-References: <206867@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_[staging]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
+Date: Tue, 20 Dec 2022 00:53:03 +0000
+Message-ID: <206907.rc1052762352@nixpkgs.nixlore.dev>
+In-Reply-To: <206907.patch.99c7bd7302ac@nixpkgs.nixlore.dev>
+References: <206907@nixpkgs.nixlore.dev> <206907.patch.99c7bd7302ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#discussion_r1052762352
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/libraries/unittest-cpp/default.nix b/pkgs/development/libraries/unittest-cpp/default.nix
+> @@ -1,4 +1,9 @@
+> [...]
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, fetchpatch
+> +, cmake
+> +}:
+>  
+>  with lib;
+
+unrelated but with lib should not be used like this over the entire file
