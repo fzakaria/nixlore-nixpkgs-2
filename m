@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seamly2d: init at 2022-08-15.0339
-Date: Tue, 20 Dec 2022 14:55:20 +0000
-Message-ID: <203614.r1224626949@nixpkgs.nixlore.dev>
-In-Reply-To: <203614@nixpkgs.nixlore.dev>
-References: <203614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] qemu-vm: remove bootDisk, refactor using make-disk-image with better EFI support
+Date: Tue, 20 Dec 2022 19:58:08 +0000
+Message-ID: <203641.rc1053696765@nixpkgs.nixlore.dev>
+In-Reply-To: <203641.rc1053055472@nixpkgs.nixlore.dev>
+References: <203641@nixpkgs.nixlore.dev> <203641.rc1053055472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203614#pullrequestreview-1224626949
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203641#discussion_r1053696765
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/doc/builders/images.xml b/doc/builders/images.xml
+> @@ -10,4 +10,5 @@
+>   <xi:include href="images/ocitools.section.xml" />
+>   <xi:include href="images/snaptools.section.xml" />
+>   <xi:include href="images/portableservice.section.xml" />
+> + <xi:include href="images/makediskimage.section.xml" />
+
+Yes, I added parameters.
