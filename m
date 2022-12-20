@@ -1,69 +1,61 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.multipart-form-data: init at 0.3.0
-Date: Tue, 20 Dec 2022 08:31:47 +0000
-Message-ID: <206977.patch.afbfba530bcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages.httpaf-lwt-unix: init at 0.7.1
+Date: Tue, 20 Dec 2022 08:31:48 +0000
+Message-ID: <206977.patch.eca251042493@nixpkgs.nixlore.dev>
 In-Reply-To: <206977@nixpkgs.nixlore.dev>
 References: <206977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206977/commits/afbfba530bccc5bb8e67872e3d0553a5ed8eb803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206977/commits/eca2510424937273433c820e94347055f5231147
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../multipart-form-data/default.nix           | 30 +++++++++++++++++++
+ .../ocaml-modules/httpaf/lwt-unix.nix         | 22 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/multipart-form-data/default.nix
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/httpaf/lwt-unix.nix
 
-diff --git a/pkgs/development/ocaml-modules/multipart-form-data/default.nix b/pkgs/development/ocaml-modules/multipart-form-data/default.nix
+diff --git a/pkgs/development/ocaml-modules/httpaf/lwt-unix.nix b/pkgs/development/ocaml-modules/httpaf/lwt-unix.nix
 new file mode 100644
-index 000000000000..126e77f6f240
+index 000000000000..9b78d7bf6401
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/multipart-form-data/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, fetchFromGitHub, buildDunePackage
-+, lwt, lwt_ppx, stringext
-+, alcotest }:
++++ b/pkgs/development/ocaml-modules/httpaf/lwt-unix.nix
+@@ -0,0 +1,22 @@
++{ lib, buildDunePackage
++, httpaf
++, faraday-lwt-unix
++, lwt
++}:
 +
-+buildDunePackage rec {
-+  pname = "multipart-form-data";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "cryptosense";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-3MYJDvVbPIv/JDiB9nKcLRFC5Qa0afyEfz7hk8MWRII=";
-+  };
-+
-+  nativeBuildInputs = [ lwt_ppx ];
-+  propagatedBuildInputs = [ lwt stringext ];
-+
++buildDunePackage {
++  pname = "httpaf-lwt-unix";
++  inherit (httpaf) version src;
 +  duneVersion = "3";
++  minimalOCamlVersion = "4.08";
 +
-+  doCheck = true;
-+  checkInputs = [ alcotest ];
++  propagatedBuildInputs = [
++    faraday-lwt-unix
++    httpaf
++    lwt
++  ];
 +
-+  meta = {
-+    description = "Parser for multipart/form-data (RFC2388)";
-+    homepage = "https://github.com/cryptosense/multipart-form-data";
-+    license = lib.licenses.bsd2;
-+    maintainers = [ lib.maintainers.vbgl ];
++  meta = httpaf.meta // {
++    description = "Lwt support for http/af";
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 39503ee138b1..37c5e233a8b1 100644
+index 37c5e233a8b1..d39e96a7c80d 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -934,6 +934,8 @@ let
+@@ -610,6 +610,8 @@ let
  
-     mtime =  callPackage ../development/ocaml-modules/mtime { };
+     httpaf = callPackage ../development/ocaml-modules/httpaf { };
  
-+    multipart-form-data =  callPackage ../development/ocaml-modules/multipart-form-data { };
++    httpaf-lwt-unix = callPackage ../development/ocaml-modules/httpaf/lwt-unix.nix { };
 +
-     mustache =  callPackage ../development/ocaml-modules/mustache { };
+     index = callPackage ../development/ocaml-modules/index { };
  
-     netchannel = callPackage ../development/ocaml-modules/netchannel { };
+     inifiles = callPackage ../development/ocaml-modules/inifiles { };
