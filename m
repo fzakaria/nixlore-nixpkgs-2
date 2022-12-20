@@ -1,133 +1,132 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.torch-bin: 1.13.0 -> 1.13.1
-Date: Tue, 20 Dec 2022 23:04:21 +0000
-Message-ID: <207056.patch.dc2c52d06c16@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.torchaudio-bin: 0.13.0 -> 0.13.1
+Date: Tue, 20 Dec 2022 23:04:22 +0000
+Message-ID: <207056.patch.65c054288be4@nixpkgs.nixlore.dev>
 In-Reply-To: <207056@nixpkgs.nixlore.dev>
 References: <207056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207056/commits/dc2c52d06c16b07fe0f6e8b1a6f55c9fcb169309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207056/commits/65c054288be422a41779a01137610a56187e3879
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torch/bin.nix |  2 +-
- .../python-modules/torch/binary-hashes.nix    | 69 ++++++++++---------
- 2 files changed, 36 insertions(+), 35 deletions(-)
+ .../python-modules/torchaudio/bin.nix         |  2 +-
+ .../torchaudio/binary-hashes.nix              | 68 +++++++++----------
+ 2 files changed, 35 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
-index 74329e05d297..e9018c123d46 100644
---- a/pkgs/development/python-modules/torch/bin.nix
-+++ b/pkgs/development/python-modules/torch/bin.nix
-@@ -20,7 +20,7 @@ let
-   pyVerNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
-   srcs = import ./binary-hashes.nix version;
-   unsupported = throw "Unsupported system";
--  version = "1.13.0";
-+  version = "1.13.1";
- in buildPythonPackage {
-   inherit version;
+diff --git a/pkgs/development/python-modules/torchaudio/bin.nix b/pkgs/development/python-modules/torchaudio/bin.nix
+index f4bac910e44b..f3656aa0a46f 100644
+--- a/pkgs/development/python-modules/torchaudio/bin.nix
++++ b/pkgs/development/python-modules/torchaudio/bin.nix
+@@ -14,7 +14,7 @@
  
-diff --git a/pkgs/development/python-modules/torch/binary-hashes.nix b/pkgs/development/python-modules/torch/binary-hashes.nix
-index 86948e33a3fc..2802ef080eac 100644
---- a/pkgs/development/python-modules/torch/binary-hashes.nix
-+++ b/pkgs/development/python-modules/torch/binary-hashes.nix
-@@ -6,61 +6,62 @@
+ buildPythonPackage rec {
+   pname = "torchaudio";
+-  version = "0.13.0";
++  version = "0.13.1";
+   format = "wheel";
+ 
+   src =
+diff --git a/pkgs/development/python-modules/torchaudio/binary-hashes.nix b/pkgs/development/python-modules/torchaudio/binary-hashes.nix
+index 6d250f5e429a..a5ac20de3efa 100644
+--- a/pkgs/development/python-modules/torchaudio/binary-hashes.nix
++++ b/pkgs/development/python-modules/torchaudio/binary-hashes.nix
+@@ -6,61 +6,61 @@
  # To add a new version, run "prefetch.sh 'new-version'" to paste the generated file as follows.
  
  version : builtins.getAttr version {
--  "1.13.0" = {
-+  "1.13.1" = {
+-  "0.13.0" = {
++  "0.13.1" = {
      x86_64-linux-37 = {
--      name = "torch-1.13.0-cp37-cp37m-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu116/torch-1.13.0%2Bcu116-cp37-cp37m-linux_x86_64.whl";
--      hash = "sha256-GRxMQkGgtodNIUUxkHpaQZoYz36ogT0zJSqJlcTwbH4=";
-+      name = "torch-1.13.1-cp37-cp37m-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp37-cp37m-linux_x86_64.whl";
-+      hash = "sha256-INfG4AgEtr6m9pt3JAxPzfJEzOL2sf9zvv98DfZVPZ0=";
+-      name = "torchaudio-0.13.0-cp37-cp37m-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.0%2Bcu116-cp37-cp37m-linux_x86_64.whl";
+-      hash = "sha256-OvF+dT8O2tLcb4bfIyWLUooFuAjBnYfK+PeuL9WKmWk=";
++      name = "torchaudio-0.13.1-cp37-cp37m-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.1%2Bcu116-cp37-cp37m-linux_x86_64.whl";
++      hash = "sha256-jrztfOrRCFKVNuXqnyeM3GCRDj/K8DDmW9jNLckCEAs=";
      };
      x86_64-linux-38 = {
--      name = "torch-1.13.0-cp38-cp38-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu116/torch-1.13.0%2Bcu116-cp38-cp38-linux_x86_64.whl";
--      hash = "sha256-VsudhAGP8v02zblKMPz5LvZBVX2/OHEMQRoYzvMhUF8=";
-+      name = "torch-1.13.1-cp38-cp38-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp38-cp38-linux_x86_64.whl";
-+      hash = "sha256-kzj6oKWg62JeF+OXKfBvsKV0CY16uI2Fa72ky3agtmU=";
+-      name = "torchaudio-0.13.0-cp38-cp38-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.0%2Bcu116-cp38-cp38-linux_x86_64.whl";
+-      hash = "sha256-bdL04MnHV95l93Bht8md/bMZHPKu7L6+PUReWdjZ27Y=";
++      name = "torchaudio-0.13.1-cp38-cp38-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.1%2Bcu116-cp38-cp38-linux_x86_64.whl";
++      hash = "sha256-oESJecUUYoHWYkPa8/+t86rjEj4F4CNpvPpCwZAk5AY=";
      };
      x86_64-linux-39 = {
--      name = "torch-1.13.0-cp39-cp39-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu116/torch-1.13.0%2Bcu116-cp39-cp39-linux_x86_64.whl";
--      hash = "sha256-Ep2VJJ/iDM2D0VYyOl4qarqD4YhBoArHJOJwrYBt1JM=";
-+      name = "torch-1.13.1-cp39-cp39-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp39-cp39-linux_x86_64.whl";
-+      hash = "sha256-20V6gi1zYBO2/+UJBTABvJGL3Xj+aJZ7YF9TmEqa+sU=";
+-      name = "torchaudio-0.13.0-cp39-cp39-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.0%2Bcu116-cp39-cp39-linux_x86_64.whl";
+-      hash = "sha256-gY+ISeHQukn5OxpU4h/sfBXGDoMpp2a/ojfsMb/bKfs=";
++      name = "torchaudio-0.13.1-cp39-cp39-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.1%2Bcu116-cp39-cp39-linux_x86_64.whl";
++      hash = "sha256-W8DinLePfEUu608nApxABJdw1RVTv4QLTKLt1j2iie4=";
      };
      x86_64-linux-310 = {
--      name = "torch-1.13.0-cp310-cp310-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu116/torch-1.13.0%2Bcu116-cp310-cp310-linux_x86_64.whl";
--      hash = "sha256-MSGHkzNHdbxjr5Xh6jsYaU6qkCrupf2bMhWrryLq+tA=";
-+      name = "torch-1.13.1-cp310-cp310-linux_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp310-cp310-linux_x86_64.whl";
-+      hash = "sha256-UdWHDN8FtiCLHHOf4LpRG5d+yjf5UHgpZ1WWrMEbbKQ=";
+-      name = "torchaudio-0.13.0-cp310-cp310-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.0%2Bcu116-cp310-cp310-linux_x86_64.whl";
+-      hash = "sha256-BV1qgrCA1o8wF0gh8F2qGKMaTVph42i4Yhshwibt1cM=";
++      name = "torchaudio-0.13.1-cp310-cp310-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.1%2Bcu116-cp310-cp310-linux_x86_64.whl";
++      hash = "sha256-3vRLFxUB3LmU9aGUjVWWYnBXBe475veBvRHvzTu/zTA=";
      };
      x86_64-darwin-37 = {
--      name = "torch-1.13.0-cp37-none-macosx_10_9_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-1.13.0-cp37-none-macosx_10_9_x86_64.whl";
--      hash = "sha256-zR5n22V14bFzpiYHelTkkREzF4VXqsUGg9sDo04rY2o=";
-+      name = "torch-1.13.1-cp37-none-macosx_10_9_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-1.13.1-cp37-none-macosx_10_9_x86_64.whl";
-+      hash = "sha256-DZuAYQSM+3jmdbnS6oUDv+MNtD1YNZmuhiaxJjoME4A=";
+-      name = "torchaudio-0.13.0-cp37-cp37m-macosx_10_9_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/torchaudio-0.13.0-cp37-cp37m-macosx_10_9_x86_64.whl";
+-      hash = "sha256-UjOFPP1gy/OmsBlOQB2gqKhXV/SyLc70X+vF00r3src=";
++      name = "torchaudio-0.13.1-cp37-cp37m-macosx_10_9_x86_64.whl";
++      url = "https://download.pytorch.org/whl/torchaudio-0.13.1-cp37-cp37m-macosx_10_9_x86_64.whl";
++      hash = "sha256-D6fMGiswVvxs7ubWDbze9YlVp8pTRmfQ25tPye+gh6E=";
      };
      x86_64-darwin-38 = {
--      name = "torch-1.13.0-cp38-none-macosx_10_9_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-1.13.0-cp38-none-macosx_10_9_x86_64.whl";
--      hash = "sha256-75NKIdpvalFtCpxxKoDQnFYSir3Gr43BUb7lGZtMO04=";
-+      name = "torch-1.13.1-cp38-none-macosx_10_9_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-1.13.1-cp38-none-macosx_10_9_x86_64.whl";
-+      hash = "sha256-M+Z+6lJuC7uRUSY+ZUF6nvLY+lPL5ijocxAGDJ3PoxI=";
+-      name = "torchaudio-0.13.0-cp38-cp38-macosx_10_9_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/torchaudio-0.13.0-cp38-cp38-macosx_10_9_x86_64.whl";
+-      hash = "sha256-QuigF0HACNRPZIDOBkbHSF2YwpwBXHNiUWbbEkByn3Y=";
++      name = "torchaudio-0.13.1-cp38-cp38-macosx_10_9_x86_64.whl";
++      url = "https://download.pytorch.org/whl/torchaudio-0.13.1-cp38-cp38-macosx_10_9_x86_64.whl";
++      hash = "sha256-Qs5cZtMEvCzWgziRa4Ij4yLgmoTcvZIogU7za8R3o3s=";
      };
      x86_64-darwin-39 = {
--      name = "torch-1.13.0-cp39-none-macosx_10_9_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-1.13.0-cp39-none-macosx_10_9_x86_64.whl";
--      hash = "sha256-kipJEGE7MQ++uHcH8Ay3b+wyjrYMwTSe0hc+fJtu3Ng=";
-+      name = "torch-1.13.1-cp39-none-macosx_10_9_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-1.13.1-cp39-none-macosx_10_9_x86_64.whl";
-+      hash = "sha256-aTB5HvqHV8tpdK9z1Jlra1DFkogqMkuPsFicapui3a8=";
+-      name = "torchaudio-0.13.0-cp39-cp39-macosx_10_9_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/torchaudio-0.13.0-cp39-cp39-macosx_10_9_x86_64.whl";
+-      hash = "sha256-i/P/vBwdJUJimtHsBkzwG8RiIN53pJo5s2xnB+aMlU8=";
++      name = "torchaudio-0.13.1-cp39-cp39-macosx_10_9_x86_64.whl";
++      url = "https://download.pytorch.org/whl/torchaudio-0.13.1-cp39-cp39-macosx_10_9_x86_64.whl";
++      hash = "sha256-nSFwVA3jKuAxqrOTYSmGjoluoEFhe21mkt3mqi37CiM=";
      };
      x86_64-darwin-310 = {
--      name = "torch-1.13.0-cp310-none-macosx_10_9_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-1.13.0-cp310-none-macosx_10_9_x86_64.whl";
--      hash = "sha256-SalJuBNrMrLsByTL9MZni1TpdLfWjxnxIx7qIc3lwjs=";
-+      name = "torch-1.13.1-cp310-none-macosx_10_9_x86_64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-1.13.1-cp310-none-macosx_10_9_x86_64.whl";
-+      hash = "sha256-OTpic8gy4EdYEGP7dDNf9QtMVmIXAZzGrOMYzXnrBWY=";
+-      name = "torchaudio-0.13.0-cp310-cp310-macosx_10_9_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/torchaudio-0.13.0-cp310-cp310-macosx_10_9_x86_64.whl";
+-      hash = "sha256-K3vMX0qIFMIqZrVa0tjiMBXAgazJkGPtry0VLI+wzns=";
++      name = "torchaudio-0.13.1-cp310-cp310-macosx_10_9_x86_64.whl";
++      url = "https://download.pytorch.org/whl/torchaudio-0.13.1-cp310-cp310-macosx_10_9_x86_64.whl";
++      hash = "sha256-Xg89xmmVBlITZCZnBOa/idDQV5/UNdEsXC9YWNUt5Po=";
      };
      aarch64-darwin-38 = {
--      name = "torch-1.13.0-cp38-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-1.13.0-cp38-none-macosx_11_0_arm64.whl";
--      hash = "sha256-8Bqa4NS2nS/EFF6L6rRbeHc0Ld29SDin08Ecp/ZoB0U=";
-+      name = "torch-1.13.1-cp38-none-macosx_11_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-1.13.1-cp38-none-macosx_11_0_arm64.whl";
-+      hash = "sha256-7usgTTD9QK9qLYCHm0an77489Dzb64g43U89EmzJCys=";
+-      name = "torchaudio-0.13.0-cp38-cp38-macosx_12_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-0.13.0-cp38-cp38-macosx_12_0_arm64.whl";
+-      hash = "sha256-qr3i19PWbi1eR0Y0XWGXLifWY2C4/bObnq3KTHOWRxM=";
++      name = "torchaudio-0.13.1-cp38-cp38-macosx_12_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-0.13.1-cp38-cp38-macosx_12_0_arm64.whl";
++      hash = "sha256-sJOz52YchRaOyd3iz5c0WWXqCTHT0qfni9QJIh5taZg=";
      };
      aarch64-darwin-39 = {
--      name = "torch-1.13.0-cp39-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-1.13.0-cp39-none-macosx_11_0_arm64.whl";
--      hash = "sha256-R/5iKDhr/210MZov/p1O2UPm6FRz146AUCUYxgfWRNI=";
-+      name = "torch-1.13.1-cp39-none-macosx_11_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-1.13.1-cp39-none-macosx_11_0_arm64.whl";
-+      hash = "sha256-4N+QKnx91seVaYUy7llwzomGcmJWNdiF6t6ZduWgSUk=";
+-      name = "torchaudio-0.13.0-cp39-cp39-macosx_12_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-0.13.0-cp39-cp39-macosx_12_0_arm64.whl";
+-      hash = "sha256-uQnAQRdWGwDV5rZTHTIO2kIjZ4mHoJyDJsFqCyNVbcA=";
++      name = "torchaudio-0.13.1-cp39-cp39-macosx_12_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-0.13.1-cp39-cp39-macosx_12_0_arm64.whl";
++      hash = "sha256-kfz79HAAQC0Sv/JiTmIgoP07jKjub/Ue31lF7DmrCn8=";
      };
      aarch64-darwin-310 = {
--      name = "torch-1.13.0-cp310-none-macosx_11_0_arm64.whl";
--      url = "https://download.pytorch.org/whl/cpu/torch-1.13.0-cp310-none-macosx_11_0_arm64.whl";
--      hash = "sha256-D904yWIwlHse2HD+1KVgJS+NI8Oiv02rnS1CsY8uZ8g=";
-+      name = "torch-1.13.1-cp310-none-macosx_11_0_arm64.whl";
-+      url = "https://download.pytorch.org/whl/cpu/torch-1.13.1-cp310-none-macosx_11_0_arm64.whl";
-+      hash = "sha256-ASKAaxEblJ0h+hpfl2TR/S/MSkfLf4/5FCBP1Px1LtU=";
+-      name = "torchaudio-0.13.0-cp310-cp310-macosx_12_0_arm64.whl";
+-      url = "https://download.pytorch.org/whl/cpu/torchaudio-0.13.0-cp310-cp310-macosx_12_0_arm64.whl";
+-      hash = "sha256-6gUo8Kccm1FRjTBGActHx1N01uq6COFnlMH5lmOuTCA=";
++      name = "torchaudio-0.13.1-cp310-cp310-macosx_12_0_arm64.whl";
++      url = "https://download.pytorch.org/whl/cpu/torchaudio-0.13.1-cp310-cp310-macosx_12_0_arm64.whl";
++      hash = "sha256-7HKhfU0heIKed4BoKZm1Nc9X/hYNDCCw1r3BrRqHxN0=";
      };
-+
    };
  }
