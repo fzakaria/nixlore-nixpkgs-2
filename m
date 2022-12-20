@@ -1,40 +1,31 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "Alex Ameen" <alex.ameen.tx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update option-types.section.md
-Date: Tue, 20 Dec 2022 22:14:30 +0000
-Message-ID: <207052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update option-types.section.md
+Date: Tue, 20 Dec 2022 22:14:31 +0000
+Message-ID: <207052.patch.9c6434065fd9@nixpkgs.nixlore.dev>
+In-Reply-To: <207052@nixpkgs.nixlore.dev>
+References: <207052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207052/commits/9c6434065fd9f64b0f406946ea853e7cf863d252
 X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix typo in NixOS "custom types" docs for `mkOptionType` args: "definition" -> "description".
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207052
-base-commit: 83d95200e70cce4e46f32e3c98f8ed071198cec4
+ nixos/doc/manual/development/option-types.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+index e398d6c30cce..25a8ea5c9ebc 100644
+--- a/nixos/doc/manual/development/option-types.section.md
++++ b/nixos/doc/manual/development/option-types.section.md
+@@ -534,7 +534,7 @@ The only required parameter is `name`.
+ 
+ :   A string representation of the type function name.
+ 
+-`definition`
++`description`
+ 
+ :   Description of the type used in documentation. Give information of
+     the type and any of its arguments.
