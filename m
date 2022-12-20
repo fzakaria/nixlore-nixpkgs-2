@@ -1,26 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mountable folders from GNOME online accounts disappear and must be disabled and enabled to appear again
-Date: Tue, 20 Dec 2022 21:01:58 +0000
-Message-ID: <206970.c1360237662@nixpkgs.nixlore.dev>
-In-Reply-To: <206970@nixpkgs.nixlore.dev>
-References: <206970@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] nixos/qemu: Support System Management Mode
+Date: Tue, 20 Dec 2022 21:06:39 +0000
+Message-ID: <207043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206970#issuecomment-1360237662
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207043
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that goa-daemon crashes on resume:
-```
-Dec 20 21:23:29 theo org.gnome.OnlineAccounts[543942]: Rest:ERROR:../rest/rest-proxy-call.c:628:finish_call: assertion failed: (payload)
-Dec 20 21:23:29 theo org.gnome.OnlineAccounts[543942]: Bail out! Rest:ERROR:../rest/rest-proxy-call.c:628:finish_call: assertion failed: (payload)
-```
-Likely will be fixed by https://gitlab.gnome.org/GNOME/librest/-/merge_requests/28.
+###### Description of changes
 
-I can reproduce the Control Center “freeze” upon toggling any of the `GtkSwitch`es. It is not really freezing but opening another instance of the dialogue making the original one remaining on the top inaccessible. If you [disable attaching modal dialogs in GNOME Tweaks](https://user-images.githubusercontent.com/705123/208767057-59d50f50-e2d8-4087-8747-5e07fe8ada79.png), you can move it by holding the `Super` key and dragging the dialogue, and then continue to interact with the newly opened on the bottom. Or you can press `Escape` key to close the dialog.
+Depends #207039.
 
-I would guess the dialog is opened because of this:
+###### Things done
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/blob/4ddfecc79d1e5711f976ed706b79fb8f7eaee610/panels/online-accounts/cc-online-accounts-panel.c#L658
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207043
+base-commit: 3c5fffed82d0e1b6293fd360a1789110cdcd637b
