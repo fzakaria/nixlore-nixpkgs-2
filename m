@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] redmine: 4.2.7 -> 4.2.9
-Date: Tue, 20 Dec 2022 23:02:10 +0000
-Message-ID: <207046.merged.1671577330@nixpkgs.nixlore.dev>
-In-Reply-To: <207046@nixpkgs.nixlore.dev>
-References: <207046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make-disk-image: documentation, UEFI variables recording, improved determinism
+Date: Tue, 20 Dec 2022 23:06:23 +0000
+Message-ID: <207038.rc1053830945@nixpkgs.nixlore.dev>
+In-Reply-To: <207038.rc1053731336@nixpkgs.nixlore.dev>
+References: <207038@nixpkgs.nixlore.dev> <207038.rc1053731336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207046
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207038#discussion_r1053830945
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as e7f4ba87d5d61eaa5c74b62ed2a3e4f4acfa5e30.
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -70,6 +82,22 @@
+> [...]
+> +  #   - GPT Disk Unique Identifier (diskGUID)
+> +  #   - GPT Partition Unique Identifier: depends on the layout, root partition UUID can be controlled through `rootGPUID` option
+> +  #   - GPT Partition Type Identifier: fixed according to the layout, e.g. ESP partition, etc. through `parted` invocation.
+> +  #   - Filesystem Unique Identifier when fsType = ext4 for *root partition*.
+> +  # BIOS/MBR support is "best effort" at the moment.
+> +  # Boot partitions may not be deterministic.
+> +  # Also, to fix last time checked of the ext4 partition if fsType = ext4.
+> +, deterministic ? true
+
+Also, I assume deterministic mode could introduce unwanted side effects, turning it off would be an escape hatch for users, but I do not have any example on top of my mind.
