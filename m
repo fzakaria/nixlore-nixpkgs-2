@@ -1,42 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sqlfluff: 1.4.4 -> 1.4.5
-Date: Tue, 20 Dec 2022 15:28:01 +0000
-Message-ID: <207014.patch.9a3648d6c1ff@nixpkgs.nixlore.dev>
-In-Reply-To: <207014@nixpkgs.nixlore.dev>
-References: <207014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gobuster: 3.3.0 -> 3.4.0
+Date: Tue, 20 Dec 2022 15:28:10 +0000
+Message-ID: <206981.r1224685995@nixpkgs.nixlore.dev>
+In-Reply-To: <206981@nixpkgs.nixlore.dev>
+References: <206981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207014/commits/9a3648d6c1ff1ad42af21343327da18a83728b43
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206981#pullrequestreview-1224685995
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sqlfluff/sqlfluff/compare/refs/tags/1.4.4...1.4.5
+Approved.
 
-Changelog: https://github.com/sqlfluff/sqlfluff/blob/1.4.5/CHANGELOG.md
----
- pkgs/development/tools/database/sqlfluff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested binary and seems to work.
 
-diff --git a/pkgs/development/tools/database/sqlfluff/default.nix b/pkgs/development/tools/database/sqlfluff/default.nix
-index b4043c513d5b..b93b1ab763cc 100644
---- a/pkgs/development/tools/database/sqlfluff/default.nix
-+++ b/pkgs/development/tools/database/sqlfluff/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "sqlfluff";
--  version = "1.4.4";
-+  version = "1.4.5";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-qB7QReQQRzpOCZFZbgIQ6tQe2FNX6BqXWEA4F+FnKTc=";
-+    hash = "sha256-Kc0doBR2iOy54arxOYXH5eHlcM7pXFVUqedopsZH8rE=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+```
+[clerie@osmium:~/.cache/nixpkgs-review/pr-206981]$ gobuster dns -w rockyou.txt -d clerie.de
+===============================================================
+Gobuster v3.4
+by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
+===============================================================
+[+] Domain:     clerie.de
+[+] Threads:    10
+[+] Timeout:    1s
+[+] Wordlist:   rockyou.txt
+===============================================================
+2022/12/20 16:23:24 Starting gobuster in DNS enumeration mode
+===============================================================
+Progress: 8378 / 14344393 (0.06%)^C
+[!] Keyboard interrupt detected, terminating.
+
+===============================================================
+2022/12/20 16:26:53 Finished
+===============================================================
+```
+
+Reviewed-by: clerie <clerie@users.noreply.github.com>
