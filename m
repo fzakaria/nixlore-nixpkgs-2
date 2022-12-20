@@ -1,63 +1,98 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.pep8-naming: 0.13.1 -> 0.13.3
-Date: Tue, 20 Dec 2022 15:57:28 +0000
-Message-ID: <207020.patch.4778c3cd3a65@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] prospector: 1.7.7 -> 1.8.3
+Date: Tue, 20 Dec 2022 15:57:29 +0000
+Message-ID: <207020.patch.fe2f65b8c4d7@nixpkgs.nixlore.dev>
 In-Reply-To: <207020@nixpkgs.nixlore.dev>
 References: <207020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207020/commits/4778c3cd3a65640078ebd4ec407d354d865f3aae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207020/commits/fe2f65b8c4d7b2d315086e684c756ab1f234341c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyCQA/pep8-naming/compare/0.13.1...0.13.3
-
-Changelog: https://github.com/PyCQA/pep8-naming/blob/0.13.3/CHANGELOG.rst
+Diff: https://github.com/PyCQA/prospector/compare/refs/tags/v1.7.7...v1.8.3
 ---
- .../python-modules/pep8-naming/default.nix     | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ pkgs/development/tools/prospector/default.nix | 41 ++++++++++---------
+ 1 file changed, 22 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pep8-naming/default.nix b/pkgs/development/python-modules/pep8-naming/default.nix
-index ffb8c0073b94..5fd696523d84 100644
---- a/pkgs/development/python-modules/pep8-naming/default.nix
-+++ b/pkgs/development/python-modules/pep8-naming/default.nix
-@@ -1,31 +1,25 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , flake8
- , python
-+, pythonOlder
- }:
+diff --git a/pkgs/development/tools/prospector/default.nix b/pkgs/development/tools/prospector/default.nix
+index d2855861dc8f..5594e7e083e9 100644
+--- a/pkgs/development/tools/prospector/default.nix
++++ b/pkgs/development/tools/prospector/default.nix
+@@ -7,29 +7,34 @@ let
+   setoptconf-tmp = python3.pkgs.callPackage ./setoptconf.nix { };
+ in
  
- buildPythonPackage rec {
-   pname = "pep8-naming";
--  version = "0.13.1";
-+  version = "0.13.3";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+-with python3.pkgs;
+-
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "prospector";
+-  version = "1.7.7";
++  version = "1.8.3";
+   format = "pyproject";
  
+-  disabled = pythonOlder "3.7";
+-
    src = fetchFromGitHub {
      owner = "PyCQA";
      repo = pname;
-     rev = version;
--    sha256 = "sha256-NG4hLZcOMKprUyMnzkHRmUCFGyYgvT6ydBQNpgWE9h0=";
-+    hash = "sha256-l7zZUOMWyTxnTbkFkzfABY/eVMKnv0kNJ0UPzJo0W1Y=";
+-    rev = version;
+-    hash = "sha256-sbPZmVeJtNphtjuZEfKcUgty9bJ3E/2Ya9RuX3u/XEs=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-R3Sc4Qx6bht+XJhNj+fy32akzDOgSDF5LP3WE1qEyms=";
    };
  
--  patches = [
--    # Fixes tests for flake8 => 5
--    # Remove on next release
--    (fetchpatch {
--      url = "https://github.com/PyCQA/pep8-naming/commit/c8808a0907f64b5d081cff8d3f9443e5ced1474e.patch";
--      sha256 = "sha256-4c+a0viS0rXuxj+TuIfgrKZjnrjiJjDoYBbNp3+6Ed0=";
--    })
--  ];
--
-   propagatedBuildInputs = [
-     flake8
+-  nativeBuildInputs = [
++  pythonRelaxDeps = [
++    "pyflakes"
++    "pep8-naming"
++    "flake8"
++  ];
++
++  nativeBuildInputs = with python3.pkgs; [
+     poetry-core
++    pythonRelaxDepsHook
    ];
+ 
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
+     bandit
+     dodgy
++    flake8
++    gitpython
+     mccabe
+     mypy
+     pep8-naming
+@@ -50,22 +55,20 @@ buildPythonApplication rec {
+     vulture
+   ];
+ 
+-  checkInputs = [
++  checkInputs = with python3.pkgs; [
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'requirements-detector = "^0.7"' 'requirements-detector = "*"' \
+-      --replace 'pep8-naming = ">=0.3.3,<=0.10.0"' 'pep8-naming = "*"' \
+-      --replace 'mccabe = "^0.6.0"' 'mccabe = "*"' \
+-      --replace 'pycodestyle = ">=2.6.0,<2.9.0"' 'pycodestyle = "*"'
+-  '';
+-
+   pythonImportsCheck = [
+     "prospector"
+   ];
+ 
++  disabledTestPaths = [
++    # distutils.errors.DistutilsArgError: no commands supplied
++    "tests/tools/pyroma/test_pyroma_tool.py"
++  ];
++
++
+   meta = with lib; {
+     description = "Tool to analyse Python code and output information about errors, potential problems, convention violations and complexity";
+     homepage = "https://github.com/PyCQA/prospector";
