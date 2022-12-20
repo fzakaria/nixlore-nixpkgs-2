@@ -1,39 +1,53 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gosu: 1.14 -> 1.16
-Date: Tue, 20 Dec 2022 01:06:37 +0000
-Message-ID: <206954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gosu: 1.14 -> 1.16
+Date: Tue, 20 Dec 2022 01:06:38 +0000
+Message-ID: <206954.patch.1173a67dab80@nixpkgs.nixlore.dev>
+In-Reply-To: <206954@nixpkgs.nixlore.dev>
+References: <206954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206954/commits/1173a67dab80a5f77613faf0a8e40dcdc1eff65d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206954
-base-commit: 0d2eab489a18f2bba79e86833bc49961f4b50c1b
+ pkgs/tools/misc/gosu/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/gosu/default.nix b/pkgs/tools/misc/gosu/default.nix
+index 80daf996b855..df42c6ea9495 100644
+--- a/pkgs/tools/misc/gosu/default.nix
++++ b/pkgs/tools/misc/gosu/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "gosu";
+-  version = "1.14";
++  version = "1.16";
+ 
+   src = fetchFromGitHub {
+     owner = "tianon";
+     repo = "gosu";
+     rev = version;
+-    sha256 = "sha256-qwoHQB37tY8Pz8CHleYZI+SGkbHG7P/vgfXVMSyqi10=";
++    hash = "sha256-UfrhrwsnDT7pfizQtQzqv/1FTMBTrk3qmtiR7ffwwhc=";
+   };
+ 
+-  vendorSha256 = "sha256-yxrOLCtSrY/a84N5yRWGUx1L425TckjvRyn/rtkzsRY=";
++  vendorHash = "sha256-3HIAPI1bbfwE2/cUsQnp2Vz2uvlvSFDUrp2xuGNr8Gk=";
+ 
+   ldflags = [ "-d" "-s" "-w" ];
+ 
+@@ -22,8 +22,8 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Tool that avoids TTY and signal-forwarding behavior of sudo and su";
+     homepage = "https://github.com/tianon/gosu";
+-    license = lib.licenses.gpl3;
++    license = licenses.asl20;
+     maintainers = with maintainers; [ aaronjheng ];
+-    platforms = lib.platforms.linux;
++    platforms = platforms.linux;
+   };
+ }
