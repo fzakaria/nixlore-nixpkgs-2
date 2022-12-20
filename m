@@ -1,19 +1,18 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "ken-matsui" <ken-matsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: build ldb/sst_dump tools
-Date: Tue, 20 Dec 2022 03:24:23 +0000
-Message-ID: <206354.c1358788578@nixpkgs.nixlore.dev>
-In-Reply-To: <206354@nixpkgs.nixlore.dev>
-References: <206354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glob-cpp: init at 0.0.1
+Date: Tue, 20 Dec 2022 03:56:16 +0000
+Message-ID: <206482.c1358808247@nixpkgs.nixlore.dev>
+In-Reply-To: <206482@nixpkgs.nixlore.dev>
+References: <206482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206354#issuecomment-1358788578
-X-GitHub-Login: yihuang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206482#issuecomment-1358808247
+X-GitHub-Login: ken-matsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll ask a nix/windows user when I meet one.
-> 
-> LGTM - could you squash the commits please?
+* We cannot simply pass `-Hall` as the cmakeFlags
+* The standalone binary requires an additional library; meaning that we have to do `fetchFromGitHub` it (https://github.com/p-ranav/glob/blob/b66732b0e72b3122e3552b6195ef3d64be08f35b/standalone/CMakeLists.txt#L13)
 
-done
+I don't have enough time to resolve these problems to accomplish adding tests. If anyone wants to do it just go ahead.
