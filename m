@@ -1,17 +1,15 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: 3.10.4.0 -> 3.10.5.0
-Date: Tue, 20 Dec 2022 12:44:41 +0000
-Message-ID: <206979.r1224432388@nixpkgs.nixlore.dev>
-In-Reply-To: <206979@nixpkgs.nixlore.dev>
-References: <206979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/strings: replace poop emoji
+Date: Tue, 20 Dec 2022 12:46:34 +0000
+Message-ID: <206999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206979#pullrequestreview-1224432388
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206999
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jiegec <jiegec@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/206999
+base-commit: 47d01b89e2facb79d0bd9ce70ee82befdf04f8ad
