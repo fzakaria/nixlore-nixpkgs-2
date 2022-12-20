@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d2: 0.1.1 -> 0.1.2
-Date: Tue, 20 Dec 2022 02:04:44 +0000
-Message-ID: <206956.merged.1671501884@nixpkgs.nixlore.dev>
-In-Reply-To: <206956@nixpkgs.nixlore.dev>
-References: <206956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.11] Fix hercules ci agent for cachix 1.1
+Date: Tue, 20 Dec 2022 02:06:06 +0000
+Message-ID: <206957.merged.1671501966@nixpkgs.nixlore.dev>
+In-Reply-To: <206957@nixpkgs.nixlore.dev>
+References: <206957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206956
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206957
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d26cf9a9bdc5eeb31e8966084d4811f26ecf64fe.
+Merged into release-22.11 as 333601f9a610632388e5613810f180babfbb7f53.
