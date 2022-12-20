@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "clerie" <clerie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.msgspec: 0.10.1 -> 0.11.0
-Date: Tue, 20 Dec 2022 14:20:56 +0000
-Message-ID: <207005.c1359438642@nixpkgs.nixlore.dev>
-In-Reply-To: <207005@nixpkgs.nixlore.dev>
-References: <207005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krankerl: 0.13.3 -> 0.14.0
+Date: Tue, 20 Dec 2022 14:22:25 +0000
+Message-ID: <206994.c1359440393@nixpkgs.nixlore.dev>
+In-Reply-To: <206994@nixpkgs.nixlore.dev>
+References: <206994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207005#issuecomment-1359438642
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206994#issuecomment-1359440393
+X-GitHub-Login: clerie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 207005` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- gallia
-- python310Packages.msgspec
-- python39Packages.msgspec
+Okay, this is a bit cursed. There is no tag v1.14.0 but a tag [v0.14.0](https://github.com/ChristophWurst/krankerl/releases/tag/v0.14.0) with v1.14.0 in the commit message. Got this changed later?
