@@ -1,49 +1,27 @@
-From: "Marco Rebhan" <me@dblsaiko.net>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harfbuzz: 5.3.1 -> 6.0.0
-Date: Tue, 20 Dec 2022 20:43:06 +0000
-Message-ID: <207041.patch.b066191d42b1@nixpkgs.nixlore.dev>
-In-Reply-To: <207041@nixpkgs.nixlore.dev>
-References: <207041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make-disk-image: documentation, UEFI variables recording, improved determinism
+Date: Tue, 20 Dec 2022 20:43:29 +0000
+Message-ID: <207038.rc1053731336@nixpkgs.nixlore.dev>
+In-Reply-To: <207038.patch.22adcaa4491d@nixpkgs.nixlore.dev>
+References: <207038@nixpkgs.nixlore.dev> <207038.patch.22adcaa4491d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207041/commits/b066191d42b1a4313c34ee4d52e7916b98c6482d
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207038#discussion_r1053731336
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/harfbuzz/harfbuzz/releases/tag/6.0.0
----
- pkgs/development/libraries/harfbuzz/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -70,6 +82,22 @@
+> [...]
+> +  #   - GPT Disk Unique Identifier (diskGUID)
+> +  #   - GPT Partition Unique Identifier: depends on the layout, root partition UUID can be controlled through `rootGPUID` option
+> +  #   - GPT Partition Type Identifier: fixed according to the layout, e.g. ESP partition, etc. through `parted` invocation.
+> +  #   - Filesystem Unique Identifier when fsType = ext4 for *root partition*.
+> +  # BIOS/MBR support is "best effort" at the moment.
+> +  # Boot partitions may not be deterministic.
+> +  # Also, to fix last time checked of the ext4 partition if fsType = ext4.
+> +, deterministic ? true
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 977d39ba3568..9da8e8837bc1 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -32,23 +32,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "harfbuzz${lib.optionalString withIcu "-icu"}";
--  version = "5.3.1";
-+  version = "6.0.0";
- 
-   src = fetchurl {
-     url = "https://github.com/harfbuzz/harfbuzz/releases/download/${version}/harfbuzz-${version}.tar.xz";
--    sha256 = "sha256-Smzgl7dagSH6zEuoO1sIO/7GV/RbADzVo0JPKua0Q00=";
-+    sha256 = "HRAQoXUdB21SkeQzwThQKnlNZ5p0mNEmjuIeLUoUDrQ=";
-   };
- 
--  patches = [
--    # Pick upstream patch for exported symbol test failing on darwin
--    # https://github.com/harfbuzz/harfbuzz/issues/3850
--    (fetchpatch {
--      name = "harfbuzz-fix-check-symbol-tests-lto-and-darwin.patch";
--      url = "https://github.com/harfbuzz/harfbuzz/commit/b0b7a65388da25ae3fa01e969ad6abc67eed4f49.patch";
--      sha256 = "0my064r88pikw6q70hbgf6hwfkw544b9f5ai73qhn2a3c83jqn06";
--    })
--  ];
--
-   postPatch = ''
-     patchShebangs src/*.py test
-   '' + lib.optionalString stdenv.isDarwin ''
+Is there a case where we don't want deterministic file images?
