@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xe-guest-utilities: 6.2.0 -> 7.30.0
-Date: Tue, 20 Dec 2022 16:02:57 +0000
-Message-ID: <206286.merged.1671552177@nixpkgs.nixlore.dev>
-In-Reply-To: <206286@nixpkgs.nixlore.dev>
-References: <206286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] tmuxPlugins.fuzzback: init at unstable-2022-11-21
+Date: Tue, 20 Dec 2022 16:17:23 +0000
+Message-ID: <206146.c1359656009@nixpkgs.nixlore.dev>
+In-Reply-To: <206146@nixpkgs.nixlore.dev>
+References: <206146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206286
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206146#issuecomment-1359656009
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed4d6411c2ad4d06e8d0308f590085912bc7632e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/749
