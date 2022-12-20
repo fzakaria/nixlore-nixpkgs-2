@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: init at 1.27.0
-Date: Mon, 19 Dec 2022 16:36:55 +0000
-Message-ID: <202085.merged.1671467815@nixpkgs.nixlore.dev>
-In-Reply-To: <202085@nixpkgs.nixlore.dev>
-References: <202085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-bug: tweaks; git-bug-migration: init at 0.3.4
+Date: Tue, 20 Dec 2022 02:38:48 +0000
+Message-ID: <202095.c1358761952@nixpkgs.nixlore.dev>
+In-Reply-To: <202095@nixpkgs.nixlore.dev>
+References: <202095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202085
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202095#issuecomment-1358761952
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ff39f984faa5f528f7ac5e548110d4e20327aa1.
+Rebased on master.
+
+#205328 preempted the version update, but I think disabling the unneeded builds and installing fish completions is still useful.
+
+git-bug-migration is still a new package.
