@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing to start xdg-desktop-portal-gnome after logging on Gnome
-Date: Tue, 20 Dec 2022 09:34:07 +0000
-Message-ID: <206630.c1359074800@nixpkgs.nixlore.dev>
-In-Reply-To: <206630@nixpkgs.nixlore.dev>
-References: <206630@nixpkgs.nixlore.dev>
+Subject: Re: Xorg segfaulting on login (after greeter) with nvidia drivers
+Date: Tue, 20 Dec 2022 09:34:09 +0000
+Message-ID: <206663.c1359074831@nixpkgs.nixlore.dev>
+In-Reply-To: <206663@nixpkgs.nixlore.dev>
+References: <206663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206630#issuecomment-1359074800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206663#issuecomment-1359074831
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
