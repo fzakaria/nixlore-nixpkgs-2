@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.typing-booster: 2.7.5 -> 2.19.10
-Date: Tue, 20 Dec 2022 14:17:03 +0000
-Message-ID: <206250.merged.1671545823@nixpkgs.nixlore.dev>
-In-Reply-To: <206250@nixpkgs.nixlore.dev>
-References: <206250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xe-guest-utilities: 6.2.0 -> 7.30.0
+Date: Tue, 20 Dec 2022 16:02:57 +0000
+Message-ID: <206286.merged.1671552177@nixpkgs.nixlore.dev>
+In-Reply-To: <206286@nixpkgs.nixlore.dev>
+References: <206286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206250
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206286
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc47321c9f49a836b2b760dea362e56d5c612a55.
+Merged into master as ed4d6411c2ad4d06e8d0308f590085912bc7632e.
