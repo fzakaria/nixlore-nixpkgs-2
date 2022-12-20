@@ -1,73 +1,136 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] rocr-debug-agent: init at 5.4.1
-Date: Tue, 20 Dec 2022 11:41:46 +0000
-Message-ID: <206995.patch.210fe0ffaa12@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/23] rdc: init at 5.4.1
+Date: Tue, 20 Dec 2022 11:41:47 +0000
+Message-ID: <206995.patch.6e88b0b8d3a6@nixpkgs.nixlore.dev>
 In-Reply-To: <206995@nixpkgs.nixlore.dev>
 References: <206995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/210fe0ffaa12e31a0e136e7795eec8255ad2e970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/6e88b0b8d3a63dd0c8dad93ce20aa6fd21e361cb
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/rocr-debug-agent/default.nix    | 61 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/libraries/rocr-debug-agent/default.nix
+ pkgs/development/tools/misc/rdc/default.nix | 123 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |   3 +
+ 2 files changed, 126 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/rdc/default.nix
 
-diff --git a/pkgs/development/libraries/rocr-debug-agent/default.nix b/pkgs/development/libraries/rocr-debug-agent/default.nix
+diff --git a/pkgs/development/tools/misc/rdc/default.nix b/pkgs/development/tools/misc/rdc/default.nix
 new file mode 100644
-index 000000000000..2f39d33e19cf
+index 000000000000..5bf6da5fa483
 --- /dev/null
-+++ b/pkgs/development/libraries/rocr-debug-agent/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/tools/misc/rdc/default.nix
+@@ -0,0 +1,123 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, rocmUpdateScript
 +, cmake
-+, hip
-+, git
-+, rocdbgapi
++, rocm-smi
 +, rocm-runtime
-+, elfutils
++, libcap
++, grpc
++, protobuf
++, openssl
++, doxygen
++, graphviz
++, texlive
++, gtest
++, buildDocs ? true
++, buildTests ? false
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocr-debug-agent";
++let
++  latex = lib.optionalAttrs buildDocs texlive.combine {
++    inherit (texlive) scheme-small
++    latexmk
++    varwidth
++    multirow
++    hanging
++    adjustbox
++    collectbox
++    stackengine
++    enumitem
++    alphalph
++    wasysym
++    sectsty
++    tocloft
++    newunicodechar
++    etoc
++    helvetic
++    wasy
++    courier;
++  };
++in stdenv.mkDerivation (finalAttrs: {
++  pname = "rdc";
 +  version = "5.4.1";
 +
++  outputs = [
++    "out"
++  ] ++ lib.optionals buildDocs [
++    "doc"
++  ] ++ lib.optionals buildTests [
++    "test"
++  ];
++
 +  src = fetchFromGitHub {
-+    owner = "ROCm-Developer-Tools";
-+    repo = "rocr_debug_agent";
++    owner = "RadeonOpenCompute";
++    repo = "rdc";
 +    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-5l6svWSWCxVoyr1zJabxbt5rXQMtdZtHrf9gS2PcRKc=";
++    hash = "sha256-dYacqkRp+zVejo/4dME1K6EN8t/1EBtIynEQ+AQ4JZo=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
-+    hip
-+    git
++    protobuf
++  ] ++ lib.optionals buildDocs [
++    doxygen
++    graphviz
++    latex
 +  ];
 +
 +  buildInputs = [
-+    rocdbgapi
++    rocm-smi
 +    rocm-runtime
-+    elfutils
++    libcap
++    grpc
++    openssl
++  ] ++ lib.optionals buildTests [
++    gtest
 +  ];
 +
 +  cmakeFlags = [
-+    "-DCMAKE_MODULE_PATH=${hip}/lib/cmake/hip"
-+    "-DHIP_ROOT_DIR=${hip}"
-+    "-DHIP_PATH=${hip}"
++    "-DCMAKE_VERBOSE_MAKEFILE=OFF"
++    "-DRDC_INSTALL_PREFIX=${placeholder "out"}"
++    "-DBUILD_ROCRTEST=ON"
++    "-DRSMI_INC_DIR=${rocm-smi}/include"
++    "-DRSMI_LIB_DIR=${rocm-smi}/lib"
++    "-DGRPC_ROOT=${grpc}"
++    # Manually define CMAKE_INSTALL_<DIR>
++    # See: https://github.com/NixOS/nixpkgs/pull/197838
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    "-DCMAKE_INSTALL_LIBEXECDIR=libexec"
++    "-DCMAKE_INSTALL_DOCDIR=doc"
++  ] ++ lib.optionals buildTests [
++    "-DBUILD_TESTS=ON"
 +  ];
 +
-+  # Weird install target
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace "file(STRINGS /etc/os-release LINUX_DISTRO LIMIT_COUNT 1 REGEX \"NAME=\")" "set(LINUX_DISTRO \"NixOS\")"
++  '';
++
 +  postInstall = ''
-+    rm -rf $out/src
++    find $out/bin -executable -type f -exec \
++      patchelf {} --shrink-rpath --allowed-rpath-prefixes /nix/store \;
++  '' + lib.optionalString buildTests ''
++    mkdir -p $test
++    mv $out/bin/rdctst_tests $test/bin
 +  '';
 +
 +  passthru.updateScript = rocmUpdateScript {
@@ -77,26 +140,24 @@ index 000000000000..2f39d33e19cf
 +  };
 +
 +  meta = with lib; {
-+    description = "Library that provides some debugging functionality for ROCr";
-+    homepage = "https://github.com/ROCm-Developer-Tools/rocr_debug_agent";
-+    license = with licenses; [ ncsa ];
++    description = "Simplifies administration and addresses infrastructure challenges in cluster and datacenter environments";
++    homepage = "https://github.com/RadeonOpenCompute/rdc";
++    license = with licenses; [ mit ];
 +    maintainers = teams.rocm.members;
-+    platforms = platforms.linux;
-+    broken = finalAttrs.version != hip.version;
++    broken = finalAttrs.version != rocm-smi.version;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 71abf4d7ab9d..55ed9745d721 100644
+index 55ed9745d721..ef98acff7d7a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15385,6 +15385,10 @@ with pkgs;
+@@ -15376,6 +15376,9 @@ with pkgs;
      stdenv = rocmClangStdenv;
    };
  
-+  rocr-debug-agent = callPackage ../development/libraries/rocr-debug-agent {
-+    stdenv = rocmClangStdenv;
-+  };
++  # Best just use GCC here
++  rdc = callPackage ../development/tools/misc/rdc { };
 +
-   rocmlir-rock = rocmlir.override {
-     buildRockCompiler = true;
-   };
+   # Best just use GCC here
+   rocgdb = callPackage ../development/tools/misc/rocgdb {
+     elfutils = elfutils.override { enableDebuginfod = true; };
