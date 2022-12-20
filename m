@@ -1,70 +1,45 @@
-From: "blargg" <blargg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot get wiki-js git storage working.
-Date: Tue, 20 Dec 2022 02:38:55 +0000
-Message-ID: <206964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/attrsets: merge concatMapAttrs recursively
+Date: Tue, 20 Dec 2022 02:44:23 +0000
+Message-ID: <206965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206964
-X-GitHub-Login: blargg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206965
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-With a working services.wiki-js config, I'm attempting to use git as a storage medium. This can be done from the admin options. More info about this at https://docs.requarks.io/storage/git
-
-While setting git storage up, I keep running into various issues, like `Error: spawn git ENOENT`, and warnings about read only file systems (on file systems that are not read only).
-
-I wanted to check in and see if anyone has this working (and I just have something weird with my setup) before going into more investigation.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-1. Enable wiki-js
-2. Open the admin page, and go to the storage settings.
-3. Set the options for the git storage. I created a new github repo, and filled in my user information for the settings.
-    1. auth type: ssh
-    2. set the repo uri to the one you create
-    3. ssh key mode: contents
-    4. ssh private key contents: your private key that is registered with github
-    5. default author name: your name
-    6. default author email: your email
-    7. local repo path: `./repo` (I turned off DynamicUser in the wiki-js service config. that might allow this to work, if you can't get any files to write at all, let me know and I can give you the change I made).
-    8. Set the storage to bi-directional
-4. Click on "Add untracked files"
-5. Click on "Force Sync"
-
-This will create the folder for the git repo at `./repo` and add the files for the wiki, but it will not create the git repo and not be able to add and upload the files.
-
-Here are some logs from the journal:
+This makes it possible to drop name and just inherit values.
 ```
-Dec 24 06:13:15 server node[13684]: 2022-12-24T06:13:15.610Z [MASTER] info: (STORAGE/GIT) Adding page home.html...
-Dec 24 06:13:15 server node[13684]: 2022-12-24T06:13:15.621Z [MASTER] warn: Error: spawn git ENOENT
-Dec 24 06:13:15 server node[13684]:     at Process.ChildProcess._handle.onexit (node:internal/child_process:285:19)
-Dec 24 06:13:15 server node[13684]:     at onErrorNT (node:internal/child_process:485:16)
-Dec 24 06:13:15 server node[13684]:     at processTicksAndRejections (node:internal/process/task_queues:83:21)
-
+concatMapAttrsRecursive (name: value: { inherit (value) a b; }) { foo = { a = { q = null; }; b = { q = null;  }; bar = { a = { p = null;  }; b = { p= null; };};};}
 ```
-### Expected behavior
-I expect this to create a local repo in the directory from the settings
+Before the above only returned ``{ a = { q = null; }; b = { q = null; }; }`` and with that change p is also included.
 
-### Notify maintainers
+###### Description of changes
 
-@Ma27 (or anyone) just let me know if anyone has this working, or if this is a known issue.
+###### Things done
 
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.83, NixOS, 23.05 (Stoat), 23.05.20221224.d9d66ce`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(root): `"nixos-22.11pre422248.412b9917cea"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/206964
+GitHub: https://github.com/NixOS/nixpkgs/pull/206965
+base-commit: 574ff7d8b84c3e81b6a5e32a6d1df2921c6452fd
