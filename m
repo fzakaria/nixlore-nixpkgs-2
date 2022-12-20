@@ -1,15 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix hercules ci agent for cachix 1.1
+Subject: [PATCH 2/3] hercules-ci-agent: Patch for cachix 1.1
 Date: Tue, 20 Dec 2022 01:13:55 +0000
-Message-ID: <206950.c1358703354@nixpkgs.nixlore.dev>
-In-Reply-To: <206950@nixpkgs.nixlore.dev>
-References: <206950@nixpkgs.nixlore.dev>
+Message-ID: <206957.patch.cef7bb23ee66@nixpkgs.nixlore.dev>
+In-Reply-To: <206957@nixpkgs.nixlore.dev>
+References: <206957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206950#issuecomment-1358703354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206957/commits/cef7bb23ee669a4b9ffdad5c4d5c859904cb173a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #206957 for `release-22.11`.
+(cherry picked from commit 50da22497914903fd0b01ff247fe59556bd5aefc)
+---
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f3347f681e45..21da355e546f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1733,6 +1733,14 @@ self: super: {
+         sha256 = "sha256-0dtmNL1rqzeXvXWinfANc57a5LIM3uNnhR3A+p8mH0A=";
+         stripLen = 1;
+       })
++      # haskell-updates branch, will be merged in 0.9.10
++      (fetchpatch2 {
++        name = "hercules-ci-agent-cachix-1.1";
++        url = "https://github.com/hercules-ci/hercules-ci-agent/commit/b76d888548da37a96ae47f1be871de6605d38edd.patch";
++        sha256 = "sha256-kqEkDHbatcYS8LuQlGV/1j/6LXWviQoDQAHDr6DBbDU=";
++        stripLen = 1;
++        includes = [ "*.hs" ];
++      })
+     ])
+     (self.generateOptparseApplicativeCompletions [ "hercules-ci-agent" ])
+   ];
