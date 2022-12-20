@@ -1,30 +1,20 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] libtorch-bin: add sourceProvenance binaryNativeCode
-Date: Tue, 20 Dec 2022 23:04:26 +0000
-Message-ID: <207056.patch.8527df4f2004@nixpkgs.nixlore.dev>
-In-Reply-To: <207056@nixpkgs.nixlore.dev>
-References: <207056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] python3Packages.pywayland: 0.4.14 -> 0.4.15
+Date: Tue, 20 Dec 2022 23:31:30 +0000
+Message-ID: <207057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207056/commits/8527df4f20040d023f46efcb9a042eeb5663f9bb
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207057
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/libtorch/bin.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-22.11`, triggered by a label in #207027.
 
-diff --git a/pkgs/development/libraries/science/math/libtorch/bin.nix b/pkgs/development/libraries/science/math/libtorch/bin.nix
-index 7f7093b24107..34c1b7ad8440 100644
---- a/pkgs/development/libraries/science/math/libtorch/bin.nix
-+++ b/pkgs/development/libraries/science/math/libtorch/bin.nix
-@@ -93,6 +93,7 @@ in stdenv.mkDerivation {
-   meta = with lib; {
-     description = "C++ API of the PyTorch machine learning framework";
-     homepage = "https://pytorch.org/";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     # Includes CUDA and Intel MKL, but redistributions of the binary are not limited.
-     # https://docs.nvidia.com/cuda/eula/index.html
-     # https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207057
+base-commit: 5cf7103c0b6702e9c974051248eaa1e9061346de
