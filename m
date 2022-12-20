@@ -1,38 +1,74 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/23] oneDNN: fixup bad cmake paths
-Date: Tue, 20 Dec 2022 11:41:52 +0000
-Message-ID: <206995.patch.a008d68326b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/23] blaze: init at 3.8.1
+Date: Tue, 20 Dec 2022 11:41:53 +0000
+Message-ID: <206995.patch.22d003cc38eb@nixpkgs.nixlore.dev>
 In-Reply-To: <206995@nixpkgs.nixlore.dev>
 References: <206995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/a008d68326b62e067caeb72d79f741697ef8f745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/22d003cc38eb62943689307f6d240deb4ea9e4ca
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/oneDNN/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/libraries/blaze/default.nix | 35 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/libraries/blaze/default.nix
 
-diff --git a/pkgs/development/libraries/oneDNN/default.nix b/pkgs/development/libraries/oneDNN/default.nix
-index f5e5a2e03d2c..fd47a05a1bc9 100644
---- a/pkgs/development/libraries/oneDNN/default.nix
-+++ b/pkgs/development/libraries/oneDNN/default.nix
-@@ -21,6 +21,15 @@ stdenv.mkDerivation rec {
-   # Tests fail on some Hydra builders, because they do not support SSE4.2.
-   doCheck = false;
+diff --git a/pkgs/development/libraries/blaze/default.nix b/pkgs/development/libraries/blaze/default.nix
+new file mode 100644
+index 000000000000..d09f5083a948
+--- /dev/null
++++ b/pkgs/development/libraries/blaze/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, stdenv
++, fetchFromBitbucket
++, cmake
++, blas
++, lapack-reference
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "blaze";
++  version = "3.8.1";
++
++  src = fetchFromBitbucket {
++    owner = "blaze-lib";
++    repo = finalAttrs.pname;
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-fe6J0aquk4j+b11Sq+ihagWA/LMTYnAgIHbaDCZacP0=";
++  };
++
++  strictDeps = true;
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    blas
++    lapack-reference
++  ];
++
++  meta = with lib; {
++    description = "high performance C++ math library";
++    homepage = "https://bitbucket.org/blaze-lib/blaze";
++    license = with licenses; [ bsd3 ];
++    maintainers = with maintainers; [ Madouura ];
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42721d9defc0..81c760b031e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15253,6 +15253,8 @@ with pkgs;
+     stdenv = llvmPackages_9.stdenv;
+   };
  
-+  # Fixup bad cmake paths
-+  postInstall = ''
-+    substituteInPlace $out/lib/cmake/dnnl/dnnl-config.cmake \
-+      --replace "\''${PACKAGE_PREFIX_DIR}/" ""
++  blaze = callPackage ../development/libraries/blaze { };
 +
-+    substituteInPlace $out/lib/cmake/dnnl/dnnl-targets.cmake \
-+      --replace "\''${_IMPORT_PREFIX}/" ""
-+  '';
-+
-   meta = with lib; {
-     description = "oneAPI Deep Neural Network Library (oneDNN)";
-     homepage = "https://01.org/oneDNN";
+   pony-corral = callPackage ../development/compilers/ponyc/pony-corral.nix { };
+ 
+   qbe = callPackage ../development/compilers/qbe { };
