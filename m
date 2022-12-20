@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.identify: 2.5.10 -> 2.5.11
-Date: Tue, 20 Dec 2022 14:11:13 +0000
-Message-ID: <207006.c1359423527@nixpkgs.nixlore.dev>
-In-Reply-To: <207006@nixpkgs.nixlore.dev>
-References: <207006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-language-server: 1.0.2-next.0 -> 1.0.3
+Date: Tue, 20 Dec 2022 14:12:23 +0000
+Message-ID: <206998.c1359424998@nixpkgs.nixlore.dev>
+In-Reply-To: <206998@nixpkgs.nixlore.dev>
+References: <206998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207006#issuecomment-1359423527
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206998#issuecomment-1359424998
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 207006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Error: Connection input stream is not set. Use arguments of createConnection or set command line parameters: '--node-ipc', '--stdio' or '--socket={number}'
 
-  4 packages built:
-
-- check-jsonschema
-- pre-commit
-- python310Packages.identify
-- python39Packages.identify
+Looks messy, has no usage info, but logs this gem.
