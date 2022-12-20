@@ -1,33 +1,27 @@
-From: "Gabriella Gonzalez" <Gabriel439@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Link to documentation
-Date: Tue, 20 Dec 2022 00:41:26 +0000
-Message-ID: <206951.patch.13bd3271d8e0@nixpkgs.nixlore.dev>
-In-Reply-To: <206951@nixpkgs.nixlore.dev>
-References: <206951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/services.tinc: Add all generated /etc/ files to reloadTriggers
+Date: Tue, 20 Dec 2022 00:42:42 +0000
+Message-ID: <206939.rc1052758099@nixpkgs.nixlore.dev>
+In-Reply-To: <206939.patch.705392e011ec@nixpkgs.nixlore.dev>
+References: <206939@nixpkgs.nixlore.dev> <206939.patch.705392e011ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206951/commits/13bd3271d8e0bd6c9eeac455a9e5a6aaf5e3766e
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206939#discussion_r1052758099
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… as suggested by @domenkozar
+> diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
+> @@ -349,91 +349,93 @@ in
+> [...]
+> +
+> +      systemd.services = flip mapAttrs' cfg.networks (network: data: nameValuePair
+> +        ("tinc.${network}")
+> +        ({
+> +          description = "Tinc Daemon - ${network}";
+> +          wantedBy = [ "multi-user.target" ];
+> +          path = [ data.package ];
+> +          reloadTriggers = [ (builtins.toJSON etcConfig) ];
 
-Co-authored-by: Domen Kožar <domen@enlambda.com>
----
- pkgs/top-level/darwin-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 94fa80dcd9aa..c270dd2220dd 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -205,6 +205,7 @@ impure-cmds // appleSourcePackages // chooseLibs // {
- 
-   discrete-scroll = callPackage ../os-specific/darwin/discrete-scroll { };
- 
-+  # See doc/builders/special/darwin-builder.section.md
-   builder =
-     let
-       toGuest = builtins.replaceStrings [ "darwin" ] [ "linux" ];
+Won't work with tinc 1.0, see `ExecReload` below. I was suggesting using a similar conditional to set `reloadTriggers` on `> 1.1pre` and `restartTriggers` otherwise, but this isn't terribly important anyway.
