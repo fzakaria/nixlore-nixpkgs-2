@@ -1,74 +1,170 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ocamlPackages.rock: init at 0.20.0
-Date: Tue, 20 Dec 2022 08:31:49 +0000
-Message-ID: <206977.patch.32ad2c11cab0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/4]_ocamlPackages.opium:_0.18.0_=E2=86=92_0.20.0?=
+Date: Tue, 20 Dec 2022 08:31:50 +0000
+Message-ID: <206977.patch.cb63dda5b34d@nixpkgs.nixlore.dev>
 In-Reply-To: <206977@nixpkgs.nixlore.dev>
 References: <206977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206977/commits/32ad2c11cab067b4a40477a5eb62ebe065fe04c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206977/commits/cb63dda5b34d1b2ef9d166736c54d7298cb88ce4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/rock/default.nix            | 35 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/rock/default.nix
+ .../ocaml-modules/opium/default.nix           | 68 +++++++++++++------
+ .../ocaml-modules/opium_kernel/default.nix    | 44 ------------
+ pkgs/top-level/ocaml-packages.nix             |  2 -
+ 3 files changed, 49 insertions(+), 65 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/opium_kernel/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/rock/default.nix b/pkgs/development/ocaml-modules/rock/default.nix
-new file mode 100644
-index 000000000000..ae484e937b83
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/rock/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, fetchurl, buildDunePackage
-+, bigstringaf
-+, hmap
+diff --git a/pkgs/development/ocaml-modules/opium/default.nix b/pkgs/development/ocaml-modules/opium/default.nix
+index 5db3d1b4a241..b98d892696ec 100644
+--- a/pkgs/development/ocaml-modules/opium/default.nix
++++ b/pkgs/development/ocaml-modules/opium/default.nix
+@@ -1,32 +1,62 @@
+ { buildDunePackage
+-
+-, ppx_sexp_conv
+-, ppx_fields_conv
+-
++, lib
++, fetchurl
++, astring
++, base64
+ , cmdliner
+-, cohttp-lwt-unix
++, fmt
 +, httpaf
-+, lwt
-+, sexplib0
-+}:
-+
++, httpaf-lwt-unix
+ , logs
+ , magic-mime
+-, opium_kernel
+-, stringext
+-
+-, alcotest
++, mirage-crypto
++, mtime
++, multipart-form-data
++, ptime
++, re
++, rock
++, tyxml
++, uri
++, yojson
++, alcotest-lwt
+ }:
+ 
+-buildDunePackage {
 +buildDunePackage rec {
-+  pname = "rock";
-+  version = "0.20.0";
+   pname = "opium";
+-  inherit (opium_kernel) version src meta minimumOCamlVersion;
 +  minimalOCamlVersion = "4.08";
 +  duneVersion = "3";
-+
-+  src = fetchurl {
-+    url = "https://github.com/rgrinberg/opium/releases/download/${version}/opium-${version}.tbz";
-+    hash = "sha256-MmuRhm3pC69TX4t9Sy/yPjnZUuVzwEs8E/EFS1n/L7Y=";
-+  };
-+
+ 
+-  useDune2 = true;
+-
+-  doCheck = true;
++  inherit (rock) src version;
+ 
+-  buildInputs = [
+-    ppx_sexp_conv ppx_fields_conv
+-    alcotest
 +  propagatedBuildInputs = [
-+    bigstringaf
-+    hmap
++    astring
++    base64
++    cmdliner
++    fmt
 +    httpaf
-+    lwt
-+    sexplib0
-+  ];
++    httpaf-lwt-unix
++    logs
++    magic-mime
++    mirage-crypto
++    mtime
++    multipart-form-data
++    ptime
++    re
++    rock
++    tyxml
++    uri
++    yojson
+   ];
+ 
+-  propagatedBuildInputs = [
+-    opium_kernel cmdliner cohttp-lwt-unix magic-mime logs stringext
++  doCheck = true;
++  checkInputs = [
++    alcotest-lwt
+   ];
 +
 +  meta = {
-+    description = "Minimalist framework to build extensible HTTP servers and clients";
++    description = "OCaml web framework";
 +    homepage = "https://github.com/rgrinberg/opium";
 +    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.vbgl ];
++    maintainers = [ lib.maintainers.pmahoney ];
 +  };
-+
-+}
+ }
+diff --git a/pkgs/development/ocaml-modules/opium_kernel/default.nix b/pkgs/development/ocaml-modules/opium_kernel/default.nix
+deleted file mode 100644
+index 6b51443df232..000000000000
+--- a/pkgs/development/ocaml-modules/opium_kernel/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ lib
+-, buildDunePackage
+-, fetchurl
+-
+-, ppx_fields_conv
+-, ppx_sexp_conv
+-
+-, cohttp-lwt
+-, ezjsonm
+-, hmap
+-, sexplib
+-, fieldslib
+-}:
+-
+-buildDunePackage rec {
+-  pname = "opium_kernel";
+-  version = "0.18.0";
+-
+-  useDune2 = true;
+-
+-  minimumOCamlVersion = "4.04.1";
+-
+-  src = fetchurl {
+-    url = "https://github.com/rgrinberg/opium/releases/download/${version}/opium-${version}.tbz";
+-    sha256 = "0a2y9gw55psqhqli3a5ps9mfdab8r46fnbj882r2sp366sfcy37q";
+-  };
+-
+-  doCheck = true;
+-
+-  buildInputs = [
+-    ppx_sexp_conv ppx_fields_conv
+-  ];
+-
+-  propagatedBuildInputs = [
+-    hmap cohttp-lwt ezjsonm sexplib fieldslib
+-  ];
+-
+-  meta = {
+-    description = "Sinatra like web toolkit for OCaml based on cohttp & lwt";
+-    homepage = "https://github.com/rgrinberg/opium";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.pmahoney ];
+-  };
+-}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index d39e96a7c80d..566b407114c4 100644
+index 566b407114c4..6090fdbcb1e6 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1204,6 +1204,8 @@ let
+@@ -1108,8 +1108,6 @@ let
  
-     result = callPackage ../development/ocaml-modules/ocaml-result { };
+     opium = callPackage ../development/ocaml-modules/opium { };
  
-+    rock = callPackage ../development/ocaml-modules/rock { };
-+
-     samplerate = callPackage ../development/ocaml-modules/samplerate { };
+-    opium_kernel = callPackage ../development/ocaml-modules/opium_kernel { };
+-
+     opti = callPackage ../development/ocaml-modules/opti { };
  
-     secp256k1 = callPackage ../development/ocaml-modules/secp256k1 {
+     optint = callPackage ../development/ocaml-modules/optint { };
