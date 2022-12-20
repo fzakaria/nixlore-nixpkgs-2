@@ -1,136 +1,78 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] rdc: init at 5.4.1
-Date: Tue, 20 Dec 2022 11:41:47 +0000
-Message-ID: <206995.patch.6e88b0b8d3a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] hipfort: init at 5.4.1
+Date: Tue, 20 Dec 2022 11:41:48 +0000
+Message-ID: <206995.patch.ed143046b16a@nixpkgs.nixlore.dev>
 In-Reply-To: <206995@nixpkgs.nixlore.dev>
 References: <206995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/6e88b0b8d3a63dd0c8dad93ce20aa6fd21e361cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/ed143046b16a241a57575f6879d89771998883fb
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/rdc/default.nix | 123 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |   3 +
- 2 files changed, 126 insertions(+)
- create mode 100644 pkgs/development/tools/misc/rdc/default.nix
+ .../development/libraries/hipfort/default.nix | 65 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/libraries/hipfort/default.nix
 
-diff --git a/pkgs/development/tools/misc/rdc/default.nix b/pkgs/development/tools/misc/rdc/default.nix
+diff --git a/pkgs/development/libraries/hipfort/default.nix b/pkgs/development/libraries/hipfort/default.nix
 new file mode 100644
-index 000000000000..5bf6da5fa483
+index 000000000000..7f32e001ccf4
 --- /dev/null
-+++ b/pkgs/development/tools/misc/rdc/default.nix
-@@ -0,0 +1,123 @@
++++ b/pkgs/development/libraries/hipfort/default.nix
+@@ -0,0 +1,65 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, rocmUpdateScript
 +, cmake
-+, rocm-smi
-+, rocm-runtime
-+, libcap
-+, grpc
-+, protobuf
-+, openssl
-+, doxygen
-+, graphviz
-+, texlive
-+, gtest
-+, buildDocs ? true
-+, buildTests ? false
++, rocm-cmake
++, gfortran
 +}:
 +
-+let
-+  latex = lib.optionalAttrs buildDocs texlive.combine {
-+    inherit (texlive) scheme-small
-+    latexmk
-+    varwidth
-+    multirow
-+    hanging
-+    adjustbox
-+    collectbox
-+    stackengine
-+    enumitem
-+    alphalph
-+    wasysym
-+    sectsty
-+    tocloft
-+    newunicodechar
-+    etoc
-+    helvetic
-+    wasy
-+    courier;
-+  };
-+in stdenv.mkDerivation (finalAttrs: {
-+  pname = "rdc";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hipfort";
 +  version = "5.4.1";
 +
-+  outputs = [
-+    "out"
-+  ] ++ lib.optionals buildDocs [
-+    "doc"
-+  ] ++ lib.optionals buildTests [
-+    "test"
-+  ];
-+
 +  src = fetchFromGitHub {
-+    owner = "RadeonOpenCompute";
-+    repo = "rdc";
++    owner = "ROCmSoftwarePlatform";
++    repo = "hipfort";
 +    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-dYacqkRp+zVejo/4dME1K6EN8t/1EBtIynEQ+AQ4JZo=";
++    hash = "sha256-cXzNOvWIU388AU5hzLwmIGaX5DvzIJJCvgkP2BA4jao=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
-+    protobuf
-+  ] ++ lib.optionals buildDocs [
-+    doxygen
-+    graphviz
-+    latex
-+  ];
-+
-+  buildInputs = [
-+    rocm-smi
-+    rocm-runtime
-+    libcap
-+    grpc
-+    openssl
-+  ] ++ lib.optionals buildTests [
-+    gtest
++    rocm-cmake
++    gfortran
 +  ];
 +
 +  cmakeFlags = [
-+    "-DCMAKE_VERBOSE_MAKEFILE=OFF"
-+    "-DRDC_INSTALL_PREFIX=${placeholder "out"}"
-+    "-DBUILD_ROCRTEST=ON"
-+    "-DRSMI_INC_DIR=${rocm-smi}/include"
-+    "-DRSMI_LIB_DIR=${rocm-smi}/lib"
-+    "-DGRPC_ROOT=${grpc}"
++    "-DHIPFORT_COMPILER=${gfortran}/bin/gfortran"
++    "-DHIPFORT_AR=${gfortran.cc}/bin/gcc-ar"
++    "-DHIPFORT_RANLIB=${gfortran.cc}/bin/gcc-ranlib"
 +    # Manually define CMAKE_INSTALL_<DIR>
 +    # See: https://github.com/NixOS/nixpkgs/pull/197838
 +    "-DCMAKE_INSTALL_BINDIR=bin"
 +    "-DCMAKE_INSTALL_LIBDIR=lib"
 +    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DCMAKE_INSTALL_LIBEXECDIR=libexec"
-+    "-DCMAKE_INSTALL_DOCDIR=doc"
-+  ] ++ lib.optionals buildTests [
-+    "-DBUILD_TESTS=ON"
 +  ];
 +
 +  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace "file(STRINGS /etc/os-release LINUX_DISTRO LIMIT_COUNT 1 REGEX \"NAME=\")" "set(LINUX_DISTRO \"NixOS\")"
-+  '';
++    patchShebangs bin
 +
-+  postInstall = ''
-+    find $out/bin -executable -type f -exec \
-+      patchelf {} --shrink-rpath --allowed-rpath-prefixes /nix/store \;
-+  '' + lib.optionalString buildTests ''
-+    mkdir -p $test
-+    mv $out/bin/rdctst_tests $test/bin
++    substituteInPlace bin/hipfc bin/mymcpu \
++      --replace "/bin/cat" "cat"
++
++    substituteInPlace bin/CMakeLists.txt \
++      --replace "/bin/mkdir" "mkdir" \
++      --replace "/bin/cp" "cp" \
++      --replace "/bin/sed" "sed" \
++      --replace "/bin/chmod" "chmod" \
++      --replace "/bin/ln" "ln"
 +  '';
 +
 +  passthru.updateScript = rocmUpdateScript {
@@ -140,24 +82,25 @@ index 000000000000..5bf6da5fa483
 +  };
 +
 +  meta = with lib; {
-+    description = "Simplifies administration and addresses infrastructure challenges in cluster and datacenter environments";
-+    homepage = "https://github.com/RadeonOpenCompute/rdc";
-+    license = with licenses; [ mit ];
++    description = "Fortran interfaces for ROCm libraries";
++    homepage = "https://github.com/ROCmSoftwarePlatform/hipfort";
++    license = with licenses; [ mit ]; # mitx11
 +    maintainers = teams.rocm.members;
-+    broken = finalAttrs.version != rocm-smi.version;
++    broken = finalAttrs.version != stdenv.cc.version;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 55ed9745d721..ef98acff7d7a 100644
+index ef98acff7d7a..bdba30f5132c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15376,6 +15376,9 @@ with pkgs;
+@@ -15323,6 +15323,10 @@ with pkgs;
      stdenv = rocmClangStdenv;
    };
  
-+  # Best just use GCC here
-+  rdc = callPackage ../development/tools/misc/rdc { };
++  hipfort = callPackage ../development/libraries/hipfort {
++    stdenv = rocmClangStdenv;
++  };
 +
-   # Best just use GCC here
-   rocgdb = callPackage ../development/tools/misc/rocgdb {
-     elfutils = elfutils.override { enableDebuginfod = true; };
+   rccl = callPackage ../development/libraries/rccl {
+     stdenv = rocmClangStdenv;
+   };
