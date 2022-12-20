@@ -1,17 +1,15 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gallia: 1.0.3 -> 1.1.4
-Date: Tue, 20 Dec 2022 17:04:47 +0000
-Message-ID: <206209.r1224841535@nixpkgs.nixlore.dev>
-In-Reply-To: <206209@nixpkgs.nixlore.dev>
-References: <206209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dmarc-metrics-exporter: 0.6.1 -> 0.8.0
+Date: Tue, 20 Dec 2022 18:10:24 +0000
+Message-ID: <206523.c1359938260@nixpkgs.nixlore.dev>
+In-Reply-To: <206523@nixpkgs.nixlore.dev>
+References: <206523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206209#pullrequestreview-1224841535
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206523#issuecomment-1359938260
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wd15 <wd15@users.noreply.github.com>
+@dotlambda Done! :)
