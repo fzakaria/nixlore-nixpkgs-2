@@ -1,45 +1,30 @@
-From: "figsoda" <figsoda@pm.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff: 0.0.188 -> 0.0.189
-Date: Tue, 20 Dec 2022 18:43:34 +0000
-Message-ID: <207029.patch.cddecb80fa2a@nixpkgs.nixlore.dev>
-In-Reply-To: <207029@nixpkgs.nixlore.dev>
-References: <207029@nixpkgs.nixlore.dev>
+Subject: Re: blueman fails to execute ps
+Date: Tue, 20 Dec 2022 18:45:41 +0000
+Message-ID: <206676.c1359981749@nixpkgs.nixlore.dev>
+In-Reply-To: <206676@nixpkgs.nixlore.dev>
+References: <206676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207029/commits/cddecb80fa2aae32678a52715e9f76dfe56c3c8f
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206676#issuecomment-1359981749
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/charliermarsh/ruff/compare/v0.0.188...v0.0.189
+I can't even reproduce as the blueman-manager UI is empty and the menus don't expand to anything when clicked. In the terminal I see this:
 
-Changelog: https://github.com/charliermarsh/ruff/releases/tag/v0.0.189
----
- pkgs/development/tools/ruff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index f1949e8f4e10..4930b87e9458 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.188";
-+  version = "0.0.189";
- 
-   src = fetchFromGitHub {
-     owner = "charliermarsh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Xe9opiFZ68plNqs5QkkM13ADUCQGcRR7hpELnxwvT3o=";
-+    sha256 = "sha256-KyYQD9Ieg15ZT5JN4EGRusYqBkANw23ao2Of7A9tFE0=";
-   };
- 
--  cargoSha256 = "sha256-c0gma/KL4OnCppu9ZEALB3KjDyV97qZcknuncU03cm8=";
-+  cargoSha256 = "sha256-v++DabAqhcvVhKnbVtsiX8empbkDp7oTfUdYTNLpYO8=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.CoreServices
+```
+$ git checkout nixpkgs-unstable && nix-build -A blueman && ./result/bin/blueman-manager 
+Already on 'nixpkgs-unstable'
+Your branch is up to date with 'origin/nixpkgs-unstable'.
+/nix/store/wm1da52hi10mh75d53m750bzjzwkvxvn-blueman-2.3.4
+Traceback (most recent call last):
+  File "/nix/store/wm1da52hi10mh75d53m750bzjzwkvxvn-blueman-2.3.4/lib/python3.10/site-packages/blueman/main/Manager.py", line 140, in on_dbus_name_appeared
+    check_bluetooth_status(_("Bluetooth needs to be turned on for the device manager to function"),
+  File "/nix/store/wm1da52hi10mh75d53m750bzjzwkvxvn-blueman-2.3.4/lib/python3.10/site-packages/blueman/Functions.py", line 65, in check_bluetooth_status
+    if "PowerManager" not in applet.QueryPlugins():
+  File "/nix/store/1psjx5nf2gglgd59cjrnqkqpxyy5qy9p-python3.10-pygobject-3.42.2/lib/python3.10/site-packages/gi/overrides/Gio.py", line 349, in __call__
+    result = self.dbus_proxy.call_sync(self.method_name, arg_variant,
+gi.repository.GLib.GError: g-dbus-error-quark: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.blueman.Applet was not provided by any .service files (2)
+```
