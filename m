@@ -1,72 +1,74 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] rocgdb: init at 5.4.1
-Date: Tue, 20 Dec 2022 11:41:45 +0000
-Message-ID: <206995.patch.1564b189736c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] rocr-debug-agent: init at 5.4.1
+Date: Tue, 20 Dec 2022 11:41:46 +0000
+Message-ID: <206995.patch.210fe0ffaa12@nixpkgs.nixlore.dev>
 In-Reply-To: <206995@nixpkgs.nixlore.dev>
 References: <206995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/1564b189736c5777a9a5571b36e486022de4acf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995/commits/210fe0ffaa12e31a0e136e7795eec8255ad2e970
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/misc/rocgdb/default.nix | 57 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 ++
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/tools/misc/rocgdb/default.nix
+ .../libraries/rocr-debug-agent/default.nix    | 61 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/libraries/rocr-debug-agent/default.nix
 
-diff --git a/pkgs/development/tools/misc/rocgdb/default.nix b/pkgs/development/tools/misc/rocgdb/default.nix
+diff --git a/pkgs/development/libraries/rocr-debug-agent/default.nix b/pkgs/development/libraries/rocr-debug-agent/default.nix
 new file mode 100644
-index 000000000000..f9dd1d169176
+index 000000000000..2f39d33e19cf
 --- /dev/null
-+++ b/pkgs/development/tools/misc/rocgdb/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/libraries/rocr-debug-agent/default.nix
+@@ -0,0 +1,61 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, rocmUpdateScript
-+, pkg-config
-+, texinfo
-+, bison
-+, flex
-+, zlib
++, cmake
++, hip
++, git
++, rocdbgapi
++, rocm-runtime
 +, elfutils
-+, gmp
-+, ncurses
-+, expat
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocgdb";
++  pname = "rocr-debug-agent";
 +  version = "5.4.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "ROCm-Developer-Tools";
-+    repo = "ROCgdb";
++    repo = "rocr_debug_agent";
 +    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-DORPvfon32+rIk+YcO9LlUefNvvC7trmiTswg9MMuIs=";
++    hash = "sha256-5l6svWSWCxVoyr1zJabxbt5rXQMtdZtHrf9gS2PcRKc=";
 +  };
 +
 +  nativeBuildInputs = [
-+    pkg-config
-+    texinfo # For makeinfo
-+    bison
-+    flex
++    cmake
++    hip
++    git
 +  ];
 +
 +  buildInputs = [
-+    zlib
++    rocdbgapi
++    rocm-runtime
 +    elfutils
-+    gmp
-+    ncurses
-+    expat
 +  ];
 +
-+  # `-Wno-format-nonliteral` doesn't work
-+  NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
++  cmakeFlags = [
++    "-DCMAKE_MODULE_PATH=${hip}/lib/cmake/hip"
++    "-DHIP_ROOT_DIR=${hip}"
++    "-DHIP_PATH=${hip}"
++  ];
++
++  # Weird install target
++  postInstall = ''
++    rm -rf $out/src
++  '';
 +
 +  passthru.updateScript = rocmUpdateScript {
 +    name = finalAttrs.pname;
@@ -75,25 +77,26 @@ index 000000000000..f9dd1d169176
 +  };
 +
 +  meta = with lib; {
-+    description = "ROCm source-level debugger for Linux, based on GDB";
-+    homepage = "https://github.com/ROCm-Developer-Tools/ROCgdb";
-+    license = with licenses; [ gpl2 gpl3 bsd3 ];
++    description = "Library that provides some debugging functionality for ROCr";
++    homepage = "https://github.com/ROCm-Developer-Tools/rocr_debug_agent";
++    license = with licenses; [ ncsa ];
 +    maintainers = teams.rocm.members;
++    platforms = platforms.linux;
++    broken = finalAttrs.version != hip.version;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b235ecc44f7b..71abf4d7ab9d 100644
+index 71abf4d7ab9d..55ed9745d721 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15376,6 +15376,11 @@ with pkgs;
+@@ -15385,6 +15385,10 @@ with pkgs;
      stdenv = rocmClangStdenv;
    };
  
-+  # Best just use GCC here
-+  rocgdb = callPackage ../development/tools/misc/rocgdb {
-+    elfutils = elfutils.override { enableDebuginfod = true; };
++  rocr-debug-agent = callPackage ../development/libraries/rocr-debug-agent {
++    stdenv = rocmClangStdenv;
 +  };
 +
-   rocdbgapi = callPackage ../development/libraries/rocdbgapi {
-     stdenv = rocmClangStdenv;
+   rocmlir-rock = rocmlir.override {
+     buildRockCompiler = true;
    };
