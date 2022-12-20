@@ -1,421 +1,172 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] nixos/qemu-vm: refactor bootDisk generation using make-disk-image
-Date: Tue, 20 Dec 2022 21:06:41 +0000
-Message-ID: <207043.patch.5c627abaa911@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/11]_nixos/tests(treewide):_vdb_=E2=86=92_vda,_vdc_?= =?utf-8?q?=E2=86=92_vdb,_vdd_=E2=86=92_vdc,_=E2=80=A6_/_bootDevice_?= =?utf-8?q?=E2=86=92_rootDevice?=
+Date: Tue, 20 Dec 2022 21:06:42 +0000
+Message-ID: <207043.patch.9aaf8c7ae24e@nixpkgs.nixlore.dev>
 In-Reply-To: <207043@nixpkgs.nixlore.dev>
 References: <207043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207043/commits/5c627abaa911057aae070ece47a60ee0a238cd39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207043/commits/9aaf8c7ae24ed1a10d46445ae697ddfcbc9a9935
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 249 +++++++++--------------
- 1 file changed, 101 insertions(+), 148 deletions(-)
+ nixos/tests/hibernate.nix                    |  2 +-
+ nixos/tests/lvm2/systemd-stage-1.nix         |  2 +-
+ nixos/tests/systemd-initrd-btrfs-raid.nix    |  8 ++++----
+ nixos/tests/systemd-initrd-luks-keyfile.nix  |  6 +++---
+ nixos/tests/systemd-initrd-luks-password.nix | 12 ++++++------
+ nixos/tests/systemd-initrd-swraid.nix        |  6 +++---
+ 6 files changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 1b3c0e23f97d..798c39d5f27d 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -55,6 +55,11 @@ let
- 
+diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
+index cb75322ca5f9..4d0b53e95b32 100644
+--- a/nixos/tests/hibernate.nix
++++ b/nixos/tests/hibernate.nix
+@@ -63,7 +63,7 @@ in makeTest {
+         # Small root disk for installer
+         512
+       ];
+-      virtualisation.bootDevice = "/dev/vdb";
++      virtualisation.rootDevice = "/dev/vdb";
+     };
    };
  
-+  selectPartitionTableLayout = { useEFIBoot, useDefaultFilesystems }:
-+  if useDefaultFilesystems then
-+    if useEFIBoot then "efi" else "legacy"
-+  else "none";
-+
-   driveCmdline = idx: { file, driveExtraOpts, deviceExtraOpts, ... }:
-     let
-       drvId = "drive${toString idx}";
-@@ -98,7 +103,6 @@ let
-   addDeviceNames =
-     imap1 (idx: drive: drive // { device = driveDeviceName idx; });
+diff --git a/nixos/tests/lvm2/systemd-stage-1.nix b/nixos/tests/lvm2/systemd-stage-1.nix
+index 617ba77b1796..bfc58fcb07ba 100644
+--- a/nixos/tests/lvm2/systemd-stage-1.nix
++++ b/nixos/tests/lvm2/systemd-stage-1.nix
+@@ -79,7 +79,7 @@ in import ../make-test-python.nix ({ pkgs, ... }: {
+       kernelPackages = lib.mkIf (kernelPackages != null) kernelPackages;
+     };
  
--
-   # Shell script to start the VM.
-   startVM =
-     ''
-@@ -111,8 +115,23 @@ let
-       NIX_DISK_IMAGE=$(readlink -f "''${NIX_DISK_IMAGE:-${config.virtualisation.diskImage}}")
+-    specialisation.boot-lvm.configuration.virtualisation.bootDevice = "/dev/test_vg/test_lv";
++    specialisation.boot-lvm.configuration.virtualisation.rootDevice = "/dev/test_vg/test_lv";
+   };
  
-       if ! test -e "$NIX_DISK_IMAGE"; then
--          ${qemu}/bin/qemu-img create -f qcow2 "$NIX_DISK_IMAGE" \
--            ${toString config.virtualisation.diskSize}M
-+          echo "Disk image do not exist, creating the virtualisation disk image..."
-+          # If we are using a bootloader and default filesystems layout.
-+          # We have to reuse the system image layout as a backing image format (CoW)
-+          # So we can write on the top of it.
-+
-+          # If we are not using the default FS layout, potentially, we are interested into
-+          # performing operations in postDeviceCommands or at early boot on the raw device.
-+          # We can still boot through QEMU direct kernel boot feature.
-+
-+          # CoW prevent size to be attributed to an image.
-+          # FIXME: raise this issue to upstream.
-+          ${qemu}/bin/qemu-img create \
-+          ${concatStringsSep " \\\n" ([ "-f qcow2" ]
-+          ++ optional (cfg.useBootLoader && cfg.useDefaultFilesystems) "-F qcow2 -b ${systemImage}/nixos.qcow2"
-+          ++ optional (!(cfg.useBootLoader && cfg.useDefaultFilesystems)) "-o size=${toString config.virtualisation.diskSize}M"
-+          ++ [ "$NIX_DISK_IMAGE" ])}
-+          echo "Virtualisation disk image created."
-       fi
- 
-       # Create a directory for storing temporary data of the running VM.
-@@ -152,17 +171,13 @@ let
- 
-       ${lib.optionalString cfg.useBootLoader
-       ''
--        # Create a writable copy/snapshot of the boot disk.
--        # A writable boot disk can be booted from automatically.
--        ${qemu}/bin/qemu-img create -f qcow2 -F qcow2 -b ${bootDisk}/disk.img "$TMPDIR/disk.img"
--
--        NIX_EFI_VARS=$(readlink -f "''${NIX_EFI_VARS:-${cfg.efiVars}}")
-+        NIX_EFI_VARS=$(readlink -f "''${NIX_EFI_VARS:-${config.system.name}-efi-vars.fd}")
- 
-         ${lib.optionalString cfg.useEFIBoot
-         ''
-           # VM needs writable EFI vars
-           if ! test -e "$NIX_EFI_VARS"; then
--            cp ${bootDisk}/efi-vars.fd "$NIX_EFI_VARS"
-+            cp ${systemImage}/efi-vars.fd "$NIX_EFI_VARS"
-             chmod 0644 "$NIX_EFI_VARS"
-           fi
-         ''}
-@@ -198,96 +213,24 @@ let
- 
-   regInfo = pkgs.closureInfo { rootPaths = config.virtualisation.additionalPaths; };
- 
-+  # System image is akin to a complete NixOS install with
-+  # a boot partition and root partition.
-+  systemImage = import ../../lib/make-disk-image.nix {
-+    inherit pkgs config lib;
-+    additionalPaths = [ regInfo ];
-+    format = "qcow2";
-+    onlyNixStore = false;
-+    partitionTableType = selectPartitionTableLayout { inherit (cfg) useDefaultFilesystems useEFIBoot; };
-+    installBootLoader = cfg.useBootLoader && cfg.useDefaultFilesystems;
-+    touchEFIVars = cfg.useEFIBoot;
-+    diskSize = "auto";
-+    additionalSpace = "0M";
-+    copyChannel = false;
-+    OVMF = cfg.efi.OVMF;
-+  };
- 
--  # Generate a hard disk image containing a /boot partition and GRUB
--  # in the MBR.  Used when the `useBootLoader' option is set.
--  # Uses `runInLinuxVM` to create the image in a throwaway VM.
--  # See note [Disk layout with `useBootLoader`].
--  # FIXME: use nixos/lib/make-disk-image.nix.
--  bootDisk =
--    pkgs.vmTools.runInLinuxVM (
--      pkgs.runCommand "nixos-boot-disk"
--        { preVM =
--            ''
--              mkdir $out
--              diskImage=$out/disk.img
--              ${qemu}/bin/qemu-img create -f qcow2 $diskImage "60M"
--              ${if cfg.useEFIBoot then ''
--                efiVars=$out/efi-vars.fd
--                cp ${cfg.efi.variables} $efiVars
--                chmod 0644 $efiVars
--              '' else ""}
--            '';
--          buildInputs = [ pkgs.util-linux ];
--          QEMU_OPTS = "-nographic -serial stdio -monitor none"
--                      + lib.optionalString cfg.useEFIBoot (
--                        " -drive if=pflash,format=raw,unit=0,readonly=on,file=${cfg.efi.firmware}"
--                      + " -drive if=pflash,format=raw,unit=1,file=$efiVars");
--        }
--        ''
--          # Create a /boot EFI partition with 60M and arbitrary but fixed GUIDs for reproducibility
--          ${pkgs.gptfdisk}/bin/sgdisk \
--            --set-alignment=1 --new=1:34:2047 --change-name=1:BIOSBootPartition --typecode=1:ef02 \
--            --set-alignment=512 --largest-new=2 --change-name=2:EFISystem --typecode=2:ef00 \
--            --attributes=1:set:1 \
--            --attributes=2:set:2 \
--            --disk-guid=97FD5997-D90B-4AA3-8D16-C1723AEA73C1 \
--            --partition-guid=1:1C06F03B-704E-4657-B9CD-681A087A2FDC \
--            --partition-guid=2:970C694F-AFD0-4B99-B750-CDB7A329AB6F \
--            --hybrid 2 \
--            --recompute-chs /dev/vda
--
--          ${optionalString (config.boot.loader.grub.device != "/dev/vda")
--            # In this throwaway VM, we only have the /dev/vda disk, but the
--            # actual VM described by `config` (used by `switch-to-configuration`
--            # below) may set `boot.loader.grub.device` to a different device
--            # that's nonexistent in the throwaway VM.
--            # Create a symlink for that device, so that the `grub-install`
--            # by `switch-to-configuration` will hit /dev/vda anyway.
--            ''
--              ln -s /dev/vda ${config.boot.loader.grub.device}
--            ''
--          }
--
--          ${pkgs.dosfstools}/bin/mkfs.fat -F16 /dev/vda2
--          export MTOOLS_SKIP_CHECK=1
--          ${pkgs.mtools}/bin/mlabel -i /dev/vda2 ::boot
--
--          # Mount /boot; load necessary modules first.
--          ${pkgs.kmod}/bin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/nls/nls_cp437.ko.xz || true
--          ${pkgs.kmod}/bin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/nls/nls_iso8859-1.ko.xz || true
--          ${pkgs.kmod}/bin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/fat/fat.ko.xz || true
--          ${pkgs.kmod}/bin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/fat/vfat.ko.xz || true
--          ${pkgs.kmod}/bin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/efivarfs/efivarfs.ko.xz || true
--          mkdir /boot
--          mount /dev/vda2 /boot
--
--          ${optionalString config.boot.loader.efi.canTouchEfiVariables ''
--            mount -t efivarfs efivarfs /sys/firmware/efi/efivars
--          ''}
--
--          # This is needed for GRUB 0.97, which doesn't know about virtio devices.
--          mkdir /boot/grub
--          echo '(hd0) /dev/vda' > /boot/grub/device.map
--
--          # This is needed for systemd-boot to find ESP, and udev is not available here to create this
--          mkdir -p /dev/block
--          ln -s /dev/vda2 /dev/block/254:2
--
--          # Set up system profile (normally done by nixos-rebuild / nix-env --set)
--          mkdir -p /nix/var/nix/profiles
--          ln -s ${config.system.build.toplevel} /nix/var/nix/profiles/system-1-link
--          ln -s /nix/var/nix/profiles/system-1-link /nix/var/nix/profiles/system
--
--          # Install bootloader
--          touch /etc/NIXOS
--          export NIXOS_INSTALL_BOOTLOADER=1
--          ${config.system.build.toplevel}/bin/switch-to-configuration boot
--
--          umount /boot
--        '' # */
--    );
--
-+  # This image is supposed to have no side-effects on the system image.
-+  # It should be used when you do not need the bootloader.
-   storeImage = import ../../lib/make-disk-image.nix {
-     inherit pkgs config lib;
-     additionalPaths = [ regInfo ];
-@@ -295,6 +238,7 @@ let
-     onlyNixStore = true;
-     partitionTableType = "none";
-     installBootLoader = false;
-+    touchEFIVars = false;
-     diskSize = "auto";
-     additionalSpace = "0M";
-     copyChannel = false;
-@@ -306,6 +250,7 @@ in
-   imports = [
-     ../profiles/qemu-guest.nix
-     (mkRenamedOptionModule [ "virtualisation" "pathsInNixDB" ] [ "virtualisation" "additionalPaths" ])
-+    (mkRemovedOptionModule [ "virtualisation" "efiVars" ] "This option was removed, it is possible to provide a template UEFI variable with `virtualisation.efi.variables` ; if this option is important to you, open an issue")
-   ];
- 
-   options = {
-@@ -360,10 +305,35 @@ in
-     virtualisation.bootDevice =
-       mkOption {
-         type = types.path;
-+        default = lookupDriveDeviceName "root" cfg.qemu.drives;
-+        defaultText = literalExpression ''lookupDriveDeviceName "root" cfg.qemu.drives'';
-         example = "/dev/vda";
-         description =
-           lib.mdDoc ''
--            The disk to be used for the root filesystem.
-+            The disk to be used for the boot filesystem.
-+            By default, it is the same disk as the root filesystem.
-+          '';
-+        };
-+
-+    virtualisation.rootDevice =
-+      mkOption {
-+        type = types.path;
-+        default =
-+          if (cfg.useBootLoader && cfg.bootDevice == options.virtualisation.bootDevice.default)
-+          then "${cfg.bootDevice}2"
-+          else
-+            if !cfg.useBootLoader then cfg.bootDevice else null;
-+        defaultText = ''if (cfg.useBootLoader && !hasPrefix "/dev/mapper/" ''${cfg.bootDevice}) then "''${cfg.bootDevice}2" else cfg.bootDevice;'';
-+        example = "/dev/vda2";
-+        description =
-+          lib.mdDoc ''
-+            The disk or partition to be used for the root filesystem.
-+            By default :
-+
-+            - the boot disk in case you're **NOT** using a bootloader (`useBootLoader == false`)
-+            - the second partition of the boot disk in case you're using a bootloader (`useBootLoader == true` && boot device is the default one).
-+
-+            In case you are not using a default boot device, you have to set explicitly your root device.
-           '';
+   testScript = ''
+diff --git a/nixos/tests/systemd-initrd-btrfs-raid.nix b/nixos/tests/systemd-initrd-btrfs-raid.nix
+index 40fd2d4dc611..c9cdf0060b1b 100644
+--- a/nixos/tests/systemd-initrd-btrfs-raid.nix
++++ b/nixos/tests/systemd-initrd-btrfs-raid.nix
+@@ -21,14 +21,14 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+       fileSystems = lib.mkVMOverride {
+         "/".fsType = lib.mkForce "btrfs";
        };
+-      virtualisation.bootDevice = "/dev/vdc";
++      virtualisation.rootDevice = "/dev/vdb";
+     };
+   };
  
-@@ -719,10 +689,22 @@ in
+   testScript = ''
+     # Create RAID
+-    machine.succeed("mkfs.btrfs -d raid0 /dev/vdc /dev/vdd")
+-    machine.succeed("mkdir -p /mnt && mount /dev/vdc /mnt && echo hello > /mnt/test && umount /mnt")
++    machine.succeed("mkfs.btrfs -d raid0 /dev/vdb /dev/vdc")
++    machine.succeed("mkdir -p /mnt && mount /dev/vdb /mnt && echo hello > /mnt/test && umount /mnt")
+ 
+     # Boot from the RAID
+     machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-btrfs-raid.conf")
+@@ -38,7 +38,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+ 
+     # Ensure we have successfully booted from the RAID
+     assert "(initrd)" in machine.succeed("systemd-analyze")  # booted with systemd in stage 1
+-    assert "/dev/vdc on / type btrfs" in machine.succeed("mount")
++    assert "/dev/vdb on / type btrfs" in machine.succeed("mount")
+     assert "hello" in machine.succeed("cat /test")
+     assert "Total devices 2" in machine.succeed("btrfs filesystem show")
+   '';
+diff --git a/nixos/tests/systemd-initrd-luks-keyfile.nix b/nixos/tests/systemd-initrd-luks-keyfile.nix
+index 25c0c5bd866d..257243d92a1d 100644
+--- a/nixos/tests/systemd-initrd-luks-keyfile.nix
++++ b/nixos/tests/systemd-initrd-luks-keyfile.nix
+@@ -27,11 +27,11 @@ in {
+     specialisation.boot-luks.configuration = {
+       boot.initrd.luks.devices = lib.mkVMOverride {
+         cryptroot = {
+-          device = "/dev/vdc";
++          device = "/dev/vdb";
+           keyFile = "/etc/cryptroot.key";
          };
- 
-     virtualisation.efi = {
-+      OVMF = mkOption {
-+        type = types.package;
-+        default = (pkgs.OVMF.override {
-+          secureBoot = cfg.useSecureBoot;
-+        }).fd;
-+        defaultText = ''(pkgs.OVMF.override {
-+          secureBoot = cfg.useSecureBoot;
-+        }).fd;'';
-+        description =
-+        lib.mdDoc "OVMF firmware package, defaults to OVMF configured with secure boot if needed.";
-+      };
-+
-       firmware = mkOption {
-         type = types.path;
--        default = pkgs.OVMF.firmware;
--        defaultText = literalExpression "pkgs.OVMF.firmware";
-+        default = cfg.efi.OVMF.firmware;
-+        defaultText = literalExpression "cfg.efi.OVMF.firmware";
-         description =
-           lib.mdDoc ''
-             Firmware binary for EFI implementation, defaults to OVMF.
-@@ -731,8 +713,8 @@ in
- 
-       variables = mkOption {
-         type = types.path;
--        default = pkgs.OVMF.variables;
--        defaultText = literalExpression "pkgs.OVMF.variables";
-+        default = cfg.efi.OVMF.variables;
-+        defaultText = literalExpression "cfg.efi.OVMF.variables";
-         description =
-           lib.mdDoc ''
-             Platform-specific flash binary for EFI variables, implementation-dependent to the EFI firmware.
-@@ -756,18 +738,17 @@ in
-           '';
        };
+-      virtualisation.bootDevice = "/dev/mapper/cryptroot";
++      virtualisation.rootDevice = "/dev/mapper/cryptroot";
+       boot.initrd.secrets."/etc/cryptroot.key" = keyfile;
+     };
+   };
+@@ -39,7 +39,7 @@ in {
+   testScript = ''
+     # Create encrypted volume
+     machine.wait_for_unit("multi-user.target")
+-    machine.succeed("cryptsetup luksFormat -q --iter-time=1 -d ${keyfile} /dev/vdc")
++    machine.succeed("cryptsetup luksFormat -q --iter-time=1 -d ${keyfile} /dev/vdb")
  
--    virtualisation.efiVars =
-+    virtualisation.useSecureBoot =
-       mkOption {
--        type = types.str;
--        default = "./${config.system.name}-efi-vars.fd";
--        defaultText = literalExpression ''"./''${config.system.name}-efi-vars.fd"'';
-+        type = types.bool;
-+        default = false;
-         description =
-           lib.mdDoc ''
--            Path to nvram image containing UEFI variables.  The will be created
--            on startup if it does not exist.
-+            Enable Secure Boot support in the EFI firmware.
-           '';
+     # Boot from the encrypted disk
+     machine.succeed("bootctl set-default nixos-generation-1-specialisation-boot-luks.conf")
+diff --git a/nixos/tests/systemd-initrd-luks-password.nix b/nixos/tests/systemd-initrd-luks-password.nix
+index 55d0b4324b40..2dd3f304e82a 100644
+--- a/nixos/tests/systemd-initrd-luks-password.nix
++++ b/nixos/tests/systemd-initrd-luks-password.nix
+@@ -19,10 +19,10 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+     specialisation.boot-luks.configuration = {
+       boot.initrd.luks.devices = lib.mkVMOverride {
+         # We have two disks and only type one password - key reuse is in place
+-        cryptroot.device = "/dev/vdc";
+-        cryptroot2.device = "/dev/vdd";
++        cryptroot.device = "/dev/vdb";
++        cryptroot2.device = "/dev/vdc";
        };
+-      virtualisation.bootDevice = "/dev/mapper/cryptroot";
++      virtualisation.rootDevice = "/dev/mapper/cryptroot";
+       # test mounting device unlocked in initrd after switching root
+       virtualisation.fileSystems."/cryptroot2".device = "/dev/mapper/cryptroot2";
+     };
+@@ -31,9 +31,9 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+   testScript = ''
+     # Create encrypted volume
+     machine.wait_for_unit("multi-user.target")
++    machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdb -")
+     machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdc -")
+-    machine.succeed("echo -n supersecret | cryptsetup luksFormat -q --iter-time=1 /dev/vdd -")
+-    machine.succeed("echo -n supersecret | cryptsetup luksOpen   -q               /dev/vdd cryptroot2")
++    machine.succeed("echo -n supersecret | cryptsetup luksOpen   -q               /dev/vdc cryptroot2")
+     machine.succeed("mkfs.ext4 /dev/mapper/cryptroot2")
  
-+
-     virtualisation.bios =
-       mkOption {
-         type = types.nullOr types.package;
-@@ -823,27 +804,7 @@ in
-             ${opt.writableStore} = false;
+     # Boot from the encrypted disk
+@@ -47,7 +47,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+     machine.send_console("supersecret\n")
+     machine.wait_for_unit("multi-user.target")
+ 
+-    assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount")
++    assert "/dev/mapper/cryptroot on / type ext4" in machine.succeed("mount"), "/dev/mapper/cryptroot do not appear in mountpoints list"
+     assert "/dev/mapper/cryptroot2 on /cryptroot2 type ext4" in machine.succeed("mount")
+   '';
+ })
+diff --git a/nixos/tests/systemd-initrd-swraid.nix b/nixos/tests/systemd-initrd-swraid.nix
+index 28a0fb3192ae..d201ba99a204 100644
+--- a/nixos/tests/systemd-initrd-swraid.nix
++++ b/nixos/tests/systemd-initrd-swraid.nix
+@@ -20,18 +20,18 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+       services.swraid = {
+         enable = true;
+         mdadmConf = ''
+-          ARRAY /dev/md0 devices=/dev/vdc,/dev/vdd
++          ARRAY /dev/md0 devices=/dev/vdb,/dev/vdc
          '';
+       };
+       kernelModules = [ "raid0" ];
+     };
  
--    # Note [Disk layout with `useBootLoader`]
--    #
--    # If `useBootLoader = true`, we configure 2 drives:
--    # `/dev/?da` for the root disk, and `/dev/?db` for the boot disk
--    # which has the `/boot` partition and the boot loader.
--    # Concretely:
--    #
--    # * The second drive's image `disk.img` is created in `bootDisk = ...`
--    #   using a throwaway VM. Note that there the disk is always `/dev/vda`,
--    #   even though in the final VM it will be at `/dev/*b`.
--    # * The disks are attached in `virtualisation.qemu.drives`.
--    #   Their order makes them appear as devices `a`, `b`, etc.
--    # * `fileSystems."/boot"` is adjusted to be on device `b`.
--
--    # If `useBootLoader`, GRUB goes to the second disk, see
--    # note [Disk layout with `useBootLoader`].
--    boot.loader.grub.device = mkVMOverride (
--      if cfg.useBootLoader
--        then driveDeviceName 2 # second disk
--        else cfg.bootDevice
--    );
-+    boot.loader.grub.device = mkVMOverride cfg.bootDevice;
-     boot.loader.grub.gfxmodeBios = with cfg.resolution; "${toString x}x${toString y}";
+-    specialisation.boot-swraid.configuration.virtualisation.bootDevice = "/dev/disk/by-label/testraid";
++    specialisation.boot-swraid.configuration.virtualisation.rootDevice = "/dev/disk/by-label/testraid";
+   };
  
-     boot.initrd.kernelModules = optionals (cfg.useNixStoreImage && !cfg.writableStore) [ "erofs" ];
-@@ -858,10 +819,10 @@ in
-       ''
-         # If the disk image appears to be empty, run mke2fs to
-         # initialise.
--        FSTYPE=$(blkid -o value -s TYPE ${cfg.bootDevice} || true)
--        PARTTYPE=$(blkid -o value -s PTTYPE ${cfg.bootDevice} || true)
-+        FSTYPE=$(blkid -o value -s TYPE ${cfg.rootDevice} || true)
-+        PARTTYPE=$(blkid -o value -s PTTYPE ${cfg.rootDevice} || true)
-         if test -z "$FSTYPE" -a -z "$PARTTYPE"; then
--            mke2fs -t ext4 ${cfg.bootDevice}
-+            mke2fs -t ext4 ${cfg.rootDevice}
-         fi
-       '';
+   testScript = ''
+     # Create RAID
+-    machine.succeed("mdadm --create --force /dev/md0 -n 2 --level=raid0 /dev/vdc /dev/vdd")
++    machine.succeed("mdadm --create --force /dev/md0 -n 2 --level=raid0 /dev/vdb /dev/vdc")
+     machine.succeed("mkfs.ext4 -L testraid /dev/md0")
+     machine.succeed("mkdir -p /mnt && mount /dev/md0 /mnt && echo hello > /mnt/test && umount /mnt")
  
-@@ -907,7 +868,7 @@ in
-       optional cfg.writableStore "overlay"
-       ++ optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx";
- 
--    virtualisation.bootDevice = mkDefault (driveDeviceName 1);
-+    # TODO: needed? virtualisation.bootDevice = mkDefault (driveDeviceName 1);
- 
-     virtualisation.additionalPaths = [ config.system.build.toplevel ];
- 
-@@ -964,7 +925,7 @@ in
-       ])
-       (mkIf cfg.useEFIBoot [
-         "-drive if=pflash,format=raw,unit=0,readonly=on,file=${cfg.efi.firmware}"
--        "-drive if=pflash,format=raw,unit=1,file=$NIX_EFI_VARS"
-+        "-drive if=pflash,format=raw,unit=1,readonly=off,file=$NIX_EFI_VARS"
-       ])
-       (mkIf (cfg.bios != null) [
-         "-bios ${cfg.bios}/bios.bin"
-@@ -980,23 +941,14 @@ in
-         file = ''"$NIX_DISK_IMAGE"'';
-         driveExtraOpts.cache = "writeback";
-         driveExtraOpts.werror = "report";
-+        deviceExtraOpts.bootindex = "1";
-       }]
-       (mkIf cfg.useNixStoreImage [{
-         name = "nix-store";
-         file = ''"$TMPDIR"/store.img'';
--        deviceExtraOpts.bootindex = if cfg.useBootLoader then "3" else "2";
-+        deviceExtraOpts.bootindex = "2";
-         driveExtraOpts.format = if cfg.writableStore then "qcow2" else "raw";
-       }])
--      (mkIf cfg.useBootLoader [
--        # The order of this list determines the device names, see
--        # note [Disk layout with `useBootLoader`].
--        {
--          name = "boot";
--          file = ''"$TMPDIR"/disk.img'';
--          driveExtraOpts.media = "disk";
--          deviceExtraOpts.bootindex = "1";
--        }
--      ])
-       (imap0 (idx: _: {
-         file = "$(pwd)/empty${toString idx}.qcow2";
-         driveExtraOpts.werror = "report";
-@@ -1027,7 +979,8 @@ in
-     in
-       mkVMOverride (cfg.fileSystems //
-       optionalAttrs cfg.useDefaultFilesystems {
--        "/".device = cfg.bootDevice;
-+        # cfg.useBootLoader -> [ boot partition ; root partition ] layout on *root* disk
-+        "/".device = cfg.rootDevice;
-         "/".fsType = "ext4";
-         "/".autoFormat = true;
-       } //
-@@ -1057,7 +1010,7 @@ in
-       optionalAttrs cfg.useBootLoader {
-         # see note [Disk layout with `useBootLoader`]
-         "/boot" = {
--          device = "${lookupDriveDeviceName "boot" cfg.qemu.drives}2"; # 2 for e.g. `vdb2`, as created in `bootDisk`
-+          device = "${lookupDriveDeviceName "root" cfg.qemu.drives}1"; # 1 for e.g. `vda1`, as created in `systemImage`
-           fsType = "vfat";
-           noCheck = true; # fsck fails on a r/o filesystem
-         };
