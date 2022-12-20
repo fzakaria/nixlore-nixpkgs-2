@@ -1,44 +1,97 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pyatv: disable failing test
-Date: Tue, 20 Dec 2022 16:09:39 +0000
-Message-ID: <207021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pyatv: disable failing test
+Date: Tue, 20 Dec 2022 16:09:40 +0000
+Message-ID: <207021.patch.a640417220ce@nixpkgs.nixlore.dev>
+In-Reply-To: <207021@nixpkgs.nixlore.dev>
+References: <207021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207021/commits/a640417220ce9d4e2a2a5fc413364ce0e319891f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 - update disabled
 - use pythonRelaxDepsHook
 - add changelog to meta
-
-Fix build (https://hydra.nixos.org/build/202237210)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207021
-base-commit: 997d9f10ad1e4ed8f2836ad3eeb0bbfa3b43c2e4
+ .../python-modules/pyatv/default.nix          | 32 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
+index 644c346e4b0c..eb960cc49fd8 100644
+--- a/pkgs/development/python-modules/pyatv/default.nix
++++ b/pkgs/development/python-modules/pyatv/default.nix
+@@ -14,6 +14,7 @@
+ , pytest-asyncio
+ , pytest-timeout
+ , pytestCheckHook
++, pythonRelaxDepsHook
+ , pythonOlder
+ , requests
+ , srptools
+@@ -25,24 +26,39 @@ buildPythonPackage rec {
+   version = "0.10.3";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "postlund";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ng5KfW93p2/N2a6lnGbRJC6aWOQgTl0imBLdUIUlDic=";
++    hash = "sha256-ng5KfW93p2/N2a6lnGbRJC6aWOQgTl0imBLdUIUlDic=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace "pytest-runner" ""
+-    # Remove all version pinning
+-
+-    substituteInPlace base_versions.txt \
+-      --replace "protobuf==3.19.1,<4" "protobuf>=3.19.0,<4"
+   '';
+ 
++  pythonRelaxDeps = [
++    "aiohttp"
++    "async_timeout"
++    "bitarray"
++    "chacha20poly1305-reuseable"
++    "cryptography"
++    "ifaddr"
++    "mediafile"
++    "miniaudio"
++    "protobuf"
++    "requests"
++    "srptools"
++    "zeroconf"
++  ];
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
+   propagatedBuildInputs = [
+     aiohttp
+     bitarray
+@@ -72,6 +88,7 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # Test doesn't work in the sandbox
+     "tests/protocols/companion/test_companion_auth.py"
++    "tests/protocols/mrp/test_mrp_auth.py"
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -83,7 +100,8 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python client library for the Apple TV";
+     homepage = "https://github.com/postlund/pyatv";
++    changelog = "https://github.com/postlund/pyatv/blob/v${version}/CHANGES.md";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ fab ];
+   };
+ }
