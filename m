@@ -1,17 +1,18 @@
-From: "rickhull" <rickhull@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adguardhome: Add schema_version
-Date: Tue, 20 Dec 2022 00:33:11 +0000
-Message-ID: <176701.c1358678466@nixpkgs.nixlore.dev>
+Date: Tue, 20 Dec 2022 16:26:05 +0000
+Message-ID: <176701.c1359673768@nixpkgs.nixlore.dev>
 In-Reply-To: <176701@nixpkgs.nixlore.dev>
 References: <176701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176701#issuecomment-1358678466
-X-GitHub-Login: rickhull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176701#issuecomment-1359673768
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A config that just specifies services.adguardhome.enable = true; fails to work, because the cfg.settings is no longer an empty map, so the assertions trigger.
+> Can we make a test for this?
 
-Can we make a test for this?
+There is, since  #198691 got merged:
+https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/adguardhome.nix#L5
