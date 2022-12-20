@@ -1,53 +1,43 @@
-From: "x3rAx" <x3rAx@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `httpie-3.2.1` on unstable fails to install (tests are failing)
-Date: Tue, 20 Dec 2022 08:31:04 +0000
-Message-ID: <206976@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/4]_ocamlPackages.opium:_0.18.0_=E2=86=92_0.20.0?=
+Date: Tue, 20 Dec 2022 08:31:46 +0000
+Message-ID: <206977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206976
-X-GitHub-Login: x3rAx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206977
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add unstable channel:
-   ```
-   $ nix-channel --add https://nixos.org/channels/nixos-unstable nixos-unstable
-   $ nix-channel --update nixos-unstable
-   ```
-2. Set the unstable channel as temporary default:
-   ```
-   $ export NIX_PATH="nixpkgs=/nix/var/nix/profiles/per-user/$USER/channels/nixos-unstable:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/$USER/channels"
-   ```
-2. Install `httpie` either way:
-   - `nix-shell -p httpie`
-   - `nix-env -iA nixos-unstable.httpie`
-   - through `configuration.nix` and `nixos-rebuild build`
-   - through `home-manager`
+###### Description of changes
 
-### Build log
-https://gist.github.com/x3rAx/682292d32420967d5c3381119c9d7894#file-nix-httpie-bild-log-txt-L410
+https://discuss.ocaml.org/t/ann-opium-0-20-0/6955
 
-### Additional context
-One of my systems runs on unstable channel. It happens to me since 2022-12-18 when I ran `nixos-rebuild switch --upgrade`.
+###### Things done
 
-### Notify maintainers
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-@antono @relrod @schneefux @SuperSandro2000
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.83, NixOS, 23.05 (Stoat), 23.05pre435935.04f574a1c0f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(root): `"nixos-22.11"`
- - channels(x3ro): `"home-manager, n, n-22-11-22.11, nixos-unstable, nu"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+cc maintainer @pmahoney
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/206976
+GitHub: https://github.com/NixOS/nixpkgs/pull/206977
+base-commit: 3014c6792181eba45af6d6e282bb5819044c4367
