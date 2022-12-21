@@ -1,22 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/activation/bootspec: fix document output path
-Date: Wed, 21 Dec 2022 23:34:43 +0000
-Message-ID: <207157.rc1054937157@nixpkgs.nixlore.dev>
-In-Reply-To: <207157.rc1054890630@nixpkgs.nixlore.dev>
-References: <207157@nixpkgs.nixlore.dev> <207157.rc1054890630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] linux: simplify and document kernel customisation
+Date: Wed, 21 Dec 2022 23:39:36 +0000
+Message-ID: <207095.r1226895294@nixpkgs.nixlore.dev>
+In-Reply-To: <207095@nixpkgs.nixlore.dev>
+References: <207095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207157#discussion_r1054937157
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207095#pullrequestreview-1226895294
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -96,6 +96,7 @@ in {
->    blockbook-frontend = handleTest ./blockbook-frontend.nix {};
->    blocky = handleTest ./blocky.nix {};
->    boot = handleTestOn ["x86_64-linux" "aarch64-linux"] ./boot.nix {};
-> +  bootspec = handleTestOn ["x86_64-linux" "aarch64-linux"] ./bootspec.nix {};
+I'll only comment on the nixos test related stuff.
 
-I infer this is related to closure size being fixed somewhere in disk images.
+The change is ok with me. I've kept it when converting from argument to option, but it seems like we don't need it, not in nixpkgs at least. Let's add a proper error message for it though, for outside use. See comment.
