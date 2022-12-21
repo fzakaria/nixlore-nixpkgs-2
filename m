@@ -1,46 +1,46 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] php.packages.php-cs-fixer: 3.11.0 -> 3.13.1
-Date: Wed, 21 Dec 2022 11:23:50 +0000
-Message-ID: <207092.patch.f07d745b4668@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] php.packages.phpcbf: 3.6.0 -> 3.7.1
+Date: Wed, 21 Dec 2022 11:23:51 +0000
+Message-ID: <207092.patch.433f3a8a6356@nixpkgs.nixlore.dev>
 In-Reply-To: <207092@nixpkgs.nixlore.dev>
 References: <207092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207092/commits/f07d745b46689716bf1f74468faf97206d9c1f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207092/commits/433f3a8a635684d1f4d5605b0ea81645e8b8c8d4
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/php-cs-fixer/default.nix | 5 +++--
+ pkgs/development/php-packages/phpcbf/default.nix | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/php-cs-fixer/default.nix b/pkgs/development/php-packages/php-cs-fixer/default.nix
-index 7085ea167796..850145956f13 100644
---- a/pkgs/development/php-packages/php-cs-fixer/default.nix
-+++ b/pkgs/development/php-packages/php-cs-fixer/default.nix
+diff --git a/pkgs/development/php-packages/phpcbf/default.nix b/pkgs/development/php-packages/phpcbf/default.nix
+index 1cc6f46bd09d..41d81d22163d 100644
+--- a/pkgs/development/php-packages/phpcbf/default.nix
++++ b/pkgs/development/php-packages/phpcbf/default.nix
 @@ -1,14 +1,14 @@
- { mkDerivation, fetchurl, makeWrapper, lib, php }:
+ { mkDerivation, fetchurl, lib, php, makeWrapper }:
  let
-   pname = "php-cs-fixer";
--  version = "3.11.0";
-+  version = "3.13.1";
+   pname = "phpcbf";
+-  version = "3.6.0";
++  version = "3.7.1";
  in
  mkDerivation {
    inherit pname version;
  
    src = fetchurl {
-     url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
--    sha256 = "sha256-hnSHR/tDX1w/4SV6fafvUHg4JwTQJxfwKaKvEbUWJjs=";
-+    sha256 = "4bQrCjuaWN4Dbs1tkk4m1WxSb510ue7G59HA+gQ52yk=";
+     url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcbf.phar";
+-    sha256 = "04wb1imm4934mpy2hxcmqh4cn7md1vwmfii39p6mby809325b5z1";
++    sha256 = "yTwOg8vaIcIfhJzPD0tCl50gAEpaYXLtDqJw7Keub6g=";
    };
  
    dontUnpack = true;
 @@ -29,5 +29,6 @@ mkDerivation {
-     license = licenses.mit;
-     homepage = "https://cs.symfony.com/";
-     maintainers = with maintainers; [ jtojnar ] ++ teams.php.members;
+     license = licenses.bsd3;
+     homepage = "https://squizlabs.github.io/PHP_CodeSniffer/";
+     maintainers = with maintainers; [ cmcdragonkai ] ++ teams.php.members;
 +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
    };
  }
