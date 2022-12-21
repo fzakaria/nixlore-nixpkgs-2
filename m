@@ -1,43 +1,20 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_gnome.cheese:_43.alpha_=E2=86=92_43.0?=
-Date: Wed, 21 Dec 2022 12:21:58 +0000
-Message-ID: <207096.patch.6d7114db9327@nixpkgs.nixlore.dev>
-In-Reply-To: <207096@nixpkgs.nixlore.dev>
-References: <207096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.11] darwin.builder: init
+Date: Wed, 21 Dec 2022 12:26:25 +0000
+Message-ID: <207097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207096/commits/6d7114db9327d4343586dfbee1281bc634196d41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207097
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/cheese/-/compare/43.alpha...43.0
+Bot-based backport to `release-22.11`, triggered by a label in #206951.
 
-The only non-translation change is "Remove glibc debug environment variables".
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-(cherry picked from commit 766d49f1ec0ec51a6b3d483247818926dd7b946e)
 ---
- pkgs/desktops/gnome/apps/cheese/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/apps/cheese/default.nix b/pkgs/desktops/gnome/apps/cheese/default.nix
-index 4001e358e851..68d94abb33b6 100644
---- a/pkgs/desktops/gnome/apps/cheese/default.nix
-+++ b/pkgs/desktops/gnome/apps/cheese/default.nix
-@@ -34,13 +34,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cheese";
--  version = "43.alpha";
-+  version = "43.0";
- 
-   outputs = [ "out" "man" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/cheese/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "utrp972m+lch2regi4I3p15TJcDJpmlJj/VPdyFG5M8=";
-+    sha256 = "dFdMSjwycyfxotbQs/k3vir7B6YVm21425wZLeZmfws=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/207097
+base-commit: aef2968b378a83f46c0bf7f01eb3762ba9258e9c
