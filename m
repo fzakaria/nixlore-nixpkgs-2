@@ -1,27 +1,27 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] retroarch: add with{Assets,CoreInfo} options, libretro: unstable-2022-11-21 -> unstable-2022-12-20
-Date: Wed, 21 Dec 2022 19:04:19 +0000
-Message-ID: <206707.rc1054729040@nixpkgs.nixlore.dev>
-In-Reply-To: <206707.rc1054434759@nixpkgs.nixlore.dev>
-References: <206707@nixpkgs.nixlore.dev> <206707.rc1054434759@nixpkgs.nixlore.dev>
+Date: Wed, 21 Dec 2022 19:04:50 +0000
+Message-ID: <206707.rc1054729663@nixpkgs.nixlore.dev>
+In-Reply-To: <206707.rc1054442013@nixpkgs.nixlore.dev>
+References: <206707@nixpkgs.nixlore.dev> <206707.rc1054442013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206707#discussion_r1054729040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206707#discussion_r1054729663
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/retroarch/retroarch-assets.nix b/pkgs/applications/emulators/retroarch/retroarch-assets.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2199,7 +2199,11 @@ with pkgs;
 > [...]
-> +    hash = "sha256-j1npVKEknq7hpFr/XfST2GNHI5KnEYjZAM0dw4tMsYk=";
-> +  };
-> +
-> +  makeFlags = [
-> +    "PREFIX=$(out)"
-> +    # By default install in $(PREFIX)/share/libretro/assets
-> +    # that is not in RetroArch's assets path
-> +    "INSTALLDIR=$(PREFIX)/share/retroarch/assets"
+>    libretro = recurseIntoAttrs
+>      (callPackage ../applications/emulators/retroarch/cores.nix {
+> -      retroarch = retroarchBare;
+> +      retroarch = retroarchBare.override {
+> +        # Avoid core rebuilds in case of bumps in either assets or core info files
+> +        withAssets = false;
+> +        withCoreInfo = false;
+> +      };
 
-Wow. Upstream continue to surprise me.
+Ok.
