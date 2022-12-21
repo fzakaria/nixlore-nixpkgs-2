@@ -1,21 +1,23 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-monitored: init + nixos module
-Date: Wed, 21 Dec 2022 23:47:13 +0000
-Message-ID: <207108.c1362226097@nixpkgs.nixlore.dev>
-In-Reply-To: <207108@nixpkgs.nixlore.dev>
-References: <207108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/activation/bootspec: make initrd optional, serialize system, precise extensions' type
+Date: Wed, 21 Dec 2022 23:47:25 +0000
+Message-ID: <207163.rc1054944191@nixpkgs.nixlore.dev>
+In-Reply-To: <207163.rc1054893904@nixpkgs.nixlore.dev>
+References: <207163@nixpkgs.nixlore.dev> <207163.rc1054893904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207108#issuecomment-1362226097
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207163#discussion_r1054944191
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like this a lot, but I feel it should be kept outside `nixpkgs` and packaged like any other C++ program.
+> diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
+> @@ -19,13 +19,15 @@ let
+>            (builtins.toJSON
+>            {
+>              v1 = {
+> +              system = config.boot.kernelPackages.stdenv.hostPlatform.system;
 
-If you like, I'm happy to help you get a repo in `nix-community` to host this code.
-
-I'm generally against non-packaging code living in nixpkgs because the repo is already too large as it is, and it can be surprising for the source to live inside nixpkgs for users.
-
-This is a non-blocking objection.
+Anything that isn't `config.nixpkgs.*system` is good, because those were trash.
+I would've been happy with `pkgs.stdenv.hostPlatform.system`, but taking it from the kernel is perhaps more accurate? Anyway, lgtm.
