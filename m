@@ -1,25 +1,15 @@
-From: "TyberiusPrime" <TyberiusPrime@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kent: restore building version 404
-Date: Wed, 21 Dec 2022 12:43:21 +0000
-Message-ID: <206991.rc1054345363@nixpkgs.nixlore.dev>
-In-Reply-To: <206991.rc1053348249@nixpkgs.nixlore.dev>
-References: <206991@nixpkgs.nixlore.dev> <206991.rc1053348249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] praat: 6.3.02 -> 6.3.03
+Date: Wed, 21 Dec 2022 12:48:45 +0000
+Message-ID: <206784.merged.1671626925@nixpkgs.nixlore.dev>
+In-Reply-To: <206784@nixpkgs.nixlore.dev>
+References: <206784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206991#discussion_r1054345363
-X-GitHub-Login: TyberiusPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206784
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/kent/default.nix b/pkgs/applications/science/biology/kent/default.nix
-> @@ -30,6 +30,11 @@ stdenv.mkDerivation rec {
->  
->      substituteInPlace ./src/hg/sqlEnvTest.sh \
->        --replace "which mysql_config" "${which}/bin/which ${libmysqlclient}/bin/mysql_config"
-> +
-> +    # https://github.com/ucscGenomeBrowser/kent/pull/54/commits
-> +    substituteInPlace ./src/inc/htmshell.h \
-> +      --replace "jmp_buf htmlRecover" "extern jmp_buf htmlRecover"
-
-As requested.
+Merged into master as bd3bae91026d043deca13c4901e69bfa78823cfe.
