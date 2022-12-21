@@ -1,20 +1,23 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Speed up application startup by using `ld.so.cache`
-Date: Wed, 21 Dec 2022 12:05:45 +0000
-Message-ID: <207061.c1361232414@nixpkgs.nixlore.dev>
-In-Reply-To: <207061@nixpkgs.nixlore.dev>
-References: <207061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] php: bump packages
+Date: Wed, 21 Dec 2022 12:12:16 +0000
+Message-ID: <207092.c1361238309@nixpkgs.nixlore.dev>
+In-Reply-To: <207092@nixpkgs.nixlore.dev>
+References: <207092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207061#issuecomment-1361232414
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207092#issuecomment-1361238309
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> buildEnv (and presumably symlinkJoin and friends) don't seem to like the approach :(
+> Grumphp hasn't been updated to its latest version since the `.phar` file is not available in the release assets.
+> 
+> I already ping the Grumphp's author @veewee on Mastodon, I guess we will have news about that soon.
+> 
+> Note: We could use https://github.com/phpro/grumphp-shim in the `src` and get the `.phar` from there as well.
 
-Adding `etc/ldconfig.so.cache` to this block will fix `buildEnv`:
-https://github.com/NixOS/nixpkgs/blob/339ff0387aa51495586b69c9052e573465126bcb/pkgs/build-support/buildenv/builder.pl#L125-133
+In the end, I switched Grumphp's src to https://github.com/phpro/grumphp-shim so we have the certitude that upgrading won't be a problem in the future.
 
-Not sure what to do about `symlinkJoin`, though; maybe it doesn't suffer from this issue (or at least won't fail to build)? Will test ASAP.
+![image](https://user-images.githubusercontent.com/252042/208902621-6b8167ce-20b8-4ebf-8411-c03263d53b34.png)
