@@ -1,15 +1,24 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-watcher: use apple sdk11
-Date: Wed, 21 Dec 2022 13:37:07 +0000
-Message-ID: <203519.c1361322255@nixpkgs.nixlore.dev>
-In-Reply-To: <203519@nixpkgs.nixlore.dev>
-References: <203519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.sfepy: 2022.1 -> 2022.3
+Date: Wed, 21 Dec 2022 21:11:35 +0000
+Message-ID: <203386.c1362093933@nixpkgs.nixlore.dev>
+In-Reply-To: <203386@nixpkgs.nixlore.dev>
+References: <203386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203519#issuecomment-1361322255
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203386#issuecomment-1362093933
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Curious, fails for me the same way on recent nixpkgs, can try to bisect it, I think it was helping before
+Result of `nixpkgs-review pr 203386` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python310Packages.pyvista
+- python310Packages.scooby
+- python310Packages.sfepy
+- python39Packages.pyvista
+- python39Packages.scooby
+- python39Packages.sfepy
