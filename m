@@ -1,39 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/no-x-libs: add mpv-unwrapped, gst_all_1.gst-plugins-base
-Date: Wed, 21 Dec 2022 18:05:03 +0000
-Message-ID: <207134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/no-x-libs: add gst_all_1.gst-plugins-base, turn gstreamer back on for libextractor
+Date: Wed, 21 Dec 2022 18:05:04 +0000
+Message-ID: <207134.patch.78c276f9b144@nixpkgs.nixlore.dev>
+In-Reply-To: <207134@nixpkgs.nixlore.dev>
+References: <207134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207134/commits/78c276f9b14436ca2ea45a90d53a3e221a7689d5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207134
-base-commit: 3826707676f7d900bf3f86d6595c86c7a683475c
+ nixos/modules/config/no-x-libs.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+index 70e265a65a60..3c964cb20913 100644
+--- a/nixos/modules/config/no-x-libs.nix
++++ b/nixos/modules/config/no-x-libs.nix
+@@ -33,10 +33,13 @@ with lib;
+       ffmpeg_4 = super.ffmpeg_4-headless;
+       ffmpeg_5 = super.ffmpeg_5-headless;
+       gobject-introspection = super.gobject-introspection.override { x11Support = false; };
++      gst_all_1 = super.gst_all_1 // {
++        gst-plugins-base = super.gst_all_1.gst-plugins-base.override { enableX11 = false; };
++      };
+       gpsd = super.gpsd.override { guiSupport = false; };
+       imagemagick = super.imagemagick.override { libX11Support = false; libXtSupport = false; };
+       imagemagickBig = super.imagemagickBig.override { libX11Support = false; libXtSupport = false; };
+-      libextractor = super.libextractor.override { gstreamerSupport = false; gtkSupport = false; };
++      libextractor = super.libextractor.override { gtkSupport = false; };
+       libva = super.libva-minimal;
+       limesuite = super.limesuite.override { withGui = false; };
+       msmtp = super.msmtp.override { withKeyring = false; };
