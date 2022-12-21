@@ -1,31 +1,24 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] systemd: use gnupg.override instead of callPackage
-Date: Wed, 21 Dec 2022 07:54:29 +0000
-Message-ID: <207071.patch.05e6f8e36f0a@nixpkgs.nixlore.dev>
-In-Reply-To: <207071@nixpkgs.nixlore.dev>
-References: <207071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.rns: 0.4.2 -> 0.4.3, python310Packages.lxmf: 0.2.6 -> 0.2.7, python310Packages.nomadnet: 0.2.8 -> 0.3.0
+Date: Wed, 21 Dec 2022 07:57:30 +0000
+Message-ID: <207068.c1360971972@nixpkgs.nixlore.dev>
+In-Reply-To: <207068@nixpkgs.nixlore.dev>
+References: <207068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207071/commits/05e6f8e36f0afaa8c5f0f66eeba4b61afa324058
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207068#issuecomment-1360971972
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 207068` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 92961bc1e1f9..997027557622 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26136,7 +26136,7 @@ with pkgs;
-     # break some cyclic dependencies
-     util-linux = util-linuxMinimal;
-     # provide a super minimal gnupg used for systemd-machined
--    gnupg = callPackage ../tools/security/gnupg/23.nix {
-+    gnupg = gnupg.override {
-       enableMinimal = true;
-       guiSupport = false;
-     };
+  6 packages built:
+
+- python310Packages.lxmf
+- python310Packages.nomadnet
+- python310Packages.rns
+- python39Packages.lxmf
+- python39Packages.nomadnet
+- python39Packages.rns
