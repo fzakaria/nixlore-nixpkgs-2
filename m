@@ -1,25 +1,19 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "richousrick" <richousrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usql: 0.13.3 -> 0.13.4
-Date: Wed, 21 Dec 2022 19:59:21 +0000
-Message-ID: <207143.c1362024276@nixpkgs.nixlore.dev>
-In-Reply-To: <207143@nixpkgs.nixlore.dev>
-References: <207143@nixpkgs.nixlore.dev>
+Subject: Re: Invalid nftables configuration flushes rulesets.
+Date: Wed, 21 Dec 2022 20:02:48 +0000
+Message-ID: <207058.c1362027894@nixpkgs.nixlore.dev>
+In-Reply-To: <207058@nixpkgs.nixlore.dev>
+References: <207058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207143#issuecomment-1362024276
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207058#issuecomment-1362027894
+X-GitHub-Login: richousrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ ./result/bin/usql sqlite://test
-Connected with driver sqlite3 (SQLite3 3.39.4)
-Type "help" for help.
+Ahh sorry, I was not aware of that. 
+Did I misunderstand the documentation, or is it incorrect where it says that the ruleset will be updated atomically?
+https://github.com/NixOS/nixpkgs/blob/0938d73bb143f4ae037143572f11f4338c7b2d1c/nixos/modules/services/networking/nftables.nix#L94
 
-sq:test=> select cos(pi());
- cos(pi()) 
------------
-        -1 
-(1 row)
-```
+I read that as meaning that the changes will be automatically applied after rebuild, not after restart.
