@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "luizirber" <luizirber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.screed: init at 1.1.1
-Date: Wed, 21 Dec 2022 19:36:25 +0000
-Message-ID: <205878.rc1054776457@nixpkgs.nixlore.dev>
-In-Reply-To: <205878.patch.105c76e711cb@nixpkgs.nixlore.dev>
-References: <205878@nixpkgs.nixlore.dev> <205878.patch.105c76e711cb@nixpkgs.nixlore.dev>
+Date: Wed, 21 Dec 2022 20:00:45 +0000
+Message-ID: <205878.rc1054794775@nixpkgs.nixlore.dev>
+In-Reply-To: <205878.rc1054776457@nixpkgs.nixlore.dev>
+References: <205878@nixpkgs.nixlore.dev> <205878.rc1054776457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878#discussion_r1054776457
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878#discussion_r1054794775
+X-GitHub-Login: luizirber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "Test_fa_shell_command"
 > +    "Test_fq_shell_command"
 
-Please add a short comment why those are disabled
+Done. I'll fix upstream for the next release and make sure they work in nix too.
