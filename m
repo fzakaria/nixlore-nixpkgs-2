@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] online-judge-template-generator: init at 4.8.1
-Date: Sun, 04 Dec 2022 21:54:48 +0000
-Message-ID: <156712.merged.1670190888@nixpkgs.nixlore.dev>
-In-Reply-To: <156712@nixpkgs.nixlore.dev>
-References: <156712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadd-notification-center: 2022-04-20 -> 2022-11-07 and build from source
+Date: Wed, 21 Dec 2022 11:50:08 +0000
+Message-ID: <156621.c1361217665@nixpkgs.nixlore.dev>
+In-Reply-To: <156621@nixpkgs.nixlore.dev>
+References: <156621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156712
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156621#issuecomment-1361217665
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 305f164ce3d777f9f8f40da59b6a8691bff3962e.
+@SuperSandro2000 Can you maybe review it again? From what I see @S-NA incorporated all your suggestions 🙂
