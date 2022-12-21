@@ -1,45 +1,27 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsyslog: 8.2210.0 -> 8.2212.0
-Date: Wed, 21 Dec 2022 20:15:22 +0000
-Message-ID: <207145.patch.e12cb295ca3a@nixpkgs.nixlore.dev>
-In-Reply-To: <207145@nixpkgs.nixlore.dev>
-References: <207145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Obsidian: 1.0.3 -> 1.1.8
+Date: Wed, 21 Dec 2022 20:16:25 +0000
+Message-ID: <207111.rc1054806432@nixpkgs.nixlore.dev>
+In-Reply-To: <207111.patch.ed7783aad6a2@nixpkgs.nixlore.dev>
+References: <207111@nixpkgs.nixlore.dev> <207111.patch.ed7783aad6a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207145/commits/e12cb295ca3ace996f505c32ce7428189efbea10
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207111#discussion_r1054806432
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/rsyslog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+> @@ -12,20 +12,20 @@
+> [...]
+>    inherit (stdenv.hostPlatform) system;
+>    pname = "obsidian";
+> -  version = "1.0.3";
+> +  version = "1.1.8";
+>    appname = "Obsidian";
+>    meta = with lib; {
+> -    description = "A powerful knowledge base that works on top of a local folder of plain text Markdown files";
+> +    description = "A powerful and extensible knowledge base that works on top of your local folder of plain text files.";
 
-diff --git a/pkgs/tools/system/rsyslog/default.nix b/pkgs/tools/system/rsyslog/default.nix
-index fdb7bba0a3eb..09be16b1c945 100644
---- a/pkgs/tools/system/rsyslog/default.nix
-+++ b/pkgs/tools/system/rsyslog/default.nix
-@@ -62,11 +62,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rsyslog";
--  version = "8.2210.0";
-+  version = "8.2212.0";
- 
-   src = fetchurl {
-     url = "https://www.rsyslog.com/files/download/rsyslog/${pname}-${version}.tar.gz";
--    hash = "sha256-ZD7ieROdaUoHyf8/8Q3FITvfh0mD0n03NSXpXgX6CU0=";
-+    hash = "sha256-U7Wahy49xzhM3BSavpdEkWd29wV9kF899nItLrGwTzU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -187,7 +187,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.rsyslog.com/";
-     description = "Enhanced syslog implementation";
-     changelog = "https://raw.githubusercontent.com/rsyslog/rsyslog/v${version}/ChangeLog";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ ];
-   };
+Does not fit the contributing rules.
