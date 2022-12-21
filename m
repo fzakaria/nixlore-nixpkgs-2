@@ -1,44 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: 7.86.0 -> 7.87.0
-Date: Wed, 21 Dec 2022 22:14:48 +0000
-Message-ID: <207158.patch.c44fb852ce2c@nixpkgs.nixlore.dev>
-In-Reply-To: <207158@nixpkgs.nixlore.dev>
-References: <207158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
+Date: Wed, 21 Dec 2022 22:14:57 +0000
+Message-ID: <207115.rc1054882975@nixpkgs.nixlore.dev>
+In-Reply-To: <207115.patch.da470200dfef@nixpkgs.nixlore.dev>
+References: <207115@nixpkgs.nixlore.dev> <207115.patch.da470200dfef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207158/commits/c44fb852ce2cf9edff9a8825419a820fc80884d8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1054882975
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://daniel.haxx.se/blog/2022/12/21/curl-7-87-0/
-https://curl.se/docs/CVE-2022-43551.html
-https://curl.se/docs/CVE-2022-43552.html
+> diff --git a/pkgs/os-specific/linux/freeipa/default.nix b/pkgs/os-specific/linux/freeipa/default.nix
+> @@ -0,0 +1,97 @@
+> +{ stdenv, lib, fetchurl, writeText, pkgconfig, autoconf, automake, kerberos,
+> +  openldap, popt, sasl, curl, xmlrpc_c, ding-libs, p11-kit, gettext, nspr, nss,
+> +  dirsrv, svrcore, libuuid, talloc, tevent, samba, libunistring, libverto,
+> +  libpwquality, systemd, python3, bind, pyhbac, jre, rhino, lesscpy, jansson,
+> +  git }:
 
-Fixes: CVE-2022-43551, CVE-2022-43552
----
- pkgs/tools/networking/curl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 6d5f28e7a82f..311e9e1b8c76 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -47,14 +47,14 @@ assert !(opensslSupport && wolfsslSupport);
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "7.86.0";
-+  version = "7.87.0";
- 
-   src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/curl-${finalAttrs.version}.tar.bz2"
-       "https://github.com/curl/curl/releases/download/curl-${finalAttrs.version}/curl-${finalAttrs.version}.tar.bz2"
-     ];
--    sha256 = "sha256-9cpp2wPuoX+ocFvfsan1jXakbJAQUYEJuzjzExN+Cig=";
-+    hash = "sha256-XW4Sh2G3EQlG0Sdq/28PJm8rcm9eYZ9+CgV6R0FV8wc=";
-   };
- 
-   patches = [
+```suggestion
+{ stdenv, lib, fetchurl, writeText, pkgconfig, autoconf, automake, kerberos
+, openldap, popt, sasl, curl, xmlrpc_c, ding-libs, p11-kit, gettext, nspr, nss
+, dirsrv, svrcore, libuuid, talloc, tevent, samba, libunistring, libverto
+, libpwquality, systemd, python3, bind, pyhbac, jre, rhino, lesscpy, jansson
+}:
+```
+Please cleanup other unused inputs. deadnix can help with that.
