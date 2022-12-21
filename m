@@ -1,105 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "gdamjan-loka" <gdamjan-loka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dtv-scan-tables: 2020-05-18 -> 2022-10-27
-Date: Wed, 21 Dec 2022 16:00:53 +0000
-Message-ID: <207118.patch.b948496d975b@nixpkgs.nixlore.dev>
-In-Reply-To: <207118@nixpkgs.nixlore.dev>
-References: <207118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: 252.3 -> 252.4
+Date: Wed, 21 Dec 2022 16:04:31 +0000
+Message-ID: <207119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207118/commits/b948496d975bc5866b0c9b73af547a86ae4307e5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207119
+X-GitHub-Login: gdamjan-loka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extracted from tvheadend and exposed as top-level attribute.
----
- pkgs/data/misc/dtv-scan-tables/default.nix | 32 ++++++++++++++++++++++
- pkgs/servers/tvheadend/default.nix         | 14 +---------
- pkgs/top-level/all-packages.nix            |  2 ++
- 3 files changed, 35 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/data/misc/dtv-scan-tables/default.nix
+also fixes an security issue with systemd-coredump: https://www.openwall.com/lists/oss-security/2022/12/21/3
 
-diff --git a/pkgs/data/misc/dtv-scan-tables/default.nix b/pkgs/data/misc/dtv-scan-tables/default.nix
-new file mode 100644
-index 000000000000..741823871f4a
---- /dev/null
-+++ b/pkgs/data/misc/dtv-scan-tables/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, v4l-utils
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "dtv-scan-tables";
-+  version = "20221027";
-+
-+  src = fetchFromGitHub {
-+    owner = "tvheadend";
-+    repo = "dtv-scan-tables";
-+    rev = "2a3dbfbab129c00d3f131c9c2f06b2be4c06fec6";
-+    hash = "sha256-bJ+naUs3TDFul4PmpnWYld3j1Se+1X6U9jnECe3sno0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    v4l-utils
-+  ];
-+
-+  installFlags = [
-+    "DATADIR=$(out)"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Digital TV scan tables";
-+    homepage = "https://github.com/tvheadend/dtv-scan-tables";
-+    license = with licenses; [ gpl2Only lgpl21Only ];
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/servers/tvheadend/default.nix b/pkgs/servers/tvheadend/default.nix
-index b46588e41d7e..72945ffaedbb 100644
---- a/pkgs/servers/tvheadend/default.nix
-+++ b/pkgs/servers/tvheadend/default.nix
-@@ -13,6 +13,7 @@
- , avahi
- , bzip2
- , dbus
-+, dtv-scan-tables
- , ffmpeg
- , gettext
- , gnutar
-@@ -25,19 +26,6 @@
- 
- let
-   version = "4.2.8";
--
--  dtv-scan-tables = stdenv.mkDerivation {
--    pname = "dtv-scan-tables";
--    version = "2020-05-18";
--    src = fetchFromGitHub {
--      owner = "tvheadend";
--      repo = "dtv-scan-tables";
--      rev = "e3138a506a064f6dfd0639d69f383e8e576609da";
--      sha256 = "19ac9ds3rfc2xrqcywsbd1iwcpv7vmql7gp01iikxkzcgm2g2b6w";
--    };
--    nativeBuildInputs = [ v4l-utils ];
--    installFlags = [ "DATADIR=$(out)" ];
--  };
- in stdenv.mkDerivation {
-   pname = "tvheadend";
-   inherit version;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a8e4e17ac52e..15f028b6da95 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -458,6 +458,8 @@ with pkgs;
- 
-   dsq = callPackage ../tools/misc/dsq { };
- 
-+  dtv-scan-tables = callPackage ../data/misc/dtv-scan-tables { };
-+
-   dufs = callPackage ../servers/http/dufs {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207119
+base-commit: dac3b0d87329edf225ea7d2ed68b9ab79ca8c53b
