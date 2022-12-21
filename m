@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gkraken: Fix wrapping
-Date: Wed, 21 Dec 2022 10:11:30 +0000
-Message-ID: <206789.c1361116556@nixpkgs.nixlore.dev>
-In-Reply-To: <206789@nixpkgs.nixlore.dev>
-References: <206789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-chameleon-gnupg: init at 0.1.1
+Date: Wed, 21 Dec 2022 10:29:51 +0000
+Message-ID: <206997.rc1054227946@nixpkgs.nixlore.dev>
+In-Reply-To: <206997.rc1053241174@nixpkgs.nixlore.dev>
+References: <206997@nixpkgs.nixlore.dev> <206997.rc1053241174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206789#issuecomment-1361116556
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206997#discussion_r1054227946
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #207085 for `release-22.11`.
+> diff --git a/pkgs/tools/security/sequoia-chameleon-gnupg/default.nix b/pkgs/tools/security/sequoia-chameleon-gnupg/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  cargoHash = "sha256-rnZPZY4mg18Plwcrppn7a1+H6CI/A4ntQ5TsZvi6kcA=";
+> +
+> +  nativeBuildInputs = [ rustPlatform.bindgenHook pkg-config ];
+> +  buildInputs = [ nettle ];
+> +
+> +  # gpgconf: error creating socket directory
+> +  doCheck = false;
+
+@NickCao would you like to keep things as are regarding the tests?
