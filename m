@@ -1,15 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: 2022.12.7 -> 2022.12.8
-Date: Wed, 21 Dec 2022 18:29:57 +0000
-Message-ID: <207132.merged.1671647397@nixpkgs.nixlore.dev>
-In-Reply-To: <207132@nixpkgs.nixlore.dev>
-References: <207132@nixpkgs.nixlore.dev>
+Subject: Re: Invalid nftables configuration flushes rulesets.
+Date: Wed, 21 Dec 2022 18:36:37 +0000
+Message-ID: <207058.c1361854002@nixpkgs.nixlore.dev>
+In-Reply-To: <207058@nixpkgs.nixlore.dev>
+References: <207058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207132
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207058#issuecomment-1361854002
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51850fafcc93ef0e307ae6265e9948df59e7b625.
+NixOS cannot automatically track changes in the ruleset file.
+It's best to write rules in a nix file. Example:
+```
+  networking = {
+    nftables.ruleset = ''
+      table inet filter {
+        chain INPUT {
+          type filter hook input priority filter; policy drop;
+...
+        }
+        chain OUTPUT {
+          type filter hook output priority filter; policy accept;
+        }
+        chain FORWARD {
+          type filter hook forward priority filter; policy drop;
+        }
+      }
+    '';
+  };
+
+```
