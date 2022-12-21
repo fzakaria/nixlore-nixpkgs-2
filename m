@@ -1,21 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calibre: Fix File Open Dialog
-Date: Wed, 21 Dec 2022 15:40:55 +0000
-Message-ID: <206580.c1361520348@nixpkgs.nixlore.dev>
+Date: Wed, 21 Dec 2022 15:57:52 +0000
+Message-ID: <206580.c1361556586@nixpkgs.nixlore.dev>
 In-Reply-To: <206580@nixpkgs.nixlore.dev>
 References: <206580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206580#issuecomment-1361520348
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206580#issuecomment-1361556586
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> dropped the removal of the qtwrapper. it's still needed and removing it could break some functionality
-> ```
-> $ XDG_DATA_DIRS= ./result/bin/calibre
-> qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
-> ```
+I came to make a PR for this same issue, and found this. 
+However my patch only required adding the `wrapGAppsHook`.
+You can see here: https://github.com/dvn0/nixpkgs/commit/a76f6d04ca07c2d091f5128fc8e1573ee3b16d97
 
-Thanks! Haven't tested it on another DE
+I don't know enough to meaningfully compare the pros/cons of either patch.
