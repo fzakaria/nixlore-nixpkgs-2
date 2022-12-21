@@ -1,30 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
-Date: Wed, 21 Dec 2022 22:14:40 +0000
-Message-ID: <207115.rc1054882834@nixpkgs.nixlore.dev>
-In-Reply-To: <207115.patch.da470200dfef@nixpkgs.nixlore.dev>
-References: <207115@nixpkgs.nixlore.dev> <207115.patch.da470200dfef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: 7.86.0 -> 7.87.0
+Date: Wed, 21 Dec 2022 22:14:47 +0000
+Message-ID: <207158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1054882834
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207158
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/freeipa/default.nix b/pkgs/os-specific/linux/freeipa/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +    six ldap dns netaddr netifaces gssapi dogtag-pki pyasn1 pyhbac cffi lxml
-> +    dbus-python cryptography memcached qrcode pyusb yubico setuptools jinja2
-> +    augeas samba
-> +  ];
-> +in
-> +stdenv.mkDerivation rec {
-> +  inherit name;
-> +  inherit version;
+https://daniel.haxx.se/blog/2022/12/21/curl-7-87-0/
+https://curl.se/docs/CVE-2022-43551.html
+https://curl.se/docs/CVE-2022-43552.html
 
-```suggestion
-  pname = "freeipa";
-  version = "4.10.1";
-```
+Fixes: CVE-2022-43551, CVE-2022-43552
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s) *against master*
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207158
+base-commit: 5dff7733aac371c0390b2e8b52935883e4762031
