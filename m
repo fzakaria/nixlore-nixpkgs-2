@@ -1,27 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] retroarch: add with{Assets,CoreInfo} options, libretro: unstable-2022-11-21 -> unstable-2022-12-20
-Date: Wed, 21 Dec 2022 19:04:50 +0000
-Message-ID: <206707.rc1054729663@nixpkgs.nixlore.dev>
-In-Reply-To: <206707.rc1054442013@nixpkgs.nixlore.dev>
-References: <206707@nixpkgs.nixlore.dev> <206707.rc1054442013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneDNN: 2.7.1 -> 3.0
+Date: Wed, 21 Dec 2022 19:33:29 +0000
+Message-ID: <207028.merged.1671651209@nixpkgs.nixlore.dev>
+In-Reply-To: <207028@nixpkgs.nixlore.dev>
+References: <207028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206707#discussion_r1054729663
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207028
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2199,7 +2199,11 @@ with pkgs;
-> [...]
->    libretro = recurseIntoAttrs
->      (callPackage ../applications/emulators/retroarch/cores.nix {
-> -      retroarch = retroarchBare;
-> +      retroarch = retroarchBare.override {
-> +        # Avoid core rebuilds in case of bumps in either assets or core info files
-> +        withAssets = false;
-> +        withCoreInfo = false;
-> +      };
-
-Ok.
+Merged into master as 5f52d2306b05f6922e1da1e9bac1bb5d2ed50745.
