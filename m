@@ -1,37 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/no-x-libs: add gst_all_1.gst-plugins-base, turn gstreamer back on for libextractor
-Date: Wed, 21 Dec 2022 18:05:04 +0000
-Message-ID: <207134.patch.78c276f9b144@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/no-x-libs: add mpv-unwrapped
+Date: Wed, 21 Dec 2022 18:05:05 +0000
+Message-ID: <207134.patch.c5551f19e5d7@nixpkgs.nixlore.dev>
 In-Reply-To: <207134@nixpkgs.nixlore.dev>
 References: <207134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207134/commits/78c276f9b14436ca2ea45a90d53a3e221a7689d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207134/commits/c5551f19e5d76d3ed1e83fbc659686a56a297cb4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/no-x-libs.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/modules/config/no-x-libs.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
-index 70e265a65a60..3c964cb20913 100644
+index 3c964cb20913..9c83a44d7b0e 100644
 --- a/nixos/modules/config/no-x-libs.nix
 +++ b/nixos/modules/config/no-x-libs.nix
-@@ -33,10 +33,13 @@ with lib;
-       ffmpeg_4 = super.ffmpeg_4-headless;
-       ffmpeg_5 = super.ffmpeg_5-headless;
-       gobject-introspection = super.gobject-introspection.override { x11Support = false; };
-+      gst_all_1 = super.gst_all_1 // {
-+        gst-plugins-base = super.gst_all_1.gst-plugins-base.override { enableX11 = false; };
-+      };
-       gpsd = super.gpsd.override { guiSupport = false; };
-       imagemagick = super.imagemagick.override { libX11Support = false; libXtSupport = false; };
-       imagemagickBig = super.imagemagickBig.override { libX11Support = false; libXtSupport = false; };
--      libextractor = super.libextractor.override { gstreamerSupport = false; gtkSupport = false; };
-+      libextractor = super.libextractor.override { gtkSupport = false; };
+@@ -42,6 +42,7 @@ with lib;
+       libextractor = super.libextractor.override { gtkSupport = false; };
        libva = super.libva-minimal;
        limesuite = super.limesuite.override { withGui = false; };
++      mpv-unwrapped = super.mpv-unwrapped.override { sdl2Support = false; x11Support = false; };
        msmtp = super.msmtp.override { withKeyring = false; };
+       networkmanager-fortisslvpn = super.networkmanager-fortisslvpn.override { withGnome = false; };
+       networkmanager-iodine = super.networkmanager-iodine.override { withGnome = false; };
