@@ -1,31 +1,20 @@
-From: "Liam Diprose" <liam@liamdiprose.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zrythm: add path for fallback icons
-Date: Wed, 21 Dec 2022 10:07:03 +0000
-Message-ID: <207084.patch.d8444b22b32e@nixpkgs.nixlore.dev>
-In-Reply-To: <207084@nixpkgs.nixlore.dev>
-References: <207084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] gkraken: Fix wrapping
+Date: Wed, 21 Dec 2022 10:11:28 +0000
+Message-ID: <207085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207084/commits/d8444b22b32eb04d1e2eb7a22141be6d0b5549a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207085
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 91b2c4bf92381c44bb7381a174bd15026b808f17)
----
- pkgs/applications/audio/zrythm/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-22.11`, triggered by a label in #206789.
 
-diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
-index 9500c63a7af3..7b92626d5b33 100644
---- a/pkgs/applications/audio/zrythm/default.nix
-+++ b/pkgs/applications/audio/zrythm/default.nix
-@@ -160,6 +160,7 @@ stdenv.mkDerivation rec {
-   preFixup = ''
-     gappsWrapperArgs+=(
-       --prefix GSETTINGS_SCHEMA_DIR : "$out/share/gsettings-schemas/${pname}-${version}/glib-2.0/schemas/"
-+      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS"
-              )
-   '';
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207085
+base-commit: cec22c7a99e418f4dedb4587e81493d914eaed72
