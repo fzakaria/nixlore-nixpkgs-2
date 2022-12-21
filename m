@@ -1,17 +1,17 @@
-From: "alexbakker" <alexbakker@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] looking-glass-client/kvmfr: B5.0.1 -> B6
-Date: Wed, 21 Dec 2022 20:51:17 +0000
-Message-ID: <207033.r1226739676@nixpkgs.nixlore.dev>
-In-Reply-To: <207033@nixpkgs.nixlore.dev>
-References: <207033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chickenPackages_5: overhaul ecosystem
+Date: Wed, 21 Dec 2022 21:22:39 +0000
+Message-ID: <206949.c1362101504@nixpkgs.nixlore.dev>
+In-Reply-To: <206949@nixpkgs.nixlore.dev>
+References: <206949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207033#pullrequestreview-1226739676
-X-GitHub-Login: alexbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206949#issuecomment-1362101504
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> However, I am a bit troubled by the fact that fetchegg uses chicken-install -r for its job.
 
-Reviewed-by: alexbakker <alexbakker@users.noreply.github.com>
+I'm curious why this bothers you.  It seems like the highest level method of fetching an egg.  Out of all the methods it seems like the one most likely to keep working long-term.
