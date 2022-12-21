@@ -1,13 +1,13 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "luizirber" <luizirber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.screed: init at 1.1.1
-Date: Wed, 21 Dec 2022 16:48:28 +0000
-Message-ID: <205878.rc1054610455@nixpkgs.nixlore.dev>
-In-Reply-To: <205878.patch.105c76e711cb@nixpkgs.nixlore.dev>
-References: <205878@nixpkgs.nixlore.dev> <205878.patch.105c76e711cb@nixpkgs.nixlore.dev>
+Date: Wed, 21 Dec 2022 17:03:02 +0000
+Message-ID: <205878.rc1054624992@nixpkgs.nixlore.dev>
+In-Reply-To: <205878.rc1054610455@nixpkgs.nixlore.dev>
+References: <205878@nixpkgs.nixlore.dev> <205878.rc1054610455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878#discussion_r1054610455
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878#discussion_r1054624992
+X-GitHub-Login: luizirber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "a simple read-only sequence database, designed for short reads";
 
-First letter should be capitalised.
+done!
