@@ -1,29 +1,26 @@
-From: "Sebastian Blunt" <nix@sebastianblunt.com>
+From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyberchef: Specify supported platforms
-Date: Wed, 21 Dec 2022 14:08:32 +0000
-Message-ID: <207102.patch.e927cca3c1c6@nixpkgs.nixlore.dev>
-In-Reply-To: <207102@nixpkgs.nixlore.dev>
-References: <207102@nixpkgs.nixlore.dev>
+Subject: Package request: Fly-Pie is an innovative marking menu written as a GNOME Shell extension.
+Date: Wed, 21 Dec 2022 14:09:04 +0000
+Message-ID: <207103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207102/commits/e927cca3c1c64463ba7712cdcd6cb4931dc07b48
-X-GitHub-Login: sebastianblunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207103
+X-GitHub-Login: Birdthatcantfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cyberchef/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Project description**
+Fly-Pie is an extension for GNOME Shell which lets you open marking menus via keyboard shortcuts. And — to the best of my knowledge — it is the [first GNOME Shell extension with achievements](https://www.youtube.com/watch?v=Lj-uefp36Jk)! trophy
 
-diff --git a/pkgs/tools/misc/cyberchef/default.nix b/pkgs/tools/misc/cyberchef/default.nix
-index 46e293c40ecd..c229667db474 100644
---- a/pkgs/tools/misc/cyberchef/default.nix
-+++ b/pkgs/tools/misc/cyberchef/default.nix
-@@ -21,5 +21,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://gchq.github.io/CyberChef";
-     maintainers = with maintainers; [ sebastianblunt ];
-     license = licenses.asl20;
-+    platforms = platforms.all;
-   };
- }
+You can use it to launch applications, simulate hotkeys, open URLs and much more. It features a continuous learning curve which lets you gradually lift-off from a grumpie menu rookie to a snappie menu pielot.
+
+**Metadata**
+
+* homepage URL: http://schneegans.github.io/tags/fly-pie/
+* source URL: https://github.com/Schneegans/Fly-Pie
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207103
