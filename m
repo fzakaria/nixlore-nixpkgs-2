@@ -1,66 +1,63 @@
 From: "s1341" <github@shmarya.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python-yubico: init at 1.3.2
-Date: Wed, 21 Dec 2022 15:48:05 +0000
-Message-ID: <207115.patch.8968bb87e2cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] lesscpy: init at 0.13.0
+Date: Wed, 21 Dec 2022 15:48:06 +0000
+Message-ID: <207115.patch.d9587d35f40f@nixpkgs.nixlore.dev>
 In-Reply-To: <207115@nixpkgs.nixlore.dev>
 References: <207115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115/commits/8968bb87e2cf900c3a16c61d0d8a3118627cd61a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115/commits/d9587d35f40f79a0ef9a4b6889e4a8762e0d4c32
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/yubico/default.nix         | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/yubico/default.nix
+ .../development/compilers/lesscpy/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/compilers/lesscpy/default.nix
 
-diff --git a/pkgs/development/python-modules/yubico/default.nix b/pkgs/development/python-modules/yubico/default.nix
+diff --git a/pkgs/development/compilers/lesscpy/default.nix b/pkgs/development/compilers/lesscpy/default.nix
 new file mode 100644
-index 000000000000..0fe6a90bfd7f
+index 000000000000..30429f1a9f28
 --- /dev/null
-+++ b/pkgs/development/python-modules/yubico/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi, pytestCheckHook, pyusb }:
++++ b/pkgs/development/compilers/lesscpy/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, lib, python3Packages }:
 +
-+buildPythonPackage rec {
-+  pname = "python-yubico";
-+  version = "1.3.2";
++python3Packages.buildPythonApplication rec {
++  pname   = "lesscpy";
++  version = "0.13.0";
 +
-+  src = fetchPypi {
++  src = python3Packages.fetchPypi {
 +    inherit pname version;
-+    sha256 = "1gd3an1cdcq328nr1c9ijrsf32v0crv6dgq7knld8m9cadj517c7";
++    sha256 = "1bbjag13kawnjdn7q4flfrkd0a21rgn9ycfqsgfdmg658jsx1ipk";
 +  };
 +
-+  propagatedBuildInputs = [ pyusb ];
++  checkInputs = with python3Packages; [ pytestCheckHook ];
++  pythonImportsCheck = [ "lesscpy" ];
++  propagatedBuildInputs = with python3Packages; [ ply six ];
 +
-+  checkInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "yubico" ];
-+
-+  disabledTests = [
-+    "usb" # requires a physical yubikey to test
-+  ];
++  doCheck = false; # Really weird test failures (`nix-build-python2.css not found`)
 +
 +  meta = with lib; {
-+    description = "Python code to talk to YubiKeys";
-+    homepage    = "https://github.com/Yubico/python-yubico";
-+    license     = licenses.bsd2;
++    description = "Python LESS Compiler";
++    homepage    = "https://github.com/lesscpy/lesscpy";
++    license     = licenses.mit;
 +    maintainers = with maintainers; [ s1341 ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ceb79506874b..799f33c2a7b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12788,6 +12788,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index df176014bfaf..bbd7f6da2426 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2408,6 +2408,8 @@ with pkgs;
  
-   ytmusicapi = callPackage ../development/python-modules/ytmusicapi { };
+   krusader = libsForQt5.callPackage ../applications/file-managers/krusader { };
  
-+  yubico = callPackage ../development/python-modules/yubico { };
++  lesscpy = callPackage ../development/compilers/lesscpy { };
 +
-   yubico-client = callPackage ../development/python-modules/yubico-client { };
+   lf = callPackage ../applications/file-managers/lf { };
  
-   z3c-checkversions = callPackage ../development/python-modules/z3c-checkversions { };
+   ctpv = callPackage ../applications/file-managers/lf/ctpv.nix { };
