@@ -1,15 +1,20 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ligo: 0.55.0 -> 0.58.0
-Date: Wed, 21 Dec 2022 10:27:18 +0000
-Message-ID: <205005.c1361133086@nixpkgs.nixlore.dev>
-In-Reply-To: <205005@nixpkgs.nixlore.dev>
-References: <205005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper-cpp: init at 1.0.4
+Date: Wed, 21 Dec 2022 18:27:40 +0000
+Message-ID: <205008.c1361833669@nixpkgs.nixlore.dev>
+In-Reply-To: <205008@nixpkgs.nixlore.dev>
+References: <205008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205005#issuecomment-1361133086
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205008#issuecomment-1361833669
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 is this now correct?
+Result of `nixpkgs-review pr 205008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- darwin.builder
+- openai-whisper-cpp
