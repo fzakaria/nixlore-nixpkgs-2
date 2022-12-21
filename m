@@ -1,190 +1,82 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] glibc: load $ORIGIN/../etc/ld.so.cache when available
-Date: Wed, 21 Dec 2022 00:14:49 +0000
-Message-ID: <207061.patch.27c7c0a90851@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] build-support/setup-hooks/generate-ld-cache: init
+Date: Wed, 21 Dec 2022 00:14:50 +0000
+Message-ID: <207061.patch.ee79e4bc7d62@nixpkgs.nixlore.dev>
 In-Reply-To: <207061@nixpkgs.nixlore.dev>
 References: <207061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207061/commits/27c7c0a90851db587bae776a15895d7c4f2ebbf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207061/commits/ee79e4bc7d62293e9351a228695829d116c3cdef
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glibc/common.nix   |   6 +
- .../libraries/glibc/dl-cache.patch            | 140 ++++++++++++++++++
- 2 files changed, 146 insertions(+)
- create mode 100644 pkgs/development/libraries/glibc/dl-cache.patch
+ .../setup-hooks/generate-ld-cache.sh          | 42 +++++++++++++++++++
+ pkgs/stdenv/generic/default.nix               |  3 +-
+ 2 files changed, 44 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/build-support/setup-hooks/generate-ld-cache.sh
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 889ca7bf48fd..4f90cead163c 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -30,6 +30,7 @@
- , libidn2
- , bison
- , python3Minimal
-+, substitute
- }:
- 
- { pname
-@@ -92,6 +93,11 @@ stdenv.mkDerivation ({
-       ./nix-nss-open-files.patch
- 
-       ./0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch
-+
-+      (substitute {
-+        src = ./dl-cache.patch;
-+        replacements = [ "--replace" "@STORE_DIRECTORY@" "\"${builtins.storeDir}\"" ];
-+      })
-     ]
-     ++ lib.optional stdenv.hostPlatform.isMusl ./fix-rpc-types-musl-conflicts.patch
-     ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch;
-diff --git a/pkgs/development/libraries/glibc/dl-cache.patch b/pkgs/development/libraries/glibc/dl-cache.patch
+diff --git a/pkgs/build-support/setup-hooks/generate-ld-cache.sh b/pkgs/build-support/setup-hooks/generate-ld-cache.sh
 new file mode 100644
-index 000000000000..68c3a9484669
+index 000000000000..56cefd34eb8b
 --- /dev/null
-+++ b/pkgs/development/libraries/glibc/dl-cache.patch
-@@ -0,0 +1,140 @@
-+Read the shared library cache relative to $ORIGIN instead of reading
-+from /etc/ld.so.cache.  Also arrange so that this cache takes
-+precedence over RUNPATH.
++++ b/pkgs/build-support/setup-hooks/generate-ld-cache.sh
+@@ -0,0 +1,42 @@
++# shellcheck shell=bash
 +
-+diff --git a/elf/dl-cache.c b/elf/dl-cache.c
-+index 93d185e788..e0760a1f40 100644
-+--- a/elf/dl-cache.c
-++++ b/elf/dl-cache.c
-+@@ -171,6 +171,51 @@ _dl_cache_libcmp (const char *p1, const char *p2)
-+   return *p1 - *p2;
-+ }
-+ 
-++/* Special value representing the lack of an ld.so cache.  */
-++static const char ld_so_cache_lacking[] = "/ld.so cache is lacking";
-++
-++/* Return the per-application ld.so cache, relative to $ORIGIN, or NULL if
-++   that fails for some reason.  Do not return the system-wide LD_SO_CACHE
-++   since on a foreign distro it would contain invalid information.  */
-++static const char *
-++ld_so_cache (void)
-++{
-++  static const char *loader_cache;
-++
-++  if (loader_cache == NULL)
-++    {
-++      static const char store[] = @STORE_DIRECTORY@;
-++      const char *origin = _dl_get_origin ();
-++
-++      /* Check whether ORIGIN is something like "/gnu/store/…-foo/bin".  */
-++      if (strncmp (store, origin, strlen (store)) == 0
-++	  && origin[sizeof store - 1] == '/')
-++	{
-++	  char *store_item_end = strchr (origin + sizeof store, '/');
-++
-++	  if (store_item_end != NULL)
-++	    {
-++	      static const char suffix[] = "/etc/ld.so.cache";
-++	      size_t store_item_len = store_item_end - origin;
-++
-++	      /* Note: We can't use 'malloc' because it can be interposed.
-++		 Likewise, 'strncpy' is not available.  */
-++	      char *cache = alloca (strlen (origin) + sizeof suffix);
-++
-++	      strcpy (cache, origin);
-++	      strcpy (cache + store_item_len, suffix);
-++
-++	      loader_cache = __strdup (cache) ?: ld_so_cache_lacking;
-++	    }
-++	  else
-++	    loader_cache = ld_so_cache_lacking;
-++	}
-++      else
-++	loader_cache = ld_so_cache_lacking;
-++    }
-++
-++  return loader_cache;
-++}
-+ 
-+ /* Look up NAME in ld.so.cache and return the file name stored there, or null
-+    if none is found.  The cache is loaded if it was not already.  If loading
-+@@ -190,12 +235,15 @@ _dl_load_cache_lookup (const char *name)
-+ 
-+   /* Print a message if the loading of libs is traced.  */
-+   if (__glibc_unlikely (GLRO(dl_debug_mask) & DL_DEBUG_LIBS))
-+-    _dl_debug_printf (" search cache=%s\n", LD_SO_CACHE);
-++    _dl_debug_printf (" search cache=%s\n", ld_so_cache ());
-++
-++  if (__glibc_unlikely (ld_so_cache () == ld_so_cache_lacking))
-++    return NULL;
-+ 
-+   if (cache == NULL)
-+     {
-+       /* Read the contents of the file.  */
-+-      void *file = _dl_sysdep_read_whole_file (LD_SO_CACHE, &cachesize,
-++      void *file = _dl_sysdep_read_whole_file (ld_so_cache (), &cachesize,
-+ 					       PROT_READ);
-+ 
-+       /* We can handle three different cache file formats here:
-+diff --git a/elf/dl-load.c b/elf/dl-load.c
-+index f3201e7c14..a69aec3428 100644
-+--- a/elf/dl-load.c
-++++ b/elf/dl-load.c
-+@@ -2152,28 +2152,6 @@ _dl_map_object (struct link_map *loader, const char *name,
-+ 			loader ?: GL(dl_ns)[LM_ID_BASE]._ns_loaded,
-+ 			LA_SER_LIBPATH, &found_other_class);
-+ 
-+-      /* Look at the RUNPATH information for this binary.  */
-+-      if (fd == -1 && loader != NULL
-+-	  && cache_rpath (loader, &loader->l_runpath_dirs,
-+-			  DT_RUNPATH, "RUNPATH"))
-+-	fd = open_path (name, namelen, mode,
-+-			&loader->l_runpath_dirs, &realname, &fb, loader,
-+-			LA_SER_RUNPATH, &found_other_class);
-+-
-+-      if (fd == -1)
-+-        {
-+-          realname = _dl_sysdep_open_object (name, namelen, &fd);
-+-          if (realname != NULL)
-+-            {
-+-              fd = open_verify (realname, fd,
-+-                                &fb, loader ?: GL(dl_ns)[nsid]._ns_loaded,
-+-                                LA_SER_CONFIG, mode, &found_other_class,
-+-                                false);
-+-              if (fd == -1)
-+-                free (realname);
-+-            }
-+-        }
-+-
-+ #ifdef USE_LDCONFIG
-+       if (fd == -1
-+ 	  && (__glibc_likely ((mode & __RTLD_SECURE) == 0)
-+@@ -2232,6 +2210,28 @@ _dl_map_object (struct link_map *loader, const char *name,
-+ 	}
-+ #endif
-+ 
-++      /* Look at the RUNPATH information for this binary.  */
-++      if (fd == -1 && loader != NULL
-++	  && cache_rpath (loader, &loader->l_runpath_dirs,
-++			  DT_RUNPATH, "RUNPATH"))
-++	fd = open_path (name, namelen, mode,
-++			&loader->l_runpath_dirs, &realname, &fb, loader,
-++			LA_SER_RUNPATH, &found_other_class);
-++
-++      if (fd == -1)
-++        {
-++          realname = _dl_sysdep_open_object (name, namelen, &fd);
-++          if (realname != NULL)
-++            {
-++              fd = open_verify (realname, fd,
-++                                &fb, loader ?: GL(dl_ns)[nsid]._ns_loaded,
-++                                LA_SER_CONFIG, mode, &found_other_class,
-++                                false);
-++              if (fd == -1)
-++                free (realname);
-++            }
-++        }
-++
-+       /* Finally, try the default path.  */
-+       if (fd == -1
-+ 	  && ((l = loader ?: GL(dl_ns)[nsid]._ns_loaded) == NULL
++fixupOutputHooks+=('if [ -z "${dontGenerateLDCache-}" ]; then generateLDCache "$prefix"; fi')
++
++generateLDCache() {
++    local dir="$1"
++    [ -e "$dir" ] || return 0
++
++    echo "generating LD cache for ELF executables in $dir"
++
++    declare -a libDirs
++
++    local i
++    while IFS= read -r -d $'\0' i; do
++        if [[ "$i" =~ .build-id ]]; then continue; fi
++        if ! isELF "$i"; then continue; fi
++
++        local lib
++        while IFS= read -r lib; do
++            lib="$(echo -n "$lib" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | cut -d ' ' -f 3)"
++            if [ -n "$lib" ]; then
++                echo "found lib: $lib"
++
++                local dir="$(dirname "$lib")"
++
++                if [[ ! " ${libDirs[*]} " =~ " $dir " ]]; then
++                    libDirs+=("$dir")
++                fi
++            fi
++        done < <(ldd "$i")
++    done < <(find "$dir" -mindepth 2 -maxdepth 2 -type f -print0) # we only want $dir/x/y, not $dir/x/y/z or $dir/x
++
++    (( ${#libDirs[@]} != 0 )) || return 0
++
++    echo "found lib dirs: ${libDirs[*]}"
++
++    mkdir -p "$out/etc"
++
++    echo "$(IFS=$'\n'; echo "${libDirs[*]}")" > "$TMPDIR/ld.so.conf"
++
++    ldconfig -f "$TMPDIR/ld.so.conf" -C "$out/etc/ld.so.cache" || echo "failed to generate LD cache"
++}
+diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+index cf194be92bd7..76ab7d44f35b 100644
+--- a/pkgs/stdenv/generic/default.nix
++++ b/pkgs/stdenv/generic/default.nix
+@@ -71,7 +71,8 @@ let
+       ../../build-support/setup-hooks/reproducible-builds.sh
+       ../../build-support/setup-hooks/set-source-date-epoch-to-latest.sh
+       ../../build-support/setup-hooks/strip.sh
+-    ] ++ lib.optionals hasCC [ cc ];
++    ] ++ lib.optionals hostPlatform.isLinux [ ../../build-support/setup-hooks/generate-ld-cache.sh ]
++      ++ lib.optionals hasCC [ cc ];
+ 
+   defaultBuildInputs = extraBuildInputs;
+ 
