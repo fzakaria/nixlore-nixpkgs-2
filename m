@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-22.11 - iteration 2 - 2022-12-19
-Date: Wed, 21 Dec 2022 12:20:52 +0000
-Message-ID: <206838.c1361246747@nixpkgs.nixlore.dev>
-In-Reply-To: <206838@nixpkgs.nixlore.dev>
-References: <206838@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome.cheese:_43.alpha_=E2=86=92_43.0?=
+Date: Wed, 21 Dec 2022 12:21:58 +0000
+Message-ID: <206986.c1361247684@nixpkgs.nixlore.dev>
+In-Reply-To: <206986@nixpkgs.nixlore.dev>
+References: <206986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838#issuecomment-1361246747
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206986#issuecomment-1361247684
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like https://github.com/NixOS/nixpkgs/commit/2252245f9228f460542166450631d2bc6c534d0f was supposed to fix the error (`/nix/store/8z9x6zr808db6s2cisgfcxfglp8d88hq-stdenv-darwin/setup: line 97: otool: command not found` during installPhase), but didn't. cc @joshchngs
+Successfully created backport PR #207096 for `release-22.11`.
