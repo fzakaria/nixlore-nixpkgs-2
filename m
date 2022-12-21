@@ -1,54 +1,55 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] process-cpp
-Date: Wed, 21 Dec 2022 09:26:03 +0000
-Message-ID: <207080.patch.491c75301692@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] lomiri-app-launch
+Date: Wed, 21 Dec 2022 09:26:04 +0000
+Message-ID: <207080.patch.9141029eec97@nixpkgs.nixlore.dev>
 In-Reply-To: <207080@nixpkgs.nixlore.dev>
 References: <207080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207080/commits/491c75301692cd93070d53b4ef789d8fa6fcb301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207080/commits/9141029eec971c6f16fbdf265b6ed27f6420876f
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/process-cpp/default.nix         | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/libraries/process-cpp/default.nix
+ .../lomiri/core/lomiri-app-launch/default.nix | 52 +++++++++++++++++++
+ pkgs/development/libraries/qtmir/default.nix  |  4 +-
+ pkgs/top-level/all-packages.nix               |  1 +
+ 3 files changed, 55 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/desktops/lomiri/core/lomiri-app-launch/default.nix
 
-diff --git a/pkgs/development/libraries/process-cpp/default.nix b/pkgs/development/libraries/process-cpp/default.nix
+diff --git a/pkgs/desktops/lomiri/core/lomiri-app-launch/default.nix b/pkgs/desktops/lomiri/core/lomiri-app-launch/default.nix
 new file mode 100644
-index 000000000000..312a496fbfbd
+index 000000000000..eb289ff7102a
 --- /dev/null
-+++ b/pkgs/development/libraries/process-cpp/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/desktops/lomiri/core/lomiri-app-launch/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
++, pkgs
 +, stdenv
 +, fetchFromGitLab
 +, cmake
 +, extra-cmake-modules
-+, boost
-+, properties-cpp
++, gobject-introspection
++, pcre2
++, lttng-ust
++, json-glib
++, zeitgeist
++, lomiri-click
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "process-cpp";
-+  version = "unstable-2021-05-11";
++  pname = "lomiri-app-launch";
++  version = "unstable-2022-12-12";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.com";
 +    owner = "ubports";
-+    repo = "development/core/lib-cpp/process-cpp";
-+    rev = "ee6d99a3278343f5fdcec7ed3dad38763e257310";
-+    sha256 = "sha256-jDYXKCzrg/ZGFC2xpyfkn/f7J3t0cdOwHK2mLlYWNN0=";
++    repo = "development/core/lomiri-app-launch";
++    rev = "4ed38ca23627e1d07626b3bb4b2c62115f3d3354";
++    sha256 = "sha256-x06mNCg+xlekcAn2GYJ/XJZow1iFPrbIJWwwv39BR04=";
 +  };
-+
-+  postPatch = ''
-+    # Disable tests, seem to fail on NixOS
-+    sed -i '/tests/d' CMakeLists.txt
-+  '';
 +
 +  nativeBuildInputs = [
 +    cmake
@@ -56,28 +57,59 @@ index 000000000000..312a496fbfbd
 +  ];
 +
 +  buildInputs = [
-+    boost
-+    properties-cpp
++    gobject-introspection
++    pcre2
++    lttng-ust
++    json-glib
++    zeitgeist
++    lomiri-click
++  ];
++
++  cmakeFlags = [
++    "-DLOMIRI_APP_LAUNCH_ARCH=x86_64-linux-gnu"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A simple convenience library for handling processes in C++11";
-+    homepage = "https://gitlab.com/ubports/development/core/lib-cpp/process-cpp";
-+    license = with licenses; [ gpl3Only lgpl3Only ];
++    description = "Session init system job for launching applications";
++    homepage = "https://gitlab.com/ubports/development/core/lomiri-app-launch";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ onny ];
 +  };
 +
 +}
+diff --git a/pkgs/development/libraries/qtmir/default.nix b/pkgs/development/libraries/qtmir/default.nix
+index 7c1a65742890..267fee54762c 100644
+--- a/pkgs/development/libraries/qtmir/default.nix
++++ b/pkgs/development/libraries/qtmir/default.nix
+@@ -7,8 +7,8 @@
+ , qtsensors
+ , mir
+ , libuuid
+-#, mirclient
+ , process-cpp
++, lomiri-app-launch
+ }:
+ 
+ mkDerivation rec {
+@@ -36,8 +36,8 @@ mkDerivation rec {
+     qtsensors
+     mir
+     libuuid
+-    #mirclient
+     process-cpp
++    lomiri-app-launch
+   ];
+ 
+   meta = with lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc707d887462..0a052e65133e 100644
+index 0a052e65133e..5ad074ffacc3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31654,6 +31654,8 @@ with pkgs;
+@@ -9322,6 +9322,7 @@ with pkgs;
  
-   premid = callPackage ../applications/misc/premid { };
+   lomiri = libsForQt5.callPackage ../desktops/lomiri { };
+   lomiri-api = callPackage ../desktops/lomiri/core/lomiri-api { };
++  lomiri-app-launch = callPackage ../desktops/lomiri/core/lomiri-app-launch { };
  
-+  process-cpp = callPackage ../development/libraries/process-cpp { };
-+
-   processing = callPackage ../applications/graphics/processing {
-     jdk = oraclejdk8;
-   };
+   longview = callPackage ../servers/monitoring/longview { };
+ 
