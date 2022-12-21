@@ -1,30 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/statsd: add missing module import
-Date: Wed, 21 Dec 2022 19:16:26 +0000
-Message-ID: <207138.patch.8a81ad8fdacc@nixpkgs.nixlore.dev>
-In-Reply-To: <207138@nixpkgs.nixlore.dev>
-References: <207138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/strip: parallelise stripping
+Date: Wed, 21 Dec 2022 19:16:37 +0000
+Message-ID: <207101.rc1054750757@nixpkgs.nixlore.dev>
+In-Reply-To: <207101.patch.70945eb79bae@nixpkgs.nixlore.dev>
+References: <207101@nixpkgs.nixlore.dev> <207101.patch.70945eb79bae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207138/commits/8a81ad8fdacc5f7c2b2b80a1c7693e888f9f30a8
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207101#discussion_r1054750757
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/build-support/setup-hooks/strip.sh b/pkgs/build-support/setup-hooks/strip.sh
+> @@ -61,8 +61,15 @@ stripDirs() {
+> [...]
+> +        # xargs exits with status code 123 if some but not all of the
+> +        # processes fail. We don't care if some of the files couldn't
+> +        # be stripped, so ignore specifically this code.
+> +
+>          # Do not strip lib/debug. This is a directory used by setup-hooks/separate-debug-info.sh.
+> -        find $paths -type f -a '!' -wholename "$prefix/lib/debug/*" -exec $cmd $stripFlags '{}' \; 2>/dev/null
+> +        find $paths -type f -a '!' -path "$prefix/lib/debug/*" -print0 |
+> +            xargs -r -0 -n1 -P "$NIX_BUILD_CORES" $cmd $stripFlags || [[ $? = 123 ]]
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 6ec6c74565cd..21845e0d8bf3 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -724,6 +724,7 @@
-   ./services/monitoring/riemann.nix
-   ./services/monitoring/scollector.nix
-   ./services/monitoring/smartd.nix
-+  ./services/monitoring/statsd.nix
-   ./services/monitoring/sysstat.nix
-   ./services/monitoring/teamviewer.nix
-   ./services/monitoring/telegraf.nix
+Since the old code never exited non-zero, I don't think we want to introduce this behavior now.
