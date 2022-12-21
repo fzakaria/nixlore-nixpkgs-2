@@ -1,34 +1,15 @@
-From: "Gabriella Gonzalez" <Gabriel439@gmail.com>
+From: "veewee" <veewee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Link to documentation
-Date: Wed, 21 Dec 2022 12:26:28 +0000
-Message-ID: <207097.patch.49bdef831e9b@nixpkgs.nixlore.dev>
-In-Reply-To: <207097@nixpkgs.nixlore.dev>
-References: <207097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] php: bump packages
+Date: Wed, 21 Dec 2022 12:28:41 +0000
+Message-ID: <207092.c1361253938@nixpkgs.nixlore.dev>
+In-Reply-To: <207092@nixpkgs.nixlore.dev>
+References: <207092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207097/commits/49bdef831e9b7e2de0599c66cc4aa9508130fef7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207092#issuecomment-1361253938
+X-GitHub-Login: veewee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… as suggested by @domenkozar
-
-Co-authored-by: Domen Kožar <domen@enlambda.com>
-(cherry picked from commit 13bd3271d8e0bd6c9eeac455a9e5a6aaf5e3766e)
----
- pkgs/top-level/darwin-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 94fa80dcd9aa..c270dd2220dd 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -205,6 +205,7 @@ impure-cmds // appleSourcePackages // chooseLibs // {
- 
-   discrete-scroll = callPackage ../os-specific/darwin/discrete-scroll { };
- 
-+  # See doc/builders/special/darwin-builder.section.md
-   builder =
-     let
-       toGuest = builtins.replaceStrings [ "darwin" ] [ "linux" ];
+@drupol Added the missing phar to the release as well. The main repo should always contain a phar, since it is also used by phive. But using the shim package is indeed the safest way.
