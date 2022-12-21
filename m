@@ -1,41 +1,98 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/activation/bootspec: make initrd optional, serialize system, precise extensions' type
-Date: Wed, 21 Dec 2022 22:29:13 +0000
-Message-ID: <207163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/activation/bootspec: make initrd optional, serialize system, precise extensions' type
+Date: Wed, 21 Dec 2022 22:29:14 +0000
+Message-ID: <207163.patch.5dd2e60371cc@nixpkgs.nixlore.dev>
+In-Reply-To: <207163@nixpkgs.nixlore.dev>
+References: <207163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207163/commits/5dd2e60371cc749dbccd44719df9a8c18a29d346
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-~~Depends on https://github.com/grahamc/rfcs/pull/7~~ (we can always revert stuff if needed) and should be rebased once https://github.com/NixOS/nixpkgs/pull/207157 lands.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207163
-base-commit: 5d6fa6fdeb97ce5763f8bc2fa7b4185c3562c43a
+ nixos/modules/system/activation/bootspec.cue |  1 +
+ nixos/modules/system/activation/bootspec.nix |  8 +++---
+ nixos/tests/bootspec.nix                     | 26 ++++++++++++++++++++
+ 3 files changed, 32 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/system/activation/bootspec.cue b/nixos/modules/system/activation/bootspec.cue
+index 3fc9ca381df7..9f857a1b1cd8 100644
+--- a/nixos/modules/system/activation/bootspec.cue
++++ b/nixos/modules/system/activation/bootspec.cue
+@@ -1,4 +1,5 @@
+ #V1: {
++	system:         string
+ 	init:           string
+ 	initrd?:        string
+ 	initrdSecrets?: string
+diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
+index da76bf9084af..4255730250af 100644
+--- a/nixos/modules/system/activation/bootspec.nix
++++ b/nixos/modules/system/activation/bootspec.nix
+@@ -19,13 +19,15 @@ let
+           (builtins.toJSON
+           {
+             v1 = {
++              system = config.boot.kernelPackages.stdenv.hostPlatform.system;
+               kernel = "${config.boot.kernelPackages.kernel}/${config.system.boot.loader.kernelFile}";
+               kernelParams = config.boot.kernelParams;
+-              initrd = "${config.system.build.initialRamdisk}/${config.system.boot.loader.initrdFile}";
+-              initrdSecrets = "${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets";
+               label = "NixOS ${config.system.nixos.codeName} ${config.system.nixos.label} (Linux ${config.boot.kernelPackages.kernel.modDirVersion})";
+ 
+               inherit (cfg) extensions;
++            } // lib.optionalAttrs config.boot.initrd.enable {
++              initrd = "${config.system.build.initialRamdisk}/${config.system.boot.loader.initrdFile}";
++              initrdSecrets = "${config.system.build.initialRamdiskSecretAppender}/bin/append-initrd-secrets";
+             };
+           });
+ 
+@@ -80,7 +82,7 @@ in
+     enable = lib.mkEnableOption (lib.mdDoc "Enable generation of RFC-0125 bootspec in $system/bootspec, e.g. /run/current-system/bootspec");
+ 
+     extensions = lib.mkOption {
+-      type = lib.types.attrs;
++      type = lib.types.attrsOf lib.types.attrs; # <namespace>: { ...namespace-specific fields }
+       default = { };
+       description = lib.mdDoc ''
+         User-defined data that extends the bootspec document.
+diff --git a/nixos/tests/bootspec.nix b/nixos/tests/bootspec.nix
+index 13360bb1eaa2..8616cfdd937c 100644
+--- a/nixos/tests/bootspec.nix
++++ b/nixos/tests/bootspec.nix
+@@ -90,6 +90,32 @@ in
+     '';
+   };
+ 
++  # Check that initrd create corresponding entries in bootspec.
++  initrd = makeTest {
++    name = "bootspec-with-initrd";
++    meta.maintainers = with pkgs.lib.maintainers; [ raitobezarius ];
++
++    nodes.machine = {
++      imports = [ standard ];
++      environment.systemPackages = [ pkgs.jq ];
++      # It's probably the case, but we want to make it explicit here.
++      boot.initrd.enable = true;
++    };
++
++    testScript = ''
++      import json
++
++      machine.start()
++      machine.wait_for_unit("multi-user.target")
++
++      machine.succeed("test -e /run/current-system/bootspec/boot.json")
++
++      bootspec = json.loads(machine.succeed("jq -r '.v1' /run/current-system/bootspec/boot.json"))
++
++      assert all(key in bootspec for key in ('initrd', 'initrdSecrets')), "Bootspec should contain initrd or initrdSecrets field when initrd is enabled"
++    '';
++  };
++
+   # Check that specialisations create corresponding entries in bootspec.
+   specialisation = makeTest {
+     name = "bootspec-with-specialisation";
