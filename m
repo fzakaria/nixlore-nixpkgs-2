@@ -1,60 +1,22 @@
-From: "ners" <ners@gmx.ch>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-monitored: provide Nix fallback in module
-Date: Wed, 21 Dec 2022 14:41:42 +0000
-Message-ID: <207108.patch.5dddc10db996@nixpkgs.nixlore.dev>
-In-Reply-To: <207108@nixpkgs.nixlore.dev>
-References: <207108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] gtk: backport fix for correctly render cursors
+Date: Wed, 21 Dec 2022 14:48:48 +0000
+Message-ID: <207100.c1361424648@nixpkgs.nixlore.dev>
+In-Reply-To: <207100@nixpkgs.nixlore.dev>
+References: <207100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207108/commits/5dddc10db99606137dc3cbfc5d87301c3fa09337
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207100#issuecomment-1361424648
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/nix-monitored.nix | 10 ++++++++++
- nixos/tests/nix-monitored.nix            |  4 ++++
- 2 files changed, 14 insertions(+)
+Mass rebuild needs to target staging (to NOT ping lots of CODEOWNERS, please [follow this guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) :bow:) 
 
-diff --git a/nixos/modules/programs/nix-monitored.nix b/nixos/modules/programs/nix-monitored.nix
-index c16a0530e101..ccfdc0fc460b 100644
---- a/nixos/modules/programs/nix-monitored.nix
-+++ b/nixos/modules/programs/nix-monitored.nix
-@@ -10,12 +10,22 @@ in
-     enable = mkEnableOption (mdDoc "nix-monitored, an improved output formatter for Nix");
-     notify = mkEnableOption (mdDoc "notifications using libnotify");
-     package = mkPackageOption pkgs "nix-monitored" { };
-+    fallbackPackage = mkOption {
-+      type = types.package;
-+      description = mdDoc ''
-+        The nix package to additionally install as a fallback to nix-monitored.
-+        This package can be selected with `which -a nix`.
-+      '';
-+      default = pkgs.nix;
-+      defaultText = literalExpression "pkgs.nix";
-+    };
-   };
- 
-   config =
-     let package = cfg.package.override { withNotify = cfg.notify; }; in
-     lib.mkIf cfg.enable {
-       nix.package = package;
-+      environment.systemPackages = [ cfg.fallbackPackage ];
-       nixpkgs.overlays = [
-         (self: super: {
-           nixos-rebuild = super.nixos-rebuild.override {
-diff --git a/nixos/tests/nix-monitored.nix b/nixos/tests/nix-monitored.nix
-index 3552de26bbca..f27445a3d35f 100644
---- a/nixos/tests/nix-monitored.nix
-+++ b/nixos/tests/nix-monitored.nix
-@@ -26,5 +26,9 @@ import ./make-test-python.nix ({ lib, pkgs, ... }:
-         actual = machine.succeed("unbuffer nix --version")
-         expected = "nix-output-monitor ${pkgs.nix-output-monitor.version}\nnix (Nix) ${pkgs.nix.version}"
-         assert expected == actual.strip(), f"version string is {actual}, expected {expected}"
-+
-+        actual = machine.succeed("which -a nix")
-+        expected = "/run/current-system/sw/bin/nix\n${pkgs.nix}/bin/nix"
-+        assert expected == actual.strip(), f"nix paths are {actual}, expected {expected}"
-     '';
-   })
+The [patch](https://gitlab.gnome.org/GNOME/gtk/-/commit/3f1536632f682c355d0c3abe1afc80cf975c2cce) you cherry-picked is [later reverted](https://gitlab.gnome.org/GNOME/gtk/-/commit/89583c456ded8793ac6f95295411c6d0189f19e8) with the reason in [gtk#5388](https://gitlab.gnome.org/GNOME/gtk/-/issues/5388), I wonder if we should cherry-pick the other two revert commits in [gtk!5329](https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/5329) instead but I cannot test right now.
+
+
+---
+
+Edit: Ugh, too late. We probably want to encourage people marking PR as draft before doing rebase.
