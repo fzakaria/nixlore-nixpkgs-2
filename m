@@ -1,239 +1,296 @@
 From: "s1341" <github@shmarya.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] freeipa: init at 4.10.1
-Date: Wed, 21 Dec 2022 15:48:09 +0000
-Message-ID: <207115.patch.da470200dfef@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/freeipa: init
+Date: Wed, 21 Dec 2022 15:48:10 +0000
+Message-ID: <207115.patch.6d299334b0ca@nixpkgs.nixlore.dev>
 In-Reply-To: <207115@nixpkgs.nixlore.dev>
 References: <207115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115/commits/da470200dfef09ce0a280c0af9a4fecb855c22eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115/commits/6d299334b0ca99f91890c8396d6ed73839535ec4
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/freeipa/default.nix | 171 +++++++++++++++++++++
- pkgs/os-specific/linux/freeipa/paths.py    |  13 ++
- pkgs/top-level/all-packages.nix            |  10 ++
- 3 files changed, 194 insertions(+)
- create mode 100644 pkgs/os-specific/linux/freeipa/default.nix
- create mode 100644 pkgs/os-specific/linux/freeipa/paths.py
+ nixos/modules/module-list.nix  |   1 +
+ nixos/modules/security/ipa.nix | 258 +++++++++++++++++++++++++++++++++
+ 2 files changed, 259 insertions(+)
+ create mode 100644 nixos/modules/security/ipa.nix
 
-diff --git a/pkgs/os-specific/linux/freeipa/default.nix b/pkgs/os-specific/linux/freeipa/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e1e30c99a447..43d951e42b03 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -277,6 +277,7 @@
+   ./security/doas.nix
+   ./security/duosec.nix
+   ./security/google_oslogin.nix
++  ./security/ipa.nix
+   ./security/lock-kernel-modules.nix
+   ./security/misc.nix
+   ./security/oath.nix
+diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
 new file mode 100644
-index 000000000000..6a6b6622f7b2
+index 000000000000..7075be95040e
 --- /dev/null
-+++ b/pkgs/os-specific/linux/freeipa/default.nix
-@@ -0,0 +1,171 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, pkgconfig
-+, autoconf
-+, automake
-+, kerberos
-+, openldap
-+, popt
-+, sasl
-+, curl
-+, xmlrpc_c
-+, ding-libs
-+, p11-kit
-+, gettext
-+, nspr
-+, nss
-+, _389-ds-base
-+, svrcore
-+, libuuid
-+, talloc
-+, tevent
-+, samba
-+, libunistring
-+, libverto
-+, libpwquality
-+, systemd
-+, python3
-+, bind
-+, sssd
-+, jre
-+, rhino
-+, lesscpy
-+, jansson
-+, runtimeShell
++++ b/nixos/modules/security/ipa.nix
+@@ -0,0 +1,258 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
 +}:
++with lib; let
++  cfg = config.security.ipa;
++  pyBool = x:
++    if x
++    then "True"
++    else "False";
 +
-+let
-+  pathsPy = ./paths.py;
++  ldapConf = pkgs.writeText "ldap.conf" ''
++    # Turning this off breaks GSSAPI used with krb5 when rdns = false
++    SASL_NOCANON    on
 +
-+  pythonInputs = with python3.pkgs; [
-+    six
-+    ldap
-+    dns
-+    netaddr
-+    netifaces
-+    gssapi
-+    dogtag-pki
-+    pyasn1
-+    sssd
-+    cffi
-+    lxml
-+    dbus-python
-+    cryptography
-+    memcached
-+    qrcode
-+    pyusb
-+    yubico
-+    setuptools
-+    jinja2
-+    augeas
-+    samba
-+  ];
-+in
-+stdenv.mkDerivation rec {
-+  pname = "freeipa";
-+  version = "4.10.1";
++    URI ldaps://${cfg.server}
++    BASE ${cfg.basedn}
++    TLS_CACERT /etc/ipa/ca.crt
++  '';
++  nssDb =
++    pkgs.runCommand "ipa-nssdb"
++    {
++      nativeBuildInputs = [pkgs.nss.tools];
++    } ''
++      mkdir -p $out
++      certutil -d $out -N --empty-password
++      certutil -d $out -A --empty-password -n "${cfg.realm} IPA CA" -t CT,C,C -i ${cfg.certificate}
++    '';
++in {
++  options = {
++    security.ipa = {
++      enable = mkEnableOption (lib.mdDoc "FreeIPA domain integration");
 +
-+  src = fetchurl {
-+    url = "https://releases.pagure.org/freeipa/freeipa-${version}.tar.gz";
-+    sha256 = "sha256-q2rQzcBl1tI4/7+hxEwOY9ND86hObe7O7Y9EEH7cUoA=";
++      certificate = mkOption {
++        type = types.package;
++        description = lib.mdDoc ''
++          IPA server CA certificate.
++
++          Use `nix-prefetch-url http://$server/ipa/config/ca.crt` to
++          obtain the file and the hash.
++        '';
++        example = literalExpression ''
++          pkgs.fetchurl {
++            url = http://ipa.example.com/ipa/config/ca.crt;
++            sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
++          };
++        '';
++      };
++
++      domain = mkOption {
++        type = types.str;
++        example = "example.com";
++        description = lib.mdDoc "Domain of the IPA server.";
++      };
++
++      realm = mkOption {
++        type = types.str;
++        example = "EXAMPLE.COM";
++        description = lib.mdDoc "Kerberos realm.";
++      };
++
++      server = mkOption {
++        type = types.str;
++        example = "ipa.example.com";
++        description = lib.mdDoc "IPA Server hostname.";
++      };
++
++      basedn = mkOption {
++        type = types.str;
++        example = "dc=example,dc=com";
++        description = lib.mdDoc "Base DN to use when performing LDAP operations.";
++      };
++
++      offlinePasswords = mkOption {
++        type = types.bool;
++        default = true;
++        description = lib.mdDoc "Whether to store offline passwords when the server is down.";
++      };
++
++      cacheCredentials = mkOption {
++        type = types.bool;
++        default = true;
++        description = lib.mdDoc "Whether to cache credentials.";
++      };
++
++      ifpAllowedUids = mkOption {
++        type = types.listOf types.string;
++        default = ["root"];
++        description = lib.mdDoc "A list of users allowed to access the ifp dbus interface.";
++      };
++
++      dyndns = {
++        enable = mkOption {
++          type = types.bool;
++          default = true;
++          description = lib.mdDoc "Whether to enable FreeIPA automatic hostname updates.";
++        };
++
++        interface = mkOption {
++          type = types.str;
++          example = "eth0";
++          default = "*";
++          description = lib.mdDoc "Network interface to perform hostname updates through.";
++        };
++      };
++
++      chromiumSupport = mkOption {
++        type = types.bool;
++        default = true;
++        description = lib.mdDoc "Whether to whitelist the FreeIPA domain in Chromium.";
++      };
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    python3.pkgs.wrapPython
-+    jre
-+    rhino
-+    lesscpy
-+    automake
-+    autoconf
-+    gettext
-+  ];
++  config = mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = !config.krb5.enable;
++        message = "krb5 must be disabled through `krb5.enable` for FreeIPA integration to work.";
++      }
++      {
++        assertion = !config.users.ldap.enable;
++        message = "ldap must be disabled through `users.ldap.enable` for FreeIPA integration to work.";
++      }
++    ];
 +
-+  buildInputs = [
-+    kerberos
-+    openldap
-+    popt
-+    sasl
-+    curl
-+    xmlrpc_c
-+    pkgconfig
-+    ding-libs
-+    p11-kit
-+    python3
-+    nspr
-+    nss
-+    _389-ds-base
-+    svrcore
-+    libuuid
-+    talloc
-+    tevent
-+    samba
-+    libunistring
-+    libverto
-+    systemd
-+    bind
-+    libpwquality
-+    jansson
-+  ] ++ pythonInputs;
++    environment.systemPackages = with pkgs; [krb5Full freeipa];
 +
-+  postPatch = ''
-+    patchShebangs makeapi makeaci install/ui/util
++    environment.etc = {
++      "ipa/default.conf".text = ''
++        [global]
++        basedn = ${cfg.basedn}
++        realm = ${cfg.realm}
++        domain = ${cfg.domain}
++        server = ${cfg.server}
++        host = ${config.networking.hostName}
++        xmlrpc_uri = https://${cfg.server}/ipa/xml
++        enable_ra = True
++      '';
 +
-+    substituteInPlace ipaplatform/setup.py \
-+      --replace 'ipaplatform.debian' 'ipaplatform.nixos'
++      "ipa/nssdb".source = nssDb;
 +
-+    substituteInPlace ipasetup.py.in \
-+      --replace 'int(v)' 'int(v.replace("post", ""))'
++      "krb5.conf".text = ''
++        [libdefaults]
++         default_realm = ${cfg.realm}
++         dns_lookup_realm = false
++         dns_lookup_kdc = true
++         rdns = false
++         ticket_lifetime = 24h
++         forwardable = true
++         udp_preference_limit = 0
 +
-+    substituteInPlace client/ipa-join.c \
-+      --replace /usr/sbin/ipa-getkeytab $out/bin/ipa-getkeytab
++        [realms]
++         ${cfg.realm} = {
++          kdc = ${cfg.server}:88
++          master_kdc = ${cfg.server}:88
++          admin_server = ${cfg.server}:749
++          default_domain = ${cfg.domain}
++          pkinit_anchors = FILE:/etc/ipa/ca.crt
++        }
 +
-+    cp -r ipaplatform/{fedora,nixos}
-+    substitute ${pathsPy} ipaplatform/nixos/paths.py \
-+      --subst-var out \
-+      --subst-var-by bind ${bind.dnsutils} \
-+      --subst-var-by curl ${curl} \
-+      --subst-var-by kerberos ${kerberos}
-+  '';
++        [domain_realm]
++         .${cfg.domain} = ${cfg.realm}
++         ${cfg.domain} = ${cfg.realm}
++         ${cfg.server} = ${cfg.realm}
 +
-+  NIX_CFLAGS_COMPILE = "-I${_389-ds-base}/include/dirsrv";
-+  pythonPath = pythonInputs;
++        [dbmodules]
++          ${cfg.realm} = {
++            db_library = ${pkgs.freeipa}/lib/krb5/plugins/kdb/ipadb.so
++          }
++      '';
 +
-+  # Building and installing the server fails with silent Rhino errors, skipping
-+  # for now. Need a newer Rhino version.
-+  #buildFlags = [ "client" "server" ]
++      "openldap/ldap.conf".source = ldapConf;
++    };
 +
-+  configureFlags = [
-+    "--with-systemdsystemunitdir=$out/lib/systemd/system"
-+    "--with-ipaplatform=nixos"
-+    "--disable-server"
-+  ];
++    environment.etc."chromium/policies/managed/freeipa.json" = mkIf cfg.chromiumSupport {
++      text = ''
++        { "AuthServerWhitelist": "*.${cfg.domain}" }
++      '';
++    };
 +
-+  postInstall = ''
-+    echo "
-+     #!${runtimeShell}
-+     echo 'ipa-client-install is not available on NixOS. Please see security.ipa, instead.'
-+     exit 1
-+    " > $out/sbin/ipa-client-install
-+  '';
++    system.activationScripts.ipa = stringAfter ["etc"] ''
++      # libcurl requires a hard copy of the certificate
++      if ! ${pkgs.diffutils}/bin/diff ${cfg.certificate} /etc/ipa/ca.crt > /dev/null 2>&1; then
++        rm -f /etc/ipa/ca.crt
++        cp ${cfg.certificate} /etc/ipa/ca.crt
++      fi
 +
-+  postFixup = ''
-+    wrapPythonPrograms
-+    rm -rf $out/etc/ipa $out/var/lib/ipa-client/sysrestore
-+  '';
++      if [ ! -f /etc/krb5.keytab ]; then
++        cat <<EOF
 +
-+  meta = with lib; {
-+    description = "Identity, Policy and Audit system";
-+    longDescription = ''
-+      IPA is an integrated solution to provide centrally managed Identity (users,
-+      hosts, services), Authentication (SSO, 2FA), and Authorization
-+      (host access control, SELinux user roles, services). The solution provides
-+      features for further integration with Linux based clients (SUDO, automount)
-+      and integration with Active Directory based infrastructures (Trusts).
++          In order to complete FreeIPA integration, please join the domain by completing the following steps:
++          1. Authenticate as an IPA user authorized to join new hosts, e.g. kinit admin@${cfg.realm}
++          2. Join the domain and obtain the keytab file: ipa-join
++          3. Install the keytab file: sudo install -m 600 krb5.keytab /etc/
++          4. Restart sssd systemd service: sudo systemctl restart sssd
++
++      EOF
++      fi
 +    '';
-+    homepage = "https://www.freeipa.org/";
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.s1341 ];
-+    platforms = platforms.linux;
++
++    services.sssd.config = ''
++      [domain/${cfg.domain}]
++      id_provider = ipa
++      auth_provider = ipa
++      access_provider = ipa
++      chpass_provider = ipa
++
++      ipa_domain = ${cfg.domain}
++      ipa_server = _srv_, ${cfg.server}
++      ipa_hostname = ${config.networking.hostName}.${cfg.domain}
++
++      cache_credentials = ${pyBool cfg.cacheCredentials}
++      krb5_store_password_if_offline = ${pyBool cfg.offlinePasswords}
++      ${optionalString ((toLower cfg.domain) != (toLower cfg.realm))
++        "krb5_realm = ${cfg.realm}"}
++
++      dyndns_update = ${pyBool cfg.dyndns.enable}
++      dyndns_iface = ${cfg.dyndns.interface}
++
++      ldap_tls_cacert = /etc/ipa/ca.crt
++      ldap_user_extra_attrs = mail:mail, sn:sn, givenname:givenname, telephoneNumber:telephoneNumber, lock:nsaccountlock
++
++      [sssd]
++      debug_level = 65510
++      services = nss, sudo, pam, ssh, ifp
++      domains = ${cfg.domain}
++
++      [nss]
++      homedir_substring = /home
++
++      [pam]
++      pam_pwd_expiration_warning = 3
++      pam_verbosity = 3
++
++      [sudo]
++      debug_level = 65510
++
++      [autofs]
++
++      [ssh]
++
++      [pac]
++
++      [ifp]
++      user_attributes = +mail, +telephoneNumber, +givenname, +sn, +lock
++      allowed_uids = ${concatStringsSep ", " cfg.ifpAllowedUids}
++    '';
++
++    services.ntp.servers = singleton cfg.server;
++    services.sssd.enable = true;
++    services.ntp.enable = true;
++
++    security.pki.certificateFiles = singleton cfg.certificate;
 +  };
 +}
-diff --git a/pkgs/os-specific/linux/freeipa/paths.py b/pkgs/os-specific/linux/freeipa/paths.py
-new file mode 100644
-index 000000000000..36c0cc0c7403
---- /dev/null
-+++ b/pkgs/os-specific/linux/freeipa/paths.py
-@@ -0,0 +1,13 @@
-+from ipaplatform.fedora.paths import FedoraPathNamespace
-+
-+class NixOSPathNamespace(FedoraPathNamespace):
-+    SBIN_IPA_JOIN = "@out@/bin/ipa-join"
-+    IPA_GETCERT = "@out@/bin/ipa-getcert"
-+    IPA_RMKEYTAB = "@out@/bin/ipa-rmkeytab"
-+    IPA_GETKEYTAB = "@out@/bin/ipa-getkeytab"
-+    NSUPDATE = "@bind@/bin/nsupdate"
-+    BIN_CURL = "@curl@/bin/curl"
-+    KINIT = "@kerberos@/bin/kinit"
-+    KDESTROY = "@kerberos@/bin/kdestroy"
-+
-+paths = NixOSPathNamespace()
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bbd7f6da2426..85daef0c7ba1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19907,6 +19907,16 @@ with pkgs;
-     inherit (darwin) autoSignDarwinBinariesHook;
-   };
- 
-+  freeipa = callPackage ../os-specific/linux/freeipa {
-+    kerberos = krb5.override {
-+      withVerto = true;
-+    };
-+    sasl = cyrus_sasl;
-+    samba = samba4.override {
-+      enableLDAP = true;
-+    };
-+  };
-+
-   freetts = callPackage ../development/libraries/freetts {
-     jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-   };
