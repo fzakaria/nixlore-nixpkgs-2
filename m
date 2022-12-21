@@ -1,43 +1,39 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/activation/bootspec: fix document output path
-Date: Wed, 21 Dec 2022 23:02:29 +0000
-Message-ID: <207157.rc1054919826@nixpkgs.nixlore.dev>
-In-Reply-To: <207157.rc1054890630@nixpkgs.nixlore.dev>
-References: <207157@nixpkgs.nixlore.dev> <207157.rc1054890630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] magic-wormhole-rs: 0.5.0 -> 0.6.0
+Date: Wed, 21 Dec 2022 23:03:02 +0000
+Message-ID: <207170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207157#discussion_r1054919826
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207170
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -96,6 +96,7 @@ in {
->    blockbook-frontend = handleTest ./blockbook-frontend.nix {};
->    blocky = handleTest ./blocky.nix {};
->    boot = handleTestOn ["x86_64-linux" "aarch64-linux"] ./boot.nix {};
-> +  bootspec = handleTestOn ["x86_64-linux" "aarch64-linux"] ./bootspec.nix {};
+###### Description of changes
 
-```
-error: builder for '/nix/store/hnazyp7qdy2y9ybggh90cdgbssmibwwf-nixos-boot-disk.drv' failed with exit code 1;
-       last 10 log lines:
-       > Creating new GPT entries in memory.
-       > The operation has completed successfully.
-       > mkfs.fat 4.2 (2021-01-31)
-       > Hidden (32) does not match sectors (63)
-       > insmod: ERROR: missing filename.
-       > insmod: ERROR: missing filename.
-       > insmod: ERROR: missing filename.
-       > updating GRUB 2 menu...
-       > cannot copy /nix/store/bhwwg3fxq9h5fmvjbgrm0rdvjd64hliw-initrd-linux-5.15.83/initrd to /boot/kernels/bhwwg3fxq9h5fmvjbgrm0rdvjd64hliw-initrd-linux-5.15.83-initrd.tmp: No space left on device
-       > [  866.799073] reboot: Power down
-       For full logs, run 'nix log /nix/store/hnazyp7qdy2y9ybggh90cdgbssmibwwf-nixos-boot-disk.drv'.
-error: 1 dependencies of derivation '/nix/store/375gl7c1ckw0g5xg4dr6975rii2gzhfm-run-nixos-vm.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/v8vgby2gn4sxx1lmajz60w2b1312h085-nixos-vm.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/9lsp0dkb1q22diq0w7scpsk85mnlic0q-nixos-test-driver-legacy-boot-with-bootspec.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/ha354wwziksns1xivczrynd0hy6h8yn1-vm-test-run-legacy-boot-with-bootspec.drv' failed to build
-error: build of '/nix/store/0q1wlr77xxsrbprz6s4m59zcpyl0lp8d-vm-test-run-systemd-boot-with-bootspec.drv', '/nix/store/20w40lqwkqhaa627f9iq506gdxl70jkb-vm-test-run-bootspec-with-specialisation.drv', '/nix/store/ha354wwziksns1xivczrynd0hy6h8yn1-vm-test-run-legacy-boot-with-bootspec.drv', '/nix/store/if6dzhhaaa5n1d6qpmv4v5a849s88fab-vm-test-run-bootspec-with-extensions.drv', '/nix/store/s2c5w84jmi0x46lnk5g5qcvqvh3y7qxv-vm-test-run-grub-with-bootspec.drv' failed
-```
+###### Things done
 
-Same-ish issue when building it locally; I'll just put it x86_64-linux only...
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207170
+base-commit: 5d6fa6fdeb97ce5763f8bc2fa7b4185c3562c43a
