@@ -1,41 +1,113 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/activation/bootspec: fix document output path
-Date: Wed, 21 Dec 2022 22:13:25 +0000
-Message-ID: <207157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/activation/bootspec: fix document output path
+Date: Wed, 21 Dec 2022 22:13:26 +0000
+Message-ID: <207157.patch.de968a82f394@nixpkgs.nixlore.dev>
+In-Reply-To: <207157@nixpkgs.nixlore.dev>
+References: <207157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207157/commits/de968a82f39494d9b61c00215cd37ef9eb06eb84
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The RFC currently stipulates the document will be available at `$out/boot.json`.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The RFC currently stipulates the document will be available at
+`$out/boot.json`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207157
-base-commit: 5d6fa6fdeb97ce5763f8bc2fa7b4185c3562c43a
+ nixos/modules/system/activation/bootspec.nix  |  4 ++--
+ nixos/modules/system/activation/top-level.nix |  2 +-
+ nixos/tests/bootspec.nix                      | 16 ++++++++--------
+ 3 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/system/activation/bootspec.nix b/nixos/modules/system/activation/bootspec.nix
+index da76bf9084af..e0a6880a6f4f 100644
+--- a/nixos/modules/system/activation/bootspec.nix
++++ b/nixos/modules/system/activation/bootspec.nix
+@@ -54,7 +54,7 @@ let
+           specialisationInjector =
+             let
+               specialisationLoader = (lib.mapAttrsToList
+-                (childName: childToplevel: lib.escapeShellArgs [ "--slurpfile" childName "${childToplevel}/bootspec/${filename}" ])
++                (childName: childToplevel: lib.escapeShellArgs [ "--slurpfile" childName "${childToplevel}/${filename}" ])
+                 children);
+             in
+             lib.escapeShellArgs [
+@@ -66,7 +66,7 @@ let
+         ''
+           mkdir -p $out/bootspec
+ 
+-          ${toplevelInjector} | ${specialisationInjector} > $out/bootspec/${filename}
++          ${toplevelInjector} | ${specialisationInjector} > $out/${filename}
+         '';
+ 
+       validator = pkgs.writeCueValidator ./bootspec.cue {
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index 0bb3628ceed9..00b11471e1c7 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -81,7 +81,7 @@ let
+ 
+       ${optionalString (!config.boot.isContainer && config.boot.bootspec.enable) ''
+         ${config.boot.bootspec.writer}
+-        ${config.boot.bootspec.validator} "$out/bootspec/${config.boot.bootspec.filename}"
++        ${config.boot.bootspec.validator} "$out/${config.boot.bootspec.filename}"
+       ''}
+ 
+       ${config.system.extraSystemBuilderCmds}
+diff --git a/nixos/tests/bootspec.nix b/nixos/tests/bootspec.nix
+index 13360bb1eaa2..04fd8cd691d2 100644
+--- a/nixos/tests/bootspec.nix
++++ b/nixos/tests/bootspec.nix
+@@ -43,7 +43,7 @@ in
+       machine.start()
+       machine.wait_for_unit("multi-user.target")
+ 
+-      machine.succeed("test -e /run/current-system/bootspec/boot.json")
++      machine.succeed("test -e /run/current-system/boot.json")
+     '';
+   };
+ 
+@@ -65,7 +65,7 @@ in
+       machine.start()
+       machine.wait_for_unit("multi-user.target")
+ 
+-      machine.succeed("test -e /run/current-system/bootspec/boot.json")
++      machine.succeed("test -e /run/current-system/boot.json")
+     '';
+   };
+ 
+@@ -86,7 +86,7 @@ in
+       machine.start()
+       machine.wait_for_unit("multi-user.target")
+ 
+-      machine.succeed("test -e /run/current-system/bootspec/boot.json")
++      machine.succeed("test -e /run/current-system/boot.json")
+     '';
+   };
+ 
+@@ -107,11 +107,11 @@ in
+       machine.start()
+       machine.wait_for_unit("multi-user.target")
+ 
+-      machine.succeed("test -e /run/current-system/bootspec/boot.json")
+-      machine.succeed("test -e /run/current-system/specialisation/something/bootspec/boot.json")
++      machine.succeed("test -e /run/current-system/boot.json")
++      machine.succeed("test -e /run/current-system/specialisation/something/boot.json")
+ 
+-      sp_in_parent = json.loads(machine.succeed("jq -r '.v1.specialisation.something' /run/current-system/bootspec/boot.json"))
+-      sp_in_fs = json.loads(machine.succeed("cat /run/current-system/specialisation/something/bootspec/boot.json"))
++      sp_in_parent = json.loads(machine.succeed("jq -r '.v1.specialisation.something' /run/current-system/boot.json"))
++      sp_in_fs = json.loads(machine.succeed("cat /run/current-system/specialisation/something/boot.json"))
+ 
+       assert sp_in_parent == sp_in_fs['v1'], "Bootspecs of the same specialisation are different!"
+     '';
+@@ -135,7 +135,7 @@ in
+       machine.wait_for_unit("multi-user.target")
+ 
+       current_os_release = machine.succeed("cat /etc/os-release")
+-      bootspec_os_release = machine.succeed("cat $(jq -r '.v1.extensions.osRelease' /run/current-system/bootspec/boot.json)")
++      bootspec_os_release = machine.succeed("cat $(jq -r '.v1.extensions.osRelease' /run/current-system/boot.json)")
+ 
+       assert current_os_release == bootspec_os_release, "Filename referenced by extension has unexpected contents"
+     '';
