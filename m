@@ -1,19 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.0.188 -> 0.0.189
-Date: Wed, 21 Dec 2022 12:30:19 +0000
-Message-ID: <207029.r1226000561@nixpkgs.nixlore.dev>
-In-Reply-To: <207029@nixpkgs.nixlore.dev>
-References: <207029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 16.7.0 -> 16.8.2
+Date: Wed, 21 Dec 2022 12:32:07 +0000
+Message-ID: <206794.merged.1671625927@nixpkgs.nixlore.dev>
+In-Reply-To: <206794@nixpkgs.nixlore.dev>
+References: <206794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207029#pullrequestreview-1226000561
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206794
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and tested on `aarch64-linux`.
-
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+Merged into master as b980da8ad009c804f821eb72ac6253076e48ad05.
