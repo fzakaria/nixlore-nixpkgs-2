@@ -1,23 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
+Subject: [PATCH 2/2] dwm-status: add meta.changelog
 Date: Wed, 21 Dec 2022 22:11:42 +0000
-Message-ID: <207115.rc1054880660@nixpkgs.nixlore.dev>
-In-Reply-To: <207115.r1226811774@nixpkgs.nixlore.dev>
-References: <207115@nixpkgs.nixlore.dev> <207115.r1226811774@nixpkgs.nixlore.dev>
+Message-ID: <207154.patch.aaafc9dc02a4@nixpkgs.nixlore.dev>
+In-Reply-To: <207154@nixpkgs.nixlore.dev>
+References: <207154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1054880660
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207154/commits/aaafc9dc02a4ec776b780861afa2b1833d990ad6
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/freeipa/ipa-client-install b/pkgs/os-specific/linux/freeipa/ipa-client-install
-> @@ -0,0 +1,5 @@
-> +#!/bin/sh
-> +
-> +echo "ipa-client-install is not available on NixOS. Please see services.ipa.client, instead."
-> +
-> +exit 1
+---
+ pkgs/applications/window-managers/dwm/dwm-status.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Please inline this.
+diff --git a/pkgs/applications/window-managers/dwm/dwm-status.nix b/pkgs/applications/window-managers/dwm/dwm-status.nix
+index 7bde797012a8..424528e9c1aa 100644
+--- a/pkgs/applications/window-managers/dwm/dwm-status.nix
++++ b/pkgs/applications/window-managers/dwm/dwm-status.nix
+@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Highly performant and configurable DWM status service";
+     homepage = "https://github.com/Gerschtli/dwm-status";
++    changelog = "https://github.com/Gerschtli/dwm-status/blob/master/CHANGELOG.md";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ gerschtli ];
+     mainProgram = pname;
