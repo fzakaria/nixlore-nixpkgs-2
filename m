@@ -1,27 +1,21 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] linux: simplify and document kernel customisation
-Date: Wed, 21 Dec 2022 23:46:32 +0000
-Message-ID: <207095.rc1054943570@nixpkgs.nixlore.dev>
-In-Reply-To: <207095.rc1054936353@nixpkgs.nixlore.dev>
-References: <207095@nixpkgs.nixlore.dev> <207095.rc1054936353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-monitored: init + nixos module
+Date: Wed, 21 Dec 2022 23:47:13 +0000
+Message-ID: <207108.c1362226097@nixpkgs.nixlore.dev>
+In-Reply-To: <207108@nixpkgs.nixlore.dev>
+References: <207108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207095#discussion_r1054943570
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207108#issuecomment-1362226097
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
-> @@ -78,14 +78,6 @@ in
-> [...]
-> -    minimal = mkOption {
-> -      type = types.bool;
-> -      default = false;
-> -      description = mdDoc ''
-> -        Enable to configure all [{option}`nodes`](#test-opt-nodes) to run with a minimal kernel.
-> -      '';
-> -    };
-> -
+I like this a lot, but I feel it should be kept outside `nixpkgs` and packaged like any other C++ program.
 
-Sure, although using it already causes an error because `cifs_timeout_2_6_38` was removed aeons ago.
+If you like, I'm happy to help you get a repo in `nix-community` to host this code.
+
+I'm generally against non-packaging code living in nixpkgs because the repo is already too large as it is, and it can be surprising for the source to live inside nixpkgs for users.
+
+This is a non-blocking objection.
