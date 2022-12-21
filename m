@@ -1,17 +1,21 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] fzf-git-sh: init at unstable-2022-09-30
-Date: Wed, 21 Dec 2022 20:51:13 +0000
-Message-ID: <207141.r1226739613@nixpkgs.nixlore.dev>
-In-Reply-To: <207141@nixpkgs.nixlore.dev>
-References: <207141@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_paho-mqtt-c:_1.3.11_=E2=86=92_1.3.12?=
+Date: Wed, 21 Dec 2022 21:11:36 +0000
+Message-ID: <207136.c1362093948@nixpkgs.nixlore.dev>
+In-Reply-To: <207136@nixpkgs.nixlore.dev>
+References: <207136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207141#pullrequestreview-1226739613
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207136#issuecomment-1362093948
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 207136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+  3 packages built:
+
+- darwin.builder
+- paho-mqtt-c
+- paho-mqtt-cpp
