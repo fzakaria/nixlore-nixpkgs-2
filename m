@@ -1,15 +1,21 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inkscape won't run, can't load libpoppler.
-Date: Wed, 21 Dec 2022 18:22:29 +0000
-Message-ID: <207117.c1361822330@nixpkgs.nixlore.dev>
-In-Reply-To: <207117@nixpkgs.nixlore.dev>
-References: <207117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.300.0-> 2.300.2
+Date: Wed, 21 Dec 2022 18:23:19 +0000
+Message-ID: <207089.r1226563467@nixpkgs.nixlore.dev>
+In-Reply-To: <207089@nixpkgs.nixlore.dev>
+References: <207089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207117#issuecomment-1361822330
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207089#pullrequestreview-1226563467
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No. Should I?
+Approved.
+
+Thanks for updating this!
+
+Builds on `x86_64-linux`.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
