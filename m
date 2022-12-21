@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
+Subject: Re: [PATCH 0/2] xorg.xorgserver: 1.18.4 -> 1.20.14 on Darwin (still broken)
 Date: Wed, 21 Dec 2022 22:19:55 +0000
-Message-ID: <207115.rc1054885787@nixpkgs.nixlore.dev>
-In-Reply-To: <207115.r1226811774@nixpkgs.nixlore.dev>
-References: <207115@nixpkgs.nixlore.dev> <207115.r1226811774@nixpkgs.nixlore.dev>
+Message-ID: <207149.r1226821091@nixpkgs.nixlore.dev>
+In-Reply-To: <207149@nixpkgs.nixlore.dev>
+References: <207149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1054885787
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207149#pullrequestreview-1226821091
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/ipa.nix b/nixos/modules/config/ipa.nix
-> @@ -0,0 +1,241 @@
-> [...]
-> +        type = types.str;
-> +        example = "IN.CORP.COM";
-> +        description = "Kerberos realm.";
-> +      };
-> +
-> +      server = mkOption {
-> +        type = types.str;
-> +        example = "ipa.in.corp.com";
+Approved.
 
-```suggestion
-        example = "ipa.in.corp";
-```
+This should target staging, by the way...
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
