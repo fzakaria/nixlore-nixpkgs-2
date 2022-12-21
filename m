@@ -1,44 +1,78 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "Dan Callahan" <dan.callahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rapid-photo-downloader: 0.9.18 -> 0.9.34
-Date: Wed, 21 Dec 2022 22:42:55 +0000
-Message-ID: <207166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.show-in-file-manager: init at 1.1.4
+Date: Wed, 21 Dec 2022 22:42:56 +0000
+Message-ID: <207166.patch.b8a35e8f8b97@nixpkgs.nixlore.dev>
+In-Reply-To: <207166@nixpkgs.nixlore.dev>
+References: <207166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207166/commits/b8a35e8f8b97a89016120bff81a47a8f530a213c
 X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Updates rapid-photo-downloader from 0.9.18 to 0.9.34. ([changelog](https://github.com/damonlynch/rapid-photo-downloader/blob/v0.9.34/CHANGES.md))
-    - Major changes: support for iOS devices, better support for high DPI displays, drops dependency on rawkit which is unmaintained.
-- Packages new dependency python3Packages.pyheif (https://github.com/carsales/pyheif)
-- Packages new dependency python3Packages.show-in-file-manager (https://github.com/damonlynch/showinfilemanager)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207166
-base-commit: eb88ec04094d51e2ce308a69a304fa0a065c6e81
+ .../show-in-file-manager/default.nix          | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/show-in-file-manager/default.nix
+
+diff --git a/pkgs/development/python-modules/show-in-file-manager/default.nix b/pkgs/development/python-modules/show-in-file-manager/default.nix
+new file mode 100644
+index 000000000000..d5f95aa466b5
+--- /dev/null
++++ b/pkgs/development/python-modules/show-in-file-manager/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, importlib-metadata
++, packaging
++, pyxdg
++}:
++
++buildPythonPackage rec {
++  pname = "show-in-file-manager";
++  version = "1.1.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-FdFuSodbniF7A40C8CnDgAxKatZF4/c8nhB+omurOts=";
++  };
++
++  propagatedBuildInputs = [
++    packaging
++  ]
++  ++ lib.optional (stdenv.isLinux) pyxdg
++  ++ lib.optional (pythonOlder "3.8") importlib-metadata;
++
++  meta = with lib; {
++    homepage = "https://github.com/damonlynch/showinfilemanager";
++    description = "Open the system file manager and select files in it";
++    longDescription = ''
++      Show in File Manager is a Python package to open the system file
++      manager and optionally select files in it. The point is not to
++      open the files, but to select them in the file manager, thereby
++      highlighting the files and allowing the user to quickly do
++      something with them.
++    '';
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 405b9de1c9db..cb3895d6224a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10286,6 +10286,8 @@ self: super: with self; {
+ 
+   should-dsl = callPackage ../development/python-modules/should-dsl { };
+ 
++  show-in-file-manager = callPackage ../development/python-modules/show-in-file-manager { };
++
+   showit = callPackage ../development/python-modules/showit { };
+ 
+   shtab = callPackage ../development/python-modules/shtab { };
