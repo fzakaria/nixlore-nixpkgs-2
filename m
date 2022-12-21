@@ -1,101 +1,101 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/tests: remove minimal-kernel module
-Date: Wed, 21 Dec 2022 12:14:47 +0000
-Message-ID: <207095.patch.f677cbabe93e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] linuxManualConfig: don't require lib and stdenv arguments
+Date: Wed, 21 Dec 2022 12:14:48 +0000
+Message-ID: <207095.patch.6c563f30fe94@nixpkgs.nixlore.dev>
 In-Reply-To: <207095@nixpkgs.nixlore.dev>
 References: <207095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207095/commits/f677cbabe93e039a9d4ac995a49f9ca7991d0a9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207095/commits/6c563f30fe9415fff6ab33df738a7b9ddc84cf4e
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not used, doesn't build, and seems like the only reason to have
-`manualConfig` take `stdenv` as an argument.
----
- nixos/lib/testing/legacy.nix             |  3 ++-
- nixos/lib/testing/nodes.nix              | 10 +--------
- nixos/modules/testing/minimal-kernel.nix | 28 ------------------------
- 3 files changed, 3 insertions(+), 38 deletions(-)
- delete mode 100644 nixos/modules/testing/minimal-kernel.nix
+Reverts https://github.com/NixOS/nixpkgs/commit/7c7c83e2335c3aa6f26a4f9c905c49c430b5be09 which was
+only needed for the minimal-kernel.nix test module and clutters the call site.
 
-diff --git a/nixos/lib/testing/legacy.nix b/nixos/lib/testing/legacy.nix
-index 868b8b65b17d..b31057556601 100644
---- a/nixos/lib/testing/legacy.nix
-+++ b/nixos/lib/testing/legacy.nix
-@@ -3,9 +3,10 @@ let
-   inherit (lib) mkIf mkOption types;
- in
- {
--  # This needs options.warnings, which we don't have (yet?).
-+  # This needs options.warnings and options.assertions, which we don't have (yet?).
-   # imports = [
-   #   (lib.mkRenamedOptionModule [ "machine" ] [ "nodes" "machine" ])
-+  #   (lib.mkRemovedOptionModule [ "minimal" ] "The minimal kernel module was removed as it was broken and not used any more in nixpkgs.")
-   # ];
- 
-   options = {
-diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
-index 8e620c96b3bb..c538ab468c52 100644
---- a/nixos/lib/testing/nodes.nix
-+++ b/nixos/lib/testing/nodes.nix
-@@ -23,7 +23,7 @@ let
-               nixpkgs.config.allowAliases = false;
-             })
-           testModuleArgs.config.extraBaseModules
--        ] ++ optional config.minimal ../../modules/testing/minimal-kernel.nix;
-+        ];
+stdenv can still be overridden with `linuxManualConfig.override { stdenv = ...; }`.
+---
+ pkgs/os-specific/linux/kernel/generic.nix       |  4 ++--
+ pkgs/os-specific/linux/kernel/manual-config.nix | 14 +++++++-------
+ pkgs/top-level/linux-kernels.nix                |  4 ++--
+ 3 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index dce2ed074a05..51ad268a5fe7 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -195,8 +195,8 @@ let
      };
+   }; # end of configfile derivation
  
+-  kernel = (callPackage ./manual-config.nix { inherit buildPackages;  }) (basicArgs // {
+-    inherit kernelPatches randstructSeed lib stdenv extraMakeFlags extraMeta configfile;
++  kernel = (callPackage ./manual-config.nix { inherit lib stdenv buildPackages; }) (basicArgs // {
++    inherit kernelPatches randstructSeed extraMakeFlags extraMeta configfile;
+     pos = builtins.unsafeGetAttrPos "version" args;
  
-@@ -78,14 +78,6 @@ in
-       '';
-     };
+     config = { CONFIG_MODULES = "y"; CONFIG_FW_LOADER = "m"; };
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 1ba5495fc90e..45281d5d3bdb 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -1,8 +1,11 @@
+-{ lib, buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
++{ lib, stdenv, buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
+ , libelf, cpio, elfutils, zstd, python3Minimal, zlib, pahole
+ }:
  
--    minimal = mkOption {
--      type = types.bool;
--      default = false;
--      description = mdDoc ''
--        Enable to configure all [{option}`nodes`](#test-opt-nodes) to run with a minimal kernel.
--      '';
--    };
--
-     nodesCompat = mkOption {
-       internal = true;
-       description = mdDoc ''
-diff --git a/nixos/modules/testing/minimal-kernel.nix b/nixos/modules/testing/minimal-kernel.nix
-deleted file mode 100644
-index 7c2b9c05cf9a..000000000000
---- a/nixos/modules/testing/minimal-kernel.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ config, pkgs, lib, ... }:
--
--let
--  configfile = builtins.storePath (builtins.toFile "config" (lib.concatStringsSep "\n"
--    (map (builtins.getAttr "configLine") config.system.requiredKernelConfig))
--  );
--
--  origKernel = pkgs.buildLinux {
--    inherit (pkgs.linux) src version stdenv;
--    inherit configfile;
--    allowImportFromDerivation = true;
--    kernelPatches = [ pkgs.kernelPatches.cifs_timeout_2_6_38 ];
--  };
--
--  kernel = origKernel // (derivation (origKernel.drvAttrs // {
--    configurePhase = ''
--      runHook preConfigure
--      mkdir ../build
--      make $makeFlags "''${makeFlagsArray[@]}" mrproper
--      make $makeFlags "''${makeFlagsArray[@]}" KCONFIG_ALLCONFIG=${configfile} allnoconfig
--      runHook postConfigure
--    '';
--  }));
--
--   kernelPackages = pkgs.linuxPackagesFor kernel;
+ let
++  lib_ = lib;
++  stdenv_ = stdenv;
++
+   readConfig = configfile: import (runCommand "config.nix" {} ''
+     echo "{" > "$out"
+     while IFS='=' read key val; do
+@@ -12,10 +15,7 @@ let
+     done < "${configfile}"
+     echo "}" >> $out
+   '').outPath;
 -in {
--  boot.kernelPackages = kernelPackages;
--}
+-  lib,
+-  # Allow overriding stdenv on each buildLinux call
+-  stdenv,
++in lib.makeOverridable ({
+   # The kernel version
+   version,
+   # Position of the Linux build expression
+@@ -48,7 +48,7 @@ in {
+   # Whether to utilize the controversial import-from-derivation feature to parse the config
+   allowImportFromDerivation ? false,
+   # ignored
+-  features ? null,
++  features ? null, lib ? lib_, stdenv ? stdenv_,
+ }:
+ 
+ let
+@@ -387,4 +387,4 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPat
+     ++ extraMakeFlags;
+ 
+   karch = stdenv.hostPlatform.linuxArch;
+-} // (optionalAttrs (pos != null) { inherit pos; }))
++} // (optionalAttrs (pos != null) { inherit pos; })))
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index da4270896f67..d6c9bd3ceeae 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -593,11 +593,11 @@ in {
+     linux_hardkernel_latest = packages.hardkernel_4_14;
+   };
+ 
+-  manualConfig = makeOverridable (callPackage ../os-specific/linux/kernel/manual-config.nix {});
++  manualConfig = callPackage ../os-specific/linux/kernel/manual-config.nix {};
+ 
+   customPackage = { version, src, modDirVersion ? lib.versions.pad 3 version, configfile, allowImportFromDerivation ? true }:
+     recurseIntoAttrs (packagesFor (manualConfig {
+-      inherit version src modDirVersion configfile lib stdenv allowImportFromDerivation;
++      inherit version src modDirVersion configfile allowImportFromDerivation;
+     }));
+ 
+   # Derive one of the default .config files
