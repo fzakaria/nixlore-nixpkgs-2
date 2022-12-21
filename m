@@ -1,19 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chickenPackages_5: overhaul ecosystem
-Date: Wed, 21 Dec 2022 03:05:04 +0000
-Message-ID: <206949.c1360793220@nixpkgs.nixlore.dev>
-In-Reply-To: <206949@nixpkgs.nixlore.dev>
-References: <206949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.builder: init
+Date: Wed, 21 Dec 2022 04:00:16 +0000
+Message-ID: <206951.rc1053961167@nixpkgs.nixlore.dev>
+In-Reply-To: <206951.rc1053867736@nixpkgs.nixlore.dev>
+References: <206951@nixpkgs.nixlore.dev> <206951.rc1053867736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206949#issuecomment-1360793220
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206951#discussion_r1053961167
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My next concern would be using the full egg repository instead of `fetchegg`.  Won't this cause all the egg derivations to change any time any one of them is updated?  It seems like we could get the same end result by writing out `fetchegg` derivations for everything.
+> diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +  # https://github.com/utmapp/UTM/issues/2353
+> +  #
+> +  # This works around that by using a public DNS server other than the DNS
+> +  # server that QEMU provides (normally 10.0.2.3)
+> +  networking.nameservers = [ "8.8.8.8" ];
+> +
+> +  nix.settings = {
+> +    auto-optimise-store = true;
 
-And if we do that, we end up with almost the same thing that's in there now except with all of the eggs instead of just the ones in eggs.scm.
-
-Perhaps we should just remove eggs.scm and replace it with an update script which runs `egg2nix` on all the eggs?  That would also avoid breaking projects outside of nixpkgs that use egg2nix/fetchegg.
+I actually am not too attached to this setting.  I don't remember why I added it
