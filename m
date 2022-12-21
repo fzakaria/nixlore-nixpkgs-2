@@ -1,38 +1,36 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_paho-mqtt-c:_1.3.11_=E2=86=92_1.3.12?=
-Date: Wed, 21 Dec 2022 19:12:56 +0000
-Message-ID: <207136.patch.b09138de7622@nixpkgs.nixlore.dev>
-In-Reply-To: <207136@nixpkgs.nixlore.dev>
-References: <207136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ratslap: init at 0.4.1
+Date: Wed, 21 Dec 2022 19:13:02 +0000
+Message-ID: <207137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207136/commits/b09138de7622c4bff53c7a9124f29faa0e8ad99d
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207137
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/paho-mqtt-c/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/paho-mqtt-c/default.nix b/pkgs/development/libraries/paho-mqtt-c/default.nix
-index 37a829088d81..836f9fe625df 100644
---- a/pkgs/development/libraries/paho-mqtt-c/default.nix
-+++ b/pkgs/development/libraries/paho-mqtt-c/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "paho.mqtt.c";
--  version = "1.3.11";
-+  version = "1.3.12";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse";
-     repo = "paho.mqtt.c";
-     rev = "v${version}";
--    hash = "sha256-TGCWA9tOOx0rCb/XQWqLFbXb9gOyGS8u6o9fvSRS6xI=";
-+    hash = "sha256-LxyMbMA6Antt8Uu4jCvmvYT9+Vm4ZUVz4XXFdd0O7Kk=";
-   };
- 
-   postPatch = ''
+[ratslap](https://github.com/krayon/ratslap) is not yet packaged for nix.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207137
+base-commit: 4d6f67e08085af0bc0abacb9db1226014caf2453
