@@ -1,17 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: add workDir option
-Date: Wed, 21 Dec 2022 18:15:41 +0000
-Message-ID: <205526.c1361806450@nixpkgs.nixlore.dev>
-In-Reply-To: <205526@nixpkgs.nixlore.dev>
-References: <205526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: disable libpfm on all non-Linux platforms
+Date: Wed, 21 Dec 2022 18:29:17 +0000
+Message-ID: <205355.merged.1671647357@nixpkgs.nixlore.dev>
+In-Reply-To: <205355@nixpkgs.nixlore.dev>
+References: <205355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205526#issuecomment-1361806450
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205355
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd be happy to help merge this in any way I can (testing, review,…).
-
-Sorry, I was away from my main computer for holidays, but I am back now and updated the PR from @veehaitch 's suggestions.  If you want to test the latest changes that would help out! :)
+Merged into master as 3061b3b209206077912d68dd2bae81b67b9a731d.
