@@ -1,19 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.4.6 -> 0.5.0
-Date: Wed, 21 Dec 2022 09:08:47 +0000
-Message-ID: <206389.r1225707409@nixpkgs.nixlore.dev>
-In-Reply-To: <206389@nixpkgs.nixlore.dev>
-References: <206389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrythm: add path for fallback icons
+Date: Wed, 21 Dec 2022 09:59:23 +0000
+Message-ID: <206465.merged.1671616763@nixpkgs.nixlore.dev>
+In-Reply-To: <206465@nixpkgs.nixlore.dev>
+References: <206465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206389#pullrequestreview-1225707409
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206465
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and works on my `aarch64-darwin` machine👍.
-
-Reviewed-by: tricktron <tricktron@users.noreply.github.com>
+Merged into master as 8ea47e0ac6b4575f9899086f01fc3499bc66ea7a.
