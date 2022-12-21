@@ -1,19 +1,27 @@
-From: "0xB10C" <0xB10C@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obsidian: 1.0.3 -> 1.1.9
-Date: Wed, 21 Dec 2022 10:34:57 +0000
-Message-ID: <207022.r1225847903@nixpkgs.nixlore.dev>
-In-Reply-To: <207022@nixpkgs.nixlore.dev>
-References: <207022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-chameleon-gnupg: init at 0.1.1
+Date: Wed, 21 Dec 2022 10:37:07 +0000
+Message-ID: <206997.rc1054234313@nixpkgs.nixlore.dev>
+In-Reply-To: <206997.rc1053241174@nixpkgs.nixlore.dev>
+References: <206997@nixpkgs.nixlore.dev> <206997.rc1053241174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207022#pullrequestreview-1225847903
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206997#discussion_r1054234313
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/sequoia-chameleon-gnupg/default.nix b/pkgs/tools/security/sequoia-chameleon-gnupg/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  cargoHash = "sha256-rnZPZY4mg18Plwcrppn7a1+H6CI/A4ntQ5TsZvi6kcA=";
+> +
+> +  nativeBuildInputs = [ rustPlatform.bindgenHook pkg-config ];
+> +  buildInputs = [ nettle ];
+> +
+> +  # gpgconf: error creating socket directory
+> +  doCheck = false;
 
-Tested that this works for me.
-
-Reviewed-by: 0xB10C <0xB10C@users.noreply.github.com>
+I think we can merge this as is in the meantime.
