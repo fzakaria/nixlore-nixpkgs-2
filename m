@@ -1,17 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-22.11] github-runner: 2.300.0-> 2.300.2
-Date: Wed, 21 Dec 2022 19:50:55 +0000
-Message-ID: <207139.r1226678521@nixpkgs.nixlore.dev>
+Date: Wed, 21 Dec 2022 19:58:39 +0000
+Message-ID: <207139.merged.1671652719@nixpkgs.nixlore.dev>
 In-Reply-To: <207139@nixpkgs.nixlore.dev>
 References: <207139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207139#pullrequestreview-1226678521
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207139
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Merged into release-22.11 as f4eddbd6a88c51e9a4693e2887cf4543917aa279.
