@@ -1,47 +1,79 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/git: allow lists for config to keep things in order
-Date: Wed, 21 Dec 2022 01:47:51 +0000
-Message-ID: <207063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/git: allow lists for config to keep things in order
+Date: Wed, 21 Dec 2022 01:47:52 +0000
+Message-ID: <207063.patch.a0a6d4da33eb@nixpkgs.nixlore.dev>
+In-Reply-To: <207063@nixpkgs.nixlore.dev>
+References: <207063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207063/commits/a0a6d4da33eb67e4be4ee2b905edca4c4d6f1033
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-all the `config = { ... }` will be combined and things like `mkDefault` will still work
-all the `config = [ ... ]` will be kept in order and not override each other (in nix), so things like `include` and `includeIf` can work
-
-supersedes #207049 and #207060
-
-closes #207049
-closes #207060
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207063
-base-commit: c898a64d0978e6ab8dd3ecc3d1340cfd0acb27e5
+ nixos/modules/programs/git.nix | 38 ++++++++++++++++++++++++++++------
+ 1 file changed, 32 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/programs/git.nix b/nixos/modules/programs/git.nix
+index acff5dfdd888..4e271a8c134b 100644
+--- a/nixos/modules/programs/git.nix
++++ b/nixos/modules/programs/git.nix
+@@ -20,15 +20,41 @@ in
+       };
+ 
+       config = mkOption {
+-        type = with types; attrsOf (attrsOf anything);
+-        default = { };
++        type =
++          with types;
++          let
++            gitini = attrsOf (attrsOf anything);
++          in
++          either gitini (listOf gitini) // {
++            merge = loc: defs:
++              let
++                config = foldl'
++                  (acc: { value, ... }@x: acc // (if isList value then {
++                    ordered = acc.ordered ++ value;
++                  } else {
++                    unordered = acc.unordered ++ [ x ];
++                  }))
++                  {
++                    ordered = [ ];
++                    unordered = [ ];
++                  }
++                  defs;
++              in
++              [ (gitini.merge loc config.unordered) ] ++ config.ordered;
++          };
++        default = [ ];
+         example = {
+           init.defaultBranch = "main";
+           url."https://github.com/".insteadOf = [ "gh:" "github:" ];
+         };
+         description = lib.mdDoc ''
+-          Configuration to write to /etc/gitconfig. See the CONFIGURATION FILE
+-          section of git-config(1) for more information.
++          Configuration to write to /etc/gitconfig. A list can also be
++          specified to keep the configuration in order. For example, setting
++          `config` to `[ { foo.x = 42; } { bar.y = 42; }]` will put the `foo`
++          section before the `bar` section unlike the default alphabetical
++          order, which can be helpful for sections such as `include` and
++          `includeIf`. See the CONFIGURATION FILE section of git-config(1) for
++          more information.
+         '';
+       };
+ 
+@@ -48,8 +74,8 @@ in
+   config = mkMerge [
+     (mkIf cfg.enable {
+       environment.systemPackages = [ cfg.package ];
+-      environment.etc.gitconfig = mkIf (cfg.config != {}) {
+-        text = generators.toGitINI cfg.config;
++      environment.etc.gitconfig = mkIf (cfg.config != [ ]) {
++        text = concatMapStringsSep "\n" generators.toGitINI cfg.config;
+       };
+     })
+     (mkIf (cfg.enable && cfg.lfs.enable) {
