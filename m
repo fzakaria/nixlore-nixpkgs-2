@@ -1,17 +1,23 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: Fix File Open Dialog
-Date: Wed, 21 Dec 2022 16:01:08 +0000
-Message-ID: <206580.c1361567383@nixpkgs.nixlore.dev>
-In-Reply-To: <206580@nixpkgs.nixlore.dev>
-References: <206580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.24.3 -> 3.25.1
+Date: Wed, 21 Dec 2022 16:05:40 +0000
+Message-ID: <206799.rc1054561242@nixpkgs.nixlore.dev>
+In-Reply-To: <206799.rc1054373201@nixpkgs.nixlore.dev>
+References: <206799@nixpkgs.nixlore.dev> <206799.rc1054373201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206580#issuecomment-1361567383
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206799#discussion_r1054561242
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know enough to meaningfully compare the pros/cons of either patch.
+> diff --git a/pkgs/development/tools/build-managers/cmake/002-application-services.diff b/pkgs/development/tools/build-managers/cmake/002-application-services.diff
+> @@ -1,20 +1,18 @@
+> -diff --git a/Source/CMakeLists.txt b/Source/CMakeLists.txt
 
-However, I can say for certain that my patch fixes the problem for me. I'm running Nix on Ubuntu 22.04.1 under Sway (Wayland).
+No problem. I am usually way more pedantic.
+
+However, I do not generate patches by using the git repo, but the tarball we use as source. I will take a bit more time.
+
+Edit: seriously, I will refrain from this. The patch is working as expected, and this is too much work for a "beautiful" patch.
