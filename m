@@ -1,20 +1,48 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-22.11]_gnome.cheese:_43.alpha_?= =?utf-8?q?=E2=86=92_43.0?=
-Date: Wed, 21 Dec 2022 12:21:56 +0000
-Message-ID: <207096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clutter-gst: Add patch from Arch Linux to fix corrupted display with Cheese
+Date: Wed, 21 Dec 2022 12:21:57 +0000
+Message-ID: <207096.patch.cf447507c468@nixpkgs.nixlore.dev>
+In-Reply-To: <207096@nixpkgs.nixlore.dev>
+References: <207096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207096/commits/cf447507c4687c4237833be24f9bb44a36a15cdf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #206986.
+The upstream project is archived.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit ecbfab132896c26a59b71d7fc78fdeaa5b9b3667)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207096
-base-commit: aef2968b378a83f46c0bf7f01eb3762ba9258e9c
+ pkgs/development/libraries/clutter-gst/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/clutter-gst/default.nix b/pkgs/development/libraries/clutter-gst/default.nix
+index 71e32e074c8f..e00cda47da6d 100644
+--- a/pkgs/development/libraries/clutter-gst/default.nix
++++ b/pkgs/development/libraries/clutter-gst/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, lib, stdenv, pkg-config, clutter, gtk3, glib, cogl, gnome, gdk-pixbuf }:
++{ fetchurl, fetchpatch, lib, stdenv, pkg-config, clutter, gtk3, glib, cogl, gnome, gdk-pixbuf }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "clutter-gst";
+@@ -11,6 +11,16 @@ stdenv.mkDerivation rec {
+     sha256 = "17czmpl92dzi4h3rn5rishk015yi3jwiw29zv8qan94xcmnbssgy";
+   };
+ 
++  patches = [
++    # Add patch from Arch Linux to fix corrupted display with Cheese
++    # https://gitlab.gnome.org/GNOME/cheese/-/issues/51
++    # https://github.com/archlinux/svntogit-packages/tree/packages/clutter-gst/trunk
++    (fetchpatch {
++      url = "https://github.com/archlinux/svntogit-packages/raw/c4dd0bbda35aa603ee790676f6e15541f71b6d36/trunk/0001-video-sink-Remove-RGBx-BGRx-support.patch";
++      sha256 = "sha256-k1fCiM/u7q81UrDYgbqhN/C+q9DVQ+qOyq6vmA3hbSQ=";
++    })
++  ];
++
+   propagatedBuildInputs = [ clutter gtk3 glib cogl gdk-pixbuf ];
+   nativeBuildInputs = [ pkg-config ];
+ 
