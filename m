@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix-monitored: init + nixos module
-Date: Wed, 21 Dec 2022 14:56:25 +0000
-Message-ID: <207108.rc1054481510@nixpkgs.nixlore.dev>
-In-Reply-To: <207108@nixpkgs.nixlore.dev>
-References: <207108@nixpkgs.nixlore.dev>
+Date: Wed, 21 Dec 2022 14:58:56 +0000
+Message-ID: <207108.rc1054484310@nixpkgs.nixlore.dev>
+In-Reply-To: <207108.rc1054481510@nixpkgs.nixlore.dev>
+References: <207108@nixpkgs.nixlore.dev> <207108.rc1054481510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207108#discussion_r1054481510
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207108#discussion_r1054484310
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,18 @@ Content-Transfer-Encoding: 8bit
 > +	std::string const verb(argv[1]);
 > +	if (verb == "run") {
 
-This matching based on the argument feels very brittle, especially since the new CLI isn't stable, and only a subset of commands can be piped to `nom`. A better approach imo would be to have tighter integration into Nix itself, e.g. by Nix supporting an `output-formatter` option where one can specify `nom` to be used.
+> This matching based on the argument feels very brittle
+
+I agree; currently this doesn't even handle situations where the verb is in any location other than `argv[1]`; however, at least in my usage, this is already Good Enough™ to be a tangible improvement in UX.
+
+In cases where verb matching fails, the wrapper just execs nix anyway.
+
+> only a subset of commands can be piped to `nom`
+
+`nom` pipes all input it doesn't understand to its output. So it is safe to pipe just about anything to it, without harm to functionality or UX.
+
+> tighter integration into Nix itself
+
+I welcome further developments in Nix CLI, but I'd not want perfect to be the enemy of good here. Having _something_ to help UX _today_ is already good progress, especially if it motivates further improvements such as what you suggest. I know a number of people who want this functionality today.
+
+I'm personally committed to keeping this up up to date with upstream changes. When the time comes to retire this package, I'll be happy to remove unneeded code. :slightly_smiling_face:
