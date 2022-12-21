@@ -1,19 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "MathiasSven" <MathiasSven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord's disable breaking updates script breaks if settings.json is invalid
-Date: Wed, 21 Dec 2022 02:05:44 +0000
-Message-ID: <206106.c1360686366@nixpkgs.nixlore.dev>
-In-Reply-To: <206106@nixpkgs.nixlore.dev>
-References: <206106@nixpkgs.nixlore.dev>
+Subject: Re: `yubioath-flutter` creates a `desktop` entry on `~/.local/share/applications` at build time
+Date: Wed, 21 Dec 2022 03:20:44 +0000
+Message-ID: <206532.c1360803917@nixpkgs.nixlore.dev>
+In-Reply-To: <206532@nixpkgs.nixlore.dev>
+References: <206532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206106#issuecomment-1360686366
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206532#issuecomment-1360803917
+X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm surprised this is even in tree - I don't think we should be changing program behavior - especially when you're calling it `discord`.
-
-I doubt the majority of the users even knew this was happening outside of those involved in PRs for nixpkgs. This is a matter of convenience like stated in the script that has a trade off causing a degradation in the security of the application - causing users to not update - relying on maintainers to do it.
-
-Please create a separate package for this at the same time when fixing this - call it whatever - just not `discord|discord-canary|discord-ptb`. Or enclose it in an arg that is disabled by default.
+Sorry I have tried reproducing it again for the last few days myself with no success... Initially, I installed it via `home-manager` and it was available as a broken desktop item on my KDE Desktop search, now I have tried rebuilding it multiple times under different conditions and garbage collecting to force a new result on the store and none of these lead to a desktop item... I might play around with this at another time to see what really happened but for now I am gonna blame this as a fluke caused by my DE.
