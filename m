@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sequoia-chameleon-gnupg: init at 0.1.1
-Date: Wed, 21 Dec 2022 10:29:51 +0000
-Message-ID: <206997.rc1054227946@nixpkgs.nixlore.dev>
+Date: Wed, 21 Dec 2022 10:31:09 +0000
+Message-ID: <206997.rc1054229009@nixpkgs.nixlore.dev>
 In-Reply-To: <206997.rc1053241174@nixpkgs.nixlore.dev>
 References: <206997@nixpkgs.nixlore.dev> <206997.rc1053241174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206997#discussion_r1054227946
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206997#discussion_r1054229009
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # gpgconf: error creating socket directory
 > +  doCheck = false;
 
-@NickCao would you like to keep things as are regarding the tests?
+I don't have the time to find a fix these days, I'd leave it for later.
