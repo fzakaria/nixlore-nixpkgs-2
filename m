@@ -1,42 +1,42 @@
-From: "luizirber" <luizirber@users.noreply.github.com>
+From: "Luiz Irber" <contact+github@luizirber.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maturin: 0.14.5 -> 0.14.7
-Date: Wed, 21 Dec 2022 04:23:10 +0000
-Message-ID: <207064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maturin: 0.14.5 -> 0.14.7
+Date: Wed, 21 Dec 2022 04:23:11 +0000
+Message-ID: <207064.patch.2b7ca431e00a@nixpkgs.nixlore.dev>
+In-Reply-To: <207064@nixpkgs.nixlore.dev>
+References: <207064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207064/commits/2b7ca431e00a6451e71573a6ef78cc395fb81c8f
 X-GitHub-Login: luizirber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upstream changelog: https://github.com/PyO3/maturin/blob/main/Changelog.md#0147---2022-12-20
-Recent similar PR updating `maturin`: https://github.com/NixOS/nixpkgs/pull/205211/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207064
-base-commit: a760f99e225f58b31950169363d067609f716a01
+ pkgs/development/tools/rust/maturin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
+index 384030c903d9..1b1e49e5e27f 100644
+--- a/pkgs/development/tools/rust/maturin/default.nix
++++ b/pkgs/development/tools/rust/maturin/default.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "maturin";
+-  version = "0.14.5";
++  version = "0.14.7";
+ 
+   src = fetchFromGitHub {
+     owner = "PyO3";
+     repo = "maturin";
+     rev = "v${version}";
+-    hash = "sha256-3TEEmraQ9KGx29ok7IUdVzTW0ilaAci1dOZUlKvQYJE=";
++    hash = "sha256-PCE4SvUrS8ass8UPc+t5Ix126Q4tB2yCMU2kWuCfr5Q=";
+   };
+ 
+-  cargoHash = "sha256-/biWBTNIysg6HDozyF8UdKoxlgkHl9tnyean8+333hI=";
++  cargoHash = "sha256-ODMOJOoyra29ZeaG0yKnjPRwcjh/20VsgOz+IGZbQ/s=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
