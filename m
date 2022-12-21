@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goku: 0.5.2 -> 0.6.0, fix deps, add aarch64
-Date: Wed, 21 Dec 2022 18:38:15 +0000
-Message-ID: <205182.c1361857578@nixpkgs.nixlore.dev>
-In-Reply-To: <205182@nixpkgs.nixlore.dev>
-References: <205182@nixpkgs.nixlore.dev>
+Date: Wed, 21 Dec 2022 19:37:09 +0000
+Message-ID: <205182.rc1054777055@nixpkgs.nixlore.dev>
+In-Reply-To: <205182.patch.d8b19108efad@nixpkgs.nixlore.dev>
+References: <205182@nixpkgs.nixlore.dev> <205182.patch.d8b19108efad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205182#issuecomment-1361857578
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205182#discussion_r1054777055
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/os-specific/darwin/goku/default.nix b/pkgs/os-specific/darwin/goku/default.nix
+> @@ -1,23 +1,33 @@
+> [...]
+> +    };
+>  
+>    nativeBuildInputs = [
+>      unzip
+>    ];
+>  
+> -  sourceRoot = ".";
+> +  buildInputs = with pkgs; [
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1584
+```suggestion
+  buildInputs = [
+```
