@@ -1,17 +1,257 @@
-From: "aaschmid" <aaschmid@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.4.6 -> 0.5.0
-Date: Wed, 21 Dec 2022 07:05:14 +0000
-Message-ID: <206389.r1225547558@nixpkgs.nixlore.dev>
-In-Reply-To: <206389@nixpkgs.nixlore.dev>
-References: <206389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dmarc-metrics-exporter: 0.6.1 -> 0.8.0
+Date: Wed, 21 Dec 2022 07:57:21 +0000
+Message-ID: <206523.c1360971876@nixpkgs.nixlore.dev>
+In-Reply-To: <206523@nixpkgs.nixlore.dev>
+References: <206523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206389#pullrequestreview-1225547558
-X-GitHub-Login: aaschmid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206523#issuecomment-1360971876
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 206523` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: aaschmid <aaschmid@users.noreply.github.com>
+  9 packages marked as broken and skipped:
+
+- lexicon
+- odoo
+- python310Packages.hug
+- python310Packages.pytest-ansible
+- python310Packages.pytest-sanic
+- python39Packages.hug
+- python39Packages.pytest-ansible
+- python39Packages.pytest-sanic
+- tumpa
+
+  1 package failed to build:
+
+- timetagger
+
+  223 packages built:
+
+- ansible (ansible_2_14 ,python310Packages.ansible-core)
+- ansible-later (python310Packages.ansible-later)
+- ansible-lint (python310Packages.ansible-lint)
+- ansible_2_12
+- ansible_2_13
+- apache-airflow (python310Packages.apache-airflow)
+- appthreat-depscan
+- atomic-operator
+- audible-cli
+- baserow
+- beets (beetsPackages.beets ,beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- cfripper
+- crackmapexec
+- datasette (python310Packages.datasette)
+- dmarc-metrics-exporter
+- dyndnsc
+- esphome
+- etebase-server (python310Packages.etebase-server)
+- faraday-cli
+- hatch
+- home-assistant
+- kargo
+- lollypop
+- mailman
+- mailman-hyperkitty
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- mopidy-scrobbler
+- mov-cli
+- paperless-ngx
+- parsedmarc (python310Packages.parsedmarc)
+- pgadmin4
+- pithos
+- platformio
+- powerdns-admin
+- pylode
+- python310Packages.aiocurrencylayer
+- python310Packages.aiohttp-apispec
+- python310Packages.aiosenz
+- python310Packages.amcrest
+- python310Packages.ansible
+- python310Packages.ansible-compat
+- python310Packages.ansible-kernel
+- python310Packages.ansible-runner
+- python310Packages.appthreat-vulnerability-db
+- python310Packages.aria2p
+- python310Packages.asyncwhois
+- python310Packages.audible
+- python310Packages.authcaptureproxy
+- python310Packages.authlib
+- python310Packages.axis
+- python310Packages.bimmer-connected
+- python310Packages.bitcoinrpc
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.datasette-publish-fly
+- python310Packages.datasette-template-sql
+- python310Packages.denonavr
+- python310Packages.dependency-injector
+- python310Packages.devolo-plc-api
+- python310Packages.elastic-apm
+- python310Packages.elmax
+- python310Packages.elmax-api
+- python310Packages.entrance
+- python310Packages.entrance-with-router-features
+- python310Packages.envoy-reader
+- python310Packages.falcon
+- python310Packages.fastapi
+- python310Packages.fastapi-mail
+- python310Packages.geoip2
+- python310Packages.gidgethub
+- python310Packages.glances-api
+- python310Packages.ha-philipsjs
+- python310Packages.httpx
+- python310Packages.httpx-ntlm
+- python310Packages.httpx-socks
+- python310Packages.iaqualink
+- python310Packages.iotawattpy
+- python310Packages.ismartgate
+- python310Packages.johnnycanencrypt
+- python310Packages.json-logging
+- python310Packages.luftdaten
+- python310Packages.mocket
+- python310Packages.netdata
+- python310Packages.onvif-zeep-async
+- python310Packages.openapi-core
+- python310Packages.ormar
+- python310Packages.pontos
+- python310Packages.pycfmodel
+- python310Packages.pylast
+- python310Packages.pypoint
+- python310Packages.pypsrp
+- python310Packages.pyquil
+- python310Packages.pyrmvtransport
+- python310Packages.pytelegrambotapi
+- python310Packages.pytest-httpx
+- python310Packages.qcs-api-client
+- python310Packages.requests-aws4auth
+- python310Packages.respx
+- python310Packages.rsskey
+- python310Packages.sanic
+- python310Packages.sanic-auth
+- python310Packages.sanic-testing
+- python310Packages.simple-rest-client
+- python310Packages.simple-salesforce
+- python310Packages.slowapi
+- python310Packages.softlayer
+- python310Packages.sopel
+- python310Packages.strawberry-graphql
+- python310Packages.sunpy
+- python310Packages.teslajsonpy
+- python310Packages.timetagger
+- python310Packages.total-connect-client
+- ttp (python310Packages.ttp)
+- python310Packages.uvicorn
+- python310Packages.webargs
+- python310Packages.webdav4
+- python310Packages.whodap
+- python310Packages.youtube-search-python
+- python310Packages.zeep
+- python310Packages.zeversolarlocal
+- python39Packages.aiocurrencylayer
+- python39Packages.aiohttp-apispec
+- python39Packages.aiosenz
+- python39Packages.amcrest
+- python39Packages.ansible
+- python39Packages.ansible-compat
+- python39Packages.ansible-core
+- python39Packages.ansible-kernel
+- python39Packages.ansible-later
+- python39Packages.ansible-lint
+- python39Packages.ansible-runner
+- python39Packages.apache-airflow
+- python39Packages.appthreat-vulnerability-db
+- python39Packages.aria2p
+- python39Packages.asyncwhois
+- python39Packages.audible
+- python39Packages.authcaptureproxy
+- python39Packages.authlib
+- python39Packages.axis
+- python39Packages.bimmer-connected
+- python39Packages.bitcoinrpc
+- python39Packages.cirq
+- python39Packages.cirq-rigetti
+- python39Packages.datasette
+- python39Packages.datasette-publish-fly
+- python39Packages.datasette-template-sql
+- python39Packages.denonavr
+- python39Packages.dependency-injector
+- python39Packages.devolo-plc-api
+- python39Packages.elastic-apm
+- python39Packages.elmax
+- python39Packages.elmax-api
+- python39Packages.entrance
+- python39Packages.entrance-with-router-features
+- python39Packages.envoy-reader
+- python39Packages.etebase-server
+- python39Packages.falcon
+- python39Packages.fastapi
+- python39Packages.fastapi-mail
+- python39Packages.geoip2
+- python39Packages.gidgethub
+- python39Packages.glances-api
+- python39Packages.ha-philipsjs
+- python39Packages.httpx
+- python39Packages.httpx-ntlm
+- python39Packages.httpx-socks
+- python39Packages.iaqualink
+- python39Packages.iotawattpy
+- python39Packages.ismartgate
+- python39Packages.johnnycanencrypt
+- python39Packages.json-logging
+- python39Packages.luftdaten
+- python39Packages.mocket
+- python39Packages.netdata
+- python39Packages.onvif-zeep-async
+- python39Packages.openapi-core
+- python39Packages.ormar
+- python39Packages.parsedmarc
+- python39Packages.pontos
+- python39Packages.pycfmodel
+- python39Packages.pylast
+- python39Packages.pypoint
+- python39Packages.pypsrp
+- python39Packages.pyquil
+- python39Packages.pyrmvtransport
+- python39Packages.pytelegrambotapi
+- python39Packages.pytest-httpx
+- python39Packages.qcs-api-client
+- python39Packages.requests-aws4auth
+- python39Packages.respx
+- python39Packages.rsskey
+- python39Packages.sanic
+- python39Packages.sanic-auth
+- python39Packages.sanic-testing
+- python39Packages.simple-rest-client
+- python39Packages.simple-salesforce
+- python39Packages.slowapi
+- python39Packages.softlayer
+- python39Packages.sopel
+- python39Packages.strawberry-graphql
+- python39Packages.sunpy
+- python39Packages.teslajsonpy
+- python39Packages.timetagger
+- python39Packages.total-connect-client
+- python39Packages.ttp
+- python39Packages.uvicorn
+- python39Packages.webargs
+- python39Packages.webdav4
+- python39Packages.whodap
+- python39Packages.youtube-search-python
+- python39Packages.zeep
+- python39Packages.zeversolarlocal
+- searxng
+- soco-cli
+- spotdl
+- tauon
+- theharvester
+- tribler
+- wapiti
+- ytmdl
