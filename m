@@ -1,43 +1,26 @@
-From: "figsoda" <figsoda@pm.me>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomino: 1.2.2 -> 1.3.0
-Date: Wed, 21 Dec 2022 17:18:15 +0000
-Message-ID: <207126.patch.b6499ef1342c@nixpkgs.nixlore.dev>
-In-Reply-To: <207126@nixpkgs.nixlore.dev>
-References: <207126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Speed up application startup by using `ld.so.cache`
+Date: Wed, 21 Dec 2022 17:22:03 +0000
+Message-ID: <207061.rc1054641924@nixpkgs.nixlore.dev>
+In-Reply-To: <207061.patch.ee79e4bc7d62@nixpkgs.nixlore.dev>
+References: <207061@nixpkgs.nixlore.dev> <207061.patch.ee79e4bc7d62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207126/commits/b6499ef1342c3b22879064c1bc95fef1766199d0
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207061#discussion_r1054641924
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yaa110/nomino/compare/1.2.2...1.3.0
----
- pkgs/tools/misc/nomino/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/setup-hooks/generate-ld-cache.sh b/pkgs/build-support/setup-hooks/generate-ld-cache.sh
+> @@ -0,0 +1,42 @@
+> +# shellcheck shell=bash
+> +
+> +fixupOutputHooks+=('if [ -z "${dontGenerateLDCache-}" ]; then generateLDCache "$prefix"; fi')
+> +
+> +generateLDCache() {
 
-diff --git a/pkgs/tools/misc/nomino/default.nix b/pkgs/tools/misc/nomino/default.nix
-index 01c6b43069e2..fa86cbc1a8fc 100644
---- a/pkgs/tools/misc/nomino/default.nix
-+++ b/pkgs/tools/misc/nomino/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nomino";
--  version = "1.2.2";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "yaa110";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Zczj2HQkm6/hXH24pOXYT5r7RS/SI/39s5XtNnc7f9o=";
-+    sha256 = "sha256-CnI1vPUdjU5Npb10cMpL0pImbOoQ4r5v/Q0EFKy0yPc=";
-   };
- 
--  cargoSha256 = "sha256-mjekXjHhi8gxjD47DmTs3TGtnXp3FbxiIq7Uo+rOvKc=";
-+  cargoSha256 = "sha256-8mHMpxypBHiCEW6WR1kvuE5NtaL1mgZrCD8tvcrVLDQ=";
- 
-   meta = with lib; {
-     description = "Batch rename utility for developers";
+why not just use patchelf to list the dependencies rather than this bash ?
+(does patchelf list the needed transitive? if not, you can write a tiny C binary using https://github.com/lief-project/LIEF)
+
+Might be more maintainable.
