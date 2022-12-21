@@ -1,57 +1,65 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: aarch64-linux: gcc9 -> gcc12
-Date: Wed, 21 Dec 2022 18:20:56 +0000
-Message-ID: <207135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: aarch64-linux: gcc9 -> gcc12
+Date: Wed, 21 Dec 2022 18:20:57 +0000
+Message-ID: <207135.patch.f05b5d40549a@nixpkgs.nixlore.dev>
+In-Reply-To: <207135@nixpkgs.nixlore.dev>
+References: <207135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207135/commits/f05b5d40549a27ad71c82aebe49639d353d33c10
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Hydra job building them: https://hydra.nixos.org/build/208909151
 
-A roadblock for bumping the aarch64-linux GCC version is https://github.com/NixOS/nixpkgs/pull/167726#issuecomment-1288152384, or simply #36947. A proper fix would then be ~to add an extra stage5 to build glibc against the newer GCC.~
+The bootstrap files can be reproduced on the commit 21ec906463ea8f11abf3f9091ddd4c3276516e58, e.g. by:
+  cat $(nix-build pkgs/top-level/release.nix -QA stdenvBootstrapTools.aarch64-linux.dist)/nix-support/hydra-build-products
+    file tarball /nix/store/kdpbw0plmjqlafjnpbz31ja51m4bd2dk-stdenv-bootstrap-tools/on-server/bootstrap-tools.tar.xz
+    file busybox /nix/store/kdpbw0plmjqlafjnpbz31ja51m4bd2dk-stdenv-bootstrap-tools/on-server/busybox
+and the hashes as well:
+  nix hash file /nix/store/kdpbw0plmjqlafjnpbz31ja51m4bd2dk-stdenv-bootstrap-tools/on-server/bootstrap-tools.tar.xz
+    sha256-aJvtsWeuQHbb14BGZ2EiOKzjQn46h3x3duuPEawG0eE=
+  nix hash path /nix/store/kdpbw0plmjqlafjnpbz31ja51m4bd2dk-stdenv-bootstrap-tools/on-server/busybox
+    sha256-0MuIeQlBUaeisqoFSu8y+8oB6K4ZG5Lhq8RcS9JqkFQ=
 
-But, what if the bootstrap version of `libgcc_s.so` is recent enough? This PR therefore does the following:
-
-1. Bump the GCC version to 12.
-   Observe that `icu` does not build at this time.
-2. `nix build -f ./pkgs/stdenv/linux/make-bootstrap-tools.nix bootstrapFiles`
-   The bootstrap files build successfully.
-3. Upload and use the new bootstrap files.
-   Observe that `icu`, `dejagnu` and `protobuf` now build successfully.
-```shell
-$ nix hash file /nix/store/5vj209irqzvmzajsnj9wam1mcnrsk7ml-bootstrap-tools.tar.xz
-sha256-aJvtsWeuQHbb14BGZ2EiOKzjQn46h3x3duuPEawG0eE=
-$ nix hash file /nix/store/w39cbankzyc8fs5mdlikwndi3a3kgzaz-busybox
-sha256-jtAPxLmSw6CoU3/CPZzZg4Q8h61EDfbz5yZXJV1cOm4=
-```
-Closes #108305.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+You can check this on any machine, as the builds are on cache.nixos.org
+but also you can reproduce the hashes when rebuilt on aarch64-linux HW.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207135
-base-commit: e5fb0c0c7236189f651dc607043592b405676617
+ pkgs/stdenv/linux/bootstrap-files/aarch64.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix               | 1 -
+ 2 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/stdenv/linux/bootstrap-files/aarch64.nix b/pkgs/stdenv/linux/bootstrap-files/aarch64.nix
+index aa81cbd84af3..6719e7ca3072 100644
+--- a/pkgs/stdenv/linux/bootstrap-files/aarch64.nix
++++ b/pkgs/stdenv/linux/bootstrap-files/aarch64.nix
+@@ -1,11 +1,11 @@
+ {
+   busybox = import <nix/fetchurl.nix> {
+-    url = "http://tarballs.nixos.org/stdenv-linux/aarch64/c7c997a0662bf88264db52cbc41e67884eb7a1ff/busybox";
+-    sha256 = "sha256-4EN2vLvXUkelZZR2eKaAQA5kCEuHNvRZN6dcohxVY+c=";
++    url = "http://tarballs.nixos.org/stdenv-linux/aarch64/21ec906463ea8f11abf3f9091ddd4c3276516e58/busybox";
+     executable = true;
++    hash = "sha256-0MuIeQlBUaeisqoFSu8y+8oB6K4ZG5Lhq8RcS9JqkFQ=";
+   };
+   bootstrapTools = import <nix/fetchurl.nix> {
+-    url = "http://tarballs.nixos.org/stdenv-linux/aarch64/c7c997a0662bf88264db52cbc41e67884eb7a1ff/bootstrap-tools.tar.xz";
+-    sha256 = "sha256-AjOvmaW8JFVZaBSRUMKufr9kJozg/tsZr7PvUEBQyi4=";
++    url = "http://tarballs.nixos.org/stdenv-linux/aarch64/21ec906463ea8f11abf3f9091ddd4c3276516e58/bootstrap-tools.tar.xz";
++    hash = "sha256-aJvtsWeuQHbb14BGZ2EiOKzjQn46h3x3duuPEawG0eE=";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 58acbec96d78..d1b51cf87144 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14289,7 +14289,6 @@ with pkgs;
+   inherit (let
+       num =
+         if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
+-        else if (stdenv.targetPlatform.isAarch64 && stdenv.isLinux) then 9
+         else 12;
+       numS = toString num;
+     in {
