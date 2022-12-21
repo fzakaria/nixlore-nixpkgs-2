@@ -1,36 +1,39 @@
-From: "paki23" <pk93@posteo.net>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk: backport fix for correctly render cursors
-Date: Wed, 21 Dec 2022 15:39:04 +0000
-Message-ID: <207113.patch.867b8134d861@nixpkgs.nixlore.dev>
-In-Reply-To: <207113@nixpkgs.nixlore.dev>
-References: <207113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtio_vmmci 0.4.0 -> 0.5.0
+Date: Wed, 21 Dec 2022 15:43:22 +0000
+Message-ID: <207114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207113/commits/867b8134d861091bd07502bae3ee3c164c7d5606
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207114
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk/3.x.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index 282486dc88d5..c19ef3298d5b 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -80,6 +80,13 @@ stdenv.mkDerivation rec {
-     ./patches/3.0-immodules.cache.patch
-     ./patches/3.0-Xft-setting-fallback-compute-DPI-properly.patch
- 
-+    # Gtk based programs will not render cursors correctly
-+    # without the following patch
-+    # https://gitlab.gnome.org/GNOME/gtk/-/commit/3f1536632f682c355d0c3abe1afc80cf975c2cce
-+    (fetchpatch2 {
-+      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/3f1536632f682c355d0c3abe1afc80cf975c2cce.patch";
-+      sha256 = "sha256-PwzsgViYDINQssflDiQN7yfOuwHm5xfpXnGusGWYNxA=";
-+    })
-     # Add accidentally non-dist’d build file.
-     # https://gitlab.gnome.org/GNOME/gtk/-/commit/b2ad8d2abafbd94c7e58e5e1b98c92e6b6fa6d9a
-     (fetchpatch2 {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207114
+base-commit: 60ff1ccd98a2f81347457a473c7a96b9b6166c88
