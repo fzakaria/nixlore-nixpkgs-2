@@ -1,31 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: fix version hash for 2022.12.7
-Date: Wed, 21 Dec 2022 16:53:28 +0000
-Message-ID: <207124.patch.69ee8ee81aa2@nixpkgs.nixlore.dev>
-In-Reply-To: <207124@nixpkgs.nixlore.dev>
-References: <207124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/strip: parallelise stripping
+Date: Wed, 21 Dec 2022 17:03:10 +0000
+Message-ID: <207101.c1361676037@nixpkgs.nixlore.dev>
+In-Reply-To: <207101@nixpkgs.nixlore.dev>
+References: <207101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207124/commits/69ee8ee81aa2b79ffb22a347178b5988ed487b63
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207101#issuecomment-1361676037
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@grahamc probably not, since there's a lot less to do:
+```
+[linus@geruest:~/scratch]$ nix-store -qR $(nix-instantiate '<nixpkgs>' -A hello) | xargs nix build
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 438627aada3f..ace5809d3361 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -208,7 +208,7 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = version;
--    hash = "sha256-9dukY04sh35kj5vUbNmqnN+MPGqJT/YUuHC64pHzWjw=";
-+    hash = "sha256-JV7oWTWlWCeaJyiM+43D3XyZ6qR07zfDJDijmTybXfk=";
-   };
- 
-   # leave this in, so users don't have to constantly update their downstream patch handling
+[linus@geruest:~/scratch]$ find result*/ -name \*.a | wc -l
+49
+
+[linus@geruest:~/scratch]$ find result*/{bin,lib,libexec,lib64,sbin} -type f | wc -l
+11357
+```
+We could do it as a matter of principle though.
+
+EDIT: we can probably make savings like this on `patchShebangs` and `patchELF` though, I'll look into this.
