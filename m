@@ -1,56 +1,81 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] libsForQt5.qtmir: init at unstable-2022-12-18
-Date: Wed, 21 Dec 2022 09:25:58 +0000
-Message-ID: <207080.patch.a9540e1e3f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] mir: init at unstable-2022-12-16
+Date: Wed, 21 Dec 2022 09:25:59 +0000
+Message-ID: <207080.patch.f7579a502cb1@nixpkgs.nixlore.dev>
 In-Reply-To: <207080@nixpkgs.nixlore.dev>
 References: <207080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207080/commits/a9540e1e3f72129f88087d35299c4e5259d89ab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207080/commits/f7579a502cb138aa46e82e845f490be1c9414402
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qtmir/default.nix | 50 ++++++++++++++++++++
- pkgs/top-level/qt5-packages.nix              |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/libraries/qtmir/default.nix
+ pkgs/applications/misc/mir/default.nix | 105 +++++++++++++++++++++++++
+ 1 file changed, 105 insertions(+)
+ create mode 100644 pkgs/applications/misc/mir/default.nix
 
-diff --git a/pkgs/development/libraries/qtmir/default.nix b/pkgs/development/libraries/qtmir/default.nix
+diff --git a/pkgs/applications/misc/mir/default.nix b/pkgs/applications/misc/mir/default.nix
 new file mode 100644
-index 000000000000..7c1a65742890
+index 000000000000..63d5b4948e36
 --- /dev/null
-+++ b/pkgs/development/libraries/qtmir/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/applications/misc/mir/default.nix
+@@ -0,0 +1,105 @@
 +{ lib
 +, pkgs
-+, mkDerivation
-+, fetchFromGitLab
++, stdenv
++, fetchFromGitHub
 +, cmake
 +, extra-cmake-modules
-+, qtsensors
-+, mir
++, boost
++, egl-wayland
++, libglvnd
++, glm
++, glog
++, lttng-ust
++, udev
++, glib
++, wayland
++, libxcb
++, xorg
++, libdrm
++, mesa
++, libepoxy
++, nettle
++, libxkbcommon
++, libinput
++, libxmlxx
 +, libuuid
-+#, mirclient
-+, process-cpp
++, pcre2
++, freetype
++, libyamlcpp
++, python39Packages
++, libevdev
 +}:
 +
-+mkDerivation rec {
-+  pname = "qtmir";
-+  version = "unstable-2022-12-18";
++stdenv.mkDerivation rec {
++  pname = "mir";
++  version = "unstable-2022-12-16";
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.com";
-+    owner = "ubports";
-+    repo = "development/core/qtmir";
-+    rev = "c395da87c5b8a4ce75a0ec18c7475bcb007c26f5";
-+    sha256 = "sha256-NQ4QcYYHdKr1qrSncPOGvEVpQu7AfU+S40p6ViIGgeI=";
++  src = fetchFromGitHub {
++    owner = "MirServer";
++    repo = "mir";
++    rev = "f9a5f64646170a2160fd1207bfac6701bee73347";
++    sha256 = "sha256-eeDdctT4tOL3jQwFjSu6SfOLn5AtuJ6r6sDXlbVU8ko=";
 +  };
 +
 +  postPatch = ''
-+    sed -i '/mirclient/d' CMakeLists.txt
++    # Fix broken path found in pc file
++    sed -i "s|/@CMAKE_INSTALL_LIBDIR@|@CMAKE_INSTALL_LIBDIR@|" src/core/mircore.pc.in
++    sed -i "s|/@CMAKE_INSTALL_INCLUDEDIR@|@CMAKE_INSTALL_INCLUDEDIR@|" src/core/mircore.pc.in
++    sed -i "s|/@CMAKE_INSTALL_INCLUDEDIR@|@CMAKE_INSTALL_INCLUDEDIR@|" src/renderers/gl/mir-renderer-gl-dev.pc.in
++    sed -i "s|/@CMAKE_INSTALL_LIBDIR@|@CMAKE_INSTALL_LIBDIR@|" src/miral/miral.pc.in
++    sed -i "s|/@CMAKE_INSTALL_INCLUDEDIR@|@CMAKE_INSTALL_INCLUDEDIR@|" src/miral/miral.pc.in
++    sed -i "s|/@CMAKE_INSTALL_INCLUDEDIR@|@CMAKE_INSTALL_INCLUDEDIR@|" src/renderer/mirrenderer.pc.in
++    sed -i "s|/@CMAKE_INSTALL_LIBDIR@|@CMAKE_INSTALL_LIBDIR@|" src/miroil/miroil.pc.in
++    sed -i "s|/@CMAKE_INSTALL_INCLUDEDIR@|@CMAKE_INSTALL_INCLUDEDIR@|" src/miroil/miroil.pc.in
 +  '';
 +
 +  nativeBuildInputs = [
@@ -59,31 +84,47 @@ index 000000000000..7c1a65742890
 +  ];
 +
 +  buildInputs = [
-+    qtsensors
-+    mir
++    boost
++    egl-wayland
++    libglvnd
++    glm
++    glog
++    lttng-ust
++    udev
++    glib
++    wayland
++    libxcb
++    xorg.libXcursor
++    xorg.xorgproto
++    xorg.libX11
++    libdrm
++    mesa
++    libepoxy
++    nettle
++    libxkbcommon
++    libinput
++    libxmlxx
 +    libuuid
-+    #mirclient
-+    process-cpp
++    pcre2
++    freetype
++    libyamlcpp
++    python39Packages.pillow
++    libevdev
 +  ];
 +
++  # Tests depend on further packages which are not yet packaged
++  cmakeFlags = [ "-DMIR_ENABLE_TESTS=OFF" ];
++
 +  meta = with lib; {
-+    description = "Mir backed compositor using qt";
-+    homepage = "https://gitlab.com/ubports/development/core/qtmir";
-+    license = licenses.gpl3Only;
++    description = "Compositor and display server used by Canonical";
++    homepage = "https://github.com/MirServer/mir";
++    license = with licenses; [
++      gpl2Only
++      gpl3Only
++      lgpl2Only
++      lgpl3Only
++    ];
 +    maintainers = with maintainers; [ onny ];
 +  };
 +
 +}
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index f8139b7dab52..bdf4f1ddc690 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -208,6 +208,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
-     inherit (pkgs.darwin.apple_sdk.frameworks) CoreFoundation Security;
-   };
- 
-+  qtmir = callPackage ../development/libraries/qtmir { };
-+
-   qtmpris = callPackage ../development/libraries/qtmpris { };
- 
-   qtpbfimageplugin = callPackage ../development/libraries/qtpbfimageplugin { };
