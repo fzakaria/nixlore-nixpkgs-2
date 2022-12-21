@@ -1,50 +1,54 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] lomiri: init at unstable-2022-12-21
-Date: Wed, 21 Dec 2022 09:25:56 +0000
-Message-ID: <207080.patch.fe6ae55146fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] lomiri-api: init at unstable 2022-10-27
+Date: Wed, 21 Dec 2022 09:25:57 +0000
+Message-ID: <207080.patch.f79db183b9dc@nixpkgs.nixlore.dev>
 In-Reply-To: <207080@nixpkgs.nixlore.dev>
 References: <207080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207080/commits/fe6ae55146fb2b0686875fa6aca7987fade625dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207080/commits/f79db183b9dc6b1f61936f1a5756f6dd83d65698
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/default.nix | 40 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/desktops/lomiri/default.nix
+ pkgs/applications/misc/lomiri-api/default.nix | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/misc/lomiri-api/default.nix
 
-diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+diff --git a/pkgs/applications/misc/lomiri-api/default.nix b/pkgs/applications/misc/lomiri-api/default.nix
 new file mode 100644
-index 000000000000..773f6191a755
+index 000000000000..438270d9baed
 --- /dev/null
-+++ b/pkgs/desktops/lomiri/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/applications/misc/lomiri-api/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, pkgs
-+, mkDerivation
++, stdenv
 +, fetchFromGitLab
 +, cmake
 +, extra-cmake-modules
-+, lomiri-api
-+, qtmir
++, glib
 +}:
 +
-+mkDerivation rec {
-+  pname = "lomiri";
-+  version = "unstable-2022-12-21";
++stdenv.mkDerivation rec {
++  pname = "lomiri-api";
++  version = "unstable-2022-10-27";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.com";
 +    owner = "ubports";
-+    repo = "development/core/lomiri";
-+    rev = "78416b0b81d68ec90e5e02f43d2f98a2a3969efb";
-+    sha256 = "sha256-hDWEdc7+teKu4Aj57V8N8u0nkHHHh2lKf5Psx2S0QXQ=";
++    repo = "development/core/lomiri-api";
++    rev = "b906e5245fe1f4ac6e83e3ff04bd27d68e9d1603";
++    sha256 = "sha256-EVf1fhKB38F/0UyxTeiVWLR7NcX7JWLG7efJD6Zs1y8=";
 +  };
++
++  postPatch = ''
++    # Fix broken path found in pc file
++    sed -i "s|/@CMAKE_INSTALL_LIBDIR@|@CMAKE_INSTALL_LIBDIR@|" data/liblomiri-api.pc.in
++  '';
 +
 +  nativeBuildInputs = [
 +    cmake
@@ -52,28 +56,28 @@ index 000000000000..773f6191a755
 +  ];
 +
 +  buildInputs = [
-+    lomiri-api
-+    qtmir
++    glib
 +  ];
 +
++  cmakeFlags = [ "-DNO_TESTS=ON" ];
++
 +  meta = with lib; {
-+    description = "Convergent desktop environment (formerly known as unity8)";
-+    homepage = "https://gitlab.com/ubports/development/core/lomiri";
-+    license = licenses.gpl3;
++    description = "Lomiri API library";
++    homepage = "https://gitlab.com/ubports/development/core/lomiri-api";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ onny ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6167e50bc3bd..9e229650df41 100644
+index 9e229650df41..a5f2e38fb606 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9320,6 +9320,8 @@ with pkgs;
- 
+@@ -9321,6 +9321,7 @@ with pkgs;
    loki = callPackage ../development/libraries/loki { stdenv = gcc10StdenvCompat; };
  
-+  lomiri = libsForQt5.callPackage ../desktops/lomiri { };
-+
+   lomiri = libsForQt5.callPackage ../desktops/lomiri { };
++  lomiri-api = callPackage ../desktops/lomiri/core/lomiri-api { };
+ 
    longview = callPackage ../servers/monitoring/longview { };
  
-   lorien = callPackage ../applications/graphics/lorien { };
