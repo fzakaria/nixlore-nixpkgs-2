@@ -1,15 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.bloomfilter: patch for GHC >= 9.2
-Date: Wed, 21 Dec 2022 12:26:34 +0000
-Message-ID: <206842.merged.1671625594@nixpkgs.nixlore.dev>
-In-Reply-To: <206842@nixpkgs.nixlore.dev>
-References: <206842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.0.188 -> 0.0.189
+Date: Wed, 21 Dec 2022 12:29:42 +0000
+Message-ID: <207029.c1361254897@nixpkgs.nixlore.dev>
+In-Reply-To: <207029@nixpkgs.nixlore.dev>
+References: <207029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206842
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207029#issuecomment-1361254897
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 39bf05b42e27f1ee980702339909b1ad6a78bae6.
+Result of `nixpkgs-review pr 207029` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ruff
