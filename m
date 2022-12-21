@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/git: allow lists for config to keep things in order
-Date: Wed, 21 Dec 2022 02:54:54 +0000
-Message-ID: <207063.c1360785268@nixpkgs.nixlore.dev>
+Date: Wed, 21 Dec 2022 02:56:09 +0000
+Message-ID: <207063.c1360786081@nixpkgs.nixlore.dev>
 In-Reply-To: <207063@nixpkgs.nixlore.dev>
 References: <207063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207063#issuecomment-1360785268
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207063#issuecomment-1360786081
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a simple example to the description
+awesome! looks good to me!
