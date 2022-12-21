@@ -1,17 +1,17 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brev-cli: 0.6.186 -> 0.6.197
-Date: Wed, 21 Dec 2022 05:04:48 +0000
-Message-ID: <205796.r1225465448@nixpkgs.nixlore.dev>
-In-Reply-To: <205796@nixpkgs.nixlore.dev>
-References: <205796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.screed: init at 1.1.1
+Date: Wed, 21 Dec 2022 05:40:47 +0000
+Message-ID: <205878.c1360881381@nixpkgs.nixlore.dev>
+In-Reply-To: <205878@nixpkgs.nixlore.dev>
+References: <205878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205796#pullrequestreview-1225465448
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878#issuecomment-1360881381
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1582
