@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libksba: 1.6.2 -> 1.6.3
-Date: Wed, 21 Dec 2022 23:34:28 +0000
-Message-ID: <207151.merged.1671665668@nixpkgs.nixlore.dev>
-In-Reply-To: <207151@nixpkgs.nixlore.dev>
-References: <207151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/activation/bootspec: fix document output path
+Date: Wed, 21 Dec 2022 23:34:43 +0000
+Message-ID: <207157.rc1054937157@nixpkgs.nixlore.dev>
+In-Reply-To: <207157.rc1054890630@nixpkgs.nixlore.dev>
+References: <207157@nixpkgs.nixlore.dev> <207157.rc1054890630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207151
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207157#discussion_r1054937157
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9d200d1834cb56c053dac808617b2ac72d2b5b18.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -96,6 +96,7 @@ in {
+>    blockbook-frontend = handleTest ./blockbook-frontend.nix {};
+>    blocky = handleTest ./blocky.nix {};
+>    boot = handleTestOn ["x86_64-linux" "aarch64-linux"] ./boot.nix {};
+> +  bootspec = handleTestOn ["x86_64-linux" "aarch64-linux"] ./bootspec.nix {};
+
+I infer this is related to closure size being fixed somewhere in disk images.
