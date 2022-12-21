@@ -1,36 +1,95 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "Lennart" <lennarteichhorn@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ratslap: init at 0.4.1
-Date: Wed, 21 Dec 2022 19:13:02 +0000
-Message-ID: <207137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ratslap: init at 0.4.1
+Date: Wed, 21 Dec 2022 19:13:03 +0000
+Message-ID: <207137.patch.0fcfddef3b3d@nixpkgs.nixlore.dev>
+In-Reply-To: <207137@nixpkgs.nixlore.dev>
+References: <207137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207137/commits/0fcfddef3b3da273aaf25eb156aad01746ec7855
 X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[ratslap](https://github.com/krayon/ratslap) is not yet packaged for nix.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207137
-base-commit: 4d6f67e08085af0bc0abacb9db1226014caf2453
+ pkgs/by-name/ra/ratslap/package.nix | 70 +++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/ra/ratslap/package.nix
+
+diff --git a/pkgs/by-name/ra/ratslap/package.nix b/pkgs/by-name/ra/ratslap/package.nix
+new file mode 100644
+index 000000000000..6ea5cc191652
+--- /dev/null
++++ b/pkgs/by-name/ra/ratslap/package.nix
+@@ -0,0 +1,70 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, libusb1
++, pkg-config
++, installShellFiles
++, git
++}:
++
++stdenv.mkDerivation rec {
++  pname = "ratslap";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "krayon";
++    repo = "ratslap";
++    rev = version;
++    sha256 = "sha256-PO/79tTiO4TBtojrEtkSf5W6zuG+Ml2iJGAtYHDwHEY=";
++    leaveDotGit = true;
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++    git
++  ];
++
++  buildInputs = [
++    libusb1
++  ];
++
++  preBuild = ''
++    makeFlagsArray+=(
++      "-W gitup"
++      "VDIRTY="
++      "MAJVER=${version}"
++      "APPBRANCH=main"
++      "BINNAME=${pname}"
++      "MARKDOWN_GEN="
++      "BUILD_DATE=$(git show -s --date=format:'%Y-%m-%d %H:%M:%S%z' --format=%cd)"
++      "BUILD_MONTH=$(git show -s --date=format:'%B' --format=%cd)"
++      "BUILD_YEAR=$(git show -s --date=format:'%Y' --format=%cd)"
++    )
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp ratslap $out/bin
++
++    mv manpage.1 ${pname}.1
++    installManPage ${pname}.1
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Configure G300 and G300s Logitech mice";
++    longDescription = ''
++      A tool to configure Logitech mice on Linux. Supports remapping
++      all buttons and configuring modes, DPI settings and the LED.
++    '';
++    homepage = "https://github.com/krayon/ratslap";
++    changelog = "https://github.com/krayon/ratslap/releases/tag/${version}";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ zebreus ];
++    platforms = platforms.all;
++  };
++}
