@@ -1,19 +1,23 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [22.05] vscodium: 1.70.0 -> 1.73.1.22314
-Date: Wed, 21 Dec 2022 23:23:33 +0000
-Message-ID: <205034.r1226888452@nixpkgs.nixlore.dev>
-In-Reply-To: <205034@nixpkgs.nixlore.dev>
-References: <205034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [22.05] vscode: 1.69.2 -> 1.73.1
+Date: Wed, 21 Dec 2022 23:25:31 +0000
+Message-ID: <205038.c1362215536@nixpkgs.nixlore.dev>
+In-Reply-To: <205038@nixpkgs.nixlore.dev>
+References: <205038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205034#pullrequestreview-1226888452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205038#issuecomment-1362215536
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 205038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Did not review patch diff, but looks good.
+  5 packages built:
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+- vscodium
+- vscodium-fhs
