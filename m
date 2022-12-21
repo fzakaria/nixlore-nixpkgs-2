@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.coqpit: 0.0.16 -> 0.0.17
-Date: Wed, 21 Dec 2022 19:33:44 +0000
-Message-ID: <207133.merged.1671651224@nixpkgs.nixlore.dev>
-In-Reply-To: <207133@nixpkgs.nixlore.dev>
-References: <207133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] fzf-git-sh: init at unstable-2022-09-30
+Date: Wed, 21 Dec 2022 19:43:52 +0000
+Message-ID: <207141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207133
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207141
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 150dfc3391044a8716a27286e3c217a1dd474bc6.
+Bot-based backport to `release-22.11`, triggered by a label in #206427.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207141
+base-commit: a897df86889fba35b6ce26194743d0736a1c3b00
