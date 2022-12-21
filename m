@@ -1,15 +1,15 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "ifropc" <ifropc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains-jdk: add JCEF support
-Date: Wed, 21 Dec 2022 17:07:04 +0000
-Message-ID: <196738.c1361680564@nixpkgs.nixlore.dev>
+Date: Wed, 21 Dec 2022 18:38:25 +0000
+Message-ID: <196738.c1361857965@nixpkgs.nixlore.dev>
 In-Reply-To: <196738@nixpkgs.nixlore.dev>
 References: <196738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196738#issuecomment-1361680564
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196738#issuecomment-1361857965
+X-GitHub-Login: ifropc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ifropc what happens if you use the latest IntelliJ?
+@GenericNerdyUsername Do you mean from unstable? It works just fine
