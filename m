@@ -1,17 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] linux: simplify and document kernel customisation
-Date: Wed, 21 Dec 2022 23:39:36 +0000
-Message-ID: <207095.r1226895294@nixpkgs.nixlore.dev>
-In-Reply-To: <207095@nixpkgs.nixlore.dev>
-References: <207095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.05] libksba: 1.6.2 -> 1.6.3
+Date: Wed, 21 Dec 2022 23:40:18 +0000
+Message-ID: <207173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207095#pullrequestreview-1226895294
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207173
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll only comment on the nixos test related stuff.
+Bot-based backport to `staging-22.05`, triggered by a label in #207151.
 
-The change is ok with me. I've kept it when converting from argument to option, but it seems like we don't need it, not in nixpkgs at least. Let's add a proper error message for it though, for outside use. See comment.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207173
+base-commit: 2b64f7acc363de1d8cdd511b40160f387f1f0b73
