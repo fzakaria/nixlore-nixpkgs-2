@@ -1,27 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia-chameleon-gnupg: init at 0.1.1
-Date: Wed, 21 Dec 2022 10:37:07 +0000
-Message-ID: <206997.rc1054234313@nixpkgs.nixlore.dev>
-In-Reply-To: <206997.rc1053241174@nixpkgs.nixlore.dev>
-References: <206997@nixpkgs.nixlore.dev> <206997.rc1053241174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chickenPackages_5: overhaul ecosystem
+Date: Wed, 21 Dec 2022 11:31:01 +0000
+Message-ID: <206949.c1361199574@nixpkgs.nixlore.dev>
+In-Reply-To: <206949@nixpkgs.nixlore.dev>
+References: <206949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206997#discussion_r1054234313
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206949#issuecomment-1361199574
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sequoia-chameleon-gnupg/default.nix b/pkgs/tools/security/sequoia-chameleon-gnupg/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  cargoHash = "sha256-rnZPZY4mg18Plwcrppn7a1+H6CI/A4ntQ5TsZvi6kcA=";
-> +
-> +  nativeBuildInputs = [ rustPlatform.bindgenHook pkg-config ];
-> +  buildInputs = [ nettle ];
-> +
-> +  # gpgconf: error creating socket directory
-> +  doCheck = false;
+> My next concern would be using the full egg repository instead of fetchegg. Won't this cause all the egg derivations to change any time any one of them is updated? It seems like we could get the same end result by writing out fetchegg derivations for everything.
 
-I think we can merge this as is in the meantime.
+Yes, now that you are saying it, I am not too happy with its current state as well. It would cause too many unnecessary rebuilds. Let me change it to a `fetchegg` based approach for each egg.
+
+However, I am a bit troubled by the fact that `fetchegg` uses `chicken-install -r` for its job. Upstream officially supports fetching the eggs via http directly https://wiki.call-cc.org/how-to-obtain-the-source-code-of-eggs#using-any-http-client . Would it be okay to convert `fetchegg` to a specialized version of `fetchzip` ?
