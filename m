@@ -1,15 +1,17 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapui: 5.6.0 -> 5.7.0
-Date: Wed, 21 Dec 2022 22:26:39 +0000
-Message-ID: <207161.c1362179892@nixpkgs.nixlore.dev>
-In-Reply-To: <207161@nixpkgs.nixlore.dev>
-References: <207161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/activation/bootspec: fix document output path
+Date: Wed, 21 Dec 2022 22:27:00 +0000
+Message-ID: <207157.r1226827379@nixpkgs.nixlore.dev>
+In-Reply-To: <207157@nixpkgs.nixlore.dev>
+References: <207157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207161#issuecomment-1362179892
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207157#pullrequestreview-1226827379
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test soapui
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
