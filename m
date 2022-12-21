@@ -1,19 +1,19 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "LennyPenny" <LennyPenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: don't start Plymouth on config switch
-Date: Tue, 20 Dec 2022 21:58:04 +0000
-Message-ID: <199784.r1225192782@nixpkgs.nixlore.dev>
-In-Reply-To: <199784@nixpkgs.nixlore.dev>
-References: <199784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] portmod: 2.1.0 -> 2.4.2, bsatool2: init at 2.0.1
+Date: Wed, 21 Dec 2022 16:47:24 +0000
+Message-ID: <199879.r1226428449@nixpkgs.nixlore.dev>
+In-Reply-To: <199879@nixpkgs.nixlore.dev>
+References: <199879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199784#pullrequestreview-1225192782
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199879#pullrequestreview-1226428449
+X-GitHub-Login: LennyPenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Definitely shouldn't be restarted though, so this seems like a rather good idea.
+Just tried this as an overlay on 22.11 and it seems work fine :+1:
 
-Reviewed-by: necrophcodr <necrophcodr@users.noreply.github.com>
+Reviewed-by: LennyPenny <LennyPenny@users.noreply.github.com>
