@@ -1,17 +1,27 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: aarch64-linux: gcc9 -> gcc12
-Date: Wed, 21 Dec 2022 23:45:30 +0000
-Message-ID: <207135.c1362225258@nixpkgs.nixlore.dev>
-In-Reply-To: <207135@nixpkgs.nixlore.dev>
-References: <207135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] linux: simplify and document kernel customisation
+Date: Wed, 21 Dec 2022 23:46:32 +0000
+Message-ID: <207095.rc1054943570@nixpkgs.nixlore.dev>
+In-Reply-To: <207095.rc1054936353@nixpkgs.nixlore.dev>
+References: <207095@nixpkgs.nixlore.dev> <207095.rc1054936353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207135#issuecomment-1362225258
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207095#discussion_r1054943570
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is no secret that updating the bootstraps to a more recent GCC will (probably, I haven't independently confirmed yet) work, the question is if we want to do it? I am not sure what the official process is for updating the bootstraps, or what constraints there might be on GCC versions in them.
+> diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
+> @@ -78,14 +78,6 @@ in
+> [...]
+> -    minimal = mkOption {
+> -      type = types.bool;
+> -      default = false;
+> -      description = mdDoc ''
+> -        Enable to configure all [{option}`nodes`](#test-opt-nodes) to run with a minimal kernel.
+> -      '';
+> -    };
+> -
 
-And even right now there is a [draft PR](https://github.com/NixOS/nixpkgs/pull/206907) to upgrade to GCC 12 by default which might cause the bootstrap to need to be re-updated if there is a big change which needs a new bootstrap `libgcc_s.so` again. Unfortunately this is not really a correct solution which is why I think there has been hesitance to do it.
+Sure, although using it already causes an error because `cifs_timeout_2_6_38` was removed aeons ago.
