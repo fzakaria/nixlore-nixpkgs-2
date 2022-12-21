@@ -1,19 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] retroarch: add with{Assets,CoreInfo} options, libretro: unstable-2022-11-21 -> unstable-2022-12-20
-Date: Wed, 21 Dec 2022 18:44:07 +0000
-Message-ID: <206707.c1361871106@nixpkgs.nixlore.dev>
-In-Reply-To: <206707@nixpkgs.nixlore.dev>
-References: <206707@nixpkgs.nixlore.dev>
+Date: Wed, 21 Dec 2022 19:04:19 +0000
+Message-ID: <206707.rc1054729040@nixpkgs.nixlore.dev>
+In-Reply-To: <206707.rc1054434759@nixpkgs.nixlore.dev>
+References: <206707@nixpkgs.nixlore.dev> <206707.rc1054434759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206707#issuecomment-1361871106
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206707#discussion_r1054729040
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What happens when the assets eventually get garbage collected on my system? Will retroarch(.cfg) be refreshed and use the latest bundled assets?
+> diff --git a/pkgs/applications/emulators/retroarch/retroarch-assets.nix b/pkgs/applications/emulators/retroarch/retroarch-assets.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    hash = "sha256-j1npVKEknq7hpFr/XfST2GNHI5KnEYjZAM0dw4tMsYk=";
+> +  };
+> +
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
+> +    # By default install in $(PREFIX)/share/libretro/assets
+> +    # that is not in RetroArch's assets path
+> +    "INSTALLDIR=$(PREFIX)/share/retroarch/assets"
 
-Just tested this. It seems that RetroArch will not default back to the assets directory, so the situation is kinda messy. Probably will need to patch the RetroArch code itself for it to always look at the default directory, like we already do with the core info files.
-
-Converting the PR back to draft.
+Wow. Upstream continue to surprise me.
