@@ -1,57 +1,38 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] php.packages.grumphp: 1.8.1 -> 1.15.0
-Date: Wed, 21 Dec 2022 11:23:46 +0000
-Message-ID: <207092.patch.3fdc1021b5d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] pdepend: remove prefix from `sha256`
+Date: Wed, 21 Dec 2022 11:23:47 +0000
+Message-ID: <207092.patch.27c5e9751245@nixpkgs.nixlore.dev>
 In-Reply-To: <207092@nixpkgs.nixlore.dev>
 References: <207092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207092/commits/3fdc1021b5d4ce58bdd2ea181216244607d467aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207092/commits/27c5e9751245d0cce6a10a7d1ba227fa9d5fcccd
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/grumphp/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/development/php-packages/pdepend/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
-index eb74c5ad0419..e16eb75b72a4 100644
---- a/pkgs/development/php-packages/grumphp/default.nix
-+++ b/pkgs/development/php-packages/grumphp/default.nix
-@@ -1,11 +1,13 @@
--{ mkDerivation, fetchurl, makeWrapper, lib, php }:
-+{ mkDerivation, fetchFromGitHub, makeWrapper, lib, php }:
- mkDerivation rec {
-   pname = "grumphp";
--  version = "1.8.1";
-+  version = "1.15.0";
+diff --git a/pkgs/development/php-packages/pdepend/default.nix b/pkgs/development/php-packages/pdepend/default.nix
+index e94d925e2843..e7e288b80706 100644
+--- a/pkgs/development/php-packages/pdepend/default.nix
++++ b/pkgs/development/php-packages/pdepend/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation {
  
--  src = fetchurl {
--    url = "https://github.com/phpro/${pname}/releases/download/v${version}/${pname}.phar";
--    sha256 = "sha256-3XPMyH2F3ZfRr8DmvlBY3Z6uolhaRraQxwKIskIwPq8=";
-+  src = fetchFromGitHub {
-+    repo = "grumphp-shim";
-+    owner = "phpro";
-+    rev = "v${version}";
-+    sha256 = "EEbFsOIL/weafaQ+racJaKc4bzsWZKuMNmZ273jeRto=";
+   src = fetchurl {
+     url = "https://github.com/pdepend/pdepend/releases/download/${version}/pdepend.phar";
+-    sha256 = "sha256-/fmrmtMBFycN6su/JEdFzB2uTDtHZvhZMYgl7duaaIE=";
++    sha256 = "/fmrmtMBFycN6su/JEdFzB2uTDtHZvhZMYgl7duaaIE=";
    };
  
    dontUnpack = true;
-@@ -15,7 +17,7 @@ mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/bin
--    install -D $src $out/libexec/${pname}/grumphp.phar
-+    install -D $src/grumphp.phar $out/libexec/${pname}/grumphp.phar
-     makeWrapper ${php}/bin/php $out/bin/grumphp \
-       --add-flags "$out/libexec/${pname}/grumphp.phar"
-     runHook postInstall
-@@ -26,5 +28,6 @@ mkDerivation rec {
-     homepage = "https://github.com/phpro/grumphp";
-     license = licenses.mit;
+@@ -37,5 +37,6 @@ stdenv.mkDerivation {
+     ";
      maintainers = teams.php.members;
+     platforms = platforms.all;
 +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
    };
  }
