@@ -1,19 +1,15 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] pjsip: add patch for CVE-2022-31031
-Date: Wed, 21 Dec 2022 23:20:39 +0000
-Message-ID: <206836.r1226886329@nixpkgs.nixlore.dev>
-In-Reply-To: <206836@nixpkgs.nixlore.dev>
-References: <206836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] netbox: 3.3.9 -> 3.4.7, netbox_3_3: init at 3.3.10, RFC42-style options, more tests
+Date: Wed, 21 Dec 2022 23:46:50 +0000
+Message-ID: <206983.c1362225873@nixpkgs.nixlore.dev>
+In-Reply-To: <206983@nixpkgs.nixlore.dev>
+References: <206983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206836#pullrequestreview-1226886329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206983#issuecomment-1362225873
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Patch diff looks good.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Thank you for this amazing change, I wanted to revisit our options since a long time, thank you for doing it. I hope to take a look to this in the next week.
