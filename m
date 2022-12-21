@@ -1,42 +1,17 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtiofsd: 1.4.0 -> 1.5.0
-Date: Wed, 21 Dec 2022 23:44:23 +0000
-Message-ID: <207176.patch.2c8a4001d220@nixpkgs.nixlore.dev>
-In-Reply-To: <207176@nixpkgs.nixlore.dev>
-References: <207176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: aarch64-linux: gcc9 -> gcc12
+Date: Wed, 21 Dec 2022 23:45:30 +0000
+Message-ID: <207135.c1362225258@nixpkgs.nixlore.dev>
+In-Reply-To: <207135@nixpkgs.nixlore.dev>
+References: <207135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207176/commits/2c8a4001d220a4941645392f34caa0ca267de69e
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207135#issuecomment-1362225258
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/misc/virtiofsd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I think it is no secret that updating the bootstraps to a more recent GCC will (probably, I haven't independently confirmed yet) work, the question is if we want to do it? I am not sure what the official process is for updating the bootstraps, or what constraints there might be on GCC versions in them.
 
-diff --git a/pkgs/servers/misc/virtiofsd/default.nix b/pkgs/servers/misc/virtiofsd/default.nix
-index 25d3a504ef1f..383b008962af 100644
---- a/pkgs/servers/misc/virtiofsd/default.nix
-+++ b/pkgs/servers/misc/virtiofsd/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "virtiofsd";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitLab {
-     owner = "virtio-fs";
-     repo = "virtiofsd";
-     rev = "v${version}";
--    sha256 = "sha256-r8r7rDIFgZqxnudVQqO8kOdfNoMkV2LWiW+yE1qJgJM=";
-+    sha256 = "sha256-jDjP0sHzKHvat/2x6/vhi/ZtdooK3y5wDRujPgi+T4E=";
-   };
- 
--  cargoSha256 = "sha256-bK+N11SmdXrWU4HlACkOWav/xuwRUvXrbLC394N9urs=";
-+  cargoSha256 = "sha256-VFOLNl9kh1EjJaWr3chjyFJqF81vNeqbVqtVElCkZyY=";
- 
-   LIBCAPNG_LIB_PATH = "${lib.getLib libcap_ng}/lib";
-   LIBCAPNG_LINK_TYPE =
+And even right now there is a [draft PR](https://github.com/NixOS/nixpkgs/pull/206907) to upgrade to GCC 12 by default which might cause the bootstrap to need to be re-updated if there is a big change which needs a new bootstrap `libgcc_s.so` again. Unfortunately this is not really a correct solution which is why I think there has been hesitance to do it.
