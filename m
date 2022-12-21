@@ -1,30 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/no-x-libs: add mpv-unwrapped
-Date: Wed, 21 Dec 2022 18:05:05 +0000
-Message-ID: <207134.patch.c5551f19e5d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gst_all_1.gst-plugins-base: fix build without x11
+Date: Wed, 21 Dec 2022 18:05:06 +0000
+Message-ID: <207134.patch.1557d417975b@nixpkgs.nixlore.dev>
 In-Reply-To: <207134@nixpkgs.nixlore.dev>
 References: <207134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207134/commits/c5551f19e5d76d3ed1e83fbc659686a56a297cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207134/commits/1557d417975bd1369c11a72715e36e23cf982a33
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/no-x-libs.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/gstreamer/base/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
-index 3c964cb20913..9c83a44d7b0e 100644
---- a/nixos/modules/config/no-x-libs.nix
-+++ b/nixos/modules/config/no-x-libs.nix
-@@ -42,6 +42,7 @@ with lib;
-       libextractor = super.libextractor.override { gtkSupport = false; };
-       libva = super.libva-minimal;
-       limesuite = super.limesuite.override { withGui = false; };
-+      mpv-unwrapped = super.mpv-unwrapped.override { sdl2Support = false; x11Support = false; };
-       msmtp = super.msmtp.override { withKeyring = false; };
-       networkmanager-fortisslvpn = super.networkmanager-fortisslvpn.override { withGnome = false; };
-       networkmanager-iodine = super.networkmanager-iodine.override { withGnome = false; };
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index dac712e82387..395708c2a680 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -79,17 +79,16 @@ stdenv.mkDerivation rec {
+     libjpeg
+     tremor
+     libGL
++    pango
+   ] ++ lib.optionals (!stdenv.isDarwin) [
+     libvisual
+   ] ++ lib.optionals stdenv.isDarwin [
+-    pango
+     OpenGL
+   ] ++ lib.optionals enableAlsa [
+     alsa-lib
+   ] ++ lib.optionals enableX11 [
+     libXext
+     libXv
+-    pango
+   ] ++ lib.optionals enableWayland [
+     wayland
+     wayland-protocols
