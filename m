@@ -1,15 +1,15 @@
-From: "tom-tubeless" <tom-tubeless@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `httpie-3.2.1` on unstable fails to install (tests are failing)
-Date: Wed, 21 Dec 2022 16:51:08 +0000
-Message-ID: <206976.c1361662882@nixpkgs.nixlore.dev>
-In-Reply-To: <206976@nixpkgs.nixlore.dev>
-References: <206976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scraper: 0.13.0 -> 0.14.0
+Date: Wed, 21 Dec 2022 17:29:31 +0000
+Message-ID: <206884.merged.1671643771@nixpkgs.nixlore.dev>
+In-Reply-To: <206884@nixpkgs.nixlore.dev>
+References: <206884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206976#issuecomment-1361662882
-X-GitHub-Login: tom-tubeless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206884
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much. Is there a way to patch this until it will be? With an overlay? I am a linux veteran but new to NixOS.
+Merged into master as 9ca8f9336c809aea012ef3745e2ff14fd36f64e3.
