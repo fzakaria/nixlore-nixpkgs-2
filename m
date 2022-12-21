@@ -1,62 +1,55 @@
 From: "s1341" <github@shmarya.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] dogtag-pki: init at 11.2.1
-Date: Wed, 21 Dec 2022 15:48:07 +0000
-Message-ID: <207115.patch.8a68c2bdcc62@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] krb5: add libverto as dependency
+Date: Wed, 21 Dec 2022 15:48:08 +0000
+Message-ID: <207115.patch.6d33f53fa638@nixpkgs.nixlore.dev>
 In-Reply-To: <207115@nixpkgs.nixlore.dev>
 References: <207115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115/commits/8a68c2bdcc62ba1cc370ec32cc2c6f10e24a2422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115/commits/6d33f53fa638617b5b1d4818d2a579ca10226881
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dogtag-pki/default.nix     | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/dogtag-pki/default.nix
+ pkgs/development/libraries/kerberos/krb5.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dogtag-pki/default.nix b/pkgs/development/python-modules/dogtag-pki/default.nix
-new file mode 100644
-index 000000000000..4176e603aed1
---- /dev/null
-+++ b/pkgs/development/python-modules/dogtag-pki/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, lib, fetchPypi, buildPythonPackage, cryptography,
-+ldap, requests, six }:
-+
-+buildPythonPackage rec {
-+  pname = "dogtag-pki";
-+  version = "11.2.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-rQSnQPNYr5SyeNbKoFAbnGb2X/8utrfWLa8gu93hy2w=";
-+  };
-+
-+  buildInputs = [ cryptography ldap ];
-+  pythonImportsCheck = [ "pki" ];
-+  propagatedBuildInputs = [ requests six ];
-+
-+  meta = with lib; {
-+    description = "An enterprise-class Certificate Authority";
-+    homepage    = "https://github.com/dogtagpki/pki";
-+    license     = licenses.gpl2;
-+    maintainers = with maintainers; [ s1341 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 799f33c2a7b1..1be16a8cd0b6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2835,6 +2835,8 @@ self: super: with self; {
+diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+index 4caea890e705..aefbaa6d41df 100644
+--- a/pkgs/development/libraries/kerberos/krb5.nix
++++ b/pkgs/development/libraries/kerberos/krb5.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, pkg-config, perl, bison, bootstrap_cmds
+-, openssl, openldap, libedit, keyutils
++, openssl, openldap, libedit, keyutils, libverto
  
-   dogpile-cache = callPackage ../development/python-modules/dogpile-cache { };
+ # for passthru.tests
+ , bind
+@@ -14,6 +14,7 @@
+ # This is called "staticOnly" because krb5 does not support
+ # builting both static and shared, see below.
+ , staticOnly ? false
++, withVerto ? false
+ }:
  
-+  dogtag-pki = callPackage ../development/python-modules/dogtag-pki { };
-+
-   dogtail = callPackage ../development/python-modules/dogtail { };
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -39,6 +40,7 @@ stdenv.mkDerivation rec {
+     # krb5's ./configure does not allow passing --enable-shared and --enable-static at the same time.
+     # See https://bbs.archlinux.org/viewtopic.php?pid=1576737#p1576737
+     ++ lib.optionals staticOnly [ "--enable-static" "--disable-shared" ]
++    ++ lib.optional withVerto "--with-system-verto"
+     ++ lib.optional stdenv.isFreeBSD ''WARN_CFLAGS=""''
+     ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
+        [ "krb5_cv_attr_constructor_destructor=yes,yes"
+@@ -53,7 +55,8 @@ stdenv.mkDerivation rec {
  
-   doit = callPackage ../development/python-modules/doit { };
+   buildInputs = [ openssl ]
+     ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.libc != "bionic" && !(stdenv.hostPlatform.useLLVM or false)) [ keyutils ]
+-    ++ lib.optionals (!libOnly) [ openldap libedit ];
++    ++ lib.optionals (!libOnly) [ openldap libedit ]
++    ++ lib.optionals withVerto [ libverto ];
+ 
+   sourceRoot = "krb5-${version}/src";
+ 
