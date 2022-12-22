@@ -1,15 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 22.8.5.29 -> 22.8.11.15
-Date: Thu, 22 Dec 2022 13:29:52 +0000
-Message-ID: <206390.c1362842651@nixpkgs.nixlore.dev>
-In-Reply-To: <206390@nixpkgs.nixlore.dev>
-References: <206390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: init at 1.27.2.13801
+Date: Thu, 22 Dec 2022 14:08:01 +0000
+Message-ID: <206288.c1362880904@nixpkgs.nixlore.dev>
+In-Reply-To: <206288@nixpkgs.nixlore.dev>
+References: <206288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206390#issuecomment-1362842651
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206288#issuecomment-1362880904
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle Can this be merged?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/help-with-a-derivation-package/8686/11
