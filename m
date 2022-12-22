@@ -1,17 +1,20 @@
-From: "RicArch97" <RicArch97@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd-boot loader takes very long to start
-Date: Thu, 22 Dec 2022 20:03:30 +0000
-Message-ID: <207295.c1363293365@nixpkgs.nixlore.dev>
-In-Reply-To: <207295@nixpkgs.nixlore.dev>
-References: <207295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.hahomematic: 2022.12.6 -> 2022.12.7
+Date: Thu, 22 Dec 2022 20:06:50 +0000
+Message-ID: <207319.c1363297532@nixpkgs.nixlore.dev>
+In-Reply-To: <207319@nixpkgs.nixlore.dev>
+References: <207319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207295#issuecomment-1363293365
-X-GitHub-Login: RicArch97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207319#issuecomment-1363297532
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you check what version of sd-boot you have installed?
+Result of `nixpkgs-review pr 207319` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-version 252.1
+  2 packages built:
+
+- python310Packages.hahomematic
+- python39Packages.hahomematic
