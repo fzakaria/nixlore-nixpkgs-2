@@ -1,17 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "akshaymankar" <akshaymankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: validate config at build time
-Date: Thu, 22 Dec 2022 22:17:34 +0000
-Message-ID: <205561.c1363397977@nixpkgs.nixlore.dev>
-In-Reply-To: <205561@nixpkgs.nixlore.dev>
-References: <205561@nixpkgs.nixlore.dev>
+Subject: Re: wire-desktop blocks UI with login screen
+Date: Thu, 22 Dec 2022 23:20:37 +0000
+Message-ID: <205707.c1363432162@nixpkgs.nixlore.dev>
+In-Reply-To: <205707@nixpkgs.nixlore.dev>
+References: <205707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205561#issuecomment-1363397977
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205707#issuecomment-1363432162
+X-GitHub-Login: akshaymankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-forget what I said, I was not trying on a recent enough revision, it did not contain this PR yet...
+> What GPU do you use?
 
-I can reproduce, thanks
+Its the AMD GPU integrated into Ryzen 7 4800H.
+
+In case someone really wants to get around this: I could get wire-desktop running by deleting these lines: https://github.com/wireapp/wire-desktop/blob/3bb7456e7c194287b853eaee8d23552cfb938ac0/electron/src/main.ts#L343-L352
