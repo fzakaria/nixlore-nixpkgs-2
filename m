@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: present how to create a vim-plugin overlay
-Date: Sun, 11 Sep 2022 17:15:03 +0000
-Message-ID: <126633.merged.1662916503@nixpkgs.nixlore.dev>
-In-Reply-To: <126633@nixpkgs.nixlore.dev>
-References: <126633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
+Date: Thu, 22 Dec 2022 05:14:50 +0000
+Message-ID: <126674.c1362429672@nixpkgs.nixlore.dev>
+In-Reply-To: <126674@nixpkgs.nixlore.dev>
+References: <126674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126633
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126674#issuecomment-1362429672
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f8f2c5a57f8d40923850b83ed24455339382455.
+Request to document `doJailbreak` (and explain why we use the term "jailbreaking"): https://github.com/NixOS/nixpkgs/issues/35278
