@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "romatthe" <romatthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.openapi-core: 0.16.2 -> 0.16.3
-Date: Thu, 22 Dec 2022 20:13:13 +0000
-Message-ID: <207009.merged.1671739993@nixpkgs.nixlore.dev>
-In-Reply-To: <207009@nixpkgs.nixlore.dev>
-References: <207009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scummvm: 2.5.1 -> 2.6.1
+Date: Thu, 22 Dec 2022 21:15:15 +0000
+Message-ID: <206562.rc1055855575@nixpkgs.nixlore.dev>
+In-Reply-To: <206562.rc1055076921@nixpkgs.nixlore.dev>
+References: <206562@nixpkgs.nixlore.dev> <206562.rc1055076921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207009
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206562#discussion_r1055855575
+X-GitHub-Login: romatthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d85e5f48c018dbeeeb024b69b1c226acaa39d79.
+> diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
+> @@ -1,15 +1,17 @@
+> [...]
+> -  version = "2.5.1";
+> +  version = "2.6.1";
+>  
+> -  src = fetchurl {
+> -    url = "http://scummvm.org/frs/scummvm/${version}/${pname}-${version}.tar.xz";
+> -    sha256 = "sha256-n9jbOORFYUS/jDTazffyBOdfGOjkSOwBzgjOgmoDXwE=";
+> +  src = fetchFromGitHub {
+> +    owner = "${pname}";
+
+Fixed. Thanks for the review!
