@@ -1,65 +1,33 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] git-branchstack: init at 0.2.0
-Date: Thu, 22 Dec 2022 15:12:53 +0000
-Message-ID: <207274.patch.adb83363009d@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] npmHooks.npmConfigHook: make diagnostic match prefetch-npm-deps
+Date: Thu, 22 Dec 2022 15:12:54 +0000
+Message-ID: <207274.patch.669f0193790f@nixpkgs.nixlore.dev>
 In-Reply-To: <207274@nixpkgs.nixlore.dev>
 References: <207274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/adb83363009dcc8f93bcfa684f7dd978f89bda7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/669f0193790fe08dd1f974fbf331fd0dda31f708
 X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This updates the diagnostic message for a missing package-lock.json to
+match what fetchNpmDeps currently says
 ---
- .../git-branchstack/default.nix               | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/version-management/git-branchstack/default.nix
+ .../node/build-npm-package/hooks/npm-config-hook.sh             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/git-branchstack/default.nix b/pkgs/applications/version-management/git-branchstack/default.nix
-new file mode 100644
-index 000000000000..b536642cbf55
---- /dev/null
-+++ b/pkgs/applications/version-management/git-branchstack/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, fetchPypi
-+, buildPythonApplication
-+, git-revise
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "git-branchstack";
-+  version = "0.2.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-gja93LOcVCQ6l+Cygvsm+3uomvxtvUl6t23GIb/tKyQ=";
-+  };
-+
-+  buildInputs = [
-+    git-revise
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/krobelus/git-branchstack";
-+    description = "Efficiently manage Git branches without leaving your local branch";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.AndersonTorres ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 599956f128f7..2c9893b9c1e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1667,6 +1667,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
-   };
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
+index 6fa6a0f940b1..a31118626877 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
+@@ -28,7 +28,7 @@ npmConfigHook() {
+       if ! [ -e "$srcLockfile" ]; then
+         echo
+         echo "ERROR: Missing package-lock.json from src. Expected to find it at: $srcLockfile"
+-        echo "Hint: You can use the patches attribute to add a package-lock.json manually to the build."
++        echo "Hint: You can copy a vendored package-lock.json file via postPatch."
+         echo
  
-+  git-branchstack = python3.pkgs.callPackage ../applications/version-management/git-branchstack { };
-+
-   git-bug = callPackage ../applications/version-management/git-bug { };
- 
-   git-chglog = callPackage ../applications/version-management/git-chglog { };
+         exit 1
