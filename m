@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages: add overrideable withLibunwind
-Date: Thu, 22 Dec 2022 20:06:21 +0000
-Message-ID: <170850.closed.1671739581@nixpkgs.nixlore.dev>
-In-Reply-To: <170850@nixpkgs.nixlore.dev>
-References: <170850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: add wait_before_entry
+Date: Thu, 22 Dec 2022 21:58:49 +0000
+Message-ID: <170636.c1363385813@nixpkgs.nixlore.dev>
+In-Reply-To: <170636@nixpkgs.nixlore.dev>
+References: <170636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170850
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170636#issuecomment-1363385813
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg test vscodium.xorg vscodium.wayland
