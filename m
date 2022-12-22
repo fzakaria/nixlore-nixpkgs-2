@@ -1,19 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "sivizius" <sivizius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: add extraPatches arg
-Date: Thu, 22 Dec 2022 15:27:31 +0000
-Message-ID: <207254.c1362972582@nixpkgs.nixlore.dev>
-In-Reply-To: <207254@nixpkgs.nixlore.dev>
-References: <207254@nixpkgs.nixlore.dev>
+Subject: [lib/systems/parse.nix] openExecFormat and openKernelFamily have the same definition.
+Date: Thu, 22 Dec 2022 15:33:17 +0000
+Message-ID: <207281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207254#issuecomment-1362972582
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207281
+X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thank you for your contribution.
+Commit ad78ba1efaecc55d1ca8db6975c9b6d939aa28dc introduced `openExecFormat` and `openKernelFamily` in [lib/systems/parse.nix](https://github.com/NixOS/nixpkgs/blob/master/lib/systems/parse.nix#L241-L276) with the same definition. Is this indented or is this a copy-paste-error? If this is indented, perhaps a comment might be useful.
 
-> Add extraPatches arg ty allows us to configure patches for qemu from an external overlay.
+### Notify maintainers
+@Ericson2314 @matthewbauer @siraben
 
-I don't understand why `yourQemuPackage.overrideAttrs (old: { patches = old.patches ++ [ ./your-patch ]; })` is not enough for this usecase?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207281
