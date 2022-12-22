@@ -1,27 +1,15 @@
-From: "tboerger" <tboerger@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.molecule{,-docker}: init
-Date: Wed, 21 Dec 2022 17:47:29 +0000
-Message-ID: <156612.rc1054664354@nixpkgs.nixlore.dev>
-In-Reply-To: <156612.patch.37b0af5e6ccb@nixpkgs.nixlore.dev>
-References: <156612@nixpkgs.nixlore.dev> <156612.patch.37b0af5e6ccb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iso-image: fix isoImage.grubTheme = null; logic
+Date: Thu, 22 Dec 2022 18:06:01 +0000
+Message-ID: <156754.c1363193801@nixpkgs.nixlore.dev>
+In-Reply-To: <156754@nixpkgs.nixlore.dev>
+References: <156754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156612#discussion_r1054664354
-X-GitHub-Login: tboerger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156754#issuecomment-1363193801
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +, selinux-python
-> +, subprocess-tee
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "molecule";
-> +  version = "3.5.2";
-> +  format = "setuptools";
-
-For molecule 4.0.4 you could also use pyproject
+Can I help to get this merged?
