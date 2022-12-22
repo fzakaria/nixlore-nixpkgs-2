@@ -1,18 +1,17 @@
-From: "manfred-kaiser" <manfred-kaiser@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-mitm: 2.1.0 -> 3.0.1
-Date: Thu, 22 Dec 2022 13:01:52 +0000
-Message-ID: <207247.c1362810920@nixpkgs.nixlore.dev>
-In-Reply-To: <207247@nixpkgs.nixlore.dev>
-References: <207247@nixpkgs.nixlore.dev>
+Subject: Re: `gradle`'s toolchain support does not work with IntelliJ IDEA
+Date: Thu, 22 Dec 2022 13:05:11 +0000
+Message-ID: <207153.c1362814246@nixpkgs.nixlore.dev>
+In-Reply-To: <207153@nixpkgs.nixlore.dev>
+References: <207153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207247#issuecomment-1362810920
-X-GitHub-Login: manfred-kaiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207153#issuecomment-1362814246
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff can you help me to update the nix package to the latest version of SSH-MITM, please
+Thanks for the report. I like your workaround. Do you have the energy (time and power/motivation) to implement the change and file a PR?
 
-The hash value for the Github Repo is wrong but I don't know how to generate the hash value?
-Is it the hash value (SHA-256) from the source archive?
+In case you start working on this, please check which other options could be converted to properties and put into `$out/lib/gradle/gradle.properties`. I would have to think about it, so take it with a grain of salt, but I suspect `org.gradle.java.home` could be used instead of setting `JAVA_HOME` for the wrapper and `org.gradle.jvmargs` instead of `--add-flags`https://github.com/NixOS/nixpkgs/blob/a7428fc296233233e94ac3e87faa485f6061e19f/pkgs/development/tools/build-managers/gradle/default.nix#L74
