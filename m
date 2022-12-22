@@ -1,10 +1,12 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-bash-completions: don't handle the `nix` command
-Date: Thu, 22 Dec 2022 10:10:56 +0000
-Message-ID: <207224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-bash-completions: don't handle the `nix` command
+Date: Thu, 22 Dec 2022 10:10:57 +0000
+Message-ID: <207224.patch.cd5d9f62066a@nixpkgs.nixlore.dev>
+In-Reply-To: <207224@nixpkgs.nixlore.dev>
+References: <207224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207224/commits/cd5d9f62066a93b4a0c8169c2fa9f092faf8248b
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,32 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 See https://github.com/hedning/nix-bash-completions/issues/20.
 
-Even with the low priority on this package, completing `nix-build` will load the nix-bash-completion for the `nix` command, which is undesirable since Nix provides its own completion since 2.4.
+Even with the low priority on this package, completing `nix-build` will
+load the nix-bash-completion for the `nix` command, which is undesirable
+since Nix provides its own completion since 2.4.
 
 The maintainer seems unresponsive.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207224
-base-commit: 649b2989af26a289af325e3428364d3e3bd51461
+ pkgs/shells/bash/nix-bash-completions/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/bash/nix-bash-completions/default.nix b/pkgs/shells/bash/nix-bash-completions/default.nix
+index c4282ab0f646..af516a1bcaa5 100644
+--- a/pkgs/shells/bash/nix-bash-completions/default.nix
++++ b/pkgs/shells/bash/nix-bash-completions/default.nix
+@@ -11,8 +11,13 @@ stdenv.mkDerivation rec {
+     sha256 = "1n5zs6xcnv4bv1hdaypmz7fv4j7dsr4a0ifah99iyj4p5j85i1bc";
+   };
+ 
++  postPatch = ''
++    # Nix 2.4+ provides its own completion for the nix command, see https://github.com/hedning/nix-bash-completions/issues/20
++    substituteInPlace _nix --replace 'nix nixos-option' 'nixos-option'
++  '';
++
+   strictDeps = true;
+-  # To enable lazy loading via. bash-completion we need a symlink to the script
++  # To enable lazy loading via bash-completion we need a symlink to the script
+   # from every command name.
+   installPhase = ''
+     runHook preInstall
+@@ -36,8 +41,8 @@ stdenv.mkDerivation rec {
+     description = "Bash completions for Nix, NixOS, and NixOps";
+     license = licenses.bsd3;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ hedning ];
+-    # Set a lower priority such that the newly provided completion from Nix 2.4 are preferred.
++    maintainers = with maintainers; [ hedning ncfavier ];
++    # Set a lower priority such that Nix wins in case of conflicts.
+     priority = 10;
+   };
+ }
