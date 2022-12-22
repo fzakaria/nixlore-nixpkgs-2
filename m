@@ -1,23 +1,22 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: validate config at build time
-Date: Thu, 22 Dec 2022 04:43:25 +0000
-Message-ID: <205561.c1362405554@nixpkgs.nixlore.dev>
-In-Reply-To: <205561@nixpkgs.nixlore.dev>
-References: <205561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] peertube: 4.3.1 -> 5.0.0
+Date: Thu, 22 Dec 2022 04:49:28 +0000
+Message-ID: <205955.c1362415634@nixpkgs.nixlore.dev>
+In-Reply-To: <205955@nixpkgs.nixlore.dev>
+References: <205955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205561#issuecomment-1362405554
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205955#issuecomment-1362415634
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks in presence of backend DNS names in nginx configuration, since the sandbox can't access DNS:
+> Is there anything left to do for this to be merged @Izorkin ?
 
-```
-2022/12/22 04:39:50 [emerg] 7#7: host not found in upstream "xxx.yyy.zzz" in /build/conf:793
-```
+There's nothing more to add at this point.
 
-```
-proxy_pass https://xxx.yyy.zzz:443;
-```
+> How does migrations works in major versions of PeerTube? Is it just fine? Don't we need to introduce a stateVersion for this?
+
+It seems that the migration is automatic.
+All important notes are listed here - https://github.com/Chocobozzz/PeerTube/releases/tag/v5.0.0
