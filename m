@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-esr-102-unwrapped: 102.0.1esr -> 102.1.0esr
-Date: Thu, 22 Dec 2022 21:34:38 +0000
-Message-ID: <182912.closed.1671744878@nixpkgs.nixlore.dev>
-In-Reply-To: <182912@nixpkgs.nixlore.dev>
-References: <182912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add gnome theme for qt6
+Date: Thu, 22 Dec 2022 23:48:47 +0000
+Message-ID: <182580.c1363444213@nixpkgs.nixlore.dev>
+In-Reply-To: <182580@nixpkgs.nixlore.dev>
+References: <182580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182912
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182580#issuecomment-1363444213
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/754
