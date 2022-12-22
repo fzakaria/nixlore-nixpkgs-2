@@ -1,27 +1,77 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitea: new options and settings refactor
-Date: Thu, 22 Dec 2022 00:08:30 +0000
-Message-ID: <206179.rc1054959768@nixpkgs.nixlore.dev>
-In-Reply-To: <206179.rc1051490578@nixpkgs.nixlore.dev>
-References: <206179@nixpkgs.nixlore.dev> <206179.rc1051490578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] qemu: add patches for CVE-2022-4172 & CVE-2022-4144
+Date: Thu, 22 Dec 2022 01:18:02 +0000
+Message-ID: <206544.c1362279467@nixpkgs.nixlore.dev>
+In-Reply-To: <206544@nixpkgs.nixlore.dev>
+References: <206544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#discussion_r1054959768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206544#issuecomment-1362279467
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -203,55 +220,18 @@ in
-> [...]
-> -      staticRootPath = mkOption {
-> -        type = types.either types.str types.path;
-> -        default = gitea.data;
-> -        defaultText = literalExpression "package.data";
-> -        example = "/var/lib/gitea/data";
-> -        description = lib.mdDoc "Upper level of template and static files path.";
-> +        visible = false;
-> +        description = lib.mdDoc ''Exists for backwards compatibility. Use `settings.server.PROTOCOL = "http+unix";'';
+Result of `nixpkgs-review pr 206544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You can use mkDeprecatedOption or something like this IIRC
+  7 packages marked as broken and skipped:
+
+- aqemu
+- linuxKernel.packages.hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+
+  49 packages built:
+
+- alpine-make-vm-image
+- cloud-init
+- cloud-utils
+- colima
+- cot (python310Packages.cot)
+- gnome.gnome-boxes
+- guestfs-tools
+- libguestfs
+- lima
+- linuxKernel.packages.linux_4_14.virtualbox
+- linuxPackages_4_14_hardened.virtualbox (linuxKernel.packages.linux_4_14_hardened.virtualbox)
+- linuxKernel.packages.linux_4_19.virtualbox
+- linuxPackages_4_19_hardened.virtualbox (linuxKernel.packages.linux_4_19_hardened.virtualbox)
+- linuxKernel.packages.linux_5_10.virtualbox
+- linuxPackages_5_10_hardened.virtualbox (linuxKernel.packages.linux_5_10_hardened.virtualbox)
+- linuxPackages.virtualbox (linuxKernel.packages.linux_5_15.virtualbox)
+- linuxPackages_hardened.virtualbox (linuxPackages_5_15_hardened.virtualbox)
+- linuxKernel.packages.linux_5_4.virtualbox
+- linuxKernel.packages.linux_6_0.virtualbox
+- linuxKernel.packages.linux_6_0_hardened.virtualbox
+- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_6_1.virtualbox)
+- linuxPackages_latest-libre.virtualbox (linuxKernel.packages.linux_latest_libre.virtualbox)
+- linuxPackages-libre.virtualbox (linuxKernel.packages.linux_libre.virtualbox)
+- linuxPackages_lqx.virtualbox (linuxKernel.packages.linux_lqx.virtualbox)
+- linuxPackages_testing_bcachefs.virtualbox (linuxKernel.packages.linux_testing_bcachefs.virtualbox)
+- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
+- linuxPackages_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox ,linuxPackages_xanmod_stable.virtualbox)
+- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
+- open-watcom-bin
+- open-watcom-bin-unwrapped
+- out-of-tree
+- python310Packages.guestfs
+- python39Packages.cot
+- python39Packages.guestfs
+- qemu
+- qemu-utils
+- qemu_full
+- qemu_kvm
+- qemu_test
+- qtemu
+- quickemu
+- solo5
+- tests.testers.nixosTest-example
+- vagrant
+- virtualbox
+- virtualboxHardened
+- virtualboxHeadless
+- virtualboxWithExtpack
+- zpool-auto-expand-partitions
