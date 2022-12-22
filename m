@@ -1,34 +1,39 @@
-From: "Winter" <winter@winter.cafe>
+From: "Eric Drechsel" <eric@pdxhub.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] npmHooks.npmBuildHook: fix diagnostic
-Date: Thu, 22 Dec 2022 15:12:55 +0000
-Message-ID: <207274.patch.865387061ffe@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] add edrex to maintainers list
+Date: Thu, 22 Dec 2022 15:12:56 +0000
+Message-ID: <207274.patch.3472d757747b@nixpkgs.nixlore.dev>
 In-Reply-To: <207274@nixpkgs.nixlore.dev>
 References: <207274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/865387061ffe924e1536a959f1e995903d468894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/3472d757747b9452dcb0110926141d0e2f738152
 X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Single quotes must be used when using graves in a quote, else Bash will interpret it as a command to run.
-
-Thanks to Dimitri for catching this (https://github.com/NixOS/nixpkgs/commit/8e651111b77e590a933d525563daa2a3e14bb0e2#commitcomment-92100762).
 ---
- .../node/build-npm-package/hooks/npm-build-hook.sh              | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
-index 7f601512c7e7..b712e3a0543a 100644
---- a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
-+++ b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
-@@ -20,7 +20,7 @@ npmBuildHook() {
-         echo
-         echo "Here are a few things you can try, depending on the error:"
-         echo "1. Make sure your build script ($npmBuildScript) exists"
--        echo "  If there is none, set `dontNpmBuild = true`."
-+        echo '  If there is none, set `dontNpmBuild = true`.'
-         echo '2. If the error being thrown is something similar to "error:0308010C:digital envelope routines::unsupported", add `NODE_OPTIONS = "--openssl-legacy-provider"` to your derivation'
-         echo "  See https://github.com/webpack/webpack/issues/14532 for more information."
-         echo
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 97179337e778..d647a222bc64 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3932,6 +3932,16 @@
+     github = "edlimerkaj";
+     githubId = 71988351;
+   };
++  edrex = {
++    email = "ericdrex@gmail.com";
++    github = "edrex";
++    githubId = 14615;
++    keys = [{
++      fingerprint = "AC47 2CCC 9867 4644 A9CF  EB28 1C5C 1ED0 9F66 6824";
++    }];
++    matrix = "@edrex:matrix.org";
++    name = "Eric Drechsel";
++  };
+   ehllie = {
+     email = "me@ehllie.xyz";
+     github = "ehllie";
