@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkip: 0.44.0 -> 0.44.2
-Date: Thu, 22 Dec 2022 03:08:07 +0000
-Message-ID: <207191.merged.1671678487@nixpkgs.nixlore.dev>
-In-Reply-To: <207191@nixpkgs.nixlore.dev>
-References: <207191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
+Date: Thu, 22 Dec 2022 03:15:43 +0000
+Message-ID: <207194.rc1055047454@nixpkgs.nixlore.dev>
+In-Reply-To: <207194.patch.f341151cfa87@nixpkgs.nixlore.dev>
+References: <207194@nixpkgs.nixlore.dev> <207194.patch.f341151cfa87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207191
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1055047454
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cd622d1bfdced5b5b6425111d55ff20de40649c.
+> diff --git a/pkgs/servers/web-apps/pixelfed/default.nix b/pkgs/servers/web-apps/pixelfed/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      ln -s ${dataDir}/bootstrap/cache $out/bootstrap/cache
+> +      chmod +x $out/artisan
+> +    '';
+> +  });
+> +
+> +in package.override rec {
+> +  pname = "pixelfed";
+> +  version = "UNSTABLE-01-09-2022";
+
+This doesn't line up with the version in the commit message, and even if it did, it's incorrect (should be `unstable-2022-09-01`).
