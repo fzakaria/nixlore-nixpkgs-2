@@ -1,40 +1,40 @@
-From: "Harsh Shandilya" <me@msfjarvis.dev>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scrcpy: replace hard-coded bash path
-Date: Thu, 22 Dec 2022 12:36:40 +0000
-Message-ID: <207242.patch.548e82d650b9@nixpkgs.nixlore.dev>
-In-Reply-To: <207242@nixpkgs.nixlore.dev>
-References: <207242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mariadb-galera: 26.4.12 -> 26.4.13
+Date: Thu, 22 Dec 2022 12:44:46 +0000
+Message-ID: <207243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207242/commits/548e82d650b95f51cbaad7e958fa668f6fecbb02
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207243
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/scrcpy/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Description of changes
+Update mariadb-galera to version 26.4.13.
 
-diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
-index 99feebd4fecd..fa2fab2d9627 100644
---- a/pkgs/misc/scrcpy/default.nix
-+++ b/pkgs/misc/scrcpy/default.nix
-@@ -2,6 +2,7 @@
- , meson
- , ninja
- , pkg-config
-+, runtimeShell
- , installShellFiles
- 
- , platform-tools
-@@ -52,6 +53,9 @@ stdenv.mkDerivation rec {
- 
-     # runtime dep on `adb` to push the server
-     wrapProgram "$out/bin/scrcpy" --prefix PATH : "${platform-tools}/bin"
-+  '' + lib.optionalString stdenv.isLinux ''
-+    substituteInPlace $out/share/applications/scrcpy-console.desktop \
-+      --replace "/bin/bash" "${runtimeShell}"
-   '';
- 
-   meta = with lib; {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207243
+base-commit: a7428fc296233233e94ac3e87faa485f6061e19f
