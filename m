@@ -1,15 +1,19 @@
-From: "berryp" <berryp@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Obsidian: 1.0.3 -> 1.1.8
-Date: Thu, 22 Dec 2022 00:46:12 +0000
-Message-ID: <207111.closed.1671669972@nixpkgs.nixlore.dev>
-In-Reply-To: <207111@nixpkgs.nixlore.dev>
-References: <207111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/no-x-libs: add mpv-unwrapped, gst_all_1.gst-plugins-base
+Date: Thu, 22 Dec 2022 00:46:34 +0000
+Message-ID: <207134.r1226963609@nixpkgs.nixlore.dev>
+In-Reply-To: <207134@nixpkgs.nixlore.dev>
+References: <207134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207111
-X-GitHub-Login: berryp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207134#pullrequestreview-1226963609
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+tested on x86_64-linux, mpv works as expected both with x and no-x
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
