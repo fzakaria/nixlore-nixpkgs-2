@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
-Date: Thu, 22 Dec 2022 20:11:17 +0000
-Message-ID: <207115.rc1055814683@nixpkgs.nixlore.dev>
-In-Reply-To: <207115.rc1054884569@nixpkgs.nixlore.dev>
-References: <207115@nixpkgs.nixlore.dev> <207115.rc1054884569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyswitchbot: 0.27.1 -> 0.30.0
+Date: Thu, 22 Dec 2022 20:13:51 +0000
+Message-ID: <207263.r1228212589@nixpkgs.nixlore.dev>
+In-Reply-To: <207263@nixpkgs.nixlore.dev>
+References: <207263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1055814683
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207263#pullrequestreview-1228212589
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/ipa.nix b/nixos/modules/config/ipa.nix
-> @@ -0,0 +1,241 @@
-> [...]
-> +    certutil -d $out -N -f $out/pwdfile
-> +    chmod 644 $out/*.db
-> +    certutil -d $out -A -f $out/pwdfile -n "${cfg.realm} IPA CA" -t CT,C,C -i ${cfg.certificate}
-> +  '';
-> +
-> +in {
-> +  options = {
-> +    ipa = {
+Approved.
 
-We also have security or programs but it shouldn't really be outside of those categories.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
