@@ -1,15 +1,18 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lm-sensors: rename from lm_sensors to match the package's name
-Date: Thu, 22 Dec 2022 17:06:07 +0000
-Message-ID: <168998.c1363108918@nixpkgs.nixlore.dev>
-In-Reply-To: <168998@nixpkgs.nixlore.dev>
-References: <168998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networking.defaultGateway: add new option for preferred source address
+Date: Thu, 22 Dec 2022 17:07:43 +0000
+Message-ID: <168796.c1363110597@nixpkgs.nixlore.dev>
+In-Reply-To: <168796@nixpkgs.nixlore.dev>
+References: <168796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168998#issuecomment-1363108918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168796#issuecomment-1363110597
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc Are you still interested in this PR or should we close it for the time being?
+Thank you for your contribution, sorry it took a while.
+
+- Please rename (& rebase) your commits according to the CONTRIBUTING guide.
+- Please add a release note in 23.05 mentioning this change.
