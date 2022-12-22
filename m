@@ -1,30 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tcb: shadow hardening
-Date: Wed, 07 Dec 2022 09:57:23 +0000
-Message-ID: <109457.c1340682438@nixpkgs.nixlore.dev>
-In-Reply-To: <109457@nixpkgs.nixlore.dev>
-References: <109457@nixpkgs.nixlore.dev>
+Subject: Re: Alias for major GHC version
+Date: Thu, 22 Dec 2022 05:35:06 +0000
+Message-ID: <109256.c1362438926@nixpkgs.nixlore.dev>
+In-Reply-To: <109256@nixpkgs.nixlore.dev>
+References: <109256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109457#issuecomment-1340682438
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109256#issuecomment-1362438926
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow this variant?
-```diff
-diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-index 791ac47536f..95a7fcbac2b 100644
---- a/pkgs/development/libraries/glibc/default.nix
-+++ b/pkgs/development/libraries/glibc/default.nix
-@@ -149,6 +149,7 @@ callPackage ./common.nix { inherit stdenv; } {
-       # Work around a Nix bug: hard links across outputs cause a build failure.
-       cp $bin/bin/getconf $bin/bin/getconf_
-       mv $bin/bin/getconf_ $bin/bin/getconf
-+      ln -sf /run/current-system/sw/lib/libnss_tcb.so.2 $out/lib/libnss_tcb.so.2
-     '';
-
-     separateDebugInfo = true;
-
-```
+This has been implemented.  We now have aliases like `ghc810` (for `ghc8107`), etc.
