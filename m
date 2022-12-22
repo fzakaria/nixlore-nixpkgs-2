@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "duament" <duament@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-cts: init at 1.3.4.1
-Date: Tue, 20 Dec 2022 14:57:15 +0000
-Message-ID: <202854.r1223344044@nixpkgs.nixlore.dev>
-In-Reply-To: <202854@nixpkgs.nixlore.dev>
-References: <202854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{firewall, nat}: add a nftables based implementation
+Date: Thu, 22 Dec 2022 17:02:39 +0000
+Message-ID: <203011.rc1055666891@nixpkgs.nixlore.dev>
+In-Reply-To: <203011.rc1049618902@nixpkgs.nixlore.dev>
+References: <203011@nixpkgs.nixlore.dev> <203011.rc1049618902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202854#pullrequestreview-1223344044
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203011#discussion_r1055666891
+X-GitHub-Login: duament
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+> @@ -257,282 +15,254 @@ let
+> [...]
+> +
+> +      filterForward = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = lib.mdDoc ''
+> +          Enable filtering in IP forwarding.
+> +
+> +          This option only works with the nftables based firewall.
+
+Added an assertion.
