@@ -1,40 +1,37 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.troposphere: 4.1.0 -> 4.2.0
-Date: Thu, 22 Dec 2022 15:26:33 +0000
-Message-ID: <207280.patch.36b40c600890@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.troposphere: add changelog to meta
+Date: Thu, 22 Dec 2022 15:26:34 +0000
+Message-ID: <207280.patch.da2a34a3d913@nixpkgs.nixlore.dev>
 In-Reply-To: <207280@nixpkgs.nixlore.dev>
 References: <207280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207280/commits/36b40c60089023f3627f5928f610ed8512401752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207280/commits/da2a34a3d9136deb2918822af12b77a98543e5f2
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/troposphere/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/troposphere/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/troposphere/default.nix b/pkgs/development/python-modules/troposphere/default.nix
-index 93e09901e7d6..5f22ba776075 100644
+index 5f22ba776075..a22028fcbfd6 100644
 --- a/pkgs/development/python-modules/troposphere/default.nix
 +++ b/pkgs/development/python-modules/troposphere/default.nix
-@@ -12,7 +12,7 @@
- 
+@@ -13,6 +13,7 @@
  buildPythonPackage rec {
    pname = "troposphere";
--  version = "4.1.0";
-+  version = "4.2.0";
+   version = "4.2.0";
++  format = "setuptools";
  
    disabled = pythonOlder "3.7";
  
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "cloudtools";
-     repo = pname;
-     rev = version;
--    hash = "sha256-cAn4Hty5f/RsCnUA59CxtGrhRgzVyaHe5PuQOM6lwEQ=";
-+    hash = "sha256-4flnV4WxK21NNd9FXizkw6FoGffSL27Tq/Jc87vYJbc=";
+@@ -48,5 +49,6 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ jlesquembre ];
+     license = licenses.bsd2;
+     homepage = "https://github.com/cloudtools/troposphere";
++    changelog = "https://github.com/cloudtools/troposphere/blob/${version}/CHANGELOG.rst";
    };
- 
-   propagatedBuildInputs = [
+ }
