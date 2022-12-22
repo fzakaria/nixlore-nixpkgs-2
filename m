@@ -1,59 +1,97 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos: reusable assertions
-Date: Thu, 22 Dec 2022 00:56:22 +0000
-Message-ID: <207187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos: Add helper for assertions/warnings in assertions.nix
+Date: Thu, 22 Dec 2022 00:56:23 +0000
+Message-ID: <207187.patch.ba42c2849bad@nixpkgs.nixlore.dev>
+In-Reply-To: <207187@nixpkgs.nixlore.dev>
+References: <207187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207187/commits/ba42c2849badc97cc2a2d714c722215d11aa845d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Similar to 8ea31ec79afd308b8fb88ec88b0e3bb6683c44d9, but rebased and
+using config.checkAndWarn instead of config._module.checkAndWarn.
 
-Cleaning up some tech debt that we bumped into in https://github.com/NixOS/nixpkgs/pull/207095#discussion_r1054944968
-
-Manually tested by editing `simple.nix`
-```
-nix-repl> nixosTests.simple
-trace: warning: The option `machine' defined in `makeTest parameters' has been renamed to `nodes.machine'.
-«derivation /nix/store/x43w4wab5n15q8jb0ivk1q3raycdk8n9-vm-test-run-simple.drv»
-
-```
-And of course, the classic:
-```
-nix-repl> (nixos {}).toplevel
-error:
-       Failed assertions:
-       - The ‘fileSystems’ option does not specify your root file system.
-       - You must set the option ‘boot.loader.grub.devices’ or 'boot.loader.grub.mirroredBoots' to make the system bootable.
-
-```
-cc @infinisil for a humble improvement in an area where we had more ambitious ideas.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Compared to https://github.com/NixOS/nixpkgs/pull/406940, this
+- reduces the interface complexity
+  - removing two parameters
+- makes it easier to evolve the assertions and warnings functionality
+  - by keeping the interface (module) and implementation (function) in
+    sync
+  - providing a standard option for triggering the assertions and warnings,
+    which is relevant when the normal trigger is avoided by the caller,
+    but the caller still wants the checks to be performed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207187
-base-commit: cae2bb97b01c4c77849e46a41a22e0a62926fc0f
+ nixos/modules/image/repart.nix                |  2 +-
+ nixos/modules/misc/assertions.nix             | 25 ++++++++++++++++---
+ nixos/modules/system/activation/top-level.nix |  2 +-
+ 3 files changed, 23 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
+index a44a2e5f9ea3..1b3a07196a06 100644
+--- a/nixos/modules/image/repart.nix
++++ b/nixos/modules/image/repart.nix
+@@ -404,7 +404,7 @@ in
+           inherit fileSystems definitionsDirectory mkfsEnv;
+         };
+       in
+-      lib.asserts.checkAssertWarn cfg.assertions cfg.warnings val;
++      cfg.assertAndWarn val;
+   };
+ 
+   meta.maintainers = with lib.maintainers; [
+diff --git a/nixos/modules/misc/assertions.nix b/nixos/modules/misc/assertions.nix
+index ae8fa710b2b8..93ed416d40bc 100644
+--- a/nixos/modules/misc/assertions.nix
++++ b/nixos/modules/misc/assertions.nix
+@@ -1,4 +1,10 @@
+-{ lib, ... }:
++{
++  config,
++  lib,
++  options,
++  ...
++}:
++
+ {
+ 
+   options = {
+@@ -31,8 +37,19 @@
+       '';
+     };
+ 
++    assertAndWarn = lib.mkOption {
++      description = ''
++        A function that prints the ${options.warnings} and returns its argument if the ${options.assertions} all pass.
++        Otherwise, it throws an error with the assertion messages.
++      '';
++    };
++
+   };
+-  # impl of assertions is in
+-  # - <nixpkgs/nixos/modules/system/activation/top-level.nix>
+-  # - <nixpkgs/nixos/modules/system/service/portable/lib.nix>
++
++  config = {
++
++    assertAndWarn = val: lib.asserts.checkAssertWarn config.assertions config.warnings val;
++
++  };
++
+ }
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index c218bb15ba14..4c1dabcfc8d3 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -80,7 +80,7 @@ let
+   );
+ 
+   # Handle assertions and warnings
+-  baseSystemAssertWarn = lib.asserts.checkAssertWarn config.assertions config.warnings baseSystem;
++  baseSystemAssertWarn = config.assertAndWarn baseSystem;
+ 
+   # Replace runtime dependencies
+   system =
