@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "akshaymankar" <akshaymankar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maui-shell: init at 0.5.6
-Date: Thu, 22 Dec 2022 18:26:19 +0000
-Message-ID: <205800.rc1055743630@nixpkgs.nixlore.dev>
-In-Reply-To: <205800.patch.7201151ad305@nixpkgs.nixlore.dev>
-References: <205800@nixpkgs.nixlore.dev> <205800.patch.7201151ad305@nixpkgs.nixlore.dev>
+Subject: Re: wire-desktop blocks UI with login screen
+Date: Thu, 22 Dec 2022 19:02:14 +0000
+Message-ID: <205707.c1363243078@nixpkgs.nixlore.dev>
+In-Reply-To: <205707@nixpkgs.nixlore.dev>
+References: <205707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205800#discussion_r1055743630
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205707#issuecomment-1363243078
+X-GitHub-Login: akshaymankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6000,6 +6000,8 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
->    };
->  
-> +  cask-server = libsForQt5.callPackage ../applications/misc/cask-server { };
-
-Shouldn't this be in `qt5-packages.nix`?
+I also ran into this issue after upgrading nixos (unstable). I even tried the latest version `3.30.3016`.
