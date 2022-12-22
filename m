@@ -1,41 +1,32 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "wackbyte" <wackbyte@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krita: 5.1.3 -> 5.1.4
-Date: Thu, 22 Dec 2022 21:07:31 +0000
-Message-ID: <207330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krita: 5.1.3 -> 5.1.4
+Date: Thu, 22 Dec 2022 21:07:32 +0000
+Message-ID: <207330.patch.4d6bbf1620f3@nixpkgs.nixlore.dev>
+In-Reply-To: <207330@nixpkgs.nixlore.dev>
+References: <207330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207330/commits/4d6bbf1620f3c1b753deb742bb1168a3ce5d7f6c
 X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog](https://krita.org/en/item/krita-5-1-4-released/)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207330
-base-commit: 372858814dd803d576ca1df8ca6ee58235bdd872
+ pkgs/applications/graphics/krita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
+index c0d930c9e28f..cfb63e0e3f7c 100644
+--- a/pkgs/applications/graphics/krita/default.nix
++++ b/pkgs/applications/graphics/krita/default.nix
+@@ -1,7 +1,7 @@
+ { callPackage, ... } @ args:
+ 
+ callPackage ./generic.nix (args // {
+-  version = "5.1.3";
++  version = "5.1.4";
+   kde-channel = "stable";
+-  sha256 = "sha256-69+P0wMIciGxuc6tmWG1OospmvvwcZl6zHNQygEngo0=";
++  sha256 = "sha256-wisCCGJZbrL92RHhsXnbvOewgb4RFFei6sr2rhzKLcs=";
+ })
