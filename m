@@ -1,23 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "utybo" <utybo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix nix-env -f . -qaP --attr pkgsCross.aarch64-multiplatform --out-path
-Date: Thu, 22 Dec 2022 19:37:25 +0000
-Message-ID: <207315.rc1055792731@nixpkgs.nixlore.dev>
-In-Reply-To: <207315.patch.065b54ffabce@nixpkgs.nixlore.dev>
-References: <207315@nixpkgs.nixlore.dev> <207315.patch.065b54ffabce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
+Date: Thu, 22 Dec 2022 19:38:41 +0000
+Message-ID: <207308.c1363276237@nixpkgs.nixlore.dev>
+In-Reply-To: <207308@nixpkgs.nixlore.dev>
+References: <207308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207315#discussion_r1055792731
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#issuecomment-1363276237
+X-GitHub-Login: utybo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -971,7 +971,8 @@ with pkgs;
->    makeShellWrapper = makeSetupHook
->      { deps = [ dieHook ];
->        substitutions = {
-> -        shell = targetPackages.runtimeShell;
-> +        # targetPackages.runtimeShell only exists when pkgs == targetPackages (when targetPackages is not  __raw)
-
-What does targetPackages is not __raw mean?
+Seems that [macOS tests are broken](https://github.com/NixOS/nixpkgs/pull/207308/checks?check_run_id=10261285123) ([ofborg](https://logs.nix.ci/?key=nixos/nixpkgs.207308&attempt_id=272d2f1b-cb76-4904-87b3-d1fe3de8da76)). I unfortunately do not have a macOS machine available to investigate this. There's a seemingly related issue [here](https://github.com/redhat-developer/vscode-java/issues/756), this may be due to an invalid GRADLE_HOME being in place.
