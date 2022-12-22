@@ -1,22 +1,16 @@
-From: "DarthPJB" <DarthPJB@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-fhs run from nix develop cannot launch terminal or extensions with binaries
-Date: Wed, 21 Dec 2022 13:07:28 +0000
-Message-ID: <169464.c1361291917@nixpkgs.nixlore.dev>
-In-Reply-To: <169464@nixpkgs.nixlore.dev>
-References: <169464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cc wrapper: fix a minor problem in cc-wrapper
+Date: Thu, 22 Dec 2022 17:03:04 +0000
+Message-ID: <169327.c1363105321@nixpkgs.nixlore.dev>
+In-Reply-To: <169327@nixpkgs.nixlore.dev>
+References: <169327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169464#issuecomment-1361291917
-X-GitHub-Login: DarthPJB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169327#issuecomment-1363105321
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In case this is helpful, I only see this issue when most of my packages are from one branch (e.g. 22.05) and my vscode-fhs is from unstable. When using vscode-fhs from 22.05 also, I don't see this issue.
-
-I can very much confirm this is the case - I switched my project flake to use unstable and the default vscode.fhs environment worked correctly.
-
-
-I'm going to thus suppose that vscode.fhs (running from my nixos-unstable system) is linked against a different glibc, or potentially built with a different gcc.
-
-I personally can't think of any potential fix besides running vscode.fhs from the project-shell to get a matching version.
+Could we get a review on this PR @Ericson2314 or should we do an open call for someone to review this?
+Also, @wrvsrx would you have time to fix the conflicts in this PR?
