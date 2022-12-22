@@ -1,22 +1,30 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Thu, 22 Dec 2022 01:09:58 +0000
-Message-ID: <201562.rc1054990317@nixpkgs.nixlore.dev>
+Date: Thu, 22 Dec 2022 01:11:09 +0000
+Message-ID: <201562.rc1054990774@nixpkgs.nixlore.dev>
 In-Reply-To: <201562.patch.8dff9f64ecb3@nixpkgs.nixlore.dev>
 References: <201562@nixpkgs.nixlore.dev> <201562.patch.8dff9f64ecb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1054990317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1054990774
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -476,6 +476,7 @@ in {
->    image-contents = handleTest ./image-contents.nix {};
->    orangefs = handleTest ./orangefs.nix {};
->    os-prober = handleTestOn ["x86_64-linux"] ./os-prober.nix {};
-> +  osquery = handleTestOn ["x86_64-linux"] ./osquery.nix {};
+> diff --git a/nixos/tests/osquery.nix b/nixos/tests/osquery.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +      };
+> +    };
+> +  };
+> +
+> +  testScript = { nodes, ... }:
+> +    let
+> +      cfg = nodes.machine.config.services.osquery;
+> +      flags = import ../modules/services/monitoring/osquery/flags.nix { inherit cfg lib pkgs; };
 
-aarch64-linux, aarch64-darwin, x86_64-darwin are unsupported? if so, please mark it in the package too if it's relevant.
+are users supposed to need this information? if so, I think it would be relevant to either:
+
+- put it in `/etc/osquery/flags.conf` or something like this as a symlink
+- wrap `osqueryi` to provide it automatically akin to what we do with other services
