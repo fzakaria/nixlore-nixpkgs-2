@@ -1,27 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/attrsets: merge concatMapAttrs recursively
-Date: Thu, 22 Dec 2022 02:37:23 +0000
-Message-ID: <206965.rc1055031298@nixpkgs.nixlore.dev>
-In-Reply-To: <206965.patch.a5d96272cb99@nixpkgs.nixlore.dev>
-References: <206965@nixpkgs.nixlore.dev> <206965.patch.a5d96272cb99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scummvm: 2.5.1 -> 2.6.1
+Date: Thu, 22 Dec 2022 04:13:32 +0000
+Message-ID: <206562.rc1055076921@nixpkgs.nixlore.dev>
+In-Reply-To: <206562.patch.c64055f9c0d3@nixpkgs.nixlore.dev>
+References: <206562@nixpkgs.nixlore.dev> <206562.patch.c64055f9c0d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206965#discussion_r1055031298
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206562#discussion_r1055076921
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -125,6 +125,26 @@ rec {
->    */
->    concatMapAttrs = f: flip pipe [ (mapAttrs f) attrValues (foldl' mergeAttrs { }) ];
+> diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
+> @@ -1,15 +1,17 @@
+> [...]
+> -  version = "2.5.1";
+> +  version = "2.6.1";
 >  
-> +  /* Same as concatMapAttrs but merges the attrsets recurisvely.
-> +
-> +     Type:
-> +       concatMapAttrs ::
+> -  src = fetchurl {
+> -    url = "http://scummvm.org/frs/scummvm/${version}/${pname}-${version}.tar.xz";
+> -    sha256 = "sha256-n9jbOORFYUS/jDTazffyBOdfGOjkSOwBzgjOgmoDXwE=";
+> +  src = fetchFromGitHub {
+> +    owner = "${pname}";
 
-```suggestion
-       concatMapAttrsRecursive ::
-```
+Two things here:
+1. you don't have to interpolate - you could just reference it directly: `owner = pname;`, *but*
+2. the fact the owner and repo happen to match the pname is a coincidence - the owner isn't a product of `pname`, so please just hardcode both like this `owner = "scummvm";`
