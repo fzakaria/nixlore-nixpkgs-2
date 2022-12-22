@@ -1,17 +1,38 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] peertube: 4.3.1 -> 5.0.0
-Date: Thu, 22 Dec 2022 19:27:10 +0000
-Message-ID: <205955.c1363267182@nixpkgs.nixlore.dev>
-In-Reply-To: <205955@nixpkgs.nixlore.dev>
-References: <205955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: validate config at build time
+Date: Thu, 22 Dec 2022 21:34:31 +0000
+Message-ID: <205561.c1363370518@nixpkgs.nixlore.dev>
+In-Reply-To: <205561@nixpkgs.nixlore.dev>
+References: <205561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205955#issuecomment-1363267182
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205561#issuecomment-1363370518
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please put a line in release notes as Notable Changes mentioning the bump to 5.0 with a link to https://github.com/Chocobozzz/PeerTube/releases/tag/v5.0.0 + advise taking a backup so that people can prepare accordingly their upgrade for the next major release of NixOS.
-
-Updated relese notes.
+Could you share more of the config? I'm trying to reproduce with the nginx nixos test:
+```diff
+diff --git a/nixos/tests/nginx.nix b/nixos/tests/nginx.nix
+index d9d073822a1..1b06759c162 100644
+--- a/nixos/tests/nginx.nix
++++ b/nixos/tests/nginx.nix
+@@ -13,6 +13,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+   nodes = {
+     webserver = { pkgs, lib, ... }: {
+       services.nginx.enable = true;
++      services.nginx.upstreams.yay.servers."1.2.3.4:3000" = {};
+       services.nginx.commonHttpConfig = ''
+         log_format ceeformat '@cee: {"status":"$status",'
+           '"request_time":$request_time,'
+@@ -57,6 +58,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+ 
+       specialisation.reloadRestartSystem.configuration = {
+         services.nginx.package = pkgs.nginxMainline;
++        services.nginx.virtualHosts."yay.com".locations."/".proxyPass = "https://1.2.3.4:443";
+       };
+ 
+       specialisation.reloadWithErrorsSystem.configuration = {
+```
+but it still builds.
