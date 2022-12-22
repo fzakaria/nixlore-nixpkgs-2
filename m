@@ -1,15 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jordanisaacs" <jordanisaacs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ical: 4.2.5 -> 4.2.8
-Date: Thu, 22 Dec 2022 22:48:19 +0000
-Message-ID: <207333.merged.1671749299@nixpkgs.nixlore.dev>
-In-Reply-To: <207333@nixpkgs.nixlore.dev>
-References: <207333@nixpkgs.nixlore.dev>
+Subject: Firefox fails to load cursors on Wayland
+Date: Thu, 22 Dec 2022 22:55:36 +0000
+Message-ID: <207339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207333
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207339
+X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01e42501066afe76a53b7bf9a16cca7f6121a8a1.
+### Describe the bug
+
+Firefox fails to load cursors on v108. The following message is recieved for all cursor types:
+
+```
+Gdk-Message: 17:51:21.641: Unable to load left_ptr from the cursor theme
+```
+
+It seems to be because Firefox has stopped profile icons (either `~/.icons` or `~/.local/share/icons`). Some people on [reddit](https://old.reddit.com/r/swaywm/comments/zasy6c/cursor_theme_stopped_working_in_firefox_with_a/) fixed it by symlinking to `/usr/share/icons` but I tried that it didn't work so I am guessing there needs to be a nix specific workaround to fix this. I am running dwl (not sway) but it seems to be a wayland issue.
+
+### Steps To Reproduce
+
+Run firefox v108 on wayland with `MOZ_ENABLE_WAYLAND=1`.
+
+### Expected behavior
+
+Cursors are loaded.
+
+### Additional context
+
+The issues fixes if you run it on XWayland `GDK_BACKEND=x11 MOZ_ENABLE_WAYLAND=0`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207339
