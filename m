@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 1.1.72 -> 1.1.74
-Date: Thu, 22 Dec 2022 14:58:00 +0000
-Message-ID: <206425.merged.1671721080@nixpkgs.nixlore.dev>
-In-Reply-To: <206425@nixpkgs.nixlore.dev>
-References: <206425@nixpkgs.nixlore.dev>
+Subject: Re: .
+Date: Thu, 22 Dec 2022 14:59:44 +0000
+Message-ID: <206469.c1362940248@nixpkgs.nixlore.dev>
+In-Reply-To: <206469@nixpkgs.nixlore.dev>
+References: <206469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206425
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206469#issuecomment-1362940248
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8de585e60b7349fa6d02c2582dd07c0acc512d04.
+> Would it be desirable to keep this as an open issue until the fonts can also be used when installed imperatively with `nix-env -iA`? I realise I unfortunately have not specified this installation method in the title.
+
+Good question. IMHO it is indeed not obvious that fonts installed imperativly don't get included.
+OTOH `nix-env` has quite a few quirks.
+
+Maybe we should add a caveat to the wiki page..
