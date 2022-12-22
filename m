@@ -1,21 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.37.0 -> 0.38.1
-Date: Thu, 22 Dec 2022 07:05:11 +0000
-Message-ID: <207120.r1227202121@nixpkgs.nixlore.dev>
-In-Reply-To: <207120@nixpkgs.nixlore.dev>
-References: <207120@nixpkgs.nixlore.dev>
+Subject: Re: HIP: can't use GPU with official Tensorflow or PyTorch ROCM containers with Ryzen 5600G
+Date: Thu, 22 Dec 2022 07:07:05 +0000
+Message-ID: <207109.c1362490123@nixpkgs.nixlore.dev>
+In-Reply-To: <207109@nixpkgs.nixlore.dev>
+References: <207109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207120#pullrequestreview-1227202121
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207109#issuecomment-1362490123
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>rocm/pytorch:latest
 
-Did not tested but diff, changelog and ofborg LGTM.
-
-Thanks :)
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Try without the latest tag, again this _should_ just be an issue with the docker container.
