@@ -1,15 +1,15 @@
-From: "rumpelsepp" <rumpelsepp@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gallia: 1.0.3 -> 1.1.4
-Date: Thu, 22 Dec 2022 14:43:35 +0000
-Message-ID: <206209.c1362922574@nixpkgs.nixlore.dev>
-In-Reply-To: <206209@nixpkgs.nixlore.dev>
-References: <206209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 1.1.72 -> 1.1.74
+Date: Thu, 22 Dec 2022 14:58:00 +0000
+Message-ID: <206425.merged.1671721080@nixpkgs.nixlore.dev>
+In-Reply-To: <206425@nixpkgs.nixlore.dev>
+References: <206425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206209#issuecomment-1362922574
-X-GitHub-Login: rumpelsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206425
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meanwhile gallia 1.1.2 was released. I bumped the version number accordingly.
+Merged into master as 8de585e60b7349fa6d02c2582dd07c0acc512d04.
