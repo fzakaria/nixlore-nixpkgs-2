@@ -1,19 +1,23 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix nix-env -f . -qaP --attr pkgsCross.aarch64-multiplatform --out-path
-Date: Thu, 22 Dec 2022 19:39:40 +0000
-Message-ID: <207315.r1228177444@nixpkgs.nixlore.dev>
-In-Reply-To: <207315@nixpkgs.nixlore.dev>
-References: <207315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Docs/fix attrsets
+Date: Thu, 22 Dec 2022 19:40:14 +0000
+Message-ID: <207227.rc1055794375@nixpkgs.nixlore.dev>
+In-Reply-To: <207227.rc1055678737@nixpkgs.nixlore.dev>
+References: <207227@nixpkgs.nixlore.dev> <207227.rc1055678737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207315#pullrequestreview-1228177444
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207227#discussion_r1055794375
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -431,7 +432,7 @@ rec {
+>         => { x = "x-foo"; y = "y-bar"; }
+>  
+>       Type:
+> -       mapAttrs :: (String -> Any -> Any) -> AttrSet -> AttrSet
+> +       mapAttrs :: (name :: string -> value :: any -> any ) -> AttrSet -> AttrSet
 
-AFAICT this looks good. Trying to eval but half of my RAM died so not sure if I have enough memory :)
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Yeah names for attribute sets are good because they're part of the type, they need to be known by the caller. In contrast, names for positional arguments don't influence the type.
