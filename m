@@ -1,21 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Configuring airscan (sane) stopped working
-Date: Thu, 22 Dec 2022 15:17:37 +0000
-Message-ID: <207262.c1362962131@nixpkgs.nixlore.dev>
-In-Reply-To: <207262@nixpkgs.nixlore.dev>
-References: <207262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] matrix-synapse: 1.73.0 -> 1.74.0
+Date: Thu, 22 Dec 2022 15:19:40 +0000
+Message-ID: <207275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207262#issuecomment-1362962131
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207275
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since this worked before, doesn't that mean airscan isn't using `$SANE_CONFIG_DIR`, and instead hardcodes `/etc/sane.d`?
+Bot-based backport to `release-22.05`, triggered by a label in #207044.
 
-According to `man sane-airscan` it's using the enviroment variable `$SANE_CONFIG_DIR` first, then falling back to `/etc/sane.d`.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-I guess that means in nixos 22.05 it was reading both the airscan.conf found in $SANE_CONFIG_DIR (/nix/store/...) and then also /etc/sane.d/airscan.conf?
-
-I guess we can bring back the old behaviour by just pointing `$SANE_CONFIG_DIR` to `/etc/sane-config` or something instead of `/etc/sane.d`. Thoughts?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207275
+base-commit: 5cfefb9600de34ce9b8015be80948e5ce7458816
