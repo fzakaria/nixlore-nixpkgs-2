@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] peertube: 4.3.1 -> 5.0.0
-Date: Thu, 22 Dec 2022 15:03:48 +0000
-Message-ID: <205955.c1362945100@nixpkgs.nixlore.dev>
-In-Reply-To: <205955@nixpkgs.nixlore.dev>
-References: <205955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-configurator: fix exec path in desktop file
+Date: Thu, 22 Dec 2022 15:12:31 +0000
+Message-ID: <205959.merged.1671721951@nixpkgs.nixlore.dev>
+In-Reply-To: <205959@nixpkgs.nixlore.dev>
+References: <205959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205955#issuecomment-1362945100
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205959
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please put a line in release notes as Notable Changes mentioning the bump to 5.0 with a link to https://github.com/Chocobozzz/PeerTube/releases/tag/v5.0.0 + advise taking a backup so that people can prepare accordingly their upgrade for the next major release of NixOS.
+Merged into master as c83113b3ebd98176a5e0ea903aa427ad46bcdd92.
