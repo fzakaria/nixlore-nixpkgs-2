@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "360ied" <360ied@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.73.0 -> 1.74.0
-Date: Thu, 22 Dec 2022 15:19:50 +0000
-Message-ID: <207044.c1362964487@nixpkgs.nixlore.dev>
-In-Reply-To: <207044@nixpkgs.nixlore.dev>
-References: <207044@nixpkgs.nixlore.dev>
+Subject: Re: [ClassiCube] add .desktop file
+Date: Thu, 22 Dec 2022 15:36:18 +0000
+Message-ID: <207036.c1362981939@nixpkgs.nixlore.dev>
+In-Reply-To: <207036@nixpkgs.nixlore.dev>
+References: <207036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207044#issuecomment-1362964487
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207036#issuecomment-1362981939
+X-GitHub-Login: 360ied
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #207276 for `release-22.11`.
+@pinkcreeper100 You should test this: https://github.com/NixOS/nixpkgs/pull/207282
