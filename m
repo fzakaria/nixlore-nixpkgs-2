@@ -1,17 +1,17 @@
-From: "babbaj" <babbaj@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] looking-glass-client/kvmfr: B5.0.1 -> B6
-Date: Thu, 22 Dec 2022 04:33:33 +0000
-Message-ID: <207033.r1227108878@nixpkgs.nixlore.dev>
-In-Reply-To: <207033@nixpkgs.nixlore.dev>
-References: <207033@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.mkDerivation: run dos2unix on revised cabal files
+Date: Thu, 22 Dec 2022 04:59:04 +0000
+Message-ID: <206840.c1362420805@nixpkgs.nixlore.dev>
+In-Reply-To: <206840@nixpkgs.nixlore.dev>
+References: <206840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207033#pullrequestreview-1227108878
-X-GitHub-Login: babbaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206840#issuecomment-1362420805
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Smart idea.
 
-Reviewed-by: babbaj <babbaj@users.noreply.github.com>
+This also bit me in https://github.com/sol/hpack/issues/528.
