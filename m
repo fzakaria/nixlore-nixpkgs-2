@@ -1,215 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packges.pyicu: rename from PyICU
-Date: Thu, 22 Dec 2022 15:40:15 +0000
-Message-ID: <207283.patch.bbbb7a79cd05@nixpkgs.nixlore.dev>
-In-Reply-To: <207283@nixpkgs.nixlore.dev>
-References: <207283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freetype: add brotli
+Date: Thu, 22 Dec 2022 15:40:30 +0000
+Message-ID: <207284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207283/commits/bbbb7a79cd05f8cfe483616f1edeb6679ae94e72
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207284
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gramps/default.nix             | 2 +-
- pkgs/development/python-modules/agate/default.nix     | 4 ++--
- pkgs/development/python-modules/natsort/default.nix   | 4 ++--
- pkgs/development/python-modules/normality/default.nix | 4 ++--
- pkgs/development/python-modules/pyicu/default.nix     | 8 +++++---
- pkgs/development/python-modules/slob/default.nix      | 4 ++--
- pkgs/servers/matrix-synapse/default.nix               | 2 +-
- pkgs/servers/nominatim/default.nix                    | 2 +-
- pkgs/tools/misc/xdxf2slob/default.nix                 | 2 +-
- pkgs/top-level/python-aliases.nix                     | 1 +
- pkgs/top-level/python-packages.nix                    | 2 +-
- 11 files changed, 19 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
-index 7365d297e3b8..9424ceeee51f 100644
---- a/pkgs/applications/misc/gramps/default.nix
-+++ b/pkgs/applications/misc/gramps/default.nix
-@@ -29,7 +29,7 @@ in buildPythonApplication rec {
-     sha256 = "00358nzyw686ypqv45imc5k9frcqnhla0hpx9ynna3iy6iz5006x";
-   };
- 
--  pythonPath = with pythonPackages; [ bsddb3 PyICU pygobject3 pycairo ];
-+  pythonPath = with pythonPackages; [ bsddb3 pyicu pygobject3 pycairo ];
- 
-   # Same installPhase as in buildPythonApplication but without --old-and-unmanageble
-   # install flag.
-diff --git a/pkgs/development/python-modules/agate/default.nix b/pkgs/development/python-modules/agate/default.nix
-index 29f580636480..e2b45293dab0 100644
---- a/pkgs/development/python-modules/agate/default.nix
-+++ b/pkgs/development/python-modules/agate/default.nix
-@@ -9,7 +9,7 @@
- , lxml
- , nose
- , parsedatetime
--, PyICU
-+, pyicu
- , python-slugify
- , pytimeparse
- , pythonOlder
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-     glibcLocales
-     lxml
-     nose
--    PyICU
-+    pyicu
-     pytz
-   ];
- 
-diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
-index 065367e36dd6..c6e6a2795373 100644
---- a/pkgs/development/python-modules/natsort/default.nix
-+++ b/pkgs/development/python-modules/natsort/default.nix
-@@ -4,7 +4,7 @@
- , fetchPypi
- , glibcLocales
- , hypothesis
--, PyICU
-+, pyicu
- , pytest-mock
- , pytestCheckHook
- , pythonOlder
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     fastnumbers
--    PyICU
-+    pyicu
-   ];
- 
-   checkInputs = [
-diff --git a/pkgs/development/python-modules/normality/default.nix b/pkgs/development/python-modules/normality/default.nix
-index a91489f1aded..2b3f5fd4021f 100644
---- a/pkgs/development/python-modules/normality/default.nix
-+++ b/pkgs/development/python-modules/normality/default.nix
-@@ -4,7 +4,7 @@
- , text-unidecode
- , chardet
- , banal
--, PyICU
-+, pyicu
- , pytestCheckHook
- }:
- buildPythonPackage rec {
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     text-unidecode
-     chardet
-     banal
--    PyICU
-+    pyicu
-   ];
- 
-   checkInputs = [
-diff --git a/pkgs/development/python-modules/pyicu/default.nix b/pkgs/development/python-modules/pyicu/default.nix
-index 54c757c93915..5e34624b5401 100644
---- a/pkgs/development/python-modules/pyicu/default.nix
-+++ b/pkgs/development/python-modules/pyicu/default.nix
-@@ -7,12 +7,14 @@
- }:
- 
- buildPythonPackage rec {
--  pname = "PyICU";
-+  pname = "pyicu";
-   version = "2.10.2";
-+  format = "setuptools";
- 
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-DDMJ7qf6toV1B6zmJANRW2D+CWy/tPkNFPVf91xUQcE=";
-+    pname = "PyICU";
-+    inherit version;
-+    hash = "sha256-DDMJ7qf6toV1B6zmJANRW2D+CWy/tPkNFPVf91xUQcE=";
-   };
- 
-   nativeBuildInputs = [ icu ]; # for icu-config, but should be replaced with pkg-config
-diff --git a/pkgs/development/python-modules/slob/default.nix b/pkgs/development/python-modules/slob/default.nix
-index 72af69e3e7c2..363bd0ab62d7 100644
---- a/pkgs/development/python-modules/slob/default.nix
-+++ b/pkgs/development/python-modules/slob/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , isPy3k
--, PyICU
-+, pyicu
- , python
- }:
- 
-@@ -18,7 +18,7 @@ buildPythonPackage {
-     sha256 = "01195hphjnlcvgykw143rf06s6y955sjc1r825a58vhjx7hj54zh";
-   };
- 
--  propagatedBuildInputs = [ PyICU ];
-+  propagatedBuildInputs = [ pyicu ];
- 
-   checkPhase = ''
-     ${python.interpreter} -m unittest slob
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 6d4b18ae8772..c94700e19032 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -65,7 +65,7 @@ buildPythonApplication rec {
-     psycopg2
-     pyasn1
-     pydantic
--    PyICU
-+    pyicu
-     pyjwt
-     pymacaroons
-     pynacl
-diff --git a/pkgs/servers/nominatim/default.nix b/pkgs/servers/nominatim/default.nix
-index 4b7f9e3e2577..3994177e0847 100644
---- a/pkgs/servers/nominatim/default.nix
-+++ b/pkgs/servers/nominatim/default.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-     psycopg2
-     psutil
-     jinja2
--    PyICU
-+    pyicu
-     datrie
-   ];
- 
-diff --git a/pkgs/tools/misc/xdxf2slob/default.nix b/pkgs/tools/misc/xdxf2slob/default.nix
-index 4a89db07c45c..a24f9196efb9 100644
---- a/pkgs/tools/misc/xdxf2slob/default.nix
-+++ b/pkgs/tools/misc/xdxf2slob/default.nix
-@@ -11,7 +11,7 @@ python3Packages.buildPythonApplication {
-     sha256 = "0m3dnc3816ja3kmik1wabb706dkqdf5sxvabwgf2rcrq891xcddd";
-   };
- 
--  propagatedBuildInputs = [ python3Packages.PyICU python3Packages.slob ];
-+  propagatedBuildInputs = [ python3Packages.pyicu python3Packages.slob ];
- 
-   meta = with lib; {
-     description = "Tool to convert XDXF dictionary files to slob format";
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 8223de074b81..75f5cf537a20 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -148,6 +148,7 @@ mapAliases ({
-   pycryptodome-test-vectors = throw "pycryptodome-test-vectors has been removed because it is an internal package to pycryptodome"; # added 2022-05-28
-   pyialarmxr = pyialarmxr-homeassistant; # added 2022-06-07
-   pyialarmxr-homeassistant = throw "The package was removed together with the component support in home-assistant 2022.7.0"; # added 2022-07-07
-+  PyICU = pyicu; # Added 2022-12-22
-   pyjson5 = json5; # added 2022-08-28
-   pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
-   PyLD = pyld; # added 2022-06-22
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ca17accf532..0f55887292b9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8013,7 +8013,7 @@ self: super: with self; {
- 
-   pyicloud = callPackage ../development/python-modules/pyicloud { };
- 
--  PyICU = callPackage ../development/python-modules/pyicu { };
-+  pyicu = callPackage ../development/python-modules/pyicu { };
- 
-   pyimpfuzzy = callPackage ../development/python-modules/pyimpfuzzy {
-     inherit (pkgs) ssdeep;
+Thanks for your help @RaitoBezarius in #207274, and sorry for the noise. :/
+
+This generally enables brotli in freetype. This is necessary for some packages (like blender 3.4.1).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207284
+base-commit: b7886b068b429e66324f16b464db008b5a729024
