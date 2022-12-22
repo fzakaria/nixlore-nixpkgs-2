@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.sqlalchemy-jsonfield: 1.0.0 -> 1.0.1.post0
-Date: Thu, 22 Dec 2022 12:45:42 +0000
-Message-ID: <207244.patch.df3b02392397@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.sqlalchemy-jsonfield: add changelog to meta
+Date: Thu, 22 Dec 2022 12:45:43 +0000
+Message-ID: <207244.patch.539d3ddc15c2@nixpkgs.nixlore.dev>
 In-Reply-To: <207244@nixpkgs.nixlore.dev>
 References: <207244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207244/commits/df3b02392397a435f43a7bea96daffbb2fa6b1a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207244/commits/539d3ddc15c2b24e3da8f48699ea8629778ee2d5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlalchemy-jsonfield/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/sqlalchemy-jsonfield/default.nix            | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix b/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
-index 8270834ab609..dbd96534d6b3 100644
+index dbd96534d6b3..a1bd6d99851f 100644
 --- a/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
 +++ b/pkgs/development/python-modules/sqlalchemy-jsonfield/default.nix
-@@ -14,7 +14,7 @@
+@@ -49,8 +49,9 @@ buildPythonPackage rec {
+   ];
  
- buildPythonPackage rec {
-   pname = "sqlalchemy-jsonfield";
--  version = "1.0.0";
-+  version = "1.0.1.post0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,8 +22,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "penguinolog";
-     repo = "sqlalchemy_jsonfield";
--    rev = version;
--    sha256 = "015pl4z84spfw8389hk1szlm37jgw2basvbmzmkacdqi0685zx24";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-dSvqUXZzr+s/v8QEtqrv6slI7p1akXwAxi68D9ctyuU=";
+   meta = with lib; {
+-    homepage = "https://github.com/penguinolog/sqlalchemy_jsonfield";
+     description = "SQLALchemy JSONField implementation for storing dicts at SQL independently from JSON type support";
++    homepage = "https://github.com/penguinolog/sqlalchemy_jsonfield";
++    changelog = "https://github.com/penguinolog/sqlalchemy_jsonfield/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ivan-tkatchev ];
    };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = "v${version}";
