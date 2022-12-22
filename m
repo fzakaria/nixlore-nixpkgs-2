@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Thu, 22 Dec 2022 01:06:49 +0000
-Message-ID: <201562.rc1054988954@nixpkgs.nixlore.dev>
+Date: Thu, 22 Dec 2022 01:07:30 +0000
+Message-ID: <201562.rc1054989168@nixpkgs.nixlore.dev>
 In-Reply-To: <201562.r1226974059@nixpkgs.nixlore.dev>
 References: <201562@nixpkgs.nixlore.dev> <201562.r1226974059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1054988954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1054989168
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/monitoring/osquery/default.nix b/nixos/modules/services/monitoring/osquery/default.nix
 > @@ -0,0 +1,78 @@
 > [...]
-> +          };
-> +          logger_path = mkOption {
-> +            default = "/var/log/osquery";
-> +            description = mdDoc "Base directory used for logging.";
-> +            type = path;
-> +          };
-> +          pidfile = mkOption {
-> +            default = "/var/osquery/osqueryd.pidfile";
+> +        mkdir -p ${escapeShellArg cfg.flags.logger_path}
+> +
+> +        mkdir -p $(dirname ${escapeShellArg cfg.flags.database_path})
+> +        mkdir -p $(dirname ${escapeShellArg cfg.flags.pidfile})
+> +      '';
+> +      serviceConfig = {
+> +        ExecStart = "${pkgs.osquery}/bin/osqueryd --flagfile ${flags.flagfile}";
+> +        KillMode = "process";
 
-I think it should go to `/run/osquery/osqueryd.pidfile` as this is a runtime file
+Why is it `process`?
