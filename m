@@ -1,15 +1,18 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RetroArch UI missing icons / looks ugly
-Date: Thu, 22 Dec 2022 17:32:16 +0000
-Message-ID: <206696.closed.1671730336@nixpkgs.nixlore.dev>
-In-Reply-To: <206696@nixpkgs.nixlore.dev>
-References: <206696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: merge concatMapAttrs recursively
+Date: Thu, 22 Dec 2022 17:34:30 +0000
+Message-ID: <206965.c1363162723@nixpkgs.nixlore.dev>
+In-Reply-To: <206965@nixpkgs.nixlore.dev>
+References: <206965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206696
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206965#issuecomment-1363162723
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I take back my previous comment. A truly recursive `concatMapAttrs` would not just merge one layer of values recursively, but merge each layer of values recursively. This is how I misunderstood this PR.
+
+Instead of recursion, the new function seems to be about combining attribute values instead of picking one, so I think `zipWithAttrs` is the appropriate alternative to a "recursive" `concatMapAttrs`.
+Perhaps this alternative could be documented in `concatMapAttrs`.
