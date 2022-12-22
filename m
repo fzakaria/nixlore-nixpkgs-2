@@ -1,27 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 11.9 -> 11.11
-Date: Thu, 22 Dec 2022 15:19:44 +0000
-Message-ID: <207235.r1227833724@nixpkgs.nixlore.dev>
-In-Reply-To: <207235@nixpkgs.nixlore.dev>
-References: <207235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] matrix-synapse: 1.73.0 -> 1.74.0
+Date: Thu, 22 Dec 2022 15:19:49 +0000
+Message-ID: <207276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207235#pullrequestreview-1227833724
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207276
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #207044.
 
-Result of `nixpkgs-review pr 207235` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-  1 package marked as broken and skipped:
-
-- gpxsee-qt6
-
-  1 package built:
-
-- gpxsee (gpxsee-qt5)
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207276
+base-commit: 050bad7de82834f25b2bd1769ef2813c35062ad0
