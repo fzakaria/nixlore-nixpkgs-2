@@ -1,43 +1,77 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.denops-gh-vim: init at 2022-11-15
-Date: Thu, 22 Dec 2022 03:32:14 +0000
-Message-ID: <207195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.denops-vim: init at 2022-12-13
+Date: Thu, 22 Dec 2022 03:32:15 +0000
+Message-ID: <207195.patch.7dcddb2077b0@nixpkgs.nixlore.dev>
+In-Reply-To: <207195@nixpkgs.nixlore.dev>
+References: <207195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207195/commits/7dcddb2077b046f1785e50fc4d6b6efab4b11737
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I am suffering from GitHub in a web browser and I don't have enough muscle memory for gh.
-
-Therefore: https://github.com/skanehira/denops-gh.vim
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207195
-base-commit: 9cd622d1bfdced5b5b6425111d55ff20de40649c
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 668413bacf6f..36e8fa2a9821 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -2309,6 +2309,18 @@ final: prev:
+     meta.homepage = "https://github.com/Shougo/denite.nvim/";
+   };
+ 
++  denops-vim = buildVimPluginFrom2Nix {
++    pname = "denops.vim";
++    version = "2022-12-13";
++    src = fetchFromGitHub {
++      owner = "vim-denops";
++      repo = "denops.vim";
++      rev = "ec67c68cbc5eec720a34749479f053b46c8c9f07";
++      sha256 = "04s8c4ph62bm6vjnvqsfqp96pgm38vdl5lkld6zm71ffn4qmvikk";
++    };
++    meta.homepage = "https://github.com/vim-denops/denops.vim/";
++  };
++
+   deol-nvim = buildVimPluginFrom2Nix {
+     pname = "deol.nvim";
+     version = "2022-11-24";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 20b3d8bcafc4..0c206ef2099c 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -46,6 +46,7 @@
+ , xkb-switch
+ , ycmd
+ , zoxide
++, deno
+ , nodejs
+ , xdotool
+ , xorg
+@@ -338,6 +339,9 @@ self: super: {
+     dependencies = with self; [ nvim-yarp ];
+   });
+ 
++  denops-vim = super.denops-vim.overrideAttrs (old: {
++    dependencies = [ deno ];
++  });
+   deoplete-fish = super.deoplete-fish.overrideAttrs (old: {
+     dependencies = with self; [ deoplete-nvim vim-fish ];
+   });
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index dc6aabeb52e3..13e6a5e87e2e 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -193,6 +193,7 @@ https://github.com/Raimondi/delimitMate/,,
+ https://github.com/neoclide/denite-extra/,,
+ https://github.com/neoclide/denite-git/,,
+ https://github.com/Shougo/denite.nvim/,,
++https://github.com/vim-denops/denops.vim/,HEAD,
+ https://github.com/Shougo/deol.nvim/,,
+ https://github.com/deoplete-plugins/deoplete-clang/,,
+ https://github.com/deoplete-plugins/deoplete-dictionary/,,
