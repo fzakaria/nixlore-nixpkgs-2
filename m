@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x42-plugins: 20220923 -> 20221119
-Date: Thu, 22 Dec 2022 03:39:26 +0000
-Message-ID: <207196.patch.ab9cdc00727e@nixpkgs.nixlore.dev>
-In-Reply-To: <207196@nixpkgs.nixlore.dev>
-References: <207196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
+Date: Thu, 22 Dec 2022 03:39:37 +0000
+Message-ID: <207115.rc1055057742@nixpkgs.nixlore.dev>
+In-Reply-To: <207115.rc1054888147@nixpkgs.nixlore.dev>
+References: <207115@nixpkgs.nixlore.dev> <207115.rc1054888147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207196/commits/ab9cdc00727eef4e24b9dad96bf0f528d707e485
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1055057742
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/x42-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pki-core/default.nix b/pkgs/development/python-modules/pki-core/default.nix
+> @@ -0,0 +1,50 @@
+> +{ stdenv, lib, fetchurl, buildPythonPackage, sphinx, rpmextract, requests,
+> +  six }:
+> +
+> +buildPythonPackage rec {
+> +  name = "pki-core-${version}";
 
-diff --git a/pkgs/applications/audio/x42-plugins/default.nix b/pkgs/applications/audio/x42-plugins/default.nix
-index a1613946150b..e4cbfacedc0b 100644
---- a/pkgs/applications/audio/x42-plugins/default.nix
-+++ b/pkgs/applications/audio/x42-plugins/default.nix
-@@ -3,12 +3,12 @@
- , libGLU, lv2, gtk2, cairo, pango, fftwFloat, zita-convolver }:
- 
- stdenv.mkDerivation rec {
--  version = "20220923";
-+  version = "20221119";
-   pname = "x42-plugins";
- 
-   src = fetchurl {
-     url = "https://gareus.org/misc/x42-plugins/${pname}-${version}.tar.xz";
--    sha256 = "sha256-9Y9up5Ziipm6ums1wESfcADKgMwas2SESgGPn74RTt4=";
-+    sha256 = "sha256-q5RiEzV2QKNWXP8KB6nQjyNCTftiYgeowcbD709PEIk=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Removed pki-core entirely, as it is not in use.
