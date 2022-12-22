@@ -1,62 +1,55 @@
-From: "Thomas Watson" <twatson52@icloud.com>
+From: "Pedro Antunes" <pedronmantunes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] nixos/stage-1: Examine binaries for libraries in a consistent order
-Date: Thu, 22 Dec 2022 15:13:42 +0000
-Message-ID: <207274.patch.af2569221422@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] rtw89: unstable-2021-10-21 -> unstable-2022-12-18
+Date: Thu, 22 Dec 2022 15:13:43 +0000
+Message-ID: <207274.patch.842df7623e55@nixpkgs.nixlore.dev>
 In-Reply-To: <207274@nixpkgs.nixlore.dev>
 References: <207274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/af256922142285201e72f00b105f6cb6f5dcbde4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/842df7623e55fc91a27859a56a92cc2f8e2b352a
 X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To reduce size, stage 1 (the initrd) is populated by copying specific
-binaries in, then copying the libraries specifically needed by those
-binaries. `patchelf` is then used to make the binaries search in the
-directory where these libraries are copied to instead of their original
-store paths.
-
-Some filesystems (e.g. ZFS) do not guarantee that copying the same files
-in the same order into a given directory will result in `find` returning
-them in any particular order (though the order appears consistent so
-long as the directory is not modified).
-
-Therefore, when the binaries are scanned for libraries to copy in, they
-might be scanned in a different order each time the derivation is built.
-If two binaries need two different libraries with the same name, then a
-different instance of the library might be copied in first, changing the
-derivation contents and breaking reproducibility.
-
-This turns out to be the case with `libudev.so.1` from both `systemd`
-(needed by e.g. `mdadm`) and `systemdMinimal` (needed by e.g.
-`dmsetup`). This issue is fixed by sorting the list of binaries to be
-scanned instead of relying on filesystem order so that the same instance
-always gets seen and copied first.
-
-Both before this change (at least on ext4) and after this change
-(without any options that affect stage 1), this is the `libudev.so.1`
-from `systemdMinimal` by way of `dmsetup`. Whether this is appropriate
-and how much the two different systemd configurations and udev libraries
-need to be involved is a topic left for future work.
+There was no support for 8852BE, and 8853CE devices.
 ---
- nixos/modules/system/boot/stage-1.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/rtw89/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index 28c76fb169f1..95dcdfd7fbe1 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -205,8 +205,9 @@ let
-       # Copy ld manually since it isn't detected correctly
-       cp -pv ${pkgs.stdenv.cc.libc.out}/lib/ld*.so.? $out/lib
+diff --git a/pkgs/os-specific/linux/rtw89/default.nix b/pkgs/os-specific/linux/rtw89/default.nix
+index 6ff208fa6dd9..1bb42860a8c7 100644
+--- a/pkgs/os-specific/linux/rtw89/default.nix
++++ b/pkgs/os-specific/linux/rtw89/default.nix
+@@ -5,13 +5,13 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "rtw89";
+-  version = "unstable-2021-10-21";
++  version = "unstable-2022-12-18";
  
--      # Copy all of the needed libraries
--      find $out/bin $out/lib -type f | while read BIN; do
-+      # Copy all of the needed libraries in a consistent order so
-+      # duplicates are resolved the same way.
-+      find $out/bin $out/lib -type f | sort | while read BIN; do
-         echo "Copying libs for executable $BIN"
-         for LIB in $(${findLibs}/bin/find-libs $BIN); do
-           TGT="$out/lib/$(basename $LIB)"
+   src = fetchFromGitHub {
+     owner = "lwfinger";
+     repo = "rtw89";
+-    rev = "0684157cba90e36bff5bc61a59e7e87c359b5e5c";
+-    sha256 = "0cvawyi1ksw9xkr8pzwipsl7b8hnmrb17w5cblyicwih8fqaw632";
++    rev = "e834edfe8bee6e27e31c2f783817a9c13ff45665";
++    sha256 = "19ApYiEvA0E6qgf5XQc03paZ+ghjZL8JoC3vSYYw3xU=";
+   };
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+@@ -30,12 +30,12 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = with lib; {
+-    description = " Driver for Realtek 8852AE, an 802.11ax device";
++    description = " Driver for Realtek 8852AE, 8852BE, and 8853CE, 802.11ax devices";
+     homepage = "https://github.com/lwfinger/rtw89";
+     license = with licenses; [ gpl2Only ];
+     maintainers = with maintainers; [ tvorog ];
+     platforms = platforms.linux;
+-    broken = kernel.kernelOlder "5.4";
++    broken = kernel.kernelOlder "5.7";
+     priority = -1;
+   };
+ }
