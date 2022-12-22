@@ -1,39 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] abcm2ps: 8.14.13 -> 8.14.14
-Date: Thu, 22 Dec 2022 15:13:22 +0000
-Message-ID: <207274.patch.4b52f3cd76a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python310Packages.pytube: 12.1.0 -> 12.1.2
+Date: Thu, 22 Dec 2022 15:13:23 +0000
+Message-ID: <207274.patch.cdf2733f7ede@nixpkgs.nixlore.dev>
 In-Reply-To: <207274@nixpkgs.nixlore.dev>
 References: <207274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/4b52f3cd76a05f39a5163a9c1ab33999540e5489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/cdf2733f7edec683dcfd28543fdbc0777bd7b995
 X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/leesavide/abcm2ps/compare/v8.14.13...v8.14.14
+Diff: https://github.com/pytube/pytube/compare/v12.1.0...v12.1.2
 ---
- pkgs/tools/audio/abcm2ps/default.nix | 4 ++--
+ pkgs/development/python-modules/pytube/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/audio/abcm2ps/default.nix b/pkgs/tools/audio/abcm2ps/default.nix
-index 0a62020b3ba0..249b4ba1706c 100644
---- a/pkgs/tools/audio/abcm2ps/default.nix
-+++ b/pkgs/tools/audio/abcm2ps/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/pytube/default.nix b/pkgs/development/python-modules/pytube/default.nix
+index c9ee34c05c69..d619c04d9b4e 100644
+--- a/pkgs/development/python-modules/pytube/default.nix
++++ b/pkgs/development/python-modules/pytube/default.nix
+@@ -7,7 +7,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "abcm2ps";
--  version = "8.14.13";
-+  version = "8.14.14";
+ buildPythonPackage rec {
+   pname = "pytube";
+-  version = "12.1.0";
++  version = "12.1.2";
  
-   src = fetchFromGitHub {
-     owner = "leesavide";
-     repo = "abcm2ps";
+   disabled = pythonOlder "3.6";
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "pytube";
+     repo = "pytube";
      rev = "v${version}";
--    hash = "sha256-31cEBtVn7GlNIsPkRiW0DyKA/giLeJ86EUZr8zjYy3s=";
-+    hash = "sha256-2BSbnziwlilYio9CF4MTlj0GVlkSpL8jeaqvLIBCeLQ=";
+-    hash = "sha256-o4kfZLkEs+XYor2sS2lfuDZkPfHrB+rDoxroc4f55gc=";
++    hash = "sha256-Y4mriCwFvwAZ3e8kHKo9/S2vReb4q+b8KTHxtQo8SEw=";
    };
  
-   configureFlags = [
+   checkInputs = [
