@@ -1,80 +1,141 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python310Packages.ansible-later: 2.0.23 -> 3.0.1
-Date: Thu, 22 Dec 2022 15:14:00 +0000
-Message-ID: <207274.patch.be8d3f714200@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python310Packages.labelbox: 3.24.1 -> 3.33.1
+Date: Thu, 22 Dec 2022 15:14:01 +0000
+Message-ID: <207274.patch.ac66bd13ee74@nixpkgs.nixlore.dev>
 In-Reply-To: <207274@nixpkgs.nixlore.dev>
 References: <207274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/be8d3f7142008b1eb266ad33f03c69f5ae2ead0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/ac66bd13ee742c39b0371dde8fb361f87ad020cf
 X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/thegeeklab/ansible-later/compare/refs/tags/v2.0.23...v3.0.1
-
-Changelog: https://github.com/thegeeklab/ansible-later/releases/tag/v3.0.1
+Changelog: https://github.com/Labelbox/labelbox-python/blob/v.3.33.1/CHANGELOG.md
 ---
- .../python-modules/ansible-later/default.nix  | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ .../python-modules/labelbox/default.nix       | 66 +++++++++++++++----
+ 1 file changed, 52 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-later/default.nix b/pkgs/development/python-modules/ansible-later/default.nix
-index cae9dd1cb6d6..7c57bdfe983c 100644
---- a/pkgs/development/python-modules/ansible-later/default.nix
-+++ b/pkgs/development/python-modules/ansible-later/default.nix
-@@ -14,6 +14,7 @@
- , pytest-mock
- , python-json-logger
+diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
+index 08a1fa5ca5ea..15c533c91fce 100644
+--- a/pkgs/development/python-modules/labelbox/default.nix
++++ b/pkgs/development/python-modules/labelbox/default.nix
+@@ -1,65 +1,103 @@
+ { lib
+ , backoff
+-, backports-datetime-fromisoformat
+ , buildPythonPackage
+ , fetchFromGitHub
++, geojson
+ , google-api-core
+-, jinja2
++, imagesize
+ , ndjson
++, numpy
++, opencv
++  # , opencv-python
++, packaging
+ , pillow
+ , pydantic
++  # , pygeotile
++, pyproj
+ , pytest-cases
  , pytestCheckHook
-+, pythonRelaxDepsHook
  , pythonOlder
- , pyyaml
- , toolz
-@@ -23,7 +24,7 @@
++, pythonRelaxDepsHook
+ , rasterio
+ , requests
+ , shapely
++, tqdm
++, typeguard
++, typing-extensions
+ }:
  
  buildPythonPackage rec {
-   pname = "ansible-later";
--  version = "2.0.23";
-+  version = "3.0.1";
-   format = "pyproject";
+   pname = "labelbox";
+-  version = "3.24.1";
++  version = "3.33.1";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.8";
-@@ -32,23 +33,29 @@ buildPythonPackage rec {
-     owner = "thegeeklab";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FQnyWC7d9h8Ya2BlaTGTrNXkHtJJLdeNL7qXP7scLFA=";
-+    hash = "sha256-pYNL9G4A45IE6hZcihPICYfOzd5hH6Xqy0EYyBajbxQ=";
+   src = fetchFromGitHub {
+     owner = "Labelbox";
+     repo = "labelbox-python";
+     rev = "refs/tags/v.${version}";
+-    sha256 = "sha256-pcIbCtVOr6pwodgNv8aGZ+k2Z9cQPCQm1UBJWJAlj/o=";
++    hash = "sha256-lYhgBELeVtNUp6ZvcSTIeKp2YkaGt6MH8BbzSERGHXw=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace 'version = "0.0.0"' 'version = "${version}"' \
--      --replace " --cov=ansiblelater --cov-report=xml:coverage.xml --cov-report=term --cov-append --no-cov-on-fail" "" \
--      --replace 'PyYAML = "6.0"' 'PyYAML = "*"' \
--      --replace 'unidiff = "0.7.3"' 'unidiff = "*"' \
--      --replace 'jsonschema = "' 'jsonschema = "^' \
--      --replace 'python-json-logger = "' 'python-json-logger = "^' \
--      --replace 'toolz = "0.11.2' 'toolz = "*' \
--      --replace 'yamllint = "' 'yamllint = "^'
-+      --replace " --cov=ansiblelater --cov-report=xml:coverage.xml --cov-report=term --cov-append --no-cov-on-fail" ""
-   '';
- 
-+  pythonRelaxDeps = [
-+    "flake8"
-+    "jsonschema"
-+    "pathspec"
-+    "python-json-logger"
-+    "pyyaml"
-+    "toolz"
-+    "unidiff"
-+    "yamllint"
++  postPatch = ''
++    substituteInPlace pytest.ini \
++      --replace "-s -vv -x --reruns 5 --reruns-delay 10 --durations=20" "-s -vv -x --durations=20"
++  '';
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
 +  ];
 +
-   nativeBuildInputs = [
-     poetry-core
-+    pythonRelaxDepsHook
++  pythonRelaxDeps = [
++    "backoff"
++  ];
++
+   propagatedBuildInputs = [
+     backoff
+-    backports-datetime-fromisoformat
+     google-api-core
+-    jinja2
+     ndjson
+-    pillow
+     pydantic
+-    rasterio
+     requests
+-    shapely
++    tqdm
    ];
  
-   propagatedBuildInputs = [
+-  postPatch = ''
+-    substituteInPlace setup.py --replace "pydantic==1.8" "pydantic>=1.8"
+-  '';
++  passthru.optional-dependencies = {
++    data = [
++      shapely
++      geojson
++      numpy
++      pillow
++      # opencv-python
++      typeguard
++      imagesize
++      pyproj
++      # pygeotile
++      typing-extensions
++      packaging
++    ];
++  };
+ 
+   checkInputs = [
+     pytest-cases
+     pytestCheckHook
+-  ];
++  ] ++ passthru.optional-dependencies.data;
+ 
+   disabledTestPaths = [
+     # Requires network access
+     "tests/integration"
++    # Missing requirements
++    "tests/data"
+   ];
+ 
+-  pythonImportsCheck = [ "labelbox" ];
++  pythonImportsCheck = [
++    "labelbox"
++  ];
+ 
+   meta = with lib; {
+     description = "Platform API for LabelBox";
+     homepage = "https://github.com/Labelbox/labelbox-python";
++    changelog = "https://github.com/Labelbox/labelbox-python/blob/v.${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ rakesh4g ];
+   };
