@@ -1,113 +1,37 @@
-From: "Zoroark" <utybodev@gmail.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fix(gradle): misc. suggestions from review
-Date: Thu, 22 Dec 2022 18:28:28 +0000
-Message-ID: <207308.patch.7157bd797b11@nixpkgs.nixlore.dev>
-In-Reply-To: <207308@nixpkgs.nixlore.dev>
-References: <207308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prowlarr: 0.4.10.2111 -> 0.4.11.2143
+Date: Thu, 22 Dec 2022 18:28:29 +0000
+Message-ID: <207309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308/commits/7157bd797b11d6026ef089856d006422405fe4d5
-X-GitHub-Login: utybo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207309
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/gradle/default.nix   | 20 +++++++++----------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 10 insertions(+), 12 deletions(-)
+###### Things done
 
-diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index a43052bc7bc8..4419797785ae 100644
---- a/pkgs/development/tools/build-managers/gradle/default.nix
-+++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -1,4 +1,4 @@
--{ jdk8, jdk11, jdk17 }:
-+{ jdk8, jdk11, jdk17, lib }:
- 
- rec {
-   gen =
-@@ -32,12 +32,12 @@ rec {
-       # true (or false if you want to disable this package's toolchain support).
-       # For <6.7 versions, set this to false or passthru.tests will fail!
-       #
--      # If true, this will enable the 'toolchains' attreibute and generate a
-+      # If true, this will enable the 'toolchains' attribute and generate a
-       # test in passthru.tests that verifies that:
-       # a) The package can be used with Java toolchains via the javaToolchains
-       #    argument
-       # b) Gradle correctly picks up toolchains managed via this package
--      hasToolchainSupport ? false
-+      hasToolchainSupport ? lib.versionAtLeast version "6.7"
-     }:
- 
-     let
-@@ -82,9 +82,9 @@ rec {
-                 cp -rv lib/ $out/lib/gradle/
- 
-                 gradle_launcher_jar=$(echo $out/lib/gradle/lib/gradle-launcher-*.jar)
--                test -f $gradle_launcher_jar
-+                test -f "$gradle_launcher_jar"
-                 echo '${propDefs}' > $out/lib/gradle/gradle.properties
--                makeWrapper ${java}/bin/java $out/bin/gradle \
-+                makeWrapper "${java}"/bin/java $out/bin/gradle \
-                   --add-flags "-classpath $gradle_launcher_jar org.gradle.launcher.GradleMain"
-               '';
- 
-@@ -110,8 +110,7 @@ rec {
-                 mkdir $out/nix-support
-                 echo ${stdenv.cc.cc} > $out/nix-support/manual-runtime-dependencies
-                 # Gradle will refuse to start without _both_ 5 and 6 versions of ncurses.
--                echo ${ncurses5} >> $out/nix-support/manual-runtime-dependencies
--                echo ${ncurses6} >> $out/nix-support/manual-runtime-dependencies
-+                { echo "${ncurses5}"; echo "${ncurses6}"; } >> $out/nix-support/manual-runtime-dependencies
-               '';
- 
-             meta = with lib; {
-@@ -136,7 +135,8 @@ rec {
-               maintainers = with maintainers; [ lorenzleutgeb liff ];
-             };
- 
--            passthru.tests = (callPackage ./tests.nix { }) { inherit gradle; } //
-+            passthru.tests = (callPackage ./tests.nix { }) (
-+              { inherit gradle; } //
-               lib.optionalAttrs hasToolchainSupport {
-                 gradleWithToolchains =
-                   let
-@@ -144,7 +144,7 @@ rec {
-                   in
-                   if javaToolchains == toolchains then gradle # Avoids infinite recursion
-                   else builder (args // { javaToolchains = toolchains; });
--              };
-+              });
-           };
-         in
-         gradle;
-@@ -167,7 +167,6 @@ rec {
-     nativeVersion = "0.22-milestone-24";
-     sha256 = "11qz1xjfihnlvsblqqnd49kmvjq86pzqcylj6k1zdvxl4dd60iv1";
-     defaultJava = jdk17;
--    hasToolchainSupport = true;
-   };
- 
-   gradle_6 = gen {
-@@ -175,6 +174,5 @@ rec {
-     nativeVersion = "0.22-milestone-20";
-     sha256 = "16iqh4bn7ndch51h2lgkdqyyhnd91fdfjx55fa3z3scdacl0491y";
-     defaultJava = jdk11;
--    hasToolchainSupport = true;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cba86cf44d7f..67df65d38fcf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18186,7 +18186,7 @@ with pkgs;
-   gpuvis = callPackage ../development/tools/misc/gpuvis { };
- 
-   gradle-packages = import ../development/tools/build-managers/gradle {
--    inherit jdk8 jdk11 jdk17;
-+    inherit jdk8 jdk11 jdk17 lib;
-   };
-   gradleGen = gradle-packages.gen;
-   gradle_6 = callPackage gradle-packages.gradle_6 { };
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207309
+base-commit: 7fd752872ea2be04a66226bdc55151baf4105c32
