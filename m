@@ -1,30 +1,41 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] x11_ssh_askpass: unbreak on aarch64-darwin
-Date: Thu, 22 Dec 2022 19:58:25 +0000
-Message-ID: <207321.patch.064207b723a0@nixpkgs.nixlore.dev>
-In-Reply-To: <207321@nixpkgs.nixlore.dev>
-References: <207321@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gtk4:_4.8.2_=E2=86=92_4.8.3?=
+Date: Thu, 22 Dec 2022 20:00:03 +0000
+Message-ID: <207322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207321/commits/064207b723a0f0e2ccb2fb89a4326e672133905f
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207322
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/x11-ssh-askpass/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/x11-ssh-askpass/default.nix b/pkgs/tools/networking/x11-ssh-askpass/default.nix
-index 2dc17936abc1..049154d64413 100644
---- a/pkgs/tools/networking/x11-ssh-askpass/default.nix
-+++ b/pkgs/tools/networking/x11-ssh-askpass/default.nix
-@@ -30,7 +30,5 @@ stdenv.mkDerivation rec {
-     description = "Lightweight passphrase dialog for OpenSSH or other open variants of SSH";
-     license = licenses.mit;
-     platforms = platforms.unix;
--    # never built on aarch64-darwin since first introduction in nixpkgs
--    broken = stdenv.isDarwin && stdenv.isAarch64;
-   };
- }
+https://gitlab.gnome.org/GNOME/gtk/-/compare/4.8.2...4.8.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207322
+base-commit: 3930bcb3c3998dacc7158b30b778213c5cee06a2
