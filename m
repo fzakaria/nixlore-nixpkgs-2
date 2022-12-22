@@ -1,37 +1,25 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtest: ensure C++17 support
-Date: Thu, 22 Dec 2022 22:40:12 +0000
-Message-ID: <207338.patch.a20d967f83cb@nixpkgs.nixlore.dev>
-In-Reply-To: <207338@nixpkgs.nixlore.dev>
-References: <207338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ical: 4.2.5 -> 4.2.8
+Date: Thu, 22 Dec 2022 22:43:48 +0000
+Message-ID: <207333.c1363413049@nixpkgs.nixlore.dev>
+In-Reply-To: <207333@nixpkgs.nixlore.dev>
+References: <207333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207338/commits/a20d967f83cbe369c8026e1f2bd053919cf7aad9
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207333#issuecomment-1363413049
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtest/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 207333` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/gtest/default.nix b/pkgs/development/libraries/gtest/default.nix
-index 049d202a71ec..8e60c08d3600 100644
---- a/pkgs/development/libraries/gtest/default.nix
-+++ b/pkgs/development/libraries/gtest/default.nix
-@@ -19,7 +19,13 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ninja ];
- 
--  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=ON"
-+  ] ++ lib.optionals (stdenv.cc.isClang && (lib.versionOlder stdenv.cc.version "16.0")) [
-+    # Enable C++17 support
-+    # https://github.com/google/googletest/issues/3081
-+    "-DCMAKE_CXX_STANDARD=17"
-+  ];
- 
-   meta = with lib; {
-     description = "Google's framework for writing C++ tests";
+  7 packages built:
+
+- darwin.builder
+- home-assistant-component-tests.google
+- home-assistant-component-tests.local_calendar
+- python310Packages.gcal-sync
+- python310Packages.ical
+- python39Packages.gcal-sync
+- python39Packages.ical
