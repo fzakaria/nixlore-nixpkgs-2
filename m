@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.python-crontab: 2.6.0 -> 2.7.1
-Date: Thu, 22 Dec 2022 21:38:20 +0000
-Message-ID: <207299.merged.1671745100@nixpkgs.nixlore.dev>
-In-Reply-To: <207299@nixpkgs.nixlore.dev>
-References: <207299@nixpkgs.nixlore.dev>
+Subject: Re: builds.sr.ht still have NixOS 22.05 and not 22.11
+Date: Thu, 22 Dec 2022 21:38:54 +0000
+Message-ID: <207331.c1363374457@nixpkgs.nixlore.dev>
+In-Reply-To: <207331@nixpkgs.nixlore.dev>
+References: <207331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207299
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207331#issuecomment-1363374457
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 012700eae502f6054a056cf7b94f78ff549e278d.
+Apologies for submitting it here, will try to see if I can submit the patch for you.
