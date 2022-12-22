@@ -1,78 +1,121 @@
 From: "jacobi petrucciani" <j@cobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python3Packages.shlib: init at 1.5
-Date: Thu, 22 Dec 2022 01:06:13 +0000
-Message-ID: <207188.patch.defb6bb79809@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python3Packages.emborg: init at 1.34
+Date: Thu, 22 Dec 2022 01:06:14 +0000
+Message-ID: <207188.patch.5b26020a9f13@nixpkgs.nixlore.dev>
 In-Reply-To: <207188@nixpkgs.nixlore.dev>
 References: <207188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207188/commits/defb6bb79809c021f9070677e2689efb45a463bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207188/commits/5b26020a9f13f7d2013597f8b2a09705adc5337d
 X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/shlib/default.nix          | 39 +++++++++++++++++++
+ .../python-modules/emborg/default.nix         | 68 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/shlib/default.nix
+ 3 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/emborg/default.nix
 
-diff --git a/pkgs/development/python-modules/shlib/default.nix b/pkgs/development/python-modules/shlib/default.nix
+diff --git a/pkgs/development/python-modules/emborg/default.nix b/pkgs/development/python-modules/emborg/default.nix
 new file mode 100644
-index 000000000000..73f963c79e4c
+index 000000000000..98b5f6158515
 --- /dev/null
-+++ b/pkgs/development/python-modules/shlib/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/emborg/default.nix
+@@ -0,0 +1,68 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, fetchpatch
 +, pytestCheckHook
-+, braceexpand
++, borgbackup
++, appdirs
++, arrow
++, docopt
 +, inform
++, nestedtext
++, parametrize-from-file
++, quantiphy
++, requests
++, shlib
++, voluptuous
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "shlib";
-+  version = "1.5";
++  pname = "emborg";
++  version = "1.34";
 +
 +  src = fetchFromGitHub {
 +    owner = "KenKundert";
-+    repo = "shlib";
++    repo = "emborg";
 +    rev = "v${version}";
-+    sha256 = "sha256-2fwRxa64QXKJuhYwt9Z4BxhTeq1iwbd/IznfxPUjeSM=";
++    sha256 = "sha256-bnlELPZzTU9KyVsz5Q0aW9xWvVrgwpowQrjkQvX844g=";
 +  };
 +
-+  pythonImportsCheck = [ "shlib" ];
++  format = "flit";
++  checkInputs = [
++    nestedtext
++    parametrize-from-file
++    pytestCheckHook
++    shlib
++    voluptuous
++    borgbackup
++  ];
++  propagatedBuildInputs = [
++    appdirs
++    arrow
++    docopt
++    inform
++    quantiphy
++    requests
++  ];
++
++  # this disables testing fuse mounts
++  MISSING_DEPENDENCIES = "fuse";
 +  postPatch = ''
 +    patchShebangs .
 +  '';
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+  propagatedBuildInputs = [
-+    braceexpand
-+    inform
++
++  # this patch fixes a whitespace issue in the message that a test is expecting, https://github.com/KenKundert/emborg/pull/67
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/KenKundert/emborg/commit/afac6d1ddcecdb4bddbec87b6c8eed4cfbf4ebf9.diff";
++      sha256 = "3xg2z03FLKH4ckmiBZqE1FDjpgjgdO8OZL1ewrJlQ4o=";
++    })
 +  ];
 +
 +  meta = with lib; {
-+    description = "shell library";
-+    homepage = "https://github.com/KenKundert/shlib";
-+    changelog = "https://github.com/KenKundert/shlib/releases/tag/v${version}";
++    description = "Interactive command line interface to Borg Backup";
++    homepage = "https://github.com/KenKundert/emborg";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ jpetrucciani ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6ee2814f487..f97b8bff35ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6823,6 +6823,8 @@ with pkgs;
+   embree = callPackage ../development/libraries/embree { };
+   embree2 = callPackage ../development/libraries/embree/2.x.nix { };
+ 
++  emborg = python3Packages.callPackage ../development/python-modules/emborg { };
++
+   emem = callPackage ../applications/misc/emem { };
+ 
+   empty = callPackage ../tools/misc/empty { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78a2453e8205..863de73235ac 100644
+index 863de73235ac..cfd674f84932 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10274,6 +10274,8 @@ self: super: with self; {
+@@ -2941,6 +2941,8 @@ self: super: with self; {
  
-   sh = callPackage ../development/python-modules/sh { };
+   embrace = callPackage ../development/python-modules/embrace { };
  
-+  shlib = callPackage ../development/python-modules/shlib { };
++  emborg = callPackage ../development/python-modules/emborg { };
 +
-   shellescape = callPackage ../development/python-modules/shellescape { };
+   emcee = callPackage ../development/python-modules/emcee { };
  
-   shellingham = callPackage ../development/python-modules/shellingham { };
+   emv = callPackage ../development/python-modules/emv { };
