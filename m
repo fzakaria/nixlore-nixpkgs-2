@@ -1,15 +1,19 @@
-From: "utybo" <utybo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
-Date: Thu, 22 Dec 2022 19:38:41 +0000
-Message-ID: <207308.c1363276237@nixpkgs.nixlore.dev>
-In-Reply-To: <207308@nixpkgs.nixlore.dev>
-References: <207308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fix nix-env -f . -qaP --attr pkgsCross.aarch64-multiplatform --out-path
+Date: Thu, 22 Dec 2022 19:39:40 +0000
+Message-ID: <207315.r1228177444@nixpkgs.nixlore.dev>
+In-Reply-To: <207315@nixpkgs.nixlore.dev>
+References: <207315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#issuecomment-1363276237
-X-GitHub-Login: utybo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207315#pullrequestreview-1228177444
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems that [macOS tests are broken](https://github.com/NixOS/nixpkgs/pull/207308/checks?check_run_id=10261285123) ([ofborg](https://logs.nix.ci/?key=nixos/nixpkgs.207308&attempt_id=272d2f1b-cb76-4904-87b3-d1fe3de8da76)). I unfortunately do not have a macOS machine available to investigate this. There's a seemingly related issue [here](https://github.com/redhat-developer/vscode-java/issues/756), this may be due to an invalid GRADLE_HOME being in place.
+Approved.
+
+AFAICT this looks good. Trying to eval but half of my RAM died so not sure if I have enough memory :)
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
