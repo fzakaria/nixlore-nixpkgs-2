@@ -1,19 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tokodon: init at 22.11.2
-Date: Thu, 22 Dec 2022 21:24:33 +0000
-Message-ID: <170466.c1363359203@nixpkgs.nixlore.dev>
+Date: Thu, 22 Dec 2022 22:23:49 +0000
+Message-ID: <170466.c1363401878@nixpkgs.nixlore.dev>
 In-Reply-To: <170466@nixpkgs.nixlore.dev>
 References: <170466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170466#issuecomment-1363359203
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170466#issuecomment-1363401878
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I hate throwing away work that's been done in genuine earnest. I'll take some time and review more carefully, and see if we can splice your package init within the Plasma Mobile gear package set.
+@matthiasbeyer before *somewhat rudely* force-pushing this on top of this PR, here's the equivalent changes:
 
-:+1: :heart: 
+ - https://github.com/NixOS/nixpkgs/compare/master...samueldr:nixpkgs:wip/tokodon
 
-Sure, no hard feelings, as long as we get tokodon in nixpkgs and I can use it on my desktop! :laughing:
+~~One caveat, since it's in the depths of Qt packaging, it is currently exposed as `plasma5Packages.tokodon`. I'm now looking into the correct way to alias this.~~
