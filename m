@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.troposphere: 4.1.0 -> 4.2.0
-Date: Thu, 22 Dec 2022 20:30:50 +0000
-Message-ID: <207280.c1363315824@nixpkgs.nixlore.dev>
-In-Reply-To: <207280@nixpkgs.nixlore.dev>
-References: <207280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages: add overrideable withLibunwind
+Date: Thu, 22 Dec 2022 20:33:18 +0000
+Message-ID: <207325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207280#issuecomment-1363315824
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207325
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 207280` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+See #170850
 
-  2 packages built:
-
-- python310Packages.troposphere
-- python39Packages.troposphere
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207325
+base-commit: b7886b068b429e66324f16b464db008b5a729024
