@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.17.3 -> 1.17.4
-Date: Thu, 22 Dec 2022 21:31:59 +0000
-Message-ID: <207177.c1363367799@nixpkgs.nixlore.dev>
-In-Reply-To: <207177@nixpkgs.nixlore.dev>
-References: <207177@nixpkgs.nixlore.dev>
+Subject: Re: builds.sr.ht still have NixOS 22.05 and not 22.11
+Date: Thu, 22 Dec 2022 21:32:10 +0000
+Message-ID: <207331.c1363368000@nixpkgs.nixlore.dev>
+In-Reply-To: <207331@nixpkgs.nixlore.dev>
+References: <207331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207177#issuecomment-1363367799
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207331#issuecomment-1363368000
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #207332 for `release-22.11`.
+I've had a lot on my plate recently so I delayed the update. If you'd submit a patch you'd do me a favor. Otherwise I guess I'll do it myself after Christmas.
+
+This isn't really a nixpkgs issue and should probably go in the sourcehut mailing list or issue tracker instead.
