@@ -1,39 +1,69 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sylpheed: unbreak on aarch64-darwin
-Date: Thu, 22 Dec 2022 20:38:44 +0000
-Message-ID: <207326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sylpheed: unbreak on aarch64-darwin
+Date: Thu, 22 Dec 2022 20:38:45 +0000
+Message-ID: <207326.patch.f37c19d7576f@nixpkgs.nixlore.dev>
+In-Reply-To: <207326@nixpkgs.nixlore.dev>
+References: <207326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207326/commits/f37c19d7576f1b6b6c4a5bd925dfe61e3d06a225
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207326
-base-commit: 181d768e82e4093cbf21e3484177b4488c388b98
+ .../networking/mailreaders/sylpheed/default.nix        | 10 ++++++----
+ pkgs/top-level/all-packages.nix                        |  4 +++-
+ 2 files changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/sylpheed/default.nix b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
+index 3be569082d0a..1e2d5c031d64 100644
+--- a/pkgs/applications/networking/mailreaders/sylpheed/default.nix
++++ b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, pkg-config, gtk2, openssl ? null, gpgme ? null
+-, gpgSupport ? true, sslSupport ? true, fetchpatch }:
++, gpgSupport ? true, sslSupport ? true, fetchpatch, Foundation }:
+ 
+ assert gpgSupport -> gpgme != null;
+ assert sslSupport -> openssl != null;
+@@ -34,18 +34,20 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ gtk2 ]
+     ++ optionals gpgSupport [ gpgme ]
+-    ++ optionals sslSupport [ openssl ];
++    ++ optionals sslSupport [ openssl ]
++    ++ optionals stdenv.isDarwin [ Foundation ];
+ 
+   configureFlags = optional gpgSupport "--enable-gpgme"
+     ++ optional sslSupport "--enable-ssl";
+ 
++  # Undefined symbols for architecture arm64: "_OBJC_CLASS_$_NSAutoreleasePool"
++  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-framework Foundation";
++
+   meta = {
+     homepage = "https://sylpheed.sraoss.jp/en/";
+     description = "Lightweight and user-friendly e-mail client";
+     maintainers = with maintainers; [ eelco ];
+     platforms = platforms.linux ++ platforms.darwin;
+     license = licenses.gpl2;
+-    # never built on aarch64-darwin since first introduction in nixpkgs
+-    broken = stdenv.isDarwin && stdenv.isAarch64;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f1593b7e74a3..467220d0215b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32386,7 +32386,9 @@ with pkgs;
+     boost = boost168;
+   };
+ 
+-  sylpheed = callPackage ../applications/networking/mailreaders/sylpheed { };
++  sylpheed = callPackage ../applications/networking/mailreaders/sylpheed {
++    inherit (darwin.apple_sdk.frameworks) Foundation;
++  };
+ 
+   symbolic-preview = callPackage ../applications/graphics/symbolic-preview { };
+ 
