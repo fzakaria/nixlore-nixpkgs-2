@@ -1,88 +1,78 @@
 From: "jacobi petrucciani" <j@cobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] python3Packages.quantiphy: init at 2.18
-Date: Thu, 22 Dec 2022 01:06:12 +0000
-Message-ID: <207188.patch.bc20ca6f34f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] python3Packages.shlib: init at 1.5
+Date: Thu, 22 Dec 2022 01:06:13 +0000
+Message-ID: <207188.patch.defb6bb79809@nixpkgs.nixlore.dev>
 In-Reply-To: <207188@nixpkgs.nixlore.dev>
 References: <207188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207188/commits/bc20ca6f34f58ba428a13a90cedf5c76040fcf3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207188/commits/defb6bb79809c021f9070677e2689efb45a463bf
 X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/quantiphy/default.nix      | 49 +++++++++++++++++++
+ .../python-modules/shlib/default.nix          | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/quantiphy/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/shlib/default.nix
 
-diff --git a/pkgs/development/python-modules/quantiphy/default.nix b/pkgs/development/python-modules/quantiphy/default.nix
+diff --git a/pkgs/development/python-modules/shlib/default.nix b/pkgs/development/python-modules/shlib/default.nix
 new file mode 100644
-index 000000000000..bcc9b4d78a90
+index 000000000000..73f963c79e4c
 --- /dev/null
-+++ b/pkgs/development/python-modules/quantiphy/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/shlib/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, flitBuildHook
 +, pytestCheckHook
-+, pythonOlder
++, braceexpand
 +, inform
-+, parametrize-from-file
-+, setuptools
-+, voluptuous
-+, quantiphy-eval
-+, rkm-codes
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "quantiphy";
-+  version = "2.18";
-+  disabled = pythonOlder "3.7";
++  pname = "shlib";
++  version = "1.5";
 +
 +  src = fetchFromGitHub {
 +    owner = "KenKundert";
-+    repo = "quantiphy";
++    repo = "shlib";
 +    rev = "v${version}";
-+    sha256 = "sha256-KXZQTal5EQDrMNV9QKeuLeYYDaMfAJlEDEagq2XG9/Q=";
++    sha256 = "sha256-2fwRxa64QXKJuhYwt9Z4BxhTeq1iwbd/IznfxPUjeSM=";
 +  };
 +
-+  format = "pyproject";
-+  nativeBuildInputs = [
-+    flitBuildHook
-+  ];
++  pythonImportsCheck = [ "shlib" ];
++  postPatch = ''
++    patchShebangs .
++  '';
 +  checkInputs = [
-+    inform
-+    parametrize-from-file
 +    pytestCheckHook
-+    setuptools
-+    voluptuous
 +  ];
 +  propagatedBuildInputs = [
-+    quantiphy-eval
-+    rkm-codes
++    braceexpand
++    inform
 +  ];
 +
 +  meta = with lib; {
-+    description = "Module for physical quantities (numbers with units)";
-+    homepage = "https://quantiphy.readthedocs.io";
-+    license = licenses.mit;
++    description = "shell library";
++    homepage = "https://github.com/KenKundert/shlib";
++    changelog = "https://github.com/KenKundert/shlib/releases/tag/v${version}";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ jpetrucciani ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02cfba1f0ef3..78a2453e8205 100644
+index 78a2453e8205..863de73235ac 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9589,6 +9589,8 @@ self: super: with self; {
+@@ -10274,6 +10274,8 @@ self: super: with self; {
  
-   quantities = callPackage ../development/python-modules/quantities { };
+   sh = callPackage ../development/python-modules/sh { };
  
-+  quantiphy = callPackage ../development/python-modules/quantiphy { };
++  shlib = callPackage ../development/python-modules/shlib { };
 +
-   quantiphy-eval = callPackage ../development/python-modules/quantiphy-eval { };
+   shellescape = callPackage ../development/python-modules/shellescape { };
  
-   quantum-gateway = callPackage ../development/python-modules/quantum-gateway { };
+   shellingham = callPackage ../development/python-modules/shellingham { };
