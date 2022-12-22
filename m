@@ -1,44 +1,27 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos: Warn at most once in assertions.nix
-Date: Thu, 22 Dec 2022 00:56:24 +0000
-Message-ID: <207187.patch.82bc82d67d17@nixpkgs.nixlore.dev>
-In-Reply-To: <207187@nixpkgs.nixlore.dev>
-References: <207187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] linux: simplify and document kernel customisation
+Date: Thu, 22 Dec 2022 00:57:58 +0000
+Message-ID: <207095.rc1054985662@nixpkgs.nixlore.dev>
+In-Reply-To: <207095.rc1054936353@nixpkgs.nixlore.dev>
+References: <207095@nixpkgs.nixlore.dev> <207095.rc1054936353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207187/commits/82bc82d67d1773ad999f818e4272c2cc7ee5becf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207095#discussion_r1054985662
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/assertions.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+> diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
+> @@ -78,14 +78,6 @@ in
+> [...]
+> -    minimal = mkOption {
+> -      type = types.bool;
+> -      default = false;
+> -      description = mdDoc ''
+> -        Enable to configure all [{option}`nodes`](#test-opt-nodes) to run with a minimal kernel.
+> -      '';
+> -    };
+> -
 
-diff --git a/nixos/modules/misc/assertions.nix b/nixos/modules/misc/assertions.nix
-index 93ed416d40bc..dc891588cd80 100644
---- a/nixos/modules/misc/assertions.nix
-+++ b/nixos/modules/misc/assertions.nix
-@@ -44,11 +44,20 @@
-       '';
-     };
- 
-+    assertionsAndWarnings = lib.mkOption {
-+      description = ''
-+        A value that when evaluated, performs the assertions and warnings checks.
-+        This option always has value `null`, but its evaluation triggers the side effects.
-+      '';
-+    };
-+
-   };
- 
-   config = {
- 
--    assertAndWarn = val: lib.asserts.checkAssertWarn config.assertions config.warnings val;
-+    assertAndWarn = val: builtins.seq config.assertionsAndWarnings val;
-+
-+    assertionsAndWarnings = lib.asserts.checkAssertWarn config.assertions config.warnings null;
- 
-   };
- 
+I wrote https://github.com/NixOS/nixpkgs/pull/207187 to resolve this tech debt, but don't block this PR for it.
