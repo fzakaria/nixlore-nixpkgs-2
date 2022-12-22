@@ -1,43 +1,86 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.ruff-lsp: init at 0.0.5
-Date: Thu, 22 Dec 2022 13:20:27 +0000
-Message-ID: <207250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.lsprotocol: init at 2022.0.0a9
+Date: Thu, 22 Dec 2022 13:20:28 +0000
+Message-ID: <207250.patch.5bedfc57a677@nixpkgs.nixlore.dev>
+In-Reply-To: <207250@nixpkgs.nixlore.dev>
+References: <207250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207250/commits/5bedfc57a6776702e51670a23e81dcdc4bb006cf
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- python3Packages.lsprotocol: init at 2022.0.0a9
-- python3Packages.pygls: 0.13.0 -> 1.0.0
-- python3Packages.ruff-lsp: init at 0.0.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207250
-base-commit: 3b6100d72d727cb06b70b0b1161ed642bd1990be
+ .../python-modules/lsprotocol/default.nix     | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lsprotocol/default.nix
+
+diff --git a/pkgs/development/python-modules/lsprotocol/default.nix b/pkgs/development/python-modules/lsprotocol/default.nix
+new file mode 100644
+index 000000000000..151b75525265
+--- /dev/null
++++ b/pkgs/development/python-modules/lsprotocol/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, pytestCheckHook
++, flit-core
++, attrs
++, cattrs
++, jsonschema
++, importlib-resources
++, pyhamcrest
++}:
++
++buildPythonPackage rec {
++  pname = "lsprotocol";
++  version = "2022.0.0a9";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = pname;
++    rev = version;
++    hash = "sha256-6XecPKuBhwtkmZrGozzO+VEryI5wwy9hlvWE1oV6ajk=";
++  };
++
++  nativeBuildInputs = [ flit-core ];
++
++  propagatedBuildInputs = [ attrs cattrs ];
++
++  checkInputs = [
++    pytestCheckHook
++    importlib-resources
++    jsonschema
++    pyhamcrest
++  ];
++
++  pythonImportsCheck = [ "lsprotocol" ];
++
++  meta = with lib; {
++    description = "lsprotocol is a python implementation of object types used in the Language Server Protocol (LSP)";
++    homepage = "https://github.com/microsoft/lsprotocol";
++    license = licenses.mit;
++    maintainers = with maintainers; [ cpcloud ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 405b9de1c9db..00859f192bdd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5464,6 +5464,8 @@ self: super: with self; {
+ 
+   lsassy = callPackage ../development/python-modules/lsassy { };
+ 
++  lsprotocol = callPackage ../development/python-modules/lsprotocol { };
++
+   luddite = callPackage ../development/python-modules/luddite { };
+ 
+   ludios_wpull = callPackage ../development/python-modules/ludios_wpull { };
