@@ -1,15 +1,19 @@
-From: "cognivore" <cognivore@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Expose `tsm` nodePackage
-Date: Tue, 20 Dec 2022 15:55:53 +0000
-Message-ID: <173165.c1359604165@nixpkgs.nixlore.dev>
-In-Reply-To: <173165@nixpkgs.nixlore.dev>
-References: <173165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river: Add session file
+Date: Thu, 22 Dec 2022 16:27:12 +0000
+Message-ID: <173159.r1227928091@nixpkgs.nixlore.dev>
+In-Reply-To: <173159@nixpkgs.nixlore.dev>
+References: <173159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173165#issuecomment-1359604165
-X-GitHub-Login: cognivore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173159#pullrequestreview-1227928091
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fairly sure I used to be able to get it installed via `pkgs.nodePackages.tsm`, but not anymore.
+Approved.
+
+LGTM
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
