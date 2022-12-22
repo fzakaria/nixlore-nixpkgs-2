@@ -1,64 +1,94 @@
 From: "jacobi petrucciani" <j@cobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python3Packages.tidyexc: init at 0.10.0
-Date: Thu, 22 Dec 2022 01:06:08 +0000
-Message-ID: <207188.patch.b3c19ad3ce22@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python3Packages.parametrize-from-file: init at 0.17.0
+Date: Thu, 22 Dec 2022 01:06:09 +0000
+Message-ID: <207188.patch.af1c088addbb@nixpkgs.nixlore.dev>
 In-Reply-To: <207188@nixpkgs.nixlore.dev>
 References: <207188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207188/commits/b3c19ad3ce221fbfd4dfd25173315961a02b9d08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207188/commits/af1c088addbb1a4639cc41d79c379d0d274db34e
 X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tidyexc/default.nix        | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/tidyexc/default.nix
+ .../parametrize-from-file/default.nix         | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/parametrize-from-file/default.nix
 
-diff --git a/pkgs/development/python-modules/tidyexc/default.nix b/pkgs/development/python-modules/tidyexc/default.nix
+diff --git a/pkgs/development/python-modules/parametrize-from-file/default.nix b/pkgs/development/python-modules/parametrize-from-file/default.nix
 new file mode 100644
-index 000000000000..e59b65f4d923
+index 000000000000..cacc75f3eb2c
 --- /dev/null
-+++ b/pkgs/development/python-modules/tidyexc/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/parametrize-from-file/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, pytestCheckHook
++, coveralls
++, numpy
++, contextlib2
++, decopatch
++, more-itertools
++, nestedtext
++, pyyaml
++, tidyexc
++, toml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "tidyexc";
-+  version = "0.10.0";
++  pname = "parametrize-from-file";
++  version = "0.17.0";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1gl1jmihafawg7hvnn4xb20vd2x5qpvca0m1wr2gk0m2jj42yiq6";
++    inherit version;
++    pname = "parametrize_from_file";
++    sha256 = "1c91j869n2vplvhawxc1sv8km8l53bhlxhhms43fyjsqvy351v5j";
 +  };
 +
 +  format = "flit";
-+  pythonImportsCheck = [ "tidyexc" ];
++  pythonImportsCheck = [ "parametrize_from_file" ];
++
++  # patch out coveralls since it doesn't provide us value
++  preBuild = ''
++    sed -i '/coveralls/d' ./pyproject.toml
++  '';
++
++  checkInputs = [
++    numpy
++    pytestCheckHook
++  ];
++  propagatedBuildInputs = [
++    contextlib2
++    decopatch
++    more-itertools
++    nestedtext
++    pyyaml
++    tidyexc
++    toml
++  ];
 +
 +  meta = with lib; {
-+    description = "Raise rich, helpful exceptions";
-+    homepage = "https://github.com/kalekundert/tidyexc";
-+    changelog = "https://github.com/kalekundert/tidyexc/blob/v${version}/CHANGELOG.md";
++    description = "Read unit test parameters from config files";
++    homepage = "https://github.com/kalekundert/parametrize_from_file";
++    changelog = "https://github.com/kalekundert/parametrize_from_file/blob/v${version}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jpetrucciani ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 405b9de1c9db..718d6c882fc0 100644
+index 718d6c882fc0..63c60d0391ab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11185,6 +11185,8 @@ self: super: with self; {
-     py = python.override { x11Support=true; };
-   };
+@@ -6709,6 +6709,8 @@ self: super: with self; {
  
-+  tidyexc = callPackage ../development/python-modules/tidyexc { };
+   parameterized = callPackage ../development/python-modules/parameterized { };
+ 
++  parametrize-from-file = callPackage ../development/python-modules/parametrize-from-file { };
 +
-   tidylib = callPackage ../development/python-modules/pytidylib { };
+   paramiko = callPackage ../development/python-modules/paramiko { };
  
-   tifffile = callPackage ../development/python-modules/tifffile { };
+   paramz = callPackage ../development/python-modules/paramz { };
