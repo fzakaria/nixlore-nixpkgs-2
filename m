@@ -1,32 +1,17 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] makeWrapper: throw if there's no targetPackages.runtimeShell
-Date: Thu, 22 Dec 2022 19:14:57 +0000
-Message-ID: <207315.patch.065b54ffabce@nixpkgs.nixlore.dev>
-In-Reply-To: <207315@nixpkgs.nixlore.dev>
-References: <207315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: aarch64-linux: gcc9 -> gcc12
+Date: Thu, 22 Dec 2022 19:17:38 +0000
+Message-ID: <207135.c1363260245@nixpkgs.nixlore.dev>
+In-Reply-To: <207135@nixpkgs.nixlore.dev>
+References: <207135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207315/commits/065b54ffabce9826506913887be1fc33e1a96f66
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207135#issuecomment-1363260245
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I can confirm that a basic desktop system with Xfce and Firefox builds, boots, and seems to work okay.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a8e4e17ac52e..3a9b3bc2c7ac 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -971,7 +971,8 @@ with pkgs;
-   makeShellWrapper = makeSetupHook
-     { deps = [ dieHook ];
-       substitutions = {
--        shell = targetPackages.runtimeShell;
-+        # targetPackages.runtimeShell only exists when pkgs == targetPackages (when targetPackages is not  __raw)
-+        shell = if targetPackages ? runtimeShell then targetPackages.runtimeShell else throw "makeWrapper/makeShellWrapper must be in nativeBuildInputs";
-       };
-       passthru = {
-         tests = tests.makeWrapper;
+One comment is that I would prefer this be one commit instead of two, with the message clarifying that the bootstrap tools in the commit are generated after the commit's other changes. This would avoid a unique and broken environment during e.g. bisection.
