@@ -1,15 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] qemu: add patches for CVE-2022-4172 & CVE-2022-4144
-Date: Thu, 22 Dec 2022 00:07:05 +0000
-Message-ID: <206544.c1362237120@nixpkgs.nixlore.dev>
-In-Reply-To: <206544@nixpkgs.nixlore.dev>
-References: <206544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitea: new options and settings refactor
+Date: Thu, 22 Dec 2022 00:08:30 +0000
+Message-ID: <206179.rc1054959768@nixpkgs.nixlore.dev>
+In-Reply-To: <206179.rc1051490578@nixpkgs.nixlore.dev>
+References: <206179@nixpkgs.nixlore.dev> <206179.rc1051490578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206544#issuecomment-1362237120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#discussion_r1054959768
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Retrying to see if this is transient.
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -203,55 +220,18 @@ in
+> [...]
+> -      staticRootPath = mkOption {
+> -        type = types.either types.str types.path;
+> -        default = gitea.data;
+> -        defaultText = literalExpression "package.data";
+> -        example = "/var/lib/gitea/data";
+> -        description = lib.mdDoc "Upper level of template and static files path.";
+> +        visible = false;
+> +        description = lib.mdDoc ''Exists for backwards compatibility. Use `settings.server.PROTOCOL = "http+unix";'';
+
+You can use mkDeprecatedOption or something like this IIRC
