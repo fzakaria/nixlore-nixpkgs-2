@@ -1,15 +1,36 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR24: 24.3.4.5 -> 24.3.4.6
-Date: Thu, 22 Dec 2022 16:22:01 +0000
-Message-ID: <207215.merged.1671726121@nixpkgs.nixlore.dev>
-In-Reply-To: <207215@nixpkgs.nixlore.dev>
-References: <207215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: reusable assertions
+Date: Thu, 22 Dec 2022 16:24:00 +0000
+Message-ID: <207187.rc1055631685@nixpkgs.nixlore.dev>
+In-Reply-To: <207187.r1227919308@nixpkgs.nixlore.dev>
+References: <207187@nixpkgs.nixlore.dev> <207187.r1227919308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207215
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207187#discussion_r1055631685
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78317d420d7e47ce412225ef040e9a3c00677da3.
+> diff --git a/nixos/lib/testing/legacy.nix b/nixos/lib/testing/legacy.nix
+> @@ -3,23 +3,14 @@ let
+> [...]
+>    config = {
+> -    nodes = mkIf options.machine.isDefined (
+> -      lib.warn
+> -        "In test `${config.name}': The `machine' attribute in NixOS tests (pkgs.nixosTest / make-test-python.nix / testing-python.nix / makeTest) is deprecated. Please set the equivalent `nodes.machine'."
+> -        { inherit (config) machine; }
+> -    );
+>    };
+>  }
+
+This entire file can be simplified to just
+
+```nix
+{ lib, ... }: {
+  imports = [
+    ../../modules/misc/assertions.nix
+    (lib.mkRenamedOptionModule [ "machine" ] [ "nodes" "machine" ])
+  ];
+}
+```
