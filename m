@@ -1,32 +1,23 @@
-From: "wackbyte" <wackbyte@pm.me>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: 5.1.3 -> 5.1.4
-Date: Thu, 22 Dec 2022 21:07:32 +0000
-Message-ID: <207330.patch.4d6bbf1620f3@nixpkgs.nixlore.dev>
-In-Reply-To: <207330@nixpkgs.nixlore.dev>
-References: <207330@nixpkgs.nixlore.dev>
+Subject: builds.sr.ht still have NixOS 22.05 and not 22.11
+Date: Thu, 22 Dec 2022 21:10:11 +0000
+Message-ID: <207331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207330/commits/4d6bbf1620f3c1b753deb742bb1168a3ce5d7f6c
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207331
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/krita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index c0d930c9e28f..cfb63e0e3f7c 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -1,7 +1,7 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix (args // {
--  version = "5.1.3";
-+  version = "5.1.4";
-   kde-channel = "stable";
--  sha256 = "sha256-69+P0wMIciGxuc6tmWG1OospmvvwcZl6zHNQygEngo0=";
-+  sha256 = "sha256-wisCCGJZbrL92RHhsXnbvOewgb4RFFei6sr2rhzKLcs=";
- })
+builds.sr.ht is still using NixOS 22.05 which will be EOL soon.
+
+
+### Notify maintainers
+
+@fgaz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207331
