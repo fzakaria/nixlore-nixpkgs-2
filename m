@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.gala: Backport various upstream fixes
-Date: Thu, 22 Dec 2022 11:16:29 +0000
-Message-ID: <207189.c1362717026@nixpkgs.nixlore.dev>
-In-Reply-To: <207189@nixpkgs.nixlore.dev>
-References: <207189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: reusable assertions
+Date: Thu, 22 Dec 2022 11:20:31 +0000
+Message-ID: <207187.r1227517043@nixpkgs.nixlore.dev>
+In-Reply-To: <207187@nixpkgs.nixlore.dev>
+References: <207187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207189#issuecomment-1362717026
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207187#pullrequestreview-1227517043
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon
+Approved.
+
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
