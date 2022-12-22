@@ -1,19 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: add system.nixos.distroName and system.nixos.distroId options
-Date: Thu, 22 Dec 2022 00:05:59 +0000
-Message-ID: <206655.r1226930272@nixpkgs.nixlore.dev>
-In-Reply-To: <206655@nixpkgs.nixlore.dev>
-References: <206655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chickenPackages_5: overhaul ecosystem
+Date: Thu, 22 Dec 2022 00:31:54 +0000
+Message-ID: <206949.c1362253534@nixpkgs.nixlore.dev>
+In-Reply-To: <206949@nixpkgs.nixlore.dev>
+References: <206949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206655#pullrequestreview-1226930272
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206949#issuecomment-1362253534
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I am not too shocked by those changes and LGTM, but I think it should be reviewed by more folks wrt to policy discussion.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+If we could get `chicken-install -r` to print out a list of urls, that it would want to fetch, then it would be the best of both worlds.
