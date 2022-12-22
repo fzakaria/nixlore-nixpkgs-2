@@ -1,96 +1,53 @@
-From: "Gabriella Gonzalez" <gabriella@mercury.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] Add documentation
-Date: Thu, 22 Dec 2022 15:13:07 +0000
-Message-ID: <207274.patch.44c6fdabc24d@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] gosu: 1.14 -> 1.16
+Date: Thu, 22 Dec 2022 15:13:08 +0000
+Message-ID: <207274.patch.1173a67dab80@nixpkgs.nixlore.dev>
 In-Reply-To: <207274@nixpkgs.nixlore.dev>
 References: <207274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/44c6fdabc24d54a7df1283e3b98e23dbae2465b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/1173a67dab80a5f77613faf0a8e40dcdc1eff65d
 X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/builders/special.xml                      |  1 +
- .../special/darwin-builder.section.md         | 60 +++++++++++++++++++
- 2 files changed, 61 insertions(+)
- create mode 100644 doc/builders/special/darwin-builder.section.md
+ pkgs/tools/misc/gosu/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/doc/builders/special.xml b/doc/builders/special.xml
-index 8902ce5c8132..525eb71abfe7 100644
---- a/doc/builders/special.xml
-+++ b/doc/builders/special.xml
-@@ -7,4 +7,5 @@
-  </para>
-  <xi:include href="special/fhs-environments.section.xml" />
-  <xi:include href="special/mkshell.section.xml" />
-+ <xi:include href="special/darwin-builder.section.xml" />
- </chapter>
-diff --git a/doc/builders/special/darwin-builder.section.md b/doc/builders/special/darwin-builder.section.md
-new file mode 100644
-index 000000000000..96b1fcb507f2
---- /dev/null
-+++ b/doc/builders/special/darwin-builder.section.md
-@@ -0,0 +1,60 @@
-+# darwin.builder {#sec-darwin-builder}
-+
-+`darwin.builder` provides a way to bootstrap a Linux builder on a macOS machine.
-+
-+This requires macOS version 12.4 or later.
-+
-+This also requires that port 22 on your machine is free (since Nix does not
-+permit specifying a non-default SSH port for builders).
-+
-+You will also need to be a trusted user for your Nix installation.  In other
-+words, your `/etc/nix/nix.conf` should have something like:
-+
-+```
-+extra-trusted-users = <your username goes here>
-+```
-+
-+To launch the builder, run the following flake:
-+
-+```ShellSession
-+$ nix run nixpkgs#darwin.builder
-+```
-+
-+That will prompt you to enter your `sudo` password:
-+
-+```
-++ sudo --reset-timestamp /nix/store/…-install-credentials.sh ./keys
-+Password:
-+```
-+
-+… so that it can install a private key used to `ssh` into the build server.
-+After that the script will launch the virtual machine:
-+
-+```
-+<<< Welcome to NixOS 22.11.20220901.1bd8d11 (aarch64) - ttyAMA0 >>>
-+
-+Run 'nixos-help' for the NixOS manual.
-+
-+nixos login:
-+```
-+
-+> Note: When you need to stop the VM, type `Ctrl`-`a` + `c` to open the `qemu`
-+> prompt and then type `quit` followed by `Enter`
-+
-+To delegate builds to the remote builder, add the following options to your
-+`nix.conf` file:
-+
-+```
-+# - Replace ${ARCH} with either aarch64 or x86_64 to match your host machine
-+# - Replace ${MAX_JOBS} with the maximum number of builds (pick 4 if you're not sure)
-+builders = ssh-ng://builder@localhost ${ARCH}-linux /etc/nix/builder_ed25519 ${MAX_JOBS} - - - c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUpCV2N4Yi9CbGFxdDFhdU90RStGOFFVV3JVb3RpQzVxQkorVXVFV2RWQ2Igcm9vdEBuaXhvcwo='
-+
-+# Not strictly necessary, but this will reduce your disk utilization
-+builders-use-substitutes = true
-+```
-+
-+… and then restart your Nix daemon to apply the change:
-+
-+```ShellSession
-+$ sudo launchctl kickstart -k system/org.nixos.nix-daemon
-+```
+diff --git a/pkgs/tools/misc/gosu/default.nix b/pkgs/tools/misc/gosu/default.nix
+index 80daf996b855..df42c6ea9495 100644
+--- a/pkgs/tools/misc/gosu/default.nix
++++ b/pkgs/tools/misc/gosu/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "gosu";
+-  version = "1.14";
++  version = "1.16";
+ 
+   src = fetchFromGitHub {
+     owner = "tianon";
+     repo = "gosu";
+     rev = version;
+-    sha256 = "sha256-qwoHQB37tY8Pz8CHleYZI+SGkbHG7P/vgfXVMSyqi10=";
++    hash = "sha256-UfrhrwsnDT7pfizQtQzqv/1FTMBTrk3qmtiR7ffwwhc=";
+   };
+ 
+-  vendorSha256 = "sha256-yxrOLCtSrY/a84N5yRWGUx1L425TckjvRyn/rtkzsRY=";
++  vendorHash = "sha256-3HIAPI1bbfwE2/cUsQnp2Vz2uvlvSFDUrp2xuGNr8Gk=";
+ 
+   ldflags = [ "-d" "-s" "-w" ];
+ 
+@@ -22,8 +22,8 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Tool that avoids TTY and signal-forwarding behavior of sudo and su";
+     homepage = "https://github.com/tianon/gosu";
+-    license = lib.licenses.gpl3;
++    license = licenses.asl20;
+     maintainers = with maintainers; [ aaronjheng ];
+-    platforms = lib.platforms.linux;
++    platforms = platforms.linux;
+   };
+ }
