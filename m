@@ -1,30 +1,15 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tautulli: remove maintainer csingley
-Date: Thu, 22 Dec 2022 21:50:28 +0000
-Message-ID: <207334.patch.cf48fd52483b@nixpkgs.nixlore.dev>
-In-Reply-To: <207334@nixpkgs.nixlore.dev>
-References: <207334@nixpkgs.nixlore.dev>
+Subject: Re: builds.sr.ht still have NixOS 22.05 and not 22.11
+Date: Thu, 22 Dec 2022 21:50:36 +0000
+Message-ID: <207331.c1363381329@nixpkgs.nixlore.dev>
+In-Reply-To: <207331@nixpkgs.nixlore.dev>
+References: <207331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207334/commits/cf48fd52483b2753fa5271833c64ac8c6109701c
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207331#issuecomment-1363381329
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tautulli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
-index b6b94c673cfc..e68cbf073e01 100644
---- a/pkgs/servers/tautulli/default.nix
-+++ b/pkgs/servers/tautulli/default.nix
-@@ -48,6 +48,6 @@ buildPythonApplication rec {
-     homepage = "https://tautulli.com/";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ csingley rhoriguchi ];
-+    maintainers = with maintainers; [ rhoriguchi ];
-   };
- }
+Thanks! Instructions are [here](https://man.sr.ht/builds.sr.ht/image-maintenance.md), please do not remove 22.05 until it reaches EOL.
