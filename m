@@ -1,29 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Garmelon" <Garmelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cassandra_4: 4.0.7 -> 4.1.0
-Date: Thu, 22 Dec 2022 00:15:27 +0000
-Message-ID: <207180.patch.038878daac70@nixpkgs.nixlore.dev>
-In-Reply-To: <207180@nixpkgs.nixlore.dev>
-References: <207180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Mathematica: Allow overriding src directly.
+Date: Thu, 22 Dec 2022 00:18:14 +0000
+Message-ID: <207087.c1362244082@nixpkgs.nixlore.dev>
+In-Reply-To: <207087@nixpkgs.nixlore.dev>
+References: <207087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207180/commits/038878daac70be4b7996c3b3ce81a40106329989
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207087#issuecomment-1362244082
+X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/cassandra/4.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When I had the same issue, I used the following workaround (which feels hacky):
+```nix
+(mathematica.overrideAttrs (oldAttrs: {
+  src = pkgs.requireFile {
+    name = "Mathematica_a.b.c_LINUX.sh";
+    sha256 = "sha256-blablabla";
+    message = "No Mathematica_a.b.c_LINUX.sh file found in the store";
+  };
+}))
+```
 
-diff --git a/pkgs/servers/nosql/cassandra/4.json b/pkgs/servers/nosql/cassandra/4.json
-index fd0a4be8f49b..cf13954ad863 100644
---- a/pkgs/servers/nosql/cassandra/4.json
-+++ b/pkgs/servers/nosql/cassandra/4.json
-@@ -1,4 +1,4 @@
- {
--  "version": "4.0.7",
--  "sha256": "03k7mvm5im4lahl8wfafk5ljxd95b6zsmskip4kcpzqi6naf6s4s"
-+  "version": "4.1.0",
-+  "sha256": "1bh7srvdah5jvs9wrs0z9s341ix8895z0jvci2bv4bp3m7s6xzg4"
- }
+An override like the one this PR suggests would've been useful and saved me some time.
+
+The file without the `BNDL` excludes the documentation, meaning Mathematica will open the browser whenever you try to access any docs. It seems to work fine otherwise, so maybe the non-BNDL source files and hashes could be added to the known source files?
