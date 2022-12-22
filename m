@@ -1,23 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.denops-gh-vim: init at 2022-11-15
-Date: Thu, 22 Dec 2022 21:39:54 +0000
-Message-ID: <207195.rc1055878977@nixpkgs.nixlore.dev>
-In-Reply-To: <207195.rc1055830519@nixpkgs.nixlore.dev>
-References: <207195@nixpkgs.nixlore.dev> <207195.rc1055830519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-mitm: 2.1.0 -> 3.0.1
+Date: Thu, 22 Dec 2022 21:42:48 +0000
+Message-ID: <207247.c1363376950@nixpkgs.nixlore.dev>
+In-Reply-To: <207247@nixpkgs.nixlore.dev>
+References: <207247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207195#discussion_r1055878977
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207247#issuecomment-1363376950
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -338,6 +340,14 @@ self: super: {
->      dependencies = with self; [ nvim-yarp ];
->    });
->  
-> +  denops-vim = super.denops-vim.overrideAttrs (old: {
-> +    dependencies = [ deno ];
+> @fabaff can you help me to update the nix package to the latest version of SSH-MITM, please
 
-looking into that
+`nix-update` should work here.
