@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usql: 0.13.3 -> 0.13.4
-Date: Thu, 22 Dec 2022 14:37:52 +0000
-Message-ID: <207143.merged.1671719872@nixpkgs.nixlore.dev>
-In-Reply-To: <207143@nixpkgs.nixlore.dev>
-References: <207143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkg-config: prepend added flags
+Date: Thu, 22 Dec 2022 14:40:10 +0000
+Message-ID: <207231.c1362918132@nixpkgs.nixlore.dev>
+In-Reply-To: <207231@nixpkgs.nixlore.dev>
+References: <207231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207143
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207231#issuecomment-1362918132
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 345f9542c4c17ad4d336d302cdfad90fb68e8ef2.
+This needs to go to staging. Please follow [this guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to the letter, to avoid pinging every code owner.
+
+Alternatively (maybe ideally), you can open a new PR targeting staging, off of a new branch :)
