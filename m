@@ -1,15 +1,26 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tile38: 1.30.0 -> 1.30.1
-Date: Thu, 22 Dec 2022 16:17:02 +0000
-Message-ID: <207210.merged.1671725822@nixpkgs.nixlore.dev>
-In-Reply-To: <207210@nixpkgs.nixlore.dev>
-References: <207210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: reusable assertions
+Date: Thu, 22 Dec 2022 16:20:48 +0000
+Message-ID: <207187.rc1055628282@nixpkgs.nixlore.dev>
+In-Reply-To: <207187.patch.82bc82d67d17@nixpkgs.nixlore.dev>
+References: <207187@nixpkgs.nixlore.dev> <207187.patch.82bc82d67d17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207210
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207187#discussion_r1055628282
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2379de680d8c7d652cfc9a94b7e42691846c70a4.
+> diff --git a/nixos/modules/misc/assertions.nix b/nixos/modules/misc/assertions.nix
+> @@ -29,6 +43,17 @@ with lib;
+>        '';
+>      };
+>  
+> +    _module.assertAndWarn = mkOption {
+
+```suggestion
+    assertAndWarn = mkOption {
+```
+
+The `_module` namespace should be reserved for module-internal options
