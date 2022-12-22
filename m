@@ -1,31 +1,20 @@
-From: "Aaron Bieber" <aaron@bolddaemon.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-commander: set platforms to unix
-Date: Thu, 22 Dec 2022 14:54:36 +0000
-Message-ID: <207269.patch.bee480241329@nixpkgs.nixlore.dev>
-In-Reply-To: <207269@nixpkgs.nixlore.dev>
-References: <207269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] netdata: 1.36.1 -> 1.37.1
+Date: Thu, 22 Dec 2022 14:55:07 +0000
+Message-ID: <207270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207269/commits/bee480241329615b15a58c839c07ca65590e12e3
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207270
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/matrix-commander/default.nix  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #204458.
 
-diff --git a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-index 1535b694231e..6a1b5086bc93 100644
---- a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-@@ -57,7 +57,7 @@ buildPythonApplication rec {
-     description = "Simple but convenient CLI-based Matrix client app for sending and receiving";
-     homepage = "https://github.com/8go/matrix-commander";
-     license = licenses.gpl3Plus;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = [ maintainers.seb314 ];
-   };
- }
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207270
+base-commit: 050bad7de82834f25b2bd1769ef2813c35062ad0
