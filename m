@@ -1,102 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] vimPlugins.nvim-treesitter: update grammars
-Date: Thu, 22 Dec 2022 15:13:10 +0000
-Message-ID: <207274.patch.e24cb69a7b44@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] d2: 0.1.1 -> 0.1.2
+Date: Thu, 22 Dec 2022 15:13:11 +0000
+Message-ID: <207274.patch.dc1e45450ed0@nixpkgs.nixlore.dev>
 In-Reply-To: <207274@nixpkgs.nixlore.dev>
 References: <207274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/e24cb69a7b44894674f08490a82b49e1a9796a9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207274/commits/dc1e45450ed0e0d02c49a218c58ca2d87743544f
 X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vim/plugins/nvim-treesitter/generated.nix | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ pkgs/tools/text/d2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-index e942ed63634a..914a6f717472 100644
---- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
-@@ -27,12 +27,12 @@
+diff --git a/pkgs/tools/text/d2/default.nix b/pkgs/tools/text/d2/default.nix
+index 44d009a7552e..d3a45b222685 100644
+--- a/pkgs/tools/text/d2/default.nix
++++ b/pkgs/tools/text/d2/default.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule rec {
+   pname = "d2";
+-  version = "0.1.1";
++  version = "0.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "terrastruct";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-3cglQEJo2rkIJ+ogqliE/JK4SfoeKwB2bNrHRBgDJSU=";
++    hash = "sha256-O3T26Stau168hP7Hhv2bayamXQvaFD6feyW5AYoHf0U=";
    };
-   astro = buildGrammar {
-     language = "astro";
--    version = "947e930";
-+    version = "22697b0";
-     source = fetchFromGitHub {
-       owner = "virchau13";
-       repo = "tree-sitter-astro";
--      rev = "947e93089e60c66e681eba22283f4037841451e7";
--      hash = "sha256-q1ni++SPbq5y+47fPb6TryMw86gpULwNcXwi5yjXCWI=";
-+      rev = "22697b0e2413464b7abaea9269c5e83a59e39a83";
-+      hash = "sha256-vp2VjkfBEYEUwUCjBlbVjPIB49QIikdFAITzzFLZX+U=";
-     };
-     meta.homepage = "https://github.com/virchau13/tree-sitter-astro";
-   };
-@@ -104,12 +104,12 @@
-   };
-   c_sharp = buildGrammar {
-     language = "c_sharp";
--    version = "8e4ec08";
-+    version = "d83b3c6";
-     source = fetchFromGitHub {
-       owner = "tree-sitter";
-       repo = "tree-sitter-c-sharp";
--      rev = "8e4ec08f1dae1d72f082df0f7e1176772f553d47";
--      hash = "sha256-BIqfaFFwco3aE65N9tRtawxFEXvaVwQvoMgM3cg10/k=";
-+      rev = "d83b3c661db34fde4dcd80e79ce1653d4524998d";
-+      hash = "sha256-JWDtJeTPc9kQVMXXWmZ/TVJ9P/rIGlPA+1TfF0U7uNM=";
-     };
-     meta.homepage = "https://github.com/tree-sitter/tree-sitter-c-sharp";
-   };
-@@ -593,12 +593,12 @@
-   };
-   help = buildGrammar {
-     language = "help";
--    version = "ce20f13";
-+    version = "61c7505";
-     source = fetchFromGitHub {
-       owner = "neovim";
-       repo = "tree-sitter-vimdoc";
--      rev = "ce20f13c3f12506185754888feaae3f2ad54c287";
--      hash = "sha256-XklORrP4ToX4klXFYxMv2s63INWugDyjl3mtLDdUHlg=";
-+      rev = "61c75058299f3d1cf565697e4073d7b2cc6a6d6c";
-+      hash = "sha256-MTossQzmBoHqXu933suYUUyDbmb20uO5oZlV31BYqIA=";
-     };
-     meta.homepage = "https://github.com/neovim/tree-sitter-vimdoc";
-   };
-@@ -813,12 +813,12 @@
-   };
-   lua = buildGrammar {
-     language = "lua";
--    version = "f5e84ff";
-+    version = "0fc8996";
-     source = fetchFromGitHub {
-       owner = "MunifTanjim";
-       repo = "tree-sitter-lua";
--      rev = "f5e84ffc2b06858401e0d2edf5dce009efbe34b3";
--      hash = "sha256-9ig+F2W6MB5uSS3XFUL2OCW9PKYkb4KPpGN2DWKEdhY=";
-+      rev = "0fc89962b7ff5c7d676b8592c1cbce1ceaa806fd";
-+      hash = "sha256-MbNP1/NKdSkUTydmK819o8vMKUZFan1yE7d227xMsh4=";
-     };
-     meta.homepage = "https://github.com/MunifTanjim/tree-sitter-lua";
-   };
-@@ -1336,12 +1336,12 @@
-   };
-   swift = buildGrammar {
-     language = "swift";
--    version = "693411c";
-+    version = "f94e1d6";
-     source = fetchFromGitHub {
-       owner = "alex-pinkus";
-       repo = "tree-sitter-swift";
--      rev = "693411cb5a1167311ccd84708348281630562726";
--      hash = "sha256-KNmRR2Od2uTOHiENeCXoTKAp2jvzSsEhzqf9WmiL3Vo=";
-+      rev = "f94e1d6dd8f4df6c7c8aa07da625e498ebb27d09";
-+      hash = "sha256-DtcGcywpwCZoGNllZEetE+s1bwMNrRdooGdttAG3Ra0=";
-     };
-     generate = true;
-     meta.homepage = "https://github.com/alex-pinkus/tree-sitter-swift";
+ 
+-  vendorHash = "sha256-MyvLHWg7GFSzYMtzgba7Bi7QEijDvK3B+NC84ZU/Jvs=";
++  vendorHash = "sha256-k9zaZ28vs3R5usWUW5N78zz0PuP5UrYEhgXxpQ+v5sE=";
+ 
+   ldflags = [
+     "-s"
