@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php80Extensions.mongodb: 1.14.2 -> 1.15.0
-Date: Fri, 23 Dec 2022 01:47:38 +0000
-Message-ID: <207356.patch.240ed2783491@nixpkgs.nixlore.dev>
-In-Reply-To: <207356@nixpkgs.nixlore.dev>
-References: <207356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: don't fail if tmp dir exists
+Date: Fri, 23 Dec 2022 01:48:34 +0000
+Message-ID: <207345.c1363531782@nixpkgs.nixlore.dev>
+In-Reply-To: <207345@nixpkgs.nixlore.dev>
+References: <207345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207356/commits/240ed27834915cd5e8f7471afce547d375ce7874
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207345#issuecomment-1363531782
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@timsueberkrueb Please follow the contributing rules regarding commit messages as indicated [here](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes). You can set it like `tutanota-desktop: add fix for tmp dir`, for example.
 
-diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
-index 7c4150a5cf79..a2784b09d13b 100644
---- a/pkgs/development/php-packages/mongodb/default.nix
-+++ b/pkgs/development/php-packages/mongodb/default.nix
-@@ -14,8 +14,8 @@
- buildPecl {
-   pname = "mongodb";
- 
--  version = "1.14.2";
--  sha256 = "1amayawrkyl1f44b8qwvm9567nxxfpv12pkn65adgjbwk5ds6z3g";
-+  version = "1.15.0";
-+  sha256 = "sha256-7rYmjTS9C0o9zGDd5OSE9c9PokOco9nwJMAADpnuckA=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
+Other than that, the changes look good to me.
