@@ -1,21 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hedgedoc: StateDirectory= path is absolute, ignoring
-Date: Mon, 19 Dec 2022 21:07:45 +0000
-Message-ID: <198250.c1358366158@nixpkgs.nixlore.dev>
-In-Reply-To: <198250@nixpkgs.nixlore.dev>
-References: <198250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] Wire desktop Bump
+Date: Fri, 23 Dec 2022 16:46:14 +0000
+Message-ID: <198060.c1364108896@nixpkgs.nixlore.dev>
+In-Reply-To: <198060@nixpkgs.nixlore.dev>
+References: <198060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198250#issuecomment-1358366158
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198060#issuecomment-1364108896
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not sure if the `StateDirectory` should be an array...
-
-Generally, systemd supports it: https://www.freedesktop.org/software/systemd/man/systemd.exec.html#RuntimeDirectory=
-
-```
-These options take a whitespace-separated list of directory names. [...]
-```
+Merging this, so the backport PR of https://github.com/NixOS/nixpkgs/pull/200189 will succeed.
