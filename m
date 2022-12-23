@@ -1,90 +1,64 @@
 From: "Sylvain Fankhauser" <sephi@fhtagn.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/16] python3Packages.pytest-playwright: init at 0.3.0
-Date: Fri, 23 Dec 2022 14:01:31 +0000
-Message-ID: <207420.patch.195eb9e77836@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/16] python3Packages.django-admin-sortable2: init at 2.1.4
+Date: Fri, 23 Dec 2022 14:01:32 +0000
+Message-ID: <207420.patch.840fdc7c70e2@nixpkgs.nixlore.dev>
 In-Reply-To: <207420@nixpkgs.nixlore.dev>
 References: <207420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/195eb9e77836b894667571c5bedd67c4c2d30989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/840fdc7c70e2ee7851a26ba5e147b7d89e514eaa
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-playwright/default.nix             | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-playwright/default.nix
+ .../django-admin-sortable2/default.nix        | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-admin-sortable2/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-playwright/default.nix b/pkgs/development/python-modules/pytest-playwright/default.nix
+diff --git a/pkgs/development/python-modules/django-admin-sortable2/default.nix b/pkgs/development/python-modules/django-admin-sortable2/default.nix
 new file mode 100644
-index 000000000000..033205af05b4
+index 000000000000..7f53c238d5d5
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-playwright/default.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
-+, playwright
-+, pytest
-+, pytest-base-url
-+, pytestCheckHook
-+, python-slugify
-+, pythonOlder
-+, setuptools-scm
-+, python
-+, django
-+}:
++++ b/pkgs/development/python-modules/django-admin-sortable2/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, django_4, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-playwright";
-+  version = "0.3.0";
-+  disabled = pythonOlder "3.7";
++  pname = "django-admin-sortable2";
++  version = "2.1.4";
 +
-+  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "playwright-pytest";
-+    rev = "v${version}";
-+    hash = "sha256-fHzQxbQBSEkCFu/ualjzSmIt3SiEa2ktTvIJKPZLT9Q=";
++  src = fetchPypi {
++    inherit version pname;
++    sha256 = "sha256-fcCP8PvOWFlQL4CdEIwElfOw2UYJJp6u27EjfgMISss=";
 +  };
 +
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  propagatedBuildInputs = [ django_4 ];
 +
-+  nativeBuildInputs = [ setuptools-scm ];
++  pythonImportsCheck = [ "adminsortable2" ];
 +
-+  buildInputs = [ pytest ];
-+
-+  propagatedBuildInputs = [ playwright pytest-base-url python-slugify ];
-+
-+  # Most of the tests rely on network access, or on unavailable browsers such as
-+  # msedge, chrome or webkit
++  # Tests are very slow (end-to-end with playwright)
 +  doCheck = false;
 +
-+  preCheck = ''
-+    export PLAYWRIGHT_BROWSERS_PATH=${playwright.browsers}
-+  '';
-+
-+  pythonImportsCheck = [ "pytest_playwright" ];
-+
 +  meta = with lib; {
-+    description = "Pytest plugin to write end-to-end browser tests with Playwright";
-+    homepage = "https://github.com/microsoft/playwright-pytest";
-+    license = licenses.asl20;
++    description = "Generic drag-and-drop ordering for objects in the Django admin interface";
++    homepage = "https://github.com/jrief/django-admin-sortable2";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ sephi ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2cb9f5396f70..38103581da5a 100644
+index 38103581da5a..c5f77a0f6576 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8924,6 +8924,8 @@ self: super: with self; {
+@@ -2469,6 +2469,8 @@ self: super: with self; {
+   # Current latest
+   django_4 = callPackage ../development/python-modules/django/4.nix { };
  
-   pytest-param-files = callPackage ../development/python-modules/pytest-param-files { };
- 
-+  pytest-playwright = callPackage ../development/python-modules/pytest-playwright {};
++  django-admin-sortable2 = callPackage ../development/python-modules/django-admin-sortable2 { };
 +
-   pytest-plt = callPackage ../development/python-modules/pytest-plt { };
+   django-allauth = callPackage ../development/python-modules/django-allauth { };
  
-   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
+   django-anymail = callPackage ../development/python-modules/django-anymail { };
