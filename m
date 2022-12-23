@@ -1,23 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] make-disk-image: documentation, UEFI variables recording, improved determinism
-Date: Fri, 23 Dec 2022 14:17:10 +0000
-Message-ID: <207038.rc1056372984@nixpkgs.nixlore.dev>
-In-Reply-To: <207038.patch.22adcaa4491d@nixpkgs.nixlore.dev>
-References: <207038@nixpkgs.nixlore.dev> <207038.patch.22adcaa4491d@nixpkgs.nixlore.dev>
+Subject: Re: Xorg segfaulting on login (after greeter) with nvidia drivers
+Date: Fri, 23 Dec 2022 14:19:13 +0000
+Message-ID: <206663.c1363991187@nixpkgs.nixlore.dev>
+In-Reply-To: <206663@nixpkgs.nixlore.dev>
+References: <206663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207038#discussion_r1056372984
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206663#issuecomment-1363991187
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/makediskimage.section.md b/doc/builders/images/makediskimage.section.md
-> @@ -0,0 +1,181 @@
-> +# `<nixpkgs/nixos/lib/make-disk-image.nix>` {#sec-make-disk-image}
-> +
-> +`<nixpkgs/nixos/lib/make-disk-image.nix>` is a function to create _disk image_ in multiple formats: raw, QCOW2 (QEMU image format), QCOW2-Compressed (compressed version), VDI (Virtual Box native format), VPC (VirtualPC).
-
-```suggestion
-`<nixpkgs/nixos/lib/make-disk-image.nix>` is a function to create _disk images_ in multiple formats: raw, QCOW2 (QEMU), QCOW2-Compressed (compressed version), VDI (VirtualBox), VPC (VirtualPC).
-```
+For those having this issue and not willing to rebuild all graphical programs, disabling the compositor is a quick workaround.
