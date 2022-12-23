@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.yoda: 1.9.6 -> 1.9.7
-Date: Fri, 23 Dec 2022 20:08:41 +0000
-Message-ID: <207439.r1229383345@nixpkgs.nixlore.dev>
-In-Reply-To: <207439@nixpkgs.nixlore.dev>
-References: <207439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] darwin.builder: Fix supported platforms
+Date: Fri, 23 Dec 2022 20:11:37 +0000
+Message-ID: <207461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207439#pullrequestreview-1229383345
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207461
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #207459.
 
-Change looks good to me.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207461
+base-commit: 4457c0e5e9fadecb2614b0d8721b5f90b607facb
