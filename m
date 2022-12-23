@@ -1,12 +1,12 @@
 From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libax25: init at 0.0.12-rc5
-Date: Fri, 23 Dec 2022 07:30:59 +0000
-Message-ID: <205376.c1363693736@nixpkgs.nixlore.dev>
+Date: Fri, 23 Dec 2022 07:36:43 +0000
+Message-ID: <205376.c1363696859@nixpkgs.nixlore.dev>
 In-Reply-To: <205376@nixpkgs.nixlore.dev>
 References: <205376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205376#issuecomment-1363693736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205376#issuecomment-1363696859
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
