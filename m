@@ -1,12 +1,12 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] staging-next-22.11 - iteration 2 - 2022-12-19
-Date: Fri, 23 Dec 2022 12:37:10 +0000
-Message-ID: <206838.rc1056314542@nixpkgs.nixlore.dev>
+Date: Fri, 23 Dec 2022 12:38:55 +0000
+Message-ID: <206838.rc1056315617@nixpkgs.nixlore.dev>
 In-Reply-To: <206838.rc1056232289@nixpkgs.nixlore.dev>
 References: <206838@nixpkgs.nixlore.dev> <206838.rc1056232289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838#discussion_r1056314542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838#discussion_r1056315617
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./3.39.4-autoconf-CVE-2022-46908.patch
 
-We need to switch to https://github.com/canonical/dqlite, it seems. We're currently using a version from *2019*, which somehow works perfectly even after all this time. I'll PR later.
+But back to the question: it seems that dqlite does not include the CLI at all, so it should be safe to remove the patch, as it only affects the CLI.
