@@ -1,80 +1,90 @@
 From: "Sylvain Fankhauser" <sephi@fhtagn.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] python3Packages.pytest-base-url: init at 2.0.0
-Date: Fri, 23 Dec 2022 14:01:30 +0000
-Message-ID: <207420.patch.44b991df6614@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] python3Packages.pytest-playwright: init at 0.3.0
+Date: Fri, 23 Dec 2022 14:01:31 +0000
+Message-ID: <207420.patch.195eb9e77836@nixpkgs.nixlore.dev>
 In-Reply-To: <207420@nixpkgs.nixlore.dev>
 References: <207420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/44b991df661494de6be6c45dba73637548c060de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/195eb9e77836b894667571c5bedd67c4c2d30989
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-base-url/default.nix               | 41 +++++++++++++++++++
+ .../pytest-playwright/default.nix             | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-base-url/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-playwright/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-base-url/default.nix b/pkgs/development/python-modules/pytest-base-url/default.nix
+diff --git a/pkgs/development/python-modules/pytest-playwright/default.nix b/pkgs/development/python-modules/pytest-playwright/default.nix
 new file mode 100644
-index 000000000000..02b90f742097
+index 000000000000..033205af05b4
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-base-url/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/pytest-playwright/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, fetchFromGitHub
 +, buildPythonPackage
-+, poetry-core
++, playwright
 +, pytest
-+, pytest-localserver
-+, requests
++, pytest-base-url
 +, pytestCheckHook
++, python-slugify
++, pythonOlder
++, setuptools-scm
++, python
++, django
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-base-url";
-+  version = "2.0.0";
-+  format = "pyproject";
++  pname = "pytest-playwright";
++  version = "0.3.0";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "pytest-dev";
-+    repo = pname;
++    owner = "microsoft";
++    repo = "playwright-pytest";
 +    rev = "v${version}";
-+    sha256 = "sha256-v6pLejWNeb9Do6x2EJqmLKj8DNqcMtmYIs+7iDYsbjk=";
++    hash = "sha256-fHzQxbQBSEkCFu/ualjzSmIt3SiEa2ktTvIJKPZLT9Q=";
 +  };
 +
-+  nativeBuildInputs = [ poetry-core ];
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [ setuptools-scm ];
 +
 +  buildInputs = [ pytest ];
 +
-+  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [ playwright pytest-base-url python-slugify ];
 +
-+  checkInputs = [ pytestCheckHook pytest-localserver ];
++  # Most of the tests rely on network access, or on unavailable browsers such as
++  # msedge, chrome or webkit
++  doCheck = false;
 +
-+  pytestFlagsArray = [ "tests" ];
++  preCheck = ''
++    export PLAYWRIGHT_BROWSERS_PATH=${playwright.browsers}
++  '';
 +
-+  pythonImportsCheck = [ "pytest_base_url" ];
++  pythonImportsCheck = [ "pytest_playwright" ];
 +
 +  meta = with lib; {
-+    description = "pytest plugin for URL based tests";
-+    homepage = "https://github.com/pytest-dev/pytest-base-url";
-+    license = licenses.mpl20;
++    description = "Pytest plugin to write end-to-end browser tests with Playwright";
++    homepage = "https://github.com/microsoft/playwright-pytest";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ sephi ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cba43113dc2f..2cb9f5396f70 100644
+index 2cb9f5396f70..38103581da5a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8824,6 +8824,8 @@ self: super: with self; {
-   pytest-cache = self.pytestcache; # added 2021-01-04
-   pytestcache = callPackage ../development/python-modules/pytestcache { };
+@@ -8924,6 +8924,8 @@ self: super: with self; {
  
-+  pytest-base-url = callPackage ../development/python-modules/pytest-base-url { };
+   pytest-param-files = callPackage ../development/python-modules/pytest-param-files { };
+ 
++  pytest-playwright = callPackage ../development/python-modules/pytest-playwright {};
 +
-   pytest-cases = callPackage ../development/python-modules/pytest-cases{ };
+   pytest-plt = callPackage ../development/python-modules/pytest-plt { };
  
-   pytest-catchlog = callPackage ../development/python-modules/pytest-catchlog { };
+   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
