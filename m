@@ -1,19 +1,37 @@
-From: "maxhbr" <maxhbr@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gopass 1.15.0 -> 1.15.2
-Date: Fri, 23 Dec 2022 10:17:48 +0000
-Message-ID: <207401.r1228779672@nixpkgs.nixlore.dev>
-In-Reply-To: <207401@nixpkgs.nixlore.dev>
-References: <207401@nixpkgs.nixlore.dev>
+Subject: Re: libusb1 - enable build with examples
+Date: Fri, 23 Dec 2022 10:18:24 +0000
+Message-ID: <207381.c1363818126@nixpkgs.nixlore.dev>
+In-Reply-To: <207381@nixpkgs.nixlore.dev>
+References: <207381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207401#pullrequestreview-1228779672
-X-GitHub-Login: maxhbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207381#issuecomment-1363818126
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+WIP - this is what i have so far, though will appriciate guideline/help
 
-LGTM
+ ```
+ ,withExamples ? true
+```
 
-Reviewed-by: maxhbr <maxhbr@users.noreply.github.com>
+```  
+outputs = 
+    [ "out" "dev" ] 
+    ++ lib.optional withExamples "examples";
+```
+```
+configureFlags =
+    lib.optional (!enableUdev) "--disable-udev" 
+    ++ lib.optional (withExamples) "--enable-examples-build"
+```
+
+```
+postInstall = lib.optionalString withExamples ''
+    mkdir -p $examples/bin
+    cp examples/* $examples/bin
+  '';
+ ```
