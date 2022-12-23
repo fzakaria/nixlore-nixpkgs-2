@@ -1,40 +1,72 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.mongoquery: init at 1.4.2
-Date: Fri, 23 Dec 2022 17:59:19 +0000
-Message-ID: <207444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.mongoquery: init at 1.4.2
+Date: Fri, 23 Dec 2022 17:59:20 +0000
+Message-ID: <207444.patch.7b89c42e5aff@nixpkgs.nixlore.dev>
+In-Reply-To: <207444@nixpkgs.nixlore.dev>
+References: <207444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207444/commits/7b89c42e5aff959b2fa4e255933b313cf0f0e592
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/kapouille/mongoquery
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207444
-base-commit: 7b560e9728ee593da83014f67ca2e9c3144bd578
+ .../python-modules/mongoquery/default.nix     | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mongoquery/default.nix
+
+diff --git a/pkgs/development/python-modules/mongoquery/default.nix b/pkgs/development/python-modules/mongoquery/default.nix
+new file mode 100644
+index 000000000000..c6034ce27614
+--- /dev/null
++++ b/pkgs/development/python-modules/mongoquery/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, six
++, isPy27
++}:
++
++buildPythonPackage rec {
++  pname = "mongoquery";
++  version = "1.4.2";
++
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "bd19fc465f0aa9feb3070f144fde41fc68cf28ea32dd3b7565f7df3ab6fc0ac2";
++  };
++
++  propagatedBuildInputs = [
++    six
++  ];
++
++  pythonImportsCheck = [
++    "mongoquery"
++  ];
++
++  meta = with lib; {
++    description = "A python implementation of mongodb queries";
++    homepage = "https://github.com/kapouille/mongoquery";
++    license = with licenses; [ unlicense ];
++    maintainers = with maintainers; [ misuzu ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 405b9de1c9db..6a1d7ee193ba 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5886,6 +5886,8 @@ self: super: with self; {
+ 
+   mongoengine = callPackage ../development/python-modules/mongoengine { };
+ 
++  mongoquery = callPackage ../development/python-modules/mongoquery { };
++
+   monkeyhex = callPackage ../development/python-modules/monkeyhex { };
+ 
+   monosat = pkgs.monosat.python {
