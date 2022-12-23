@@ -1,23 +1,21 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsyncd: unbreak on aarch64-darwin
-Date: Fri, 23 Dec 2022 07:57:46 +0000
-Message-ID: <207328.r1228642756@nixpkgs.nixlore.dev>
-In-Reply-To: <207328@nixpkgs.nixlore.dev>
-References: <207328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
+Date: Fri, 23 Dec 2022 07:58:32 +0000
+Message-ID: <207308.rc1056119560@nixpkgs.nixlore.dev>
+In-Reply-To: <207308.patch.f8be95e87dcf@nixpkgs.nixlore.dev>
+References: <207308@nixpkgs.nixlore.dev> <207308.patch.f8be95e87dcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207328#pullrequestreview-1228642756
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#discussion_r1056119560
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/gradle/tests/toolchain/proj1/src/main/java/Hello.java b/pkgs/development/tools/build-managers/gradle/tests/toolchain/proj1/src/main/java/Hello.java
+> @@ -0,0 +1,5 @@
+> +class Hello {
+> +    public static void main(String[] args) {
+> +        System.out.println("Hello, world!");
 
-This is indeed what the install instructions say as well 👍
-
-https://github.com/lsyncd/lsyncd/blob/dd48284cd08dcf110186ace2ab54189d2162ed07/INSTALL#L51
-
-I cannot test this locally, but it looks like a good change.
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+Would it make sense to print `Runtime.version().feature()` and check that it matches the toolchain version used to build the project?
