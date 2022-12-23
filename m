@@ -1,19 +1,42 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wire-desktop blocks UI with login screen
-Date: Fri, 23 Dec 2022 09:52:18 +0000
-Message-ID: <205707.c1363798511@nixpkgs.nixlore.dev>
-In-Reply-To: <205707@nixpkgs.nixlore.dev>
-References: <205707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.screed: init at 1.1.1
+Date: Fri, 23 Dec 2022 10:42:58 +0000
+Message-ID: <205878.c1363837586@nixpkgs.nixlore.dev>
+In-Reply-To: <205878@nixpkgs.nixlore.dev>
+References: <205878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205707#issuecomment-1363798511
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878#issuecomment-1363837586
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The docs of the deprecated `gpu-process-crashed` mention "it isn't always because it's crashed":
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-> Deprecated: This event is superceded by the child-process-gone event which contains more information about why the child process disappeared. It isn't always because it crashed. The killed boolean can be replaced by checking reason === 'killed' when you switch to that event.
+Result of `nixpkgs-review pr 205878` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I sent a PR at https://github.com/wireapp/wire-desktop/pull/6267, which uses the recommended event handler, removed the `main.reload()` call, and added more logging of the event details.
+3 packages built:
+
+- darwin.builder
+- python310Packages.screed
+- python39Packages.screed
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+darwin.builder:
+
+Package is missing a meta section.
+If the package is using runCommand please make sure to inherit or create a meta section.
+
+got build log for '/nix/store/gw4rfijvpiibclp108v6rjfbg4d2fs95-create-builder' from 'daemon'
+When evaluating attribute ‘darwin.builder’:
+warning: unused-argument
+Unused argument: `paths`.
+Near pkgs/build-support/trivial-builders.nix:443:12:
+```
+    |
+443 |          , paths
+    |            ^
+```
