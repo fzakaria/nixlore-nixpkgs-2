@@ -1,45 +1,64 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] highlight-assertions: init at unstable-2022-11-24
-Date: Fri, 23 Dec 2022 00:15:20 +0000
-Message-ID: <207346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] highlight-assertions: init at unstable-2022-11-24
+Date: Fri, 23 Dec 2022 00:15:21 +0000
+Message-ID: <207346.patch.279bedb9e04a@nixpkgs.nixlore.dev>
+In-Reply-To: <207346@nixpkgs.nixlore.dev>
+References: <207346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207346/commits/279bedb9e04a3bb5660dfd80af6903fd23f68f28
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`highlight-assertions` is a tool for unit testing tree sitter highlights for nvim-treesitter
-
-using the unstable version since the latest stable version 0.1.5 has an outdated Cargo.lock and the version is 0.1.4 on master (and on the 0.1.5 tag)
-
-https://github.com/thehamsta/highlight-assertions
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207346
-base-commit: 0ed43cb857f59abfffebda87d8dbfe9ccb4b0256
+ .../misc/highlight-assertions/default.nix     | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/highlight-assertions/default.nix
+
+diff --git a/pkgs/development/tools/misc/highlight-assertions/default.nix b/pkgs/development/tools/misc/highlight-assertions/default.nix
+new file mode 100644
+index 000000000000..8d2aabe4bf5c
+--- /dev/null
++++ b/pkgs/development/tools/misc/highlight-assertions/default.nix
+@@ -0,0 +1,25 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "highlight-assertions";
++  version = "unstable-2022-11-24";
++
++  src = fetchFromGitHub {
++    owner = "thehamsta";
++    repo = pname;
++    rev = "c738a51513285ded4fc16d68afcdb77761543f92";
++    sha256 = "sha256-vYXr0xFwRUwSEP++834A/4M1QB14Wx+qWwB9PUtn3uA=";
++  };
++
++  cargoSha256 = "sha256-sezjd7tmVVDoRsrsTK2zKjHmrBcAQDHyHd/dR1q1za0=";
++
++  # requires nightly features
++  RUSTC_BOOTSTRAP = 1;
++
++  meta = with lib; {
++    description = "A tool for unit testing tree sitter highlights for nvim-treesitter";
++    homepage = "https://github.com/thehamsta/highlight-assertions";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aed4f4b75471..e83ad6f84798 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17475,6 +17475,8 @@ with pkgs;
+ 
+   heroku = callPackage ../development/tools/heroku { };
+ 
++  highlight-assertions = callPackage ../development/tools/misc/highlight-assertions { };
++
+   ccloud-cli = callPackage ../development/tools/ccloud-cli { };
+ 
+   confluent-cli = callPackage ../development/tools/confluent-cli { };
