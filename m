@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk: backport fix for correctly render cursors
-Date: Fri, 23 Dec 2022 15:14:28 +0000
-Message-ID: <207113.c1364032817@nixpkgs.nixlore.dev>
-In-Reply-To: <207113@nixpkgs.nixlore.dev>
-References: <207113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloat: unstable-2022-10-25 -> unstable-2022-12-17
+Date: Fri, 23 Dec 2022 15:16:40 +0000
+Message-ID: <207425.merged.1671808600@nixpkgs.nixlore.dev>
+In-Reply-To: <207425@nixpkgs.nixlore.dev>
+References: <207425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207113#issuecomment-1364032817
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207425
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still remains that without the patch Firefox becomes unusable and the workaround suggested on other distros (`ln -s ~/.icons /usr/share/icons`) is not applicable on NixOS.
+Merged into master as ffe34c9aaf231da935ec938dff2ccf9cc7891846.
