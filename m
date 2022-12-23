@@ -1,29 +1,27 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] make-disk-image: documentation, UEFI variables recording, improved determinism
-Date: Fri, 23 Dec 2022 16:13:20 +0000
-Message-ID: <207038.rc1056464204@nixpkgs.nixlore.dev>
-In-Reply-To: <207038.patch.22adcaa4491d@nixpkgs.nixlore.dev>
-References: <207038@nixpkgs.nixlore.dev> <207038.patch.22adcaa4491d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: add system.nixos.distroName and system.nixos.distroId options
+Date: Fri, 23 Dec 2022 17:45:18 +0000
+Message-ID: <206655.rc1056521013@nixpkgs.nixlore.dev>
+In-Reply-To: <206655.rc1055010695@nixpkgs.nixlore.dev>
+References: <206655@nixpkgs.nixlore.dev> <206655.rc1055010695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207038#discussion_r1056464204
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206655#discussion_r1056521013
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/makediskimage.section.md b/doc/builders/images/makediskimage.section.md
-> @@ -0,0 +1,181 @@
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -16,13 +16,13 @@ let
 > [...]
-> +This partition table type uses GPT and:
-> +
-> +- create a "no filesystem" partition from 1MiB to 2MiB ;
-> +- set `bios_grub` flag on this "no filesystem" partition, which marks it as a [GRUB BIOS partition](https://www.gnu.org/software/parted/manual/html_node/set.html) ;
-> +- create a primary ext4 partition starting at 2MiB and extending to the full disk image ;
-> +- perform optimal alignments checks on each partition
-> +
-> +This partition has no ESP partition, it is unsuitable for EFI boot which requires an ESP partition, but it can work with CSM (Compatibility Support Module) which emulates BIOS for UEFI.
+>      VERSION_CODENAME = toLower cfg.codeName;
+>      VERSION_ID = cfg.release;
+>      BUILD_ID = cfg.version;
+> -    PRETTY_NAME = "NixOS ${cfg.release} (${cfg.codeName})";
+> +    PRETTY_NAME = "${cfg.distroName} ${cfg.release} (${cfg.codeName})";
+>      LOGO = "nix-snowflake";
+>      HOME_URL = "https://nixos.org/";
+>      DOCUMENTATION_URL = "https://nixos.org/learn.html";
 
-```suggestion
-This partition layout is unsuitable for UEFI boot, because it has no ESP partition. It can work with CSM (Compatibility Support Module) which emulates legacy (BIOS) boot for UEFI.
-```
+I agree
