@@ -1,15 +1,15 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svlint: 0.5.1 -> 0.6.0
-Date: Fri, 23 Dec 2022 02:34:20 +0000
-Message-ID: <200061.c1363554407@nixpkgs.nixlore.dev>
-In-Reply-To: <200061@nixpkgs.nixlore.dev>
-References: <200061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Wire desktop bump
+Date: Fri, 23 Dec 2022 11:00:11 +0000
+Message-ID: <200189.c1363851053@nixpkgs.nixlore.dev>
+In-Reply-To: <200189@nixpkgs.nixlore.dev>
+References: <200189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200061#issuecomment-1363554407
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200189#issuecomment-1363851053
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I think that should cover everything. Let me know if you find something else.
+@toonn I'll update this PR to the latest Linux release, which includes a fix for https://github.com/NixOS/nixpkgs/issues/205707
