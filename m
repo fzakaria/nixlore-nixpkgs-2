@@ -1,23 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-22.11 - iteration 2 - 2022-12-19
-Date: Fri, 23 Dec 2022 20:06:19 +0000
-Message-ID: <206838.rc1056630381@nixpkgs.nixlore.dev>
-In-Reply-To: <206838.rc1056232289@nixpkgs.nixlore.dev>
-References: <206838@nixpkgs.nixlore.dev> <206838.rc1056232289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytz: 2022.6 -> 2022.7
+Date: Fri, 23 Dec 2022 20:19:14 +0000
+Message-ID: <206894.merged.1671826754@nixpkgs.nixlore.dev>
+In-Reply-To: <206894@nixpkgs.nixlore.dev>
+References: <206894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838#discussion_r1056630381
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206894
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-> @@ -26,6 +26,10 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-8x1EW0jmfihM8gZxfMFwq2PL5P1/eagnk7dyKF54/bs=";
->    };
->  
-> +  patches = [
-> +    ./3.39.4-autoconf-CVE-2022-46908.patch
-
-If you're confident it's been upstreamed, we could make the alias an _actual_ alias (at least in 22.11)
+Merged into staging as f402b4b29e8c75f2fd0ea491b2c1a982fd5b0398.
