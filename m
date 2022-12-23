@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 108.0b9 -> 109.0b6
-Date: Fri, 23 Dec 2022 19:20:30 +0000
-Message-ID: <206437.merged.1671823230@nixpkgs.nixlore.dev>
-In-Reply-To: <206437@nixpkgs.nixlore.dev>
-References: <206437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Prevent `self-deploy` infinite reboot loop
+Date: Fri, 23 Dec 2022 20:00:27 +0000
+Message-ID: <206096.rc1056628630@nixpkgs.nixlore.dev>
+In-Reply-To: <206096.patch.c7f1bf41cdf1@nixpkgs.nixlore.dev>
+References: <206096@nixpkgs.nixlore.dev> <206096.patch.c7f1bf41cdf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206437
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206096#discussion_r1056628630
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0632a2de5a0b37beeb5b932171daf6502b6a0f7.
+> diff --git a/nixos/modules/services/system/self-deploy.nix b/nixos/modules/services/system/self-deploy.nix
+> @@ -168,7 +168,13 @@ in
+>  
+>          ${gitWithRepo} gc --prune=all
+>  
+> -        ${lib.optionalString (cfg.switchCommand == "boot") "systemctl reboot"}
+> +        ${lib.optionalString (cfg.switchCommand == "boot")
+> +          ''
+> +          if [ "$(readlink /run/current-system)" != "$SYSTEM" ]; then
+
+```suggestion
+          if [[ /run/current-system -ef "$SYSTEM" ]]; then
+```
