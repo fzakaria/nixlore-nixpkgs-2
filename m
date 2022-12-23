@@ -1,68 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] python310Packages.django-vite: add changelog to meta
-Date: Fri, 23 Dec 2022 14:01:34 +0000
-Message-ID: <207420.patch.38334be6a955@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] python3Packages.django-admin-sortable2: add changelog to meta
+Date: Fri, 23 Dec 2022 14:01:35 +0000
+Message-ID: <207420.patch.71a7045b3bf3@nixpkgs.nixlore.dev>
 In-Reply-To: <207420@nixpkgs.nixlore.dev>
 References: <207420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/38334be6a955bc9d8908543b608d43257d48e89e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/71a7045b3bf34713c9a18268995ddcc16ad32065
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-vite/default.nix    | 25 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ .../django-admin-sortable2/default.nix        | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-vite/default.nix b/pkgs/development/python-modules/django-vite/default.nix
-index 551eaf640d6e..9a8a7c5e4617 100644
---- a/pkgs/development/python-modules/django-vite/default.nix
-+++ b/pkgs/development/python-modules/django-vite/default.nix
-@@ -1,26 +1,39 @@
--{ lib, fetchFromGitHub, buildPythonPackage, django }:
+diff --git a/pkgs/development/python-modules/django-admin-sortable2/default.nix b/pkgs/development/python-modules/django-admin-sortable2/default.nix
+index 7f53c238d5d5..6301348e60ec 100644
+--- a/pkgs/development/python-modules/django-admin-sortable2/default.nix
++++ b/pkgs/development/python-modules/django-admin-sortable2/default.nix
+@@ -1,17 +1,29 @@
+-{ lib, buildPythonPackage, django_4, fetchPypi }:
 +{ lib
-+, fetchFromGitHub
 +, buildPythonPackage
-+, django
++, django_4
++, fetchPypi
 +, pythonOlder
 +}:
  
  buildPythonPackage rec {
-   pname = "django-vite";
-   version = "2.0.2";
+   pname = "django-admin-sortable2";
+   version = "2.1.4";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "MrBin99";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-lYRFNHTIQBn7CDnWFxSzXELzqEtQcbwHedSZnR7ZtbE=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-lYRFNHTIQBn7CDnWFxSzXELzqEtQcbwHedSZnR7ZtbE=";
+   src = fetchPypi {
+     inherit version pname;
+     sha256 = "sha256-fcCP8PvOWFlQL4CdEIwElfOw2UYJJp6u27EjfgMISss=";
    };
  
--  propagatedBuildInputs = [ django ];
+-  propagatedBuildInputs = [ django_4 ];
 +  propagatedBuildInputs = [
-+    django
++    django_4
 +  ];
  
-   # Package doesn’t have any tests
-   doCheck = false;
- 
--  pythonImportsCheck = [ "django_vite" ];
+-  pythonImportsCheck = [ "adminsortable2" ];
 +  pythonImportsCheck = [
-+    "django_vite"
++    "adminsortable2"
 +  ];
  
+   # Tests are very slow (end-to-end with playwright)
+   doCheck = false;
+@@ -19,6 +31,7 @@ buildPythonPackage rec {
    meta = with lib; {
--    description = " Integration of ViteJS in a Django project.";
-+    description = "Integration of ViteJS in a Django project";
-     homepage = "https://github.com/MrBin99/django-vite";
-+    changelog = "https://github.com/MrBin99/django-vite/releases/tag/${version}";
-     license = licenses.asl20;
+     description = "Generic drag-and-drop ordering for objects in the Django admin interface";
+     homepage = "https://github.com/jrief/django-admin-sortable2";
++    changelog = "https://github.com/jrief/django-admin-sortable2/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
      maintainers = with maintainers; [ sephi ];
    };
