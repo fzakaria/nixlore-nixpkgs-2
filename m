@@ -1,30 +1,30 @@
 From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] git-credential-gopass: 1.15.0 -> 1.15.2
-Date: Fri, 23 Dec 2022 10:06:04 +0000
-Message-ID: <207401.patch.4b92688b5b13@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gopass-hibp: 1.15.0 -> 1.15.2
+Date: Fri, 23 Dec 2022 10:06:05 +0000
+Message-ID: <207401.patch.880cdf006f24@nixpkgs.nixlore.dev>
 In-Reply-To: <207401@nixpkgs.nixlore.dev>
 References: <207401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207401/commits/4b92688b5b1351fd76914d2879d2845cf0316a7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207401/commits/880cdf006f24ccf56a0cbd58a9439a3d6854b01d
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gopasspw/git-credential-gopass/releases/tag/v1.15.2
+https://github.com/gopasspw/gopass-hibp/releases/tag/v1.15.2
 ---
- pkgs/tools/security/gopass/git-credential.nix | 6 +++---
+ pkgs/tools/security/gopass/hibp.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
-index 27fcade3368d..0b5004649103 100644
---- a/pkgs/tools/security/gopass/git-credential.nix
-+++ b/pkgs/tools/security/gopass/git-credential.nix
+diff --git a/pkgs/tools/security/gopass/hibp.nix b/pkgs/tools/security/gopass/hibp.nix
+index 986809beb045..24bfab9d3cf3 100644
+--- a/pkgs/tools/security/gopass/hibp.nix
++++ b/pkgs/tools/security/gopass/hibp.nix
 @@ -7,16 +7,16 @@
  
  buildGoModule rec {
-   pname = "git-credential-gopass";
+   pname = "gopass-hibp";
 -  version = "1.15.0";
 +  version = "1.15.2";
  
@@ -32,12 +32,12 @@ index 27fcade3368d..0b5004649103 100644
      owner = "gopasspw";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-o1kkS8JlPFIiwm3nQLMuERcb4NC3v8FIG0kYGrGzkbA=";
-+    hash = "sha256-HuqN/hl4weUr/PLyCE9dyrXADPHJW2XryQWWCMwgJ8k=";
+-    hash = "sha256-VBi4Lk1lQb/p2iyY2EbRuizNATu/MJ/PErfUT53enrE=";
++    hash = "sha256-2F1OqVxXrQpwg2M1o8gQzczXI2JKVFCA1K6kGUc+e5U=";
    };
  
--  vendorHash = "sha256-KPCmYNSMa8F9xtStEyN5xho2/OF1ZqVFmLexHV3wJzM=";
-+  vendorHash = "sha256-1pQ+f+m+cff6M0sfydaqGyvXqS6lyi9mfi9Pl4tynhU=";
+-  vendorHash = "sha256-PRSl1JkEb4yuQWeNAfkr8Iq2cYMVngUl9nLXEkHd7GU=";
++  vendorHash = "sha256-3KYEn4+YI5KwAlfokUF5hU801xylWVtmJwocVl6QfhM=";
  
    subPackages = [ "." ];
  
