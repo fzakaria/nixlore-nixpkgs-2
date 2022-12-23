@@ -1,17 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloat: unstable-2022-10-25 -> unstable-2022-12-17
-Date: Fri, 23 Dec 2022 15:13:45 +0000
-Message-ID: <207425.r1229078495@nixpkgs.nixlore.dev>
-In-Reply-To: <207425@nixpkgs.nixlore.dev>
-References: <207425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.boltztrap2: 22.6.1 -> 22.12.1
+Date: Fri, 23 Dec 2022 15:14:00 +0000
+Message-ID: <207390.c1364032512@nixpkgs.nixlore.dev>
+In-Reply-To: <207390@nixpkgs.nixlore.dev>
+References: <207390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207425#pullrequestreview-1229078495
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207390#issuecomment-1364032512
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+@ofborg eval
