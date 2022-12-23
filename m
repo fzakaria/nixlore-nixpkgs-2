@@ -1,45 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/users-groups: make isNormalUser description readable
-Date: Fri, 23 Dec 2022 02:14:33 +0000
-Message-ID: <207362.patch.3744e303ee01@nixpkgs.nixlore.dev>
-In-Reply-To: <207362@nixpkgs.nixlore.dev>
-References: <207362@nixpkgs.nixlore.dev>
+Subject: Re: Firefox fails to load cursors on Wayland
+Date: Fri, 23 Dec 2022 02:27:16 +0000
+Message-ID: <207339.c1363550731@nixpkgs.nixlore.dev>
+In-Reply-To: <207339@nixpkgs.nixlore.dev>
+References: <207339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207362/commits/3744e303ee017d77ea8d4119dbdd2e1bd558f685
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207339#issuecomment-1363550731
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/users-groups.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
-
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 61d70ccc19b2..19319b9309cd 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -101,16 +101,13 @@ let
-         type = types.bool;
-         default = false;
-         description = lib.mdDoc ''
--          Indicates whether this is an account for a “real” user. This
--          automatically sets {option}`group` to
--          `users`, {option}`createHome` to
--          `true`, {option}`home` to
--          {file}`/home/«username»`,
-+          Indicates whether this is an account for a “real” user.
-+          This automatically sets {option}`group` to `users`,
-+          {option}`createHome` to `true`,
-+          {option}`home` to {file}`/home/«username»`,
-           {option}`useDefaultShell` to `true`,
--          and {option}`isSystemUser` to
--          `false`.
--          Exactly one of `isNormalUser` and
--          `isSystemUser` must be true.
-+          and {option}`isSystemUser` to `false`.
-+          Exactly one of `isNormalUser` and `isSystemUser` must be true.
-         '';
-       };
- 
+Likely https://gitlab.gnome.org/GNOME/gtk/-/issues/5365.
