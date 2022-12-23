@@ -1,27 +1,34 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ulogd: init at 2.0.8
+Subject: [PATCH 03/19] python311Packages.tensorflow-bin: Disable
 Date: Fri, 23 Dec 2022 19:37:23 +0000
-Message-ID: <207453.rc1056621719@nixpkgs.nixlore.dev>
-In-Reply-To: <207453.patch.bcbedfeefc21@nixpkgs.nixlore.dev>
-References: <207453@nixpkgs.nixlore.dev> <207453.patch.bcbedfeefc21@nixpkgs.nixlore.dev>
+Message-ID: <207458.patch.cf0c2c6fb255@nixpkgs.nixlore.dev>
+In-Reply-To: <207458@nixpkgs.nixlore.dev>
+References: <207458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207453#discussion_r1056621719
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207458/commits/cf0c2c6fb255d2769d921e68ae6c3f36698e54d1
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/ulogd.nix b/nixos/modules/services/logging/ulogd.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +let
-> +  cfg = config.services.ulogd;
-> +  settingsFormat = pkgs.formats.ini { };
-> +  settingsFile = settingsFormat.generate "ulogd.conf" cfg.settings;
-> +in {
-> +  options = {
-> +    services.ulogd = {
-> +      enable = mkEnableOption (lib.mdDoc ''ulogd'');
+The upstream does not support 3.11 yet and as such has not provided any
+compatible wheels.
+---
+ pkgs/development/python-modules/tensorflow/bin.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-`lib.mdDoc "ulogd"`
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index 96f54632069e..7a2d29b75c7c 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -49,6 +49,9 @@ in buildPythonPackage {
+   inherit (packages) version;
+   format = "wheel";
+ 
++  # Python 3.11 still unsupported
++  disabled = pythonAtLeast "3.11";
++
+   src = let
+     pyVerNoDot = lib.strings.stringAsChars (x: if x == "." then "" else x) python.pythonVersion;
+     platform = if stdenv.isDarwin then "mac" else "linux";
