@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytz: 2022.6 -> 2022.7
-Date: Fri, 23 Dec 2022 20:19:14 +0000
-Message-ID: <206894.merged.1671826754@nixpkgs.nixlore.dev>
-In-Reply-To: <206894@nixpkgs.nixlore.dev>
-References: <206894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
+Date: Fri, 23 Dec 2022 20:53:18 +0000
+Message-ID: <206559.c1364327072@nixpkgs.nixlore.dev>
+In-Reply-To: <206559@nixpkgs.nixlore.dev>
+References: <206559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206894
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#issuecomment-1364327072
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f402b4b29e8c75f2fd0ea491b2c1a982fd5b0398.
+Setting via cmake `BUILD_CRASHPAD_CLIENT=OFF` *does* make MuseScore not depend on the built crashpad executable, meaning `mscore` can execute even though `crashpad_handler` still fails.
