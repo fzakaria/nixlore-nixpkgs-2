@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Fri, 23 Dec 2022 04:47:27 +0000
-Message-ID: <197613.c1363611866@nixpkgs.nixlore.dev>
-In-Reply-To: <197613@nixpkgs.nixlore.dev>
-References: <197613@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] ROCm packages
+Date: Fri, 23 Dec 2022 11:21:25 +0000
+Message-ID: <197885.c1363867422@nixpkgs.nixlore.dev>
+In-Reply-To: <197885@nixpkgs.nixlore.dev>
+References: <197885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#issuecomment-1363611866
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-1363867422
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module looks fine :+1:
+If anyone is interested in helping me add rocm support to tensorflow, here is the current WIP: https://github.com/Madouura/nixpkgs/commit/8f667a0df2a7c29a8fb4323d1524b3314cbd9068
