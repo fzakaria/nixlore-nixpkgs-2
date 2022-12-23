@@ -1,27 +1,24 @@
 From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] make-disk-image: documentation, UEFI variables recording, improved determinism
-Date: Fri, 23 Dec 2022 16:03:43 +0000
-Message-ID: <207038.rc1056449839@nixpkgs.nixlore.dev>
+Date: Fri, 23 Dec 2022 16:05:00 +0000
+Message-ID: <207038.rc1056451283@nixpkgs.nixlore.dev>
 In-Reply-To: <207038.patch.22adcaa4491d@nixpkgs.nixlore.dev>
 References: <207038@nixpkgs.nixlore.dev> <207038.patch.22adcaa4491d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207038#discussion_r1056449839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207038#discussion_r1056451283
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-> @@ -47,6 +47,18 @@
->  , # Whether to invoke `switch-to-configuration boot` during image creation
->    installBootLoader ? true
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -74,6 +74,8 @@ In addition to numerous new and upgraded packages, this release has the followin
 >  
-> +, # Whether to output have EFIVARS available in $out/efi-vars.fd and use it during disk creation
-> +  touchEFIVars ? false
-> +
-> +, # OVMF firmware derivation, defaults to `pkgs.OVMF.fd`
+>  - `mastodon` now supports connection to a remote `PostgreSQL` database.
+>  
+> +- `nixos/lib/make-disk-image.nix` can now mutate EFI variables, run user-provided EFI firmware or variable templates, this is now extensively documented in the NixOS manual.
 
 ```suggestion
-, # OVMF firmware derivation
+- `nixos/lib/make-disk-image.nix` can now mutate EFI variables, run user-provided EFI firmware or variable templates. This is now extensively documented in the NixOS manual.
 ```
