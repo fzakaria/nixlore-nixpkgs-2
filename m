@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlite-replication: drop
-Date: Fri, 23 Dec 2022 19:51:13 +0000
-Message-ID: <207449.c1364275304@nixpkgs.nixlore.dev>
-In-Reply-To: <207449@nixpkgs.nixlore.dev>
-References: <207449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.shapely: 1.8.4 -> 2.0.0
+Date: Fri, 23 Dec 2022 19:51:38 +0000
+Message-ID: <207410.c1364275443@nixpkgs.nixlore.dev>
+In-Reply-To: <207410@nixpkgs.nixlore.dev>
+References: <207410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207449#issuecomment-1364275304
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207410#issuecomment-1364275443
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if I should even bother adding a `throw` alias here, given the circumstsnces. @risicle thoughts?
+`osmnx` is getting ready for a new release which will support `shapely` 2.0.
