@@ -1,63 +1,43 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wfranzini" <wfranzini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plan9port: unbreak on x86_64-darwin
-Date: Fri, 23 Dec 2022 16:16:27 +0000
-Message-ID: <207430.patch.41889978d358@nixpkgs.nixlore.dev>
-In-Reply-To: <207430@nixpkgs.nixlore.dev>
-References: <207430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools: make gzipped docker images faster to update by rsync
+Date: Fri, 23 Dec 2022 16:17:01 +0000
+Message-ID: <207431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207430/commits/41889978d3584904e99a2db9b08e7dc5127e54a4
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207431
+X-GitHub-Login: wfranzini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/plan9port/default.nix | 8 +-------
- pkgs/top-level/all-packages.nix         | 5 ++++-
- 2 files changed, 5 insertions(+), 8 deletions(-)
+This passes --rsyncable / -R to pigz for input-determined block locations, to improve rsync-ability.
 
-diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
-index b1f963e807f0..2aab36372715 100644
---- a/pkgs/tools/system/plan9port/default.nix
-+++ b/pkgs/tools/system/plan9port/default.nix
-@@ -2,13 +2,9 @@
- , fontconfig, freetype, libX11, libXext, libXt, xorgproto
- , perl # For building web manuals
- , which, ed
--, darwin
-+, Carbon, Cocoa, IOKit, Metal, QuartzCore, DarwinTools # For building on Darwin
- }:
- 
--let
--  inherit (darwin.apple_sdk.frameworks) Carbon Cocoa IOKit Metal QuartzCore;
--  inherit (darwin) DarwinTools;
--in
- stdenv.mkDerivation rec {
-   pname = "plan9port";
-   version = "2022-09-12";
-@@ -121,8 +117,6 @@ stdenv.mkDerivation rec {
-     ];
-     mainProgram = "9";
-     platforms = platforms.unix;
--    # TODO: revisit this when the sdk situation on x86_64-darwin changes
--    broken = stdenv.isDarwin && stdenv.isx86_64;
-   };
- }
- # TODO: investigate the mouse chording support patch
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aed4f4b75471..2df271dd0974 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10661,7 +10661,10 @@ with pkgs;
- 
-   plantuml-server = callPackage ../tools/misc/plantuml-server { };
- 
--  plan9port = callPackage ../tools/system/plan9port { };
-+  plan9port = darwin.apple_sdk_11_0.callPackage ../tools/system/plan9port {
-+    inherit (darwin.apple_sdk_11_0.frameworks) Carbon Cocoa IOKit Metal QuartzCore;
-+    inherit (darwin) DarwinTools;
-+  };
- 
-   platformioPackages = dontRecurseIntoAttrs (callPackage ../development/embedded/platformio { });
-   platformio = platformioPackages.platformio-chrootenv;
+Backport of #207403
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207431
+base-commit: fb4de772dc388e9636b145e4db72e8fb69e2e9d2
