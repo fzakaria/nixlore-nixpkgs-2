@@ -1,21 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feroxbuster: fix build on aarch64-linux
-Date: Fri, 23 Dec 2022 11:14:20 +0000
-Message-ID: <206371.c1363862159@nixpkgs.nixlore.dev>
-In-Reply-To: <206371@nixpkgs.nixlore.dev>
-References: <206371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 18.1.0-53311 -> 18.1.1-53328
+Date: Fri, 23 Dec 2022 11:39:02 +0000
+Message-ID: <206275.r1228866774@nixpkgs.nixlore.dev>
+In-Reply-To: <206275@nixpkgs.nixlore.dev>
+References: <206275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206371#issuecomment-1363862159
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206275#pullrequestreview-1228866774
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Approved.
 
-Result of `nixpkgs-review pr 206371` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- feroxbuster
+Reviewed-by: catap <catap@users.noreply.github.com>
