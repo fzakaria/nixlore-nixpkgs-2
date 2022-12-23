@@ -1,37 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-{web,desktop}: 1.11.16 -> 1.11.17
-Date: Fri, 23 Dec 2022 15:03:41 +0000
-Message-ID: <207426.patch.89e70a483602@nixpkgs.nixlore.dev>
-In-Reply-To: <207426@nixpkgs.nixlore.dev>
-References: <207426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-22.05] curl: backport 7.87.0 security fixes
+Date: Fri, 23 Dec 2022 15:04:25 +0000
+Message-ID: <207165.c1364025672@nixpkgs.nixlore.dev>
+In-Reply-To: <207165@nixpkgs.nixlore.dev>
+References: <207165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207426/commits/89e70a483602c8e8abd382cf91576341af991688
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207165#issuecomment-1364025672
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog web: https://github.com/vector-im/element-web/releases/tag/v1.11.17
-ChangeLog desktop: https://github.com/vector-im/element-desktop/releases/tag/v1.11.17
----
- .../networking/instant-messengers/element/pin.json     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
-index c92532b74b82..64a164c9b01e 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.json
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.json
-@@ -1,7 +1,7 @@
- {
--  "version": "1.11.16",
--  "desktopSrcHash": "EeED62HRpaWN91yxcDvwwNUWmDRU38lyT5ba1S4go6Q=",
--  "desktopYarnHash": "1f0bghcbzab2dkvxmvhhc0dzyk3js09v2sh93gsjsq9mkhld1k0w",
--  "webSrcHash": "T6UcGNm4i+Nc4Yk/mVFc4L9jxWQtOpjps1ZtEhilHW0=",
--  "webYarnHash": "1jyzym34lzadniqrysbm1m5agw03hzw6ymmdxpbay38afrhrciyk"
-+  "version": "1.11.17",
-+  "desktopSrcHash": "VB7p/ThiwphcCd3loSwQ61TthR2ji0nX6l32Jrgv/NE=",
-+  "desktopYarnHash": "15jsznsqxvi1bs26pmb7zfrybl071k3g3g6i0pm34mzs2r9nvrii",
-+  "webSrcHash": "YeXsDyyoQnWNDnfx/7fMHooi48ST+LiA5ACy0gBnQaQ=",
-+  "webYarnHash": "1zniyg869glhajcmcgq34qwmhb4jq2hbjqhhz6a79p892yx97chp"
- }
+@ofborg eval
