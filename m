@@ -1,46 +1,41 @@
-From: "Steven Keuchel" <steven.keuchel@gmail.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terminator: 2.1.1 -> 2.1.2
-Date: Fri, 23 Dec 2022 14:16:40 +0000
-Message-ID: <207421.patch.a0651ea5c310@nixpkgs.nixlore.dev>
-In-Reply-To: <207421@nixpkgs.nixlore.dev>
-References: <207421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fortls: init at 2.13.0
+Date: Fri, 23 Dec 2022 14:23:11 +0000
+Message-ID: <207422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207421/commits/a0651ea5c310f19fee4ced46e0945674bf0e611b
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207422
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/terminator/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/terminal-emulators/terminator/default.nix b/pkgs/applications/terminal-emulators/terminator/default.nix
-index 0f1dd5ddd064..7cc1b23a60ac 100644
---- a/pkgs/applications/terminal-emulators/terminator/default.nix
-+++ b/pkgs/applications/terminal-emulators/terminator/default.nix
-@@ -14,13 +14,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "terminator";
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "gnome-terminator";
-     repo = "terminator";
-     rev = "v${version}";
--    sha256 = "1pfrzna30xv9yri6dsny1j5k35417m4hsg97c455vssywyl9w4jr";
-+    hash = "sha256-dN9+6VGIdIyY52nm2BMONeb+WV7UGL68frjnHRxRzTU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -70,6 +70,7 @@ python3.pkgs.buildPythonApplication rec {
-       quadkonsole, etc. in that the main focus is arranging terminals in grids
-       (tabs is the most common default method, which Terminator also supports).
-     '';
-+    changelog = "https://github.com/gnome-terminator/terminator/releases/tag/v${version}";
-     homepage = "https://github.com/gnome-terminator/terminator";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ bjornfor ];
+Adds the Fortran language server, which is the continued and concurrent developemt of the fortran-language-server.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207422
+base-commit: cc1bb678f4205ad1c4db34c20b4327cb2cc89a93
