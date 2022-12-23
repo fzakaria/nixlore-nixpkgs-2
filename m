@@ -1,34 +1,41 @@
 From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] octavePackages.octproj: unmark as broken
-Date: Fri, 23 Dec 2022 02:00:08 +0000
-Message-ID: <207359.patch.59742a5e0446@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] octavePackages.mapping: add gdal library for reading raster files
+Date: Fri, 23 Dec 2022 02:00:09 +0000
+Message-ID: <207359.patch.3d87986dd0ee@nixpkgs.nixlore.dev>
 In-Reply-To: <207359@nixpkgs.nixlore.dev>
 References: <207359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207359/commits/59742a5e0446a204c27ea9ab3458521674ea75f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207359/commits/3d87986dd0ee8ff63769512f4edebce105fae209
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package broke when Octave went to version 7.1.
-nixpkgs commit 8399907be3c008b6e12863364d6f7848f52034b1 fixed this.
-
-Octave's 7.2 release built the fix into Octave itself, so this is also
-a non-issue now.
 ---
- pkgs/development/octave-modules/octproj/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/octave-modules/mapping/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/octave-modules/octproj/default.nix b/pkgs/development/octave-modules/octproj/default.nix
-index 3769f7f675b5..bc0dd4ea2132 100644
---- a/pkgs/development/octave-modules/octproj/default.nix
-+++ b/pkgs/development/octave-modules/octproj/default.nix
-@@ -30,6 +30,5 @@ buildOctavePackage rec {
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ KarlJoad ];
-     description = "GNU Octave bindings to PROJ library for cartographic projections and CRS transformations";
--    broken = true; # error: unlink: operation failed: No such file or directory
+diff --git a/pkgs/development/octave-modules/mapping/default.nix b/pkgs/development/octave-modules/mapping/default.nix
+index 2c91fad72264..13d7fd5dd526 100644
+--- a/pkgs/development/octave-modules/mapping/default.nix
++++ b/pkgs/development/octave-modules/mapping/default.nix
+@@ -3,6 +3,7 @@
+ , fetchurl
+ , io # >= 2.2.7
+ , geometry # >= 4.0.0
++, gdal
+ }:
+ 
+ buildOctavePackage rec {
+@@ -14,6 +15,10 @@ buildOctavePackage rec {
+     sha256 = "sha256-mrUQWqC15Ul5AHDvhMlNStqIMG2Zxa+hB2vDyeizLaI=";
    };
- }
+ 
++  buildInputs = [
++    gdal
++  ];
++
+   requiredOctavePackages = [
+     io
+     geometry
