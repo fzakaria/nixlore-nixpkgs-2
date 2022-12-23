@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: enable lxd socket and not service
-Date: Fri, 23 Dec 2022 12:10:22 +0000
-Message-ID: <207048.c1363901342@nixpkgs.nixlore.dev>
-In-Reply-To: <207048@nixpkgs.nixlore.dev>
-References: <207048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp: 0.3.1 -> 0.3.2
+Date: Fri, 23 Dec 2022 12:20:47 +0000
+Message-ID: <206898.r1228912795@nixpkgs.nixlore.dev>
+In-Reply-To: <206898@nixpkgs.nixlore.dev>
+References: <206898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207048#issuecomment-1363901342
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206898#pullrequestreview-1228912795
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would that be the same or different from a systemd socket activated service?
+Approved.
+
+Tested sending a file.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
