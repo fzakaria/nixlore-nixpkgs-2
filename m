@@ -1,88 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] python310Packages.django-phonenumber-field: add changelog to meta
-Date: Fri, 23 Dec 2022 14:01:38 +0000
-Message-ID: <207420.patch.9086b530ff84@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] python3Packages.django-import-export: add changelog to meta
+Date: Fri, 23 Dec 2022 14:01:39 +0000
+Message-ID: <207420.patch.9c9c1bc9a91d@nixpkgs.nixlore.dev>
 In-Reply-To: <207420@nixpkgs.nixlore.dev>
 References: <207420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/9086b530ff84990bb73ac7341f10219ffb4dff47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/9c9c1bc9a91da132c9fb3bfbc9c49d821f8eb75c
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-phonenumber-field/default.nix      | 34 +++++++++++++------
- 1 file changed, 24 insertions(+), 10 deletions(-)
+ .../django-import-export/default.nix          | 31 +++++++++++++------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-phonenumber-field/default.nix b/pkgs/development/python-modules/django-phonenumber-field/default.nix
-index b8091acd659a..8af5e8fee892 100644
---- a/pkgs/development/python-modules/django-phonenumber-field/default.nix
-+++ b/pkgs/development/python-modules/django-phonenumber-field/default.nix
-@@ -1,11 +1,12 @@
+diff --git a/pkgs/development/python-modules/django-import-export/default.nix b/pkgs/development/python-modules/django-import-export/default.nix
+index 8ff91dfbbdfc..8c0fbf647b24 100644
+--- a/pkgs/development/python-modules/django-import-export/default.nix
++++ b/pkgs/development/python-modules/django-import-export/default.nix
+@@ -1,10 +1,11 @@
  { lib
 -, fetchFromGitHub
--, buildPythonPackage
+ , buildPythonPackage
 -, python
- , babel
-+, buildPythonPackage
- , django
- , djangorestframework
+ , chardet
+-, django
+ , diff-match-patch
++, django
 +, fetchFromGitHub
- , phonenumbers
 +, python
 +, pythonOlder
- , setuptools-scm
+ , pytz
+ , tablib
  }:
- 
-@@ -14,22 +15,34 @@ buildPythonPackage rec {
-   version = "6.4.0";
-   format = "pyproject";
- 
-+  disabled = pythonOlder "3.7";
+@@ -12,18 +13,27 @@
+ buildPythonPackage rec {
+   pname = "django-import-export";
+   version = "2.8.0";
++  format = "setuptools";
 +
++  disabled = pythonOlder "3.7";
+ 
    src = fetchFromGitHub {
-     owner = "stefanfoulis";
+     owner = "django-import-export";
      repo = pname;
 -    rev = version;
--    sha256 = "sha256-rrJTCWn1mFV4QQu8wyLDxheHkZQ/FIE7mRC/9nXNSaM=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-rrJTCWn1mFV4QQu8wyLDxheHkZQ/FIE7mRC/9nXNSaM=";
+-    sha256 = "sha256-km6TQq4OZZtx9/lgBzS3tEifAYjkkUX//9FRATDLX/0=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-km6TQq4OZZtx9/lgBzS3tEifAYjkkUX//9FRATDLX/0=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
--  propagatedBuildInputs = [ django phonenumbers babel ];
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
- 
--  checkInputs = [ djangorestframework ];
+-  propagatedBuildInputs = [ diff-match-patch django tablib ]
+-    ++ (with tablib.optional-dependencies; html ++ ods ++ xls ++ xlsx ++ yaml);
 +  propagatedBuildInputs = [
++    diff-match-patch
 +    django
-+    phonenumbers
-+    babel
-+  ];
++    tablib
++  ] ++ (with tablib.optional-dependencies; html ++ ods ++ xls ++ xlsx ++ yaml);
  
--  pythonImportsCheck = [ "phonenumber_field" ];
+-  checkInputs = [ chardet pytz ];
 +  checkInputs = [
-+    djangorestframework
-+  ];
- 
--  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+  pythonImportsCheck = [
-+    "phonenumber_field"
++    chardet
++    pytz
 +  ];
  
    checkPhase = ''
-     ${python.interpreter} -m django test --settings tests.settings
-@@ -38,6 +51,7 @@ buildPythonPackage rec {
+     runHook preCheck
+@@ -31,11 +41,14 @@ buildPythonPackage rec {
+     runHook postCheck
+   '';
+ 
+-  pythonImportsCheck = [ "import_export" ];
++  pythonImportsCheck = [
++    "import_export"
++  ];
+ 
    meta = with lib; {
-     description = "A django model and form field for normalised phone numbers using python-phonenumbers";
-     homepage = "https://github.com/stefanfoulis/django-phonenumber-field/";
-+    changelog = "https://github.com/stefanfoulis/django-phonenumber-field/releases/tag/${version}";
-     license = licenses.mit;
+     description = "Django application and library for importing and exporting data with admin integration";
+     homepage = "https://github.com/django-import-export/django-import-export";
++    changelog = "https://github.com/django-import-export/django-import-export/blob/${version}/docs/changelog.rst";
+     license = licenses.bsd2;
      maintainers = with maintainers; [ sephi ];
    };
