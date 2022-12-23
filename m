@@ -1,122 +1,114 @@
 From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linuxdoc-tools: init at 0.9.82
-Date: Fri, 23 Dec 2022 19:13:25 +0000
-Message-ID: <207453.patch.c3161d81bd54@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ulogd: init at 2.0.8
+Date: Fri, 23 Dec 2022 19:13:26 +0000
+Message-ID: <207453.patch.77763b4c88fc@nixpkgs.nixlore.dev>
 In-Reply-To: <207453@nixpkgs.nixlore.dev>
 References: <207453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207453/commits/c3161d81bd54122c26021a26e3e571de86d593ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207453/commits/77763b4c88fcb64be548d419fc8a4f0ac04548ea
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heavily based on original work by xvuko
+Heavily based on original work by xvuko.
 
 Co-authored-by: xvuko <nix@vuko.pl>
 ---
- lib/licenses.nix                              |  6 ++
- .../text/sgml/linuxdoc-tools/default.nix      | 62 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 70 insertions(+)
- create mode 100644 pkgs/tools/text/sgml/linuxdoc-tools/default.nix
+ pkgs/os-specific/linux/ulogd/default.nix | 72 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/ulogd/default.nix
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index f54ab464357b..52956e52afa6 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -842,6 +842,12 @@ in mkLicense lset) ({
-     fullName = "SGI Free Software License B v2.0";
-   };
- 
-+  # Gentoo seems to treat it as a license:
-+  # https://gitweb.gentoo.org/repo/gentoo.git/tree/licenses/SGMLUG?id=7d999af4a47bf55e53e54713d98d145f935935c1
-+  sgmlug = {
-+    fullName = "SGML UG SGML Parser Materials license";
-+  };
-+
-   sleepycat = {
-     spdxId = "Sleepycat";
-     fullName = "Sleepycat License";
-diff --git a/pkgs/tools/text/sgml/linuxdoc-tools/default.nix b/pkgs/tools/text/sgml/linuxdoc-tools/default.nix
+diff --git a/pkgs/os-specific/linux/ulogd/default.nix b/pkgs/os-specific/linux/ulogd/default.nix
 new file mode 100644
-index 000000000000..8050d084e350
+index 000000000000..fb5fd465f1f3
 --- /dev/null
-+++ b/pkgs/tools/text/sgml/linuxdoc-tools/default.nix
-@@ -0,0 +1,62 @@
-+{ stdenv, lib, makeWrapper, fetchFromGitLab, openjade, gnumake, perl, flex
-+, gnused, coreutils, which, opensp, groff, texlive, texinfo, withLatex ? false
-+}:
++++ b/pkgs/os-specific/linux/ulogd/default.nix
+@@ -0,0 +1,72 @@
++{ stdenv, lib, fetchurl, gnumake, libnetfilter_acct, libnetfilter_conntrack
++, libnetfilter_log, libmnl, libnfnetlink, automake, autoconf, autogen, libtool
++, pkg-config, libpcap, linuxdoc-tools, autoreconfHook }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "linuxdoc-tools";
-+  version = "0.9.82";
++  version = "2.0.8";
++  pname = "ulogd";
 +
-+  src = fetchFromGitLab {
-+    owner = "agmartin";
-+    repo = "linuxdoc-tools";
-+    rev = version;
-+    sha256 = "17v9ilh79av4n94vk4m52aq57ykb9myffxd2qr8kb8b3xnq5d36z";
++  src = fetchurl {
++    url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
++    hash = "sha256-Tq1sOXDD9X+h6J/i18xIO6b+K9GwhwFSHgs6/WZ98pE=";
 +  };
 +
-+  outputs = [ "out" "man" "doc" ];
++  outputs = [ "out" "doc" "man" ];
 +
-+  configureFlags = [
-+    ("--enable-docs=txt info lyx html rtf"
-+      + lib.optionalString withLatex " pdf")
-+  ];
-+
-+  LEX = "flex";
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/linuxdoc \
-+      --prefix PATH : "${lib.makeBinPath [ groff opensp ]}:$out/bin" \
-+      --prefix PERL5LIB : "$out/share/linuxdoc-tools/"
++  postPatch = ''
++    substituteInPlace ulogd.8 --replace "/usr/share/doc" "$doc/share/doc"
 +  '';
 +
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    pushd doc/example
-+    substituteInPlace Makefile \
-+      --replace "COMMAND=linuxdoc" "COMMAND=$out/bin/linuxdoc" \
-+      ${lib.optionalString (!withLatex) "--replace '.tex .dvi .ps .pdf' ''"}
-+    make
++  postBuild = ''
++    pushd doc/
++    linuxdoc --backend=txt --filter ulogd.sgml
++    linuxdoc --backend=html --split=0 ulogd.sgml
 +    popd
 +  '';
 +
-+  nativeBuildInputs = [ flex which makeWrapper ];
++  postInstall = ''
++    install -Dm444 -t $out/share/doc/${pname} ulogd.conf doc/ulogd.txt doc/ulogd.html README doc/*table
++    install -Dm444 -t $out/share/doc/${pname}-mysql doc/mysql*.sql
++    install -Dm444 -t $out/share/doc/${pname}-pgsql doc/pgsql*.sql
++  '';
 +
-+  buildInputs = [ opensp groff texinfo perl gnused coreutils ]
-+    ++ lib.optionals withLatex [ texlive.combined.scheme-medium ];
++  buildInputs = [
++    libnetfilter_acct
++    libnetfilter_conntrack
++    libnetfilter_log
++    libmnl
++    libnfnetlink
++    libpcap
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    automake
++    autoconf
++    autogen
++    libtool
++    linuxdoc-tools
++  ];
 +
 +  meta = with lib; {
-+    description = "Toolset for processing LinuxDoc DTD SGML files";
++    description = "Userspace logging daemon for netfilter/iptables";
++
 +    longDescription = ''
-+      A collection of text formatters which understands a LinuxDoc DTD SGML
-+      source file. Each formatter (or "back-end") renders the source file into
-+      a variety of output formats, including HTML, TeX, DVI, PostScript, plain
-+      text, and groff source in manual-page format. The linuxdoc suite is
-+      provided for backward compatibility, because there are still many useful
-+      documents written in LinuxDoc DTD sgml source.
++      Logging daemon that reads event messages coming from the Netfilter
++      connection tracking, the Netfilter packet logging subsystem and from the
++      Netfilter accounting subsystem. You have to enable support for connection
++      tracking event delivery; ctnetlink and the NFLOG target in your Linux
++      kernel 2.6.x or load their respective modules. The deprecated ULOG target
++      (which has been superseded by NFLOG) is also supported.
++
++      The received messages can be logged into files or into a MySQL, SQLite3
++      or PostgreSQL database. IPFIX and Graphite output are also supported.
 +    '';
-+    homepage = "https://gitlab.com/agmartin/linuxdoc-tools";
-+    license = with licenses; [ gpl3Plus mit sgmlug ];
++
++    homepage = "https://www.netfilter.org/projects/ulogd/index.html";
++    license = licenses.gpl2;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ p-h ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b81d61fd6f6b..dff269af8f12 100644
+index dff269af8f12..a63f74e0861c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4928,6 +4928,8 @@ with pkgs;
+@@ -13093,6 +13093,8 @@ with pkgs;
+     inherit (chickenPackages_4) eggDerivation fetchegg;
+   };
  
-   linuxptp = callPackage ../os-specific/linux/linuxptp { };
- 
-+  linuxdoc-tools = callPackage ../tools/text/sgml/linuxdoc-tools { };
++  ulogd = callPackage ../os-specific/linux/ulogd { };
 +
-   lisgd = callPackage ../tools/inputmethods/lisgd { };
- 
-   lite = callPackage ../applications/editors/lite { };
+   unar = callPackage ../tools/archivers/unar {
+     inherit (darwin.apple_sdk.frameworks) Foundation AppKit;
+     stdenv = clangStdenv;
