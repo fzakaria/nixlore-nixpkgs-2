@@ -1,27 +1,17 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libax25: init at 0.0.12-rc5
-Date: Fri, 23 Dec 2022 03:03:54 +0000
-Message-ID: <205376.rc1056005044@nixpkgs.nixlore.dev>
-In-Reply-To: <205376.rc1055862718@nixpkgs.nixlore.dev>
-References: <205376@nixpkgs.nixlore.dev> <205376.rc1055862718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slweb: init at 0.5
+Date: Fri, 23 Dec 2022 05:57:44 +0000
+Message-ID: <205314.c1363643720@nixpkgs.nixlore.dev>
+In-Reply-To: <205314@nixpkgs.nixlore.dev>
+References: <205314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205376#discussion_r1056005044
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205314#issuecomment-1363643720
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libax25/default.nix b/pkgs/development/libraries/libax25/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  buildInputs = [ glibc ] ++ lib.optional static [ glibc.static ];
-> +
-> +  # Due to recent unsolvable administrative domain problems with linux-ax25.org,
-> +  # the new domain is linux-ax25.in-berlin.de
-> +  src = fetchTarball {
-> +    url = "https://linux-ax25.in-berlin.de/pub/ax25-lib/libax25-${version}.tar.gz";
-> +    sha256 = "1xnxab6n8w8b00dmg5idb6xwqs3llqsl0wv6s3xkf72pn1p1f7k5";
-> +  };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Updated to `fetchurl`
+https://discourse.nixos.org/t/prs-already-reviewed/2617/755
