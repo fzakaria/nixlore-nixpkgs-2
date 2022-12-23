@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineStable: 7.0 -> 7.0.1
-Date: Fri, 23 Dec 2022 19:01:04 +0000
-Message-ID: <201315.merged.1671822064@nixpkgs.nixlore.dev>
-In-Reply-To: <201315@nixpkgs.nixlore.dev>
-References: <201315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-dock: init at 0.3.2
+Date: Fri, 23 Dec 2022 19:40:35 +0000
+Message-ID: <201362.c1364270902@nixpkgs.nixlore.dev>
+In-Reply-To: <201362@nixpkgs.nixlore.dev>
+References: <201362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201315
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201362#issuecomment-1364270902
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 679ee78ff3daa5a5064e78b240e675782e5e741e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/758
