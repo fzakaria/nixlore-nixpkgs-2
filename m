@@ -1,15 +1,21 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] ROCm packages
-Date: Fri, 23 Dec 2022 11:21:25 +0000
-Message-ID: <197885.c1363867422@nixpkgs.nixlore.dev>
-In-Reply-To: <197885@nixpkgs.nixlore.dev>
-References: <197885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-colout: init at 0.12.0
+Date: Fri, 23 Dec 2022 18:44:43 +0000
+Message-ID: <197946.c1364179402@nixpkgs.nixlore.dev>
+In-Reply-To: <197946@nixpkgs.nixlore.dev>
+References: <197946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-1363867422
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197946#issuecomment-1364179402
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone is interested in helping me add rocm support to tensorflow, here is the current WIP: https://github.com/Madouura/nixpkgs/commit/8f667a0df2a7c29a8fb4323d1524b3314cbd9068
+Result of `nixpkgs-review pr 197946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- darwin.builder
+- python310Packages.colout
+- python39Packages.colout
