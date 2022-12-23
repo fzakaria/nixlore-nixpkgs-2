@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.shapely: 1.8.4 -> 2.0.0
-Date: Fri, 23 Dec 2022 19:51:38 +0000
-Message-ID: <207410.c1364275443@nixpkgs.nixlore.dev>
-In-Reply-To: <207410@nixpkgs.nixlore.dev>
-References: <207410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nginxQuic: 3be953161026 -> 0af598651e33
+Date: Fri, 23 Dec 2022 19:54:37 +0000
+Message-ID: <207248.c1364276633@nixpkgs.nixlore.dev>
+In-Reply-To: <207248@nixpkgs.nixlore.dev>
+References: <207248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207410#issuecomment-1364275443
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207248#issuecomment-1364276633
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`osmnx` is getting ready for a new release which will support `shapely` 2.0.
+How to do it? Right now I'm out of ideas.
