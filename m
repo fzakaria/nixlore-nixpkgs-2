@@ -1,16 +1,15 @@
-From: "ifropc" <ifropc@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains-jdk: add JCEF support
-Date: Wed, 21 Dec 2022 23:31:06 +0000
-Message-ID: <196738.c1362218351@nixpkgs.nixlore.dev>
+Date: Fri, 23 Dec 2022 09:57:32 +0000
+Message-ID: <196738.c1363802456@nixpkgs.nixlore.dev>
 In-Reply-To: <196738@nixpkgs.nixlore.dev>
 References: <196738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196738#issuecomment-1362218351
-X-GitHub-Login: ifropc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196738#issuecomment-1363802456
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will probably work, but version in master is 222, so if PR is merged as is, it will break things for somebody else too (potentially) 
-I would say it's a good idea to either rollback SDK or upgrade IDEA in this PR to 223
+@Ifropc do things work now?
