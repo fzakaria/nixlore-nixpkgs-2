@@ -1,32 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Make fetchFromGitHub & friends overridable
-Date: Fri, 23 Dec 2022 12:02:32 +0000
-Message-ID: <158968.r1228893308@nixpkgs.nixlore.dev>
+Date: Fri, 23 Dec 2022 19:38:13 +0000
+Message-ID: <158968.c1364270068@nixpkgs.nixlore.dev>
 In-Reply-To: <158968@nixpkgs.nixlore.dev>
 References: <158968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158968#pullrequestreview-1228893308
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158968#issuecomment-1364270068
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I don't have very strong opinions on this, although I feel like the intended use case overlaps with the reason https://github.com/NixOS/nixpkgs/pull/119942 was introduced.
-
----------------
-
-I do have comments on implementation though: the `makeOverridable` calls should be added to `pkgs/build-support/foo` rather than `all-packages.nix`. This has two advantages:
-- we get to keep `fetchFoo.override` (which is different from the added `(fetchFoo { ... }).override`)
-- putting less logic in `all-packages.nix` is always good
-
-For example, `fetchgithub/default.nix` would look like this:
-```nix
-{ lib, fetchgit, fetchzip }:
-
-lib.makeOverridable (
-/* rest of the file */
-)
-```
+I'd also like to see some tests for this, to make sure both `.override` and `.overrideAttrs` work for both the fetcher itself and the result.
