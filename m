@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-colout: init at 0.12.0
-Date: Thu, 22 Dec 2022 21:47:52 +0000
-Message-ID: <197946.rc1055882716@nixpkgs.nixlore.dev>
-In-Reply-To: <197946.rc1055642227@nixpkgs.nixlore.dev>
-References: <197946@nixpkgs.nixlore.dev> <197946.rc1055642227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coder: fix web frontend building
+Date: Fri, 23 Dec 2022 04:47:27 +0000
+Message-ID: <197613.c1363611866@nixpkgs.nixlore.dev>
+In-Reply-To: <197613@nixpkgs.nixlore.dev>
+References: <197613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197946#discussion_r1055882716
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#issuecomment-1363611866
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/colout/default.nix b/pkgs/development/python-modules/colout/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +, fetchPypi
-> +, pygments
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "colout";
-> +  version = "0.12.1";
-> +  format = "wheel";
-
-(otherwise, we have to mark the provenance of this package as binary-only which would be a shame)
+Module looks fine :+1:
