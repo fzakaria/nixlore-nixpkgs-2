@@ -1,49 +1,47 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rtl8821au: 2022-08-22 -> 2022-12-22 + Fix build for ARM
-Date: Fri, 23 Dec 2022 03:24:33 +0000
-Message-ID: <207369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rtl8821au: Fix build for ARM
+Date: Fri, 23 Dec 2022 03:24:34 +0000
+Message-ID: <207369.patch.1df9101cd39c@nixpkgs.nixlore.dev>
+In-Reply-To: <207369@nixpkgs.nixlore.dev>
+References: <207369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207369/commits/1df9101cd39c4e112ca9e59a0872de07495e9b3c
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Makes it possible to use some inexpensive (and less inexpensive) USB Wi-Fi interfaces on ARM.
-
-This uses the same methodology as other rtl8821 drivers do in Nixpkgs.
-
-...
-
-Hot off the presses, I actually needed to update for 6.1.
-
-###### Things done
-
-Verified working and using on a Pine64 Pinebook Pro (RK3399).
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207369
-base-commit: 522bf206fd58ecfec1b6886e1acc879cb1b487cb
+ pkgs/os-specific/linux/rtl8821au/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/rtl8821au/default.nix b/pkgs/os-specific/linux/rtl8821au/default.nix
+index 0f0dc41bcf48..acf8145d838d 100644
+--- a/pkgs/os-specific/linux/rtl8821au/default.nix
++++ b/pkgs/os-specific/linux/rtl8821au/default.nix
+@@ -18,6 +18,15 @@ stdenv.mkDerivation rec {
+ 
+   NIX_CFLAGS_COMPILE="-Wno-error=incompatible-pointer-types";
+ 
++  makeFlags = [
++    "ARCH=${stdenv.hostPlatform.linuxArch}"
++    "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    ("CONFIG_PLATFORM_I386_PC=" + (if stdenv.hostPlatform.isx86 then "y" else "n"))
++    ("CONFIG_PLATFORM_ARM_RPI=" + (if (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) then "y" else "n"))
++  ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++  ];
++
+   prePatch = ''
+     substituteInPlace ./Makefile \
+       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
+@@ -40,7 +49,7 @@ stdenv.mkDerivation rec {
+     description = "rtl8821AU and rtl8812AU chipset driver with firmware";
+     homepage = "https://github.com/morrownr/8821au";
+     license = licenses.gpl2Only;
+-    platforms = [ "x86_64-linux" "i686-linux" ];
++    platforms = lib.platforms.linux;
+     maintainers = with maintainers; [ plchldr ];
+   };
+ }
