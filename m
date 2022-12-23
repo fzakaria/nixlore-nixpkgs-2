@@ -1,26 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbxplorer: use fetch-deps instead of custom create-deps.sh
-Date: Fri, 23 Dec 2022 21:27:35 +0000
-Message-ID: <207450.rc1056653234@nixpkgs.nixlore.dev>
-In-Reply-To: <207450.rc1056569785@nixpkgs.nixlore.dev>
-References: <207450@nixpkgs.nixlore.dev> <207450.rc1056569785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Add new_kernel_no_zfs image variants
+Date: Fri, 23 Dec 2022 21:28:49 +0000
+Message-ID: <207371.c1364345724@nixpkgs.nixlore.dev>
+In-Reply-To: <207371@nixpkgs.nixlore.dev>
+References: <207371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207450#discussion_r1056653234
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207371#issuecomment-1364345724
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/btcpayserver/update.sh b/pkgs/applications/blockchains/btcpayserver/update.sh
-> @@ -9,4 +9,4 @@ echo "Updating nbxplorer"
->  echo
->  echo "Updating btcpayserver"
->  # Include Razor SDK packages in deps.nix
-> -../nbxplorer/util/update-common.sh btcpayserver deps.nix '"/p:Configuration="Altcoins-Release" /p:RazorCompileOnBuild=false'
+> I like this. I just wonder... in periods when ZFS does evaluate (and those seem not rare above), it would seem more "economical" to only alias to `iso_minimal_new_kernel` instead of building additional one, meaning no ZFS _guaranteed_. (ISOs are relatively expensive for S3 and building on the farm.)
 
-`nix-build --expr 'with import <nixpkgs> {}; btcpayserver.override { altcoinSupport = true; }'`
+For posterity, that option was discussed in a NixOS dev chatroom at some point in the past, and was deemed undesirable. The problem is having the feature set of the iso flip and flop (ir)regularly. The published isos should be predictable in their feature set.
 
-Works for me after restoring using Release, so perhaps it doesn't add any nuget dependencies?
-
-Maybe @nixbitcoin can comment on why this would be needed in restore.
+Here I decided to do the least objectionable change and only add new builds, but we could also remove the `new_kernel+zfs` variant from the job set. This can be done later too, if wanted.
