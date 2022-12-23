@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feroxbuster: fix build on aarch64-linux
-Date: Fri, 23 Dec 2022 20:10:18 +0000
-Message-ID: <206371.merged.1671826218@nixpkgs.nixlore.dev>
-In-Reply-To: <206371@nixpkgs.nixlore.dev>
-References: <206371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitea: new options and settings refactor
+Date: Fri, 23 Dec 2022 20:22:32 +0000
+Message-ID: <206179.rc1056634950@nixpkgs.nixlore.dev>
+In-Reply-To: <206179.rc1055695593@nixpkgs.nixlore.dev>
+References: <206179@nixpkgs.nixlore.dev> <206179.rc1055695593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206371
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206179#discussion_r1056634950
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fde05a82c46f0bede5ebfe6517f0eee6d2e0439e.
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -10,25 +10,32 @@ let
+> [...]
+> +  };
+>  
+> -    ${optionalString (cfg.extraConfig != null) cfg.extraConfig}
+> -  '';
+> +  configFile = pkgs.writeText "app.ini" (
+> +    format.generateText cfg.settings
+> +    + lib.optionalString (cfg.extraConfig != null && extraConfig != "") "\n${extraConfig}"
+> +  );
+
+We could also implement a `pkgs.concatFiles [ a b ]` which would just do `cat ${a} ${b}` and put the result in a new derivation. The fundamental idea of only reading the file at build time is key, since we don't actually need the string at eval-time.
