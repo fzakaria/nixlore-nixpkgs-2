@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sphinxext-opengraph: 0.7.3 -> 0.7.4
-Date: Fri, 23 Dec 2022 13:40:33 +0000
-Message-ID: <207417.patch.95179b8841dd@nixpkgs.nixlore.dev>
-In-Reply-To: <207417@nixpkgs.nixlore.dev>
-References: <207417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] btcpayserver: 1.7.2 -> 1.7.3
+Date: Fri, 23 Dec 2022 13:47:04 +0000
+Message-ID: <207414.c1363966297@nixpkgs.nixlore.dev>
+In-Reply-To: <207414@nixpkgs.nixlore.dev>
+References: <207414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207417/commits/95179b8841ddde045e968d1c988ce5e546e8a050
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207414#issuecomment-1363966297
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinxext-opengraph/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hm, however, when I try to build I see the following failures:
 
-diff --git a/pkgs/development/python-modules/sphinxext-opengraph/default.nix b/pkgs/development/python-modules/sphinxext-opengraph/default.nix
-index b333d508e106..2f5f1a58d6f7 100644
---- a/pkgs/development/python-modules/sphinxext-opengraph/default.nix
-+++ b/pkgs/development/python-modules/sphinxext-opengraph/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "sphinxext-opengraph";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "wpilibsuite";
-     repo = "sphinxext-opengraph";
--    rev = "v${version}";
--    hash = "sha256-KzbtuDTMXsp9yf3hiiG6VzpUbSEm3bOtujApsG37H14=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-N8448GHg/lR7z7Y4F4vO7z+wAeaboo8Cj0X+HSyToAA=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+```
+/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer.Rating/BTCPayServer.Rating.csproj : error NU1101: Unable to find package runtime.any.System.Collections. No packages exist with this id in source(s): nugetSource [/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer/BTCPayServer.csproj]
+/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer.Rating/BTCPayServer.Rating.csproj : error NU1101: Unable to find package runtime.unix.Microsoft.Win32.Primitives. No packages exist with this id in source(s): nugetSource [/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer/BTCPayServer.csproj]
+/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer.Rating/BTCPayServer.Rating.csproj : error NU1101: Unable to find package runtime.unix.System.Console. No packages exist with this id in source(s): nugetSource [/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer/BTCPayServer.csproj]
+/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer.Rating/BTCPayServer.Rating.csproj : error NU1101: Unable to find package runtime.unix.System.Diagnostics.Debug. No packages exist with this id in source(s): nugetSource [/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer/BTCPayServer.csproj]
+/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer.Rating/BTCPayServer.Rating.csproj : error NU1101: Unable to find package runtime.any.System.Diagnostics.Tools. No packages exist with this id in source(s): nugetSource [/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer/BTCPayServer.csproj]
+/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer.Rating/BTCPayServer.Rating.csproj : error NU1101: Unable to find package runtime.any.System.Diagnostics.Tracing. No packages exist with this id in source(s): nugetSource [/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer/BTCPayServer.csproj]
+/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer.Rating/BTCPayServer.Rating.csproj : error NU1101: Unable to find package runtime.any.System.Globalization. No packages exist with this id in source(s): nugetSource [/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer/BTCPayServer.csproj]
+/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer.Rating/BTCPayServer.Rating.csproj : error NU1101: Unable to find package runtime.any.System.Globalization.Calendars. No packages exist with this id in source(s): nugetSource [/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer/BTCPayServer.csproj]
+/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer.Rating/BTCPayServer.Rating.csproj : error NU1101: Unable to find package runtime.any.System.IO. No packages exist with this id in source(s): nugetSource [/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer/BTCPayServer.csproj]
+/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer.Rating/BTCPayServer.Rating.csproj : error NU1101: Unable to find package runtime.unix.System.IO.FileSystem. No packages exist with this id in source(s): nugetSource [/private/tmp/nix-build-btcpayserver-1.7.3.drv-0/source/BTCPayServer/BTCPayServer.csproj]
+...
+```
+
+Can you please advise @IvarWithoutBones @corngood ?
