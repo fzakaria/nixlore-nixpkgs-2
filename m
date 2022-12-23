@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunshine: 0.15.0 -> 0.16.0
-Date: Fri, 23 Dec 2022 13:55:28 +0000
-Message-ID: <207184.c1363972182@nixpkgs.nixlore.dev>
-In-Reply-To: <207184@nixpkgs.nixlore.dev>
-References: <207184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2: 5.7.8 -> 5.8.0
+Date: Fri, 23 Dec 2022 13:58:24 +0000
+Message-ID: <207400.c1363974413@nixpkgs.nixlore.dev>
+In-Reply-To: <207400@nixpkgs.nixlore.dev>
+References: <207400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207184#issuecomment-1363972182
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207400#issuecomment-1363974413
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1588
+Iaito won't [build](https://gist.github.com/azahi/20e50122dc338c9258ef8e30784ed798) if we only bump radare2. I think we should also [bump](https://github.com/radareorg/iaito/releases/tag/5.8.0) Iaito itself in the scope of this PR.
