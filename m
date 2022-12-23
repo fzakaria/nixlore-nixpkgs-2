@@ -1,23 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-22.11 - iteration 2 - 2022-12-19
-Date: Fri, 23 Dec 2022 10:50:46 +0000
-Message-ID: <206838.rc1056241198@nixpkgs.nixlore.dev>
-In-Reply-To: <206838.rc1056232289@nixpkgs.nixlore.dev>
-References: <206838@nixpkgs.nixlore.dev> <206838.rc1056232289@nixpkgs.nixlore.dev>
+Subject: Re: RetroArch UI missing icons / looks ugly
+Date: Fri, 23 Dec 2022 11:39:14 +0000
+Message-ID: <206696.c1363879950@nixpkgs.nixlore.dev>
+In-Reply-To: <206696@nixpkgs.nixlore.dev>
+References: <206696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838#discussion_r1056241198
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206696#issuecomment-1363879950
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-> @@ -26,6 +26,10 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-8x1EW0jmfihM8gZxfMFwq2PL5P1/eagnk7dyKF54/bs=";
->    };
->  
-> +  patches = [
-> +    ./3.39.4-autoconf-CVE-2022-46908.patch
+Upstreamed a few changes: https://github.com/libretro/RetroArch/pull/14756
 
-And it won't be keeping a security problem open in lxd?
+I still don't know how to properly hardcode the core info files, so for now we will still need out-of-tree patches. But with this PR above we can practically drop the assets patch (except for the part where we change it to always load from the defaults, but this is trivial).
