@@ -1,15 +1,17 @@
-From: "rumpelsepp" <rumpelsepp@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gallia: 1.0.3 -> 1.1.4
-Date: Fri, 23 Dec 2022 11:41:59 +0000
-Message-ID: <206209.c1363881704@nixpkgs.nixlore.dev>
-In-Reply-To: <206209@nixpkgs.nixlore.dev>
-References: <206209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsautocomplete: init at 0.58.2
+Date: Fri, 23 Dec 2022 11:57:36 +0000
+Message-ID: <206407.r1228888906@nixpkgs.nixlore.dev>
+In-Reply-To: <206407@nixpkgs.nixlore.dev>
+References: <206407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206209#issuecomment-1363881704
-X-GitHub-Login: rumpelsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206407#pullrequestreview-1228888906
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I figure, I fixed it.
+Approved.
+
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
