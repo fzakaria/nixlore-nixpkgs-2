@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix typos
-Date: Fri, 23 Dec 2022 10:48:38 +0000
-Message-ID: <206646.c1363842616@nixpkgs.nixlore.dev>
-In-Reply-To: <206646@nixpkgs.nixlore.dev>
-References: <206646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-22.11 - iteration 2 - 2022-12-19
+Date: Fri, 23 Dec 2022 10:50:46 +0000
+Message-ID: <206838.rc1056241198@nixpkgs.nixlore.dev>
+In-Reply-To: <206838.rc1056232289@nixpkgs.nixlore.dev>
+References: <206838@nixpkgs.nixlore.dev> <206838.rc1056232289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206646#issuecomment-1363842616
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838#discussion_r1056241198
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+> @@ -26,6 +26,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-8x1EW0jmfihM8gZxfMFwq2PL5P1/eagnk7dyKF54/bs=";
+>    };
+>  
+> +  patches = [
+> +    ./3.39.4-autoconf-CVE-2022-46908.patch
 
-https://discourse.nixos.org/t/tweag-nix-dev-update-42/24204/1
+And it won't be keeping a security problem open in lxd?
