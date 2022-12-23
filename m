@@ -1,25 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dependency-injector: 4.40.0 -> 4.41.0
-Date: Fri, 23 Dec 2022 20:07:55 +0000
-Message-ID: <207168.rc1056630812@nixpkgs.nixlore.dev>
-In-Reply-To: <207168.patch.a389d498603d@nixpkgs.nixlore.dev>
-References: <207168@nixpkgs.nixlore.dev> <207168.patch.a389d498603d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.yoda: 1.9.6 -> 1.9.7
+Date: Fri, 23 Dec 2022 20:08:41 +0000
+Message-ID: <207439.r1229383345@nixpkgs.nixlore.dev>
+In-Reply-To: <207439@nixpkgs.nixlore.dev>
+References: <207439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207168#discussion_r1056630812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207439#pullrequestreview-1229383345
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dependency-injector/default.nix b/pkgs/development/python-modules/dependency-injector/default.nix
-> @@ -72,6 +73,10 @@ buildPythonPackage rec {
->      "tests/unit/wiring/test_*_py36.py"
->    ];
->  
-> +  passthru.updateScript = nix-update-script {
-> +    attrPath = "python3Packages.dependency-injector";
-> +  };
-> +
+Approved.
 
-Python modules are usually updated with `nix-update`.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
