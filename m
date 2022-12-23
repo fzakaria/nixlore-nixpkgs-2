@@ -1,64 +1,79 @@
-From: "Sylvain Fankhauser" <sephi@fhtagn.top>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] python3Packages.django-admin-sortable2: init at 2.1.4
-Date: Fri, 23 Dec 2022 14:01:32 +0000
-Message-ID: <207420.patch.840fdc7c70e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] python3Packages.django-rest-registration: add changelog to meta
+Date: Fri, 23 Dec 2022 14:01:33 +0000
+Message-ID: <207420.patch.3f3607724fbe@nixpkgs.nixlore.dev>
 In-Reply-To: <207420@nixpkgs.nixlore.dev>
 References: <207420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/840fdc7c70e2ee7851a26ba5e147b7d89e514eaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/3f3607724fbe3adbcc7a4142f3224bef73357eed
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-admin-sortable2/default.nix        | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-admin-sortable2/default.nix
+ .../django-rest-registration/default.nix      | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-admin-sortable2/default.nix b/pkgs/development/python-modules/django-admin-sortable2/default.nix
-new file mode 100644
-index 000000000000..7f53c238d5d5
---- /dev/null
-+++ b/pkgs/development/python-modules/django-admin-sortable2/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildPythonPackage, django_4, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "django-admin-sortable2";
-+  version = "2.1.4";
-+
-+  src = fetchPypi {
-+    inherit version pname;
-+    sha256 = "sha256-fcCP8PvOWFlQL4CdEIwElfOw2UYJJp6u27EjfgMISss=";
-+  };
-+
-+  propagatedBuildInputs = [ django_4 ];
-+
-+  pythonImportsCheck = [ "adminsortable2" ];
-+
-+  # Tests are very slow (end-to-end with playwright)
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Generic drag-and-drop ordering for objects in the Django admin interface";
-+    homepage = "https://github.com/jrief/django-admin-sortable2";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ sephi ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 38103581da5a..c5f77a0f6576 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2469,6 +2469,8 @@ self: super: with self; {
-   # Current latest
-   django_4 = callPackage ../development/python-modules/django/4.nix { };
+diff --git a/pkgs/development/python-modules/django-rest-registration/default.nix b/pkgs/development/python-modules/django-rest-registration/default.nix
+index 5abdd284f49e..c1605a93d39e 100644
+--- a/pkgs/development/python-modules/django-rest-registration/default.nix
++++ b/pkgs/development/python-modules/django-rest-registration/default.nix
+@@ -1,11 +1,11 @@
+ { lib
+-, fetchFromGitHub
+ , buildPythonPackage
+-, python
+-, pytestCheckHook
+ , django
+ , djangorestframework
++, fetchFromGitHub
+ , pytest-django
++, pytestCheckHook
++, pythonOlder
+ }:
  
-+  django-admin-sortable2 = callPackage ../development/python-modules/django-admin-sortable2 { };
-+
-   django-allauth = callPackage ../development/python-modules/django-allauth { };
+ buildPythonPackage rec {
+@@ -13,18 +13,28 @@ buildPythonPackage rec {
+   version = "0.7.3";
+   format = "setuptools";
  
-   django-anymail = callPackage ../development/python-modules/django-anymail { };
++  disabled = pythonOlder "3.7";
++
+   src = fetchFromGitHub {
+     owner = "apragacz";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-JoIeVjl5s60ilq9kU28Jo+GaYRKU61hoqy1GzYmMdZQ=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-JoIeVjl5s60ilq9kU28Jo+GaYRKU61hoqy1GzYmMdZQ=";
+   };
+ 
+-  propagatedBuildInputs = [ django djangorestframework ];
++  propagatedBuildInputs = [
++    django
++    djangorestframework
++  ];
+ 
+-  checkInputs = [ pytestCheckHook pytest-django ];
++  checkInputs = [
++    pytestCheckHook
++    pytest-django
++  ];
+ 
+-  pythonImportsCheck = [ "rest_registration" ];
++  pythonImportsCheck = [
++    "rest_registration"
++  ];
+ 
+   disabledTests = [
+     # This test fails on Python 3.10
+@@ -36,6 +46,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "User-related REST API based on the awesome Django REST Framework";
+     homepage = "https://github.com/apragacz/django-rest-registration/";
++    changelog = "https://github.com/apragacz/django-rest-registration/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ sephi ];
+   };
