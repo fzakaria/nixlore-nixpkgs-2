@@ -1,27 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mod_python: 3.5.0 -> unstable-2022-10-18, mod_wsgi2: remove, mod_wsgi: refactor derivation
-Date: Fri, 23 Dec 2022 20:19:57 +0000
-Message-ID: <207464.rc1056634207@nixpkgs.nixlore.dev>
-In-Reply-To: <207464.patch.48ba7f97df51@nixpkgs.nixlore.dev>
-References: <207464@nixpkgs.nixlore.dev> <207464.patch.48ba7f97df51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Preemptive fix for removal of configure in Verdi and related projects.
+Date: Fri, 23 Dec 2022 20:20:40 +0000
+Message-ID: <207460.rc1056634445@nixpkgs.nixlore.dev>
+In-Reply-To: <207460.patch.f061c452a62b@nixpkgs.nixlore.dev>
+References: <207460@nixpkgs.nixlore.dev> <207460.patch.f061c452a62b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207464#discussion_r1056634207
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207460#discussion_r1056634445
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-modules/mod_python/default.nix b/pkgs/servers/http/apache-modules/mod_python/default.nix
-> @@ -1,36 +1,32 @@
-> -{ lib, stdenv, fetchurl, apacheHttpd, python2, libintl }:
-> +{ lib, stdenv, fetchFromGitHub, apacheHttpd, python3, libintl }:
+> diff --git a/pkgs/development/coq-modules/Cheerios/default.nix b/pkgs/development/coq-modules/Cheerios/default.nix
+> @@ -9,5 +9,9 @@ with lib; mkCoqDerivation {
+>    release."20200201".sha256 = "1h55s6lk47bk0lv5ralh81z55h799jbl9mhizmqwqzy57y8wqgs1";
 >  
->  stdenv.mkDerivation rec {
->    pname = "mod_python";
-> -  version = "3.5.0";
-> +  version = "unstable-2022-10-18";
+>    propagatedBuildInputs = [ StructTact ];
+> -  preConfigure = "patchShebangs ./configure";
+> +  preConfigure = ''
+> +    if [ -f ./configure ]; then
+> +      patchShebangs ./configure";
 
-Upstream recommends usage of `master` branch, see https://modpython.org/:
+```suggestion
+      patchShebangs ./configure
+```
 
-> Mod_python is going to be maintained on Github from here on. There is no plan for additional releases, the latest code is the [master](https://github.com/grisha/mod_python) branch, which will be kept as stable as possible. For issues and questions please use Github.
+Same below
