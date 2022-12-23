@@ -1,35 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] python311Packages: Recurse into package set
-Date: Fri, 23 Dec 2022 19:37:22 +0000
-Message-ID: <207458.patch.52037c7811a2@nixpkgs.nixlore.dev>
-In-Reply-To: <207458@nixpkgs.nixlore.dev>
-References: <207458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ulogd: init at 2.0.8
+Date: Fri, 23 Dec 2022 19:37:23 +0000
+Message-ID: <207453.rc1056621719@nixpkgs.nixlore.dev>
+In-Reply-To: <207453.patch.bcbedfeefc21@nixpkgs.nixlore.dev>
+References: <207453@nixpkgs.nixlore.dev> <207453.patch.bcbedfeefc21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207458/commits/52037c7811a29bf2caedcaae91d12eba9660a41a
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207453#discussion_r1056621719
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.11 is the latest stable release that we are going to support,
-together with 3.10, in NixOS 23.05. The default python version will
-remain at 3.10, but 3.11 packages will be built on Hydra and provided
-from the binary cache.
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/logging/ulogd.nix b/nixos/modules/services/logging/ulogd.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +let
+> +  cfg = config.services.ulogd;
+> +  settingsFormat = pkgs.formats.ini { };
+> +  settingsFile = settingsFormat.generate "ulogd.conf" cfg.settings;
+> +in {
+> +  options = {
+> +    services.ulogd = {
+> +      enable = mkEnableOption (lib.mdDoc ''ulogd'');
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c050fd248b55..e1585a618bcb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16285,7 +16285,7 @@ with pkgs;
-   python38Packages = python38.pkgs;
-   python39Packages = python39.pkgs;
-   python310Packages = recurseIntoAttrs python310.pkgs;
--  python311Packages = python311.pkgs;
-+  python311Packages = recurseIntoAttrs python311.pkgs;
-   python312Packages = python312.pkgs;
-   pypyPackages = pypy.pkgs;
-   pypy2Packages = pypy2.pkgs;
+`lib.mdDoc "ulogd"`
