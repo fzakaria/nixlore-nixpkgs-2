@@ -1,15 +1,15 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WebCord
-Date: Fri, 09 Dec 2022 11:29:52 +0000
-Message-ID: <183061.c1344192549@nixpkgs.nixlore.dev>
-In-Reply-To: <183061@nixpkgs.nixlore.dev>
-References: <183061@nixpkgs.nixlore.dev>
+Subject: Re: Packaging historical interfaces for opensmtpd
+Date: Fri, 23 Dec 2022 21:52:47 +0000
+Message-ID: <183092.c1364356114@nixpkgs.nixlore.dev>
+In-Reply-To: <183092@nixpkgs.nixlore.dev>
+References: <183092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183061#issuecomment-1344192549
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183092#issuecomment-1364356114
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there anything that would stop this package from running on i686?
+I'm going to try to move away from opensmtpd so won't be doing work on the package but will happily review/merge sensible changes.
