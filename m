@@ -1,36 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geekbench: 5.4.5 -> 5.4.6
-Date: Fri, 23 Dec 2022 01:55:10 +0000
-Message-ID: <207358.patch.9e6d466232c5@nixpkgs.nixlore.dev>
-In-Reply-To: <207358@nixpkgs.nixlore.dev>
-References: <207358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kivy: 2.0.0 -> 2.1.0
+Date: Fri, 23 Dec 2022 01:56:37 +0000
+Message-ID: <207357.c1363535034@nixpkgs.nixlore.dev>
+In-Reply-To: <207357@nixpkgs.nixlore.dev>
+References: <207357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207358/commits/9e6d466232c5f0ee0b661f14207077139662f93e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207357#issuecomment-1363535034
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/geekbench/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+removed the comment about the removed patch too
 
-diff --git a/pkgs/tools/misc/geekbench/default.nix b/pkgs/tools/misc/geekbench/default.nix
-index ba9117a29722..77be76f2d2ed 100644
---- a/pkgs/tools/misc/geekbench/default.nix
-+++ b/pkgs/tools/misc/geekbench/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "geekbench";
--  version = "5.4.5";
-+  version = "5.4.6";
- 
-   src = fetchurl {
-     url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
--    sha256 = "sha256-JA9bvRb8u0qG6ZsQR9qJ3yaV9ni/MkdWo9xRtmPp92I=";
-+    sha256 = "sha256-fCS6cSD3w2EbLL1yNfH+NKxswRUY4zyCR07gKGXW4Yc=";
-   };
- 
-   dontConfigure = true;
+this comment was added along with switching from fetchPypi to fetchFromGitHub
+i'm not aware of a reason to switch back to fetchPypi
