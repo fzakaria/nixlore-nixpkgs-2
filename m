@@ -1,19 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: make gzipped docker images faster to update by rsync
-Date: Fri, 23 Dec 2022 12:04:27 +0000
-Message-ID: <207403.c1363896956@nixpkgs.nixlore.dev>
-In-Reply-To: <207403@nixpkgs.nixlore.dev>
-References: <207403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.14-RC2 -> 1.14-RC3
+Date: Fri, 23 Dec 2022 12:09:27 +0000
+Message-ID: <207375.r1228901326@nixpkgs.nixlore.dev>
+In-Reply-To: <207375@nixpkgs.nixlore.dev>
+References: <207375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207403#issuecomment-1363896956
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207375#pullrequestreview-1228901326
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit doesn't include any description, does it?
+Approved.
 
-I would have expected something like
-
-> This passes `--rsyncable` / `-R` to `pigz` for input-determined block locations, to improve rsync-ability.
+Reviewed-by: romildo <romildo@users.noreply.github.com>
