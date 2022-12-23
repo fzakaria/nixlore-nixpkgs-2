@@ -1,27 +1,17 @@
-From: "FranciscoKurpiel" <FranciscoKurpiel@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildFHSUserEnv` doesn't works with nix-shell shebang `-i` pattern
-Date: Tue, 20 Dec 2022 14:18:49 +0000
-Message-ID: <153693.c1359436087@nixpkgs.nixlore.dev>
-In-Reply-To: <153693@nixpkgs.nixlore.dev>
-References: <153693@nixpkgs.nixlore.dev>
+Subject: Re: Maui Shell: convergent shell for desktops, tablets, and phones.
+Date: Fri, 23 Dec 2022 10:58:44 +0000
+Message-ID: <153657.c1363850077@nixpkgs.nixlore.dev>
+In-Reply-To: <153657@nixpkgs.nixlore.dev>
+References: <153657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153693#issuecomment-1359436087
-X-GitHub-Login: FranciscoKurpiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153657#issuecomment-1363850077
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not stale; The issue affects me as well. Also can't use `nix-shell --run "command"`, making `buildFHSUserEnv` quite limited.
+Maui Shell is packaged https://github.com/NixOS/nixpkgs/pull/205800
 
-```
-➜  events3 git:(nix) ✗ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.82, NixOS, 22.11 (Raccoon), 22.11.968.9d692a724e7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos-22.11"`
- - channels(xyko): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+Modules for configuring and enable it are still missing. Since maui-shell is a relatively new project, I'm fine leaving it as it is and working further on it while upstream releases new versions :)
