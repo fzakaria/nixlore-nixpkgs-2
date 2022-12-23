@@ -1,17 +1,22 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tautulli: 2.10.5 -> 2.11.1
-Date: Fri, 23 Dec 2022 18:45:02 +0000
-Message-ID: <207334.c1364179518@nixpkgs.nixlore.dev>
-In-Reply-To: <207334@nixpkgs.nixlore.dev>
-References: <207334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbxplorer: use fetch-deps instead of custom create-deps.sh
+Date: Fri, 23 Dec 2022 18:46:18 +0000
+Message-ID: <207450.rc1056569785@nixpkgs.nixlore.dev>
+In-Reply-To: <207450.patch.4fea980bdea2@nixpkgs.nixlore.dev>
+References: <207450@nixpkgs.nixlore.dev> <207450.patch.4fea980bdea2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207334#issuecomment-1364179518
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207450#discussion_r1056569785
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! If you want to take over this package, that would be great. Sorry I haven’t been able to keep up with it; I wouldn’t want to be an obstacle.
+> diff --git a/pkgs/applications/blockchains/btcpayserver/update.sh b/pkgs/applications/blockchains/btcpayserver/update.sh
+> @@ -9,4 +9,4 @@ echo "Updating nbxplorer"
+>  echo
+>  echo "Updating btcpayserver"
+>  # Include Razor SDK packages in deps.nix
+> -../nbxplorer/util/update-common.sh btcpayserver deps.nix '"/p:Configuration="Altcoins-Release" /p:RazorCompileOnBuild=false'
 
-No problem since I use tautulli I'm interested in keeping it updated. Should I remove you from the maintainer? I don't think it makes a difference if you are in the maintainer list.
+`RazorCompileOnBuild` doesn't appear to be needed, but I've only built this on linux-x64
