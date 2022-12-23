@@ -1,40 +1,21 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] linux/hardened/patches/6.0: 6.0.13-hardened1 -> 6.0.15-hardened1
-Date: Fri, 23 Dec 2022 10:56:00 +0000
-Message-ID: <207407.patch.e2911d022051@nixpkgs.nixlore.dev>
-In-Reply-To: <207407@nixpkgs.nixlore.dev>
-References: <207407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: document what `scriptArgs` is for
+Date: Fri, 23 Dec 2022 11:06:42 +0000
+Message-ID: <207268.c1363856217@nixpkgs.nixlore.dev>
+In-Reply-To: <207268@nixpkgs.nixlore.dev>
+References: <207268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207407/commits/e2911d022051066f6db6458b95a13f5e259f13b1
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207268#issuecomment-1363856217
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ecc5414ce18550f6bbd0b4b7945055f23803262)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> that would require changing the manpage syntax to something like `[systemd.unit(5)]`, unless i'm misunderstanding?
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index f67c9feef441..ca8d5f90f660 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "6.0": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.0.13-hardened1.patch",
--            "sha256": "0v037rg3h8khjdr1hhkpqv2xb9g5vc7dklxf8zidaww27gb2g528",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.0.13-hardened1/linux-hardened-6.0.13-hardened1.patch"
-+            "name": "linux-hardened-6.0.15-hardened1.patch",
-+            "sha256": "0v7aqxa6ba2jkx1dd9axr9vsnn3pbq30vwfd0akc72zc8c5zll1r",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.0.15-hardened1/linux-hardened-6.0.15-hardened1.patch"
-         },
--        "sha256": "191dlxcmbx8vy6z2k04jq2kr6hwnaknsnsyycvqnjmvmdf6i3lq8",
--        "version": "6.0.13"
-+        "sha256": "08389890gq4b9vkvrb22lzkr4blkn3a5ma074ns19gl89wyyp16l",
-+        "version": "6.0.15"
-     }
- }
+not necessarily. once we actually render from markdown to html/manpages/… directly each renderer can process the manpage tag as appropriate, the default being "the traditional text representation" and the html renderer overriding that to wrap it in a link.
+
+> But then other documents would have to append the footer everywhere
+
+was thinking about *only* option docs for that suggestion. if the manpage maps are json the option docs build process could load them and set them as a default map for eg `documentation.nixos.options.manpageLinks`, which would be formatted and appended to the markdown document before rendering. but that's all a long way out anyway :(
