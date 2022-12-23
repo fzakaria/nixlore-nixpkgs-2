@@ -1,53 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] python3Packages.pytest-playwright: add changelog to meta
-Date: Fri, 23 Dec 2022 14:01:36 +0000
-Message-ID: <207420.patch.342848bb5922@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] python310Packages.pytest-base-url: add changelog to meta
+Date: Fri, 23 Dec 2022 14:01:37 +0000
+Message-ID: <207420.patch.7e5d00e0ec5e@nixpkgs.nixlore.dev>
 In-Reply-To: <207420@nixpkgs.nixlore.dev>
 References: <207420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/342848bb592289e71aa30c97b0f2e2da229a5344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/7e5d00e0ec5ec4e516c4357aa769d4412612df5a
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-playwright/default.nix             | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ .../pytest-base-url/default.nix               | 33 ++++++++++++++-----
+ 1 file changed, 25 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-playwright/default.nix b/pkgs/development/python-modules/pytest-playwright/default.nix
-index 033205af05b4..9e620a6210a4 100644
---- a/pkgs/development/python-modules/pytest-playwright/default.nix
-+++ b/pkgs/development/python-modules/pytest-playwright/default.nix
-@@ -8,29 +8,38 @@
- , python-slugify
- , pythonOlder
- , setuptools-scm
--, python
- , django
+diff --git a/pkgs/development/python-modules/pytest-base-url/default.nix b/pkgs/development/python-modules/pytest-base-url/default.nix
+index 02b90f742097..d388c840a008 100644
+--- a/pkgs/development/python-modules/pytest-base-url/default.nix
++++ b/pkgs/development/python-modules/pytest-base-url/default.nix
+@@ -6,6 +6,7 @@
+ , pytest-localserver
+ , requests
+ , pytestCheckHook
++, pythonOlder
  }:
  
  buildPythonPackage rec {
-   pname = "pytest-playwright";
-   version = "0.3.0";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.7";
+@@ -13,28 +14,44 @@ buildPythonPackage rec {
+   version = "2.0.0";
+   format = "pyproject";
  
++  disabled = pythonOlder "3.7";
++
    src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "playwright-pytest";
+     owner = "pytest-dev";
+     repo = pname;
 -    rev = "v${version}";
+-    sha256 = "sha256-v6pLejWNeb9Do6x2EJqmLKj8DNqcMtmYIs+7iDYsbjk=";
 +    rev = "refs/tags/v${version}";
-     hash = "sha256-fHzQxbQBSEkCFu/ualjzSmIt3SiEa2ktTvIJKPZLT9Q=";
++    hash = "sha256-v6pLejWNeb9Do6x2EJqmLKj8DNqcMtmYIs+7iDYsbjk=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
--  nativeBuildInputs = [ setuptools-scm ];
+-  nativeBuildInputs = [ poetry-core ];
 +  nativeBuildInputs = [
-+    setuptools-scm
++    poetry-core
 +  ];
  
 -  buildInputs = [ pytest ];
@@ -55,28 +53,31 @@ index 033205af05b4..9e620a6210a4 100644
 +    pytest
 +  ];
  
--  propagatedBuildInputs = [ playwright pytest-base-url python-slugify ];
+-  propagatedBuildInputs = [ requests ];
 +  propagatedBuildInputs = [
-+    playwright
-+    pytest-base-url
-+    python-slugify
++    requests
 +  ];
  
-   # Most of the tests rely on network access, or on unavailable browsers such as
-   # msedge, chrome or webkit
-@@ -40,11 +49,14 @@ buildPythonPackage rec {
-     export PLAYWRIGHT_BROWSERS_PATH=${playwright.browsers}
-   '';
+-  checkInputs = [ pytestCheckHook pytest-localserver ];
++  checkInputs = [
++    pytestCheckHook
++    pytest-localserver
++  ];
  
--  pythonImportsCheck = [ "pytest_playwright" ];
+-  pytestFlagsArray = [ "tests" ];
++  pytestFlagsArray = [
++    "tests"
++  ];
+ 
+-  pythonImportsCheck = [ "pytest_base_url" ];
 +  pythonImportsCheck = [
-+    "pytest_playwright"
++    "pytest_base_url"
 +  ];
  
    meta = with lib; {
-     description = "Pytest plugin to write end-to-end browser tests with Playwright";
-     homepage = "https://github.com/microsoft/playwright-pytest";
-+    changelog = "https://github.com/microsoft/playwright-pytest/releases/tag/v${version}";
-     license = licenses.asl20;
+     description = "pytest plugin for URL based tests";
+     homepage = "https://github.com/pytest-dev/pytest-base-url";
++    changelog = "https://github.com/pytest-dev/pytest-base-url/blob/v${version}/CHANGES.rst";
+     license = licenses.mpl20;
      maintainers = with maintainers; [ sephi ];
    };
