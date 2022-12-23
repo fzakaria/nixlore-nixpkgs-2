@@ -1,21 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.hole: 0.7.0 -> 0.8.0
-Date: Fri, 23 Dec 2022 21:31:07 +0000
-Message-ID: <207469.c1364346673@nixpkgs.nixlore.dev>
-In-Reply-To: <207469@nixpkgs.nixlore.dev>
-References: <207469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] code-server: 4.0.1 -> 4.8.3
+Date: Fri, 23 Dec 2022 21:36:35 +0000
+Message-ID: <207470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207469#issuecomment-1364346673
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207470
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 207469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #198791.
 
-  3 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- home-assistant-component-tests.pi_hole
-- python310Packages.hole
-- python39Packages.hole
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207470
+base-commit: 289bb21a4e949a33b53db8811553aae370b1bbc2
