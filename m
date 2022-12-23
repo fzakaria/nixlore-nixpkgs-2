@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: add ssh-agent socket support in programs.ssh.startAgent
-Date: Thu, 22 Dec 2022 17:05:07 +0000
-Message-ID: <169155.c1363107677@nixpkgs.nixlore.dev>
-In-Reply-To: <169155@nixpkgs.nixlore.dev>
-References: <169155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.beancount-black: init at 0.1.13
+Date: Fri, 23 Dec 2022 13:31:43 +0000
+Message-ID: <169195.c1363955948@nixpkgs.nixlore.dev>
+In-Reply-To: <169195@nixpkgs.nixlore.dev>
+References: <169195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169155#issuecomment-1363107677
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169195#issuecomment-1363955948
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will give it a try.
+@RaitoBezarius done.
