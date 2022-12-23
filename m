@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RetroArch UI missing icons / looks ugly
-Date: Fri, 23 Dec 2022 12:20:57 +0000
-Message-ID: <206696.c1363909250@nixpkgs.nixlore.dev>
-In-Reply-To: <206696@nixpkgs.nixlore.dev>
-References: <206696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp: 0.3.1 -> 0.3.2
+Date: Fri, 23 Dec 2022 12:21:36 +0000
+Message-ID: <206898.merged.1671798096@nixpkgs.nixlore.dev>
+In-Reply-To: <206898@nixpkgs.nixlore.dev>
+References: <206898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206696#issuecomment-1363909250
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206898
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstreamed core info patch: https://github.com/libretro/RetroArch/pull/14761.
-
-With the changes now the patches are trivial: https://github.com/thiagokokada/nixpkgs/commit/a5aaa9a0fe686dc8a179d219ae03a610c950c8a0
+Merged into master as b87dd4348418f81ed6ff1ea71d42266edf86ccd4.
