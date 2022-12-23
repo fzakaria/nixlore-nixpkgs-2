@@ -1,31 +1,17 @@
-From: "Jakob Leifhelm" <jakob.leifhelm@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argyllcms: Fix udev rules
-Date: Fri, 23 Dec 2022 10:48:22 +0000
-Message-ID: <207405.patch.d5ae928ba3e4@nixpkgs.nixlore.dev>
-In-Reply-To: <207405@nixpkgs.nixlore.dev>
-References: <207405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc,nixos/doc: minor cleanups
+Date: Fri, 23 Dec 2022 10:48:33 +0000
+Message-ID: <207150.c1363842520@nixpkgs.nixlore.dev>
+In-Reply-To: <207150@nixpkgs.nixlore.dev>
+References: <207150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207405/commits/d5ae928ba3e45a29f8bfa2e596ee67bcbf49496e
-X-GitHub-Login: leifhelm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207150#issuecomment-1363842520
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/argyllcms/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/tools/graphics/argyllcms/default.nix b/pkgs/tools/graphics/argyllcms/default.nix
-index 2b17fa796e84..21fc9043801c 100644
---- a/pkgs/tools/graphics/argyllcms/default.nix
-+++ b/pkgs/tools/graphics/argyllcms/default.nix
-@@ -113,7 +113,7 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     rm -v $out/bin/License.txt
-     mkdir -p $out/etc/udev/rules.d
--    sed -i '/udev-acl/d' usb/55-Argyll.rules
-+    sed -i '/udev-acl/d;/usb_id/d;/usb-db/d' usb/55-Argyll.rules
-     cp -v usb/55-Argyll.rules $out/etc/udev/rules.d/
- 
-     sed -i -e 's/^CREATED .*/CREATED "'"$(date -d @$SOURCE_DATE_EPOCH)"'"/g' $out/share/argyllcms/RefMediumGamut.gam
+https://discourse.nixos.org/t/tweag-nix-dev-update-42/24204/1
