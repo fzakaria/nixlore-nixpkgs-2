@@ -1,25 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-22.11 - iteration 2 - 2022-12-19
-Date: Fri, 23 Dec 2022 18:38:18 +0000
-Message-ID: <206838.rc1056566967@nixpkgs.nixlore.dev>
-In-Reply-To: <206838.rc1056232289@nixpkgs.nixlore.dev>
-References: <206838@nixpkgs.nixlore.dev> <206838.rc1056232289@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_[staging]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
+Date: Fri, 23 Dec 2022 19:11:34 +0000
+Message-ID: <206907.c1364249639@nixpkgs.nixlore.dev>
+In-Reply-To: <206907@nixpkgs.nixlore.dev>
+References: <206907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838#discussion_r1056566967
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#issuecomment-1364249639
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-> @@ -26,6 +26,10 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-8x1EW0jmfihM8gZxfMFwq2PL5P1/eagnk7dyKF54/bs=";
->    };
->  
-> +  patches = [
-> +    ./3.39.4-autoconf-CVE-2022-46908.patch
-
-> We need to switch to [canonical/dqlite](https://github.com/canonical/dqlite), it seems. We're currently using a version from _2019_, which somehow works perfectly even after all this time. I'll PR later.
-
-Done in #207449.
+Ah shit, messed up a rebase. Apologies :S
