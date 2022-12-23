@@ -1,42 +1,58 @@
-From: "wfranzini" <wfranzini@users.noreply.github.com>
+From: "Walter Franzini" <w.franzini@quid.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerTools: make gzipped docker images faster to update by rsync
-Date: Fri, 23 Dec 2022 10:42:59 +0000
-Message-ID: <207403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerTools: make gzipped docker images faster to update by rsync
+Date: Fri, 23 Dec 2022 10:43:00 +0000
+Message-ID: <207403.patch.d2b0f9a9f66b@nixpkgs.nixlore.dev>
+In-Reply-To: <207403@nixpkgs.nixlore.dev>
+References: <207403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207403/commits/d2b0f9a9f66bdf175bfedf0ec72f833993f20162
 X-GitHub-Login: wfranzini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This enable the --rsyncable flag of pigz to make docker images faster to update via rsync.
-The size increase should be negligible.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This passes --rsyncable / -R to pigz for input-determined block
+locations, to improve rsync-ability.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207403
-base-commit: b87dd4348418f81ed6ff1ea71d42266edf86ccd4
+ pkgs/build-support/docker/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 3d51c03f97af..bdc93f3643f1 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -486,7 +486,7 @@ rec {
+         inherit (stream) imageName;
+         passthru = { inherit (stream) imageTag; };
+         nativeBuildInputs = [ pigz ];
+-      } "${stream} | pigz -nT > $out";
++      } "${stream} | pigz -nTR > $out";
+ 
+   # 1. extract the base image
+   # 2. create the layer
+@@ -735,7 +735,7 @@ rec {
+         chmod -R a-w image
+ 
+         echo "Cooking the image..."
+-        tar -C image --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --xform s:'^./':: -c . | pigz -nT > $out
++        tar -C image --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --xform s:'^./':: -c . | pigz -nTR > $out
+ 
+         echo "Finished."
+       '';
+@@ -775,7 +775,7 @@ rec {
+     mv repositories image/repositories
+     mv manifest.json image/manifest.json
+     # Create tarball and gzip
+-    tar -C image --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --xform s:'^./':: -c . | pigz -nT > $out
++    tar -C image --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --xform s:'^./':: -c . | pigz -nTR > $out
+   '';
+ 
+ 
+@@ -1220,5 +1220,5 @@ rec {
+         inherit (stream) imageName;
+         passthru = { inherit (stream) imageTag; };
+         nativeBuildInputs = [ pigz ];
+-      } "${stream} | pigz -nT > $out";
++      } "${stream} | pigz -nTR > $out";
+ }
