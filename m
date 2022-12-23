@@ -1,79 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] python3Packages.django-rest-registration: add changelog to meta
-Date: Fri, 23 Dec 2022 14:01:33 +0000
-Message-ID: <207420.patch.3f3607724fbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] python310Packages.django-vite: add changelog to meta
+Date: Fri, 23 Dec 2022 14:01:34 +0000
+Message-ID: <207420.patch.38334be6a955@nixpkgs.nixlore.dev>
 In-Reply-To: <207420@nixpkgs.nixlore.dev>
 References: <207420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/3f3607724fbe3adbcc7a4142f3224bef73357eed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420/commits/38334be6a955bc9d8908543b608d43257d48e89e
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-rest-registration/default.nix      | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ .../python-modules/django-vite/default.nix    | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-rest-registration/default.nix b/pkgs/development/python-modules/django-rest-registration/default.nix
-index 5abdd284f49e..c1605a93d39e 100644
---- a/pkgs/development/python-modules/django-rest-registration/default.nix
-+++ b/pkgs/development/python-modules/django-rest-registration/default.nix
-@@ -1,11 +1,11 @@
- { lib
--, fetchFromGitHub
- , buildPythonPackage
--, python
--, pytestCheckHook
- , django
- , djangorestframework
+diff --git a/pkgs/development/python-modules/django-vite/default.nix b/pkgs/development/python-modules/django-vite/default.nix
+index 551eaf640d6e..9a8a7c5e4617 100644
+--- a/pkgs/development/python-modules/django-vite/default.nix
++++ b/pkgs/development/python-modules/django-vite/default.nix
+@@ -1,26 +1,39 @@
+-{ lib, fetchFromGitHub, buildPythonPackage, django }:
++{ lib
 +, fetchFromGitHub
- , pytest-django
-+, pytestCheckHook
++, buildPythonPackage
++, django
 +, pythonOlder
- }:
++}:
  
  buildPythonPackage rec {
-@@ -13,18 +13,28 @@ buildPythonPackage rec {
-   version = "0.7.3";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
+   pname = "django-vite";
+   version = "2.0.2";
++  format = "setuptools";
 +
++  disabled = pythonOlder "3.7";
+ 
    src = fetchFromGitHub {
-     owner = "apragacz";
+     owner = "MrBin99";
      repo = pname;
 -    rev = version;
--    sha256 = "sha256-JoIeVjl5s60ilq9kU28Jo+GaYRKU61hoqy1GzYmMdZQ=";
+-    sha256 = "sha256-lYRFNHTIQBn7CDnWFxSzXELzqEtQcbwHedSZnR7ZtbE=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-JoIeVjl5s60ilq9kU28Jo+GaYRKU61hoqy1GzYmMdZQ=";
++    hash = "sha256-lYRFNHTIQBn7CDnWFxSzXELzqEtQcbwHedSZnR7ZtbE=";
    };
  
--  propagatedBuildInputs = [ django djangorestframework ];
+-  propagatedBuildInputs = [ django ];
 +  propagatedBuildInputs = [
 +    django
-+    djangorestframework
 +  ];
  
--  checkInputs = [ pytestCheckHook pytest-django ];
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-django
-+  ];
+   # Package doesn’t have any tests
+   doCheck = false;
  
--  pythonImportsCheck = [ "rest_registration" ];
+-  pythonImportsCheck = [ "django_vite" ];
 +  pythonImportsCheck = [
-+    "rest_registration"
++    "django_vite"
 +  ];
  
-   disabledTests = [
-     # This test fails on Python 3.10
-@@ -36,6 +46,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "User-related REST API based on the awesome Django REST Framework";
-     homepage = "https://github.com/apragacz/django-rest-registration/";
-+    changelog = "https://github.com/apragacz/django-rest-registration/releases/tag/${version}";
-     license = licenses.mit;
+-    description = " Integration of ViteJS in a Django project.";
++    description = "Integration of ViteJS in a Django project";
+     homepage = "https://github.com/MrBin99/django-vite";
++    changelog = "https://github.com/MrBin99/django-vite/releases/tag/${version}";
+     license = licenses.asl20;
      maintainers = with maintainers; [ sephi ];
    };
