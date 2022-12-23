@@ -1,23 +1,21 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-22.11 - iteration 2 - 2022-12-19
-Date: Fri, 23 Dec 2022 12:38:55 +0000
-Message-ID: <206838.rc1056315617@nixpkgs.nixlore.dev>
-In-Reply-To: <206838.rc1056232289@nixpkgs.nixlore.dev>
-References: <206838@nixpkgs.nixlore.dev> <206838.rc1056232289@nixpkgs.nixlore.dev>
+Subject: Re: enable lxd socket and not service
+Date: Fri, 23 Dec 2022 12:57:42 +0000
+Message-ID: <207048.c1363931864@nixpkgs.nixlore.dev>
+In-Reply-To: <207048@nixpkgs.nixlore.dev>
+References: <207048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206838#discussion_r1056315617
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207048#issuecomment-1363931864
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-> @@ -26,6 +26,10 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-8x1EW0jmfihM8gZxfMFwq2PL5P1/eagnk7dyKF54/bs=";
->    };
->  
-> +  patches = [
-> +    ./3.39.4-autoconf-CVE-2022-46908.patch
+@bjornfor well the same, i'd like for lxd to not start at boot, but start only once i want to use it for example by typing "lxc list".
 
-But back to the question: it seems that dqlite does not include the CLI at all, so it should be safe to remove the patch, as it only affects the CLI.
+i figured out how to do it by doing services.lxd.wantedBy = lib.mkForce []; but that does seems like an ugly solution.
+also the service is still enabled it just never starts by itself.
+
+on other distros you can do stuff like systemctl disable lxd.service and systmectl enable lxd.socket.
+that way the service will start only when you try to use it (for example by running an lxc command).
