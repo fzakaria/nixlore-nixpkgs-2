@@ -1,41 +1,110 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tewisay: unstable-2017-04-14 -> unstable-2022-11-04
-Date: Sat, 24 Dec 2022 23:31:53 +0000
-Message-ID: <207625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tewisay: unstable-2017-04-14 -> unstable-2022-11-04
+Date: Sat, 24 Dec 2022 23:31:54 +0000
+Message-ID: <207625.patch.392d0df157fb@nixpkgs.nixlore.dev>
+In-Reply-To: <207625@nixpkgs.nixlore.dev>
+References: <207625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207625/commits/392d0df157fbab524bee99500f948126638d156c
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Version bump.
-Also old repo was deleted, arch uses this new one so we'll use it as well.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207625
-base-commit: 0c7efbb01a0e05cacb03f3d986c43de311fa2af6
+ pkgs/tools/misc/tewisay/default.nix | 41 ++++++++++++++++-------------
+ pkgs/tools/misc/tewisay/deps.nix    | 21 ---------------
+ 2 files changed, 23 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/tools/misc/tewisay/deps.nix
+
+diff --git a/pkgs/tools/misc/tewisay/default.nix b/pkgs/tools/misc/tewisay/default.nix
+index 3ff7259b9e0a..35b66a093683 100644
+--- a/pkgs/tools/misc/tewisay/default.nix
++++ b/pkgs/tools/misc/tewisay/default.nix
+@@ -1,35 +1,40 @@
+-{ lib, buildGoPackage, fetchFromGitHub, makeWrapper }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, unstableGitUpdater
++}:
+ 
+-buildGoPackage rec {
+-  pname = "tewisay-unstable";
+-  version = "2017-04-14";
+-
+-  goPackagePath = "github.com/lucy/tewisay";
++buildGoModule rec {
++  pname = "tewisay";
++  version = "unstable-2022-11-04";
+ 
++  # lucy deleted the old repo, this is a fork/mirror
+   src = fetchFromGitHub {
+-    owner = "lucy";
++    owner = "raymond-w-ko";
+     repo = "tewisay";
+-    rev = "e3fc38737cedb79d93b8cee07207c6c86db4e488";
+-    sha256 = "1na3xi4z90v8qydcvd3454ia9jg7qhinciy6kvgyz61q837cw5dk";
++    rev = "caa5b0131dda868f656716d2107f02d04d1048d4";
++    hash = "sha256-E492d8P/Bek9xZlJP+k9xvIJEFtA1YrIB/pogvz3wM4=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  vendorHash = "sha256-WcpRJ31kqWA255zfjuWDj0honJgSGdm4ONx2yOKk7/g=";
+ 
+-  goDeps = ./deps.nix;
++  # Currently hard-coded, will be fixed by developer
++  postPatch = ''
++    substituteInPlace main.go \
++      --replace "/usr" "$out"
++  '';
+ 
+   postInstall = ''
+-    install -D -t $out/share/tewisay/cows go/src/${goPackagePath}/cows/*.cow
++    mkdir -p $out/share
++    mv {cows,zsh} $out/share
+   '';
+ 
+-  preFixup = ''
+-    wrapProgram $out/bin/tewisay \
+-      --prefix COWPATH : $out/share/tewisay/cows
+-  '';
++  passthru.updateScript = unstableGitUpdater { };
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/lucy/tewisay";
++    homepage = "https://github.com/raymond-w-ko/tewisay";
+     description = "Cowsay replacement with unicode and partial ansi escape support";
+-    license = licenses.cc0;
++    license = with licenses; [ cc0 ];
+     maintainers = with maintainers; [ Madouura ];
+   };
+ }
+diff --git a/pkgs/tools/misc/tewisay/deps.nix b/pkgs/tools/misc/tewisay/deps.nix
+deleted file mode 100644
+index b6b1356dcf80..000000000000
+--- a/pkgs/tools/misc/tewisay/deps.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
+-[
+-  {
+-    goPackagePath = "github.com/mattn/go-runewidth";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/mattn/go-runewidth";
+-      rev = "97311d9f7767e3d6f422ea06661bc2c7a19e8a5d";
+-      sha256 = "0dxlrzn570xl7gb11hjy1v4p3gw3r41yvqhrffgw95ha3q9p50cg";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/ogier/pflag";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/ogier/pflag";
+-      rev = "45c278ab3607870051a2ea9040bb85fcb8557481";
+-      sha256 = "0620v75wppfd84d95n312wpngcb73cph4q3ivs1h0waljfnsrd5l";
+-    };
+-  }
+-]
