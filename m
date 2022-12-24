@@ -1,15 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] warzone2100: 4.3.1 -> 4.3.2, add nixos test
-Date: Fri, 23 Dec 2022 20:26:04 +0000
-Message-ID: <203001.merged.1671827164@nixpkgs.nixlore.dev>
-In-Reply-To: <203001@nixpkgs.nixlore.dev>
-References: <203001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] indilib pkg, added support for aarm64, added snick as maintainer
+Date: Sat, 24 Dec 2022 01:19:04 +0000
+Message-ID: <202581.rc1056709678@nixpkgs.nixlore.dev>
+In-Reply-To: <202581.rc1046184405@nixpkgs.nixlore.dev>
+References: <202581@nixpkgs.nixlore.dev> <202581.rc1046184405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203001
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202581#discussion_r1056709678
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 289bb21a4e949a33b53db8811553aae370b1bbc2.
+> diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
+> @@ -31,8 +34,25 @@ stdenv.mkDerivation rec {
+> [...]
+> +    libnova
+> +    curl
+> +    cfitsio
+> +    libusb1
+> +    systemd
+> +    zlib
+> +    boost
+> +    pkg-config
+
+https://nixos.org/manual/nixpkgs/unstable/#variables-specifying-dependencies
