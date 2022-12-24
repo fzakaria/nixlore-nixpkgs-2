@@ -1,40 +1,40 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/24] php.packages.phpcs: 3.6.0 -> 3.7.1
-Date: Sat, 24 Dec 2022 18:36:37 +0000
-Message-ID: <207605.patch.7276d00b8f52@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/24] php.packages.phpmd: 2.8.2 -> 2.13.0
+Date: Sat, 24 Dec 2022 18:36:38 +0000
+Message-ID: <207605.patch.9f9d76be973f@nixpkgs.nixlore.dev>
 In-Reply-To: <207605@nixpkgs.nixlore.dev>
 References: <207605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207605/commits/7276d00b8f52bb9bb90690896b46ed78eae1e0f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207605/commits/9f9d76be973fa9cf785cfbf300e63abffa75f0a5
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/phpcs/default.nix | 6 ++++--
+ pkgs/development/php-packages/phpmd/default.nix | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/phpcs/default.nix b/pkgs/development/php-packages/phpcs/default.nix
-index 877f587717da..0e2d886e6d5a 100644
---- a/pkgs/development/php-packages/phpcs/default.nix
-+++ b/pkgs/development/php-packages/phpcs/default.nix
+diff --git a/pkgs/development/php-packages/phpmd/default.nix b/pkgs/development/php-packages/phpmd/default.nix
+index 575d4ec7b460..ba8c0c70c837 100644
+--- a/pkgs/development/php-packages/phpmd/default.nix
++++ b/pkgs/development/php-packages/phpmd/default.nix
 @@ -1,14 +1,15 @@
  { mkDerivation, fetchurl, makeWrapper, lib, php }:
 +
  let
-   pname = "phpcs";
--  version = "3.6.0";
-+  version = "3.7.1";
+   pname = "phpmd";
+-  version = "2.8.2";
++  version = "2.13.0";
  in
  mkDerivation {
    inherit pname version;
  
    src = fetchurl {
-     url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcs.phar";
--    sha256 = "0sdi78hrwd3r5p1b38qmp89m41kfszh2qn4n5zhq2dmhsjdhjziz";
-+    sha256 = "sha256-ehQyOhSvn1gwLRVEJJLuEHaozXLAGKgWy0SWW/OpsBU=";
+     url = "https://github.com/phpmd/phpmd/releases/download/${version}/phpmd.phar";
+-    sha256 = "1i8qgzxniw5d8zjpypalm384y7qfczapfq70xmg129laq6xiqlqb";
++    sha256 = "LNR7qT3KIhIeq9WPdXVGsnuzzXN4ze/juDMpt1Ke/A0=";
    };
  
    dontUnpack = true;
@@ -42,7 +42,7 @@ index 877f587717da..0e2d886e6d5a 100644
    '';
  
    meta = with lib; {
-+    changelog = "https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/${version}";
-     description = "PHP coding standard tool";
++    changelog = "https://github.com/phpmd/phpmd/releases/tag/${version}";
+     description = "PHP code quality analyzer";
      license = licenses.bsd3;
-     homepage = "https://squizlabs.github.io/PHP_CodeSniffer/";
+     homepage = "https://phpmd.org/";
