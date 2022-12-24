@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.dacite: 1.6.0 -> 1.7.0
-Date: Sat, 24 Dec 2022 04:37:30 +0000
-Message-ID: <207515.patch.79bb27da2192@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.dacite: add changelog to meta
+Date: Sat, 24 Dec 2022 04:37:31 +0000
+Message-ID: <207515.patch.1bd7c66e6418@nixpkgs.nixlore.dev>
 In-Reply-To: <207515@nixpkgs.nixlore.dev>
 References: <207515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207515/commits/79bb27da219283e41a515317d2827499ca36dd57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207515/commits/1bd7c66e6418ff3b92d96d800ad758ccfda94898
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dacite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/dacite/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/dacite/default.nix b/pkgs/development/python-modules/dacite/default.nix
-index ba74695fb5ea..74eb5040d121 100644
+index 74eb5040d121..d95b0155c79c 100644
 --- a/pkgs/development/python-modules/dacite/default.nix
 +++ b/pkgs/development/python-modules/dacite/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "dacite";
--  version = "1.6.0";
-+  version = "1.7.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -16,8 +16,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
      owner = "konradhalas";
      repo = pname;
--    rev = "v${version}";
--    sha256 = "0nv2bnj3bq2v08ac4p583cnpjq2d6bv5isycgji5i5wg1y082a3d";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-+yWvlJcOmqDkHl3JZfPnIV3C4ieSo4FiBvoUZ0+J4N0=";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-+yWvlJcOmqDkHl3JZfPnIV3C4ieSo4FiBvoUZ0+J4N0=";
++    hash = "sha256-+yWvlJcOmqDkHl3JZfPnIV3C4ieSo4FiBvoUZ0+J4N0=";
    };
  
    checkInputs = [
+@@ -36,6 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python helper to create data classes from dictionaries";
+     homepage = "https://github.com/konradhalas/dacite";
++    changelog = "https://github.com/konradhalas/dacite/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
