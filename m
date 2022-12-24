@@ -1,15 +1,16 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why does Jami have a custom ffmpeg?
-Date: Sat, 24 Dec 2022 15:11:14 +0000
-Message-ID: <207574.c1364543460@nixpkgs.nixlore.dev>
-In-Reply-To: <207574@nixpkgs.nixlore.dev>
-References: <207574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinnamon: Fix settings theme thumbnail path + Fix crash with virtual keyboard in screensaver
+Date: Sat, 24 Dec 2022 15:14:05 +0000
+Message-ID: <207579.c1364543805@nixpkgs.nixlore.dev>
+In-Reply-To: <207579@nixpkgs.nixlore.dev>
+References: <207579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207574#issuecomment-1364543460
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207579#issuecomment-1364543805
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know. I just do what upstream does. Jami in AUR uses the plain ffmpeg but I don't knew if it works well.
+~~(nixosTests.cinnamon [does not build on master](https://hydra.nixos.org/build/202852361) currently, [this PR will fix that](//github.com/NixOS/nixpkgs/pull/207546/files))~~
+@ofborg test cinnamon
