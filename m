@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/54] Merge pull request #202600 from risicle/ris-libtiff-CVE-2022-3970-r22.05
-Date: Sat, 24 Dec 2022 16:29:38 +0000
-Message-ID: <207588.patch.365fa63ad621@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/54] Merge staging-next-22.05 into staging-22.05
+Date: Sat, 24 Dec 2022 16:29:39 +0000
+Message-ID: <207588.patch.c301c8e062d1@nixpkgs.nixlore.dev>
 In-Reply-To: <207588@nixpkgs.nixlore.dev>
 References: <207588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207588/commits/365fa63ad621e44ac25887a2afa0f23434ff597e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207588/commits/c301c8e062d13a2eda0255a96585256e6ca01bc8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 365fa63ad621e44ac25887a2afa0f23434ff597e is a merge and has no patch of its own.]
+[nixlore: commit c301c8e062d13a2eda0255a96585256e6ca01bc8 is a merge and has no patch of its own.]
