@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 3.0.1 -> 4.0.0
-Date: Sat, 24 Dec 2022 20:32:17 +0000
-Message-ID: <207564.c1364580709@nixpkgs.nixlore.dev>
-In-Reply-To: <207564@nixpkgs.nixlore.dev>
-References: <207564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libbacktrace: Add support for NIX_DEBUG_INFO_DIRS
+Date: Sat, 24 Dec 2022 20:36:43 +0000
+Message-ID: <207611.c1364581166@nixpkgs.nixlore.dev>
+In-Reply-To: <207611@nixpkgs.nixlore.dev>
+References: <207611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207564#issuecomment-1364580709
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207611#issuecomment-1364581166
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds happily, macos 10.15
+This should target staging IMHO. Putting in draft to avoid mass pings.
