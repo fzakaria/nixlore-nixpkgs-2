@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neil: 0.1.45 -> 0.1.47
-Date: Sat, 24 Dec 2022 20:52:56 +0000
-Message-ID: <207616.patch.00977f8dcf4f@nixpkgs.nixlore.dev>
-In-Reply-To: <207616@nixpkgs.nixlore.dev>
-References: <207616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libbacktrace: Add support for NIX_DEBUG_INFO_DIRS
+Date: Sat, 24 Dec 2022 21:13:53 +0000
+Message-ID: <207611.c1364584420@nixpkgs.nixlore.dev>
+In-Reply-To: <207611@nixpkgs.nixlore.dev>
+References: <207611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207616/commits/00977f8dcf4f3ca1eeb6dd918ae99a7004d5b96b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207611#issuecomment-1364584420
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/neil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/neil/default.nix b/pkgs/development/tools/neil/default.nix
-index 289e90aec31d..e4af4f24e19a 100644
---- a/pkgs/development/tools/neil/default.nix
-+++ b/pkgs/development/tools/neil/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "neil";
--  version = "0.1.45";
-+  version = "0.1.47";
- 
-   src = fetchFromGitHub {
-     owner = "babashka";
-     repo = "neil";
-     rev = "v${version}";
--    sha256 = "sha256-QEeJWR4aBx1DsXjlTanhDSQn91I9JzEitU+Az+wTVFY=";
-+    sha256 = "sha256-fsFIBT1voh6QcGRoGYx10JoKqZuV3xcA+eOo03DYz1s=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Why do you want to target staging? It is not very many rebuilds.
