@@ -1,26 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixup GTK 4 dependents crashing in tests
-Date: Sat, 24 Dec 2022 20:13:03 +0000
-Message-ID: <207546.rc1056869509@nixpkgs.nixlore.dev>
-In-Reply-To: <207546.rc1056862144@nixpkgs.nixlore.dev>
-References: <207546@nixpkgs.nixlore.dev> <207546.rc1056862144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk4:_4.8.2_=E2=86=92_4.8.3?=
+Date: Sat, 24 Dec 2022 20:14:57 +0000
+Message-ID: <207322.c1364579247@nixpkgs.nixlore.dev>
+In-Reply-To: <207322@nixpkgs.nixlore.dev>
+References: <207322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207546#discussion_r1056869509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207322#issuecomment-1364579247
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
-> @@ -86,10 +86,12 @@ stdenv.mkDerivation rec {
->    checkPhase = ''
->      runHook preCheck
->  
-> -    XDG_DATA_DIRS="$XDG_DATA_DIRS:${shared-mime-info}/share" \
-> -    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
-> -      --config-file=${dbus}/share/dbus-1/session.conf \
-> -      meson test --no-rebuild --print-errorlogs
-> +    env \
-
-It looks better when all environment variables are aligned the same.
+That is also resolved by https://github.com/NixOS/nixpkgs/pull/207546
