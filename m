@@ -1,19 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Docs/fix attrsets
-Date: Sat, 24 Dec 2022 13:11:17 +0000
-Message-ID: <207227.c1364528440@nixpkgs.nixlore.dev>
-In-Reply-To: <207227@nixpkgs.nixlore.dev>
-References: <207227@nixpkgs.nixlore.dev>
+Subject: Re: onnxruntime: Build suddenly fails without concrete error-message
+Date: Sat, 24 Dec 2022 13:11:53 +0000
+Message-ID: <207551.c1364528501@nixpkgs.nixlore.dev>
+In-Reply-To: <207551@nixpkgs.nixlore.dev>
+References: <207551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207227#issuecomment-1364528440
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207551#issuecomment-1364528501
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you squash the changes a bit? 1 commit might be good. The convention is also to rebase instead of merging master
-
-Rebase on current master, was a bad idea because my fork was about 2 months old, containing already all the types you recently added here ;). So i had conflicts in about 30 of 3k commits ;).
-
-With some git rework should be clean now. (1 Commit for everything) :+1:
+Oh thanks didn't found the connection :) Is there anything I can help with fixing or is it just waiting until it's getting compatible as oneDNN is a new major?
