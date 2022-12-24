@@ -1,49 +1,24 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome-shell hangs occasionally during alt-tab
-Date: Sat, 24 Dec 2022 10:07:50 +0000
-Message-ID: <207539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/scripts/haskell: fix regenerate-transitive-broken
+Date: Sat, 24 Dec 2022 10:11:22 +0000
+Message-ID: <207540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207539
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207540
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Not related to the current haskell updates, just something I ran into. EDIT: forgot to change the branch name lol
 
-Rarely, gnome-shell hangs when using alt-tab. If I pkill gnome-shell over SSH or from a VT, I get back control of my system.
+- use `restrict-eval` so that we're not affected by the user's environment
+- use jq instead of the horrible echo+sed hack
 
-I've particularly encountered this while playing the game Beyond All Reason (which doesn't have full screen, the gnome-shell titlebar is visible at the top of the screen at all times). However, I have also encountered this while using firefox, vscode and a terminal window for the first time, none of them having any fullscreen-like behaviour.
+The second point also fixes the indentation before each line to be two spaces instead of one, so I set it back to one space to avoid a diff.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use computer for a while
-2. alt-tab
-
-### Expected behavior
-
-Alt tab should work.
-
-### Screenshots
-
-I don't have a screenshot of the stuck state, but the window selector UI widget is visible even with no keys pressed, and the screen is frozen in this state, the mouse can move, but the machine isn't responsive to inputs other than to switch to a VT.
-
-### Additional context
-
-There is nothing in dmesg to suggest a segfault.
-
-### Notify maintainers
-
-@nixos/gnome (I don't have a hint from the GitHub UI if I've written the team correctly, so pinging most recent maintainers from the list for good measure) @bobby285271 @maxeaubrey
-
-### Metadata
-
-I'm using a flake-based NixOS system on nixos-unstable @ 652e92b8064949a11bc193b90b74cb727f2a1405.
-```
-$ gnome-shell --version
-GNOME Shell 43.2
-```
+Alternatively we could use `nix --experimental-features nix-command eval --raw` without jq.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/207539
+GitHub: https://github.com/NixOS/nixpkgs/pull/207540
+base-commit: 24d2eef2acc57b842ef8e42abcdda02edbfb7f26
