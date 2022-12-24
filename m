@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctl: 1.90.0 -> 1.91.0
-Date: Sat, 24 Dec 2022 02:13:13 +0000
-Message-ID: <207495.patch.7f2ad55e0909@nixpkgs.nixlore.dev>
-In-Reply-To: <207495@nixpkgs.nixlore.dev>
-References: <207495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] New python packages batch
+Date: Sat, 24 Dec 2022 02:13:45 +0000
+Message-ID: <207420.rc1056714957@nixpkgs.nixlore.dev>
+In-Reply-To: <207420.patch.840fdc7c70e2@nixpkgs.nixlore.dev>
+References: <207420@nixpkgs.nixlore.dev> <207420.patch.840fdc7c70e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207495/commits/7f2ad55e09090c35de04dfa06f37dc82353c0652
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420#discussion_r1056714957
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/doctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2469,6 +2469,10 @@ self: super: with self; {
+>    # Current latest
+>    django_4 = callPackage ../development/python-modules/django/4.nix { };
+>  
+> +  django-admin-sortable2_1 = callPackage ../development/python-modules/django-admin-sortable2/1.nix { };
+> +
+> +  django-admin-sortable2_2 = callPackage ../development/python-modules/django-admin-sortable2/2.nix { };
 
-diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
-index 1a94a3791d62..3c87fe5d0148 100644
---- a/pkgs/development/tools/doctl/default.nix
-+++ b/pkgs/development/tools/doctl/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "doctl";
--  version = "1.90.0";
-+  version = "1.91.0";
- 
-   vendorSha256 = null;
- 
-@@ -31,7 +31,7 @@ buildGoModule rec {
-     owner = "digitalocean";
-     repo = "doctl";
-     rev = "v${version}";
--    sha256 = "sha256-b6Tj1A2kF5dZ/dPSGAq9Bd0PB7zQ61RIKTKhFv422tw=";
-+    sha256 = "sha256-hX9doUNxqkJujts9yYNvGSTq3nkaan1HqTHZBcO1hCs=";
-   };
- 
-   meta = with lib; {
+We can only add one version which is likely the newest.
