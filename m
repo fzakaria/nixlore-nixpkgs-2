@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Preemptive fix for removal of configure in Verdi and related projects.
-Date: Sat, 24 Dec 2022 17:02:49 +0000
-Message-ID: <207460.merged.1671901369@nixpkgs.nixlore.dev>
-In-Reply-To: <207460@nixpkgs.nixlore.dev>
-References: <207460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percona-xtrabackup_2_4: drop
+Date: Sat, 24 Dec 2022 17:07:24 +0000
+Message-ID: <207373.c1364557000@nixpkgs.nixlore.dev>
+In-Reply-To: <207373@nixpkgs.nixlore.dev>
+References: <207373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207460
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207373#issuecomment-1364557000
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 241d6a5b700272b057641dca8f2e52e874cb86f1.
+I don't think that is needed, but I don't know how important the package is.
