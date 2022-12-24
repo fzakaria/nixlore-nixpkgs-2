@@ -1,18 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "rei284" <rei284@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: allow load libnss tcb module
-Date: Sat, 24 Dec 2022 12:30:28 +0000
-Message-ID: <207547.c1364522969@nixpkgs.nixlore.dev>
-In-Reply-To: <207547@nixpkgs.nixlore.dev>
-References: <207547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-cursors: unstable-2022-08-23 -> 0.2.0
+Date: Sat, 24 Dec 2022 12:32:16 +0000
+Message-ID: <207094.rc1056812558@nixpkgs.nixlore.dev>
+In-Reply-To: <207094.rc1056806970@nixpkgs.nixlore.dev>
+References: <207094@nixpkgs.nixlore.dev> <207094.rc1056806970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207547#issuecomment-1364522969
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207094#discussion_r1056812558
+X-GitHub-Login: rei284
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This looks too much a hack to me, I would definitely not accept this change, for now you may set `$LD_LIBRARY_PATH` system wide to load custom nss modules.
+> diff --git a/pkgs/data/icons/catppuccin-cursors/default.nix b/pkgs/data/icons/catppuccin-cursors/default.nix
+> @@ -15,60 +13,39 @@ let
+> [...]
+> -    export HOME="$NIX_BUILD_ROOT"
+> -  '';
+> -
+>    installPhase = ''
+> -    runHook preInstall
+> -
+> -    for output in $outputs; do
+> +      for output in $outputs; do
 
-At the moment I have not found another way :(
-https://github.com/NixOS/nixpkgs/pull/111194 - this variant has not yet been implemented.
+Heh whoops i forgot i removed the hooks.
