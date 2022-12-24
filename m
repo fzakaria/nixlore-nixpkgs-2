@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxotron: unbreak on aarch64-darwin
-Date: Sat, 24 Dec 2022 18:27:07 +0000
-Message-ID: <207307.merged.1671906427@nixpkgs.nixlore.dev>
-In-Reply-To: <207307@nixpkgs.nixlore.dev>
-References: <207307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimUtils.buildVimPlugin: set meta.platforms
+Date: Sat, 24 Dec 2022 18:27:52 +0000
+Message-ID: <207440.merged.1671906472@nixpkgs.nixlore.dev>
+In-Reply-To: <207440@nixpkgs.nixlore.dev>
+References: <207440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207307
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207440
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a6c2b682da61e2cfa78858b747bde3bfdaf268c.
+Merged into master as 2819a437f7a96e42c874b7e97702263ba111ca71.
