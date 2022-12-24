@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "misumisumi" <misumisumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mesa 22.3.1
-Date: Sat, 24 Dec 2022 10:19:32 +0000
-Message-ID: <204125.merged.1671877172@nixpkgs.nixlore.dev>
-In-Reply-To: <204125@nixpkgs.nixlore.dev>
-References: <204125@nixpkgs.nixlore.dev>
+Subject: Re: Vivaldi does not enable "Hardware acceleration" and WebGL.
+Date: Sat, 24 Dec 2022 11:49:58 +0000
+Message-ID: <204109.c1364516829@nixpkgs.nixlore.dev>
+In-Reply-To: <204109@nixpkgs.nixlore.dev>
+References: <204109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204125
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204109#issuecomment-1364516829
+X-GitHub-Login: misumisumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1c8e3b19fc397e41fb988a15a75bc8274f86d129.
+This issue has been resolved in vivaldi 5.6 and I will close the issue.
