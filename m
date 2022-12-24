@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.lwt=5Fppx:_2.0.2_=E2=86=92_2.1.0?=
-Date: Sat, 24 Dec 2022 23:17:30 +0000
-Message-ID: <206675.merged.1671923850@nixpkgs.nixlore.dev>
-In-Reply-To: <206675@nixpkgs.nixlore.dev>
-References: <206675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.5.20220921 -> 9.7.20221224
+Date: Sat, 24 Dec 2022 23:59:12 +0000
+Message-ID: <206844.c1364597167@nixpkgs.nixlore.dev>
+In-Reply-To: <206844@nixpkgs.nixlore.dev>
+References: <206844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206675
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206844#issuecomment-1364597167
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ddfb722dcd5474afb42ab7c2beb92715707aec9.
+Seems like hadrian no longer correctly adds the path togmp to the bignum-gmp package db entry, so linking is afflicted with problems.
