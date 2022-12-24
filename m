@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhoas: init at 0.51.7
-Date: Sat, 24 Dec 2022 03:04:20 +0000
-Message-ID: <203687.c1364448437@nixpkgs.nixlore.dev>
-In-Reply-To: <203687@nixpkgs.nixlore.dev>
-References: <203687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbqn: add replxx option
+Date: Sat, 24 Dec 2022 13:09:55 +0000
+Message-ID: <203989.rc1056820202@nixpkgs.nixlore.dev>
+In-Reply-To: <203989.patch.efbce7d4aa5e@nixpkgs.nixlore.dev>
+References: <203989@nixpkgs.nixlore.dev> <203989.patch.efbce7d4aa5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203687#issuecomment-1364448437
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203989#discussion_r1056820202
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
+> @@ -56,7 +66,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +  + lib.optionalString enableReplxx ''
+> +    cp -r ${replxx-submodule} build/replxxLocal/
+> +  ''
+> +  # Need to adjust ld flags for darwin manually
+> +  # https://github.com/dzaima/CBQN/issues/26
+> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    makeFlagsArray+=(LD_LIBS="-ldl -lffi")
+> +  '';
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1592
+This should be dropped again, see #205825
