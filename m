@@ -1,48 +1,36 @@
 From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vaultwarden: 1.26.0 -> 1.27.0
-Date: Sat, 24 Dec 2022 17:44:13 +0000
-Message-ID: <207595.patch.dc837121ca31@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vaultwarden.webvault: 2022.10.0 -> 2022.12.0
+Date: Sat, 24 Dec 2022 17:44:14 +0000
+Message-ID: <207595.patch.c0796f7158d0@nixpkgs.nixlore.dev>
 In-Reply-To: <207595@nixpkgs.nixlore.dev>
 References: <207595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207595/commits/dc837121ca314e05bdb3e98b121d3ab5c0c27487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207595/commits/c0796f7158d05e1868f217d608ee78927fa4aba6
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/vaultwarden/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+ pkgs/tools/security/vaultwarden/webvault.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
-index c3240a32e53c..91e481c5ab39 100644
---- a/pkgs/tools/security/vaultwarden/default.nix
-+++ b/pkgs/tools/security/vaultwarden/default.nix
-@@ -9,22 +9,16 @@ in
+diff --git a/pkgs/tools/security/vaultwarden/webvault.nix b/pkgs/tools/security/vaultwarden/webvault.nix
+index b2ac61fc8575..74a75e24339c 100644
+--- a/pkgs/tools/security/vaultwarden/webvault.nix
++++ b/pkgs/tools/security/vaultwarden/webvault.nix
+@@ -2,11 +2,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.26.0";
-+  version = "1.27.0";
+ stdenv.mkDerivation rec {
+   pname = "vaultwarden-webvault";
+-  version = "2022.10.0";
++  version = "2022.12.0";
  
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-LPIc1odUBvjVJty3GYYFNhile4XBWMisLUeVtWH6xgE=";
-+    hash = "sha256-QvU1Y3syr6PZbTRebbZF4sEzI4lIj1enJe2F/gGfvQM=";
+   src = fetchurl {
+     url = "https://github.com/dani-garcia/bw_web_builds/releases/download/v${version}/bw_web_v${version}.tar.gz";
+-    hash = "sha256-Sf1YnOikjZmloTQvdrFH/UAevQqKQEkNNrCRUhvNZfA=";
++    hash = "sha256-QC3/aqIF2NdJPHmwUbvJR62wsUGBrgsHJCyqBJ/0gMc=";
    };
  
--  cargoSha256 = "sha256-IfseODaoqlPNBlVjS+9+rKXAOq29TgULMA/ogmqg0NA=";
--
--  postPatch = ''
--    # Upstream specifies 1.57; nixpkgs has 1.56 which also produces a working
--    # vaultwarden when using RUSTC_BOOTSTRAP=1
--    sed -ri 's/^rust-version = .*//g' Cargo.toml
--  '';
-+  cargoHash = "sha256-lylRGg5pzJ4sBS3bY4ObMoJ5s5kakMLTtq1VOnmS5HM";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = with lib; [ openssl ]
+   buildCommand = ''
