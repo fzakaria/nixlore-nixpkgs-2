@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.nomadnet: 0.3.0 -> 0.3.1, python310Packages.lxmf: 0.2.7 -> 0.2.8 , python310Packages.rns: 0.4.3 -> 0.4.6
-Date: Sat, 24 Dec 2022 10:45:19 +0000
-Message-ID: <207535.merged.1671878719@nixpkgs.nixlore.dev>
-In-Reply-To: <207535@nixpkgs.nixlore.dev>
-References: <207535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] element-{web,desktop}: 1.11.16 -> 1.11.17
+Date: Sat, 24 Dec 2022 10:51:42 +0000
+Message-ID: <207543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207535
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207543
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b139bf1c47c6660cd0f5e2d3448e05e82da2ea6b.
+Bot-based backport to `release-22.11`, triggered by a label in #207426.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207543
+base-commit: 0ae9e301fe38a3296aeaca2a758a19c0755a8867
