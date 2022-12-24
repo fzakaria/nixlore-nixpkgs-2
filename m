@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: simplify python27 meta override using lib.addMetaAttrs
-Date: Sat, 24 Dec 2022 12:20:51 +0000
-Message-ID: <207555.c1364521725@nixpkgs.nixlore.dev>
-In-Reply-To: <207555@nixpkgs.nixlore.dev>
-References: <207555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskell.packages.*.haskell-language-server: fix eval
+Date: Sat, 24 Dec 2022 12:24:01 +0000
+Message-ID: <207542.r1229624178@nixpkgs.nixlore.dev>
+In-Reply-To: <207542@nixpkgs.nixlore.dev>
+References: <207542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207555#issuecomment-1364521725
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207542#pullrequestreview-1229624178
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @winterqt @abathur.
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
