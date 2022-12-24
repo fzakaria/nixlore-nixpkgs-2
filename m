@@ -1,15 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-requests: 2.28.11.5 -> 2.28.11.7
-Date: Sat, 24 Dec 2022 08:55:23 +0000
-Message-ID: <207320.merged.1671872123@nixpkgs.nixlore.dev>
-In-Reply-To: <207320@nixpkgs.nixlore.dev>
-References: <207320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.nomadnet: 0.3.0 -> 0.3.1, python310Packages.lxmf: 0.2.7 -> 0.2.8 , python310Packages.rns: 0.4.3 -> 0.4.6
+Date: Sat, 24 Dec 2022 08:55:29 +0000
+Message-ID: <207535.c1364490543@nixpkgs.nixlore.dev>
+In-Reply-To: <207535@nixpkgs.nixlore.dev>
+References: <207535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207535#issuecomment-1364490543
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8feba26b4251d7e7b170d46188a80f597b84583.
+Result of `nixpkgs-review pr 207535` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python310Packages.lxmf
+- python310Packages.nomadnet
+- python310Packages.rns
+- python39Packages.lxmf
+- python39Packages.nomadnet
+- python39Packages.rns
