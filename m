@@ -1,27 +1,53 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
-Date: Sat, 24 Dec 2022 12:12:52 +0000
-Message-ID: <207194.rc1056808105@nixpkgs.nixlore.dev>
-In-Reply-To: <207194.patch.51c5aae874bb@nixpkgs.nixlore.dev>
-References: <207194@nixpkgs.nixlore.dev> <207194.patch.51c5aae874bb@nixpkgs.nixlore.dev>
+Subject: onnxruntime: Build suddenly fails without concrete error-message
+Date: Sat, 24 Dec 2022 12:13:14 +0000
+Message-ID: <207551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1056808105
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207551
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
-> @@ -0,0 +1,366 @@
-> [...]
-> +          example = "pgsql";
-> +          default = "mysql";
-> +          description = lib.mdDoc "Database engine to use.";
-> +        };
-> +
-> +        host = mkOption {
-> +          type = types.str;
-> +          default = "127.0.0.1";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build *onnxruntime* (on nixos-unstable - commit-id "652e92b8064949a11bc193b90b74cb727f2a1405" e.g. for obs-backgroundremoval)
 
-We want to use socket auth for psql by default
+### Build log
+https://gist.github.com/SebTM/f4453981849c6caba711675b8e4f2353
+https://gist.github.com/SebTM/4f501a1ce608e3a452a6406485326865 (tried update to v1.13.1 - [here](https://github.com/SebTM/nixpkgs/tree/update/onnxruntime_1131))
+
+Maybe (I'm not sure because it still continues building first) this is related to the error in the end:
+```
+/build/source/onnxruntime/core/providers/dnnl/dnnl_execution_provider.cc: In lambda function:
+/build/source/onnxruntime/core/providers/dnnl/dnnl_execution_provider.cc:348:41: error: 'struct dnnl::memory::desc' has no member named 'dims'
+  348 |           auto output_shape = output_md.dims();
+      |                                         ^~~~
+```
+
+### Additional context
+Seems to be also not up2date (v1.13.1 latest) and having a history of being unstable/unmaintained (in thepast) and removed from from nixpkgs for that (and readded improved later)
+
+### Notify maintainers
+@jonringer 
+@puffnfresh 
+@ck3d
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.11, NixOS, 23.05 (Stoat), 23.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(user): `""`
+ - channels(root): `""`
+ - nixpkgs: `/run/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207551
