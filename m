@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.masky: 0.1.1 -> 0.1.2
-Date: Sat, 24 Dec 2022 02:02:14 +0000
-Message-ID: <207494.patch.7d41baadc91f@nixpkgs.nixlore.dev>
-In-Reply-To: <207494@nixpkgs.nixlore.dev>
-References: <207494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-review: 2.7.0 -> 2.8.0, add figsoda as a maintainer
+Date: Sat, 24 Dec 2022 02:12:17 +0000
+Message-ID: <207429.rc1056714815@nixpkgs.nixlore.dev>
+In-Reply-To: <207429.patch.3f6aafd10217@nixpkgs.nixlore.dev>
+References: <207429@nixpkgs.nixlore.dev> <207429.patch.3f6aafd10217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207494/commits/7d41baadc91fd717309947321941ccb05c956b6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207429#discussion_r1056714815
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/masky/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/package-management/nixpkgs-review/default.nix b/pkgs/tools/package-management/nixpkgs-review/default.nix
+> @@ -37,7 +37,8 @@ python3.pkgs.buildPythonApplication rec {
+>    meta = with lib; {
+>      description = "Review pull-requests on https://github.com/NixOS/nixpkgs";
+>      homepage = "https://github.com/Mic92/nixpkgs-review";
+> +    changelog = "https://github.com/Mic92/nixpkgs-review/releases/tag/${version}";
+>      license = licenses.mit;
+> -    maintainers = with maintainers; [ mic92 SuperSandro2000 ];
+> +    maintainers = with maintainers; [ figsoda mic92 SuperSandro2000 ];
 
-diff --git a/pkgs/development/python-modules/masky/default.nix b/pkgs/development/python-modules/masky/default.nix
-index 65108feb4320..3a1ea574e62f 100644
---- a/pkgs/development/python-modules/masky/default.nix
-+++ b/pkgs/development/python-modules/masky/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "masky";
--  version = "0.1.1";
-+  version = "0.1.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Z4kSec";
-     repo = "Masky";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-uxq4SBudxFbBiV3Cu+oBRKezIWf5p+8VJlIIqQjtSXA=";
-+    hash = "sha256-awPPpdw6/zlVa7/DY1iafrbqIHJERN5+cfX1bTnCjl0=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+    maintainers = with maintainers; [ mic92 figsoda SuperSandro2000 ];
+```
