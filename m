@@ -1,123 +1,168 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] eglexternalplatform: init at 1.1
-Date: Sat, 24 Dec 2022 08:42:56 +0000
-Message-ID: <207534.patch.7664296eed31@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mir: init at 2.11.0
+Date: Sat, 24 Dec 2022 08:42:57 +0000
+Message-ID: <207534.patch.51f8a13f81f7@nixpkgs.nixlore.dev>
 In-Reply-To: <207534@nixpkgs.nixlore.dev>
 References: <207534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207534/commits/7664296eed31a77cd7b45b883677261a87043e30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207534/commits/51f8a13f81f70f1fa76d93efd279e578ee6fb0a7
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/egl-wayland/default.nix         | 31 +--------------
- .../libraries/eglexternalplatform/default.nix | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 43 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/libraries/eglexternalplatform/default.nix
+ pkgs/servers/mir/default.nix    | 129 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |   2 +
+ 2 files changed, 131 insertions(+)
+ create mode 100644 pkgs/servers/mir/default.nix
 
-diff --git a/pkgs/development/libraries/egl-wayland/default.nix b/pkgs/development/libraries/egl-wayland/default.nix
-index 1a8c0921a807..230725fde8e6 100644
---- a/pkgs/development/libraries/egl-wayland/default.nix
-+++ b/pkgs/development/libraries/egl-wayland/default.nix
-@@ -10,37 +10,10 @@
- , mesa
- , wayland
- , wayland-protocols
-+, eglexternalplatform
- }:
- 
--let
--  eglexternalplatform = stdenv.mkDerivation {
--    pname = "eglexternalplatform";
--    version = "1.1";
--
--    src = fetchFromGitHub {
--      owner = "Nvidia";
--      repo = "eglexternalplatform";
--      rev = "7c8f8e2218e46b1a4aa9538520919747f1184d86";
--      sha256 = "0lr5s2xa1zn220ghmbsiwgmx77l156wk54c7hybia0xpr9yr2nhb";
--    };
--
--    installPhase = ''
--      mkdir -p "$out/include/"
--      cp interface/eglexternalplatform.h "$out/include/"
--      cp interface/eglexternalplatformversion.h "$out/include/"
--
--      substituteInPlace eglexternalplatform.pc \
--        --replace "/usr/include/EGL" "$out/include"
--      mkdir -p "$out/share/pkgconfig"
--      cp eglexternalplatform.pc "$out/share/pkgconfig/"
--    '';
--
--    meta = with lib; {
--      license = licenses.mit;
--    };
--  };
--
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "egl-wayland";
-   version = "1.1.11";
- 
-diff --git a/pkgs/development/libraries/eglexternalplatform/default.nix b/pkgs/development/libraries/eglexternalplatform/default.nix
+diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
 new file mode 100644
-index 000000000000..7eb7bbdbd6bd
+index 000000000000..d9d92399f6ec
 --- /dev/null
-+++ b/pkgs/development/libraries/eglexternalplatform/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/servers/mir/default.nix
+@@ -0,0 +1,129 @@
 +{ lib
-+, stdenvNoCC
++, stdenv
 +, fetchFromGitHub
++, cmake
++, boost
++, egl-wayland
++, libglvnd
++, glm
++, glog
++, lttng-ust
++, udev
++, glib
++, wayland
++, libxcb
++, xorg
++, libdrm
++, mesa
++, libepoxy
++, nettle
++, libxkbcommon
++, libinput
++, libxmlxx
++, libuuid
++, pcre2
++, freetype
++, libyamlcpp
++, python3
++, libevdev
++, libselinux
++, libsepol
++, eglexternalplatform
++, doxygen
++, libxslt
++, pkg-config
 +}:
 +
-+stdenvNoCC.mkDerivation rec {
-+  pname = "eglexternalplatform";
-+  version = "1.1";
++let
++  pythonEnv = python3.withPackages(ps: [ ps.pillow ]);
++in
++
++stdenv.mkDerivation rec {
++  pname = "mir";
++  version = "2.11.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "Nvidia";
-+    repo = "eglexternalplatform";
-+    rev = version;
-+    sha256 = "0lr5s2xa1zn220ghmbsiwgmx77l156wk54c7hybia0xpr9yr2nhb";
++    owner = "MirServer";
++    repo = "mir";
++    rev = "v${version}";
++    sha256 = "sha256-103PJZEoSgtSbDGCanD2/XdpX6DXXx678GmghdZI7H4=";
 +  };
 +
-+  installPhase = ''
-+    runHook preInstall
++  postPatch = ''
++    # Fix error broken path found in pc file ("//")
++    for f in $(find . -name '*.pc.in') ; do
++      substituteInPlace $f \
++        --replace "/@CMAKE_INSTALL_LIBDIR@" "@CMAKE_INSTALL_LIBDIR@" \
++        --replace "/@CMAKE_INSTALL_INCLUDEDIR@" "@CMAKE_INSTALL_INCLUDEDIR@"
++    done
 +
-+    mkdir -p "$out/include/"
-+    cp interface/eglexternalplatform.h "$out/include/"
-+    cp interface/eglexternalplatformversion.h "$out/include/"
++    # Fix paths for generating drm-formats
++    substituteInPlace src/platform/graphics/CMakeLists.txt \
++      --replace "/usr/include/drm/drm_fourcc.h" "${libdrm.dev}/include/libdrm/drm_fourcc.h" \
++      --replace "/usr/include/libdrm/drm_fourcc.h" "${libdrm.dev}/include/libdrm/drm_fourcc.h"
 +
-+    substituteInPlace eglexternalplatform.pc \
-+      --replace "/usr/include/EGL" "$out/include"
-+    mkdir -p "$out/share/pkgconfig"
-+    cp eglexternalplatform.pc "$out/share/pkgconfig/"
-+
-+    runHook postInstall
++    # Fix server-platform install path
++    substituteInPlace src/platforms/CMakeLists.txt \
++      --replace "\''${CMAKE_INSTALL_PREFIX}/\''${CMAKE_INSTALL_LIBDIR}/mir/server-platform" "\''${CMAKE_INSTALL_LIBDIR}/mir/server-platform"
 +  '';
 +
++  nativeBuildInputs = [
++    cmake
++    doxygen
++    libxslt
++    pkg-config
++    pythonEnv
++  ];
++
++  buildInputs = [
++    boost
++    eglexternalplatform
++    egl-wayland
++    freetype
++    glib
++    glm
++    glog
++    libdrm
++    libepoxy
++    libevdev
++    libglvnd
++    libinput
++    libselinux
++    libsepol
++    libuuid
++    libxcb
++    libxkbcommon
++    libxmlxx
++    libyamlcpp
++    lttng-ust
++    mesa
++    nettle
++    pcre2
++    udev
++    wayland
++    xorg.libX11
++    xorg.libXau
++    xorg.libXcursor
++    xorg.libXdmcp
++    xorg.libXrender
++    xorg.xorgproto
++  ];
++
++  buildFlags = [ "all" "doc" ];
++
++  cmakeFlags = [
++    "-DMIR_PLATFORM='gbm-kms;eglstream-kms;x11;wayland'"
++    # Tests depend on package wlcs which is not yet packaged
++    "-DMIR_ENABLE_TESTS=OFF"
++  ];
++
++  outputs = [ "out" "dev" "doc" ];
++
 +  meta = with lib; {
-+    description = "The EGL External Platform interface";
-+    homepage = "https://github.com/NVIDIA/eglexternalplatform";
-+    license = licenses.mit;
++    description = "Compositor and display server used by Canonical";
++    homepage = "https://mir-server.io";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ onny ];
 +    platforms = platforms.linux;
-+    maintainers = with maintainers; [ hedning ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bff0e2f7591c..762262c5a43f 100644
+index 762262c5a43f..8fac1381d9d0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18973,6 +18973,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Accelerate CoreGraphics CoreVideo;
-   };
+@@ -24430,6 +24430,8 @@ with pkgs;
  
-+  eglexternalplatform = callPackage ../development/libraries/eglexternalplatform {};
+   miniflux = callPackage ../servers/miniflux { };
+ 
++  mir = callPackage ../servers/mir { };
 +
-   egl-wayland = callPackage ../development/libraries/egl-wayland {};
+   icinga2 = callPackage ../servers/monitoring/icinga2 { };
  
-   elastix = callPackage ../development/libraries/science/biology/elastix {
+   icinga2-agent = callPackage ../servers/monitoring/icinga2 {
