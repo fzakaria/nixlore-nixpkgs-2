@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-gtk-theme: init at 2022-12-15
-Date: Sat, 24 Dec 2022 21:01:27 +0000
-Message-ID: <206700.c1364583270@nixpkgs.nixlore.dev>
-In-Reply-To: <206700@nixpkgs.nixlore.dev>
-References: <206700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.24.3 -> 3.25.1
+Date: Sat, 24 Dec 2022 21:24:21 +0000
+Message-ID: <206799.c1364585359@nixpkgs.nixlore.dev>
+In-Reply-To: <206799@nixpkgs.nixlore.dev>
+References: <206799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206700#issuecomment-1364583270
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206799#issuecomment-1364585359
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Specifically, the Darwin X86 is failing because of some timeout building LLVM; so, this is not directly related to Cmake.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1596
+The ofborg builds on the other three platforms - two Linuces and the Darwin ARM - worked well.
