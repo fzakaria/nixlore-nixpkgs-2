@@ -1,17 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: add links to online resources
-Date: Sat, 24 Dec 2022 09:27:02 +0000
-Message-ID: <207487.r1229572113@nixpkgs.nixlore.dev>
-In-Reply-To: <207487@nixpkgs.nixlore.dev>
-References: <207487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: disable configuration validation for now
+Date: Sat, 24 Dec 2022 09:30:49 +0000
+Message-ID: <207532.r1229574649@nixpkgs.nixlore.dev>
+In-Reply-To: <207532@nixpkgs.nixlore.dev>
+References: <207532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207487#pullrequestreview-1229572113
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207532#pullrequestreview-1229574649
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
