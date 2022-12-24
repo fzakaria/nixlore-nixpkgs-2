@@ -1,17 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rure: 0.2.2 -> 0.2.2
-Date: Sat, 24 Dec 2022 12:37:16 +0000
-Message-ID: <207452.c1364523820@nixpkgs.nixlore.dev>
-In-Reply-To: <207452@nixpkgs.nixlore.dev>
-References: <207452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts/haskell: fix regenerate-transitive-broken
+Date: Sat, 24 Dec 2022 12:38:56 +0000
+Message-ID: <207540.rc1056813147@nixpkgs.nixlore.dev>
+In-Reply-To: <207540.rc1056808181@nixpkgs.nixlore.dev>
+References: <207540@nixpkgs.nixlore.dev> <207540.rc1056808181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207452#issuecomment-1364523820
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207540#discussion_r1056813147
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It does, just a bad message – it ran the update script which also updates the lock file.
+> diff --git a/maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh b/maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh
+> @@ -12,4 +12,4 @@ dont-distribute-packages:
+>  EOF
+>  
+>  echo "Regenerating list of transitive broken packages ..."
+> -echo -e $(nix-instantiate --eval --strict maintainers/scripts/haskell/transitive-broken-packages.nix) | sed 's/\"//' | LC_ALL=C.UTF-8 sort -i >> $config_file
+> +NIXPKGS_ALLOW_BROKEN= nix-instantiate --eval --strict --json maintainers/scripts/haskell/transitive-broken-packages.nix | jq -r . | LC_ALL=C.UTF-8 sort -i >> $config_file
 
-Should it not have updated the version and then the lock file? Updating to the same version is strange.
+Although it probably doesn't matter in practice, probably a good idea to do!
