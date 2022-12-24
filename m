@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sratoolkit: init at 2.11.3
-Date: Sat, 24 Dec 2022 01:58:47 +0000
-Message-ID: <197575.merged.1671847127@nixpkgs.nixlore.dev>
-In-Reply-To: <197575@nixpkgs.nixlore.dev>
-References: <197575@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] ROCm packages
+Date: Sat, 24 Dec 2022 19:18:25 +0000
+Message-ID: <197885.c1364573981@nixpkgs.nixlore.dev>
+In-Reply-To: <197885@nixpkgs.nixlore.dev>
+References: <197885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197575
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-1364573981
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b20fb264cc9fca26d19693b6b30da46c6ce664cb.
+Don't have time to help, it's really cool that you're working on this and I'll probably benefit from it at some point in the future if it gets in! Thanks for putting in all the effort here.
