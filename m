@@ -1,27 +1,26 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "naveenkumarsangi" <naveenkumarsangi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ulogd: init at 2.0.8
-Date: Sat, 24 Dec 2022 05:09:00 +0000
-Message-ID: <207453.rc1056739702@nixpkgs.nixlore.dev>
-In-Reply-To: <207453.patch.c3161d81bd54@nixpkgs.nixlore.dev>
-References: <207453@nixpkgs.nixlore.dev> <207453.patch.c3161d81bd54@nixpkgs.nixlore.dev>
+Subject: Please package kubearmor client
+Date: Sat, 24 Dec 2022 05:09:28 +0000
+Message-ID: <207517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207453#discussion_r1056739702
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207517
+X-GitHub-Login: naveenkumarsangi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/sgml/linuxdoc-tools/default.nix b/pkgs/tools/text/sgml/linuxdoc-tools/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    ("--enable-docs=txt info lyx html rtf" + lib.optionalString withLatex " pdf")
-> +  ];
-> +
-> +  LEX="flex";
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/linuxdoc \
-> +      --prefix PATH : "${lib.makeBinPath buildInputs}:$out/bin" \
+**Project description**
+KubeArmor is a cloud-native runtime security enforcement system that restricts the behavior (such as process execution, file access, and networking operations) of containers and nodes (VMs) at the system level.
 
-I'm not sure to see why this is necessary, is it due to the PERL5LIB thing?
+KubeArmor leverages [Linux security modules (LSMs)](https://en.wikipedia.org/wiki/Linux_Security_Modules) such as [AppArmor](https://en.wikipedia.org/wiki/AppArmor), [SELinux](https://en.wikipedia.org/wiki/Security-Enhanced_Linux), or [BPF-LSM](https://lwn.net/Articles/808048/)) to enforce the user-specified policies. KubeArmor generates alerts/telemetry events with container/pod/namespace identities by leveraging eBPF.
+
+**Metadata**
+
+* homepage URL: https://kubearmor.io/
+* source URL: https://github.com/kubearmor/kubearmor-client
+* license: apache license 2.0
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207517
