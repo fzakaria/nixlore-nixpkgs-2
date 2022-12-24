@@ -1,54 +1,41 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/24] php.extensions.xdebug: update `src` attribute
-Date: Sat, 24 Dec 2022 18:36:52 +0000
-Message-ID: <207605.patch.10e2de421085@nixpkgs.nixlore.dev>
-In-Reply-To: <207605@nixpkgs.nixlore.dev>
-References: <207605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotatogram-desktop/tg_owt: supply right openssl version
+Date: Sat, 24 Dec 2022 18:43:36 +0000
+Message-ID: <207606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207605/commits/10e2de42108558105e838250a2abccf139e657eb
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207606
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it can be automatically updated with `nix-update`
----
- .../development/php-packages/xdebug/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
-index cd90ea6f407e..25715c56a151 100644
---- a/pkgs/development/php-packages/xdebug/default.nix
-+++ b/pkgs/development/php-packages/xdebug/default.nix
-@@ -1,10 +1,18 @@
--{ buildPecl, lib }:
-+{ buildPecl, lib, fetchFromGitHub }:
-+
-+let
-+  version = "3.2.0";
-+in buildPecl {
-+  inherit version;
- 
--buildPecl {
-   pname = "xdebug";
- 
--  version = "3.2.0";
--  sha256 = "1drj00z8ididm2iw7a7pnrsvakrr1g0i49aqkyz5zpysxh7b4sbp";
-+  src = fetchFromGitHub {
-+    owner = "xdebug";
-+    repo = "xdebug";
-+    rev = version;
-+    sha256 = "sha256-GQB69aETp8STyT4GHQQSPJBVEynWifbmGQXUeISvLRI=";
-+  };
- 
-   doCheck = true;
-   checkTarget = "test";
-@@ -12,6 +20,7 @@ buildPecl {
-   zendExtension = true;
- 
-   meta = with lib; {
-+    changelog = "https://github.com/xdebug/xdebug/releases/tag/${version}";
-     description = "Provides functions for function traces and profiling";
-     license = licenses.php301;
-     homepage = "https://xdebug.org/";
+tg_owt doesn't really support openssl 3.x yet, video/voice chats don't work
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207606
+base-commit: f0632260bd1d216d2ade40c9ab759ae70b5aac07
