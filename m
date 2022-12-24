@@ -1,27 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
-Date: Sat, 24 Dec 2022 22:24:31 +0000
-Message-ID: <207194.rc1056878233@nixpkgs.nixlore.dev>
-In-Reply-To: <207194.rc1055047454@nixpkgs.nixlore.dev>
-References: <207194@nixpkgs.nixlore.dev> <207194.rc1055047454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnupg: 2.3.7 -> 2.4.0
+Date: Sat, 24 Dec 2022 22:27:18 +0000
+Message-ID: <207071.c1364590776@nixpkgs.nixlore.dev>
+In-Reply-To: <207071@nixpkgs.nixlore.dev>
+References: <207071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1056878233
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207071#issuecomment-1364590776
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/pixelfed/default.nix b/pkgs/servers/web-apps/pixelfed/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +      ln -s ${dataDir}/bootstrap/cache $out/bootstrap/cache
-> +      chmod +x $out/artisan
-> +    '';
-> +  });
-> +
-> +in package.override rec {
-> +  pname = "pixelfed";
-> +  version = "UNSTABLE-01-09-2022";
+According to the [GnuPG 2.4.0 release announcement](https://lists.gnupg.org/pipermail/gnupg-announce/2022q4/000477.html) _"Version 2.2 is our LTS (long term support) version and guaranteed to be maintained at least until the end of 2024"_ and _"Version 2.4 is the current stable version with a lot of new features compared to 2.2"_.
 
-Fixed
+With that in mind it might make "more" sense for nixpkgs to replace gnupg 2.3 with 2.4 and provide gnupg 2.2 alongside of 2.4.
+
+Curios what other think about that reasoning.
