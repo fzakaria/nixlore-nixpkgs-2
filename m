@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
-Date: Sat, 24 Dec 2022 22:16:41 +0000
-Message-ID: <207194.rc1056877779@nixpkgs.nixlore.dev>
+Date: Sat, 24 Dec 2022 22:16:50 +0000
+Message-ID: <207194.rc1056877783@nixpkgs.nixlore.dev>
 In-Reply-To: <207194.rc1056808318@nixpkgs.nixlore.dev>
 References: <207194@nixpkgs.nixlore.dev> <207194.rc1056808318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1056877779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1056877783
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          32-character string to be used as an encryption key. No default value;
 > +          use php artisan key:generate in the dataDir to generate. '';
 
-Yes, `openssl rand -hex 32` works fine.
+Will update the doc.
