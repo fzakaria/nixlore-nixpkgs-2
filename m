@@ -1,23 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "j0lol" <j0lol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Why does Jami have a custom ffmpeg?
-Date: Sat, 24 Dec 2022 14:32:43 +0000
-Message-ID: <207574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2_net: 2.0.1 -> 2.2.0
+Date: Sat, 24 Dec 2022 14:37:57 +0000
+Message-ID: <207572.c1364539037@nixpkgs.nixlore.dev>
+In-Reply-To: <207572@nixpkgs.nixlore.dev>
+References: <207572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207574
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207572#issuecomment-1364539037
+X-GitHub-Login: j0lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I'm currently in the progress of [refactoring ffmpeg](https://github.com/NixOS/nixpkgs/pull/204198/). Why does Jami require a patched version? What's so special about it?
-
-If it's just ffmpeg with hwaccel, we should provide that in regular plain old ffmpeg.  
-What are the patches for?
-
-cc @linsui
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/207574
+got it working with an attribute override on sdl2 :)
