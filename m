@@ -1,24 +1,17 @@
-From: "lolo-frank" <lolo-frank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Forgejo
-Date: Sat, 24 Dec 2022 18:19:15 +0000
-Message-ID: <207601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update-users-groups: update hashedPassword in /etc/shadow
+Date: Sat, 24 Dec 2022 18:20:15 +0000
+Message-ID: <207593.c1364567677@nixpkgs.nixlore.dev>
+In-Reply-To: <207593@nixpkgs.nixlore.dev>
+References: <207593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207601
-X-GitHub-Login: lolo-frank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207593#issuecomment-1364567677
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Forgejo is a soft-fork of Gitea. It provides an intuitive interface, light and easy hosting and a lot of builtin functionality.
+> okay thanks for input. do we know why `users.mutableUsers = true;` is the default? Is it just to allow user manipulation via useradd and groupadd ?
 
-**Metadata**
-
-* homepage URL: https://forgejo.org/
-* source URL: https://codeberg.org/forgejo/forgejo
-* license: MIT
-* platforms: darwin, linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/207601
+My understanding is that declarative users are nice but should be a conscious decision because of how they can break a lot of stuff and `nixos-rebuild switch` is not necessarily going to work under broken users / groups.
