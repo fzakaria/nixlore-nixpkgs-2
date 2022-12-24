@@ -1,36 +1,24 @@
-From: "Aaron L. Zeng" <me@bcc32.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger: Import patch to fix ledger/ledger#2075
-Date: Sat, 24 Dec 2022 19:35:38 +0000
-Message-ID: <207609.patch.62b3018d91b0@nixpkgs.nixlore.dev>
-In-Reply-To: <207609@nixpkgs.nixlore.dev>
-References: <207609@nixpkgs.nixlore.dev>
+Subject: darktable 4.2 fails to build with nixpkg version of lensfun 0.3.95
+Date: Sat, 24 Dec 2022 19:39:16 +0000
+Message-ID: <207610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207609/commits/62b3018d91b0dfba0d9a3f95c98dafa3bec98b50
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207610
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/ledger/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+I'm updating the darktable package to the newly release version 4.2, but the build fails because now darktable explicitly doesn't support lensfun 0.3.95, which is the version packaged in nixpkgs.
 
-diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
-index d4b4bde7b10b..e885e03c1cd2 100644
---- a/pkgs/applications/office/ledger/default.nix
-+++ b/pkgs/applications/office/ledger/default.nix
-@@ -41,6 +41,13 @@ stdenv.mkDerivation rec {
-       sha256 = "sha256-vwVQnY9EUCXPzhDJ4PSOmQStb9eF6H0yAOiEmL6sAlk=";
-       excludes = [ "doc/NEWS.md" ];
-     })
-+
-+    # Fix included bug with boost >= 1.76. Remove with the next release
-+    (fetchpatch {
-+      url = "https://github.com/ledger/ledger/commit/1cb9b84fdecc5604bd1172cdd781859ff3871a52.patch";
-+      sha256 = "sha256-ipVkRcTmnEvpfyPgMzLVJ9Sz8QxHeCURQI5dX8xh758=";
-+      excludes = [ "test/regress/*" ];
-+    })
-   ];
- 
-   installTargets = [ "doc" "install" ];
+lensfun 0.3.95 is (1) an alpha version at best, (2) is quite old, and (3) lensfun release 0.3.3 is newer (and compatible with darktable)
+
+I don't mind packaging up lensfun 0.3.3, as I already carry an overlay for it on my system, but I'd like to work out whatever governance issues may arise before I put in that time.
+
+TIA & happy holidays
+
+@flokli  @goibhniu @flosse @mrVanDalo  @jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207610
