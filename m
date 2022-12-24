@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QEMU-KVM version 7.2.0 apprently breaks things with 4.1.0 (virt-manager) and 8.10.0 (virsh/libvirt)
-Date: Sat, 24 Dec 2022 01:08:07 +0000
-Message-ID: <206872.closed.1671844087@nixpkgs.nixlore.dev>
-In-Reply-To: <206872@nixpkgs.nixlore.dev>
-References: <206872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gmmlib: 22.3.1 -> 22.3.2
+Date: Sat, 24 Dec 2022 01:08:19 +0000
+Message-ID: <206667.merged.1671844099@nixpkgs.nixlore.dev>
+In-Reply-To: <206667@nixpkgs.nixlore.dev>
+References: <206667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206872
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206667
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c48a958765d67d6f7e74ad8ab194440c3e8d1d08.
