@@ -1,15 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 0.9.21 -> 1.0.0
-Date: Sat, 24 Dec 2022 13:48:25 +0000
-Message-ID: <207277.c1364533105@nixpkgs.nixlore.dev>
-In-Reply-To: <207277@nixpkgs.nixlore.dev>
-References: <207277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] btcpayserver: 1.7.2 -> 1.7.3
+Date: Sat, 24 Dec 2022 13:48:57 +0000
+Message-ID: <207414.c1364533167@nixpkgs.nixlore.dev>
+In-Reply-To: <207414@nixpkgs.nixlore.dev>
+References: <207414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207277#issuecomment-1364533105
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207414#issuecomment-1364533167
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged. Thank you both!
+> @prusnak #207450 should do it.
+
+Cherry-picked the change from PR #207450 into this PR (as 5c924eeb218d3ef056dace189044fd08d02c0549). Thanks @corngood!
+
+@nixbitcoin Can you still comment on whether it's necessary to add `"/p:Configuration="Altcoins-Release"` when generating the dependencies? It does seem to me that this is not required and `btcpayserver.override { altcoinSupport = true; }'` still builds successfully.
+
+Edit: added `btcpayserver-altcoins` alias in 74d2a81
