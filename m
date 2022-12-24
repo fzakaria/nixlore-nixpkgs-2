@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbqn: add replxx option
-Date: Sat, 24 Dec 2022 13:09:55 +0000
-Message-ID: <203989.rc1056820202@nixpkgs.nixlore.dev>
-In-Reply-To: <203989.patch.efbce7d4aa5e@nixpkgs.nixlore.dev>
-References: <203989@nixpkgs.nixlore.dev> <203989.patch.efbce7d4aa5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhoas: init at 0.51.7
+Date: Sat, 24 Dec 2022 15:01:20 +0000
+Message-ID: <203687.merged.1671894080@nixpkgs.nixlore.dev>
+In-Reply-To: <203687@nixpkgs.nixlore.dev>
+References: <203687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203989#discussion_r1056820202
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203687
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-> @@ -56,7 +66,15 @@ stdenv.mkDerivation rec {
-> [...]
-> +  + lib.optionalString enableReplxx ''
-> +    cp -r ${replxx-submodule} build/replxxLocal/
-> +  ''
-> +  # Need to adjust ld flags for darwin manually
-> +  # https://github.com/dzaima/CBQN/issues/26
-> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    makeFlagsArray+=(LD_LIBS="-ldl -lffi")
-> +  '';
-
-This should be dropped again, see #205825
+Merged into master as 26d2e675fee247e13a96130ccff882d6247d0c8f.
