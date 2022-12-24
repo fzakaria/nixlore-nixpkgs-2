@@ -1,40 +1,268 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_libbacktrace:_unstable-2020-05-13_=E2=86=92_unstabl?= =?utf-8?q?e-2022-12-16?=
-Date: Sat, 24 Dec 2022 19:48:54 +0000
-Message-ID: <207611.patch.9cc45e195f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libbacktrace: Enable tests
+Date: Sat, 24 Dec 2022 19:48:55 +0000
+Message-ID: <207611.patch.14c5fae1cbde@nixpkgs.nixlore.dev>
 In-Reply-To: <207611@nixpkgs.nixlore.dev>
 References: <207611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207611/commits/9cc45e195f4ea9d972bd7dd1dae904a32c365bfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207611/commits/14c5fae1cbde7f4eddb95bccf4535b211963217e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ianlancetaylor/libbacktrace/compare/9b7f216e867916594d81e8b6118f092ac3fcf704...da7eff2f37e38136c5a0c8922957b9dfab5483ef
----
- pkgs/development/libraries/libbacktrace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Only on Linux since they will fail on Darwin:
 
+    dsymutil btest
+    error: cannot parse the debug map for 'btest': The file was not recognized as a valid object file
+    make[1]: *** [Makefile:2584: btest.dSYM] Error 1
+---
+ ...cktrace-avoid-libtool-wrapping-tests.patch | 201 ++++++++++++++++++
+ .../libraries/libbacktrace/default.nix        |  13 ++
+ 2 files changed, 214 insertions(+)
+ create mode 100644 pkgs/development/libraries/libbacktrace/0001-libbacktrace-avoid-libtool-wrapping-tests.patch
+
+diff --git a/pkgs/development/libraries/libbacktrace/0001-libbacktrace-avoid-libtool-wrapping-tests.patch b/pkgs/development/libraries/libbacktrace/0001-libbacktrace-avoid-libtool-wrapping-tests.patch
+new file mode 100644
+index 000000000000..3ee3198cb229
+--- /dev/null
++++ b/pkgs/development/libraries/libbacktrace/0001-libbacktrace-avoid-libtool-wrapping-tests.patch
+@@ -0,0 +1,201 @@
++From 1cf6b108882669f1b20c18fb5f2d6dff0fc83296 Mon Sep 17 00:00:00 2001
++From: Jan Tojnar <jtojnar@gmail.com>
++Date: Sat, 24 Dec 2022 15:31:51 +0100
++Subject: [PATCH 1/4] libbacktrace: avoid libtool wrapping tests
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++When `--enable-shared` is used, libtool will produce shell scripts
++instead of programs, preventing separate debug info from being generated:
++
++    objcopy --only-keep-debug btest btest_gnudebuglink.debug
++    objcopy: btest: file format not recognized
++    make[2]: *** [Makefile:2615: btest_gnudebuglink] Error 1
++
++Let’s make it properly set rpath with `-no-install` flag,
++so that wrappers are not needed, as mentioned on
++https://autotools.info/libtool/wrappers.html
++---
++ Makefile.am | 28 +++++++++++++++++++++++-----
++ 1 file changed, 23 insertions(+), 5 deletions(-)
++
++diff --git a/Makefile.am b/Makefile.am
++index c53cbae..6eab991 100644
++--- a/Makefile.am
+++++ b/Makefile.am
++@@ -107,6 +107,8 @@ check_DATA =
++ # Flags to use when compiling test programs.
++ libbacktrace_TEST_CFLAGS = $(EXTRA_FLAGS) $(WARN_FLAGS) -g
++ 
+++libbacktrace_TEST_LDFLAGS = -no-install
+++
++ if USE_DSYMUTIL
++ 
++ %.dSYM: %
++@@ -171,48 +173,56 @@ xcoff_%.c: xcoff.c
++ 
++ test_elf_32_SOURCES = test_format.c testlib.c
++ test_elf_32_CFLAGS = $(libbacktrace_TEST_CFLAGS)
+++test_elf_32_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ test_elf_32_LDADD = libbacktrace_noformat.la elf_32.lo
++ 
++ BUILDTESTS += test_elf_32
++ 
++ test_elf_64_SOURCES = test_format.c testlib.c
++ test_elf_64_CFLAGS = $(libbacktrace_TEST_CFLAGS)
+++test_elf_64_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ test_elf_64_LDADD = libbacktrace_noformat.la elf_64.lo
++ 
++ BUILDTESTS += test_elf_64
++ 
++ test_macho_SOURCES = test_format.c testlib.c
++ test_macho_CFLAGS = $(libbacktrace_TEST_CFLAGS)
+++test_macho_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ test_macho_LDADD = libbacktrace_noformat.la macho.lo
++ 
++ BUILDTESTS += test_macho
++ 
++ test_xcoff_32_SOURCES = test_format.c testlib.c
++ test_xcoff_32_CFLAGS = $(libbacktrace_TEST_CFLAGS)
+++test_xcoff_32_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ test_xcoff_32_LDADD = libbacktrace_noformat.la xcoff_32.lo
++ 
++ BUILDTESTS += test_xcoff_32
++ 
++ test_xcoff_64_SOURCES = test_format.c testlib.c
++ test_xcoff_64_CFLAGS = $(libbacktrace_TEST_CFLAGS)
+++test_xcoff_64_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ test_xcoff_64_LDADD = libbacktrace_noformat.la xcoff_64.lo
++ 
++ BUILDTESTS += test_xcoff_64
++ 
++ test_pecoff_SOURCES = test_format.c testlib.c
++ test_pecoff_CFLAGS = $(libbacktrace_TEST_CFLAGS)
+++test_pecoff_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ test_pecoff_LDADD = libbacktrace_noformat.la pecoff.lo
++ 
++ BUILDTESTS += test_pecoff
++ 
++ test_unknown_SOURCES = test_format.c testlib.c
++ test_unknown_CFLAGS = $(libbacktrace_TEST_CFLAGS)
+++test_unknown_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ test_unknown_LDADD = libbacktrace_noformat.la unknown.lo
++ 
++ BUILDTESTS += test_unknown
++ 
++ unittest_SOURCES = unittest.c testlib.c
++ unittest_CFLAGS = $(libbacktrace_TEST_CFLAGS)
+++unittest_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ unittest_LDADD = libbacktrace.la
++ 
++ BUILDTESTS += unittest
++@@ -253,7 +263,7 @@ if HAVE_OBJCOPY_DEBUGLINK
++ 
++ b2test_SOURCES = $(btest_SOURCES)
++ b2test_CFLAGS = $(libbacktrace_TEST_CFLAGS)
++-b2test_LDFLAGS = -Wl,--build-id
+++b2test_LDFLAGS = -Wl,--build-id $(libbacktrace_TEST_LDFLAGS)
++ b2test_LDADD = libbacktrace_elf_for_test.la
++ 
++ check_PROGRAMS += b2test
++@@ -263,7 +273,7 @@ if HAVE_DWZ
++ 
++ b3test_SOURCES = $(btest_SOURCES)
++ b3test_CFLAGS = $(libbacktrace_TEST_CFLAGS)
++-b3test_LDFLAGS = -Wl,--build-id
+++b3test_LDFLAGS = -Wl,--build-id $(libbacktrace_TEST_LDFLAGS)
++ b3test_LDADD = libbacktrace_elf_for_test.la
++ 
++ check_PROGRAMS += b3test
++@@ -276,6 +286,7 @@ endif HAVE_ELF
++ 
++ btest_SOURCES = btest.c testlib.c
++ btest_CFLAGS = $(libbacktrace_TEST_CFLAGS) -O
+++btest_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ btest_LDADD = libbacktrace.la
++ 
++ BUILDTESTS += btest
++@@ -330,6 +341,7 @@ endif HAVE_DWZ
++ 
++ stest_SOURCES = stest.c
++ stest_CFLAGS = $(libbacktrace_TEST_CFLAGS)
+++stest_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ stest_LDADD = libbacktrace.la
++ 
++ BUILDTESTS += stest
++@@ -352,6 +364,7 @@ if HAVE_ELF
++ 
++ ztest_SOURCES = ztest.c testlib.c
++ ztest_CFLAGS = $(libbacktrace_TEST_CFLAGS) -DSRCDIR=\"$(srcdir)\"
+++ztest_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ ztest_LDADD = libbacktrace.la
++ ztest_alloc_LDADD = libbacktrace_alloc.la
++ 
++@@ -371,6 +384,7 @@ BUILDTESTS += ztest_alloc
++ 
++ zstdtest_SOURCES = zstdtest.c testlib.c
++ zstdtest_CFLAGS = $(libbacktrace_TEST_CFLAGS) -DSRCDIR=\"$(srcdir)\"
+++zstdtest_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ zstdtest_LDADD = libbacktrace.la
++ zstdtest_alloc_LDADD = libbacktrace_alloc.la
++ 
++@@ -392,6 +406,7 @@ endif HAVE_ELF
++ 
++ edtest_SOURCES = edtest.c edtest2_build.c testlib.c
++ edtest_CFLAGS = $(libbacktrace_TEST_CFLAGS)
+++edtest_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ edtest_LDADD = libbacktrace.la
++ 
++ BUILDTESTS += edtest
++@@ -422,6 +437,7 @@ BUILDTESTS += ttest
++ 
++ ttest_SOURCES = ttest.c testlib.c
++ ttest_CFLAGS = $(libbacktrace_TEST_CFLAGS) -pthread
+++ttest_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ ttest_LDADD = libbacktrace.la
++ 
++ if USE_DSYMUTIL
++@@ -460,12 +476,12 @@ if HAVE_COMPRESSED_DEBUG
++ 
++ ctestg_SOURCES = btest.c testlib.c
++ ctestg_CFLAGS = $(libbacktrace_TEST_CFLAGS)
++-ctestg_LDFLAGS = -Wl,--compress-debug-sections=zlib-gnu
+++ctestg_LDFLAGS = -Wl,--compress-debug-sections=zlib-gnu $(libbacktrace_TEST_LDFLAGS)
++ ctestg_LDADD = libbacktrace.la
++ 
++ ctesta_SOURCES = btest.c testlib.c
++ ctesta_CFLAGS = $(libbacktrace_TEST_CFLAGS)
++-ctesta_LDFLAGS = -Wl,--compress-debug-sections=zlib-gabi
+++ctesta_LDFLAGS = -Wl,--compress-debug-sections=zlib-gabi $(libbacktrace_TEST_LDFLAGS)
++ ctesta_LDADD = libbacktrace.la
++ 
++ BUILDTESTS += ctestg ctesta
++@@ -474,7 +490,7 @@ if HAVE_COMPRESSED_DEBUG_ZSTD
++ 
++ ctestzstd_SOURCES = btest.c testlib.c
++ ctestzstd_CFLAGS = $(libbacktrace_TEST_CFLAGS)
++-ctestzstd_LDFLAGS = -Wl,--compress-debug-sections=zstd
+++ctestzstd_LDFLAGS = -Wl,--compress-debug-sections=zstd $(libbacktrace_TEST_LDFLAGS)
++ ctestzstd_LDADD = libbacktrace.la
++ 
++ BUILDTESTS += ctestzstd
++@@ -521,6 +537,7 @@ endif
++ 
++ mtest_SOURCES = mtest.c testlib.c
++ mtest_CFLAGS = $(libbacktrace_TEST_CFLAGS) -O
+++mtest_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ mtest_LDADD = libbacktrace.la
++ 
++ BUILDTESTS += mtest
++@@ -553,6 +570,7 @@ if HAVE_ELF
++ 
++ xztest_SOURCES = xztest.c testlib.c
++ xztest_CFLAGS = $(libbacktrace_TEST_CFLAGS) -DSRCDIR=\"$(srcdir)\"
+++xztest_LDFLAGS = $(libbacktrace_TEST_LDFLAGS)
++ xztest_LDADD = libbacktrace.la
++ 
++ xztest_alloc_SOURCES = $(xztest_SOURCES)
++-- 
++2.38.1
++
 diff --git a/pkgs/development/libraries/libbacktrace/default.nix b/pkgs/development/libraries/libbacktrace/default.nix
-index e9713f2edb26..6c440e4e42e6 100644
+index 6c440e4e42e6..e6572d54f945 100644
 --- a/pkgs/development/libraries/libbacktrace/default.nix
 +++ b/pkgs/development/libraries/libbacktrace/default.nix
-@@ -8,13 +8,13 @@
+@@ -4,6 +4,7 @@
+ , enableStatic ? stdenv.hostPlatform.isStatic
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ , unstableGitUpdater
++, autoreconfHook
+ }:
  
  stdenv.mkDerivation {
-   pname = "libbacktrace";
--  version = "unstable-2020-05-13";
-+  version = "unstable-2022-12-16";
- 
-   src = fetchFromGitHub {
-     owner = "ianlancetaylor";
-     repo = "libbacktrace";
--    rev = "9b7f216e867916594d81e8b6118f092ac3fcf704";
--    sha256 = "0qr624v954gnfkmpdlfk66sxz3acyfmv805rybsaggw5gz5sd1nh";
-+    rev = "da7eff2f37e38136c5a0c8922957b9dfab5483ef";
-+    sha256 = "ADp8n1kUf8OysFY/Jv1ytxKjqgz1Nu2VRcFGlt1k/HM=";
+@@ -17,11 +18,23 @@ stdenv.mkDerivation {
+     sha256 = "ADp8n1kUf8OysFY/Jv1ytxKjqgz1Nu2VRcFGlt1k/HM=";
    };
  
++  patches = [
++    # Fix tests with shared library.
++    # https://github.com/ianlancetaylor/libbacktrace/pull/99
++    ./0001-libbacktrace-avoid-libtool-wrapping-tests.patch
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
    configureFlags = [
+     (lib.enableFeature enableStatic "static")
+     (lib.enableFeature enableShared "shared")
+   ];
+ 
++  doCheck = stdenv.isLinux;
++
+   passthru = {
+     updateScript = unstableGitUpdater { };
+   };
