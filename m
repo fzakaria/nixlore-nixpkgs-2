@@ -1,23 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferdium: add support of wayland
-Date: Sat, 24 Dec 2022 00:13:12 +0000
-Message-ID: <207076.rc1056696158@nixpkgs.nixlore.dev>
-In-Reply-To: <207076.patch.f3fbb7e5fcf0@nixpkgs.nixlore.dev>
-References: <207076@nixpkgs.nixlore.dev> <207076.patch.f3fbb7e5fcf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] openvscode-server: 1.69.2 -> 1.73.1
+Date: Sat, 24 Dec 2022 00:13:22 +0000
+Message-ID: <207483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207076#discussion_r1056696158
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207483
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/franz/generic.nix b/pkgs/applications/networking/instant-messengers/franz/generic.nix
-> @@ -66,12 +76,31 @@ stdenv.mkDerivation rec {
->      cups
->      expat
->      stdenv.cc.cc
-> -  ];
-> +  ] ++ lib.optionals enableWayland [ wayland pipewire ];
+Bot-based backport to `release-22.11`, triggered by a label in #201715.
 
-Please always build with wayland support if possible
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207483
+base-commit: 3878601da1ea05460282a40803ca0e9d6695790d
