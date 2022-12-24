@@ -1,23 +1,38 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfs-tools-ng: unbreak on x86_64-darwin
-Date: Sat, 24 Dec 2022 19:31:24 +0000
-Message-ID: <207433.rc1056866448@nixpkgs.nixlore.dev>
-In-Reply-To: <207433.rc1056858095@nixpkgs.nixlore.dev>
-References: <207433@nixpkgs.nixlore.dev> <207433.rc1056858095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow load libnss tcb module
+Date: Sat, 24 Dec 2022 19:40:02 +0000
+Message-ID: <207547.c1364576088@nixpkgs.nixlore.dev>
+In-Reply-To: <207547@nixpkgs.nixlore.dev>
+References: <207547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207433#discussion_r1056866448
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207547#issuecomment-1364576088
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11886,7 +11886,7 @@ with pkgs;
->  
->    squashfsTools = callPackage ../tools/filesystems/squashfs { };
->  
-> -  squashfs-tools-ng = callPackage ../tools/filesystems/squashfs-tools-ng { };
-> +  squashfs-tools-ng = darwin.apple_sdk_11_0.callPackage ../tools/filesystems/squashfs-tools-ng { };
+> Can you provide a more complete example, like a VM test?
 
-This is actually documented [here](https://github.com/NixOS/nixpkgs/blob/25ccd71ff83a1b6e961588ee65c9f18a7c8f0a92/doc/stdenv/platform-notes.chapter.md), in the last few lines.
+I did not write a test, I use the draft patch - https://github.com/NixOS/nixpkgs/issues/109457#issuecomment-1339020749
+
+> Where is this message coming from?
+
+This warning occurs after a rebuild system:
+```
+building Nix...
+building the system configuration...
+stopping the following units: resolvconf.service
+NOT restarting the following changed units: systemd-fsck@dev-disk-by\x2duuid-1A15\x2dEF77.service
+activating the configuration...
+reviving group 'nscd' with GID 996
+reviving user 'nscd' with UID 997
+setting up /etc...
+reloading user units for user...
+su: Insufficient credentials to access authentication data
+(Ignored)
+setting up tmpfiles
+reloading the following units: dbus.service
+starting the following units: resolvconf.service
+the following new units were started: nscd.service, nss-lookup.target, nss-user-lookup.target
+```
