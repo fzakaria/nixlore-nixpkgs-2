@@ -1,23 +1,17 @@
-From: "vimpostor" <vimpostor@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hotspot: 1.3.0 -> 1.4.0
-Date: Sat, 24 Dec 2022 11:10:31 +0000
-Message-ID: <206639.rc1056798234@nixpkgs.nixlore.dev>
-In-Reply-To: <206639.rc1056692400@nixpkgs.nixlore.dev>
-References: <206639@nixpkgs.nixlore.dev> <206639.rc1056692400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] looking-glass-client/kvmfr: B5.0.1 -> B6
+Date: Sat, 24 Dec 2022 11:44:39 +0000
+Message-ID: <207033.r1229610903@nixpkgs.nixlore.dev>
+In-Reply-To: <207033@nixpkgs.nixlore.dev>
+References: <207033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206639#discussion_r1056798234
-X-GitHub-Login: vimpostor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207033#pullrequestreview-1229610903
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/hotspot/default.nix b/pkgs/development/tools/analysis/hotspot/default.nix
-> @@ -36,12 +37,13 @@ mkDerivation rec {
->      extra-cmake-modules
->    ];
->    buildInputs = [
-> -    elfutils
-> +    (elfutils.override { enableDebuginfod = true; })
+Approved.
 
-Done
+Reviewed-by: alexbakker <alexbakker@users.noreply.github.com>
