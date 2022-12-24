@@ -1,24 +1,39 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] classicube: add .desktop file
-Date: Sat, 24 Dec 2022 11:37:04 +0000
-Message-ID: <207282.c1364514948@nixpkgs.nixlore.dev>
-In-Reply-To: <207282@nixpkgs.nixlore.dev>
-References: <207282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2ray-domain-list-community: 20221130032508 -> 20221223102220
+Date: Sat, 24 Dec 2022 11:42:21 +0000
+Message-ID: <207549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207282#issuecomment-1364514948
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207549
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not exactly sure how to test this
+###### Description of changes
 
-you could copy the files to your configuration directory and then add it to your package list. So, for example,
+###### Things done
 
-1. Create a directory called 'classicube' in your configuration directory
-2. Go to the "files changed" tab
-3. Click the three dots then "view file" to see the entire file
-5. Copy the default.nix file and the three patch files to the previously made directory
-6. add `(pkgs.callPackage ./path/to/classicube {})` to your systemPackages (or home.packages for home-manager)
-7. rebuild and switch (depending on what DE you are using, you may need to relog to refresh the application list)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207549
+base-commit: b139bf1c47c6660cd0f5e2d3448e05e82da2ea6b
