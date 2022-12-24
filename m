@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_39/54]_Merge_pull_request_#205391_from_helsinki-systems/?= =?utf-8?q?bkp/22.05/nss=5Flatest=E2=80=A6?=
-Date: Sat, 24 Dec 2022 16:30:05 +0000
-Message-ID: <207588.patch.edff532d4f70@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/54] Merge staging-next-22.05 into staging-22.05
+Date: Sat, 24 Dec 2022 16:30:06 +0000
+Message-ID: <207588.patch.517ea88ed250@nixpkgs.nixlore.dev>
 In-Reply-To: <207588@nixpkgs.nixlore.dev>
 References: <207588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207588/commits/edff532d4f70153f35f9694e7f4196158bea7326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207588/commits/517ea88ed250216296405768f901be0b95ce92a1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit edff532d4f70153f35f9694e7f4196158bea7326 is a merge and has no patch of its own.]
+[nixlore: commit 517ea88ed250216296405768f901be0b95ce92a1 is a merge and has no patch of its own.]
