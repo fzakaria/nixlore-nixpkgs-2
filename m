@@ -1,27 +1,29 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ulogd: init at 2.0.8
-Date: Sat, 24 Dec 2022 05:06:35 +0000
-Message-ID: <207453.rc1056739332@nixpkgs.nixlore.dev>
-In-Reply-To: <207453.patch.bcbedfeefc21@nixpkgs.nixlore.dev>
-References: <207453@nixpkgs.nixlore.dev> <207453.patch.bcbedfeefc21@nixpkgs.nixlore.dev>
+Date: Sat, 24 Dec 2022 05:08:27 +0000
+Message-ID: <207453.rc1056739475@nixpkgs.nixlore.dev>
+In-Reply-To: <207453.patch.c3161d81bd54@nixpkgs.nixlore.dev>
+References: <207453@nixpkgs.nixlore.dev> <207453.patch.c3161d81bd54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207453#discussion_r1056739332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207453#discussion_r1056739475
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/ulogd.nix b/nixos/modules/services/logging/ulogd.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/tools/text/sgml/linuxdoc-tools/default.nix b/pkgs/tools/text/sgml/linuxdoc-tools/default.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +        default = 5;
-> +        description = lib.mdDoc ''Log level (1 = debug, 3 = info, 5 = notice, 7 = error, 8 = fatal)'';
-> +      };
-> +    };
-> +  };
 > +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.ulogd = with pkgs; {
+> +  outputs = [ "out" "man" "doc" ];
+> +
+> +  configureFlagsArray = [
+> +    ("--enable-docs=txt info lyx html rtf" + lib.optionalString withLatex " pdf")
+> +  ];
+> +
+> +  LEX="flex";
 
-`with pkgs;` seems useless here
+```suggestion
+  LEX = "flex";
+```
