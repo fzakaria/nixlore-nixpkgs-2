@@ -1,19 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixup GTK 4 dependents crashing in tests
-Date: Sat, 24 Dec 2022 22:23:08 +0000
-Message-ID: <207546.r1229694670@nixpkgs.nixlore.dev>
-In-Reply-To: <207546@nixpkgs.nixlore.dev>
-References: <207546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
+Date: Sat, 24 Dec 2022 22:24:31 +0000
+Message-ID: <207194.rc1056878233@nixpkgs.nixlore.dev>
+In-Reply-To: <207194.rc1055047454@nixpkgs.nixlore.dev>
+References: <207194@nixpkgs.nixlore.dev> <207194.rc1055047454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207546#pullrequestreview-1229694670
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1056878233
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/web-apps/pixelfed/default.nix b/pkgs/servers/web-apps/pixelfed/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      ln -s ${dataDir}/bootstrap/cache $out/bootstrap/cache
+> +      chmod +x $out/artisan
+> +    '';
+> +  });
+> +
+> +in package.override rec {
+> +  pname = "pixelfed";
+> +  version = "UNSTABLE-01-09-2022";
 
-`nixosTests.gnome` works again
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Fixed
