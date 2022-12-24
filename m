@@ -1,61 +1,41 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "john-rodewald" <john-rodewald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/photoprism: add test
-Date: Sat, 24 Dec 2022 13:34:38 +0000
-Message-ID: <207567.patch.0214f02419f8@nixpkgs.nixlore.dev>
-In-Reply-To: <207567@nixpkgs.nixlore.dev>
-References: <207567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prusa-slicer: fix binary name on Darwin
+Date: Sat, 24 Dec 2022 13:39:16 +0000
+Message-ID: <207568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207567/commits/0214f02419f80674ffcaa26e9f20769a56b5f0c1
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207568
+X-GitHub-Login: john-rodewald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix  |  1 +
- nixos/tests/photoprism.nix | 23 +++++++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 nixos/tests/photoprism.nix
+###### Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index acc42acf37a6..e6c786744d9d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -513,6 +513,7 @@ in {
-   pgjwt = handleTest ./pgjwt.nix {};
-   pgmanage = handleTest ./pgmanage.nix {};
-   phosh = handleTest ./phosh.nix {};
-+  photoprism = handleTest ./photoprism.nix {};
-   php = handleTest ./php {};
-   php80 = handleTest ./php { php = pkgs.php80; };
-   php81 = handleTest ./php { php = pkgs.php81; };
-diff --git a/nixos/tests/photoprism.nix b/nixos/tests/photoprism.nix
-new file mode 100644
-index 000000000000..a77ab59f5c9a
---- /dev/null
-+++ b/nixos/tests/photoprism.nix
-@@ -0,0 +1,23 @@
-+import ./make-test-python.nix ({ lib, pkgs, ... }: {
-+  name = "photoprism";
-+  meta.maintainers = with lib.maintainers; [ stunkymonkey ];
-+
-+  nodes.machine = { pkgs, ... }: {
-+    services.photoprism = {
-+      enable = true;
-+      port = 8080;
-+      originalsPath = "/media/photos/";
-+      passwordFile = pkgs.writeText "password" "secret";
-+    };
-+    environment.extraInit = ''
-+      mkdir -p /media/photos
-+    '';
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("multi-user.target")
-+    machine.wait_for_open_port(8080)
-+    response = machine.succeed("curl -vvv -s -H 'Host: photoprism' http://127.0.0.1:8080/library/login")
-+    assert '<title>PhotoPrism</title>' in response, "Login page didn't load successfully"
-+  '';
-+})
+If we attempt to `nix run` this derivation on Darwin, the build succeeds but produces a binary named PrusaSlicer, thus failing the run.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207568
+base-commit: 4a816921a682c46fb14b34993b70fe4a6731ed48
