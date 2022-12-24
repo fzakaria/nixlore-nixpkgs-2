@@ -1,15 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/testing-python.nix: Help users who need specialArgs
-Date: Sat, 24 Dec 2022 16:19:32 +0000
-Message-ID: <207441.merged.1671898772@nixpkgs.nixlore.dev>
-In-Reply-To: <207441@nixpkgs.nixlore.dev>
-References: <207441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Preemptive fix for removal of configure in Verdi and related projects.
+Date: Sat, 24 Dec 2022 16:20:25 +0000
+Message-ID: <207460.rc1056847682@nixpkgs.nixlore.dev>
+In-Reply-To: <207460.rc1056634445@nixpkgs.nixlore.dev>
+References: <207460@nixpkgs.nixlore.dev> <207460.rc1056634445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207441
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207460#discussion_r1056847682
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bfb51f9cdd223f208566fd06804145d0c0c4a56.
+> diff --git a/pkgs/development/coq-modules/Cheerios/default.nix b/pkgs/development/coq-modules/Cheerios/default.nix
+> @@ -9,5 +9,9 @@ with lib; mkCoqDerivation {
+>    release."20200201".sha256 = "1h55s6lk47bk0lv5ralh81z55h799jbl9mhizmqwqzy57y8wqgs1";
+>  
+>    propagatedBuildInputs = [ StructTact ];
+> -  preConfigure = "patchShebangs ./configure";
+> +  preConfigure = ''
+> +    if [ -f ./configure ]; then
+> +      patchShebangs ./configure";
+
+Thanks!
