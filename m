@@ -1,16 +1,16 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "mainrs" <mainrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: startx display manager does not support autoLogin.
-Date: Mon, 19 Dec 2022 18:44:32 +0000
-Message-ID: <177924.c1358089426@nixpkgs.nixlore.dev>
-In-Reply-To: <177924@nixpkgs.nixlore.dev>
-References: <177924@nixpkgs.nixlore.dev>
+Subject: Re: xorg-server fails to start on 22.05: "no screens found"
+Date: Sat, 24 Dec 2022 15:32:39 +0000
+Message-ID: <177775.c1364545861@nixpkgs.nixlore.dev>
+In-Reply-To: <177775@nixpkgs.nixlore.dev>
+References: <177775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177924#issuecomment-1358089426
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177775#issuecomment-1364545861
+X-GitHub-Login: mainrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@S-NA hey thanks for your systemd unit however running it didn't succeed on my machine, just nothing happens and on the chosen tty i just have a black screen
-startx alone works though.
+I had the same issue and passing `i915.force_probe=46a6` worked in my case. It still boots 5.15 (as I am also using ZFS).
+I am not sure what stability/performance penalties I do have though. I think 5.15 is not aware of e/p cores yet.
