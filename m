@@ -1,23 +1,19 @@
-From: "clerie" <clerie@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krankerl: 0.13.3 -> 0.14.0
-Date: Sat, 24 Dec 2022 14:02:34 +0000
-Message-ID: <206994.c1364534803@nixpkgs.nixlore.dev>
-In-Reply-To: <206994@nixpkgs.nixlore.dev>
-References: <206994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.builder: init
+Date: Sat, 24 Dec 2022 14:04:40 +0000
+Message-ID: <206951.c1364535125@nixpkgs.nixlore.dev>
+In-Reply-To: <206951@nixpkgs.nixlore.dev>
+References: <206951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206994#issuecomment-1364534803
-X-GitHub-Login: clerie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206951#issuecomment-1364535125
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 206994` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @domenkozar there is no time pressure here at all and new features should not be merged with barely any review just because people desperately want it.
+> 
+> Doing major redesigns of new features straight after they where rushed to be merged is suboptimal for anyone that started to use the feature already.
 
-  1 package marked as broken and skipped:
-
-- darwin.builder
-
-  1 package built:
-
-- krankerl
+It's not about time pressure, it's about getting this work to the devs to test and moving the bikeshedding into a step that can happen in parallel.
