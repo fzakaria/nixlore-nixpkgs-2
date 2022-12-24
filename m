@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] make-disk-image: documentation, UEFI variables recording, improved determinism
-Date: Sat, 24 Dec 2022 12:52:27 +0000
-Message-ID: <207038.r1229612129@nixpkgs.nixlore.dev>
-In-Reply-To: <207038@nixpkgs.nixlore.dev>
-References: <207038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneDNN: 2.7.1 -> 3.0
+Date: Sat, 24 Dec 2022 13:05:39 +0000
+Message-ID: <207028.c1364527626@nixpkgs.nixlore.dev>
+In-Reply-To: <207028@nixpkgs.nixlore.dev>
+References: <207028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207038#pullrequestreview-1229612129
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207028#issuecomment-1364527626
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are my invited docs nitpicks. Feel free to ignore them. We can always easily fix such things later.
+This update broke onnxruntime. Please use nixpkgs-review to find incompatibilities next time.
