@@ -1,15 +1,17 @@
-From: "NRHelmi" <NRHelmi@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] Merge branch 'xteve' of ssh://github.com/nrhelmi/nixpkgs into xteve
-Date: Sat, 24 Dec 2022 03:21:46 +0000
-Message-ID: <207509.patch.735036ff7ccb@nixpkgs.nixlore.dev>
-In-Reply-To: <207509@nixpkgs.nixlore.dev>
-References: <207509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] openvscode-server: 1.69.2 -> 1.73.1
+Date: Sat, 24 Dec 2022 03:25:14 +0000
+Message-ID: <207483.r1229502925@nixpkgs.nixlore.dev>
+In-Reply-To: <207483@nixpkgs.nixlore.dev>
+References: <207483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207509/commits/735036ff7ccbff94eb4ce14fca00a2eb76c52b09
-X-GitHub-Login: NRHelmi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207483#pullrequestreview-1229502925
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 735036ff7ccbff94eb4ce14fca00a2eb76c52b09 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
