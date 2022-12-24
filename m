@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
-Date: Sat, 24 Dec 2022 12:09:53 +0000
-Message-ID: <207194.rc1056807794@nixpkgs.nixlore.dev>
-In-Reply-To: <207194.patch.51c5aae874bb@nixpkgs.nixlore.dev>
-References: <207194@nixpkgs.nixlore.dev> <207194.patch.51c5aae874bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squeezelite: 1.9.9.1414 -> 1.9.9.1419
+Date: Sat, 24 Dec 2022 12:10:02 +0000
+Message-ID: <207432.r1229616282@nixpkgs.nixlore.dev>
+In-Reply-To: <207432@nixpkgs.nixlore.dev>
+References: <207432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1056807794
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207432#pullrequestreview-1229616282
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
-> @@ -0,0 +1,366 @@
-> [...]
-> +    DB_DATABASE=${cfg.database.name}
-> +    DB_USERNAME=${cfg.database.user}
-> +    DB_PASSWORD=${cfg.database.password}
-> +    '';
-> +  };
-> +
-> +  # shell script for local administration
-> +  artisan = pkgs.writeScriptBin "pixelfed" ''
+Approved.
 
-nit: writeShellScriptBin
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
