@@ -1,26 +1,23 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: remove nixbld users if auto-allocating UIDs
-Date: Sat, 24 Dec 2022 16:33:52 +0000
-Message-ID: <205933.rc1056849124@nixpkgs.nixlore.dev>
-In-Reply-To: <205933.rc1056848217@nixpkgs.nixlore.dev>
-References: <205933@nixpkgs.nixlore.dev> <205933.rc1056848217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: validate config at build time
+Date: Sat, 24 Dec 2022 16:52:40 +0000
+Message-ID: <205561.rc1056851248@nixpkgs.nixlore.dev>
+In-Reply-To: <205561.patch.a768871934dd@nixpkgs.nixlore.dev>
+References: <205561@nixpkgs.nixlore.dev> <205561.patch.a768871934dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205933#discussion_r1056849124
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205561#discussion_r1056851248
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-> @@ -792,7 +792,10 @@ in
->          fi
->        '';
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -489,6 +521,15 @@ in
+>          '';
+>        };
 >  
-> -    nix.nrBuildUsers = mkDefault (max 32 (if cfg.settings.max-jobs == "auto" then 0 else cfg.settings.max-jobs));
-> +    nix.nrBuildUsers = mkDefault (
-> +      if cfg.settings.auto-allocate-uids or false then 0
+> +      validateConfig = mkOption {
+> +        default = pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform;
 
-Well, the fact that we're able to reference arbitrary settings in the configuration is one of the main [motivations](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md#part-1) of doing things this way. Do you have a specific concern in mind?
-
-The `or false` does feel a bit ugly, that could be fixed by making `auto-allocate-uids` an explicit option, but this is an experimental feature so maybe we don't want that.
+This should be ``pkgs.stdenv.buildPlatform.canExecute stdenv.hostPlatform``
