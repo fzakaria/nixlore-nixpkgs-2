@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crc: 2.6.0 -> 2.11.0
-Date: Sat, 24 Dec 2022 00:08:26 +0000
-Message-ID: <205126.c1364417136@nixpkgs.nixlore.dev>
-In-Reply-To: <205126@nixpkgs.nixlore.dev>
-References: <205126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libax25: init at 0.0.12-rc5
+Date: Sat, 24 Dec 2022 02:52:19 +0000
+Message-ID: <205376.merged.1671850339@nixpkgs.nixlore.dev>
+In-Reply-To: <205376@nixpkgs.nixlore.dev>
+References: <205376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205126#issuecomment-1364417136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205376
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase
+Merged into master as ff73a58c8d2c33198dc43cde1ccb4a952e07bd98.
