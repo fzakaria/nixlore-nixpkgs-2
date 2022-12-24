@@ -1,16 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dvorak keymap test fails
-Date: Sat, 24 Dec 2022 13:09:50 +0000
-Message-ID: <207181.c1364528249@nixpkgs.nixlore.dev>
-In-Reply-To: <207181@nixpkgs.nixlore.dev>
-References: <207181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferdium: add support of wayland
+Date: Sat, 24 Dec 2022 13:10:26 +0000
+Message-ID: <207076.rc1056820243@nixpkgs.nixlore.dev>
+In-Reply-To: <207076.rc1056696158@nixpkgs.nixlore.dev>
+References: <207076@nixpkgs.nixlore.dev> <207076.rc1056696158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207181#issuecomment-1364528249
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207076#discussion_r1056820243
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've found a fix that runs the test dozens of times without issue on a machine that otherwise reproduces the issue fairly reliably.
- - #207563
+> diff --git a/pkgs/applications/networking/instant-messengers/franz/generic.nix b/pkgs/applications/networking/instant-messengers/franz/generic.nix
+> @@ -66,12 +76,31 @@ stdenv.mkDerivation rec {
+>      cups
+>      expat
+>      stdenv.cc.cc
+> -  ];
+> +  ] ++ lib.optionals enableWayland [ wayland pipewire ];
+
+@SuperSandro2000 shall I remove all reference to enableWayland bool ?
