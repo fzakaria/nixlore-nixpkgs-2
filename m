@@ -1,88 +1,51 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] classicube: add .desktop file
-Date: Sat, 24 Dec 2022 11:26:41 +0000
-Message-ID: <207282.rc1056800305@nixpkgs.nixlore.dev>
-In-Reply-To: <207282.patch.cb7ce15ad123@nixpkgs.nixlore.dev>
-References: <207282@nixpkgs.nixlore.dev> <207282.patch.cb7ce15ad123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: allow load libnss tcb module
+Date: Sat, 24 Dec 2022 11:28:16 +0000
+Message-ID: <207547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207282#discussion_r1056800305
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207547
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/classicube/default.nix b/pkgs/games/classicube/default.nix
-> @@ -75,6 +76,21 @@ stdenv.mkDerivation rec {
-> [...]
-> +    [Desktop Entry]
-> +    Type = Application
-> +    Exec = "$out/bin/ClassiCube"
-> +    Icon = "$out/share/resources/CCicon.png"
-> +    Name = ClassiCube
-> +    GenericName = Sandbox Block Game
-> +    Categories = ["Game"]
-> +    EOF
+###### Description of changes
+Allow load libnss tcb module.
+It is currently not possible to load third party libnss modules from a custom directory.
 
-Instead of writing the desktop file manually, you could use `makeDesktopItem` and `copyDesktopItems` instead (I dont know where to find them in the docs, so ... [source](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/make-desktopitem/default.nix) and [example](https://github.com/NixOS/nixpkgs/blob/350fd0044447ae8712392c6b212a18bdf2433e71/pkgs/applications/graphics/ipe/default.nix))
-
-I used the following patch and installed it via home-manager and tested on kde
-```patch
---- orig.nix	2022-12-24 07:11:16.692263376 -0400
-+++ default.nix	2022-12-24 07:05:38.361080499 -0400
-@@ -3,6 +3,8 @@
- , fetchFromGitHub
- , dos2unix
- , makeWrapper
-+, makeDesktopItem
-+, copyDesktopItems
- , SDL2
- , libGL
- , curl
-@@ -21,7 +23,19 @@
-     sha256 = "sha256-m7pg9OL2RuCVKgFD3hMtIeY0XdJ1YviXBFVJH8/T5gI=";
-   };
- 
--  nativeBuildInputs = [ dos2unix makeWrapper ];
-+  nativeBuildInputs = [ dos2unix makeWrapper copyDesktopItems ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      desktopName = pname;
-+      genericName = "Sandbox Block Game";
-+      exec = "ClassiCube";
-+      icon = "CCicon";
-+      comment = "Minecraft Classic inspired sandbox game";
-+      categories = [ "Game" ];
-+    })
-+  ];
- 
-   prePatch = ''
-     # The ClassiCube sources have DOS-style newlines
-@@ -64,8 +78,14 @@
-   postBuild = "cd -";
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p "$out/bin"
-     cp 'src/ClassiCube' "$out/bin"
-+
-+    mkdir -p "$out/share/icons/hicolor/256x256/apps"
-+    cp misc/CCicon.png "$out/share/icons/hicolor/256x256/apps"
-+
-     # ClassiCube puts downloaded resources
-     # next to the location of the executable by default.
-     # This doesn't work with Nix
-@@ -75,6 +95,8 @@
-     wrapProgram "$out/bin/ClassiCube" \
-       --run 'mkdir -p "$HOME/.local/share/ClassiCube"' \
-       --run 'cd       "$HOME/.local/share/ClassiCube"'
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
-
+Before PR:
 ```
+strace -ff passwd 2>&1 | grep libnss
+openat(AT_FDCWD, "/nix/store/4nlgxhb09sdr51nc9hdm8az5b08vzkgx-glibc-2.35-163/lib/libnss_tcb.so.2", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+```
+After PR:
+```
+[pid  2592] openat(AT_FDCWD, "/nix/store/8dvsdby0w84kjc1g14190w15wyycqia1-glibc-2.35-163/lib/libnss_tcb.so.2", O_RDONLY|O_CLOEXEC) = 4
+openat(AT_FDCWD, "/nix/store/8dvsdby0w84kjc1g14190w15wyycqia1-glibc-2.35-163/lib/libnss_tcb.so.2", O_RDONLY|O_CLOEXEC) = 4
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207547
+base-commit: 1c8e3b19fc397e41fb988a15a75bc8274f86d129
