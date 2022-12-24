@@ -1,17 +1,15 @@
-From: "kouyk" <kouyk@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Jetbrains plugins
-Date: Sat, 24 Dec 2022 10:13:39 +0000
-Message-ID: <191341.c1364503378@nixpkgs.nixlore.dev>
-In-Reply-To: <191341@nixpkgs.nixlore.dev>
-References: <191341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add pixelfed module
+Date: Sat, 24 Dec 2022 18:41:50 +0000
+Message-ID: <191092.c1364570321@nixpkgs.nixlore.dev>
+In-Reply-To: <191092@nixpkgs.nixlore.dev>
+References: <191092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191341#issuecomment-1364503378
-X-GitHub-Login: kouyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191092#issuecomment-1364570321
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Whats stopping this from getting merged?
-
-maintainers don't seem to be merging jetbrains related PRs, all of them seems to have been stalled for a while now. furthermore darwin users aren't really reviewing or helping to diagnose build issues
+Superseded by https://github.com/NixOS/nixpkgs/pull/207194
