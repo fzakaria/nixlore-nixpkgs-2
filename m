@@ -1,51 +1,41 @@
-From: "vi-technocat" <vi-technocat@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Curtail: Processing jpg files to a new file writes log line to head of file
-Date: Sat, 24 Dec 2022 19:14:47 +0000
-Message-ID: <207608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger: Import patch to fix ledger/ledger#2075
+Date: Sat, 24 Dec 2022 19:35:37 +0000
+Message-ID: <207609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207608
-X-GitHub-Login: vi-technocat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207609
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When processing jpg files with curtail, a single line of log is written to the head of the output file, resulting in a 'corrupted' file. This only occurs on the NixOS version, the same version flatpak functions as expected.
+###### Description of changes
 
-### Steps To Reproduce
-1. Launch curtail
-2. Configure it to 'save the compressed image into a new file'.
-3. Drag and drop a jpg / jpeg file onto it to process.
-4. View the result with `head -2 <file>`
+Import a patch ledger/ledger#2092 to fix an issue with `include` directives, which was exposed by a Boost version bump in nixpkgs.  There is not yet a tagged release of ledger that includes this patch.
 
-The result will look like this:
-`❯ head -2 576-1024-min.jpg`
-`/mnt/v-tb/test/576-1024.jpg 576x1024 24bit N JFIF  [OK] 84178 --> 84178 bytes (0.00%), optimized.`
-`����JFIF��C`
+###### Things done
 
-### Expected behavior
-The output jpg file will not contain a line telling how well it was optimised.
-
-### Screenshots
-Not sure why but GitHub is failing on uploading files for me, but that `head -2` command shows the issue.
-
-### Additional context
-This only happens on the NixOS version, the same settings don't produce the same issues on the flatpak of the same version.
-
-### Notify maintainers
-@schuelermine
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.0, NixOS, 22.11 (Raccoon), 22.11.20221217.0938d73`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/207608
+GitHub: https://github.com/NixOS/nixpkgs/pull/207609
+base-commit: 178fe685212f65e6b45f1187f8b650da23833395
