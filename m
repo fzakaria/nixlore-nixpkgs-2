@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Wabri" <Wabri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] clang-tools: move into llvmPackages
-Date: Thu, 15 Dec 2022 21:30:00 +0000
-Message-ID: <191698.c1353731300@nixpkgs.nixlore.dev>
-In-Reply-To: <191698@nixpkgs.nixlore.dev>
-References: <191698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: 1.5.0 -> 2.0.6 and remove deprecated CE
+Date: Sat, 24 Dec 2022 18:04:49 +0000
+Message-ID: <191886.c1364565457@nixpkgs.nixlore.dev>
+In-Reply-To: <191886@nixpkgs.nixlore.dev>
+References: <191886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191698#issuecomment-1353731300
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191886#issuecomment-1364565457
+X-GitHub-Login: Wabri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-in-distress/3604/57
+@vale981 did you manage to find the error?
