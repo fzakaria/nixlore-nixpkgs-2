@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "luizirber" <luizirber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] New python packages batch
-Date: Sat, 24 Dec 2022 02:14:49 +0000
-Message-ID: <207420.rc1056715049@nixpkgs.nixlore.dev>
-In-Reply-To: <207420.patch.7e5d00e0ec5e@nixpkgs.nixlore.dev>
-References: <207420@nixpkgs.nixlore.dev> <207420.patch.7e5d00e0ec5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-semver-checks: 0.12.0 -> 0.14.0
+Date: Sat, 24 Dec 2022 02:14:54 +0000
+Message-ID: <207467.r1229495774@nixpkgs.nixlore.dev>
+In-Reply-To: <207467@nixpkgs.nixlore.dev>
+References: <207467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420#discussion_r1056715049
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207467#pullrequestreview-1229495774
+X-GitHub-Login: luizirber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-base-url/default.nix b/pkgs/development/python-modules/pytest-base-url/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-v6pLejWNeb9Do6x2EJqmLKj8DNqcMtmYIs+7iDYsbjk=";
-> +  };
-> +
-> +  nativeBuildInputs = [ poetry-core ];
-> +
-> +  propagatedBuildInputs = [ pytest requests ];
+Approved.
 
-same here
+Reviewed-by: luizirber <luizirber@users.noreply.github.com>
