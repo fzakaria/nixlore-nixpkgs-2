@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 108.0.5359.125 -> 108.0.5359.125
-Date: Sat, 24 Dec 2022 17:54:43 +0000
-Message-ID: <207596.patch.13b829401907@nixpkgs.nixlore.dev>
-In-Reply-To: <207596@nixpkgs.nixlore.dev>
-References: <207596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update-users-groups: update hashedPassword in /etc/shadow
+Date: Sat, 24 Dec 2022 17:55:07 +0000
+Message-ID: <207593.c1364564058@nixpkgs.nixlore.dev>
+In-Reply-To: <207593@nixpkgs.nixlore.dev>
+References: <207593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207596/commits/13b829401907b1f7e59b565a0af745f4a8d482a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207593#issuecomment-1364564058
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index c9399336bdd1..7e13b02619ce 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,15 +32,15 @@
-     }
-   },
-   "dev": {
--    "version": "110.0.5464.2",
--    "sha256": "18k4rrwszk4xz416xi6li9b5pdajlscfgg4cyv67y10z7f28qwby",
--    "sha256bin64": "0hzv55bba4041400zjysgzz1n8svzvi156xyrayfr5ynapf7g2rd",
-+    "version": "110.0.5478.4",
-+    "sha256": "0sn07gk53mc6xcmbq1jrxwf4lp2hmw6k9rmhsw36qf5alcdkx94h",
-+    "sha256bin64": "0r63qj6gc74vrjp7fyygzf49prsyim03s3cv43fm85lnab9m4x6i",
-     "deps": {
-       "gn": {
--        "version": "2022-11-29",
-+        "version": "2022-12-12",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "70d6c60823c0233a0f35eccc25b2b640d2980bdc",
--        "sha256": "04md36i6l07c1bq8mqghrnbf308j9avmqkwqjqm8gciclnrnlsii"
-+        "rev": "5e19d2fb166fbd4f6f32147fbb2f497091a54ad8",
-+        "sha256": "1b5fwldfmkkbpp5x63n1dxv0nc965hphc8rm8ah7zg44zscm9z30"
-       }
-     }
-   },
+You should, yes, as that just replaces the shadow file each time. Not sure of the specifics of the (intended) mutable users logic off the top is my head (specifically with regards to how state tracking and the existing shadow file interact), but making your users immutable would definitely fix this.
