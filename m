@@ -1,33 +1,15 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-cursors: unstable-2022-08-23 -> 0.2.0
-Date: Sat, 24 Dec 2022 12:04:49 +0000
-Message-ID: <207094.rc1056807257@nixpkgs.nixlore.dev>
-In-Reply-To: <207094.patch.16efa19a43eb@nixpkgs.nixlore.dev>
-References: <207094@nixpkgs.nixlore.dev> <207094.patch.16efa19a43eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd: 2.12.0 -> 2.12.3
+Date: Sat, 24 Dec 2022 12:04:56 +0000
+Message-ID: <207447.merged.1671883496@nixpkgs.nixlore.dev>
+In-Reply-To: <207447@nixpkgs.nixlore.dev>
+References: <207447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207094#discussion_r1056807257
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207447
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/catppuccin-cursors/default.nix b/pkgs/data/icons/catppuccin-cursors/default.nix
-> @@ -15,60 +13,39 @@ let
-> [...]
->      done
-> 
-> -    # Needed to prevent breakage
-> -    mkdir -p "$out"
-> -
-> -    runHook postInstall
-> +    # prevent the script breaking
-> +    mkdir $out
-
-```suggestion
-    # Needed to prevent breakage
-    mkdir "$out"
-
-    runHook postInstall
-```
-Same as above, and keeps the diff minimal as well.
+Merged into master as 8d4d4563bd228a2dc3fe763819b4947e4ef5a1e4.
