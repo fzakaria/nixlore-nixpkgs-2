@@ -1,17 +1,15 @@
-From: "blargg" <blargg@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot get wiki-js git storage working.
-Date: Sat, 24 Dec 2022 07:03:06 +0000
-Message-ID: <206964.c1364475544@nixpkgs.nixlore.dev>
-In-Reply-To: <206964@nixpkgs.nixlore.dev>
-References: <206964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
+Date: Sat, 24 Dec 2022 09:41:09 +0000
+Message-ID: <206559.c1364499248@nixpkgs.nixlore.dev>
+In-Reply-To: <206559@nixpkgs.nixlore.dev>
+References: <206559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206964#issuecomment-1364475544
-X-GitHub-Login: blargg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#issuecomment-1364499248
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started looking into this on my own. I updated the repro steps and added the error messages I'm getting.
-
-Wiki-js can write out the files, but none of the git opterations (repo creation, adding the files, committing) seem to work. Looking through the logs, I get `Error: spawn git ENOENT`. It seems like wiki-js cannot find or use git somehow, though I confirmed that git is installed and the wiki-js user can run it.
+There's already a separate derivation for Darwin that downloads the prebuilt .dmg.
