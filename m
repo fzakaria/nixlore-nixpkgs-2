@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "blargg" <blargg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.24.3 -> 3.25.1
-Date: Sat, 24 Dec 2022 21:24:21 +0000
-Message-ID: <206799.c1364585359@nixpkgs.nixlore.dev>
-In-Reply-To: <206799@nixpkgs.nixlore.dev>
-References: <206799@nixpkgs.nixlore.dev>
+Subject: Re: Cannot get wiki-js git storage working.
+Date: Sat, 24 Dec 2022 21:26:52 +0000
+Message-ID: <206964.c1364585597@nixpkgs.nixlore.dev>
+In-Reply-To: <206964@nixpkgs.nixlore.dev>
+References: <206964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206799#issuecomment-1364585359
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206964#issuecomment-1364585597
+X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically, the Darwin X86 is failing because of some timeout building LLVM; so, this is not directly related to Cmake.
+Ah, that makes a lot of sense, thanks for the help!
 
-The ofborg builds on the other three platforms - two Linuces and the Darwin ARM - worked well.
+I'll test this out and do a PR in the next couple days or so.
