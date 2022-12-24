@@ -1,15 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php80Extensions.mongodb: 1.14.2 -> 1.15.0
-Date: Sat, 24 Dec 2022 18:42:58 +0000
-Message-ID: <207356.merged.1671907378@nixpkgs.nixlore.dev>
-In-Reply-To: <207356@nixpkgs.nixlore.dev>
-References: <207356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
+Date: Sat, 24 Dec 2022 18:49:59 +0000
+Message-ID: <207194.rc1056863452@nixpkgs.nixlore.dev>
+In-Reply-To: <207194.rc1056809344@nixpkgs.nixlore.dev>
+References: <207194@nixpkgs.nixlore.dev> <207194.rc1056809344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207356
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1056863452
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0632260bd1d216d2ade40c9ab759ae70b5aac07.
+> diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+> @@ -0,0 +1,366 @@
+> [...]
+> +      path = with pkgs; [ bash ];
+> +
+> +      script = ''
+> +        rm '${cfg.dataDir}/.env' -f
+> +        ln -s ${configFile} '${cfg.dataDir}/.env'
+> +
+> +        # migrate db
+> +        ${pkgs.php}/bin/php artisan migrate --force
+
+What do you mean?
