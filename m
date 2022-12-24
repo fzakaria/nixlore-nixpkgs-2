@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.apycula: 0.5.1 -> 0.6.1
-Date: Sat, 24 Dec 2022 12:12:14 +0000
-Message-ID: <207550.patch.980ab5c74c04@nixpkgs.nixlore.dev>
-In-Reply-To: <207550@nixpkgs.nixlore.dev>
-References: <207550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
+Date: Sat, 24 Dec 2022 12:12:25 +0000
+Message-ID: <207194.rc1056808089@nixpkgs.nixlore.dev>
+In-Reply-To: <207194.patch.51c5aae874bb@nixpkgs.nixlore.dev>
+References: <207194@nixpkgs.nixlore.dev> <207194.patch.51c5aae874bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207550/commits/980ab5c74c0429b2ae5bc8b4f1a4e63f2181823f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1056808089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apycula/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+> @@ -0,0 +1,366 @@
+> [...]
+> +        #AWS_BUCKET=<BucketName>
+> +        #AWS_URL=
+> +        #AWS_ENDPOINT=
+> +        #AWS_USE_PATH_STYLE_ENDPOINT=false
+> +        '';
+> +      };
+> +
+> +      # database config taken from zabbix.nix
 
-diff --git a/pkgs/development/python-modules/apycula/default.nix b/pkgs/development/python-modules/apycula/default.nix
-index 0e68a347d46b..4347fd925dc1 100644
---- a/pkgs/development/python-modules/apycula/default.nix
-+++ b/pkgs/development/python-modules/apycula/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "apycula";
--  version = "0.5.1";
-+  version = "0.6.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "Apycula";
--    hash = "sha256-icyIvnvHJSZKI59c3YexHoqDPf8Phhn9+x17Wr17aQ8=";
-+    hash = "sha256-/XQ/Q4/LzCBDaTindbBENOh5OSIH2JPLyiYFWT9DcP4=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+```
