@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add gnome theme for qt6
-Date: Thu, 22 Dec 2022 23:48:47 +0000
-Message-ID: <182580.c1363444213@nixpkgs.nixlore.dev>
+Date: Sat, 24 Dec 2022 00:09:46 +0000
+Message-ID: <182580.c1364417409@nixpkgs.nixlore.dev>
 In-Reply-To: <182580@nixpkgs.nixlore.dev>
 References: <182580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182580#issuecomment-1363444213
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182580#issuecomment-1364417409
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/754
+Please rebase
