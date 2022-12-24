@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/54] Merge staging-next-22.05 into staging-22.05
-Date: Sat, 24 Dec 2022 16:30:10 +0000
-Message-ID: <207588.patch.70bb1cd0a55a@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/54] Merge staging-next-22.05 into staging-22.05
+Date: Sat, 24 Dec 2022 16:30:11 +0000
+Message-ID: <207588.patch.2b64f7acc363@nixpkgs.nixlore.dev>
 In-Reply-To: <207588@nixpkgs.nixlore.dev>
 References: <207588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207588/commits/70bb1cd0a55a484f1cc67312bc42972a0eb72eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207588/commits/2b64f7acc363de1d8cdd511b40160f387f1f0b73
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 70bb1cd0a55a484f1cc67312bc42972a0eb72eb6 is a merge and has no patch of its own.]
+[nixlore: commit 2b64f7acc363de1d8cdd511b40160f387f1f0b73 is a merge and has no patch of its own.]
