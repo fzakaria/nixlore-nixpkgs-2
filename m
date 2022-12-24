@@ -1,13 +1,13 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] make-disk-image: documentation, UEFI variables recording, improved determinism
-Date: Sat, 24 Dec 2022 18:41:20 +0000
-Message-ID: <207038.rc1056862739@nixpkgs.nixlore.dev>
-In-Reply-To: <207038.patch.22adcaa4491d@nixpkgs.nixlore.dev>
-References: <207038@nixpkgs.nixlore.dev> <207038.patch.22adcaa4491d@nixpkgs.nixlore.dev>
+Date: Sat, 24 Dec 2022 18:48:52 +0000
+Message-ID: <207038.rc1056863332@nixpkgs.nixlore.dev>
+In-Reply-To: <207038.rc1056862739@nixpkgs.nixlore.dev>
+References: <207038@nixpkgs.nixlore.dev> <207038.rc1056862739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207038#discussion_r1056862739
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207038#discussion_r1056863332
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +This partition could be booted by a BIOS able to understand GPT layouts and recognizing the MBR at the start.
 
-hybrid should also be bootable via efi. it basically supports bios and efi (thats why it's hybrid) if your bootloader supports both (I guess only grub does both)
+I don't think I wrote something contrary to this, but good to write explicitly!
