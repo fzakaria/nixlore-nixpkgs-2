@@ -1,61 +1,81 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/24] PHP: Bump versions
-Date: Sat, 24 Dec 2022 18:36:28 +0000
-Message-ID: <207605@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/24] feat: add `passthru` flags in PHP extension builder
+Date: Sat, 24 Dec 2022 18:36:29 +0000
+Message-ID: <207605.patch.8cd511dde1f7@nixpkgs.nixlore.dev>
+In-Reply-To: <207605@nixpkgs.nixlore.dev>
+References: <207605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207605/commits/8cd511dde1f7c19ebd9d1d075b013487aba686fd
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR:
-
-- [x] Add `passthru` parameter to `build-pecl.nix` builder
-- [x] Update the `src` attribute of some extensions
-- [x] Bump packages
-- [x] Add `changelog` metadata where it's missing
-
-Those changes has been implemented to let PHP maintainers use `nix-update` to update those derivations.
-
-Example: to update `grumphp`
-```shell
-git checkout -b php/grumphp-update
-nix shell nixpkgs#nix-update
-nix-update --commit php.packages.grumphp
-git push origin
-```
-As simple as that.
-
-The `src` attribute of some extensions were changed so we can use that workflow to update them as well. A PR had to be submitted against `nix-update` to handle PHP extensions correctly, see https://github.com/Mic92/nix-update/pull/123
-
-The good thing is that it can now be automatically updated by r-ryantm bot !
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+So they can be handled correctly by `nix-update` tool
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207605
-base-commit: 449d97e1d7940a293cccb33d1513adac7d6e833c
+ pkgs/build-support/build-pecl.nix | 11 ++++++++++-
+ pkgs/top-level/php-packages.nix   |  6 +++++-
+ 2 files changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/build-pecl.nix b/pkgs/build-support/build-pecl.nix
+index d30a073d2fb9..389447e066fa 100644
+--- a/pkgs/build-support/build-pecl.nix
++++ b/pkgs/build-support/build-pecl.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, php, autoreconfHook, fetchurl, re2c }:
++{ stdenv, lib, php, autoreconfHook, fetchurl, re2c, nix-update-script }:
+ 
+ { pname
+ , version
+@@ -12,6 +12,7 @@
+     url = "https://pecl.php.net/get/${pname}-${version}.tgz";
+     inherit (args) sha256;
+   }
++, passthru ? { }
+ , ...
+ }@args:
+ 
+@@ -34,4 +35,12 @@ stdenv.mkDerivation (args // {
+       internalDeps}
+   '';
+   checkPhase = "NO_INTERACTON=yes make test";
++
++  passthru = passthru // {
++    # Thes flags were introduced for `nix-update` so that it can update
++    # PHP extensions correctly.
++    # See the corresponding PR: https://github.com/Mic92/nix-update/pull/123
++    isPhpExtension = true;
++    updateScript = nix-update-script {};
++  };
+ })
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index df2167b99077..410e28827d8d 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -30,6 +30,7 @@
+ , libxslt
+ , libzip
+ , net-snmp
++, nix-update-script
+ , oniguruma
+ , openldap
+ , openssl_1_1
+@@ -51,13 +52,16 @@ lib.makeScope pkgs.newScope (self: with self; {
+   buildPecl = import ../build-support/build-pecl.nix {
+     php = php.unwrapped;
+     inherit lib;
+-    inherit (pkgs) stdenv autoreconfHook fetchurl re2c;
++    inherit (pkgs) stdenv autoreconfHook fetchurl re2c nix-update-script;
+   };
+ 
+   # Wrap mkDerivation to prepend pname with "php-" to make names consistent
+   # with how buildPecl does it and make the file easier to overview.
+   mkDerivation = { pname, ... }@args: pkgs.stdenv.mkDerivation (args // {
+     pname = "php-${pname}";
++    passthru = {
++      updateScript = nix-update-script {};
++    };
+     meta = args.meta // {
+       mainProgram = args.meta.mainProgram or pname;
+     };
