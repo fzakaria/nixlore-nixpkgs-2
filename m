@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.8-staging-2022-12-01_=E2=86=92?= =?utf-8?q?_2.1.8-staging-2023-01-10?=
-Date: Sat, 24 Dec 2022 18:25:41 +0000
-Message-ID: <207424.r1229684997@nixpkgs.nixlore.dev>
-In-Reply-To: <207424@nixpkgs.nixlore.dev>
-References: <207424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxotron: unbreak on aarch64-darwin
+Date: Sat, 24 Dec 2022 18:27:07 +0000
+Message-ID: <207307.merged.1671906427@nixpkgs.nixlore.dev>
+In-Reply-To: <207307@nixpkgs.nixlore.dev>
+References: <207307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207424#pullrequestreview-1229684997
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207307
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Merged into master as 2a6c2b682da61e2cfa78858b747bde3bfdaf268c.
