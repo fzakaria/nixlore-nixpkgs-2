@@ -1,12 +1,12 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] haskell.packages.ghc88.haskell-language-server: fix eval
-Date: Sat, 24 Dec 2022 10:20:13 +0000
-Message-ID: <207542.patch.c9e040fccf0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] haskell.packages.ghc90.haskell-language-server: fix eval
+Date: Sat, 24 Dec 2022 10:20:14 +0000
+Message-ID: <207542.patch.948a847ae042@nixpkgs.nixlore.dev>
 In-Reply-To: <207542@nixpkgs.nixlore.dev>
 References: <207542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207542/commits/c9e040fccf0df1c370b7171e068c90f7af2e1e5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207542/commits/948a847ae042c5f9f59b110c8a906c27c4a9e691
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 Mark packages as unbroken on this GHC version to fix eval errors.
 ---
- .../haskell-modules/configuration-ghc-8.8.x.nix          | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../haskell-modules/configuration-ghc-9.0.x.nix            | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 5a111da108d8..a63a039ddb1c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -163,15 +163,18 @@ self: super: {
-     brittany czipwith extra ghc-exactprint ghcide hls-plugin-api hls-test-utils lens lsp-types
-     ]) (super.hls-brittany-plugin.overrideScope (lself: lsuper: {
-     brittany = doJailbreak lself.brittany_0_13_1_2;
--    multistate = dontCheck lsuper.multistate;
-+    multistate = doDistribute (markUnbroken (dontCheck lsuper.multistate));
-     lsp-types = doJailbreak lsuper.lsp-types; # Checks require aeson >= 2.0
-   }))));
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+index 492f2f3b6e1e..f341b848abb1 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
+@@ -119,9 +119,12 @@ self: super: {
  
    # This package is marked as unbuildable on GHC 9.2, so hackage2nix doesn't include any dependencies.
    # See https://github.com/NixOS/nixpkgs/pull/205902 for why we use `self.<package>.scope`
@@ -41,5 +34,5 @@ index 5a111da108d8..a63a039ddb1c 100644
 +  hls-splice-plugin = doDistribute (markUnbroken super.hls-splice-plugin);
 +  hls-tactics-plugin = doDistribute (markUnbroken super.hls-tactics-plugin);
  
- 
-   # has a restrictive lower bound on Cabal
+   # The test suite depends on ChasingBottoms, which is broken with ghc-9.0.x.
+   unordered-containers = dontCheck super.unordered-containers;
