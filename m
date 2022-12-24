@@ -1,41 +1,110 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] validator-nu: init at 22.9.29
-Date: Sat, 24 Dec 2022 22:45:50 +0000
-Message-ID: <207620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] validator-nu: init at 22.9.29
+Date: Sat, 24 Dec 2022 22:45:51 +0000
+Message-ID: <207620.patch.b7b0bb1aef44@nixpkgs.nixlore.dev>
+In-Reply-To: <207620@nixpkgs.nixlore.dev>
+References: <207620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207620/commits/b7b0bb1aef4479a9425ede05b3c1b2f07677bee8
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Fixes #185842
 
-Package the [Nu Html Checker](https://validator.github.io/validator/) (validator.nu). Fixes #185842.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207620
-base-commit: 94054d97ca94c089224454e1badafd07915d5d4a
+ pkgs/tools/text/validator-nu/default.nix | 68 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/tools/text/validator-nu/default.nix
+
+diff --git a/pkgs/tools/text/validator-nu/default.nix b/pkgs/tools/text/validator-nu/default.nix
+new file mode 100644
+index 000000000000..43f20db4a6da
+--- /dev/null
++++ b/pkgs/tools/text/validator-nu/default.nix
+@@ -0,0 +1,68 @@
++{ fetchFromGitHub
++, git
++, jdk_headless
++, jre_headless
++, makeWrapper
++, python3
++, stdenvNoCC
++, lib
++}:
++
++let
++  pname = "validator-nu";
++  version = "22.9.29";
++
++  src = fetchFromGitHub {
++    owner = "validator";
++    repo = "validator";
++    rev = version;
++    fetchSubmodules = true;
++    hash = "sha256-NH/OyaKGITAL2yttB1kmuKVuZuYzhVuS0Oohj1N4icI=";
++  };
++
++  deps = stdenvNoCC.mkDerivation {
++    pname = "${pname}-deps";
++    inherit version src;
++
++    nativeBuildInputs = [ git jdk_headless python3 python3.pkgs.certifi ];
++
++    buildPhase = ''
++      python checker.py dldeps
++    '';
++
++    installPhase = ''
++      mkdir "$out"
++      mv dependencies extras "$out"
++    '';
++
++    outputHashMode = "recursive";
++    outputHash = "sha256-LPtxpUd7LAYZHJL7elgcZOTaTgHqeqquiB9hiuajA6c=";
++  };
++
++in
++stdenvNoCC.mkDerivation rec {
++  inherit pname version src;
++
++  nativeBuildInputs = [ git jdk_headless makeWrapper python3 ];
++
++  buildPhase = ''
++    ln -s '${deps}/dependencies' '${deps}/extras' .
++    JAVA_HOME='${jdk_headless}' python checker.py build
++  '';
++
++  installPhase = ''
++    mkdir -p "$out/bin" "$out/share/java"
++    mv build/dist/vnu.jar "$out/share/java/"
++    makeWrapper "${jre_headless}/bin/java" "$out/bin/vnu" \
++      --add-flags "-jar '$out/share/java/vnu.jar'"
++  '';
++
++  meta = with lib; {
++    description = "Helps you catch problems in your HTML/CSS/SVG";
++    homepage = "https://validator.github.io/validator/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ andersk ];
++    mainProgram = "vnu";
++    sourceProvenance = with sourceTypes; [ binaryBytecode fromSource ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bdbc3f6410eb..a557ace90576 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12643,6 +12643,8 @@ with pkgs;
+ 
+   vacuum = callPackage ../applications/networking/instant-messengers/vacuum {};
+ 
++  validator-nu = callPackage ../tools/text/validator-nu { };
++
+   vampire = callPackage ../applications/science/logic/vampire {};
+ 
+   variety = callPackage ../applications/misc/variety {};
