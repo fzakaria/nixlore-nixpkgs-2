@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "MasterMind2k" <MasterMind2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: simplify python27 meta override using lib.addMetaAttrs
-Date: Sat, 24 Dec 2022 12:26:31 +0000
-Message-ID: <207555.closed.1671884791@nixpkgs.nixlore.dev>
-In-Reply-To: <207555@nixpkgs.nixlore.dev>
-References: <207555@nixpkgs.nixlore.dev>
+Subject: Re: Radeon RX 7900 XTX not supported
+Date: Sat, 24 Dec 2022 12:26:42 +0000
+Message-ID: <207552.c1364522471@nixpkgs.nixlore.dev>
+In-Reply-To: <207552@nixpkgs.nixlore.dev>
+References: <207552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207555
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1364522471
+X-GitHub-Login: MasterMind2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Then, we wait for mesa 22.3 :).
+
+Thanks.
