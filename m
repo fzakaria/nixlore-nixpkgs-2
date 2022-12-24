@@ -1,19 +1,23 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-22.11] curl: backport 7.87.0 security fixes
-Date: Sat, 24 Dec 2022 04:10:48 +0000
-Message-ID: <207162.r1229507161@nixpkgs.nixlore.dev>
-In-Reply-To: <207162@nixpkgs.nixlore.dev>
-References: <207162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libusb1 - enable build with examples
+Date: Sat, 24 Dec 2022 04:14:15 +0000
+Message-ID: <207513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207162#pullrequestreview-1229507161
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207513
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I added `withExamples` to build all examples into `examples/bin`. 
 
-I rebuilt my x86_64 NixOS 22.11 machines with this and didn't encounter issues.
+since the `fxload` package is outdated and source code moved to  libusb's examples. I believe it is better to build `fxload` here and have it install to `/sbin` similarly to how `fxload` package does it. 
 
-Reviewed-by: ivan <ivan@users.noreply.github.com>
+this version of `fxload` supports USB3 devices.
+
+https://github.com/NixOS/nixpkgs/issues/207381
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207513
+base-commit: a6737a24480abe888a4335fc7b36e1b04f3eec55
