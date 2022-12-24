@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.9.8 -> 8.9.10, 8.9.10-1.BETA -> 8.9.12-4.BETA
-Date: Sat, 24 Dec 2022 13:17:52 +0000
-Message-ID: <207445.merged.1671887872@nixpkgs.nixlore.dev>
-In-Reply-To: <207445@nixpkgs.nixlore.dev>
-References: <207445@nixpkgs.nixlore.dev>
+Subject: Re: onnxruntime: Build suddenly fails without concrete error-message
+Date: Sat, 24 Dec 2022 13:19:01 +0000
+Message-ID: <207551.c1364529341@nixpkgs.nixlore.dev>
+In-Reply-To: <207551@nixpkgs.nixlore.dev>
+References: <207551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207445
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207551#issuecomment-1364529341
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3d8fd7b119de445302f9243239ee0e7f7d1a803.
+oneDDN version 3.0.0 was released four days ago. My opinion is to revert the version of oneDNN to give other projects time to migrate, but I am not the maintainer of oneDNN.
