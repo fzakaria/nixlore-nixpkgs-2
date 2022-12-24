@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samba: add darwin support
-Date: Sat, 24 Dec 2022 21:40:50 +0000
-Message-ID: <207465.c1364586873@nixpkgs.nixlore.dev>
-In-Reply-To: <207465@nixpkgs.nixlore.dev>
-References: <207465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade lensfun to 0.3.3
+Date: Sat, 24 Dec 2022 22:08:55 +0000
+Message-ID: <207531.c1364589390@nixpkgs.nixlore.dev>
+In-Reply-To: <207531@nixpkgs.nixlore.dev>
+References: <207531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207465#issuecomment-1364586873
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207531#issuecomment-1364589390
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Nope, it fails with the same error...~ Testing a fix.
+I did some digging in https://github.com/NixOS/nixpkgs/issues/207610#issuecomment-1364589337, the bump to 0.3.95 shouldn't ever have happened.
+
+I'd be curious to see if we can still run with somewhat more up to date lensfun databases, such as the ones added in https://github.com/NixOS/nixpkgs/pull/108991.
