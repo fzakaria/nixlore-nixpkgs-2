@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jql: 5.1.3 -> 5.1.4
-Date: Sat, 24 Dec 2022 05:43:17 +0000
-Message-ID: <207518.patch.b4c944dfe61d@nixpkgs.nixlore.dev>
-In-Reply-To: <207518@nixpkgs.nixlore.dev>
-References: <207518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: 6.0.2 -> 6.1.2
+Date: Sat, 24 Dec 2022 05:52:54 +0000
+Message-ID: <207372.c1364467732@nixpkgs.nixlore.dev>
+In-Reply-To: <207372@nixpkgs.nixlore.dev>
+References: <207372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207518/commits/b4c944dfe61d45b659fdd9ce638161a8eb6d5f21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207372#issuecomment-1364467732
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This breaks docker / moby:
 
-diff --git a/pkgs/development/tools/jql/default.nix b/pkgs/development/tools/jql/default.nix
-index d7d65a4eda2c..071f944a82f3 100644
---- a/pkgs/development/tools/jql/default.nix
-+++ b/pkgs/development/tools/jql/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jql";
--  version = "5.1.3";
-+  version = "5.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "yamafaktory";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xCtTa2CLLhdflcjjqxiOgRRuxlIHhcHo8gsdLMVuxvQ=";
-+    sha256 = "sha256-D6Y3I5UPChdLlTZ49iToQpE8CrHh3VjWV6PI7fRhU/A=";
-   };
- 
--  cargoSha256 = "sha256-yB9PemmX69bDkLTasroX3tTNzd13o7mu/fdSptsEMgM=";
-+  cargoSha256 = "sha256-GqfQD8NK/HYODEGUmfo+MMVsWg2CabZFLfBTp4UXV2Q=";
- 
-   meta = with lib; {
-     description = "A JSON Query Language CLI tool built with Rust";
+```
+# nix-env -iA docker
+installing 'docker-20.10.21'
+these 2 derivations will be built:
+  /nix/store/y5ajqzl65nd48ipzqr29hi4w8vcp7l9m-moby-20.10.21.drv
+  /nix/store/rdd3givxmz5ccljb3i0p9n7rsnfpilhy-docker-20.10.21.drv
+building '/nix/store/y5ajqzl65nd48ipzqr29hi4w8vcp7l9m-moby-20.10.21.drv'...
+unpacking sources
+unpacking source archive /nix/store/2ixzbmhx6yakmcdwyq6zmcixfsh0d57d-source
+source root is source
+patching sources
+applying patch /nix/store/qkphsxhsrny1zivc87knb15cafb1i5n7-buildkit-zfs.patch
+patching file daemon/graphdriver/zfs/zfs.go
+patching script interpreter paths in hack/make.sh hack/make/
+hack/make.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/4xw8n979xpivdc46a9ndcvyhwgif00hz-bash-5.1-p16/bin/bash"
+hack/make/build-integration-test-binary: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/4xw8n979xpivdc46a9ndcvyhwgif00hz-bash-5.1-p16/bin/bash"
+hack/make/test-integration: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/4xw8n979xpivdc46a9ndcvyhwgif00hz-bash-5.1-p16/bin/bash"
+hack/make/test-integration-cli: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/4xw8n979xpivdc46a9ndcvyhwgif00hz-bash-5.1-p16/bin/bash"
+configuring
+building
+
+Removing bundles/
+
+---> Making bundle: dynbinary (in bundles/dynbinary)
+Building: bundles/dynbinary-daemon/dockerd-20.10.21
+GOOS="linux" GOARCH="amd64" GOARM=""
+# github.com/docker/docker/daemon/graphdriver/btrfs
+.gopath/src/github.com/docker/docker/daemon/graphdriver/btrfs/btrfs.go:437:11: args.lim.max_referenced undefined (type _Ctype_struct_btrfs_qgroup_limit has no field or method max_referenced)
+error: builder for '/nix/store/y5ajqzl65nd48ipzqr29hi4w8vcp7l9m-moby-20.10.21.drv' failed with exit code 2;
+       last 10 log lines:
+       > configuring
+       > building
+       >
+       > Removing bundles/
+       >
+       > ---> Making bundle: dynbinary (in bundles/dynbinary)
+       > Building: bundles/dynbinary-daemon/dockerd-20.10.21
+       > GOOS="linux" GOARCH="amd64" GOARM=""
+       > # github.com/docker/docker/daemon/graphdriver/btrfs
+       > .gopath/src/github.com/docker/docker/daemon/graphdriver/btrfs/btrfs.go:437:11: args.lim.max_referenced undefined (type _Ctype_struct_btrfs_qgroup_limit has no field or method max_referenced)
+       For full logs, run 'nix log /nix/store/y5ajqzl65nd48ipzqr29hi4w8vcp7l9m-moby-20.10.21.drv'.
+error: 1 dependencies of derivation '/nix/store/rdd3givxmz5ccljb3i0p9n7rsnfpilhy-docker-20.10.21.drv' failed to build
+```
