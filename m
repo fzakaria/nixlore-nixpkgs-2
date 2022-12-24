@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/54] Merge pull request #202062 from risicle/ris-pillow-CVE-2022-45198-r22.05
-Date: Sat, 24 Dec 2022 16:29:40 +0000
-Message-ID: <207588.patch.1c9ac74ebf38@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/54] Merge staging-next-22.05 into staging-22.05
+Date: Sat, 24 Dec 2022 16:29:41 +0000
+Message-ID: <207588.patch.78088a74796f@nixpkgs.nixlore.dev>
 In-Reply-To: <207588@nixpkgs.nixlore.dev>
 References: <207588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207588/commits/1c9ac74ebf3874ebd5e15446a2088f5ffd717e6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207588/commits/78088a74796f7c9c44b24822a0c25c349cfbfce0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1c9ac74ebf3874ebd5e15446a2088f5ffd717e6f is a merge and has no patch of its own.]
+[nixlore: commit 78088a74796f7c9c44b24822a0c25c349cfbfce0 is a merge and has no patch of its own.]
