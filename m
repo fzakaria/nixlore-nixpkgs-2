@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: refactor
-Date: Sat, 24 Dec 2022 00:25:36 +0000
-Message-ID: <206795.rc1056697799@nixpkgs.nixlore.dev>
-In-Reply-To: <206795.patch.7b9adf4dee76@nixpkgs.nixlore.dev>
-References: <206795@nixpkgs.nixlore.dev> <206795.patch.7b9adf4dee76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.builder: init
+Date: Sat, 24 Dec 2022 00:51:27 +0000
+Message-ID: <206951.rc1056705616@nixpkgs.nixlore.dev>
+In-Reply-To: <206951.rc1053868736@nixpkgs.nixlore.dev>
+References: <206951@nixpkgs.nixlore.dev> <206951.rc1053868736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206795#discussion_r1056697799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206951#discussion_r1056705616
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
-> @@ -22,43 +22,47 @@
->  , cmake
->  , nix
->  , samba
-> +, buildPackages
->  }:
->  
-> +let
-> +  autoreconfHook = buildPackages.autoreconfHook269;
+> diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +
+> +      # This installCredentials script is written so that it's as easy as
+> +      # possible for a user to audit before confirming the `sudo`
+> +      installCredentials = pkgs.writeShellScript "install-credentials" ''
+> +        KEYS="''${1}"
+> +        INSTALL=${hostPkgs.coreutils}/bin/install
+> +        "''${INSTALL}" -g nixbld -m 600 "''${KEYS}/${user}_${keyType}" ${privateKey}
+> +        "''${INSTALL}" -g nixbld -m 644 "''${KEYS}/${user}_${keyType}.pub" ${publicKey}
 
-I don't think we need buildPackages at all when using autoreconfHook269 in nativeBuildInputs. It was just in top-level to not break due to the override.
+Something does not get easier to read if it fits within 80 columns but has two extra lines.
