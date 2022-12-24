@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: 22.1.6 -> 22.1.7
-Date: Sat, 24 Dec 2022 14:36:34 +0000
-Message-ID: <207032.c1364538804@nixpkgs.nixlore.dev>
-In-Reply-To: <207032@nixpkgs.nixlore.dev>
-References: <207032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.builder: init
+Date: Sat, 24 Dec 2022 15:58:39 +0000
+Message-ID: <206951.c1364548892@nixpkgs.nixlore.dev>
+In-Reply-To: <206951@nixpkgs.nixlore.dev>
+References: <206951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207032#issuecomment-1364538804
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206951#issuecomment-1364548892
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged. Thank you!
+crucially, getting hydra to put it in cache.nixos.org
