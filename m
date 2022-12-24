@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] New python packages batch
-Date: Sat, 24 Dec 2022 02:19:56 +0000
-Message-ID: <207420.rc1056715695@nixpkgs.nixlore.dev>
-In-Reply-To: <207420.r1229495719@nixpkgs.nixlore.dev>
-References: <207420@nixpkgs.nixlore.dev> <207420.r1229495719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.5.4 -> 2.5.5
+Date: Sat, 24 Dec 2022 02:19:58 +0000
+Message-ID: <207489.merged.1671848398@nixpkgs.nixlore.dev>
+In-Reply-To: <207489@nixpkgs.nixlore.dev>
+References: <207489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420#discussion_r1056715695
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207489
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-admin-sortable2/2.nix b/pkgs/development/python-modules/django-admin-sortable2/2.nix
-> @@ -0,0 +1,26 @@
-> +{ lib, buildPythonPackage, django_4, fetchPypi }:
-> +let
-> +in buildPythonPackage rec {
-
-```suggestion
-{ lib, buildPythonPackage, django_4, fetchPypi }:
-
-buildPythonPackage rec {
-```
+Merged into master as bb0359be0a1a08c8d74412fe8c69aa2ffb3f477e.
