@@ -1,51 +1,53 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/24] php.extensions.amqp: 1.11.0beta -> 1.11.0
-Date: Sat, 24 Dec 2022 18:36:42 +0000
-Message-ID: <207605.patch.0dcce69be6bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/24] php.extensions.apcu: update `src` attribute
+Date: Sat, 24 Dec 2022 18:36:43 +0000
+Message-ID: <207605.patch.51e1f61039fb@nixpkgs.nixlore.dev>
 In-Reply-To: <207605@nixpkgs.nixlore.dev>
 References: <207605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207605/commits/0dcce69be6bca6e3bac7713567c917a7af52756a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207605/commits/51e1f61039fb163a4bb2aff601010f6f1246b1a3
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+So it can be automatically updated with `nix-update`
 ---
- pkgs/development/php-packages/amqp/default.nix | 16 ++++++++++++----
+ pkgs/development/php-packages/apcu/default.nix | 16 ++++++++++++----
  1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/php-packages/amqp/default.nix b/pkgs/development/php-packages/amqp/default.nix
-index 0c4f170901d1..bc955553119b 100644
---- a/pkgs/development/php-packages/amqp/default.nix
-+++ b/pkgs/development/php-packages/amqp/default.nix
-@@ -1,16 +1,24 @@
--{ buildPecl, lib, rabbitmq-c }:
-+{ buildPecl, lib, rabbitmq-c, fetchFromGitHub }:
+diff --git a/pkgs/development/php-packages/apcu/default.nix b/pkgs/development/php-packages/apcu/default.nix
+index 2755c09d944c..556d28ba0139 100644
+--- a/pkgs/development/php-packages/apcu/default.nix
++++ b/pkgs/development/php-packages/apcu/default.nix
+@@ -1,10 +1,17 @@
+-{ buildPecl, lib, pcre2 }:
++{ buildPecl, lib, pcre2, fetchFromGitHub }:
  
 -buildPecl {
 +let
-+  version = "1.11.0";
++  version = "5.1.22";
 +in buildPecl {
 +  inherit version;
-   pname = "amqp";
+   pname = "apcu";
  
--  version = "1.11.0beta";
--  sha256 = "sha256-HbVLN6fg2htYZgAFw+IhYHP+XN8j7cTLG6S0YHHOC14=";
+-  version = "5.1.22";
+-  sha256 = "sha256-AQoNj9ES4e16UqNWGR2jaWprdjGUI/ew396u6vy0Gh4=";
 +  src = fetchFromGitHub {
-+    owner = "php-amqp";
-+    repo = "php-amqp";
++    owner = "krakjoe";
++    repo = "apcu";
 +    rev = "v${version}";
-+    sha256 = "sha256-CDhNDk78D15MtljbtyYj8euPnCruLZnc2NEHqXDX8HY=";
++    sha256 = "sha256-L4a+/kWT95a1Km+FzFNiAaBw8enU6k4ZiCFRErjj9o8=";
 +  };
  
-   buildInputs = [ rabbitmq-c ];
- 
-   AMQP_DIR = rabbitmq-c;
+   buildInputs = [ pcre2 ];
+   doCheck = true;
+@@ -14,6 +21,7 @@ buildPecl {
+   outputs = [ "out" "dev" ];
  
    meta = with lib; {
-+    changelog = "https://github.com/php-amqp/php-amqp/releases/tag/v${version}";
-     description = "PHP extension to communicate with any AMQP compliant server";
++    changelog = "https://github.com/krakjoe/apcu/releases/tag/v${version}";
+     description = "Userland cache for PHP";
      license = licenses.php301;
-     homepage = "https://github.com/php-amqp/php-amqp";
+     homepage = "https://pecl.php.net/package/APCu";
