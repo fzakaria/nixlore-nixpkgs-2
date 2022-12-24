@@ -1,28 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libusb1 - enable build with examples
-Date: Sat, 24 Dec 2022 14:11:32 +0000
-Message-ID: <207513.rc1056827139@nixpkgs.nixlore.dev>
-In-Reply-To: <207513.patch.2b3fd040341c@nixpkgs.nixlore.dev>
-References: <207513@nixpkgs.nixlore.dev> <207513.patch.2b3fd040341c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mir: init at 2.11.0
+Date: Sat, 24 Dec 2022 14:11:53 +0000
+Message-ID: <207534.rc1056827207@nixpkgs.nixlore.dev>
+In-Reply-To: <207534.patch.51f8a13f81f7@nixpkgs.nixlore.dev>
+References: <207534@nixpkgs.nixlore.dev> <207534.patch.51f8a13f81f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207513#discussion_r1056827139
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207534#discussion_r1056827207
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-> @@ -31,12 +33,23 @@ stdenv.mkDerivation rec {
->  
->    dontDisableStatic = withStatic;
->  
-> -  configureFlags = lib.optional (!enableUdev) "--disable-udev";
-> +  configureFlags =
-> +    lib.optional (enableUdev) "--disable-udev"
+> diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +    mesa
+> +    nettle
+> +    pcre
+> +    pcre2
+> +    python39Packages.pillow
+> +    udev
+> +    wayland
+> +    xorg.libX11
 
-You missed the `!` when rewriting this line
-
-```suggestion
-    lib.optional (!enableUdev) "--disable-udev"
-```
+xorg libraries should be declared directly, without `xorg.` redirection.
