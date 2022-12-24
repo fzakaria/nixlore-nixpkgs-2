@@ -1,31 +1,60 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] haskell.packages.ghc88.ghc-api-compat: mark unbroken
-Date: Sat, 24 Dec 2022 10:20:10 +0000
-Message-ID: <207542.patch.1a668e4b4e65@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] haskellPackages.hls-brittany-plugin: mark unbroken on GHC < 9.0
+Date: Sat, 24 Dec 2022 10:20:11 +0000
+Message-ID: <207542.patch.124199d7af50@nixpkgs.nixlore.dev>
 In-Reply-To: <207542@nixpkgs.nixlore.dev>
 References: <207542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207542/commits/1a668e4b4e65479e09ce5ebe16431a94114ca627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207542/commits/124199d7af50e9e67b55d449f41be15e8accf090
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 4 ++--
+ pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix  | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index 833865963981..518d1414750d 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -113,14 +113,14 @@ self: super: {
+     lsp-types = doJailbreak lsuper.lsp-types; # Checks require aeson >= 2.0
+   }));
+ 
+-  hls-brittany-plugin = addBuildDepends (with self.hls-brittany-plugin.scope; [
++  hls-brittany-plugin = doDistribute (markUnbroken (addBuildDepends (with self.hls-brittany-plugin.scope; [
+     brittany czipwith extra ghc-exactprint ghcide hls-plugin-api hls-test-utils lens lsp-types
+     ]) (super.hls-brittany-plugin.overrideScope (lself: lsuper: {
+     brittany = doJailbreak lself.brittany_0_13_1_2;
+     aeson = lself.aeson_1_5_6_0;
+     multistate = dontCheck lsuper.multistate;
+     lsp-types = doJailbreak lsuper.lsp-types; # Checks require aeson >= 2.0
+-  }));
++  }))));
+ 
+   # This package is marked as unbuildable on GHC 9.2, so hackage2nix doesn't include any dependencies.
+   # See https://github.com/NixOS/nixpkgs/pull/205902 for why we use `self.<package>.scope`
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index fc05da903bd9..0b1ad1601b30 100644
+index 0b1ad1601b30..5a111da108d8 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -133,7 +133,7 @@ self: super: {
-   # vector 0.12.2 indroduced doctest checks that don‘t work on older compilers
-   vector = dontCheck super.vector;
+@@ -159,13 +159,13 @@ self: super: {
+   # additional dependency to compile successfully.
+   ghc-lib-parser-ex = addBuildDepend self.ghc-lib-parser self.ghc-lib-parser-ex_8_10_0_24;
  
--  ghc-api-compat = doDistribute super.ghc-api-compat_8_6;
-+  ghc-api-compat = doDistribute (markUnbroken super.ghc-api-compat_8_6);
+-  hls-brittany-plugin = addBuildDepends (with self.hls-brittany-plugin.scope; [
++  hls-brittany-plugin = doDistribute (markUnbroken (addBuildDepends (with self.hls-brittany-plugin.scope; [
+     brittany czipwith extra ghc-exactprint ghcide hls-plugin-api hls-test-utils lens lsp-types
+     ]) (super.hls-brittany-plugin.overrideScope (lself: lsuper: {
+     brittany = doJailbreak lself.brittany_0_13_1_2;
+     multistate = dontCheck lsuper.multistate;
+     lsp-types = doJailbreak lsuper.lsp-types; # Checks require aeson >= 2.0
+-  }));
++  }))));
  
-   mime-string = disableOptimization super.mime-string;
- 
+   # This package is marked as unbuildable on GHC 9.2, so hackage2nix doesn't include any dependencies.
+   # See https://github.com/NixOS/nixpkgs/pull/205902 for why we use `self.<package>.scope`
