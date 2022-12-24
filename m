@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vttest: 20220827 -> 20221111
-Date: Sat, 24 Dec 2022 12:09:27 +0000
-Message-ID: <207436.merged.1671883767@nixpkgs.nixlore.dev>
-In-Reply-To: <207436@nixpkgs.nixlore.dev>
-References: <207436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pixelfed: init at 0.11.5, module, tests
+Date: Sat, 24 Dec 2022 12:09:53 +0000
+Message-ID: <207194.rc1056807794@nixpkgs.nixlore.dev>
+In-Reply-To: <207194.patch.51c5aae874bb@nixpkgs.nixlore.dev>
+References: <207194@nixpkgs.nixlore.dev> <207194.patch.51c5aae874bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207436
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207194#discussion_r1056807794
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9e19f832fa28c7f723b78ffd35652746db1b212.
+> diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+> @@ -0,0 +1,366 @@
+> [...]
+> +    DB_DATABASE=${cfg.database.name}
+> +    DB_USERNAME=${cfg.database.user}
+> +    DB_PASSWORD=${cfg.database.password}
+> +    '';
+> +  };
+> +
+> +  # shell script for local administration
+> +  artisan = pkgs.writeScriptBin "pixelfed" ''
+
+nit: writeShellScriptBin
