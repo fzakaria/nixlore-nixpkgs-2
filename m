@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vimpostor" <vimpostor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greetd: Fix systemd-output in greetd/tuigreed
-Date: Sat, 24 Dec 2022 10:11:27 +0000
-Message-ID: <206878.merged.1671876687@nixpkgs.nixlore.dev>
-In-Reply-To: <206878@nixpkgs.nixlore.dev>
-References: <206878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hotspot: 1.3.0 -> 1.4.0
+Date: Sat, 24 Dec 2022 11:10:31 +0000
+Message-ID: <206639.rc1056798234@nixpkgs.nixlore.dev>
+In-Reply-To: <206639.rc1056692400@nixpkgs.nixlore.dev>
+References: <206639@nixpkgs.nixlore.dev> <206639.rc1056692400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206878
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206639#discussion_r1056798234
+X-GitHub-Login: vimpostor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dfbae068fb6733d84df525c9c0130b65a4c3e53.
+> diff --git a/pkgs/development/tools/analysis/hotspot/default.nix b/pkgs/development/tools/analysis/hotspot/default.nix
+> @@ -36,12 +37,13 @@ mkDerivation rec {
+>      extra-cmake-modules
+>    ];
+>    buildInputs = [
+> -    elfutils
+> +    (elfutils.override { enableDebuginfod = true; })
+
+Done
