@@ -1,48 +1,35 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] networking/nftables: enable flushing ruleset for older versions
-Date: Sun, 25 Dec 2022 23:59:45 +0000
-Message-ID: <207758.patch.cd3af2593242@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] release-notes: add networking.nftables.tables news
+Date: Sun, 25 Dec 2022 23:59:46 +0000
+Message-ID: <207758.patch.dc3f8728b949@nixpkgs.nixlore.dev>
 In-Reply-To: <207758@nixpkgs.nixlore.dev>
 References: <207758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207758/commits/cd3af25932425e1b1acfaad9c9ee85694fe70ae6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207758/commits/dc3f8728b949550d10ffe6a165cd2a1d5b9f7a97
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Naïm Favier <n@monade.li>
 ---
- nixos/modules/services/networking/nftables.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-index 4bc115cd580c..810dc22a20a8 100644
---- a/nixos/modules/services/networking/nftables.nix
-+++ b/nixos/modules/services/networking/nftables.nix
-@@ -83,6 +83,8 @@ in
-       '';
-     };
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 49b2433c8820..d4fa6e941e57 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -223,6 +223,12 @@ The module update takes care of the new config syntax and the data itself (user
  
-+    networking.nftables.flushRuleset = mkEnableOption (lib.mdDoc "Flush the entire ruleset on each reload.");
+ - Suricata was upgraded from 6.0 to 7.0 and no longer considers HTTP/2 support as experimental, see [upstream release notes](https://forum.suricata.io/t/suricata-7-0-0-released/3715) for more details.
+ 
++- `networking.nftables` now has the option `networking.nftables.table.<table>` to create tables
++  and have them be updated atomically, instead of flushing the ruleset.
 +
-     networking.nftables.ruleset = mkOption {
-       type = types.lines;
-       default = "";
-@@ -209,6 +211,7 @@ in
-     boot.blacklistedKernelModules = [ "ip_tables" ];
-     environment.systemPackages = [ pkgs.nftables ];
-     networking.networkmanager.firewallBackend = mkDefault "nftables";
-+    networking.nftables.flushRuleset = mkDefault (versionOlder config.system.stateVersion "23.11");
-     systemd.services.nftables = {
-       description = "nftables firewall";
-       before = [ "network-pre.target" ];
-@@ -222,6 +225,7 @@ in
-           executable = true;
-           text = ''
-             #! ${pkgs.nftables}/bin/nft -f
-+            ${optionalString cfg.flushRuleset "flush ruleset"}
-             ${concatStringsSep "\n" (mapAttrsToList (_: table: ''
-               table ${table.family} ${table.name}
-               delete table ${table.family} ${table.name}
++- `networking.nftables` is no longer flushing all rulesets on every reload.
++  Use `networking.nftables.flushRuleset = true;` to get back the old behaviour.
++
+ ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
+ 
+ - The use of `sourceRoot = "source";`, `sourceRoot = "source/subdir";`, and similar lines in package derivations using the default `unpackPhase` is deprecated as it requires `unpackPhase` to always produce a directory named "source". Use `sourceRoot = src.name`, `sourceRoot = "${src.name}/subdir";`, or `setSourceRoot = "sourceRoot=$(echo */subdir)";` or similar instead.
