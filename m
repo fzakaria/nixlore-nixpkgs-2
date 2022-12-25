@@ -1,41 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.yalexs-ble: 1.12.2 -> 1.12.5
-Date: Sun, 25 Dec 2022 09:14:31 +0000
-Message-ID: <207655.patch.c6491faf0ecb@nixpkgs.nixlore.dev>
-In-Reply-To: <207655@nixpkgs.nixlore.dev>
-References: <207655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-av1: 1.2.1 -> 1.4.1
+Date: Sun, 25 Dec 2022 09:17:44 +0000
+Message-ID: <207624.c1364650806@nixpkgs.nixlore.dev>
+In-Reply-To: <207624@nixpkgs.nixlore.dev>
+References: <207624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207655/commits/c6491faf0ecb8217557ed620d93686b70da6c2a9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207624#issuecomment-1364650806
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bdraco/yalexs-ble/blob/v1.12.5/CHANGELOG.md
----
- pkgs/development/python-modules/yalexs-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/yalexs-ble/default.nix b/pkgs/development/python-modules/yalexs-ble/default.nix
-index a84ba321ab21..11f2a9573bbf 100644
---- a/pkgs/development/python-modules/yalexs-ble/default.nix
-+++ b/pkgs/development/python-modules/yalexs-ble/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "yalexs-ble";
--  version = "1.12.2";
-+  version = "1.12.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QVZlf7t925RFVNBxOj39Ln7sezTkwQ065sbVFcoQG4Y=";
-+    hash = "sha256-wofdqwgMbwxUgUVwBT44qbD4m0q0CtmGH7AxRNMBMbE=";
-   };
- 
-   nativeBuildInputs = [
+the onnxruntime compilation error was reported in https://github.com/NixOS/nixpkgs/issues/207551
