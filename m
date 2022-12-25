@@ -1,24 +1,15 @@
-From: "mbledkowski" <mbledkowski@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Virtualfish (pypi)
-Date: Sun, 25 Dec 2022 20:17:04 +0000
-Message-ID: <207726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Language servers: new category
+Date: Sun, 25 Dec 2022 20:21:21 +0000
+Message-ID: <207690.merged.1671999681@nixpkgs.nixlore.dev>
+In-Reply-To: <207690@nixpkgs.nixlore.dev>
+References: <207690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207726
-X-GitHub-Login: mbledkowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207690
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-VirtualFish is a Python [virtual environment](https://virtualenv.pypa.io/en/latest/) manager for the [Fish shell](https://fishshell.com/).
-
-**Metadata**
-
-* homepage URL: https://pypi.org/project/virtualfish/
-* source URL: https://github.com/justinmayer/virtualfish
-* license: mit
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/207726
+Merged into master as 5e94e51e4712f8ec22c9213d52e41e7d2dbbc45e.
