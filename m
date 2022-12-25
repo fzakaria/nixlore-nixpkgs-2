@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mir: init at 2.11.0
-Date: Sun, 25 Dec 2022 19:06:14 +0000
-Message-ID: <207534.c1364725748@nixpkgs.nixlore.dev>
-In-Reply-To: <207534@nixpkgs.nixlore.dev>
-References: <207534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 108.0.5359.124 -> 108.0.5359.124
+Date: Sun, 25 Dec 2022 19:09:18 +0000
+Message-ID: <207482.c1364726052@nixpkgs.nixlore.dev>
+In-Reply-To: <207482@nixpkgs.nixlore.dev>
+References: <207482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207534#issuecomment-1364725748
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207482#issuecomment-1364726052
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
+Need to fix `passthru.UpdateScript`.
