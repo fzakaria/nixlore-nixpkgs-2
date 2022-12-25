@@ -1,27 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeblocksFull: 20.03 -> unstable-2023-01-17
-Date: Sat, 24 Dec 2022 18:48:04 +0000
-Message-ID: <194674.rc1056863266@nixpkgs.nixlore.dev>
-In-Reply-To: <194674.rc1032602468@nixpkgs.nixlore.dev>
-References: <194674@nixpkgs.nixlore.dev> <194674.rc1032602468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust2: 2.41.1 -> 2.54.9
+Date: Sun, 25 Dec 2022 12:28:22 +0000
+Message-ID: <194580.r1229739561@nixpkgs.nixlore.dev>
+In-Reply-To: <194580@nixpkgs.nixlore.dev>
+References: <194580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194674#discussion_r1056863266
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194580#pullrequestreview-1229739561
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/codeblocks/default.nix b/pkgs/applications/editors/codeblocks/default.nix
-> @@ -1,81 +1,91 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/codeblocks/Sources/${version}/codeblocks-${version}.tar.xz";
-> -    sha256 = "1idaksw1vacmm83krxh5zlb12kad3dkz9ixh70glw1gaibib7vhm";
-> +  src = fetchFromGitHub {
-> +    owner = "arnholm";
-> +    repo = "codeblocks_sfmirror";
-> +    rev = "4d3041fe5201173effe1bda2c8db274f74ff47b2";
-> +    leaveDotGit = true;
+Approved.
 
-LeaveDotGit will result in an unreproducible hash
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
