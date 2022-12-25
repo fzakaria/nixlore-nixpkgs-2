@@ -1,32 +1,31 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] networking/nftables: enable flushRuleset by default if rulset{,File} used
+Subject: [PATCH 1/3] vimPlugins: cleanup unused inherit
 Date: Sun, 25 Dec 2022 23:59:50 +0000
-Message-ID: <207758.patch.a1dd69d7615f@nixpkgs.nixlore.dev>
-In-Reply-To: <207758@nixpkgs.nixlore.dev>
-References: <207758@nixpkgs.nixlore.dev>
+Message-ID: <207759.patch.fd7fff215184@nixpkgs.nixlore.dev>
+In-Reply-To: <207759@nixpkgs.nixlore.dev>
+References: <207759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207758/commits/a1dd69d7615feb8d3f6ddc63351849f279344395
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207759/commits/fd7fff2151846df13ec7f9aac8cad7697074aaf4
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/nftables.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/editors/vim/plugins/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-index 2107448131ec..cf32876c2c5b 100644
---- a/nixos/modules/services/networking/nftables.nix
-+++ b/nixos/modules/services/networking/nftables.nix
-@@ -229,7 +229,8 @@ in
-     boot.blacklistedKernelModules = [ "ip_tables" ];
-     environment.systemPackages = [ pkgs.nftables ];
-     networking.networkmanager.firewallBackend = mkDefault "nftables";
--    networking.nftables.flushRuleset = mkDefault (versionOlder config.system.stateVersion "23.11");
-+    # versionOlder for backportability, remove afterwards
-+    networking.nftables.flushRuleset = mkDefault (versionOlder config.system.stateVersion "23.11" || (cfg.rulesetFile != null || cfg.ruleset != ""));
-     systemd.services.nftables = {
-       description = "nftables firewall";
-       before = [ "network-pre.target" ];
+diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
+index 17e03b7dd76d..ab31ac6539b9 100644
+--- a/pkgs/applications/editors/vim/plugins/default.nix
++++ b/pkgs/applications/editors/vim/plugins/default.nix
+@@ -7,7 +7,7 @@
+ let
+ 
+   inherit (vimUtils.override {inherit vim;})
+-    buildVimPluginFrom2Nix vimGenDocHook vimCommandCheckHook;
++    buildVimPluginFrom2Nix;
+ 
+   inherit (lib) extends;
+ 
