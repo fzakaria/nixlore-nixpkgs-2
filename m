@@ -1,40 +1,77 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages: blaze: init at 0.1.0
-Date: Sun, 25 Dec 2022 06:36:21 +0000
-Message-ID: <207651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages: blaze-odo: init at 0.5.0
+Date: Sun, 25 Dec 2022 06:36:22 +0000
+Message-ID: <207651.patch.a18723027c1d@nixpkgs.nixlore.dev>
+In-Reply-To: <207651@nixpkgs.nixlore.dev>
+References: <207651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207651/commits/a18723027c1d32558937db3c0bf0216d0364ae05
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Originally packaged for #206995, but I mistook this for e405a050665132cc191778431359e42777ee21d0 so this is it's own PR since there's no point in discarding it.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207651
-base-commit: 9a68333098e384531160396ae4a38c2d95ead700
+ .../python-modules/blaze-odo/default.nix      | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/blaze-odo/default.nix
+
+diff --git a/pkgs/development/python-modules/blaze-odo/default.nix b/pkgs/development/python-modules/blaze-odo/default.nix
+new file mode 100644
+index 000000000000..773f43ffa565
+--- /dev/null
++++ b/pkgs/development/python-modules/blaze-odo/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pandas
++, datashape
++, networkx
++, toolz
++}:
++
++buildPythonPackage rec {
++  pname = "blaze-odo";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "blaze";
++    repo = "odo";
++    rev = version;
++    hash = "sha256-TYw6Ncc6MKYWU8FwpFk8ZEiqBuL8H8kqD/jndyF8eow=";
++  };
++
++  propagatedBuildInputs = [
++    pandas
++    datashape
++    networkx
++    toolz
++  ];
++
++  # ImportError: cannot import name 'Iterator' from 'collections'
++  # pythonImportsCheck = [ "odo" ];
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Data migration for the Blaze project";
++    homepage = "https://github.com/blaze/odo";
++    license = with licenses; [ bsd3 ];
++    maintainers = with maintainers; [ Madouura ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 45e4fd4b45b7..e7f74853eeab 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1286,6 +1286,8 @@ self: super: with self; {
+ 
+   black-macchiato = callPackage ../development/python-modules/black-macchiato { };
+ 
++  blaze-odo = callPackage ../development/python-modules/blaze-odo { };
++
+   bleach = callPackage ../development/python-modules/bleach { };
+ 
+   bleach-allowlist = callPackage ../development/python-modules/bleach-allowlist { };
