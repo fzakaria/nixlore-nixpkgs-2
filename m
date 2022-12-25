@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-mitm: 2.1.0 -> 3.0.1
-Date: Sun, 25 Dec 2022 18:48:51 +0000
-Message-ID: <207247.c1364723955@nixpkgs.nixlore.dev>
-In-Reply-To: <207247@nixpkgs.nixlore.dev>
-References: <207247@nixpkgs.nixlore.dev>
+Subject: Re: Radeon RX 7900 XTX not supported
+Date: Sun, 25 Dec 2022 18:51:36 +0000
+Message-ID: <207552.c1364724195@nixpkgs.nixlore.dev>
+In-Reply-To: <207552@nixpkgs.nixlore.dev>
+References: <207552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207247#issuecomment-1364723955
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1364724195
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-linked PR merged instead
+LLVM 15 PR: #194634
