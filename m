@@ -1,34 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "akkesm" <akkesm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poetry2nix: drop unused pkgs.xlibsWrapper import
-Date: Sun, 25 Dec 2022 20:25:08 +0000
-Message-ID: <207729.patch.e709c574cb28@nixpkgs.nixlore.dev>
-In-Reply-To: <207729@nixpkgs.nixlore.dev>
-References: <207729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] passky-desktop: 7.1.0 -> 8.1.1
+Date: Sun, 25 Dec 2022 20:32:49 +0000
+Message-ID: <207730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207729/commits/e709c574cb286ff22dca80e83c9ba4589f86061a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207730
+X-GitHub-Login: akkesm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a cherry-pick of upstream
-https://github.com/nix-community/poetry2nix/pull/897
+###### Description of changes
 
-Merging this earlier will allow removing `xlibsWrapper` entirely.
+I managed to package this version from source, no more extracting appimage/dmg files.
+Thoroughly tested.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/poetry2nix/poetry2nix/overrides/default.nix            | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-index 9979153842b1..36a66d091aeb 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-@@ -1669,7 +1669,6 @@ lib.composeManyExtensions [
- 
-             propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [
-               pkgs.cairo
--              pkgs.xlibsWrapper
-             ];
- 
-             mesonFlags = [ "-Dpython=${if self.isPy3k then "python3" else "python"}" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/207730
+base-commit: 35502f30abc1b59a793926212f5dfcd907cd1fe6
