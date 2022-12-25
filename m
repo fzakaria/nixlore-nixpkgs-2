@@ -1,45 +1,51 @@
-From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
+From: "David Houston" <houstdav000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mopidy-musicbox-webclient: Slightly refactor
-Date: Sun, 25 Dec 2022 22:59:17 +0000
-Message-ID: <207749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mopidy-musicbox-webclient: Slightly refactor
+Date: Sun, 25 Dec 2022 22:59:18 +0000
+Message-ID: <207749.patch.d7bbbf4b76e6@nixpkgs.nixlore.dev>
+In-Reply-To: <207749@nixpkgs.nixlore.dev>
+References: <207749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207749/commits/d7bbbf4b76e6cd67f73720bb8aeef1baf768ba0b
 X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The provided description seems intended for the `mopidy-soundcloud`
+extension rather than the provided, and the license is incorrect.
+Rectified these and provided the project homepage.
 
-The provided description seems intended for the `mopidy-soundcloud` extension rather than the provided, and the license is incorrect. Rectified these and provided the project homepage.
+Additionally, used the recursive nature of the attrset to slightly
+deduplicate information.
 
-Additionally, used the recursive nature of the attrset to slightly deduplicate information.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Does not result in any package changes, but will make it easier to find and more license-compliant.
-
+Signed-off-by: David Houston <houstdav000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207749
-base-commit: 1e4b811793cda222eef4962b7d2dead7b19b6941
+ pkgs/applications/audio/mopidy/musicbox-webclient.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/mopidy/musicbox-webclient.nix b/pkgs/applications/audio/mopidy/musicbox-webclient.nix
+index 65a228b8fd0a..c6893e93eace 100644
+--- a/pkgs/applications/audio/mopidy/musicbox-webclient.nix
++++ b/pkgs/applications/audio/mopidy/musicbox-webclient.nix
+@@ -6,7 +6,7 @@ pythonPackages.buildPythonApplication rec {
+ 
+   src = fetchFromGitHub {
+     owner = "pimusicbox";
+-    repo = "mopidy-musicbox-webclient";
++    repo = pname;
+     rev = "v${version}";
+     sha256 = "1lzarazq67gciyn6r8cdms0f7j0ayyfwhpf28z93ydb280mfrrb9";
+   };
+@@ -16,8 +16,9 @@ pythonPackages.buildPythonApplication rec {
+   doCheck = false;
+ 
+   meta = with lib; {
+-    description = "Mopidy extension for playing music from SoundCloud";
+-    license = licenses.mit;
++    description = "A Mopidy frontend extension and web client with additional features for Pi MusicBox";
++    homepage = "https://github.com/pimusicbox/mopidy-musicbox-webclient";
++    license = licenses.asl20;
+     maintainers = [ maintainers.spwhitt ];
+   };
+ }
