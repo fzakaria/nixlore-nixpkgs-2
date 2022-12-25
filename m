@@ -1,15 +1,15 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radeon RX 7900 XTX not supported
-Date: Sun, 25 Dec 2022 11:32:27 +0000
-Message-ID: <207552.c1364666809@nixpkgs.nixlore.dev>
-In-Reply-To: <207552@nixpkgs.nixlore.dev>
-References: <207552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sane: point SANE_CONFIG_DIR away from /etc/sane.d
+Date: Sun, 25 Dec 2022 11:34:50 +0000
+Message-ID: <207279.merged.1671968090@nixpkgs.nixlore.dev>
+In-Reply-To: <207279@nixpkgs.nixlore.dev>
+References: <207279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1364666809
-X-GitHub-Login: cidkidnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207279
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On llvm14, the Vulkan side it's 100% fine, on the opengl/egl side not so much, OpenGL doesn't have ACO yet, so it uses llvm for the backend, so the newer GPUs require llvm15 for OpenGL support
+Merged into master as 700adb32e9cef98c1acddfd8ef4967471c44faa6.
