@@ -1,17 +1,17 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add --specialisation to nixos-rebuild
-Date: Sun, 25 Dec 2022 12:13:51 +0000
-Message-ID: <207466.c1364672242@nixpkgs.nixlore.dev>
-In-Reply-To: <207466@nixpkgs.nixlore.dev>
-References: <207466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pleroma: 2.4.4 -> 2.5.0
+Date: Sun, 25 Dec 2022 12:37:12 +0000
+Message-ID: <207521.r1229740335@nixpkgs.nixlore.dev>
+In-Reply-To: <207521@nixpkgs.nixlore.dev>
+References: <207521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207466#issuecomment-1364672242
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207521#pullrequestreview-1229740335
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okie, I've changed `--specialisation-name` into just `--specialisation` and added a test 🎉 
+Approved.
 
-The test still needs a minor clean-up (I've just copy-pasted `system.extraDependencies` from `os-prober.nix` and I feel like they could get shortened), but I think it's mostly ready.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
