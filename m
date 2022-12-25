@@ -1,41 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] python3Packages.exceptiongroup: Disable tests on python310
-Date: Sun, 25 Dec 2022 21:13:52 +0000
-Message-ID: <207737.patch.6eef41f4c171@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] python3Packages.pytest: 7.1.3 -> 7.2.0
+Date: Sun, 25 Dec 2022 21:13:53 +0000
+Message-ID: <207737.patch.32abe81551f1@nixpkgs.nixlore.dev>
 In-Reply-To: <207737@nixpkgs.nixlore.dev>
 References: <207737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/6eef41f4c171b2ef9c28238f78ea8169f749b8f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/32abe81551f18f668e21e1397b0d2c920a1e7037
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since pytest now requires exceptiongroup we can't use it to test the
-package, because it causes an infinite recursion.
+https://github.com/pytest-dev/pytest/releases/tag/7.2.0
 ---
- pkgs/development/python-modules/exceptiongroup/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/pytest/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/exceptiongroup/default.nix b/pkgs/development/python-modules/exceptiongroup/default.nix
-index 865e14f8e506..54139f48a669 100644
---- a/pkgs/development/python-modules/exceptiongroup/default.nix
-+++ b/pkgs/development/python-modules/exceptiongroup/default.nix
-@@ -4,6 +4,7 @@
- , flit-scm
- , pytestCheckHook
- , pythonOlder
-+, pythonAtLeast
- }:
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 7690b84fd3fa..b329fee256ff 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -11,6 +11,7 @@
+ 
+ # propagates
+ , attrs
++, exceptiongroup
+ , iniconfig
+ , packaging
+ , pluggy
+@@ -20,12 +21,12 @@
  
  buildPythonPackage rec {
-@@ -26,6 +27,8 @@ buildPythonPackage rec {
+   pname = "pytest";
+-  version = "7.1.3";
++  version = "7.2.0";
+   format = "pyproject";
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-TzZf7C3/nBFi+DTZ8YrxuhMGLbDHCL97lG+KXHYYDDk=";
++    hash = "sha256-xAFOtA4Q8R81WtTjwvssbG0ZGcc/O1pDPeRwggLK3lk=";
+   };
  
-+  doCheck = pythonAtLeast "3.11"; # infinite recursion with pytest
-+
-   checkInputs = [
-     pytestCheckHook
+   outputs = [
+@@ -44,6 +45,8 @@ buildPythonPackage rec {
+     pluggy
+     py
+     tomli
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    exceptiongroup
    ];
+ 
+   postInstall = ''
+@@ -69,7 +72,7 @@ buildPythonPackage rec {
+     # - files are not needed after tests are finished
+     pytestRemoveBytecodePhase () {
+         # suffix is defined at:
+-        #    https://github.com/pytest-dev/pytest/blob/7.1.3/src/_pytest/assertion/rewrite.py#L51-L53
++        #    https://github.com/pytest-dev/pytest/blob/7.2.0/src/_pytest/assertion/rewrite.py#L51-L53
+         find $out -name "*-pytest-*.py[co]" -delete
+     }
+     preDistPhases+=" pytestRemoveBytecodePhase"
