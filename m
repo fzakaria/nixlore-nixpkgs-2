@@ -1,45 +1,60 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] python3Packages.pythonImportsCheck: set $PYTHONPATH
-Date: Sun, 25 Dec 2022 21:13:57 +0000
-Message-ID: <207737.patch.46a29a644ab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] python3Packages.pytest-mock: 3.8.2 -> 3.10.0
+Date: Sun, 25 Dec 2022 21:13:58 +0000
+Message-ID: <207737.patch.21d03c56a9bf@nixpkgs.nixlore.dev>
 In-Reply-To: <207737@nixpkgs.nixlore.dev>
 References: <207737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/46a29a644ab6b6c9281c091f3dee6d79fb33e8e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/21d03c56a9bfc4094a12aeb4fb3b4f63764c6dd6
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't rely on the installPhase doing so.
+https://github.com/pytest-dev/pytest-mock/releases/tag/v3.10.0
+https://github.com/pytest-dev/pytest-mock/releases/tag/v3.9.0
 ---
- pkgs/development/interpreters/python/hooks/default.nix          | 2 +-
- .../interpreters/python/hooks/python-imports-check-hook.sh      | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ .../python-modules/pytest-mock/default.nix          | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index d30876aa9fde..08dc3ea61ab7 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -93,7 +93,7 @@ in {
-     makePythonHook {
-       name = "python-imports-check-hook.sh";
-       substitutions = {
--        inherit pythonCheckInterpreter;
-+        inherit pythonCheckInterpreter pythonSitePackages;
-       };
-     } ./python-imports-check-hook.sh) {};
+diff --git a/pkgs/development/python-modules/pytest-mock/default.nix b/pkgs/development/python-modules/pytest-mock/default.nix
+index ed25a10d3a4e..3e35bcba1bb4 100644
+--- a/pkgs/development/python-modules/pytest-mock/default.nix
++++ b/pkgs/development/python-modules/pytest-mock/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchPypi
++, fetchpatch
+ , pytest
+ , pytest-asyncio
+ , pytestCheckHook
+@@ -10,7 +11,7 @@
  
-diff --git a/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
-index f8ca84cd573a..7172ac498545 100644
---- a/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
-@@ -6,6 +6,7 @@ pythonImportsCheckPhase () {
+ buildPythonPackage rec {
+   pname = "pytest-mock";
+-  version = "3.8.2";
++  version = "3.10.0";
  
-     if [ -n "$pythonImportsCheck" ]; then
-         echo "Check whether the following modules can be imported: $pythonImportsCheck"
-+        export PYTHONPATH="$out/@pythonSitePackages@:$PYTHONPATH"
-         ( cd $out && eval "@pythonCheckInterpreter@ -c 'import os; import importlib; list(map(lambda mod: importlib.import_module(mod), os.environ[\"pythonImportsCheck\"].split()))'" )
-     fi
- }
+   disabled = pythonOlder "3.7";
+ 
+@@ -18,9 +19,17 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-d/A/RVQ5JVhwApXgWu0LEJaiDUpgpPPdzeWLDDHI/KI=";
++    hash = "sha256-+72whe98JSoyb9jNysCqOxMz2IEfExvcxwEALhvn7U8=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Remove unnecessary py.code import
++      url = "https://github.com/pytest-dev/pytest-mock/pull/328/commits/e2016928db1147a2a46de6ee9fa878ca0e9d8fc8.patch";
++      hash = "sha256-5Gpzi7h7Io1CMykmBCZR/upM8E9isc3jEItYgwjEOWA=";
++    })
++  ];
++
+   nativeBuildInputs = [ setuptools-scm ];
+ 
+   buildInputs = [
