@@ -1,51 +1,53 @@
-From: "David Houston" <houstdav000@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mopidy-musicbox-webclient: Slightly refactor
-Date: Sun, 25 Dec 2022 22:59:18 +0000
-Message-ID: <207749.patch.d7bbbf4b76e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mopidy-musicbox-webclient: add changelog to meta
+Date: Sun, 25 Dec 2022 22:59:19 +0000
+Message-ID: <207749.patch.1dca9b7c2fb0@nixpkgs.nixlore.dev>
 In-Reply-To: <207749@nixpkgs.nixlore.dev>
 References: <207749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207749/commits/d7bbbf4b76e6cd67f73720bb8aeef1baf768ba0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207749/commits/1dca9b7c2fb0cbb49b038115910ab7b0023ebcdb
 X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The provided description seems intended for the `mopidy-soundcloud`
-extension rather than the provided, and the license is incorrect.
-Rectified these and provided the project homepage.
-
-Additionally, used the recursive nature of the attrset to slightly
-deduplicate information.
-
-Signed-off-by: David Houston <houstdav000@gmail.com>
+- remove unused import
 ---
- pkgs/applications/audio/mopidy/musicbox-webclient.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../audio/mopidy/musicbox-webclient.nix             | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/audio/mopidy/musicbox-webclient.nix b/pkgs/applications/audio/mopidy/musicbox-webclient.nix
-index 65a228b8fd0a..c6893e93eace 100644
+index c6893e93eace..2352a65dcc95 100644
 --- a/pkgs/applications/audio/mopidy/musicbox-webclient.nix
 +++ b/pkgs/applications/audio/mopidy/musicbox-webclient.nix
-@@ -6,7 +6,7 @@ pythonPackages.buildPythonApplication rec {
+@@ -1,4 +1,8 @@
+-{ lib, stdenv, fetchFromGitHub, pythonPackages, mopidy }:
++{ lib
++, fetchFromGitHub
++, pythonPackages
++, mopidy
++}:
  
-   src = fetchFromGitHub {
-     owner = "pimusicbox";
--    repo = "mopidy-musicbox-webclient";
-+    repo = pname;
-     rev = "v${version}";
+ pythonPackages.buildPythonApplication rec {
+   pname = "mopidy-musicbox-webclient";
+@@ -11,14 +15,17 @@ pythonPackages.buildPythonApplication rec {
      sha256 = "1lzarazq67gciyn6r8cdms0f7j0ayyfwhpf28z93ydb280mfrrb9";
    };
-@@ -16,8 +16,9 @@ pythonPackages.buildPythonApplication rec {
+ 
+-  propagatedBuildInputs = [ mopidy ];
++  propagatedBuildInputs = [
++    mopidy
++  ];
+ 
    doCheck = false;
  
    meta = with lib; {
--    description = "Mopidy extension for playing music from SoundCloud";
--    license = licenses.mit;
-+    description = "A Mopidy frontend extension and web client with additional features for Pi MusicBox";
-+    homepage = "https://github.com/pimusicbox/mopidy-musicbox-webclient";
-+    license = licenses.asl20;
-     maintainers = [ maintainers.spwhitt ];
+     description = "A Mopidy frontend extension and web client with additional features for Pi MusicBox";
+     homepage = "https://github.com/pimusicbox/mopidy-musicbox-webclient";
++    changelog = "https://github.com/pimusicbox/mopidy-musicbox-webclient/blob/v${version}/CHANGELOG.rst";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.spwhitt ];
++    maintainers = with maintainers; [ spwhitt ];
    };
  }
