@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimalloc: 2.0.7 -> 2.0.9
-Date: Sun, 25 Dec 2022 13:43:35 +0000
-Message-ID: <207692.patch.495377fb4333@nixpkgs.nixlore.dev>
-In-Reply-To: <207692@nixpkgs.nixlore.dev>
-References: <207692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/public-inbox: fix incorrectly restrictive option type
+Date: Sun, 25 Dec 2022 13:48:43 +0000
+Message-ID: <207693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207692/commits/495377fb4333ee591ee9eabdef4b5e941b9cab6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207693
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mimalloc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The `freeformType` of `settings.publicinbox` in this module prevented users from setting settings on the `publicinbox` section itself (which is necessary for making e.g. IMAP work correctly), and only allowed configuration of nested per-inbox sections.
 
-diff --git a/pkgs/development/libraries/mimalloc/default.nix b/pkgs/development/libraries/mimalloc/default.nix
-index 3a15f6b1aaf3..59841e075099 100644
---- a/pkgs/development/libraries/mimalloc/default.nix
-+++ b/pkgs/development/libraries/mimalloc/default.nix
-@@ -7,13 +7,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname   = "mimalloc";
--  version = "2.0.7";
-+  version = "2.0.9";
- 
-   src = fetchFromGitHub {
-     owner  = "microsoft";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-h3+awCdlZaGCkavBeQfJsKgOZX4MHB3quPIfTlj6pDw=";
-+    sha256 = "sha256-0gX0rEOWT6Lp5AyRyrK5GPTBvAqc5SxSaNJOc5GIgKc=";
-   };
- 
-   doCheck = true;
+In general I believe that these overly specific types which are traditional in NixOS, and this kind of config generation, are a huge footgun. This commit is the least invasive change that makes the module work correctly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207693
+base-commit: 4ec86b13c9bf2112ced4111a420c2c800729112f
