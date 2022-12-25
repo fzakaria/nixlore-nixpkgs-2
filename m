@@ -1,75 +1,41 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/paperless: update for paperless-ngx 1.10.2
-Date: Sun, 25 Dec 2022 23:32:46 +0000
-Message-ID: <207754.patch.2d7b8ef56f96@nixpkgs.nixlore.dev>
-In-Reply-To: <207754@nixpkgs.nixlore.dev>
-References: <207754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulseview: fix build
+Date: Sun, 25 Dec 2022 23:33:04 +0000
+Message-ID: <207755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207754/commits/2d7b8ef56f960645cf4833426e354ac90e3b4c45
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207755
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/paperless.nix | 26 ++++++++++++++++-------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 6a98d5cb686d..33a8394dff2d 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -211,19 +211,15 @@ in
-     ];
- 
-     systemd.services.paperless-scheduler = {
--      description = "Paperless scheduler";
-+      description = "Paperless Celery Beat";
-       serviceConfig = defaultServiceConfig // {
-         User = cfg.user;
--        ExecStart = "${pkg}/bin/paperless-ngx qcluster";
-+        ExecStart = "${pkg}/bin/celery --app paperless beat --loglevel INFO";
-         Restart = "on-failure";
--        # The `mbind` syscall is needed for running the classifier.
--        SystemCallFilter = defaultServiceConfig.SystemCallFilter ++ [ "mbind" ];
--        # Needs to talk to mail server for automated import rules
--        PrivateNetwork = false;
-       };
-       environment = env;
-       wantedBy = [ "multi-user.target" ];
--      wants = [ "paperless-consumer.service" "paperless-web.service" ];
-+      wants = [ "paperless-consumer.service" "paperless-web.service" "paperless-task-queue.service" ];
- 
-       preStart = ''
-         ln -sf ${manage} ${cfg.dataDir}/paperless-manage
-@@ -250,6 +246,20 @@ in
-       after = [ "redis-paperless.service" ];
-     };
- 
-+    systemd.services.paperless-task-queue = {
-+      description = "Paperless Celery Workers";
-+      serviceConfig = defaultServiceConfig // {
-+        User = cfg.user;
-+        ExecStart = "${pkg}/bin/celery --app paperless worker --loglevel INFO";
-+        Restart = "on-failure";
-+        # The `mbind` syscall is needed for running the classifier.
-+        SystemCallFilter = defaultServiceConfig.SystemCallFilter ++ [ "mbind" ];
-+        # Needs to talk to mail server for automated import rules
-+        PrivateNetwork = false;
-+      };
-+      environment = env;
-+    };
-+
-     # Reading the user-provided password file requires root access
-     systemd.services.paperless-copy-password = mkIf (cfg.passwordFile != null) {
-       requiredBy = [ "paperless-scheduler.service" ];
-@@ -301,7 +311,7 @@ in
-       };
-       # Allow the web interface to access the private /tmp directory of the server.
-       # This is required to support uploading files via the web interface.
--      unitConfig.JoinsNamespaceOf = "paperless-scheduler.service";
-+      unitConfig.JoinsNamespaceOf = "paperless-task-queue.service";
-       # Bind to `paperless-scheduler` so that the web server never runs
-       # during migrations
-       bindsTo = [ "paperless-scheduler.service" ];
+Added upstream patch  to fix use of obsolete/deprecated Qt5 symbols that were breaking the build.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207755
+base-commit: 1e4b811793cda222eef4962b7d2dead7b19b6941
