@@ -1,15 +1,17 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unifi7: 7.2.92 -> 7.2.95
-Date: Sun, 25 Dec 2022 11:07:07 +0000
-Message-ID: <202473.c1364663833@nixpkgs.nixlore.dev>
+Date: Sun, 25 Dec 2022 13:25:45 +0000
+Message-ID: <202473.c1364682029@nixpkgs.nixlore.dev>
 In-Reply-To: <202473@nixpkgs.nixlore.dev>
 References: <202473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202473#issuecomment-1364663833
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202473#issuecomment-1364682029
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for late answer -- I'm not sure if backporting is worth it, since people wanting to use newer Unifi on older systems can just fetch second, newer nixpkgs and use `services.unifi.unifiPackage = newerNixpkgs.unifi7;` without affecting anything else in the system, right? 👀
+they could! but should they have to? debian users pulling packages from the ubnt repos would get updates too, do we really want to be more stable than debian? :zany_face: 
+
+breaking changes are obviously a no-go for backporting, but security updates *should* be backported (and for all we know every update is a also security update?).
