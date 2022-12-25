@@ -1,53 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mopidy-musicbox-webclient: add changelog to meta
-Date: Sun, 25 Dec 2022 22:59:19 +0000
-Message-ID: <207749.patch.1dca9b7c2fb0@nixpkgs.nixlore.dev>
-In-Reply-To: <207749@nixpkgs.nixlore.dev>
-References: <207749@nixpkgs.nixlore.dev>
+Subject: gnirehtet: newer rust breaks package
+Date: Sun, 25 Dec 2022 23:03:07 +0000
+Message-ID: <207750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207749/commits/1dca9b7c2fb0cbb49b038115910ab7b0023ebcdb
-X-GitHub-Login: cyntheticfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207750
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- remove unused import
----
- .../audio/mopidy/musicbox-webclient.nix             | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+### Describe the bug
+see this issue https://github.com/Genymobile/gnirehtet/issues/475
 
-diff --git a/pkgs/applications/audio/mopidy/musicbox-webclient.nix b/pkgs/applications/audio/mopidy/musicbox-webclient.nix
-index c6893e93eace..2352a65dcc95 100644
---- a/pkgs/applications/audio/mopidy/musicbox-webclient.nix
-+++ b/pkgs/applications/audio/mopidy/musicbox-webclient.nix
-@@ -1,4 +1,8 @@
--{ lib, stdenv, fetchFromGitHub, pythonPackages, mopidy }:
-+{ lib
-+, fetchFromGitHub
-+, pythonPackages
-+, mopidy
-+}:
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "mopidy-musicbox-webclient";
-@@ -11,14 +15,17 @@ pythonPackages.buildPythonApplication rec {
-     sha256 = "1lzarazq67gciyn6r8cdms0f7j0ayyfwhpf28z93ydb280mfrrb9";
-   };
- 
--  propagatedBuildInputs = [ mopidy ];
-+  propagatedBuildInputs = [
-+    mopidy
-+  ];
- 
-   doCheck = false;
- 
-   meta = with lib; {
-     description = "A Mopidy frontend extension and web client with additional features for Pi MusicBox";
-     homepage = "https://github.com/pimusicbox/mopidy-musicbox-webclient";
-+    changelog = "https://github.com/pimusicbox/mopidy-musicbox-webclient/blob/v${version}/CHANGELOG.rst";
-     license = licenses.asl20;
--    maintainers = [ maintainers.spwhitt ];
-+    maintainers = with maintainers; [ spwhitt ];
-   };
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install gnirehtet from 22.11 or unstable (22.05 still has a working version)
+2. connect a smartphone and enable adb
+3. `gnirehtet run`
+
+### Additional context
+it should suffice to build gnirehtet with rust 1.63 or older to fix the issue
+
+### Notify maintainers
+@symphorien 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+- host os: `Linux 6.0.12-zen1, NixOS, 23.05 (Stoat), 23.05pre435044.0f5996b524c`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.12.0`
+- channels(qz): `"oldstable-22.05"`
+- channels(root): `"nixos"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207750
