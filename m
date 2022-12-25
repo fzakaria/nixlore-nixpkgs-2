@@ -1,64 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] python310Packages.pytest-forked: add setup hook
-Date: Sun, 25 Dec 2022 21:13:55 +0000
-Message-ID: <207737.patch.cd606b3e7e94@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] python3Packages.typing-extensions: 4.3.0 -> 4.4.0
+Date: Sun, 25 Dec 2022 21:13:56 +0000
+Message-ID: <207737.patch.0e6c9a6ad2a9@nixpkgs.nixlore.dev>
 In-Reply-To: <207737@nixpkgs.nixlore.dev>
 References: <207737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/cd606b3e7e94518030801782b24a301a8ffc21c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/0e6c9a6ad2a9ed53d7374e21ba609cc6b3a47a87
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-forked/default.nix  |  2 ++
- .../pytest-forked/setup-hook.sh               | 25 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-forked/setup-hook.sh
+ pkgs/development/python-modules/typing-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-forked/default.nix b/pkgs/development/python-modules/pytest-forked/default.nix
-index 594a5efaa894..b5aff78fa170 100644
---- a/pkgs/development/python-modules/pytest-forked/default.nix
-+++ b/pkgs/development/python-modules/pytest-forked/default.nix
-@@ -31,6 +31,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
+index 36464204e75d..01ef53e479ad 100644
+--- a/pkgs/development/python-modules/typing-extensions/default.nix
++++ b/pkgs/development/python-modules/typing-extensions/default.nix
+@@ -8,7 +8,7 @@
  
-   checkInputs = [ pytestCheckHook ];
+ buildPythonPackage rec {
+   pname = "typing-extensions";
+-  version = "4.3.0";
++  version = "4.4.0";
+   format = "pyproject";
  
-+  setupHook = ./setup-hook.sh;
-+
-   meta = {
-     description = "Run tests in isolated forked subprocesses";
-     homepage = "https://github.com/pytest-dev/pytest-forked";
-diff --git a/pkgs/development/python-modules/pytest-forked/setup-hook.sh b/pkgs/development/python-modules/pytest-forked/setup-hook.sh
-new file mode 100644
-index 000000000000..e613feadf834
---- /dev/null
-+++ b/pkgs/development/python-modules/pytest-forked/setup-hook.sh
-@@ -0,0 +1,25 @@
-+pytestForkedHook() {
-+    pytestFlagsArray+=(
-+        "--forked"
-+    )
-+
-+    # Using --forked on darwin leads to crashes when fork safety is
-+    # enabled. This often happens when urllib tries to request proxy
-+    # settings on MacOS through `urllib.request.getproxies()`
-+    # - https://github.com/python/cpython/issues/77906
-+    if [[ "$OSTYPE" == "darwin"* ]]; then
-+        export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
-+    fi
-+}
-+
-+# the flags should be added before pytestCheckHook runs so
-+# until we have dependency mechanism in generic builder, we need to use this ugly hack.
-+
-+if [ -z "${dontUsePytestForked-}" ] && [ -z "${dontUsePytestCheck-}" ]; then
-+    if [[ " ${preDistPhases:-} " =~ " pytestCheckPhase " ]]; then
-+        preDistPhases+=" "
-+        preDistPhases="${preDistPhases/ pytestCheckPhase / pytestForkedHook pytestCheckPhase }"
-+    else
-+        preDistPhases+=" pytestForkedHook"
-+    fi
-+fi
+   disabled = pythonOlder "3.6";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "typing_extensions";
+     inherit version;
+-    hash = "sha256-5tJnejL0f8frJ5XbHdFcHzTv9ha8ryz7Xpl/hU+hxKY=";
++    hash = "sha256-FRFDS7kr+N0ZjBKxzIEugA1Bgc/LhnZ04PgnnMkwh6o=";
+   };
+ 
+   nativeBuildInputs = [
