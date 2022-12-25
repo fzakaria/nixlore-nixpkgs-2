@@ -1,41 +1,43 @@
-From: "kouyk" <kouyk@users.noreply.github.com>
+From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joplin-desktop: 2.8.8 -> 2.9.17
-Date: Sun, 25 Dec 2022 04:55:36 +0000
-Message-ID: <207644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joplin-desktop: 2.8.8 -> 2.9.17
+Date: Sun, 25 Dec 2022 04:55:37 +0000
+Message-ID: <207644.patch.00e43b695b80@nixpkgs.nixlore.dev>
+In-Reply-To: <207644@nixpkgs.nixlore.dev>
+References: <207644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207644/commits/00e43b695b80c52780b105baccd659bd727adc18
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/laurent22/joplin/compare/v2.8.8...v2.9.17
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207644
-base-commit: 18ee49839ea8817218c3bfe3a62e06f47a10fdd5
+ pkgs/applications/misc/joplin-desktop/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index d712712908f0..4cec4a97fe06 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "joplin-desktop";
+-  version = "2.8.8";
++  version = "2.9.17";
+   name = "${pname}-${version}";
+ 
+   inherit (stdenv.hostPlatform) system;
+@@ -16,8 +16,8 @@ let
+   src = fetchurl {
+     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.${suffix}";
+     sha256 = {
+-      x86_64-linux = "0ivljlw6kdpg94q9syi11zmk54w06m8j3zicx9nppqg720fw4zv3";
+-      x86_64-darwin = "0gpr3zi6z98pkg8hsvcmpck754cph53kmgl3bhp3zmmmfj0kxjhs";
++      x86_64-linux = "sha256-kdmxSXKHIyVdvVNEoZkSIQlOkTt97bpAdrV0sxhL1Ug=";
++      x86_64-darwin = "sha256-o3Q5foEuBi4OTHr6mP0ZXOxkkUw/c/jXaZOtztQf0gM=";
+     }.${system} or throwSystem;
+   };
+ 
