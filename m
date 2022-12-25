@@ -1,82 +1,69 @@
 From: "usertam" <heiyiutam@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lilypond: add passthru.updateScript
-Date: Sun, 25 Dec 2022 20:23:06 +0000
-Message-ID: <207727.patch.e4152a6f6bd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lilypond: 2.22.2 -> 2.24.0
+Date: Sun, 25 Dec 2022 20:23:07 +0000
+Message-ID: <207727.patch.41842747cc37@nixpkgs.nixlore.dev>
 In-Reply-To: <207727@nixpkgs.nixlore.dev>
 References: <207727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207727/commits/e4152a6f6bd460e40e1216c37230b15e78081696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207727/commits/41842747cc3719a76524dfd04af01c6b2df9b713
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/lilypond/default.nix  |  5 +++++
- pkgs/misc/lilypond/unstable.nix |  5 +++++
- pkgs/misc/lilypond/update.sh    | 25 +++++++++++++++++++++++++
- 3 files changed, 35 insertions(+)
- create mode 100755 pkgs/misc/lilypond/update.sh
+ pkgs/misc/lilypond/default.nix  | 10 +++++-----
+ pkgs/top-level/all-packages.nix |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-index 9527c156e486..361970289bd2 100644
+index 361970289bd2..ac18998130a6 100644
 --- a/pkgs/misc/lilypond/default.nix
 +++ b/pkgs/misc/lilypond/default.nix
-@@ -50,6 +50,11 @@ stdenv.mkDerivation rec {
+@@ -1,19 +1,19 @@
+ { stdenv, lib, fetchurl, ghostscript, gyre-fonts, texinfo, imagemagick, texi2html, guile
+ , python3, gettext, flex, perl, bison, pkg-config, autoreconfHook, dblatex
+ , fontconfig, freetype, pango, fontforge, help2man, zip, netpbm, groff
+-, makeWrapper, t1utils
++, makeWrapper, t1utils, boehmgc, rsync
+ , texlive, tex ? texlive.combine {
+-    inherit (texlive) scheme-small lh metafont epsf;
++    inherit (texlive) scheme-small lh metafont epsf fontinst;
+   }
+ }:
  
-   enableParallelBuilding = true;
+ stdenv.mkDerivation rec {
+   pname = "lilypond";
+-  version = "2.22.2";
++  version = "2.24.0";
  
-+  passthru.updateScript = {
-+    command = [ ./update.sh ];
-+    supportedFeatures = [ "commit" ];
-+  };
-+
-   meta = with lib; {
-     description = "Music typesetting system";
-     homepage = "http://lilypond.org/";
-diff --git a/pkgs/misc/lilypond/unstable.nix b/pkgs/misc/lilypond/unstable.nix
-index a8472b66f1fa..3f3118100189 100644
---- a/pkgs/misc/lilypond/unstable.nix
-+++ b/pkgs/misc/lilypond/unstable.nix
-@@ -8,4 +8,9 @@
-     url = "https://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
-     sha256 = "sha256-SLZ9/Jybltd8+1HANk8pTGHRb7MuZSJJDDY/S4Kwz/k=";
+   src = fetchurl {
+     url = "http://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
+-    sha256 = "sha256-3ekIVPp94QEvThMEpoYXrqmrMiky7AznaYT2DSaqI74=";
++    sha256 = "sha256-PO2+O5KwJWnjpvLwZ0hYlns9onjXCqPpiu9b3Nf3i2k=";
    };
-+
-+  passthru.updateScript = {
-+    command = [ ./update.sh "unstable" ];
-+    supportedFeatures = [ "commit" ];
-+  };
- })
-diff --git a/pkgs/misc/lilypond/update.sh b/pkgs/misc/lilypond/update.sh
-new file mode 100755
-index 000000000000..e9c3f48805af
---- /dev/null
-+++ b/pkgs/misc/lilypond/update.sh
-@@ -0,0 +1,25 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -I nixpkgs=./. -i bash -p curl gnused nix
-+
-+set -euo pipefail
-+
-+if [ $# -gt 0 ] && [ "$1" = "unstable" ]; then
-+    ATTR="lilypond-unstable"
-+    FILE="$(dirname "${BASH_SOURCE[@]}")/unstable.nix"
-+    QUERY="VERSION_DEVEL="
-+else
-+    ATTR="lilypond"
-+    FILE="$(dirname "${BASH_SOURCE[@]}")/default.nix"
-+    QUERY="VERSION_STABLE="
-+fi
-+
-+# update version
-+PREV=$(nix eval --raw -f default.nix $ATTR.version)
-+NEXT=$(curl -s 'https://gitlab.com/lilypond/lilypond/-/raw/master/VERSION' | grep "$QUERY" | cut -d= -f2)
-+sed -i "s|$PREV|$NEXT|" "$FILE"
-+echo "[{\"commitMessage\":\"$ATTR: $PREV -> $NEXT\"}]"
-+
-+# update hash
-+PREV=$(nix eval --raw -f default.nix $ATTR.src.outputHash)
-+NEXT=$(nix hash to-sri --type sha256 $(nix-prefetch-url --type sha256 $(nix eval --raw -f default.nix $ATTR.src.url)))
-+sed -i "s|$PREV|$NEXT|" "$FILE"
+ 
+   postInstall = ''
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+   buildInputs =
+     [ ghostscript texinfo imagemagick texi2html guile dblatex tex zip netpbm
+       python3 gettext perl fontconfig freetype pango
+-      fontforge help2man groff t1utils
++      fontforge help2man groff t1utils boehmgc rsync
+     ];
+ 
+   autoreconfPhase = "NOCONFIGURE=1 sh autogen.sh";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a21b5f8718b3..2640b4afab46 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36985,7 +36985,7 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) CoreFoundation Security;
+   };
+ 
+-  lilypond = callPackage ../misc/lilypond { guile = guile_1_8; };
++  lilypond = callPackage ../misc/lilypond { };
+ 
+   lilypond-unstable = callPackage ../misc/lilypond/unstable.nix { };
+ 
