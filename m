@@ -1,59 +1,54 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] borgbackup: 1.2.2 -> 1.2.3
-Date: Sun, 25 Dec 2022 01:44:10 +0000
-Message-ID: <207631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] borgbackup: 1.2.2 -> 1.2.3
+Date: Sun, 25 Dec 2022 01:44:11 +0000
+Message-ID: <207631.patch.c64195df27f0@nixpkgs.nixlore.dev>
+In-Reply-To: <207631@nixpkgs.nixlore.dev>
+References: <207631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207631/commits/c64195df27f0585ab4306f4364fa4f08b70d0157
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/borgbackup/borg/blob/1.2.3/docs/changes.rst#version-123-2022-12-24
-
-Currently reverting two commits that make a test fail, still have to talk to the upstream about that.
-```
-_______________ HashIndexSizeTestCase.test_size_on_disk_accurate _______________
-
-self = <borg.testsuite.hashindex.HashIndexSizeTestCase testMethod=test_size_on_disk_accurate>
-
-    def test_size_on_disk_accurate(self):
-        idx = ChunkIndex()
-        for i in range(1234):
-            idx[H(i)] = i, i**2, i**3
-        with tempfile.NamedTemporaryFile() as file:
-            idx.write(file)
-            size = os.path.getsize(file.fileno())
->       assert idx.size() == size
-E       assert 90350 == 0
-E        +  where 90350 = <built-in method size of borg.hashindex.ChunkIndex object at 0x7ffff351da10>()
-E        +    where <built-in method size of borg.hashindex.ChunkIndex object at 0x7ffff351da10> = <borg.hashindex.ChunkIndex object at 0x7ffff351da10>.size
-```
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207631
-base-commit: 505eb9f795162b7e7bfbddbeaec3e409806d06a8
+ pkgs/tools/backup/borgbackup/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
+index 9bc3dfefd4ae..50efe7c5b7ad 100644
+--- a/pkgs/tools/backup/borgbackup/default.nix
++++ b/pkgs/tools/backup/borgbackup/default.nix
+@@ -10,18 +10,28 @@
+ , zstd
+ , installShellFiles
+ , nixosTests
++, fetchpatch
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "borgbackup";
+-  version = "1.2.2";
++  version = "1.2.3";
+   format = "pyproject";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-1zBodEPxvrYCsdcrrjYxj2+WVIGPzcUEWFQOxXnlcmA=";
++    hash = "sha256-4yQY+GM8lvqWgTUqVutjuY4pQgNHLBFKUkJwnTaWZ4U=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Fix HashIndexSizeTestCase.test_size_on_disk_accurate problems on ZFS,
++      # see https://github.com/borgbackup/borg/issues/7250
++      url = "https://github.com/borgbackup/borg/pull/7252/commits/537a814e53e20013a041faa7192da005f137cf5b.patch";
++      hash = "sha256-dnF/FW8pS4Ub9aAL4b7zf6ZNjMZaiMqdtl5R+DlAZTM=";
++    })
++  ];
++
+   postPatch = ''
+     # sandbox does not support setuid/setgid/sticky bits
+     substituteInPlace src/borg/testsuite/archiver.py \
