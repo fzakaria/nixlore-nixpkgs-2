@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsMusl.gccgo: fix build
-Date: Sun, 25 Dec 2022 00:34:49 +0000
-Message-ID: <207562.c1364601511@nixpkgs.nixlore.dev>
-In-Reply-To: <207562@nixpkgs.nixlore.dev>
-References: <207562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 3.0.1 -> 4.0.0
+Date: Sun, 25 Dec 2022 00:37:39 +0000
+Message-ID: <207564.c1364601756@nixpkgs.nixlore.dev>
+In-Reply-To: <207564@nixpkgs.nixlore.dev>
+References: <207564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207562#issuecomment-1364601511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207564#issuecomment-1364601756
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds for me, nixos x86_64
+Builds happily, nixos x86_64
