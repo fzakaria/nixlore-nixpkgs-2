@@ -1,15 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyvmomi: 7.0.3 -> 8.0.0.1
-Date: Sun, 25 Dec 2022 11:17:15 +0000
-Message-ID: <203293.merged.1671967035@nixpkgs.nixlore.dev>
-In-Reply-To: <203293@nixpkgs.nixlore.dev>
-References: <203293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: 1.7 -> 1.8
+Date: Sun, 25 Dec 2022 18:51:25 +0000
+Message-ID: <203221.rc1056987157@nixpkgs.nixlore.dev>
+In-Reply-To: <203221@nixpkgs.nixlore.dev>
+References: <203221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203293
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203221#discussion_r1056987157
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d70cee46ab9b0908157613ab6f27fc38f12aec69.
+> diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
+> @@ -17,6 +18,7 @@ with lib;
+>  
+>  let
+>    sway = sway-unwrapped.override { inherit isNixOS enableXWayland; };
+> +  swayBinary = if useSetcapWrapper then "sway-setcap" else "${sway}/bin/sway";
+
+Not sure I like getting the binary from PATH. What do other packages do here?
