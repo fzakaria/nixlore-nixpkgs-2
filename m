@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlcipher: 4.5.2 -> 4.5.3
-Date: Sun, 25 Dec 2022 11:07:06 +0000
-Message-ID: <207508.merged.1671966426@nixpkgs.nixlore.dev>
-In-Reply-To: <207508@nixpkgs.nixlore.dev>
-References: <207508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nb: 6.11.2 -> 7.2.0
+Date: Sun, 25 Dec 2022 11:08:02 +0000
+Message-ID: <207526.merged.1671966482@nixpkgs.nixlore.dev>
+In-Reply-To: <207526@nixpkgs.nixlore.dev>
+References: <207526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207526
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdd86588f75ca35cb1fdd29d08a3de69be96659f.
+Merged into master as 72d694c3054eeacd08841243e3b7aa431ee22b04.
