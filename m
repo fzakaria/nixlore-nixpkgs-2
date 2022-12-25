@@ -1,89 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] python3Packages.execnet: Fix compat with pytest 7.2.0
-Date: Sun, 25 Dec 2022 21:14:01 +0000
-Message-ID: <207737.patch.2d3d63671fbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] python3Packages.flit: 3.7.1 -> 3.8.0
+Date: Sun, 25 Dec 2022 21:14:02 +0000
+Message-ID: <207737.patch.bb6f87ab5d47@nixpkgs.nixlore.dev>
 In-Reply-To: <207737@nixpkgs.nixlore.dev>
 References: <207737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/2d3d63671fbde8d21a4307eb46b3675457ad471a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/bb6f87ab5d47266e3c9ca2158bfda89f9ae95269
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://flit.pypa.io/en/stable/history.html#version-3-8
 ---
- .../python-modules/execnet/default.nix        | 33 ++++++++++++++++---
- 1 file changed, 28 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/flit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/execnet/default.nix b/pkgs/development/python-modules/execnet/default.nix
-index 0c75727e7445..db6e9489683e 100644
---- a/pkgs/development/python-modules/execnet/default.nix
-+++ b/pkgs/development/python-modules/execnet/default.nix
-@@ -2,23 +2,30 @@
- , buildPythonPackage
- , isPyPy
- , fetchPypi
-+, fetchpatch
- , pytestCheckHook
- , setuptools-scm
- , apipkg
-+, py
- }:
+diff --git a/pkgs/development/python-modules/flit/default.nix b/pkgs/development/python-modules/flit/default.nix
+index 598905d97ffa..e1b5e9fc6227 100644
+--- a/pkgs/development/python-modules/flit/default.nix
++++ b/pkgs/development/python-modules/flit/default.nix
+@@ -18,14 +18,14 @@
  
  buildPythonPackage rec {
-   pname = "execnet";
-   version = "1.9.0";
-+  format = "setuptools";
+   pname = "flit";
+-  version = "3.7.1";
++  version = "3.8.0";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "8f694f3ba9cc92cab508b152dcfe322153975c29bda272e2fd7f3f00f36e47c5";
+   src = fetchFromGitHub {
+     owner = "takluyver";
+     repo = "flit";
+     rev = version;
+-    sha256 = "sha256-zKgaeK3fskz2TuHvIWlxBrdZIWfIJHhaqopZ3+V36wY=";
++    hash = "sha256-iXf9K/xI4u+dDV0Zf6S08nbws4NqycrTEW0B8/qCjQc=";
    };
  
--  checkInputs = [ pytestCheckHook ];
--  nativeBuildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [ apipkg ];
-+  patches = [
-+    (fetchpatch {
-+      # Fix test compat with pytest 7.2.0
-+      url = "https://github.com/pytest-dev/execnet/commit/c0459b92bc4a42b08281e69b8802d24c5d3415d4.patch";
-+      hash = "sha256-AT2qr7AUpFXcPps525U63A7ARcEVmf0HM6ya73Z2vi0=";
-+    })
-+  ];
- 
-   # remove vbox tests
-   postPatch = ''
-@@ -29,14 +36,30 @@ buildPythonPackage rec {
-     ${lib.optionalString isPyPy "rm -v testing/test_multi.py"}
-   '';
- 
--  pythonImportsCheck = [ "execnet" ];
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    apipkg
-+  ];
-+
-+  checkInputs = [
-+    py
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "execnet"
-+  ];
- 
-   __darwinAllowLocalNetworking = true;
- 
-   meta = with lib; {
-+    changelog = "https://github.com/pytest-dev/execnet/blob/v${version}/CHANGELOG.rst";
-     description = "Distributed Python deployment and communication";
--    license = licenses.mit;
-     homepage = "https://execnet.readthedocs.io/";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ ];
-   };
- 
+   nativeBuildInputs = [
