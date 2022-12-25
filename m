@@ -1,18 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnustep.base: use multiple outputs and support multiple outputs in hook
-Date: Sun, 25 Dec 2022 19:11:19 +0000
-Message-ID: <207443.c1364726236@nixpkgs.nixlore.dev>
-In-Reply-To: <207443@nixpkgs.nixlore.dev>
-References: <207443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nginx: fix config validation with hostnames in proxy_pass
+Date: Sun, 25 Dec 2022 20:12:07 +0000
+Message-ID: <207413.rc1056993811@nixpkgs.nixlore.dev>
+In-Reply-To: <207413.patch.6c2d4c7f5107@nixpkgs.nixlore.dev>
+References: <207413@nixpkgs.nixlore.dev> <207413.patch.6c2d4c7f5107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207443#issuecomment-1364726236
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207413#discussion_r1056993811
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-projectcenter failed to build before
+> diff --git a/pkgs/tools/networking/fakedns/default.nix b/pkgs/tools/networking/fakedns/default.nix
+> @@ -0,0 +1,23 @@
+> +{ python3, fetchFromGitHub, lib }:
+> +python3.pkgs.buildPythonApplication {
 
-updating it should fix it but there's no new release
- https://www.mail-archive.com/discuss-gnustep@gnu.org/msg24622.html
+```suggestion
+{ python3, fetchFromGitHub, lib }:
+
+python3.pkgs.buildPythonApplication {
+```
