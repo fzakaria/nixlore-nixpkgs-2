@@ -1,15 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squashfs-tools-ng: unbreak on x86_64-darwin
-Date: Sat, 24 Dec 2022 23:29:30 +0000
-Message-ID: <207433.merged.1671924570@nixpkgs.nixlore.dev>
-In-Reply-To: <207433@nixpkgs.nixlore.dev>
-References: <207433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.apycula: 0.5.1 -> 0.6.1
+Date: Sun, 25 Dec 2022 00:36:55 +0000
+Message-ID: <207550.r1229698599@nixpkgs.nixlore.dev>
+In-Reply-To: <207550@nixpkgs.nixlore.dev>
+References: <207550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207433
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207550#pullrequestreview-1229698599
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c7efbb01a0e05cacb03f3d986c43de311fa2af6.
+Approved.
+
+`nixpkgs-review` happy nixos x86_64. Builds `python39Packages.glasgow`, macos 10.15
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
