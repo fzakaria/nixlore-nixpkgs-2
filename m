@@ -1,44 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gfold: 4.0.1 -> 4.2.0
-Date: Sun, 25 Dec 2022 14:31:56 +0000
-Message-ID: <207695.patch.eebe2f49200e@nixpkgs.nixlore.dev>
-In-Reply-To: <207695@nixpkgs.nixlore.dev>
-References: <207695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.ssh-mitm: 2.1.0 -> 3.0.1
+Date: Sun, 25 Dec 2022 14:32:24 +0000
+Message-ID: <207694.c1364691113@nixpkgs.nixlore.dev>
+In-Reply-To: <207694@nixpkgs.nixlore.dev>
+References: <207694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207695/commits/eebe2f49200e2fea6b536a8b93a330d2927cde15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207694#issuecomment-1364691113
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gfold/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 207694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/gfold/default.nix b/pkgs/applications/version-management/gfold/default.nix
-index 88fa12ae12ad..dcce6f7f3c00 100644
---- a/pkgs/applications/version-management/gfold/default.nix
-+++ b/pkgs/applications/version-management/gfold/default.nix
-@@ -12,7 +12,7 @@
- 
- let
-   pname = "gfold";
--  version = "4.0.1";
-+  version = "4.2.0";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage {
-     owner = "nickgerace";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-XOUXDuKLr8tESG2GJMl1kYsk2JRtQXzQyaO7d44Ajt8=";
-+    sha256 = "sha256-cH4FhXrdT0ejpyt8G2rSGw9WE9sfOXRkSA9+FVwRmtQ=";
-   };
- 
--  cargoSha256 = "sha256-jkktXVgHtqQeMU+rPiT4fz0kTIHW07RukxCnFABlzgw=";
-+  cargoSha256 = "sha256-NmVmqBzRUdumWQ9MzolZTo0VQW9JTjIyYRwUTzGiQZ4=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
- 
+  2 packages built:
+
+- ssh-mitm (python310Packages.ssh-mitm)
+- python39Packages.ssh-mitm
