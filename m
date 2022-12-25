@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.17.3 -> 4.17.4
-Date: Sun, 25 Dec 2022 12:02:17 +0000
-Message-ID: <207524.c1364670174@nixpkgs.nixlore.dev>
-In-Reply-To: <207524@nixpkgs.nixlore.dev>
-References: <207524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add --specialisation to nixos-rebuild
+Date: Sun, 25 Dec 2022 12:13:51 +0000
+Message-ID: <207466.c1364672242@nixpkgs.nixlore.dev>
+In-Reply-To: <207466@nixpkgs.nixlore.dev>
+References: <207466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207524#issuecomment-1364670174
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207466#issuecomment-1364672242
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test samba
+Okie, I've changed `--specialisation-name` into just `--specialisation` and added a test 🎉 
+
+The test still needs a minor clean-up (I've just copy-pasted `system.extraDependencies` from `os-prober.nix` and I feel like they could get shortened), but I think it's mostly ready.
