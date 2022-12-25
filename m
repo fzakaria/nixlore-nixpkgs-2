@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 0.1.22770 -> 0.1.22924
-Date: Sun, 25 Dec 2022 17:57:28 +0000
-Message-ID: <207688.merged.1671991048@nixpkgs.nixlore.dev>
-In-Reply-To: <207688@nixpkgs.nixlore.dev>
-References: <207688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mathematica: 13.1.0 -> 13.2.0
+Date: Sun, 25 Dec 2022 18:04:04 +0000
+Message-ID: <207697.c1364718530@nixpkgs.nixlore.dev>
+In-Reply-To: <207697@nixpkgs.nixlore.dev>
+References: <207697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207688
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207697#issuecomment-1364718530
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2e1d345cbfed2e3e7539f95e67ab6a634bf07b5.
+I tried to add my installer to `versions.nix`, without success yet. Will continue to debug this tomorrow. Other then that, changes look good to me.
