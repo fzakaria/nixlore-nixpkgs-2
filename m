@@ -1,17 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nasm: 2.15.05 -> 2.16.01
-Date: Sun, 25 Dec 2022 16:53:08 +0000
-Message-ID: <207292.c1364709085@nixpkgs.nixlore.dev>
-In-Reply-To: <207292@nixpkgs.nixlore.dev>
-References: <207292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libusb1 - enable build with examples
+Date: Sun, 25 Dec 2022 17:02:54 +0000
+Message-ID: <207513.c1364710225@nixpkgs.nixlore.dev>
+In-Reply-To: <207513@nixpkgs.nixlore.dev>
+References: <207513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207292#issuecomment-1364709085
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207513#issuecomment-1364710225
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are correct, I have been mislead by the outdated CPE associated with the CVE. Removing the Security flag.
+Can you please split the change in `maintainers/maintainer-list.nix` into a separate commit with commit message:  `maintainers: add realsnick`?
 
-The x86_64 Darwin failure does not seem to be related to the change itself.
+The remaining changes should be put into a commit with message: `libusb1: add option to build with examples`
