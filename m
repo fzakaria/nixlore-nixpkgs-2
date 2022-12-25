@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mod_python: 3.5.0 -> unstable-2022-10-18, mod_wsgi2: remove, mod_wsgi: refactor derivation
-Date: Sun, 25 Dec 2022 14:08:27 +0000
-Message-ID: <207464.merged.1671977307@nixpkgs.nixlore.dev>
-In-Reply-To: <207464@nixpkgs.nixlore.dev>
-References: <207464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Mathematica: Allow overriding src directly.
+Date: Sun, 25 Dec 2022 15:06:12 +0000
+Message-ID: <207087.c1364695613@nixpkgs.nixlore.dev>
+In-Reply-To: <207087@nixpkgs.nixlore.dev>
+References: <207087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207464
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207087#issuecomment-1364695613
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 188392e7e239a70755ea33780f899a434469e6fd.
+Should we merge this before #207697 ? There might be merge conflicts.
