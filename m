@@ -1,21 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.24.3 -> 3.25.1
-Date: Sun, 25 Dec 2022 11:59:42 +0000
-Message-ID: <206799.rc1056942322@nixpkgs.nixlore.dev>
-In-Reply-To: <206799.rc1054373201@nixpkgs.nixlore.dev>
-References: <206799@nixpkgs.nixlore.dev> <206799.rc1054373201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make-disk-image: documentation, UEFI variables recording, improved determinism
+Date: Sun, 25 Dec 2022 14:13:55 +0000
+Message-ID: <207038.r1229750192@nixpkgs.nixlore.dev>
+In-Reply-To: <207038@nixpkgs.nixlore.dev>
+References: <207038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206799#discussion_r1056942322
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207038#pullrequestreview-1229750192
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/002-application-services.diff b/pkgs/development/tools/build-managers/cmake/002-application-services.diff
-> @@ -1,20 +1,18 @@
-> -diff --git a/Source/CMakeLists.txt b/Source/CMakeLists.txt
+Approved.
 
-Many thanks, @winterqt! I have solved it.
+This is in very good shape now.
 
-And merry nixmas!
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
