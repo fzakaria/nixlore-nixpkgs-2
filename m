@@ -1,64 +1,101 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] python3Packages.pytest: 7.1.3 -> 7.2.0
-Date: Sun, 25 Dec 2022 21:13:53 +0000
-Message-ID: <207737.patch.32abe81551f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] python310Packages.pytest-xdist: 2.5.0 -> 3.1.0
+Date: Sun, 25 Dec 2022 21:13:54 +0000
+Message-ID: <207737.patch.e16bf0a613b3@nixpkgs.nixlore.dev>
 In-Reply-To: <207737@nixpkgs.nixlore.dev>
 References: <207737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/32abe81551f18f668e21e1397b0d2c920a1e7037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/e16bf0a613b372246df9f0430119458a9764fb8f
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pytest-dev/pytest/releases/tag/7.2.0
+https://github.com/pytest-dev/pytest-xdist/blob/v3.1.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/pytest/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../python-modules/pytest-xdist/default.nix   | 31 ++++++++++++++-----
+ .../python-modules/pytest-xdist/setup-hook.sh |  9 ------
+ 2 files changed, 23 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index 7690b84fd3fa..b329fee256ff 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -11,6 +11,7 @@
- 
- # propagates
- , attrs
-+, exceptiongroup
- , iniconfig
- , packaging
- , pluggy
-@@ -20,12 +21,12 @@
+diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
+index b17b6f2f763a..9efbd95cff83 100644
+--- a/pkgs/development/python-modules/pytest-xdist/default.nix
++++ b/pkgs/development/python-modules/pytest-xdist/default.nix
+@@ -7,32 +7,47 @@
+ , filelock
+ , execnet
+ , pytest
+-, pytest-forked
+ , psutil
+-, pexpect
++, setproctitle
+ }:
  
  buildPythonPackage rec {
-   pname = "pytest";
--  version = "7.1.3";
-+  version = "7.2.0";
-   format = "pyproject";
+   pname = "pytest-xdist";
+-  version = "2.5.0";
++  version = "3.1.0";
+   disabled = pythonOlder "3.6";
  
++  format = "pyproject";
++
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-TzZf7C3/nBFi+DTZ8YrxuhMGLbDHCL97lG+KXHYYDDk=";
-+    hash = "sha256-xAFOtA4Q8R81WtTjwvssbG0ZGcc/O1pDPeRwggLK3lk=";
+-    sha256 = "sha256-RYDeyj/wTdsqxT66Oddstd1e3qwFDLb7x2iw3XErTt8=";
++    hash = "sha256-QP2481RJIcXfzUhqwIDOIocOcdgs7W0uePqXwq3dSAw=";
    };
  
-   outputs = [
-@@ -44,6 +45,8 @@ buildPythonPackage rec {
-     pluggy
-     py
-     tomli
-+  ] ++ lib.optionals (pythonOlder "3.11") [
-+    exceptiongroup
+-  nativeBuildInputs = [ setuptools-scm ];
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
+   buildInputs = [
+     pytest
+   ];
+-  checkInputs = [ pytestCheckHook filelock pexpect ];
+-  propagatedBuildInputs = [ execnet pytest-forked psutil ];
++
++  propagatedBuildInputs = [
++    execnet
++  ];
++
++  checkInputs = [
++    filelock
++    pytestCheckHook
++  ];
++
++  passthru.optional-dependencies = {
++    psutil = [ psutil ];
++    setproctitle = [ setproctitle ];
++  };
+ 
+   pytestFlagsArray = [
+     # pytest can already use xdist at this point
+     "--numprocesses=$NIX_BUILD_CORES"
+-    "--forked"
    ];
  
-   postInstall = ''
-@@ -69,7 +72,7 @@ buildPythonPackage rec {
-     # - files are not needed after tests are finished
-     pytestRemoveBytecodePhase () {
-         # suffix is defined at:
--        #    https://github.com/pytest-dev/pytest/blob/7.1.3/src/_pytest/assertion/rewrite.py#L51-L53
-+        #    https://github.com/pytest-dev/pytest/blob/7.2.0/src/_pytest/assertion/rewrite.py#L51-L53
-         find $out -name "*-pytest-*.py[co]" -delete
-     }
-     preDistPhases+=" pytestRemoveBytecodePhase"
+   # access file system
+diff --git a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
+index 61d0f64d1a4d..4c6473cea64d 100644
+--- a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
++++ b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
+@@ -1,16 +1,7 @@
+ pytestXdistHook() {
+     pytestFlagsArray+=(
+         "--numprocesses=$NIX_BUILD_CORES"
+-        "--forked"
+     )
+-
+-    # Using --forked on darwin leads to crashes when fork safety is
+-    # enabled. This often happens when urllib tries to request proxy
+-    # settings on MacOS through `urllib.request.getproxies()`
+-    # - https://github.com/python/cpython/issues/77906
+-    if [[ "$OSTYPE" == "darwin"* ]]; then
+-        export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
+-    fi
+ }
+ 
+ # the flags should be added before pytestCheckHook runs so
