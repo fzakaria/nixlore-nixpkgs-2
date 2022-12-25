@@ -1,73 +1,82 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "usertam" <heiyiutam@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lilypond, lilypond-unstable: bump version, add passthru.updateScript
-Date: Sun, 25 Dec 2022 20:23:05 +0000
-Message-ID: <207727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lilypond: add passthru.updateScript
+Date: Sun, 25 Dec 2022 20:23:06 +0000
+Message-ID: <207727.patch.e4152a6f6bd4@nixpkgs.nixlore.dev>
+In-Reply-To: <207727@nixpkgs.nixlore.dev>
+References: <207727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207727/commits/e4152a6f6bd460e40e1216c37230b15e78081696
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-##### passthru.updateScript
-The update script can be run by
-```
-nix-shell ./maintainers/scripts/update.nix --argstr package lilypond --argstr commit true
-nix-shell ./maintainers/scripts/update.nix --argstr package lilypond-unstable --argstr commit true
-```
-to auto update and commit the two packages.
-
-##### lilypond
-Changelog: https://gitlab.com/lilypond/lilypond/-/releases/v2.24.0
-Diff: https://gitlab.com/lilypond/lilypond/-/compare/v2.22.2...v2.24.0
-
-Currently `lilypond` won't build without `bdw-gc`:
-```
-configure: error: Package requirements (bdw-gc) were not met:
-No package 'bdw-gc' found
-```
-It also won't build with `guile = guile_1_8`:
-```
-ERROR: Please install required programs:  guile-devel >= 2.2
-```
-I also added `texlive.fontinst` and `rsync` to `buildInputs`:
-```
-WARNING: Please consider installing optional programs or files:
-extractpdfmark (Using GhostScript >= 9.20 together with extractpdfmark can significantly reduce the size of the final PDF files.)
-fontinst CTAN package (texlive-fontinst or texlive-font-utils)
-rsync
-```
-It might worth considering to init `extractpdfmark` in a separate PR, but it will take some effort.
-
-##### lilypond-unstable
-Changelog: https://gitlab.com/lilypond/lilypond/-/releases/v2.25.0
-Diff: https://gitlab.com/lilypond/lilypond/-/compare/v2.23.12...v2.25.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207727
-base-commit: cf7519e5c8def8aaf944993b8c70bdf55435d176
+ pkgs/misc/lilypond/default.nix  |  5 +++++
+ pkgs/misc/lilypond/unstable.nix |  5 +++++
+ pkgs/misc/lilypond/update.sh    | 25 +++++++++++++++++++++++++
+ 3 files changed, 35 insertions(+)
+ create mode 100755 pkgs/misc/lilypond/update.sh
+
+diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
+index 9527c156e486..361970289bd2 100644
+--- a/pkgs/misc/lilypond/default.nix
++++ b/pkgs/misc/lilypond/default.nix
+@@ -50,6 +50,11 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru.updateScript = {
++    command = [ ./update.sh ];
++    supportedFeatures = [ "commit" ];
++  };
++
+   meta = with lib; {
+     description = "Music typesetting system";
+     homepage = "http://lilypond.org/";
+diff --git a/pkgs/misc/lilypond/unstable.nix b/pkgs/misc/lilypond/unstable.nix
+index a8472b66f1fa..3f3118100189 100644
+--- a/pkgs/misc/lilypond/unstable.nix
++++ b/pkgs/misc/lilypond/unstable.nix
+@@ -8,4 +8,9 @@
+     url = "https://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
+     sha256 = "sha256-SLZ9/Jybltd8+1HANk8pTGHRb7MuZSJJDDY/S4Kwz/k=";
+   };
++
++  passthru.updateScript = {
++    command = [ ./update.sh "unstable" ];
++    supportedFeatures = [ "commit" ];
++  };
+ })
+diff --git a/pkgs/misc/lilypond/update.sh b/pkgs/misc/lilypond/update.sh
+new file mode 100755
+index 000000000000..e9c3f48805af
+--- /dev/null
++++ b/pkgs/misc/lilypond/update.sh
+@@ -0,0 +1,25 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -I nixpkgs=./. -i bash -p curl gnused nix
++
++set -euo pipefail
++
++if [ $# -gt 0 ] && [ "$1" = "unstable" ]; then
++    ATTR="lilypond-unstable"
++    FILE="$(dirname "${BASH_SOURCE[@]}")/unstable.nix"
++    QUERY="VERSION_DEVEL="
++else
++    ATTR="lilypond"
++    FILE="$(dirname "${BASH_SOURCE[@]}")/default.nix"
++    QUERY="VERSION_STABLE="
++fi
++
++# update version
++PREV=$(nix eval --raw -f default.nix $ATTR.version)
++NEXT=$(curl -s 'https://gitlab.com/lilypond/lilypond/-/raw/master/VERSION' | grep "$QUERY" | cut -d= -f2)
++sed -i "s|$PREV|$NEXT|" "$FILE"
++echo "[{\"commitMessage\":\"$ATTR: $PREV -> $NEXT\"}]"
++
++# update hash
++PREV=$(nix eval --raw -f default.nix $ATTR.src.outputHash)
++NEXT=$(nix hash to-sri --type sha256 $(nix-prefetch-url --type sha256 $(nix eval --raw -f default.nix $ATTR.src.url)))
++sed -i "s|$PREV|$NEXT|" "$FILE"
