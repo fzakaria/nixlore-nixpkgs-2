@@ -1,22 +1,17 @@
-From: "GoldsteinE" <GoldsteinE@users.noreply.github.com>
+From: "dixslyf" <dixslyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-mommy: init at 0.1.1
-Date: Sun, 25 Dec 2022 07:11:03 +0000
-Message-ID: <207398.rc1056910048@nixpkgs.nixlore.dev>
-In-Reply-To: <207398.rc1056879915@nixpkgs.nixlore.dev>
-References: <207398@nixpkgs.nixlore.dev> <207398.rc1056879915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-cursors: unstable-2022-08-23 -> 0.2.0
+Date: Sun, 25 Dec 2022 07:16:45 +0000
+Message-ID: <207094.c1364637559@nixpkgs.nixlore.dev>
+In-Reply-To: <207094@nixpkgs.nixlore.dev>
+References: <207094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207398#discussion_r1056910048
-X-GitHub-Login: GoldsteinE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207094#issuecomment-1364637559
+X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5186,6 +5186,15 @@
->      githubId = 643494;
->      name = "Cillian de Róiste";
->    };
-> +  GoldsteinE = {
+> what if we copy over only what's needed, eg, an argument that could be `{ flavour ? "mocha", accent ? "blue"}`, so that the user can override the package and set these?
 
-Done!
+I think that would make it harder for users to figure out how to change the variant. They would have to look into the package source to know which arguments to override. With a multiple-output derivation, at least https://search.nixos.org will show the list of outputs as a hint.
