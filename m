@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patdiff: Fix patdiff-git-wrapper's shebang line
-Date: Sat, 24 Dec 2022 06:08:50 +0000
-Message-ID: <202991.c1364469604@nixpkgs.nixlore.dev>
-In-Reply-To: <202991@nixpkgs.nixlore.dev>
-References: <202991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{firewall, nat}: add a nftables based implementation
+Date: Sun, 25 Dec 2022 23:56:57 +0000
+Message-ID: <203011.r1229784785@nixpkgs.nixlore.dev>
+In-Reply-To: <203011@nixpkgs.nixlore.dev>
+References: <203011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202991#issuecomment-1364469604
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203011#pullrequestreview-1229784785
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Approved.
+
+LGTM
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
