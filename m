@@ -1,34 +1,26 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-builder: fix test after gtk4 4.8.3 bump
-Date: Sun, 25 Dec 2022 10:23:19 +0000
-Message-ID: <207658.patch.6e8dd6c35beb@nixpkgs.nixlore.dev>
-In-Reply-To: <207658@nixpkgs.nixlore.dev>
-References: <207658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] splice.nix: add convenience functions
+Date: Sun, 25 Dec 2022 10:27:44 +0000
+Message-ID: <207652.rc1056931831@nixpkgs.nixlore.dev>
+In-Reply-To: <207652.patch.58fa78077c93@nixpkgs.nixlore.dev>
+References: <207652@nixpkgs.nixlore.dev> <207652.patch.58fa78077c93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207658/commits/6e8dd6c35beba5e8259bd59038c1af6e7e26aeb5
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207652#discussion_r1056931831
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/207546
+> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+> @@ -71,9 +70,7 @@
+>              overrides
+>            ]);
+>            aliases = self: super: lib.optionalAttrs config.allowAliases (import ../../../top-level/python-aliases.nix lib self super);
+> -        in lib.makeScopeWithSplicing
+> -          splicePackages
+> -          newScope
+> +        in makeScopeWithSplicing
+>            otherSplices
 
-NO_AT_BRIDGE should not be needed with GTK 4 since it no longer uses AT-SPI2-ATK.
----
- pkgs/applications/editors/gnome-builder/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
-index 634fd79282d4..bacc629448bc 100644
---- a/pkgs/applications/editors/gnome-builder/default.nix
-+++ b/pkgs/applications/editors/gnome-builder/default.nix
-@@ -129,7 +129,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   checkPhase = ''
--    export NO_AT_BRIDGE=1
-+    GTK_A11Y=none \
-     xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
-       --config-file=${dbus}/share/dbus-1/session.conf \
-       meson test --print-errorlogs
+I think `topProjectedSpliced` can be used here as well.
