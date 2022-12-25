@@ -1,19 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add --specialisation to nixos-rebuild
-Date: Sun, 25 Dec 2022 09:46:21 +0000
-Message-ID: <207466.c1364653914@nixpkgs.nixlore.dev>
-In-Reply-To: <207466@nixpkgs.nixlore.dev>
-References: <207466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangal: 4.0.4 -> 4.0.5
+Date: Sun, 25 Dec 2022 10:08:28 +0000
+Message-ID: <207363.merged.1671962908@nixpkgs.nixlore.dev>
+In-Reply-To: <207363@nixpkgs.nixlore.dev>
+References: <207363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207466#issuecomment-1364653914
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207363
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I've failed to understand the magic that makes them work
-
-I *think* the magic you're looking for is `installation-device.nix`? That should at least take care of channels.
-
-https://github.com/NixOS/nixpkgs/blob/ead8d4e9a04a6c821ff0d4b893745ffa6cb74bbe/nixos/tests/installer.nix#L286-L287
+Merged into master as 526e0163736e055d985c4ded5598a5061c8c7b2b.
