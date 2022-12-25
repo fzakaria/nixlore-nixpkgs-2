@@ -1,26 +1,27 @@
-From: "Et7f3" <cadeaudeelie@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages.vite: init at 4.0.3
-Date: Sun, 25 Dec 2022 17:23:48 +0000
-Message-ID: <207708.patch.6dafc73e1b7f@nixpkgs.nixlore.dev>
-In-Reply-To: <207708@nixpkgs.nixlore.dev>
-References: <207708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-builder: fix test after gtk4 4.8.3 bump
+Date: Sun, 25 Dec 2022 17:23:52 +0000
+Message-ID: <207658.rc1056979821@nixpkgs.nixlore.dev>
+In-Reply-To: <207658.patch.6e8dd6c35beb@nixpkgs.nixlore.dev>
+References: <207658@nixpkgs.nixlore.dev> <207658.patch.6e8dd6c35beb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207708/commits/6dafc73e1b7f08196d2d8afcd9276964a3728ca2
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207658#discussion_r1056979821
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix #180966
----
- .../node-packages/node-packages.json          |    1 +
- .../node-packages/node-packages.nix           | 9732 +++++++++--------
- 2 files changed, 5049 insertions(+), 4684 deletions(-)
+> diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
+> @@ -129,7 +129,7 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    checkPhase = ''
+> -    export NO_AT_BRIDGE=1
+> +    export NO_AT_BRIDGE=1 GTK_A11Y=none
 
-[nixlore: this patch is 904176 bytes, so its hunks are left out. The file headers below are complete.]
+`NO_AT_BRIDGE` should not be needed with GTK 4 since it no longer uses AT-SPI2-ATK.
 
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6dafc73e1b7f08196d2d8afcd9276964a3728ca2.patch
+```suggestion
+    GTK_A11Y=none \
+```
