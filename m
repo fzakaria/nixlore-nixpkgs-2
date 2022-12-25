@@ -1,16 +1,15 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "eliasboegel" <eliasboegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_5: 5.2.0 -> 5.3.2
-Date: Sun, 25 Dec 2022 12:00:24 +0000
-Message-ID: <200033.c1364669802@nixpkgs.nixlore.dev>
-In-Reply-To: <200033@nixpkgs.nixlore.dev>
-References: <200033@nixpkgs.nixlore.dev>
+Subject: Re: Package request: (Pop!_OS) COSMIC Epoch Desktop Environment
+Date: Sun, 25 Dec 2022 15:28:22 +0000
+Message-ID: <199563.c1364698508@nixpkgs.nixlore.dev>
+In-Reply-To: <199563@nixpkgs.nixlore.dev>
+References: <199563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200033#issuecomment-1364669802
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199563#issuecomment-1364698508
+X-GitHub-Login: eliasboegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebasing, will need to update some hashes.
-Meanwhile 5.4.0 got released, should we skip 5.3.2 or better make it a separate PR?
+My understanding is that this is the over-arching repo for the coming "from scratch" COSMIC DE: https://github.com/pop-os/cosmic-epoch
