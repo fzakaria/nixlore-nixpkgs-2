@@ -1,15 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: 1.9.2 -> 1.10.2
-Date: Sun, 25 Dec 2022 11:15:04 +0000
-Message-ID: <206835.merged.1671966904@nixpkgs.nixlore.dev>
-In-Reply-To: <206835@nixpkgs.nixlore.dev>
-References: <206835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.24.3 -> 3.25.1
+Date: Sun, 25 Dec 2022 11:59:42 +0000
+Message-ID: <206799.rc1056942322@nixpkgs.nixlore.dev>
+In-Reply-To: <206799.rc1054373201@nixpkgs.nixlore.dev>
+References: <206799@nixpkgs.nixlore.dev> <206799.rc1054373201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206835
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206799#discussion_r1056942322
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c7ee71a3669b1f944caf08ba7d3289fcfe2377d.
+> diff --git a/pkgs/development/tools/build-managers/cmake/002-application-services.diff b/pkgs/development/tools/build-managers/cmake/002-application-services.diff
+> @@ -1,20 +1,18 @@
+> -diff --git a/Source/CMakeLists.txt b/Source/CMakeLists.txt
+
+Many thanks, @winterqt! I have solved it.
+
+And merry nixmas!
