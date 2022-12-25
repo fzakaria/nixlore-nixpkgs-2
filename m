@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] python3Packages.setuptools: 65.3.0 -> 65.6.3
-Date: Sun, 25 Dec 2022 21:13:48 +0000
-Message-ID: <207737.patch.23bc57f93267@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] python3Packages.pip: 22.2.2 -> 22.3.1
+Date: Sun, 25 Dec 2022 21:13:49 +0000
+Message-ID: <207737.patch.3584a4e19ddf@nixpkgs.nixlore.dev>
 In-Reply-To: <207737@nixpkgs.nixlore.dev>
 References: <207737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/23bc57f93267909b004c1ef8b56a643750014815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737/commits/3584a4e19ddf724501b2c92056b1ef3d95b53edb
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://setuptools.pypa.io/en/stable/history.html#v65-6-3
+https://pip.pypa.io/en/stable/news/#v22-3-1
 ---
- pkgs/development/python-modules/setuptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pip/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 9fab8747b67f..993850922f5c 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
+index 5c24679a9cb3..09787ab32b49 100644
+--- a/pkgs/development/python-modules/pip/default.nix
++++ b/pkgs/development/python-modules/pip/default.nix
+@@ -14,14 +14,14 @@
  
- let
-   pname = "setuptools";
--  version = "65.3.0";
-+  version = "65.6.3";
+ buildPythonPackage rec {
+   pname = "pip";
+-  version = "22.2.2";
++  version = "22.3.1";
+   format = "other";
  
-   # Create an sdist of setuptools
-   sdist = stdenv.mkDerivation rec {
-@@ -20,7 +20,7 @@ let
-       owner = "pypa";
-       repo = pname;
-       rev = "refs/tags/v${version}";
--      hash = "sha256-LPguGVWvwEMZpJFuXWLVFzIlzw+/QSMjVi2oYh0cI0s=";
-+      hash = "sha256-B/1MhH0RDW7/pUam2FHnIcUPN6NpvQYBjRyHIm+E9rI=";
-       name = "${pname}-${version}-source";
-     };
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-SLjmxFUFmvgy8E8kxfc6lxxCRo+GN4L77pqkWkRR8aE=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-mrfd3VWqb4SgSjBJAxBhYegABdJa7pVXL7wA5uZtF/A=";
+     name = "${pname}-${version}-source";
+   };
  
