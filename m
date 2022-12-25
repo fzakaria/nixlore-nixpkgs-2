@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlcipher: 4.5.2 -> 4.5.3
-Date: Sun, 25 Dec 2022 08:43:46 +0000
-Message-ID: <207508.r1229718053@nixpkgs.nixlore.dev>
-In-Reply-To: <207508@nixpkgs.nixlore.dev>
-References: <207508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.weasyprint: fix fontconfig error on darwin
+Date: Sun, 25 Dec 2022 08:50:54 +0000
+Message-ID: <207348.merged.1671958254@nixpkgs.nixlore.dev>
+In-Reply-To: <207348@nixpkgs.nixlore.dev>
+References: <207348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207508#pullrequestreview-1229718053
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207348
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 45fb93f966ce968be3f54a73cade646361808fae.
