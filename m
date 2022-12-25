@@ -1,31 +1,35 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vimPlugins: cleanup unused inherit
-Date: Sun, 25 Dec 2022 23:59:50 +0000
-Message-ID: <207759.patch.fd7fff215184@nixpkgs.nixlore.dev>
-In-Reply-To: <207759@nixpkgs.nixlore.dev>
-References: <207759@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] networking/nftables: make ruleset+rulesetFile non-exclusive
+Date: Sun, 25 Dec 2022 23:59:51 +0000
+Message-ID: <207758.patch.6658b3fcf185@nixpkgs.nixlore.dev>
+In-Reply-To: <207758@nixpkgs.nixlore.dev>
+References: <207758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207759/commits/fd7fff2151846df13ec7f9aac8cad7697074aaf4
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207758/commits/6658b3fcf185f6b9eef7ab1923711c35023407b2
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/networking/nftables.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
-index 17e03b7dd76d..ab31ac6539b9 100644
---- a/pkgs/applications/editors/vim/plugins/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/default.nix
-@@ -7,7 +7,7 @@
- let
- 
-   inherit (vimUtils.override {inherit vim;})
--    buildVimPluginFrom2Nix vimGenDocHook vimCommandCheckHook;
-+    buildVimPluginFrom2Nix;
- 
-   inherit (lib) extends;
- 
+diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+index cf32876c2c5b..5397917d0cec 100644
+--- a/nixos/modules/services/networking/nftables.nix
++++ b/nixos/modules/services/networking/nftables.nix
+@@ -273,9 +273,10 @@ in
+                 ${table.content}
+               }
+             '') enabledTables)}
+-            ${if cfg.rulesetFile != null then ''
++            ${cfg.ruleset}
++            ${lib.optionalString (cfg.rulesetFile != null) ''
+               include "${cfg.rulesetFile}"
+-            '' else cfg.ruleset}
++            ''}
+           '';
+           checkPhase = lib.optionalString cfg.checkRuleset ''
+             cp $out ruleset.conf
