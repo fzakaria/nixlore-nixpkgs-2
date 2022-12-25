@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.5.12 -> 3.5.13
-Date: Sun, 25 Dec 2022 10:56:18 +0000
-Message-ID: <207155.merged.1671965778@nixpkgs.nixlore.dev>
-In-Reply-To: <207155@nixpkgs.nixlore.dev>
-References: <207155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Mathematica: Allow overriding src directly.
+Date: Sun, 25 Dec 2022 11:02:59 +0000
+Message-ID: <207087.r1229731495@nixpkgs.nixlore.dev>
+In-Reply-To: <207087@nixpkgs.nixlore.dev>
+References: <207087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207155
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207087#pullrequestreview-1229731495
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd24f46f04b1f1fdc18293d1a6176a77f2df959c.
+Approved.
+
+Reviewed-by: herberteuler <herberteuler@users.noreply.github.com>
