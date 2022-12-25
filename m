@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.spacy-transformers: 1.1.8 -> 1.1.9
-Date: Sun, 25 Dec 2022 03:52:54 +0000
-Message-ID: <207642.patch.8550c7520354@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.spacy-transformers: add changelog to meta
+Date: Sun, 25 Dec 2022 03:52:55 +0000
+Message-ID: <207642.patch.9850c78e00cf@nixpkgs.nixlore.dev>
 In-Reply-To: <207642@nixpkgs.nixlore.dev>
 References: <207642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207642/commits/8550c75203549b9e3bea914ab6196ba31f140bbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207642/commits/9850c78e00cf2802042b6bf7869e29e40b4d2002
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/spacy-transformers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/spacy-transformers/default.nix           | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/spacy-transformers/default.nix b/pkgs/development/python-modules/spacy-transformers/default.nix
-index 14969a61b102..912b473c1e37 100644
+index 912b473c1e37..068f8ede69dd 100644
 --- a/pkgs/development/python-modules/spacy-transformers/default.nix
 +++ b/pkgs/development/python-modules/spacy-transformers/default.nix
-@@ -12,14 +12,14 @@
+@@ -30,11 +30,6 @@ buildPythonPackage rec {
+     transformers
+   ];
  
- buildPythonPackage rec {
-   pname = "spacy-transformers";
--  version = "1.1.8";
-+  version = "1.1.9";
-   format = "setuptools";
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "transformers>=3.4.0,<4.22.0" "transformers>=3.4.0 # ,<4.22.0"
+-  '';
+-
+   # Test fails due to missing arguments for trfs2arrays().
+   doCheck = false;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-e7YuBEq2yggW5G2pJ0Rjw9z3c1jqgRKCifYSfnzblVs=";
-+    hash = "sha256-2uU6y/rsvNSLpeXL6O9IOQ0RMN0AEMH+/IKH6uufusU=";
+@@ -47,6 +42,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "spaCy pipelines for pretrained BERT, XLNet and GPT-2";
+     homepage = "https://github.com/explosion/spacy-transformers";
++    changelog = "https://github.com/explosion/spacy-transformers/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
    };
- 
-   propagatedBuildInputs = [
