@@ -1,20 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.ssh-mitm: 2.1.0 -> 3.0.1
-Date: Sun, 25 Dec 2022 14:32:24 +0000
-Message-ID: <207694.c1364691113@nixpkgs.nixlore.dev>
-In-Reply-To: <207694@nixpkgs.nixlore.dev>
-References: <207694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "oneDNN: 2.7.1 -> 3.0", fixes #207551
+Date: Sun, 25 Dec 2022 14:32:30 +0000
+Message-ID: <207673.c1364691123@nixpkgs.nixlore.dev>
+In-Reply-To: <207673@nixpkgs.nixlore.dev>
+References: <207673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207694#issuecomment-1364691113
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207673#issuecomment-1364691123
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 207694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- ssh-mitm (python310Packages.ssh-mitm)
-- python39Packages.ssh-mitm
+Before merging this, could you test if 24260ad53c9466a01e7985d29da3f0e3ecb84adf fixes this without the revert?
+Also ``MIGraphX`` will be the second package and does build, so I'm not sure it's wise to revert this.
