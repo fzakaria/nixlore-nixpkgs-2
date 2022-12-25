@@ -1,15 +1,19 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneDNN: 2.7.1 -> 3.0
-Date: Sun, 25 Dec 2022 16:56:51 +0000
-Message-ID: <207028.c1364709467@nixpkgs.nixlore.dev>
-In-Reply-To: <207028@nixpkgs.nixlore.dev>
-References: <207028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calls: 43.0 -> 43.2
+Date: Sun, 25 Dec 2022 17:43:21 +0000
+Message-ID: <206636.r1229766674@nixpkgs.nixlore.dev>
+In-Reply-To: <206636@nixpkgs.nixlore.dev>
+References: <206636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207028#issuecomment-1364709467
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206636#pullrequestreview-1229766674
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that, I normally do run `nixpkgs-review`; I didn't realize other things in NixPkgs are now using oneDNN but I'm glad to see it's getting use!
+Approved.
+
+[Changelog](https://gitlab.gnome.org/GNOME/calls/-/blob/v43.2/NEWS) looks okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
