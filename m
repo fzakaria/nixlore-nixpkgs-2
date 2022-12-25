@@ -1,16 +1,15 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
-Date: Sun, 25 Dec 2022 18:24:40 +0000
-Message-ID: <206559.r1229768864@nixpkgs.nixlore.dev>
-In-Reply-To: <206559@nixpkgs.nixlore.dev>
-References: <206559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nginxModules: make single packages overridable; nginxModules.lua: 0.10.15 -> 0.10.22
+Date: Sun, 25 Dec 2022 19:08:14 +0000
+Message-ID: <206814.merged.1671995294@nixpkgs.nixlore.dev>
+In-Reply-To: <206814@nixpkgs.nixlore.dev>
+References: <206814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#pullrequestreview-1229768864
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206814
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some errors during the build, `flac` should be added to the build inputs.
-Also `ninja` can be added to the native build inputs to slightly improve compilation speed.
+Merged into master as 83d9cef1044cbccc2237d94b018fb0a2e25e97c4.
