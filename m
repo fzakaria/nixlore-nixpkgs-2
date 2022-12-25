@@ -1,35 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cinnamon.cinnamon-common: Fix settings theme thumbnail path
-Date: Sun, 25 Dec 2022 10:45:14 +0000
-Message-ID: <207661.patch.ed834216f6d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cinnamon.cinnamon-screensaver: Fix crash with virtual keyboard
+Date: Sun, 25 Dec 2022 10:45:15 +0000
+Message-ID: <207661.patch.2592e2abdbfd@nixpkgs.nixlore.dev>
 In-Reply-To: <207661@nixpkgs.nixlore.dev>
 References: <207661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207661/commits/ed834216f6d0c1877ed50cc14e146dd19b0000db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207661/commits/2592e2abdbfdf8ef9d620278fdbf02f4af4eabd6
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We look for globally installed themes with this path, so we use
-/run/current-system/sw/share.
+Caribou.KeyboardModel is also used here, so we apply the same fix for
+cinnamon-common to get rid of a crash.
 
-(cherry picked from commit d5510e9e9e3e9db3d35fea2af012c76d6af1c173)
+(cherry picked from commit 0ac48ac9327cd30cbb2c9301806df409c5d6e4b8)
 ---
- pkgs/desktops/cinnamon/cinnamon-common/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index 15dd7a9cec1c..992555e7cbb7 100644
---- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -149,6 +149,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
+index 9575255d5791..f9dac216e776 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
+@@ -93,6 +93,13 @@ stdenv.mkDerivation rec {
+     sed "s|/usr/share/locale|/run/current-system/sw/share/locale|g" -i ./src/cinnamon-screensaver-main.py
+   '';
  
-     sed "s|/usr/share/sounds|/run/current-system/sw/share/sounds|g" -i ./files/usr/share/cinnamon/cinnamon-settings/bin/SettingsWidgets.py
- 
-+    sed "s|/usr/share/%s|/run/current-system/sw/share/%s|g" -i ./files/usr/share/cinnamon/cinnamon-settings/modules/cs_themes.py
++  preFixup = ''
++    # https://github.com/NixOS/nixpkgs/issues/101881
++    gappsWrapperArgs+=(
++      --prefix XDG_DATA_DIRS : "${gnome.caribou}/share"
++    )
++  '';
 +
-     sed "s|/usr/bin/upload-system-info|${xapp}/bin/upload-system-info|g" -i ./files/usr/share/cinnamon/cinnamon-settings/modules/cs_info.py
-     sed "s|\"upload-system-info\"|\"${xapp}/bin/upload-system-info\"|g" -i ./files/usr/share/cinnamon/cinnamon-settings/modules/cs_info.py
- 
+   meta = with lib; {
+     homepage = "https://github.com/linuxmint/cinnamon-screensaver";
+     description = "The Cinnamon screen locker and screensaver program";
