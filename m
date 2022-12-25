@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.arabic-reshaper: 2.1.3 -> 2.1.4
-Date: Sun, 25 Dec 2022 11:10:35 +0000
-Message-ID: <192543.merged.1671966635@nixpkgs.nixlore.dev>
-In-Reply-To: <192543@nixpkgs.nixlore.dev>
-References: <192543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
+Date: Sun, 25 Dec 2022 15:03:00 +0000
+Message-ID: <192285.c1364695059@nixpkgs.nixlore.dev>
+In-Reply-To: <192285@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192543
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#issuecomment-1364695059
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07b3154972fe2d1870e658022a83cdb27efe0b93.
+> Looks like frontend building is currently broken - the built files end up in `...akkoma-static/frontends/$name/stable/$storepath/` instead of `...akkoma-static/frontends/$name/stable`.
+
+I’ll fix it.
