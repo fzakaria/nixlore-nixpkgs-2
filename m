@@ -1,28 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solaar: 1.1.5 -> 1.1.8
-Date: Sun, 25 Dec 2022 11:23:28 +0000
-Message-ID: <207148.r1229733341@nixpkgs.nixlore.dev>
-In-Reply-To: <207148@nixpkgs.nixlore.dev>
-References: <207148@nixpkgs.nixlore.dev>
+Subject: Re: Radeon RX 7900 XTX not supported
+Date: Sun, 25 Dec 2022 11:23:39 +0000
+Message-ID: <207552.c1364665833@nixpkgs.nixlore.dev>
+In-Reply-To: <207552@nixpkgs.nixlore.dev>
+References: <207552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207148#pullrequestreview-1229733341
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1364665833
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff LGTM. It builds and runs. But currently I have no access to any logitech device. Maybe someone else could test it.
-
----
-
-Result of `nixpkgs-review pr 207148` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- darwin.builder
-
-  2 packages built:
-
-- logitech-udev-rules
-- solaar
+You'll still need to compile mesa with LLVM 15 for any RX7000 series cards, though `llvmPackages_git` will suffice. (or alternatively you could use #194634)
