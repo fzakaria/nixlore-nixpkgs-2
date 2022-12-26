@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdash: 0.3.5 -> 0.3.6
-Date: Mon, 26 Dec 2022 07:54:41 +0000
-Message-ID: <207810.r1229931134@nixpkgs.nixlore.dev>
-In-Reply-To: <207810@nixpkgs.nixlore.dev>
-References: <207810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lf: 27 -> 28
+Date: Mon, 26 Dec 2022 07:58:05 +0000
+Message-ID: <207814.c1364974063@nixpkgs.nixlore.dev>
+In-Reply-To: <207814@nixpkgs.nixlore.dev>
+References: <207814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207810#pullrequestreview-1229931134
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207814#issuecomment-1364974063
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1600
