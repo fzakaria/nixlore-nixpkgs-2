@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/qemu: Support System Management Mode
-Date: Mon, 26 Dec 2022 11:04:08 +0000
-Message-ID: <207043.c1365089892@nixpkgs.nixlore.dev>
-In-Reply-To: <207043@nixpkgs.nixlore.dev>
-References: <207043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/qemu-vm: refactor bootDisk using make-disk-image
+Date: Mon, 26 Dec 2022 11:09:51 +0000
+Message-ID: <207039.rc1057195229@nixpkgs.nixlore.dev>
+In-Reply-To: <207039@nixpkgs.nixlore.dev>
+References: <207039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207043#issuecomment-1365089892
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#discussion_r1057195229
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs a rebase.
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -303,6 +303,7 @@ let format' = format; in let
+>      [ rsync
+>        util-linux
+>        parted
+> +      gptfdisk
+
+don't know why it didn't kept the other changes, anyway, will undo those
