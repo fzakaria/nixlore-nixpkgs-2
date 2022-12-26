@@ -1,27 +1,21 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
-Date: Mon, 26 Dec 2022 16:33:27 +0000
-Message-ID: <207308.rc1057292651@nixpkgs.nixlore.dev>
-In-Reply-To: <207308.rc1057179005@nixpkgs.nixlore.dev>
-References: <207308@nixpkgs.nixlore.dev> <207308.rc1057179005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/podman: add autoPrune option
+Date: Mon, 26 Dec 2022 17:32:00 +0000
+Message-ID: <207544.c1365299196@nixpkgs.nixlore.dev>
+In-Reply-To: <207544@nixpkgs.nixlore.dev>
+References: <207544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#discussion_r1057292651
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207544#issuecomment-1365299196
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -23,104 +23,125 @@ rec {
-> [...]
-> +              gradleWithToolchains =
-> +                let
-> +                  toolchains = [ jdk11 jdk17 ];
-> +                in
-> +                  if !runToolchainTest then null
-> +                  else if javaToolchains == toolchains then gradle # Avoids infinite recursion
-> +                  else builder (args // { javaToolchains = [ jdk11 jdk17 ]; });
-> +            };
+> I apologise for the unnecessary "You're kidding me right?" but I don't see how any of this is a personal attack. You aren't the maintainer and yet you merged it very, very quickly.
 
-Yeah, that should also work.
+You could have said the same thing without being passive aggressive.
+
+> A couple of committers have been warned by org owners because of merging stuff to fast.
+
+Having a proper rule with enforcement from some form of automation would be much better than having org owners manually warn a committer every time this happens.
