@@ -1,17 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hardened profile may be setting unsuitable kernel parameters?
-Date: Thu, 15 Dec 2022 12:18:40 +0000
-Message-ID: <90704.c1352979550@nixpkgs.nixlore.dev>
-In-Reply-To: <90704@nixpkgs.nixlore.dev>
-References: <90704@nixpkgs.nixlore.dev>
+Subject: Re: global search for most recent version (across the different branches python-updates/haskell-updates/staging etc)
+Date: Mon, 26 Dec 2022 18:03:53 +0000
+Message-ID: <90915.closed.1672077833@nixpkgs.nixlore.dev>
+In-Reply-To: <90915@nixpkgs.nixlore.dev>
+References: <90915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90704#issuecomment-1352979550
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90915
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not only kconfig should be improved, but hardened kernel should also switch to being built with latest clang and its options like CFI which is supported on both x86_64 and aarch64.
-
-Another good tweak in hardened profile would be bind mounting everything as noexec except from `/nix/store` and directories like `/var/lib/flatpak/app` if such services are used
+Closed.
