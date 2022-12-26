@@ -1,40 +1,46 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mpv-playlistmanager:_unstable-2022-08-26_=E2=86=92_?= =?utf-8?q?unstable-2022-12-14?=
-Date: Mon, 26 Dec 2022 00:02:23 +0000
-Message-ID: <207760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mpv-playlistmanager:_unstable-2022-08-26_=E2=86=92_?= =?utf-8?q?unstable-2022-12-14?=
+Date: Mon, 26 Dec 2022 00:02:24 +0000
+Message-ID: <207760.patch.e9a1b94d7a9d@nixpkgs.nixlore.dev>
+In-Reply-To: <207760@nixpkgs.nixlore.dev>
+References: <207760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207760/commits/e9a1b94d7a9dde57ff67b8e180825192c0746f1a
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update `mpv-playlistmanager` and make find/replace of `yt-dlp` binary more specific (there were (harmless) false positives before).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207760
-base-commit: 77d2fba0f40688ef7b82dd33b7cfe35292ccbdee
+ .../video/mpv/scripts/mpv-playlistmanager.nix            | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix b/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
+index b59f9de38714..584fa9abed21 100644
+--- a/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
++++ b/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
+@@ -2,18 +2,19 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "mpv-playlistmanager";
+-  version = "unstable-2022-08-26";
++  version = "unstable-2022-12-14";
+ 
+   src = fetchFromGitHub {
+     owner = "jonniek";
+     repo = "mpv-playlistmanager";
+-    rev = "07393162f7f78f8188e976f616f1b89813cec741";
+-    sha256 = "sha256-Vgh5F6c90ijp5LVrP2cdAOXo+QtJ9aXI9G/3C2HGqd4=";
++    rev = "0c562fd104b5447082813b482733a3c307466568";
++    sha256 = "sha256-KhJcZQzM4JzIyIiWfnLbP+DsNoVr8UNbL3EyJ6rxDkA=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace playlistmanager.lua \
+-      --replace "youtube-dl" "${lib.getBin yt-dlp}/bin/yt-dlp"
++      --replace 'youtube_dl_executable = "youtube-dl",' \
++      'youtube_dl_executable = "${lib.getBin yt-dlp}/bin/yt-dlp"',
+   '';
+ 
+   dontBuild = true;
