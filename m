@@ -1,41 +1,57 @@
-From: "aforemny" <aforemny@users.noreply.github.com>
+From: "Alexander Foremny" <aforemny@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stt: 0.9.3 -> 1.4.0
-Date: Mon, 26 Dec 2022 19:46:56 +0000
-Message-ID: <207867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stt: 0.9.3 -> 1.4.0
+Date: Mon, 26 Dec 2022 19:46:57 +0000
+Message-ID: <207867.patch.c5f3de74cad8@nixpkgs.nixlore.dev>
+In-Reply-To: <207867@nixpkgs.nixlore.dev>
+References: <207867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207867/commits/c5f3de74cad8fa425fd249689c8bbdd24421f9ab
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #193775
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207867
-base-commit: 3708ee280b4cd6b2c4218877078e123fddc8681e
+ pkgs/tools/audio/stt/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/audio/stt/default.nix b/pkgs/tools/audio/stt/default.nix
+index 91e18f409a21..31256c191ecc 100644
+--- a/pkgs/tools/audio/stt/default.nix
++++ b/pkgs/tools/audio/stt/default.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, lib, fetchurl, autoPatchelfHook }:
++{ stdenv, lib, fetchurl, autoPatchelfHook, bzip2, lzma }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "stt";
+-  version = "0.9.3";
++  version = "1.4.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/coqui-ai/STT/releases/download/v${version}/native_client.tf.Linux.tar.xz";
+-    sha256 = "0axwys8vis4f0m7d1i2r3dfqlc8p3yj2nisvc7pdi5qs741xgy8w";
++    url = "https://github.com/coqui-ai/STT/releases/download/v${version}/native_client.tflite.Linux.tar.xz";
++    hash = "sha256-RVYc64pLYumQoVUEFZdxfUUaBMozaqgD0h/yiMaWN90=";
+   };
+   setSourceRoot = "sourceRoot=`pwd`";
+ 
+@@ -15,12 +15,16 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
++    bzip2
++    lzma
+     stdenv.cc.cc.lib
+   ];
+ 
+   installPhase = ''
+     install -D stt $out/bin/stt
+     install -D coqui-stt.h $out/include/coqui-stt.h
++    install -D libkenlm.so $out/lib/libkenlm.so
++    install -D libsox.so.3 $out/lib/libsox.so.3
+     install -D libstt.so $out/lib/libstt.so
+   '';
+ 
