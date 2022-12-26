@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "the-argus" <the-argus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam-modules/rebar3WithPlugins: Allow overriding the rebar3 package used
-Date: Sun, 25 Dec 2022 10:21:56 +0000
-Message-ID: <194269.merged.1671963716@nixpkgs.nixlore.dev>
-In-Reply-To: <194269@nixpkgs.nixlore.dev>
-References: <194269@nixpkgs.nixlore.dev>
+Subject: Re: Add mkDefault to environment.etc.issue
+Date: Mon, 26 Dec 2022 20:57:51 +0000
+Message-ID: <194098.c1365454813@nixpkgs.nixlore.dev>
+In-Reply-To: <194098@nixpkgs.nixlore.dev>
+References: <194098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194269
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194098#issuecomment-1365454813
+X-GitHub-Login: the-argus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd374e4b6774b4a1b4d14fc6fbd1a7ae976da766.
+forgot to close this.
