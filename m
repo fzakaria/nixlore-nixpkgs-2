@@ -1,40 +1,31 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libunwind: fails to bootstrap with musl
-Date: Mon, 26 Dec 2022 13:28:06 +0000
-Message-ID: <207830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: set reasonable default features
+Date: Mon, 26 Dec 2022 13:31:57 +0000
+Message-ID: <207831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207830
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207831
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am probably phrasing this poorly, but when trying to bootstrap an LLVM package set with `musl`, `libunwind` fails to build (see below for details).
 
-This used to work with older versions of nixpkgs, eg. rev 942da65b07023a3a7c5f8a6c58e40781d0f1e748 builds fine.
-Sadly, the build is broken in typisal nixpkgs ways like `infinite recursion` errors and the like that are (probably) unrelated but make this issue hard and time-consuming to bisect with brute force, so my hope is that someone more knowledgeable will be able to pinpoint this quicket.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+Git should come with a reasonable set of baseline features. Arguable git-send-email is one of them. Development flows, such as those of Linux, depend on the tool being available.
+
+The difference in closure size between this and the previous version is is negligible. There are no additional build-time dependencies pulled in and the runtime closure difference is about 1%.
 ```
-nix-build -E 'with import ./. {overlays = [(final: prev: { llvmPackages = prev.llvmPackages_14; })]; }; pkgs.pkgsMusl.pkgsLLVM.libunwind'
+Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
+    470 x86_64-darwin
+    493 x86_64-linux
 ```
+###### Things done
 
-### Build log
-```
-Make Error at src/CMakeLists.txt:99 (message):
-  Compiler doesn't support generation of unwind tables if exception support
-  is disabled.  Building libunwind DSO with runtime dependency on C++ ABI
-  library is not supported.
-```
-
-For the full build log, see https://gist.github.com/kampka/e4c0e1e3797647ed0061d4f392197e15
-
-### Notify maintainers
-@primeos  @lovek323 @7c6f434c @dtzWill @Ericson2314 @sternenseemann 
-
-( picked the list from #171047 , hope thats OK)
+- Built on platform(s)
+  - [x] x86_64-linux
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/207830
+GitHub: https://github.com/NixOS/nixpkgs/pull/207831
+base-commit: 457ccfb17c093aec9b52b5e87f5c587d5bd21bdf
