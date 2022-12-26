@@ -1,26 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.go gccgo bootstrap
-Date: Mon, 26 Dec 2022 00:24:46 +0000
-Message-ID: <207681.rc1057013208@nixpkgs.nixlore.dev>
-In-Reply-To: <207681.patch.1dd5b2eda593@nixpkgs.nixlore.dev>
-References: <207681@nixpkgs.nixlore.dev> <207681.patch.1dd5b2eda593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.20.2 -> 2.21.1
+Date: Mon, 26 Dec 2022 00:26:03 +0000
+Message-ID: <207761.r1229787359@nixpkgs.nixlore.dev>
+In-Reply-To: <207761@nixpkgs.nixlore.dev>
+References: <207761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207681#discussion_r1057013208
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207761#pullrequestreview-1229787359
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
-> @@ -17,7 +17,7 @@
->  }:
->  
->  let
-> -  goBootstrap = buildPackages.callPackage ./bootstrap116.nix { };
-> +  goBootstrap = if stdenv.buildPlatform.isMusl then buildPackages.gccgo else "${buildPackages.callPackage ./bootstrap116.nix {}}/share/go";
+Approved.
 
-Changing this causes the mass rebuild and breaks the non-musl bootstrap, it's also used as passthru and disallowedReferences. Easier to leave it as it is.
-```suggestion
-  goBootstrap = if stdenv.buildPlatform.isMusl then buildPackages.gccgo else buildPackages.callPackage ./bootstrap116.nix { };
-```
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
