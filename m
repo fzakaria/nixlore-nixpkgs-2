@@ -1,34 +1,41 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shellcheck: add override for newer version
-Date: Mon, 26 Dec 2022 02:14:56 +0000
-Message-ID: <207764.rc1057030110@nixpkgs.nixlore.dev>
-In-Reply-To: <207764.rc1057019612@nixpkgs.nixlore.dev>
-References: <207764@nixpkgs.nixlore.dev> <207764.rc1057019612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kooha: 2.2.2 -> 2.2.3
+Date: Mon, 26 Dec 2022 02:18:45 +0000
+Message-ID: <207782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207764#discussion_r1057030110
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207782
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18071,7 +18071,8 @@ with pkgs;
->      shards;
->  
->    shellcheck = callPackage ../development/tools/shellcheck {
-> -    inherit (__splicedPackages.haskellPackages) ShellCheck;
-> +    # inherit (__splicedPackages.haskellPackages) ShellCheck;
-> +    ShellCheck = __splicedPackages.haskellPackages.ShellCheck_0_9_0;
+###### Description of changes
 
-It used to be that `shellcheck` was always the newest version but that override was dropped for some reason. (IIRC it was somewhere in the haskell tooling outside this repo)
+https://github.com/SeaDve/Kooha/compare/v2.2.2...v2.2.3
 
-> Is there some reason you think that ShellCheck should be "special" in this regard, and have the top-level package be the latest version (as opposed to whatever version is in the LTS)?
+###### Things done
 
-TBH I think this is looking at it wrong. LTS tracking is only relevant because this happens to be written in haskell which is a detail users most likely don't care about. Is there a reason to not have the newest version of this  tool? 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I did the same PR a year ago: https://github.com/NixOS/nixpkgs/pull/147780
-
->  It generally creates more work for the Haskell team to have packages tracking a version not in the LTS ...
-
-Is there any way to have `pkgs.shellcheck` be independent of `haskellPackages`, e.g switch to using a FOD for the deps?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207782
+base-commit: 5259cc3e7c8e4bbf415c3cf99b0d22624687538d
