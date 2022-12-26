@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2022.12.8 -> 2022.12.9
-Date: Mon, 26 Dec 2022 08:34:06 +0000
-Message-ID: <207817.c1364998669@nixpkgs.nixlore.dev>
-In-Reply-To: <207817@nixpkgs.nixlore.dev>
-References: <207817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-alertmanager: 0.24.0 -> 0.25.0
+Date: Mon, 26 Dec 2022 08:38:23 +0000
+Message-ID: <207803.r1229955166@nixpkgs.nixlore.dev>
+In-Reply-To: <207803@nixpkgs.nixlore.dev>
+References: <207803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207817#issuecomment-1364998669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207803#pullrequestreview-1229955166
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 207817` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- python310Packages.hahomematic
-- python39Packages.hahomematic
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
