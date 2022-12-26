@@ -1,15 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.builder: Temporarily disable build
-Date: Mon, 26 Dec 2022 16:15:33 +0000
-Message-ID: <207776.closed.1672071333@nixpkgs.nixlore.dev>
-In-Reply-To: <207776@nixpkgs.nixlore.dev>
-References: <207776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellarium: 1.1 -> 1.2
+Date: Mon, 26 Dec 2022 16:16:12 +0000
+Message-ID: <207719.merged.1672071372@nixpkgs.nixlore.dev>
+In-Reply-To: <207719@nixpkgs.nixlore.dev>
+References: <207719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207776
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207719
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 00f3a18c7070ffa6edc082fe1c64ae6c41c5b656.
