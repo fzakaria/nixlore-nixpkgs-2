@@ -1,80 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python3Packages.hydra-core: unpin antlr4-python3-runtime
-Date: Mon, 26 Dec 2022 17:55:12 +0000
-Message-ID: <207851.patch.b71ad92137d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python3Packages.explorerscript: unpin antlr4-python3-runtime
+Date: Mon, 26 Dec 2022 17:55:13 +0000
+Message-ID: <207851.patch.4a0fefa62c63@nixpkgs.nixlore.dev>
 In-Reply-To: <207851@nixpkgs.nixlore.dev>
 References: <207851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207851/commits/b71ad92137d9487af9374e59c0c9d2068b6c0465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207851/commits/4a0fefa62c63ade30b58bc05514c2fae9e45b36a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hydra-core/antlr4.patch      | 13 +++++++++++++
- .../python-modules/hydra-core/default.nix       | 17 +++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/hydra-core/antlr4.patch
+and regenerate required antlr files with out antlr4 package.
 
-diff --git a/pkgs/development/python-modules/hydra-core/antlr4.patch b/pkgs/development/python-modules/hydra-core/antlr4.patch
-new file mode 100644
-index 000000000000..958e128998d1
---- /dev/null
-+++ b/pkgs/development/python-modules/hydra-core/antlr4.patch
-@@ -0,0 +1,13 @@
-+diff --git a/build_helpers/build_helpers.py b/build_helpers/build_helpers.py
-+index 7159d22615..73db312bbe 100644
-+--- a/build_helpers/build_helpers.py
-++++ b/build_helpers/build_helpers.py
-+@@ -185,7 +185,7 @@ class ANTLRCommand(Command):  # type: ignore
-+             command = [
-+                 "java",
-+                 "-jar",
-+-                join(root_dir, "bin/antlr-4.9.3-complete.jar"),
-++                "@antlr_jar@",
-+                 "-Dlanguage=Python3",
-+                 "-o",
-+                 join(project_root, "hydra/grammar/gen/"),
-diff --git a/pkgs/development/python-modules/hydra-core/default.nix b/pkgs/development/python-modules/hydra-core/default.nix
-index 4cd6e1b60253..644c16cb52a7 100644
---- a/pkgs/development/python-modules/hydra-core/default.nix
-+++ b/pkgs/development/python-modules/hydra-core/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , lib
-+, antlr4
- , antlr4-python3-runtime
+Co-Authored-By: Konrad Borowski <konrad@borowski.pw>
+---
+ .../python-modules/explorerscript/default.nix | 29 +++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
+index a77c31e26a63..4a79dc31c195 100644
+--- a/pkgs/development/python-modules/explorerscript/default.nix
++++ b/pkgs/development/python-modules/explorerscript/default.nix
+@@ -2,9 +2,11 @@
  , buildPythonPackage
  , fetchFromGitHub
-@@ -8,6 +9,7 @@
- , omegaconf
- , pytestCheckHook
- , pythonOlder
-+, substituteAll
+ , fetchpatch
++, antlr4
+ , antlr4-python3-runtime
+ , igraph
+ , pygments
++, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-@@ -24,6 +26,21 @@ buildPythonPackage rec {
-     hash = "sha256-4FOh1Jr+LM8ffh/xcAqMqKudKbXb2DZdxU+czq2xwxs=";
+@@ -18,6 +20,10 @@ buildPythonPackage rec {
+     sha256 = "1vzyliiyrxx8l9sfbqcyr4xn5swd7znkxy69kn0vb5rban8hm9c1";
    };
  
-+  patches = [
-+    (substituteAll {
-+      src = ./antlr4.patch;
-+      antlr_jar = "${antlr4.out}/share/java/antlr-${antlr4.version}-complete.jar";
-+    })
++  nativeBuildInputs = [
++    antlr4
 +  ];
 +
+   patches = [
+     # https://github.com/SkyTemple/ExplorerScript/pull/17
+     (fetchpatch {
+@@ -26,8 +32,27 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  propagatedBuildInputs = [ antlr4-python3-runtime igraph ];
+-  checkInputs = [ pygments ];
 +  postPatch = ''
-+    # We substitute the path to the jar with the one from our antlr4
-+    # package, so this file becomes unused
-+    rm -v build_helpers/bin/antlr*-complete.jar
-+
-+    sed -i 's/antlr4-python3-runtime==.*/antlr4-python3-runtime/' requirements/requirements.txt
++    sed -i "s/antlr4-python3-runtime.*/antlr4-python3-runtime',/" setup.py
++    antlr -Dlanguage=Python3 -visitor explorerscript/antlr/{ExplorerScript,SsbScript}.g4
 +  '';
 +
-   nativeBuildInputs = [
-     jre_headless
-   ];
++  propagatedBuildInputs = [
++    antlr4-python3-runtime
++    igraph
++  ];
++
++  passthru.optional-dependencies.pygments = [
++    pygments
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ] ++ passthru.optional-dependencies.pygments;
++
++  pythonImportsCheck = [
++    "explorerscript"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/SkyTemple/explorerscript";
