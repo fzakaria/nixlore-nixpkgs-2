@@ -1,15 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add --specialisation to nixos-rebuild
-Date: Mon, 26 Dec 2022 11:27:48 +0000
-Message-ID: <207466.c1365107738@nixpkgs.nixlore.dev>
-In-Reply-To: <207466@nixpkgs.nixlore.dev>
-References: <207466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.17.3 -> 4.17.4
+Date: Mon, 26 Dec 2022 11:58:20 +0000
+Message-ID: <207524.merged.1672055900@nixpkgs.nixlore.dev>
+In-Reply-To: <207524@nixpkgs.nixlore.dev>
+References: <207524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207466#issuecomment-1365107738
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207524
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kk, test minimized 🙂
+Merged into master as 555ba5840809bb5842e115877f80901162b618d6.
