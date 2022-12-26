@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virt-Manager stopped working after update when using sway
-Date: Mon, 26 Dec 2022 06:56:44 +0000
-Message-ID: <207496.closed.1672037804@nixpkgs.nixlore.dev>
-In-Reply-To: <207496@nixpkgs.nixlore.dev>
-References: <207496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.50.0 -> 2.51.0
+Date: Mon, 26 Dec 2022 09:09:46 +0000
+Message-ID: <207488.r1229972725@nixpkgs.nixlore.dev>
+In-Reply-To: <207488@nixpkgs.nixlore.dev>
+References: <207488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207496
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207488#pullrequestreview-1229972725
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>
