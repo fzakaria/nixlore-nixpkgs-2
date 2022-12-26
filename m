@@ -1,27 +1,17 @@
 From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix-monitored: init + nixos module
-Date: Mon, 26 Dec 2022 10:23:48 +0000
-Message-ID: <207108.rc1057179632@nixpkgs.nixlore.dev>
-In-Reply-To: <207108.rc1056987870@nixpkgs.nixlore.dev>
-References: <207108@nixpkgs.nixlore.dev> <207108.rc1056987870@nixpkgs.nixlore.dev>
+Date: Mon, 26 Dec 2022 10:25:35 +0000
+Message-ID: <207108.c1365066111@nixpkgs.nixlore.dev>
+In-Reply-To: <207108@nixpkgs.nixlore.dev>
+References: <207108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207108#discussion_r1057179632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207108#issuecomment-1365066111
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nix-monitored/default.nix b/pkgs/tools/nix/nix-monitored/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +          (builtins.map (o: ''
-> +            [ -e "''$${o}" ] || ln -s ${nix.${o}} ''$${o}
-> +          ''))
-> +          (builtins.concatStringsSep "\n")
-> +        ]
-> +    }
-> +  '';
-> +  dontFixup = true;
+Thanks @SuperSandro2000 for another excellent review.
 
-I've added the rationale in a code comment.
+I've added an option to the module to specify a fallback package, but I don't know how to append it to the PATH. Can you point me to an example?
