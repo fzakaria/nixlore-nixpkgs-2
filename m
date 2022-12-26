@@ -1,41 +1,34 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "psondej" <patryk.sondej@grupawp.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] lldb_14: fix broken python3 site-packages and lua5_3
-Date: Mon, 26 Dec 2022 19:05:09 +0000
-Message-ID: <207863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] llvmPackages_8.lldb: enable installCheckPhase, add message
+Date: Mon, 26 Dec 2022 19:05:10 +0000
+Message-ID: <207863.patch.80d77c3d0483@nixpkgs.nixlore.dev>
+In-Reply-To: <207863@nixpkgs.nixlore.dev>
+References: <207863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207863/commits/80d77c3d048350b8ca69e7a5da856d7a3871b547
 X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This should fix issue https://github.com/NixOS/nixpkgs/issues/166604
-And I fixed lua install dir also :)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207863
-base-commit: b2b06a267720e7fe082e39072330dfda8cb2a318
+ pkgs/development/compilers/llvm/8/lldb/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/8/lldb/default.nix b/pkgs/development/compilers/llvm/8/lldb/default.nix
+index f6d77d0b00f4..eb5f5b9e368a 100644
+--- a/pkgs/development/compilers/llvm/8/lldb/default.nix
++++ b/pkgs/development/compilers/llvm/8/lldb/default.nix
+@@ -62,8 +62,11 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false;
+ 
++  doInstallCheck = true;
++
+   installCheckPhase = ''
+     if [ ! -e "$lib/${python3.sitePackages}/lldb/_lldb.so" ] ; then
++        echo "ERROR: python files not installed where expected!";
+         return 1;
+     fi
+   '';
