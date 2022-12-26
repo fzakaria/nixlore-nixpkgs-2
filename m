@@ -1,24 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] networking/nftables: add .tables property and disable ruleset flushing by default
-Date: Mon, 26 Dec 2022 09:41:42 +0000
-Message-ID: <207758.rc1057163176@nixpkgs.nixlore.dev>
-In-Reply-To: <207758.patch.369e18f1c78c@nixpkgs.nixlore.dev>
-References: <207758@nixpkgs.nixlore.dev> <207758.patch.369e18f1c78c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: 0.15.0 -> 0.15.1
+Date: Mon, 26 Dec 2022 09:41:52 +0000
+Message-ID: <207819.c1365040441@nixpkgs.nixlore.dev>
+In-Reply-To: <207819@nixpkgs.nixlore.dev>
+References: <207819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207758#discussion_r1057163176
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207819#issuecomment-1365040441
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-> @@ -28,6 +57,7 @@ in
->            <https://wiki.nftables.org/wiki-nftables/index.php/Troubleshooting#Question_4._How_do_nftables_and_iptables_interact_when_used_on_the_same_system.3F>.
->          '';
->      };
-> +    networking.nftables.flushRuleset = mkEnableOption lib.mdDoc "Flush the entire ruleset on each reload.";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    networking.nftables.flushRuleset = mkEnableOption (lib.mdDoc "Flush the entire ruleset on each reload.");
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1603
