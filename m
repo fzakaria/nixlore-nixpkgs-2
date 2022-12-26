@@ -1,30 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: add www-react plugin
-Date: Sun, 25 Dec 2022 23:13:16 +0000
-Message-ID: <204520.c1364751407@nixpkgs.nixlore.dev>
-In-Reply-To: <204520@nixpkgs.nixlore.dev>
-References: <204520@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser: Process xxx (QtWebEngineProc) of user xxx dumped core.
+Date: Mon, 26 Dec 2022 18:37:59 +0000
+Message-ID: <204541.c1365352919@nixpkgs.nixlore.dev>
+In-Reply-To: <204541@nixpkgs.nixlore.dev>
+References: <204541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204520#issuecomment-1364751407
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204541#issuecomment-1365352919
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this plugin work for you at all?
-After enabling it I just get a blank page.
-
-```diff
-diff --git a/nixos/eve/modules/buildbot/master.py b/nixos/eve/modules/buildbot/master.py
-index 0b366728..7acf19cc 100644
---- a/nixos/eve/modules/buildbot/master.py
-+++ b/nixos/eve/modules/buildbot/master.py
-@@ -148,7 +148,8 @@ def build_config() -> dict[str, Any]:
-                 util.AnyControlEndpointMatcher(role="admins"),
-             ],
-         ),
--        "plugins": dict(waterfall_view={}, console_view={}, grid_view={}),                            
-+        #"plugins": dict(waterfall_view={}, console_view={}, grid_view={}),                           
-+        "plugins": dict(base_react={}),                                                               
-```
+I now have pipewire 0.6.63 and qutebrowser still coredumps. So that's not the issue.
