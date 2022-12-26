@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipecontrol: 0.2.4 -> 0.2.8
-Date: Mon, 26 Dec 2022 03:04:06 +0000
-Message-ID: <207787.patch.9c503f72543a@nixpkgs.nixlore.dev>
-In-Reply-To: <207787@nixpkgs.nixlore.dev>
-References: <207787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] shellcheck: add override for newer version
+Date: Mon, 26 Dec 2022 03:14:24 +0000
+Message-ID: <207764.rc1057042956@nixpkgs.nixlore.dev>
+In-Reply-To: <207764.rc1057019612@nixpkgs.nixlore.dev>
+References: <207764@nixpkgs.nixlore.dev> <207764.rc1057019612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207787/commits/9c503f72543a009e36adfa8d95dbecb30d9de65c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207764#discussion_r1057042956
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pipecontrol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18071,7 +18071,8 @@ with pkgs;
+>      shards;
+>  
+>    shellcheck = callPackage ../development/tools/shellcheck {
+> -    inherit (__splicedPackages.haskellPackages) ShellCheck;
+> +    # inherit (__splicedPackages.haskellPackages) ShellCheck;
+> +    ShellCheck = __splicedPackages.haskellPackages.ShellCheck_0_9_0;
 
-diff --git a/pkgs/applications/audio/pipecontrol/default.nix b/pkgs/applications/audio/pipecontrol/default.nix
-index a2abab72ec69..dacfd63164af 100644
---- a/pkgs/applications/audio/pipecontrol/default.nix
-+++ b/pkgs/applications/audio/pipecontrol/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pipecontrol";
--  version = "0.2.4";
-+  version = "0.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "portaloffreedom";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-F3faJMkvjAY6A5ieNpAxjk6BHPb6uCvYYfwrI9/Iskg=";
-+    sha256 = "sha256-x33L/oLgJFiHp19FzinVuGT9k73wOhdSaTTemq52ZVg=";
-   };
- 
-   nativeBuildInputs = [
+> ... distributing patchelf'd binaries ...
+
+shellcheck upstream doesn't have binaries for many platforms so this probably isn't an option at the moment.
+
+> > Is there a reason to not have the newest version of this tool?
+
+> It causes slightly more work for the Haskell maintainers here ...
+
+Yes, sorry I meant besides that. I am sympathetic to not wanting more work and that every little bit adds up but not providing the newest version of a dev tool seems a bit odd.
+
+Also shellcheck doesn't release very often so likely the next time this needs to be touched will to remove it as 0.9.0 is the default.
