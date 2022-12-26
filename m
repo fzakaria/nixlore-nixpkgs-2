@@ -1,41 +1,78 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "R-VdP" <141248+R-VdP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcloud: 1.9.9 -> 1.10.0
-Date: Mon, 26 Dec 2022 17:02:15 +0000
-Message-ID: <207844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcloud: 1.9.9 -> 1.10.0
+Date: Mon, 26 Dec 2022 17:02:16 +0000
+Message-ID: <207844.patch.eafe1834e4ac@nixpkgs.nixlore.dev>
+In-Reply-To: <207844@nixpkgs.nixlore.dev>
+References: <207844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207844/commits/eafe1834e4acd50a339a7a8d0efe0153f52ffb9b
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Release notes](https://www.pcloud.com/release-notes/linux.html).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207844
-base-commit: 89f4a5ab26ccf534a10a0e856f9e41ffc396fb20
+ .../networking/pcloud/default.nix             | 35 +++++++++++++------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/pcloud/default.nix b/pkgs/applications/networking/pcloud/default.nix
+index 21b75cfe8846..13175aaca671 100644
+--- a/pkgs/applications/networking/pcloud/default.nix
++++ b/pkgs/applications/networking/pcloud/default.nix
+@@ -15,23 +15,35 @@
+ # ^1 https://github.com/NixOS/nixpkgs/issues/69338
+ 
+ {
+- # Build dependencies
+- appimageTools, autoPatchelfHook, fetchzip, lib, stdenv
+-
+- # Runtime dependencies;
+- # A few additional ones (e.g. Node) are already shipped together with the
+- # AppImage, so we don't have to duplicate them here.
+-, alsa-lib, dbus-glib, fuse, gsettings-desktop-schemas, gtk3, libdbusmenu-gtk2, libXdamage, nss, udev
++  # Build dependencies
++  appimageTools
++, autoPatchelfHook
++, fetchzip
++, lib
++, stdenv
++
++  # Runtime dependencies;
++  # A few additional ones (e.g. Node) are already shipped together with the
++  # AppImage, so we don't have to duplicate them here.
++, alsa-lib
++, dbus-glib
++, fuse
++, gsettings-desktop-schemas
++, gtk3
++, libdbusmenu-gtk2
++, libXdamage
++, nss
++, udev
+ }:
+ 
+ let
+   pname = "pcloud";
+-  version = "1.9.9";
+-  code = "XZWTVkVZQM0GNXA4hrFGPkefzUUWVLKOpPIX";
++  version = "1.10.0";
++  code = "XZCy4sVZGb7r8VpDE4SCv2QI3OYx1HYChIvy";
+   # Archive link's codes: https://www.pcloud.com/release-notes/linux.html
+   src = fetchzip {
+     url = "https://api.pcloud.com/getpubzip?code=${code}&filename=${pname}-${version}.zip";
+-    hash = "sha256-8566vKrE3/QCm4qW9KxEAO+r+YfMRYOhV2Da7qic48M=";
++    hash = "sha256-kzID1y/jVuqFfD/PIUR2TFa0AvxKVcfNQ4ZXiHx0gRk=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
+@@ -39,7 +51,8 @@ let
+     src = "${src}/pcloud";
+   };
+ 
+-in stdenv.mkDerivation {
++in
++stdenv.mkDerivation {
+   inherit pname version;
+ 
+   src = appimageContents;
