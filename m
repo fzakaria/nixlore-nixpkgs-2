@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 3.0.1 -> 4.0.0
-Date: Mon, 26 Dec 2022 09:05:55 +0000
-Message-ID: <207564.merged.1672045555@nixpkgs.nixlore.dev>
-In-Reply-To: <207564@nixpkgs.nixlore.dev>
-References: <207564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-alertmanager: 0.24.0 -> 0.25.0
+Date: Mon, 26 Dec 2022 09:13:57 +0000
+Message-ID: <207803.merged.1672046037@nixpkgs.nixlore.dev>
+In-Reply-To: <207803@nixpkgs.nixlore.dev>
+References: <207803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207564
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207803
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe78d26e80768e447327e5b8c86c599bc125d002.
+Merged into master as f59059e2cd262e44d30fb9795a616292bdced3ed.
