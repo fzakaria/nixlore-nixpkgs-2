@@ -1,12 +1,12 @@
 From: "j0lol" <j0lol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shipwright: init at 7.0.2
-Date: Mon, 26 Dec 2022 17:50:52 +0000
-Message-ID: <207770.rc1057308939@nixpkgs.nixlore.dev>
+Date: Mon, 26 Dec 2022 17:52:44 +0000
+Message-ID: <207770.rc1057309349@nixpkgs.nixlore.dev>
 In-Reply-To: <207770.rc1057303145@nixpkgs.nixlore.dev>
 References: <207770@nixpkgs.nixlore.dev> <207770.rc1057303145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207770#discussion_r1057308939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207770#discussion_r1057309349
 X-GitHub-Login: j0lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ${lib.optionalString enableOotRom "if [ ! -e OTRExporter/oot.z64 ]; then exit 1; fi"}
 > +    ${lib.optionalString enableOotMqRom "if [ ! -e OTRExporter/oot-mq.z64 ]; then exit 1; fi"}
 
-the main reason i added this is because i didn't trust the extractassets cmake call, should be fine to remove now
+this was actually a busted check anyway whoops!
