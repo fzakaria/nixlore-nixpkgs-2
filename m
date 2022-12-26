@@ -1,44 +1,41 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Mon, 26 Dec 2022 05:05:58 +0000
-Message-ID: <207796.patch.14d25dc0ef0c@nixpkgs.nixlore.dev>
-In-Reply-To: <207796@nixpkgs.nixlore.dev>
-References: <207796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/iay: add module; iay: add myself as a maintainer
+Date: Mon, 26 Dec 2022 05:06:38 +0000
+Message-ID: <207797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207796/commits/14d25dc0ef0c418b7163ff9884861065e30c1c3c
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207797
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/forgejo/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
-index 2d7a92c82ccd..2cc8bb3c816a 100644
---- a/pkgs/applications/version-management/forgejo/default.nix
-+++ b/pkgs/applications/version-management/forgejo/default.nix
-@@ -6,18 +6,19 @@ gitea.overrideAttrs (old: rec {
- 
-   src = fetchurl {
-     name = "${pname}-src-${version}.tar.gz";
-+    # see https://codeberg.org/forgejo/forgejo/releases
-     url = "https://codeberg.org/attachments/976c426a-3e04-49ff-9762-47fab50624a3";
-     hash = "sha256-kreBMHlMVB1UeG67zMbszGrgjaROateCRswH7GrKnEw=";
-   };
- 
--  postInstall = old.postInstall + ''
-+  postInstall = old.postInstall or "" + ''
-     mv $out/bin/{${old.pname},${pname}}
-   '';
- 
-   meta = with lib; {
-     description = "A self-hosted lightweight software forge";
-     homepage = "https://forgejo.org";
--    changelog = "https://codeberg.org/${pname}/${pname}/releases/tag/v${version}";
-+    changelog = "https://codeberg.org/forgejo/forgejo/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ urandom ];
-   };
+It adds a NixOS for iay, an utility program to configure shell prompt.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207797
+base-commit: d72cf7be4825be52c905c816f8d49e1a25bfddc7
