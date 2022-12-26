@@ -1,15 +1,19 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtl8821au: 2022-08-22 -> 2022-12-22 + Fix build for ARM
-Date: Mon, 26 Dec 2022 23:10:03 +0000
-Message-ID: <207369.merged.1672096203@nixpkgs.nixlore.dev>
-In-Reply-To: <207369@nixpkgs.nixlore.dev>
-References: <207369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookstack: 22.11 -> 22.11.1
+Date: Mon, 26 Dec 2022 23:21:02 +0000
+Message-ID: <207202.r1230247396@nixpkgs.nixlore.dev>
+In-Reply-To: <207202@nixpkgs.nixlore.dev>
+References: <207202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207369
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207202#pullrequestreview-1230247396
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a073668c1d20587daf0e097ec1a15cb5d92a387.
+Approved.
+
+LGTM!
+
+Reviewed-by: ymarkus <ymarkus@users.noreply.github.com>
