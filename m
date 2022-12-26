@@ -1,19 +1,15 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfaketime: 0.9.9 -> 0.9.10
-Date: Mon, 26 Dec 2022 13:43:49 +0000
-Message-ID: <206860.c1365199830@nixpkgs.nixlore.dev>
-In-Reply-To: <206860@nixpkgs.nixlore.dev>
-References: <206860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] rocm-related: implement more derivations
+Date: Mon, 26 Dec 2022 14:09:32 +0000
+Message-ID: <206995.c1365212178@nixpkgs.nixlore.dev>
+In-Reply-To: <206995@nixpkgs.nixlore.dev>
+References: <206995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206860#issuecomment-1365199830
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995#issuecomment-1365212178
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Drop patch no-date-in-gzip-man-page.patch as changes made upstream.
-> 
-> Can you put that in the commit message please? And also in the commit message, why you're adding that new patch?
-
-Both done! Let me know if anything else is needed.
+The problems I've been having concerning ``typing-extensions`` are directly related to https://github.com/NixOS/nix/issues/7512.
