@@ -1,17 +1,23 @@
-From: "dominikh" <dominikh@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] epkowa: add plugin for GT-X750, Perfection 4490 scanner
-Date: Mon, 26 Dec 2022 01:02:30 +0000
-Message-ID: <207734.r1229791941@nixpkgs.nixlore.dev>
-In-Reply-To: <207734@nixpkgs.nixlore.dev>
-References: <207734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.go gccgo bootstrap
+Date: Mon, 26 Dec 2022 01:03:13 +0000
+Message-ID: <207681.rc1057017633@nixpkgs.nixlore.dev>
+In-Reply-To: <207681.rc1057013208@nixpkgs.nixlore.dev>
+References: <207681@nixpkgs.nixlore.dev> <207681.rc1057013208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207734#pullrequestreview-1229791941
-X-GitHub-Login: dominikh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207681#discussion_r1057017633
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
+> @@ -17,7 +17,7 @@
+>  }:
+>  
+>  let
+> -  goBootstrap = buildPackages.callPackage ./bootstrap116.nix { };
+> +  goBootstrap = if stdenv.buildPlatform.isMusl then buildPackages.gccgo else "${buildPackages.callPackage ./bootstrap116.nix {}}/share/go";
 
-Reviewed-by: dominikh <dominikh@users.noreply.github.com>
+I could not figure out why it caused a mass-rebuild. Thanks!
