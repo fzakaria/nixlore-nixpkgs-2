@@ -1,23 +1,25 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shellcheck: add override for newer version
-Date: Mon, 26 Dec 2022 00:26:36 +0000
-Message-ID: <207764.rc1057013366@nixpkgs.nixlore.dev>
-In-Reply-To: <207764.patch.5cf58a844e31@nixpkgs.nixlore.dev>
-References: <207764@nixpkgs.nixlore.dev> <207764.patch.5cf58a844e31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.go gccgo bootstrap
+Date: Mon, 26 Dec 2022 00:27:01 +0000
+Message-ID: <207681.rc1057013418@nixpkgs.nixlore.dev>
+In-Reply-To: <207681.patch.1dd5b2eda593@nixpkgs.nixlore.dev>
+References: <207681@nixpkgs.nixlore.dev> <207681.patch.1dd5b2eda593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207764#discussion_r1057013366
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207681#discussion_r1057013418
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2364,5 +2364,8 @@ self: super: {
->      };
->    } super.postgrest));
+> diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
+> @@ -113,7 +113,7 @@ stdenv.mkDerivation rec {
+>    GO386 = "softfloat"; # from Arch: don't assume sse2 on i686
+>    CGO_ENABLED = 1;
 >  
-> +  # build newer version for `pkgs.shellcheck`
-> +  ShellCheck_0_9_0 = doDistribute super.ShellCheck_0_9_0;
+> -  GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+> +  GOROOT_BOOTSTRAP = goBootstrap;
 
-I don't think you actually need `doDistribute` here, since it will get built anyway from the top-level `shellcheck` depending on it.
+```suggestion
+  GOROOT_BOOTSTRAP = if stdenv.buildPlatform.isMusl then goBootstrap else "${goBootstrap}/share/go";
+```
