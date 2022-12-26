@@ -1,27 +1,21 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.8.1_=E2=86=92_1.8.9?=
-Date: Mon, 26 Dec 2022 21:23:14 +0000
-Message-ID: <206653.rc1057347198@nixpkgs.nixlore.dev>
-In-Reply-To: <206653.rc1057346316@nixpkgs.nixlore.dev>
-References: <206653@nixpkgs.nixlore.dev> <206653.rc1057346316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krb5: 1.20 -> 1.20.1
+Date: Mon, 26 Dec 2022 21:49:47 +0000
+Message-ID: <206788.r1230236744@nixpkgs.nixlore.dev>
+In-Reply-To: <206788@nixpkgs.nixlore.dev>
+References: <206788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206653#discussion_r1057347198
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206788#pullrequestreview-1230236744
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-> @@ -37,63 +37,7 @@ stdenv.mkDerivation {
-> [...]
-> -    })
-> -    # Linux-5.18: replace readpages with readahead
-> -    (fetchBase64Patch {
-> -      url = "https://gerrit.openafs.org/changes/14953/revisions/0497b0cd7bffb6335ab9bcbf5a1310b8c6a4b299/patch";
-> -      hash = "sha256-a5pd+CHHPr1mGxsF7tSlaBqoiKw2IGr1mJ7EaDHDJSw=";
-> -    })
-> -  ];
-> +  patches = [ ];
+Approved.
 
-Done.
+Built all packages from  #207869 successfully, macos 10.15 & nixos x86_64.
+
+`nixosTests.kerberos` already broken.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
