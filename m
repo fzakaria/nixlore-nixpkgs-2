@@ -1,47 +1,80 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/jitsi: Add relnotes entry for JWT auth
-Date: Mon, 26 Dec 2022 23:54:35 +0000
-Message-ID: <207886.patch.5e5989844043@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/jitsi: Verify JWT subject and issuer strictly
+Date: Mon, 26 Dec 2022 23:54:36 +0000
+Message-ID: <207886.patch.d2f81b044037@nixpkgs.nixlore.dev>
 In-Reply-To: <207886@nixpkgs.nixlore.dev>
 References: <207886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207886/commits/5e5989844043aac4290b65ea6e83f1f283c89399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207886/commits/d2f81b0440374f29575e676d79bb5616b64b32fc
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/from_md/release-notes/rl-2305.section.xml | 7 +++++++
- nixos/doc/manual/release-notes/rl-2305.section.md          | 2 ++
- 2 files changed, 9 insertions(+)
+ .../modules/services/web-apps/jitsi-meet.nix  |  3 ++
+ nixos/tests/jitsi-meet.nix                    | 30 ++++++++++++++++++-
+ 2 files changed, 32 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-index c05caa122b14..b1772a52f6db 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-@@ -417,6 +417,13 @@
-           <literal>libax25</literal> package.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          JWT authentication support has been added to Jitsi. Use
-+          <literal>services.jitsi.jwt.enable = true</literal> and set
-+          <literal>services.jitsi.jwt.appId</literal> to enable it.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
- </section>
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 2d05d092f5b6..ac7586a9c5eb 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -112,3 +112,5 @@ In addition to numerous new and upgraded packages, this release has the followin
- - The new option `services.tailscale.useRoutingFeatures` controls various settings for using Tailscale features like exit nodes and subnet routers. If you wish to use your machine as an exit node, you can set this setting to `server`, otherwise if you wish to use an exit node you can set this setting to `client`. The strict RPF warning has been removed as the RPF will be loosened automatically based on the value of this setting.
- 
- - [Xastir](https://xastir.org/index.php/Main_Page) can now access AX.25 interfaces via the `libax25` package.
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+index b98eb09d1a07..333d47de4c3e 100644
+--- a/nixos/modules/services/web-apps/jitsi-meet.nix
++++ b/nixos/modules/services/web-apps/jitsi-meet.nix
+@@ -271,6 +271,9 @@ in
+           '')
+           (mkIf cfg.jwt.enable ''
+             allow_empty_token = false
++            enable_domain_verification = true
++            asap_accepted_audiences = { "${cfg.hostName}" }
++            asap_accepted_issuers = { "${cfg.jwt.appId}" }
+           '')
+         ];
+         ssl = {
+diff --git a/nixos/tests/jitsi-meet.nix b/nixos/tests/jitsi-meet.nix
+index 5bc4ad073fde..73f58961ad88 100644
+--- a/nixos/tests/jitsi-meet.nix
++++ b/nixos/tests/jitsi-meet.nix
+@@ -107,7 +107,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+                 sleep 1
+                 echo '<auth mechanism="ANONYMOUS" xmlns="urn:ietf:params:xml:ns:xmpp-sasl"/>'
+                 sleep 1
+-            ) | websocat --insecure --text -H='Sec-Websocket-Protocol: xmpp' 'wss://jwtserver/xmpp-websocket?room=NixOSRules&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJuaXhvcyIsImlhdCI6MTY3MjA5Mjg4MiwiZXhwIjo0MTAyNDQ0ODAwLCJhdWQiOiJqd3RzZXJ2ZXIiLCJzdWIiOiJqd3RzZXJ2ZXIiLCJyb29tIjoiTml4T1NSdWxlcyJ9.N9aCgvP1oOhNiv58EgD39VyNDnSGIkPb8cpFD9cg2mI'
++            ) | websocat --insecure --text -H='Sec-Websocket-Protocol: xmpp' 'wss://jwtserver/xmpp-websocket?room=NixOSRules&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJuaXhvcyIsImlhdCI6MTY3MjEwNDMxNSwiZXhwIjo0MTAyNDQ0ODAwLCJhdWQiOiJqd3RzZXJ2ZXIiLCJzdWIiOiJqd3RzZXJ2ZXIiLCJyb29tIjoiTml4T1NSdWxlcyJ9.3W07cCH6G17JPLF6FGyj5ENqOLqCEsIiGkCCwjzQJIc'
+         """
+     )
+     assert '<failure' not in succeeded_auth
+@@ -127,5 +127,33 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     assert '<success' not in failed_auth
+     assert '<failure' in failed_auth
+     assert 'Invalid signature' in failed_auth
 +
-+- JWT authentication support has been added to Jitsi. Use `services.jitsi.jwt.enable = true` and set `services.jitsi.jwt.appId` to enable it.
++    # This JWT was generated using the correct server secret but the wrong issuer (badissuer instead of nixos). Make sure it's rejected.
++    failed_auth = client.wait_until_succeeds(
++        """
++            (
++                echo '<open to="jwtserver" version="1.0" xmlns="urn:ietf:params:xml:ns:xmpp-framing"/>'
++                sleep 1
++                echo '<auth mechanism="ANONYMOUS" xmlns="urn:ietf:params:xml:ns:xmpp-sasl"/>'
++                sleep 1
++            ) | websocat --insecure --text -H='Sec-Websocket-Protocol: xmpp' 'wss://jwtserver/xmpp-websocket?room=NixOSRules&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiYWRpc3N1ZXIiLCJpYXQiOjE2NzIxMDQzMTUsImV4cCI6NDEwMjQ0NDgwMCwiYXVkIjoiand0c2VydmVyIiwic3ViIjoiand0c2VydmVyIiwicm9vbSI6Ik5peE9TUnVsZXMifQ.6bAuaufVKNoqzo8h4MwxC_RLIEyVcR1XPgxY24wJP4I'
++        """
++    )
++    assert '<success' not in failed_auth
++    assert '<failure' in failed_auth
++
++    # This JWT was generated using the correct server secret but the wrong subject and audience (notjwtserver instead of jwtserver). Make sure it's rejected.
++    failed_auth = client.wait_until_succeeds(
++        """
++            (
++                echo '<open to="jwtserver" version="1.0" xmlns="urn:ietf:params:xml:ns:xmpp-framing"/>'
++                sleep 1
++                echo '<auth mechanism="ANONYMOUS" xmlns="urn:ietf:params:xml:ns:xmpp-sasl"/>'
++                sleep 1
++            ) | websocat --insecure --text -H='Sec-Websocket-Protocol: xmpp' 'wss://jwtserver/xmpp-websocket?room=NixOSRules&token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJuaXhvcyIsImlhdCI6MTY3MjEwNDMxNSwiZXhwIjo0MTAyNDQ0ODAwLCJhdWQiOiJub3Rqd3RzZXJ2ZXIiLCJzdWIiOiJub3Rqd3RzZXJ2ZXIiLCJyb29tIjoiTml4T1NSdWxlcyJ9.VPgBYcztngG2tj7e5Dt9lZMzxAExWmHONvs8YGUA0b8'
++        """
++    )
++    assert '<success' not in failed_auth
++    assert '<failure' in failed_auth
+   '';
+ })
