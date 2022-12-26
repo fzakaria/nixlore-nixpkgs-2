@@ -1,17 +1,26 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-index: add module
-Date: Mon, 26 Dec 2022 00:23:26 +0000
-Message-ID: <207738.c1364762582@nixpkgs.nixlore.dev>
-In-Reply-To: <207738@nixpkgs.nixlore.dev>
-References: <207738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.go gccgo bootstrap
+Date: Mon, 26 Dec 2022 00:24:46 +0000
+Message-ID: <207681.rc1057013208@nixpkgs.nixlore.dev>
+In-Reply-To: <207681.patch.1dd5b2eda593@nixpkgs.nixlore.dev>
+References: <207681@nixpkgs.nixlore.dev> <207681.patch.1dd5b2eda593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207738#issuecomment-1364762582
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207681#discussion_r1057013208
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> might be worth adding some options to regenerate the database on a schedule. Could be done by someone else too. 
+> diff --git a/pkgs/development/compilers/go/1.19.nix b/pkgs/development/compilers/go/1.19.nix
+> @@ -17,7 +17,7 @@
+>  }:
+>  
+>  let
+> -  goBootstrap = buildPackages.callPackage ./bootstrap116.nix { };
+> +  goBootstrap = if stdenv.buildPlatform.isMusl then buildPackages.gccgo else "${buildPackages.callPackage ./bootstrap116.nix {}}/share/go";
 
-@teto see https://github.com/Mic92/nix-index-database 😉
+Changing this causes the mass rebuild and breaks the non-musl bootstrap, it's also used as passthru and disallowedReferences. Easier to leave it as it is.
+```suggestion
+  goBootstrap = if stdenv.buildPlatform.isMusl then buildPackages.gccgo else buildPackages.callPackage ./bootstrap116.nix { };
+```
