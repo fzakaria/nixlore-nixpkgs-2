@@ -1,19 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: Switch to Meson
-Date: Mon, 26 Dec 2022 19:08:46 +0000
-Message-ID: <207316.c1365364552@nixpkgs.nixlore.dev>
-In-Reply-To: <207316@nixpkgs.nixlore.dev>
-References: <207316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libusb1 - enable build with examples
+Date: Mon, 26 Dec 2022 19:25:07 +0000
+Message-ID: <207513.c1365398210@nixpkgs.nixlore.dev>
+In-Reply-To: <207513@nixpkgs.nixlore.dev>
+References: <207513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207316#issuecomment-1365364552
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207513#issuecomment-1365398210
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build of `vips` hangs for me on macos 10.15 at
+As far as I know, there's no idiomatic way to prevent the mass rebuild here.
 
-```
-(installPhase): Running custom install script '/nix/store/n24lfxx6sr6c7053lvrh0zwz35ccv7fp-meson-0.64.1/bin/meson --internal gtkdoc --sourcedir=/private/tmp/nix-build-vips-8.13.3.drv-0/source --builddir=/private/tmp/nix-build-vi...
-```
+That's ok though, just retarget this PR to the `staging` branch. Please follow the instructions in  [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) on how to do this correctly without causing a mass ping.
