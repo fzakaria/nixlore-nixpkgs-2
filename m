@@ -1,23 +1,22 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shellcheck: add override for newer version
-Date: Mon, 26 Dec 2022 01:17:09 +0000
-Message-ID: <207764.rc1057019758@nixpkgs.nixlore.dev>
-In-Reply-To: <207764.rc1057013366@nixpkgs.nixlore.dev>
-References: <207764@nixpkgs.nixlore.dev> <207764.rc1057013366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] borgbackup: 1.2.2 -> 1.2.3
+Date: Mon, 26 Dec 2022 01:25:46 +0000
+Message-ID: <207631.c1364787439@nixpkgs.nixlore.dev>
+In-Reply-To: <207631@nixpkgs.nixlore.dev>
+References: <207631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207764#discussion_r1057019758
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207631#issuecomment-1364787439
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2364,5 +2364,8 @@ self: super: {
->      };
->    } super.postgrest));
->  
-> +  # build newer version for `pkgs.shellcheck`
-> +  ShellCheck_0_9_0 = doDistribute super.ShellCheck_0_9_0;
+Result of `nixpkgs-review pr 207631` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ah, I see.  So I guess `pkgs.shellcheck` just uses the same hydraPlatforms as `haskellPackages.ShellCheck`.  Makes sense.
+  4 packages built:
+
+- borgbackup
+- borgmatic
+- pika-backup
+- vorta
