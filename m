@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] insync: 3.3.5.40925 -> 3.8.5.50499
-Date: Mon, 26 Dec 2022 18:19:43 +0000
-Message-ID: <205954.c1365340679@nixpkgs.nixlore.dev>
-In-Reply-To: <205954@nixpkgs.nixlore.dev>
-References: <205954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pycares: 4.2.2 -> 4.3.0
+Date: Mon, 26 Dec 2022 20:07:20 +0000
+Message-ID: <205610.merged.1672085240@nixpkgs.nixlore.dev>
+In-Reply-To: <205610@nixpkgs.nixlore.dev>
+References: <205610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205954#issuecomment-1365340679
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205610
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you are eventually ready to merge this, would you like to take over maintainership of the derivation in nixpkgs?  I'm going to remove myself from the meta.maintainers line since I haven't been using insync for a few years now.
+Merged into staging as a6737a24480abe888a4335fc7b36e1b04f3eec55.
