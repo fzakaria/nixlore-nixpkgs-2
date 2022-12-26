@@ -1,15 +1,19 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum-grs: make compatible with protobuf 4+
-Date: Mon, 26 Dec 2022 13:35:35 +0000
-Message-ID: <207752.c1365190944@nixpkgs.nixlore.dev>
-In-Reply-To: <207752@nixpkgs.nixlore.dev>
-References: <207752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: set reasonable default features
+Date: Mon, 26 Dec 2022 13:40:16 +0000
+Message-ID: <207831.r1230100483@nixpkgs.nixlore.dev>
+In-Reply-To: <207831@nixpkgs.nixlore.dev>
+References: <207831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207752#issuecomment-1365190944
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207831#pullrequestreview-1230100483
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build electrum-grs
+Approved.
+
+Allowing the send-email workflow in the default package seems very reasonable to me. I don't understand why it was disabled in the first place.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
