@@ -1,15 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtm: 0.9.6a -> 0.9.8g
-Date: Mon, 26 Dec 2022 13:58:52 +0000
-Message-ID: <198616.merged.1672063132@nixpkgs.nixlore.dev>
-In-Reply-To: <198616@nixpkgs.nixlore.dev>
-References: <198616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fend: 1.1.1 -> 1.1.3
+Date: Mon, 26 Dec 2022 23:10:25 +0000
+Message-ID: <198803.r1230246057@nixpkgs.nixlore.dev>
+In-Reply-To: <198803@nixpkgs.nixlore.dev>
+References: <198803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198616
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198803#pullrequestreview-1230246057
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92a131796b726e80503dc31cc4281b9cab62ee84.
+Approved.
+
+Compiles and new features work for me on aarch64-darwin
+
+```
+> @plain_number 5 m / (3 s)
+1.6666666666
+```
+
+Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
