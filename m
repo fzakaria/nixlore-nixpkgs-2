@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olaris-server: 0.4.0 -> unstable-2022-06-11
-Date: Mon, 26 Dec 2022 23:40:47 +0000
-Message-ID: <207884.c1365509448@nixpkgs.nixlore.dev>
-In-Reply-To: <207884@nixpkgs.nixlore.dev>
-References: <207884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libusb1: add option to build with examples
+Date: Mon, 26 Dec 2022 23:50:07 +0000
+Message-ID: <207880.rc1057364005@nixpkgs.nixlore.dev>
+In-Reply-To: <207880.patch.fff47fb03946@nixpkgs.nixlore.dev>
+References: <207880@nixpkgs.nixlore.dev> <207880.patch.fff47fb03946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207884#issuecomment-1365509448
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207880#discussion_r1057364005
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
+> @@ -31,12 +33,20 @@ stdenv.mkDerivation rec {
+> [...]
+>    preFixup = lib.optionalString enableUdev ''
+>      sed 's,-ludev,-L${lib.getLib udev}/lib -ludev,' -i $out/lib/libusb-1.0.la
+>    '';
+>  
+> +  postInstall = lib.optionalString withExamples ''
+> +    mkdir -p $out/{bin,sbin,examples/bin}
+> +    cp -r examples/.libs/* $out/examples/bin
+> +    ln -s $out/examples/bin/fxload $out/sbin/fxload
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1605
+Why not to link it in bin instead of sbin?
