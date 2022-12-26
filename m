@@ -1,43 +1,24 @@
-From: =?utf-8?q?Michal_Koutensk=C3=BD?= <michal@koutensky.net>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gonic: 0.15.0 -> 0.15.1
-Date: Mon, 26 Dec 2022 09:40:10 +0000
-Message-ID: <207819.patch.995446431e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <207819@nixpkgs.nixlore.dev>
-References: <207819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] networking/nftables: add .tables property and disable ruleset flushing by default
+Date: Mon, 26 Dec 2022 09:41:42 +0000
+Message-ID: <207758.rc1057163176@nixpkgs.nixlore.dev>
+In-Reply-To: <207758.patch.369e18f1c78c@nixpkgs.nixlore.dev>
+References: <207758@nixpkgs.nixlore.dev> <207758.patch.369e18f1c78c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207819/commits/995446431e8a155b5a7b1c32c637537532e927b0
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207758#discussion_r1057163176
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/gonic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+> @@ -28,6 +57,7 @@ in
+>            <https://wiki.nftables.org/wiki-nftables/index.php/Troubleshooting#Question_4._How_do_nftables_and_iptables_interact_when_used_on_the_same_system.3F>.
+>          '';
+>      };
+> +    networking.nftables.flushRuleset = mkEnableOption lib.mdDoc "Flush the entire ruleset on each reload.";
 
-diff --git a/pkgs/servers/gonic/default.nix b/pkgs/servers/gonic/default.nix
-index 6e53286fcd58..552d2d455bea 100644
---- a/pkgs/servers/gonic/default.nix
-+++ b/pkgs/servers/gonic/default.nix
-@@ -12,17 +12,17 @@
- 
- buildGoModule rec {
-   pname = "gonic";
--  version = "0.15.0";
-+  version = "0.15.1";
-   src = fetchFromGitHub {
-     owner = "sentriz";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-sTvdMLa7rwrTRDH5DR5nJCzzbtXM9y8mq63CNR1lVfI=";
-+    sha256 = "sha256-xq2Xk5iAKq+ttYYDNef0P3ewURmn/arTNhVc0I5gHLY=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ taglib zlib ];
--  vendorSha256 = "sha256-B9qzhh7FKkZPfuylxlyNP0blU5sjGwM6bLsw+vFkkb4=";
-+  vendorSha256 = "sha256-+PUKPqW+ER7mmZXrDIc0cE4opoTxA3po3WXSeZO+Xwo=";
- 
-   # TODO(Profpatsch): write a test for transcoding support,
-   # since it is prone to break
+```suggestion
+    networking.nftables.flushRuleset = mkEnableOption (lib.mdDoc "Flush the entire ruleset on each reload.");
+```
