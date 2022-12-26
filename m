@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netmaker: init at 0.17.1
-Date: Mon, 26 Dec 2022 08:28:46 +0000
-Message-ID: <207802.c1364995782@nixpkgs.nixlore.dev>
-In-Reply-To: <207802@nixpkgs.nixlore.dev>
-References: <207802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepgit: init at 4.3
+Date: Mon, 26 Dec 2022 08:28:47 +0000
+Message-ID: <207812.c1364995789@nixpkgs.nixlore.dev>
+In-Reply-To: <207812@nixpkgs.nixlore.dev>
+References: <207812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207802#issuecomment-1364995782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207812#issuecomment-1364995789
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
