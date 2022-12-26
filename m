@@ -1,24 +1,17 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fend: 1.1.1 -> 1.1.3
-Date: Mon, 26 Dec 2022 23:10:25 +0000
-Message-ID: <198803.r1230246057@nixpkgs.nixlore.dev>
-In-Reply-To: <198803@nixpkgs.nixlore.dev>
-References: <198803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mgmt, nex: init at unstable
+Date: Mon, 26 Dec 2022 23:40:41 +0000
+Message-ID: <198963.c1365509415@nixpkgs.nixlore.dev>
+In-Reply-To: <198963@nixpkgs.nixlore.dev>
+References: <198963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198803#pullrequestreview-1230246057
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198963#issuecomment-1365509415
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Compiles and new features work for me on aarch64-darwin
-
-```
-> @plain_number 5 m / (3 s)
-1.6666666666
-```
-
-Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1605
