@@ -1,81 +1,115 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sway: 1.7 -> 1.8
-Date: Mon, 26 Dec 2022 16:35:51 +0000
-Message-ID: <207842.patch.9896c8830321@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/modules/sway: Add cap_sys_nice by default
+Date: Mon, 26 Dec 2022 16:35:52 +0000
+Message-ID: <207842.patch.4ecd21c00aed@nixpkgs.nixlore.dev>
 In-Reply-To: <207842@nixpkgs.nixlore.dev>
 References: <207842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207842/commits/9896c8830321c1ec6e1e6b5232c0e023db8d2fb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207842/commits/4ecd21c00aedbaa8813b940d43ce4e6a3f6de53b
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-- Sway: https://github.com/swaywm/sway/releases/tag/1.8
-- wlroots: https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/0.16.0
+The capability `CAP_SYS_NICE` can be set since Sway 1.8 to improve
+scheduling: https://github.com/swaywm/sway/pull/6994
 
-Known user-facing breaking changes:
-- Manufacturer names in output identifiers might have changed:
-  https://gitlab.freedesktop.org/wlroots/wlroots/-/merge_requests/3541#note_1384124
-- The output dpms command has been deprecated (superseded by output power):
-  https://github.com/swaywm/sway/pull/7083
+This is optional but we decided to enable it by default as it is useful.
+It has some security implications though (but the capabilities are only
+for the Sway process itself since we don't make them inheritable).
+The definition of `CAP_SYS_NICE` from capabilities(7):
+```
+* Lower the process nice value (nice(2), setpriority(2)) and change the
+  nice value for arbitrary processes;
+* set real-time scheduling policies for calling process, and set
+  scheduling policies and priorities for arbitrary processes
+  (sched_setscheduler(2), sched_setparam(2), sched_setattr(2));
+* set CPU affinity for arbitrary processes (sched_setaffinity(2));
+* set I/O scheduling class and priority for arbitrary processes
+  (ioprio_set(2));
+* apply migrate_pages(2) to arbitrary processes and allow processes to
+  be migrated to arbitrary nodes;
+* apply move_pages(2) to arbitrary processes;
+* use the MPOL_MF_MOVE_ALL flag with mbind(2) and move_pages(2).
+```
+
+This should help avoiding some stuttering as well as the "your
+compositor is too slow" warnings from libinput.
 ---
- .../window-managers/sway/default.nix             | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ nixos/modules/programs/sway.nix                    | 14 ++++++++++++--
+ pkgs/applications/window-managers/sway/wrapper.nix |  7 +++++--
+ 2 files changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index 61925e4ed0be..e49edbd19093 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, substituteAll, swaybg
- , meson, ninja, pkg-config, wayland-scanner, scdoc
--, wayland, libxkbcommon, pcre, json_c, libevdev
-+, wayland, libxkbcommon, pcre2, json_c, libevdev
- , pango, cairo, libinput, libcap, pam, gdk-pixbuf, librsvg
--, wlroots, wayland-protocols, libdrm
-+, wlroots_0_16, wayland-protocols, libdrm
- , nixosTests
+diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+index b0a766dd055f..f7ace1e208fb 100644
+--- a/nixos/modules/programs/sway.nix
++++ b/nixos/modules/programs/sway.nix
+@@ -32,6 +32,7 @@ let
+     withBaseWrapper = cfg.wrapperFeatures.base;
+     withGtkWrapper = cfg.wrapperFeatures.gtk;
+     isNixOS = true;
++    useSetcapWrapper = true;
+   };
+ in {
+   options.programs.sway = {
+@@ -133,8 +134,17 @@ in {
+         '';
+       };
+     };
+-    security.polkit.enable = true;
+-    security.pam.services.swaylock = {};
++    security = {
++      wrappers.sway = {
++        program = "sway-setcap";
++        source = "${swayPackage.unwrapped}/bin/sway";
++        capabilities = "cap_sys_nice+ep";
++        owner = "root";
++        group = "root";
++      };
++      polkit.enable = true;
++      pam.services.swaylock = {};
++    };
+     hardware.opengl.enable = mkDefault true;
+     fonts.enableDefaultFonts = mkDefault true;
+     programs.dconf.enable = mkDefault true;
+diff --git a/pkgs/applications/window-managers/sway/wrapper.nix b/pkgs/applications/window-managers/sway/wrapper.nix
+index 42384fa06ae2..8f2a8e66054a 100644
+--- a/pkgs/applications/window-managers/sway/wrapper.nix
++++ b/pkgs/applications/window-managers/sway/wrapper.nix
+@@ -7,6 +7,7 @@
  # Used by the NixOS module:
  , isNixOS ? false
  
--, enableXWayland ? true
-+, enableXWayland ? true, xorg
- , systemdSupport ? stdenv.isLinux
++, useSetcapWrapper ? false
+ , enableXWayland ? true
  , dbusSupport ? true
- , dbus
-@@ -23,13 +23,13 @@ let sd-bus-provider = if systemdSupport then "libsystemd" else "basu"; in
+ }:
+@@ -17,6 +18,7 @@ with lib;
  
- stdenv.mkDerivation rec {
-   pname = "sway-unwrapped";
--  version = "1.7";
-+  version = "1.8";
+ let
+   sway = sway-unwrapped.override { inherit isNixOS enableXWayland; };
++  swayBinary = if useSetcapWrapper then "sway-setcap" else "${sway}/bin/sway";
+   baseWrapper = writeShellScriptBin "sway" ''
+      set -o errexit
+      if [ ! "$_SWAY_WRAPPER_ALREADY_EXECUTED" ]; then
+@@ -26,9 +28,9 @@ let
+      fi
+      if [ "$DBUS_SESSION_BUS_ADDRESS" ]; then
+        export DBUS_SESSION_BUS_ADDRESS
+-       exec ${sway}/bin/sway "$@"
++       exec ${swayBinary} "$@"
+      else
+-       exec ${if !dbusSupport then "" else "${dbus}/bin/dbus-run-session"} ${sway}/bin/sway "$@"
++       exec ${if !dbusSupport then "" else "${dbus}/bin/dbus-run-session"} ${swayBinary} "$@"
+      fi
+    '';
+ in symlinkJoin {
+@@ -55,6 +57,7 @@ in symlinkJoin {
+   '';
  
-   src = fetchFromGitHub {
-     owner = "swaywm";
-     repo = "sway";
-     rev = version;
--    sha256 = "0ss3l258blyf2d0lwd7pi7ga1fxfj8pxhag058k7cmjhs3y30y5l";
-+    hash = "sha256-r5qf50YK0Wl0gFiFdSE/J6ZU+D/Cz32u1mKzOqnIuJ0=";
+   passthru = {
++    unwrapped = sway;
+     inherit (sway.passthru) tests;
+     providedSessions = [ "sway" ];
    };
- 
-   patches = [
-@@ -59,12 +59,14 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    wayland libxkbcommon pcre json_c libevdev
-+    wayland libxkbcommon pcre2 json_c libevdev
-     pango cairo libinput libcap pam gdk-pixbuf librsvg
-     wayland-protocols libdrm
--    (wlroots.override { inherit enableXWayland; })
-+    (wlroots_0_16.override { inherit enableXWayland; })
-   ] ++ lib.optionals dbusSupport [
-     dbus
-+  ] ++ lib.optionals enableXWayland [
-+    xorg.xcbutilwm
-   ];
- 
-   mesonFlags =
