@@ -1,27 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/qemu-vm: refactor bootDisk using make-disk-image
-Date: Mon, 26 Dec 2022 11:11:37 +0000
-Message-ID: <207039.rc1057195851@nixpkgs.nixlore.dev>
-In-Reply-To: <207039.patch.614b83a3285c@nixpkgs.nixlore.dev>
-References: <207039@nixpkgs.nixlore.dev> <207039.patch.614b83a3285c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfaketime: 0.9.9 -> 0.9.10
+Date: Mon, 26 Dec 2022 11:57:19 +0000
+Message-ID: <206860.c1365118715@nixpkgs.nixlore.dev>
+In-Reply-To: <206860@nixpkgs.nixlore.dev>
+References: <206860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#discussion_r1057195851
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206860#issuecomment-1365118715
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -361,10 +393,55 @@ in
-> [...]
-> +          lib.mdDoc ''
-> +            The boot partition to be used to mount /boot filesystem.
-> +            In legacy boots, this should be null.
-> +            By default, in EFI boot, it is the first partition of the boot device.
-> +          '';
-> +      };
-> +
-> +    virtualisation.rootDevice =
+> Drop patch no-date-in-gzip-man-page.patch as changes made upstream.
 
-this option may not be totally "finished"
+Can you put that in the commit message please? And also in the commit message, why you're adding that new patch?
