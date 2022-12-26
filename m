@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: init at 1.18.0-rc1-1
-Date: Mon, 26 Dec 2022 21:04:18 +0000
-Message-ID: <207796.rc1057344450@nixpkgs.nixlore.dev>
-In-Reply-To: <207796.patch.14d25dc0ef0c@nixpkgs.nixlore.dev>
-References: <207796@nixpkgs.nixlore.dev> <207796.patch.14d25dc0ef0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netmaker: init at 0.17.1
+Date: Mon, 26 Dec 2022 21:06:20 +0000
+Message-ID: <207802.rc1057344712@nixpkgs.nixlore.dev>
+In-Reply-To: <207802.patch.d328e92f3d51@nixpkgs.nixlore.dev>
+References: <207802@nixpkgs.nixlore.dev> <207802.patch.d328e92f3d51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207796#discussion_r1057344450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207802#discussion_r1057344712
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/applications/networking/netmaker/default.nix b/pkgs/applications/networking/netmaker/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
+> +  ];
 > +
-> +  src = fetchurl {
-> +    name = "${pname}-src-${version}.tar.gz";
-> +    url = "https://codeberg.org/attachments/976c426a-3e04-49ff-9762-47fab50624a3";
-> +    hash = "sha256-kreBMHlMVB1UeG67zMbszGrgjaROateCRswH7GrKnEw=";
-> +  };
+> +  nativeBuildInputs = [pkg-config];
 > +
-> +  postInstall = old.postInstall + ''
+> +  meta = with lib; {
+> +    description = "WireGuard automation from homelab to enterprise";
+> +    homepage = "https://netmaker.io";
+> +    changelog = "https://github.com/${src.owner}/${src.repo}/-/releases/v${version}";
 
 ```suggestion
-  postInstall = old.postInstall or "" + ''
+    changelog = "https://github.com/gravitl/netmaker/-/releases/v${version}";
 ```
