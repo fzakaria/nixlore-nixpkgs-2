@@ -1,70 +1,34 @@
-From: "Colin Arnott" <colin@urandom.co.uk>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] allmark: init at 0.10.0
-Date: Mon, 26 Dec 2022 02:06:06 +0000
-Message-ID: <207781.patch.28354ec5d1d9@nixpkgs.nixlore.dev>
-In-Reply-To: <207781@nixpkgs.nixlore.dev>
-References: <207781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] shellcheck: add override for newer version
+Date: Mon, 26 Dec 2022 02:14:56 +0000
+Message-ID: <207764.rc1057030110@nixpkgs.nixlore.dev>
+In-Reply-To: <207764.rc1057019612@nixpkgs.nixlore.dev>
+References: <207764@nixpkgs.nixlore.dev> <207764.rc1057019612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207781/commits/28354ec5d1d97494982d1b2405b50911173c3aaf
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207764#discussion_r1057030110
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are using buildGoPackage, because upstream is not a module: see
-andreaskoch/allmark#36.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18071,7 +18071,8 @@ with pkgs;
+>      shards;
+>  
+>    shellcheck = callPackage ../development/tools/shellcheck {
+> -    inherit (__splicedPackages.haskellPackages) ShellCheck;
+> +    # inherit (__splicedPackages.haskellPackages) ShellCheck;
+> +    ShellCheck = __splicedPackages.haskellPackages.ShellCheck_0_9_0;
 
-Fixes #206256
----
- pkgs/servers/allmark/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/servers/allmark/default.nix
+It used to be that `shellcheck` was always the newest version but that override was dropped for some reason. (IIRC it was somewhere in the haskell tooling outside this repo)
 
-diff --git a/pkgs/servers/allmark/default.nix b/pkgs/servers/allmark/default.nix
-new file mode 100644
-index 000000000000..439e064b2aff
---- /dev/null
-+++ b/pkgs/servers/allmark/default.nix
-@@ -0,0 +1,27 @@
-+{ buildGoPackage, fetchFromGitHub, lib }:
-+
-+buildGoPackage rec {
-+  pname = "allmark";
-+  version = "0.10.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "andreaskoch";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-JfNn/e+cSq1pkeXs7A2dMsyhwOnh7x2bwm6dv6NOjLU=";
-+  };
-+
-+  goPackagePath = "github.com/andreaskoch/allmark";
-+
-+  postInstall = ''
-+    mv $out/bin/{cli,allmark}
-+  '';
-+
-+  meta = with lib; {
-+    description = "A cross-platform markdown web server";
-+    homepage = "https://allmark.io";
-+    changelog = "https://github.com/andreaskoch/allmark/-/releases/v${version}";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ urandom ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b260e9ac45a..b9d91b5a0f3d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23679,6 +23679,8 @@ with pkgs;
- 
-   alerta-server = callPackage ../servers/monitoring/alerta { };
- 
-+  allmark = callPackage ../servers/allmark {};
-+
-   alps = callPackage ../servers/alps { };
- 
-   apache-directory-server = callPackage ../servers/ldap/apache-directory-server {};
+> Is there some reason you think that ShellCheck should be "special" in this regard, and have the top-level package be the latest version (as opposed to whatever version is in the LTS)?
+
+TBH I think this is looking at it wrong. LTS tracking is only relevant because this happens to be written in haskell which is a detail users most likely don't care about. Is there a reason to not have the newest version of this  tool? 
+
+I did the same PR a year ago: https://github.com/NixOS/nixpkgs/pull/147780
+
+>  It generally creates more work for the Haskell team to have packages tracking a version not in the LTS ...
+
+Is there any way to have `pkgs.shellcheck` be independent of `haskellPackages`, e.g switch to using a FOD for the deps?
