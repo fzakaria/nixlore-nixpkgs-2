@@ -1,42 +1,76 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Colin Arnott" <colin@urandom.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] karmor: init at 0.11.1
-Date: Mon, 26 Dec 2022 04:36:26 +0000
-Message-ID: <207794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] karmor: init at 0.11.1
+Date: Mon, 26 Dec 2022 04:36:27 +0000
+Message-ID: <207794.patch.1f7515621e26@nixpkgs.nixlore.dev>
+In-Reply-To: <207794@nixpkgs.nixlore.dev>
+References: <207794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207794/commits/1f7515621e2623a4ef7c36b3b16d88487929cfd7
 X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 Fixes #207517
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207794
-base-commit: 8ba56d7c0d7490680f2d51ba46a141eca7c46afa
+ .../networking/cluster/karmor/default.nix     | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/karmor/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/karmor/default.nix b/pkgs/applications/networking/cluster/karmor/default.nix
+new file mode 100644
+index 000000000000..886a6855f1f9
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/karmor/default.nix
+@@ -0,0 +1,36 @@
++{ buildGoModule, fetchFromGitHub, installShellFiles, lib }:
++
++buildGoModule rec {
++  pname = "karmor";
++  version = "0.11.1";
++
++  src = fetchFromGitHub {
++    owner = "kubearmor";
++    repo = "kubearmor-client";
++    rev = "v${version}";
++    hash = "sha256-s1G5ZcXtjL9TxYpEUvnqiQXaY7OFUwCDXFongRM48Xk=";
++  };
++
++  vendorHash = "sha256-VvjcGiBxK2OVvIEc/ScwUT6zJZTccnXu/JfXKXc5WNY=";
++
++  nativeBuildInputs = [installShellFiles];
++
++  # integration tests require network access
++  doCheck = false;
++
++  postInstall = ''
++    mv $out/bin/{kubearmor-client,karmor}
++    installShellCompletion --cmd karmor \
++      --bash <($out/bin/karmor completion bash) \
++      --fish <($out/bin/karmor completion fish) \
++      --zsh  <($out/bin/karmor completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "A client tool to help manage KubeArmor";
++    homepage = "https://kubearmor.io";
++    changelog = "https://github.com/${src.owner}/${src.repo}/-/releases/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ urandom ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1623a08256a3..86321ee16916 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30253,6 +30253,8 @@ with pkgs;
+ 
+   kiln = callPackage ../applications/misc/kiln { };
+ 
++  karmor = callPackage ../applications/networking/cluster/karmor {};
++
+   kubernetes-code-generator = callPackage ../development/tools/kubernetes-code-generator {};
+ 
+   kubernetes-controller-tools = callPackage ../development/tools/kubernetes-controller-tools { };
