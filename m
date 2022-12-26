@@ -1,15 +1,23 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord-canary: Failed to load libwayland-cursor.so.0.
-Date: Mon, 26 Dec 2022 18:05:30 +0000
-Message-ID: <207820.c1365313156@nixpkgs.nixlore.dev>
-In-Reply-To: <207820@nixpkgs.nixlore.dev>
-References: <207820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "treewide: use nativeBuildInputs with runCommand instead of inlining"
+Date: Mon, 26 Dec 2022 18:06:16 +0000
+Message-ID: <207852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207820#issuecomment-1365313156
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207852
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library should be from `nixpkgs#wayland /nix/store/miklmfs1s6im3iwh072bb40fpl3x8sjy-wayland-1.21.0/lib/libwayland-cursor.so.0.21.0`
+Reverts NixOS/nixpkgs#206775
+
+Breaks installer tests, see https://hydra.nixos.org/build/203100465/nixlog/47
+
+Don't see an obvious fix so let's just revert for now and figure it out later.
+
+CC @SuperSandro2000
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207852
+base-commit: d72cf7be4825be52c905c816f8d49e1a25bfddc7
