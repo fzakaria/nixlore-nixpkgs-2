@@ -1,15 +1,27 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "p-h" <p-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
-Date: Mon, 26 Dec 2022 18:34:35 +0000
-Message-ID: <207115.c1365351964@nixpkgs.nixlore.dev>
-In-Reply-To: <207115@nixpkgs.nixlore.dev>
-References: <207115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ulogd: init at 2.0.8
+Date: Mon, 26 Dec 2022 18:51:00 +0000
+Message-ID: <207453.rc1057320748@nixpkgs.nixlore.dev>
+In-Reply-To: <207453.rc1056739702@nixpkgs.nixlore.dev>
+References: <207453@nixpkgs.nixlore.dev> <207453.rc1056739702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#issuecomment-1365351964
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207453#discussion_r1057320748
+X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to ping me on irc or matrix if you need help getting things working. It should just work but I’m available to help.
+> diff --git a/pkgs/tools/text/sgml/linuxdoc-tools/default.nix b/pkgs/tools/text/sgml/linuxdoc-tools/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    ("--enable-docs=txt info lyx html rtf" + lib.optionalString withLatex " pdf")
+> +  ];
+> +
+> +  LEX="flex";
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/linuxdoc \
+> +      --prefix PATH : "${lib.makeBinPath buildInputs}:$out/bin" \
+
+I reduced the amount of things added to the path, but I couldn't fix the rest.
