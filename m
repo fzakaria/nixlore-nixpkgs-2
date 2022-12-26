@@ -1,17 +1,39 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gonic: init
-Date: Mon, 26 Dec 2022 09:41:52 +0000
-Message-ID: <207106.c1365040434@nixpkgs.nixlore.dev>
-In-Reply-To: <207106@nixpkgs.nixlore.dev>
-References: <207106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
+Date: Mon, 26 Dec 2022 10:21:52 +0000
+Message-ID: <207308.rc1057179005@nixpkgs.nixlore.dev>
+In-Reply-To: <207308.patch.7157bd797b11@nixpkgs.nixlore.dev>
+References: <207308@nixpkgs.nixlore.dev> <207308.patch.7157bd797b11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207106#issuecomment-1365040434
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#discussion_r1057179005
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -23,104 +23,125 @@ rec {
+> [...]
+> +              gradleWithToolchains =
+> +                let
+> +                  toolchains = [ jdk11 jdk17 ];
+> +                in
+> +                  if !runToolchainTest then null
+> +                  else if javaToolchains == toolchains then gradle # Avoids infinite recursion
+> +                  else builder (args // { javaToolchains = [ jdk11 jdk17 ]; });
+> +            };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1603
+Would `lib.optionalAttrs` work here instead of the `null` checking?
+
+```suggestion
+            passthru.tests = lib.optionalAttrs ((callPackage ./tests.nix { }) {
+              inherit gradle;
+              gradleWithToolchains =
+                let
+                  toolchains = [ jdk11 jdk17 ];
+                in
+                  if javaToolchains == toolchains then gradle # Avoids infinite recursion
+                  else builder (args // { javaToolchains = [ jdk11 jdk17 ]; });
+            });
+```
