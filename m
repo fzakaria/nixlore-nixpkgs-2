@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: use the correct ZFS version
-Date: Thu, 22 Dec 2022 00:20:09 +0000
-Message-ID: <195805.c1362245337@nixpkgs.nixlore.dev>
-In-Reply-To: <195805@nixpkgs.nixlore.dev>
-References: <195805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wg-quick: use nftables if enabled
+Date: Mon, 26 Dec 2022 00:36:47 +0000
+Message-ID: <195945.c1364766159@nixpkgs.nixlore.dev>
+In-Reply-To: <195945@nixpkgs.nixlore.dev>
+References: <195945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195805#issuecomment-1362245337
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195945#issuecomment-1364766159
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Luflosi I would advise to write a GRUB+ZFS if you have some time, it would be very helpful to get this merged.
+@ncfavier the PR is merged now
