@@ -1,43 +1,35 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Gabriella Gonzalez" <Gabriel439@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.builder: Temporarily disable build
-Date: Mon, 26 Dec 2022 01:52:49 +0000
-Message-ID: <207776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.builder: Temporarily disable build
+Date: Mon, 26 Dec 2022 01:52:50 +0000
+Message-ID: <207776.patch.8b9dc6d71c05@nixpkgs.nixlore.dev>
+In-Reply-To: <207776@nixpkgs.nixlore.dev>
+References: <207776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207776/commits/8b9dc6d71c057481b052aaed17988e566fc8cc75
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… until we can figure out why it's being rebuilt for seemingly unrelated changes.
+… until we can figure out why it's being rebuilt for seemingly
+unrelated changes.
 
 See: https://github.com/NixOS/nixpkgs/pull/206951#issuecomment-1364760917
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207776
-base-commit: ec827584b78a0c5c3c4b464820a9959f1685e18a
+ nixos/modules/profiles/macos-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
+index 0cbac3bd61fe..380103f30087 100644
+--- a/nixos/modules/profiles/macos-builder.nix
++++ b/nixos/modules/profiles/macos-builder.nix
+@@ -89,7 +89,7 @@ in
+     in
+       script.overrideAttrs (old: {
+         meta = (old.meta or { }) // {
+-          platforms = lib.platforms.darwin;
++          platforms = [];
+         };
+       });
+ 
