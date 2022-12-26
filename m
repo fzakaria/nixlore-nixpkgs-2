@@ -1,54 +1,43 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "j0lol" <j0lol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: grafana started to listen globally by default instead of only on localhost (22.05 -> 22.11)
-Date: Mon, 26 Dec 2022 00:59:17 +0000
-Message-ID: <207769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shipwright: init at 7.0.2
+Date: Mon, 26 Dec 2022 01:00:19 +0000
+Message-ID: <207770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207769
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207770
+X-GitHub-Login: j0lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Description of changes
 
-#191768 changed on which address Grafana listens by default. Previously (under 22.05) it was localhost only and it was necessary to explicitly adjust this if so desired. Now (with 22.11) Grafana is listening on all IPs.
+The Ship of Harkinian is a port of Ocarina of Time.
 
-Previously:
+https://www.shipofharkinian.com
 
-https://github.com/NixOS/nixpkgs/blob/79e63f30ed2ff36cd0d9c2f7dadae5925c1a65db/nixos/modules/services/monitoring/grafana.nix#L293-L297
+###### Things done
 
-```
-[root@stats:~]# ss -tlnp | grep -E "State|grafana"
-State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                  
-LISTEN 0      4096       127.0.0.1:3000      0.0.0.0:*    users:(("grafana-server",pid=774,fd=8))
-```
-
-New default is to listen on all IPs:
-https://github.com/NixOS/nixpkgs/blob/becdf0edefcd52c13a60994f264f779b89bdf708/nixos/modules/services/monitoring/grafana.nix#L366-L370
-
-```
-[root@stats:~]# ss -tlnp | grep -E "State|grafana"
-State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                     
-LISTEN 0      4096               *:3000            *:*    users:(("grafana-server",pid=286547,fd=11))
-```
-
-Without enabled (and properly configured) firewall this could result in situations where people are exposing their Grafana installation unintentionally.
-
-@offline @fpletz @willibutz @globin @ma27 @Frostman @KFearsoff
-
-## Technical details
-
-```
-[root@stats:~]# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.77, NixOS, 22.11 (Raccoon), 22.11.1137.dac57a4eccf`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/207769
+GitHub: https://github.com/NixOS/nixpkgs/pull/207770
+base-commit: 8a7d5c039cacc83bd1926aaabc04d541e04a1460
