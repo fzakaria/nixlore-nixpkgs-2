@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openethereum: mark as broken
-Date: Fri, 23 Dec 2022 01:42:01 +0000
-Message-ID: <140762.closed.1671759721@nixpkgs.nixlore.dev>
-In-Reply-To: <140762@nixpkgs.nixlore.dev>
-References: <140762@nixpkgs.nixlore.dev>
+Subject: Re: haskell packages with separate bin outputs fail due to a reference cycle on aarch64-darwin
+Date: Mon, 26 Dec 2022 12:07:06 +0000
+Message-ID: <140774.c1365125932@nixpkgs.nixlore.dev>
+In-Reply-To: <140774@nixpkgs.nixlore.dev>
+References: <140774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140762
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-1365125932
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The issue reoccurs: https://hydra.nixos.org/build/203059066
