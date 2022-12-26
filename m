@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.huawei-lte-api: 1.6.9 -> 1.6.10
-Date: Mon, 26 Dec 2022 20:03:52 +0000
-Message-ID: <207858.merged.1672085032@nixpkgs.nixlore.dev>
-In-Reply-To: <207858@nixpkgs.nixlore.dev>
-References: <207858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legitify: add changelog to meta
+Date: Mon, 26 Dec 2022 20:05:17 +0000
+Message-ID: <207849.merged.1672085117@nixpkgs.nixlore.dev>
+In-Reply-To: <207849@nixpkgs.nixlore.dev>
+References: <207849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207849
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d16d58203114cee1bb9361dec9e028b57d85a543.
+Merged into master as bd7410c0e9f7c294cfd2286a84e79179a9323481.
