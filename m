@@ -1,39 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] shellcheck: add override for newer version
-Date: Mon, 26 Dec 2022 00:14:03 +0000
-Message-ID: <207764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] shellcheck, haskellPackages.ShellCheck: add maintainer
+Date: Mon, 26 Dec 2022 00:14:04 +0000
+Message-ID: <207764.patch.4cb228c88c6d@nixpkgs.nixlore.dev>
+In-Reply-To: <207764@nixpkgs.nixlore.dev>
+References: <207764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207764/commits/4cb228c88c6d45d025da3776c79be143f0e3c1b9
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207764
-base-commit: 8e64bf5a2261e536ee8a84d7d57f96fe4ed3925f
+ .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 ++
+ pkgs/development/tools/shellcheck/default.nix                   | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index bc676fba5460..563be6fa4337 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -444,6 +444,8 @@ package-maintainers:
+     - time-domain
+   utdemir:
+     - nix-tree
++  zowoq:
++    - ShellCheck
+ 
+ unsupported-platforms:
+   Allure:                                       [ platforms.darwin ]
+diff --git a/pkgs/development/tools/shellcheck/default.nix b/pkgs/development/tools/shellcheck/default.nix
+index 4bf5113ec1a6..59b744e21df1 100644
+--- a/pkgs/development/tools/shellcheck/default.nix
++++ b/pkgs/development/tools/shellcheck/default.nix
+@@ -46,6 +46,6 @@ let
+ 
+ in
+   overrideMeta shellcheck (old: {
+-    maintainers = with lib.maintainers; [ Profpatsch ];
++    maintainers = with lib.maintainers; [ Profpatsch zowoq ];
+     outputsToInstall = [ "bin" "man" "doc" ];
+   })
