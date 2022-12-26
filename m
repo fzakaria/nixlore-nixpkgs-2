@@ -1,19 +1,19 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbedtls: fix static builds
-Date: Mon, 26 Dec 2022 09:23:01 +0000
-Message-ID: <207805.r1229980276@nixpkgs.nixlore.dev>
-In-Reply-To: <207805@nixpkgs.nixlore.dev>
-References: <207805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tablib: 3.2.1 -> 3.3.0
+Date: Mon, 26 Dec 2022 09:24:14 +0000
+Message-ID: <207711.r1229980931@nixpkgs.nixlore.dev>
+In-Reply-To: <207711@nixpkgs.nixlore.dev>
+References: <207711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207805#pullrequestreview-1229980276
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207711#pullrequestreview-1229980931
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, result/bin/selftest works for pkgsMusl.pkgsStatic.mbedtls
+Change looks good to me.
 
-Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
