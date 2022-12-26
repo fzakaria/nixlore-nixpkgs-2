@@ -1,26 +1,30 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.go gccgo bootstrap
-Date: Mon, 26 Dec 2022 10:23:55 +0000
-Message-ID: <207681.c1365065141@nixpkgs.nixlore.dev>
-In-Reply-To: <207681@nixpkgs.nixlore.dev>
-References: <207681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk3: add missing libXdamage
+Date: Mon, 26 Dec 2022 10:37:36 +0000
+Message-ID: <207821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207681#issuecomment-1365065141
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207821
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case gccgo falls behind too much to build the latest go version, I see multiple ways to handle it:
+This fixes a regression introduced in this PR:
 
-- Just let it break; As long as we're just using it for native musl, anything is an improvement
-- Keep the latest version that _can_ be built with gccgo around and lock `pkgsMusl.go` to that version.
-- Backport patches to make the latest version build. These will appear rather quickly, since other distributions are using gccgo for bootstrapping go (Alpine, [spack](https://github.com/spack/spack/pull/30350))
-- A go compiler build only takes few minutes, not hours. We could build gccgo 12 -> go 1.20 -> go 1.22. And I doubt that gccgo will fall behind by more than 4 versions
-- Switch back to some other bootstrap option, like back to the upstream binaries (they can be used for musl with [gcompat](https://git.adelielinux.org/adelie/gcompat) if needed)
+- https://github.com/NixOS/nixpkgs/pull/118479
 
-It seems that the Go team is also involved in the development of gccgo and issues and documentation related to gccgo are partially handled by the Go team as well.
-https://github.com/golang/gofrontend
-https://go.dev/doc/install/gccgo
-https://go.dev/doc/install/source#bootstrapFromGccgo
+[libXdamage is an optional dependency](https://gitlab.gnome.org/search?search=xdamage&project_id=665&group_id=8&search_code=true&repository_ref=gtk-3-24), however this is needed for XEmbed tray icons on MATE to work properly. This is already enabled in all other distributions ([1](https://salsa.debian.org/gnome-team/gtk3/-/blob/19ee51b8275b60e9f4c111ac99cb360598526858/debian/control#L39) [2](https://src.fedoraproject.org/rpms/gtk3/blob/041edbdb36900261950bb4444a35f9eebb304d53/f/gtk3.spec#_55) [3](https://github.com/archlinux/svntogit-packages/blob/580584efb898100f56ea4864cfdb9d7c8ea47643/trunk/PKGBUILD#L40) [4](https://code.opensuse.org/package/gtk3/blob/5b687ac35a0fb93b9b4c6240a2a844eaa84fc660/f/gtk3.spec#_87) [5](https://github.com/gentoo/gentoo/blob/3a8e29270689a0265e2a95d7382b37cf9a8983c9/x11-libs/gtk%2B/gtk%2B-3.24.36.ebuild#L54)) except us, this is also already required in gtk4.
+
+- Fixes #122053
+- Fixes https://github.com/mate-desktop/mate-panel/issues/1225
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207821
+base-commit: a6737a24480abe888a4335fc7b36e1b04f3eec55
