@@ -1,15 +1,17 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcamera: 0.0.1 -> 0.0.3
-Date: Mon, 26 Dec 2022 20:53:59 +0000
-Message-ID: <207045.c1365453996@nixpkgs.nixlore.dev>
-In-Reply-To: <207045@nixpkgs.nixlore.dev>
-References: <207045@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.8.1_=E2=86=92_1.8.9?=
+Date: Mon, 26 Dec 2022 20:58:22 +0000
+Message-ID: <206653.c1365454924@nixpkgs.nixlore.dev>
+In-Reply-To: <206653@nixpkgs.nixlore.dev>
+References: <206653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207045#issuecomment-1365453996
-X-GitHub-Login: lorenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206653#issuecomment-1365454924
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we backport this to 22.11 to fix the PipeWire crashes or do I need to cherry-pick the relevant fix for PipeWire crashing?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1604
