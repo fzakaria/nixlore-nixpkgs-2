@@ -1,17 +1,15 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-whisper-cpp: init at 1.0.4
-Date: Sun, 25 Dec 2022 22:36:10 +0000
-Message-ID: <205008.c1364747571@nixpkgs.nixlore.dev>
-In-Reply-To: <205008@nixpkgs.nixlore.dev>
-References: <205008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-connect-go: 1.3.1 -> 1.4.1
+Date: Mon, 26 Dec 2022 14:51:12 +0000
+Message-ID: <204825.merged.1672066272@nixpkgs.nixlore.dev>
+In-Reply-To: <204825@nixpkgs.nixlore.dev>
+References: <204825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205008#issuecomment-1364747571
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204825
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM. Did someone try on aarch64-darwin?
-
-I can check the build, again. Is there a suitable test to ensure it works correctly?
+Merged into master as 4c20b48ed96471f212a401919c2b0e0ac9004b93.
