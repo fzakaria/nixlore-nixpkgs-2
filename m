@@ -1,64 +1,87 @@
 From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jami-daemon: 20221031.1308.130cc26 -> 20221220.0956.79e1207
-Date: Mon, 26 Dec 2022 06:48:06 +0000
-Message-ID: <207806.patch.ec5432af8cf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pjsip-jami: add CVE patches
+Date: Mon, 26 Dec 2022 06:48:07 +0000
+Message-ID: <207806.patch.38eb013da022@nixpkgs.nixlore.dev>
 In-Reply-To: <207806@nixpkgs.nixlore.dev>
 References: <207806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207806/commits/ec5432af8cf8e71f894a162c2e33facb81cbf8ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207806/commits/38eb013da022127161dad544554a06fa51a06d34
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/jami/client.nix        | 9 ---------
- .../networking/instant-messengers/jami/default.nix       | 4 ++--
- 2 files changed, 2 insertions(+), 11 deletions(-)
+ .../instant-messengers/jami/default.nix       | 31 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/jami/client.nix b/pkgs/applications/networking/instant-messengers/jami/client.nix
-index 2ce1aba4af55..f76d9ee9f12a 100644
---- a/pkgs/applications/networking/instant-messengers/jami/client.nix
-+++ b/pkgs/applications/networking/instant-messengers/jami/client.nix
-@@ -2,7 +2,6 @@
- , src
- , jami-meta
- , lib
--, fetchpatch
- , stdenv
- , pkg-config
- , cmake
-@@ -31,14 +30,6 @@ stdenv.mkDerivation {
- 
-   sourceRoot = "source/client-qt";
- 
--  patches = [
--    (fetchpatch {
--      name = "fix-build-without-webengine.patch";
--      url = "https://git.jami.net/savoirfairelinux/jami-client-qt/-/commit/9b2dbb64eaa9256f800dfa69d897545f4b0affd2.patch";
--      hash = "sha256-lgDlSlXIjtdymBa7xSe1PabSK9DnSG5KnJggOLWyn+A=";
--    })
--  ];
--
-   preConfigure = ''
-     echo 'const char VERSION_STRING[] = "${version}";' > src/app/version.h
-   '';
 diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
-index d4a1e8749ecf..452d78f708dc 100644
+index 452d78f708dc..ea898c0da8c9 100644
 --- a/pkgs/applications/networking/instant-messengers/jami/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/jami/default.nix
-@@ -12,11 +12,11 @@
- }:
+@@ -3,7 +3,8 @@
+ , callPackage
+ , fetchFromGitHub
+ , fetchzip
+-, ffmpeg
++, fetchpatch
++, ffmpeg_5
+ , pjsip
+ , opendht
+ , jack
+@@ -40,7 +41,7 @@ let
+   readLinesToList = with builtins; file: filter (s: isString s && stringLength s > 0) (split "\n" (readFile file));
+ in
+ rec {
+-  ffmpeg-jami = (ffmpeg.override rec {
++  ffmpeg-jami = (ffmpeg_5.override rec {
+     version = "5.0.1";
+     branch = version;
+     sha256 = "sha256-KN8z1AChwcGyDQepkZeAmjuI73ZfXwfcH/Bn+sZMWdY=";
+@@ -50,7 +51,14 @@ rec {
+       patch-src = src + "/daemon/contrib/src/ffmpeg/";
+     in
+     {
+-      patches = old.patches ++ (map (x: patch-src + x) (readLinesToList ./config/ffmpeg_patches));
++      patches = old.patches ++ (map (x: patch-src + x) (readLinesToList ./config/ffmpeg_patches)) ++
++        # SDL2 recently changed their versioning
++        [
++          (fetchpatch {
++            url = "https://git.videolan.org/?p=ffmpeg.git;a=patch;h=e5163b1d34381a3319214a902ef1df923dd2eeba";
++            hash = "sha256-nLhP2+34cj5EgpnUrePZp60nYAxmbhZAEDfay4pBVk0=";
++          })
++        ];
+       configureFlags = old.configureFlags
+         ++ (readLinesToList ./config/ffmpeg_args_common)
+         ++ lib.optionals stdenv.isLinux (readLinesToList ./config/ffmpeg_args_linux)
+@@ -72,7 +80,20 @@ rec {
+         sha256 = "sha256-N7jn4qen+PgFiVkTFi2HSWhx2QPHwAYMtnrpE/ptDVc=";
+       };
  
- let
--  version = "20221031.1308.130cc26";
-+  version = "20221220.0956.79e1207";
+-      patches = (map (x: patch-src + x) (readLinesToList ./config/pjsip_patches));
++      patches = (map (x: patch-src + x) (readLinesToList ./config/pjsip_patches)) ++ [
++        (fetchpatch {
++          name = "CVE-2022-23537.patch";
++          url = "https://github.com/pjsip/pjproject/commit/d8440f4d711a654b511f50f79c0445b26f9dd1e1.patch";
++          sha256 = "sha256-7ueQCHIiJ7MLaWtR4+GmBc/oKaP+jmEajVnEYqiwLRA=";
++        })
++        (fetchpatch {
++          name = "CVE-2022-23547.patch";
++          url = "https://github.com/pjsip/pjproject/commit/bc4812d31a67d5e2f973fbfaf950d6118226cf36.patch";
++          sha256 = "sha256-bpc8e8VAQpfyl5PX96G++6fzkFpw3Or1PJKNPKl7N5k=";
++        })
++      ];
++
++      patchFlags = [ "-p1" "-l" ];
  
-   src = fetchzip {
-     url = "https://dl.jami.net/release/tarballs/jami_${version}.tar.gz";
--    hash = "sha256-+xpSoSsG+G+w8+g0FhXx+6Phroj83ijW8xWvYO+kdqY=";
-+    hash = "sha256-AQgz2GqueFG+yK42zJ9MzvP4BddGt0BFb+cIoA6Fif8=";
+       configureFlags = (readLinesToList ./config/pjsip_args_common)
+         ++ lib.optionals stdenv.isLinux (readLinesToList ./config/pjsip_args_linux);
+@@ -88,6 +109,6 @@ rec {
+   };
  
-     stripRoot = false;
-     postFetch = ''
+   jami-client = qt6Packages.callPackage ./client.nix {
+-    inherit version src jami-meta ffmpeg-jami;
++    inherit version src ffmpeg-jami jami-meta;
+   };
+ }
