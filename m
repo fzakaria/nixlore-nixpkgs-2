@@ -1,67 +1,42 @@
-From: "SnIcK" <ido.samuelson@gmail.com>
+From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libusb1: add option to build with examples
-Date: Mon, 26 Dec 2022 22:53:13 +0000
-Message-ID: <207880.patch.fff47fb03946@nixpkgs.nixlore.dev>
-In-Reply-To: <207880@nixpkgs.nixlore.dev>
-References: <207880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nanosaur2: init at 2.1.0, nanosaur: fix build
+Date: Mon, 26 Dec 2022 23:16:19 +0000
+Message-ID: <207881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207880/commits/fff47fb03946e6036bad1a7e22de2d47aed1c211
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207881
+X-GitHub-Login: luxzeitlos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libusb1/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index f7f1633ed446..326ee3028158 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , fetchpatch
- , autoreconfHook
-@@ -8,6 +9,7 @@
- , libobjc
- , IOKit
- , Security
-+, withExamples ? false
- , withStatic ? false
- }:
- 
-@@ -31,12 +33,20 @@ stdenv.mkDerivation rec {
- 
-   dontDisableStatic = withStatic;
- 
--  configureFlags = lib.optional (!enableUdev) "--disable-udev";
-+  configureFlags =
-+    lib.optional (!enableUdev) "--disable-udev"
-+    ++ lib.optional (withExamples) "--enable-examples-build";
- 
-   preFixup = lib.optionalString enableUdev ''
-     sed 's,-ludev,-L${lib.getLib udev}/lib -ludev,' -i $out/lib/libusb-1.0.la
-   '';
- 
-+  postInstall = lib.optionalString withExamples ''
-+    mkdir -p $out/{bin,sbin,examples/bin}
-+    cp -r examples/.libs/* $out/examples/bin
-+    ln -s $out/examples/bin/fxload $out/sbin/fxload
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://libusb.info/";
-     description = "cross-platform user-mode USB device library";
-@@ -45,6 +55,6 @@ stdenv.mkDerivation rec {
-     '';
-     platforms = platforms.all;
-     license = licenses.lgpl21Plus;
--    maintainers = with maintainers; [ prusnak ];
-+    maintainers = with maintainers; [ prusnak realsnick ];
-   };
- }
+Add [Nanosaur 2](https://github.com/jorio/Nanosaur2) package. (We already have nanosaur1, this is 99% identical).
+Also we change the Nanosaur package to be identical.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207881
+base-commit: 2901df4b7528b8c490fdd97f08cf61722d0372cd
