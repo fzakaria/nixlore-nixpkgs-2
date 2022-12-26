@@ -1,16 +1,22 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libusb1 - enable build with examples
-Date: Mon, 26 Dec 2022 22:31:25 +0000
-Message-ID: <207381.c1365490820@nixpkgs.nixlore.dev>
-In-Reply-To: <207381@nixpkgs.nixlore.dev>
-References: <207381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] New python packages batch
+Date: Mon, 26 Dec 2022 22:58:48 +0000
+Message-ID: <207420.rc1057358430@nixpkgs.nixlore.dev>
+In-Reply-To: <207420.patch.807a91eb8a8b@nixpkgs.nixlore.dev>
+References: <207420@nixpkgs.nixlore.dev> <207420.patch.807a91eb8a8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207381#issuecomment-1365490820
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420#discussion_r1057358430
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i was trying to follow these instructions, sorry for messing it up... 
-Should i just create my branch out of the staging branch and create a new PR for the staging branch?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -12634,6 +12634,15 @@
+>      githubId = 893474;
+>      name = "Stefan Wiehler";
+>    };
+> +  sephi = {
+
+Put this change in a separate commit.
