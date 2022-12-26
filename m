@@ -1,31 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gonic: init
-Date: Mon, 26 Dec 2022 21:16:40 +0000
-Message-ID: <207106.rc1057346196@nixpkgs.nixlore.dev>
-In-Reply-To: <207106.patch.8118e3de43d2@nixpkgs.nixlore.dev>
-References: <207106@nixpkgs.nixlore.dev> <207106.patch.8118e3de43d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-fiddle: init 0.31.0
+Date: Mon, 26 Dec 2022 21:18:04 +0000
+Message-ID: <207505.rc1057346465@nixpkgs.nixlore.dev>
+In-Reply-To: <207505.patch.b75aad03d4ff@nixpkgs.nixlore.dev>
+References: <207505@nixpkgs.nixlore.dev> <207505.patch.b75aad03d4ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207106#discussion_r1057346196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207505#discussion_r1057346465
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/gonic.nix b/nixos/modules/services/audio/gonic.nix
-> @@ -0,0 +1,81 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +with lib;
-> +
-> +let
-> +  cfg = config.services.gonic;
-> +  settingsFormat = pkgs.formats.keyValue { mkKeyValue = lib.generators.mkKeyValueDefault {} " ";
-> +                                           listsAsDuplicateKeys = true; };
+> diff --git a/pkgs/development/tools/electron-fiddle/default.nix b/pkgs/development/tools/electron-fiddle/default.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +buildFHSUserEnv {
+> +  name = "electron-fiddle";
+> +  runScript = "${electron}/bin/electron ${unwrapped}/lib/electron-fiddle/resources/app.asar";
+> +  extraInstallCommands = ''
+> +    mkdir -p "$out/share/icons/hicolor/scalable/apps"
+> +    ln -s "${unwrapped}/share/icons/hicolor/scalable/apps/electron-fiddle.svg" "$out/share/icons/hicolor/scalable/apps/"
+> +    mkdir -p "$out/share/applications"
+> +    cat <<EOF > "$out/share/applications/electron-fiddle.desktop"
 
-```suggestion
-  settingsFormat = pkgs.formats.keyValue {
-    mkKeyValue = lib.generators.mkKeyValueDefault {} " ";
-    listsAsDuplicateKeys = true;
-  };
-```
+Please use makeDesktopFile
