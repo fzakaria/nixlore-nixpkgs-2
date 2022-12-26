@@ -1,27 +1,26 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepgit: init at 4.3
-Date: Mon, 26 Dec 2022 22:47:16 +0000
-Message-ID: <207812.rc1057357153@nixpkgs.nixlore.dev>
-In-Reply-To: <207812.rc1057345203@nixpkgs.nixlore.dev>
-References: <207812@nixpkgs.nixlore.dev> <207812.rc1057345203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libusb1: add option to build with examples
+Date: Mon, 26 Dec 2022 22:53:11 +0000
+Message-ID: <207880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207812#discussion_r1057357153
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207880
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/deepgit/default.nix b/pkgs/applications/version-management/deepgit/default.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A tool to investigate the history of source code";
-> +    homepage = "https://www.syntevo.com/deepgit";
-> +    changelog = "https://www.syntevo.com/deepgit/changelog.txt";
-> +    license = {
-> +      fullName = "License Agreement";
-> +      url = "${src}/license.html";
+recreate PR on `staging` branch
 
-digging through their website, no; I could not find anything other than their terms of service publicly available, but this looks like a pretty standard unfree license. there is no provided source, other than java bytecode.
+added withExamples to build all examples into examples/bin.
+
+since the fxload package is outdated and source code moved to libusb's examples. I believe it is better to build fxload here and have it install to /sbin similarly to how fxload package does it.
+
+this version of fxload supports USB3 devices.
+
+Previous PR: https://github.com/NixOS/nixpkgs/pull/207513
+Issue:: https://github.com/NixOS/nixpkgs/issues/207381
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207880
+base-commit: a6737a24480abe888a4335fc7b36e1b04f3eec55
