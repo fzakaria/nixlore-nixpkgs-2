@@ -1,17 +1,26 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-av1: 1.2.1 -> 1.4.1
-Date: Mon, 26 Dec 2022 11:29:33 +0000
-Message-ID: <207624.r1230041624@nixpkgs.nixlore.dev>
-In-Reply-To: <207624@nixpkgs.nixlore.dev>
-References: <207624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iay: add module; iay: add myself as a maintainer
+Date: Mon, 26 Dec 2022 11:43:06 +0000
+Message-ID: <207797.rc1057205570@nixpkgs.nixlore.dev>
+In-Reply-To: <207797.patch.93224c214eb3@nixpkgs.nixlore.dev>
+References: <207797@nixpkgs.nixlore.dev> <207797.patch.93224c214eb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207624#pullrequestreview-1230041624
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207797#discussion_r1057205570
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/iay.nix b/nixos/modules/programs/iay.nix
+> @@ -0,0 +1,38 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
+> +
+> +let
+> +  cfg = config.programs.iay;
+> +
 
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+```suggestion
+```
