@@ -1,34 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shellcheck: add override for newer version
-Date: Mon, 26 Dec 2022 22:10:23 +0000
-Message-ID: <207764.rc1057353272@nixpkgs.nixlore.dev>
-In-Reply-To: <207764.rc1057019612@nixpkgs.nixlore.dev>
-References: <207764@nixpkgs.nixlore.dev> <207764.rc1057019612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] public-inbox: 1.8.0 -> 1.9.0
+Date: Mon, 26 Dec 2022 22:22:10 +0000
+Message-ID: <207879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207764#discussion_r1057353272
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207879
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18071,7 +18071,8 @@ with pkgs;
->      shards;
->  
->    shellcheck = callPackage ../development/tools/shellcheck {
-> -    inherit (__splicedPackages.haskellPackages) ShellCheck;
-> +    # inherit (__splicedPackages.haskellPackages) ShellCheck;
-> +    ShellCheck = __splicedPackages.haskellPackages.ShellCheck_0_9_0;
+###### Description of changes
 
-> Those overrides actually exist within nixpkgs
+- [X] Update to [public-inbox 1.9.0](https://public-inbox.org/meta/2022-08-21T023659Z-public-inbox-1.9.0-rele@sed/)
+- [X] Fix git make tests fail (TODO: reenable those tests once Git 2.39 is available in Nixpkgs)
+- [X] Fix `InlineC` support by correctly including `stdenv.cc` instead of `stdenv.cc.cc` in `public-inbox`'s environment.
+- [ ] Support the new `public-inbox-netd` superserver?
 
-Oh, thanks. I had looked through haskell-modules history but I forgot about the scripts in maintainers.
+###### Things done
 
-> Not sure if shellcheck was in there at that point.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Looks like it was: bf3a3b62e4a98d3b721ff222d7a457e3c013aaf5
-
-> Maybe we can introduce a policy that any maintainer of a package is allowed to enter their package there ...
-
-I'm not maintaining it currently but if this approach makes things easier I can add myself. My haskell knowledge is rather limited so I probably won't be of much use if the package breaks in a non-trivial way.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207879
+base-commit: 4ae814f720030aab86dfd6f4372a57da54da8427
