@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.statmake: 0.5.1 -> 0.6.0
-Date: Mon, 26 Dec 2022 17:54:41 +0000
-Message-ID: <207846.r1230186657@nixpkgs.nixlore.dev>
+Date: Mon, 26 Dec 2022 17:54:47 +0000
+Message-ID: <207846.merged.1672077287@nixpkgs.nixlore.dev>
 In-Reply-To: <207846@nixpkgs.nixlore.dev>
 References: <207846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207846#pullrequestreview-1230186657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207846
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as eb5955d4930f4c5f269311da92e900f7e0a6f197.
