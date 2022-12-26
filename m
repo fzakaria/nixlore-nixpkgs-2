@@ -1,41 +1,43 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: =?utf-8?q?Michal_Koutensk=C3=BD?= <michal@koutensky.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gonic: 0.15.0 -> 0.15.1
-Date: Mon, 26 Dec 2022 09:40:09 +0000
-Message-ID: <207819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gonic: 0.15.0 -> 0.15.1
+Date: Mon, 26 Dec 2022 09:40:10 +0000
+Message-ID: <207819.patch.995446431e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <207819@nixpkgs.nixlore.dev>
+References: <207819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207819/commits/995446431e8a155b5a7b1c32c637537532e927b0
 X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog](https://github.com/sentriz/gonic/releases/tag/v0.15.1)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207819
-base-commit: f9ffb733866df159b7719cb45f43763ea6f75e9b
+ pkgs/servers/gonic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/gonic/default.nix b/pkgs/servers/gonic/default.nix
+index 6e53286fcd58..552d2d455bea 100644
+--- a/pkgs/servers/gonic/default.nix
++++ b/pkgs/servers/gonic/default.nix
+@@ -12,17 +12,17 @@
+ 
+ buildGoModule rec {
+   pname = "gonic";
+-  version = "0.15.0";
++  version = "0.15.1";
+   src = fetchFromGitHub {
+     owner = "sentriz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-sTvdMLa7rwrTRDH5DR5nJCzzbtXM9y8mq63CNR1lVfI=";
++    sha256 = "sha256-xq2Xk5iAKq+ttYYDNef0P3ewURmn/arTNhVc0I5gHLY=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ taglib zlib ];
+-  vendorSha256 = "sha256-B9qzhh7FKkZPfuylxlyNP0blU5sjGwM6bLsw+vFkkb4=";
++  vendorSha256 = "sha256-+PUKPqW+ER7mmZXrDIc0cE4opoTxA3po3WXSeZO+Xwo=";
+ 
+   # TODO(Profpatsch): write a test for transcoding support,
+   # since it is prone to break
