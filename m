@@ -1,17 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freesweep: small cleanup
-Date: Mon, 26 Dec 2022 19:49:17 +0000
-Message-ID: <207860.r1230214634@nixpkgs.nixlore.dev>
-In-Reply-To: <207860@nixpkgs.nixlore.dev>
-References: <207860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.huawei-lte-api: 1.6.9 -> 1.6.10
+Date: Mon, 26 Dec 2022 19:50:36 +0000
+Message-ID: <207858.c1365404959@nixpkgs.nixlore.dev>
+In-Reply-To: <207858@nixpkgs.nixlore.dev>
+References: <207858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207860#pullrequestreview-1230214634
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207858#issuecomment-1365404959
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 207858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+  3 packages built:
+
+- home-assistant-component-tests.huawei_lte
+- python310Packages.huawei-lte-api
+- python39Packages.huawei-lte-api
