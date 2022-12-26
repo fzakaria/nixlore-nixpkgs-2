@@ -1,17 +1,24 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "ERAGON007" <ERAGON007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freedv: 1.8.5 -> 1.8.6
-Date: Mon, 26 Dec 2022 12:39:44 +0000
-Message-ID: <207807.r1230073108@nixpkgs.nixlore.dev>
-In-Reply-To: <207807@nixpkgs.nixlore.dev>
-References: <207807@nixpkgs.nixlore.dev>
+Subject: Package apache
+Date: Mon, 26 Dec 2022 12:43:33 +0000
+Message-ID: <207825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207807#pullrequestreview-1230073108
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207825
+X-GitHub-Login: ERAGON007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+_This project basically contains the apache http server (httpd), and the useful programs that come with it, including but not limited to [ ab (Apache benchmark) - apachectl - apxs, ... ]_
 
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://httpd.apache.org/docs/2.4/programs/
+* source URL: https://github.com/apache/httpd
+* license: Apache-2.0 license 
+* platforms: MS-DOS(Windows), unix, linux, darwin, netBSD
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207825
