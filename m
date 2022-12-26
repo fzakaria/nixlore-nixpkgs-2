@@ -1,31 +1,15 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-daemon: fix typo
-Date: Mon, 26 Dec 2022 18:15:02 +0000
-Message-ID: <207856.patch.35cd11e395c6@nixpkgs.nixlore.dev>
-In-Reply-To: <207856@nixpkgs.nixlore.dev>
-References: <207856@nixpkgs.nixlore.dev>
+Subject: Re: freshrss installation is not working
+Date: Mon, 26 Dec 2022 18:16:24 +0000
+Message-ID: <207728.c1365334796@nixpkgs.nixlore.dev>
+In-Reply-To: <207728@nixpkgs.nixlore.dev>
+References: <207728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207856/commits/35cd11e395c67bdb47fdce543915f2e5fb463d2d
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207728#issuecomment-1365334796
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/nix-daemon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index f9f0736efcb9..ada5dbf87f29 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -609,7 +609,7 @@ in
- 
-                 By default, pseudo-features `nixos-test`, `benchmark`,
-                 and `big-parallel` used in Nixpkgs are set, `kvm`
--                is also included in it is available.
-+                is also included if it is available.
-               '';
-             };
- 
+could you please verify the installation with `sqlite` first? After this we should debug the `postgresql`. I currently using the  sqlite successfully.
