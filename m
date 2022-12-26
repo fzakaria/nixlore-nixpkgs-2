@@ -1,17 +1,24 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-monitored: init + nixos module
-Date: Mon, 26 Dec 2022 10:25:35 +0000
-Message-ID: <207108.c1365066111@nixpkgs.nixlore.dev>
-In-Reply-To: <207108@nixpkgs.nixlore.dev>
-References: <207108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scrcpy: 1.24 -> 1.25
+Date: Mon, 26 Dec 2022 11:04:43 +0000
+Message-ID: <207242.rc1057193609@nixpkgs.nixlore.dev>
+In-Reply-To: <207242.patch.548e82d650b9@nixpkgs.nixlore.dev>
+References: <207242@nixpkgs.nixlore.dev> <207242.patch.548e82d650b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207108#issuecomment-1365066111
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207242#discussion_r1057193609
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000 for another excellent review.
+> diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
+> @@ -52,6 +53,9 @@ stdenv.mkDerivation rec {
+>  
+>      # runtime dep on `adb` to push the server
+>      wrapProgram "$out/bin/scrcpy" --prefix PATH : "${platform-tools}/bin"
+> +  '' + lib.optionals stdenv.isLinux ''
 
-I've added an option to the module to specify a fallback package, but I don't know how to append it to the PATH. Can you point me to an example?
+```suggestion
+  '' + lib.optionalString stdenv.isLinux ''
+```
