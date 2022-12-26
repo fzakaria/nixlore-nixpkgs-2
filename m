@@ -1,15 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HIP: can't use GPU with official Tensorflow or PyTorch ROCM containers with Ryzen 5600G
-Date: Mon, 26 Dec 2022 14:05:54 +0000
-Message-ID: <207109.c1365209806@nixpkgs.nixlore.dev>
-In-Reply-To: <207109@nixpkgs.nixlore.dev>
-References: <207109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadnix: 0.1.8 -> 1.0.0
+Date: Mon, 26 Dec 2022 14:49:56 +0000
+Message-ID: <207241.merged.1672066196@nixpkgs.nixlore.dev>
+In-Reply-To: <207241@nixpkgs.nixlore.dev>
+References: <207241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207109#issuecomment-1365209806
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207241
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, this is interesting. I didn't realize ``nix shell`` was supposed to propagate. That explains a lot and may be linked to some of the issues I've had in #206995.
+Merged into master as 7d23b13948062476b30296cd51556162669b5ede.
