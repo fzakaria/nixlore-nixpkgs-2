@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: debug symbols (`enableDebugging` and `separateDebugInfo`) broken on darwin
-Date: Mon, 26 Dec 2022 08:14:57 +0000
-Message-ID: <207816.c1364987815@nixpkgs.nixlore.dev>
-In-Reply-To: <207816@nixpkgs.nixlore.dev>
-References: <207816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.1.2 -> 0.2.0
+Date: Mon, 26 Dec 2022 08:17:04 +0000
+Message-ID: <207792.r1229943479@nixpkgs.nixlore.dev>
+In-Reply-To: <207792@nixpkgs.nixlore.dev>
+References: <207792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207816#issuecomment-1364987815
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207792#pullrequestreview-1229943479
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #203380
+Approved.
+
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
