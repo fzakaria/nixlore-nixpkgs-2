@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lf: 27 -> 28
-Date: Mon, 26 Dec 2022 07:58:05 +0000
-Message-ID: <207814.c1364974063@nixpkgs.nixlore.dev>
-In-Reply-To: <207814@nixpkgs.nixlore.dev>
-References: <207814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] epkowa: add plugin for GT-X750, Perfection 4490 scanner
+Date: Mon, 26 Dec 2022 08:01:52 +0000
+Message-ID: <207734.merged.1672041712@nixpkgs.nixlore.dev>
+In-Reply-To: <207734@nixpkgs.nixlore.dev>
+References: <207734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207814#issuecomment-1364974063
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207734
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1600
+Merged into release-22.11 as 84f56979312d5d24b18669afdadd677e05c6362e.
