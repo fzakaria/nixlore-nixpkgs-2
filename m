@@ -1,15 +1,15 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haven-cli: 2.2.3 -> 3.0.0
-Date: Mon, 26 Dec 2022 15:00:18 +0000
-Message-ID: <207573.merged.1672066818@nixpkgs.nixlore.dev>
-In-Reply-To: <207573@nixpkgs.nixlore.dev>
-References: <207573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weggli: init at 0.2.4
+Date: Mon, 26 Dec 2022 15:04:42 +0000
+Message-ID: <207828.c1365236889@nixpkgs.nixlore.dev>
+In-Reply-To: <207828@nixpkgs.nixlore.dev>
+References: <207828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207573
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207828#issuecomment-1365236889
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b32e5370c23ce3e6d842c67389a87d43d8753b5.
+@ofborg build weggli
