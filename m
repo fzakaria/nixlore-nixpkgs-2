@@ -1,17 +1,15 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scrcpy: 1.24 -> 1.25
-Date: Mon, 26 Dec 2022 04:29:33 +0000
-Message-ID: <207242.c1364876480@nixpkgs.nixlore.dev>
-In-Reply-To: <207242@nixpkgs.nixlore.dev>
-References: <207242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/podman: add autoPrune option
+Date: Mon, 26 Dec 2022 05:01:25 +0000
+Message-ID: <207544.c1364887937@nixpkgs.nixlore.dev>
+In-Reply-To: <207544@nixpkgs.nixlore.dev>
+References: <207544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207242#issuecomment-1364876480
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207544#issuecomment-1364887937
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This breaks the `x86_64-darwin` build?
-
-Should be fixed
+@thiagokokada Next time I'd appreciate having more than an hour window to review a PR before it gets merged.
