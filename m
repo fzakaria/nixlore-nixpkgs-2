@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhoas: init at 0.51.7
-Date: Sat, 24 Dec 2022 15:01:20 +0000
-Message-ID: <203687.merged.1671894080@nixpkgs.nixlore.dev>
-In-Reply-To: <203687@nixpkgs.nixlore.dev>
-References: <203687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otel-cli: init at 0.0.20
+Date: Mon, 26 Dec 2022 08:49:20 +0000
+Message-ID: <203582.c1365006472@nixpkgs.nixlore.dev>
+In-Reply-To: <203582@nixpkgs.nixlore.dev>
+References: <203582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203687
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203582#issuecomment-1365006472
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26d2e675fee247e13a96130ccff882d6247d0c8f.
+> Result of `nixpkgs-review pr 203582` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+This consistently reproduces differently on my `x86_64-darwin` system: (and yes, HEAD is clean and up to date)
+- `nixpkgs-review pr 203582` fails
+- `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` works
+- `nix shell .#otel-cli` works
+
+I know that macos has a very leaky sandbox, since it is usually disabled, so I am happy to take the feedback that this is broken, but it really seems like a bug in the tooling, not the derivation?
