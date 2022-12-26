@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-dock: init at 0.3.2
-Date: Sat, 24 Dec 2022 00:12:22 +0000
-Message-ID: <201362.merged.1671840742@nixpkgs.nixlore.dev>
-In-Reply-To: <201362@nixpkgs.nixlore.dev>
-References: <201362@nixpkgs.nixlore.dev>
+Subject: Re: nimble refresh throws errors about invalid certificates
+Date: Mon, 26 Dec 2022 04:20:20 +0000
+Message-ID: <201456.c1364872463@nixpkgs.nixlore.dev>
+In-Reply-To: <201456@nixpkgs.nixlore.dev>
+References: <201456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201362
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201456#issuecomment-1364872463
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae30d92744084c3ee75530ad399b01831fa2dcd9.
+Fixed at https://github.com/nim-lang/Nim/pull/20669
