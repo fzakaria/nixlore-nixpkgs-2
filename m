@@ -1,15 +1,16 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "j0lol" <j0lol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] particl-core: 0.19.2.20 -> 23.0.3.0
-Date: Mon, 26 Dec 2022 01:57:35 +0000
-Message-ID: <207747.merged.1672019855@nixpkgs.nixlore.dev>
-In-Reply-To: <207747@nixpkgs.nixlore.dev>
-References: <207747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2_net: 2.0.1 -> 2.2.0
+Date: Mon, 26 Dec 2022 02:01:29 +0000
+Message-ID: <207572.c1364808197@nixpkgs.nixlore.dev>
+In-Reply-To: <207572@nixpkgs.nixlore.dev>
+References: <207572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207747
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207572#issuecomment-1364808197
+X-GitHub-Login: j0lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afaa9e79cd6afe6da88b543f128c1360172ebd2f.
+sorry for all the force pushes, cleaning up from earlier testing. should be good now.
+edit: whoops i named the commit wrong
