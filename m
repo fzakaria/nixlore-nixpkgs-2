@@ -1,15 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "alekseysidorov" <alekseysidorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/test-driver: add wait_before_entry
-Date: Fri, 23 Dec 2022 18:46:24 +0000
-Message-ID: <170636.merged.1671821184@nixpkgs.nixlore.dev>
-In-Reply-To: <170636@nixpkgs.nixlore.dev>
-References: <170636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo2junit: init at 0.1.12
+Date: Mon, 26 Dec 2022 10:00:23 +0000
+Message-ID: <170754.c1365049151@nixpkgs.nixlore.dev>
+In-Reply-To: <170754@nixpkgs.nixlore.dev>
+References: <170754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170636
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170754#issuecomment-1365049151
+X-GitHub-Login: alekseysidorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9938dec682124e16e88a078ce2ebd5ceed60fabc.
+> Can you fix the merge conflicts?
+
+Yep, I updated version, and I replaced  `fetchFromGithub` by the `fetchCrate` because the author doesn't tag releases.
