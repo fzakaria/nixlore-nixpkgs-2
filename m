@@ -1,18 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krb5: add some key reverse-dependencies to passthru.tests
+Subject: [PATCH 0/1] bazel_5: 5.3.2 -> 5.4.0
 Date: Mon, 26 Dec 2022 19:56:50 +0000
-Message-ID: <207869@nixpkgs.nixlore.dev>
+Message-ID: <207870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207869
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207870
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Description of changes
-
-This is useful in packages with a huge number of reverse dependencies where we can't practically perform a _full_ `nixpkgs-review` for every bump.
 
 ###### Things done
 
@@ -37,5 +35,5 @@ This is useful in packages with a huge number of reverse dependencies where we c
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207869
-base-commit: 02276588573fc05e084f8a60219f2a94ddb2192d
+GitHub: https://github.com/NixOS/nixpkgs/pull/207870
+base-commit: d3b4150929d4fed7eb626695c4f78881cfcbeb9e
