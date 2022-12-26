@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfaketime: 0.9.9 -> 0.9.10
-Date: Mon, 26 Dec 2022 14:24:56 +0000
-Message-ID: <206860.r1230119848@nixpkgs.nixlore.dev>
-In-Reply-To: <206860@nixpkgs.nixlore.dev>
-References: <206860@nixpkgs.nixlore.dev>
+Subject: Re: Neovim uv_dlopen cannot open libstdc++
+Date: Mon, 26 Dec 2022 17:26:00 +0000
+Message-ID: <207003.c1365296890@nixpkgs.nixlore.dev>
+In-Reply-To: <207003@nixpkgs.nixlore.dev>
+References: <207003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206860#pullrequestreview-1230119848
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207003#issuecomment-1365296890
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+install your treesitter grammars via nix and the issue goes away.
