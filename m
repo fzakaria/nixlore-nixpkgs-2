@@ -1,15 +1,21 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freshrss installation is not working
-Date: Mon, 26 Dec 2022 18:16:24 +0000
-Message-ID: <207728.c1365334796@nixpkgs.nixlore.dev>
-In-Reply-To: <207728@nixpkgs.nixlore.dev>
-References: <207728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add wayland to library path
+Date: Mon, 26 Dec 2022 18:16:45 +0000
+Message-ID: <207854.c1365335460@nixpkgs.nixlore.dev>
+In-Reply-To: <207854@nixpkgs.nixlore.dev>
+References: <207854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207728#issuecomment-1365334796
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207854#issuecomment-1365335460
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could you please verify the installation with `sqlite` first? After this we should debug the `postgresql`. I currently using the  sqlite successfully.
+Result of `nixpkgs-review pr 207854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- discord
+- discord-canary
+- discord-ptb
