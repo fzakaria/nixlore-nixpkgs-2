@@ -1,41 +1,74 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd-stage-1: Improve test-instrumentation output
-Date: Mon, 26 Dec 2022 05:49:37 +0000
-Message-ID: <207801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd-stage-1: Improve test-instrumentation output
+Date: Mon, 26 Dec 2022 05:49:38 +0000
+Message-ID: <207801.patch.9a497aab1bcc@nixpkgs.nixlore.dev>
+In-Reply-To: <207801@nixpkgs.nixlore.dev>
+References: <207801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207801/commits/9a497aab1bcc2fc7a8acf2119df83a83290ff9ba
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-All this does is make the output of systemd-stage-1 in nixos tests match the style of stage 2 systemd. Much easier to work with when debugging tests.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207801
-base-commit: 710d6ce361dacb962f132da67d4092c138f9b7cf
+ nixos/modules/system/boot/systemd/initrd.nix   | 11 +++++++++++
+ nixos/modules/testing/test-instrumentation.nix |  8 ++++++++
+ 2 files changed, 19 insertions(+)
+
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index 31702499b0f1..196f44ccd783 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -148,6 +148,16 @@ in {
+       visible = false;
+     };
+ 
++    extraConfig = mkOption {
++      default = "";
++      type = types.lines;
++      example = "DefaultLimitCORE=infinity";
++      description = lib.mdDoc ''
++        Extra config options for systemd. See systemd-system.conf(5) man page
++        for available options.
++      '';
++    };
++
+     contents = mkOption {
+       description = lib.mdDoc "Set of files that have to be linked into the initrd";
+       example = literalExpression ''
+@@ -352,6 +362,7 @@ in {
+         "/etc/systemd/system.conf".text = ''
+           [Manager]
+           DefaultEnvironment=PATH=/bin:/sbin ${optionalString (isBool cfg.emergencyAccess && cfg.emergencyAccess) "SYSTEMD_SULOGIN_FORCE=1"}
++          ${cfg.extraConfig}
+         '';
+ 
+         "/lib/modules".source = "${modulesClosure}/lib/modules";
+diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
+index 4ab2578eb81e..028099c64643 100644
+--- a/nixos/modules/testing/test-instrumentation.nix
++++ b/nixos/modules/testing/test-instrumentation.nix
+@@ -96,6 +96,12 @@ in
+         MaxLevelConsole=debug
+       '';
+ 
++    boot.initrd.systemd.contents."/etc/systemd/journald.conf".text = ''
++      [Journal]
++      ForwardToConsole=yes
++      MaxLevelConsole=debug
++    '';
++
+     systemd.extraConfig = ''
+       # Don't clobber the console with duplicate systemd messages.
+       ShowStatus=no
+@@ -107,6 +113,8 @@ in
+       DefaultTimeoutStartSec=300
+     '';
+ 
++    boot.initrd.systemd.extraConfig = config.systemd.extraConfig;
++
+     boot.consoleLogLevel = 7;
+ 
+     # Prevent tests from accessing the Internet.
