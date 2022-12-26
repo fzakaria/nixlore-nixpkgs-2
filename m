@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: treewide: splice more nested package sets
-Date: Sun, 25 Dec 2022 08:08:42 +0000
-Message-ID: <105374.closed.1671955722@nixpkgs.nixlore.dev>
-In-Reply-To: <105374@nixpkgs.nixlore.dev>
-References: <105374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Mon, 26 Dec 2022 00:03:24 +0000
+Message-ID: <105153.c1364757424@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105374
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-1364757424
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Periodic merge from `staging-next` into `staging` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/3778003397).
