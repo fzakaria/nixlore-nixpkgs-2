@@ -1,15 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum-grs: make compatible with protobuf 4+
-Date: Mon, 26 Dec 2022 14:15:52 +0000
-Message-ID: <207752.closed.1672064152@nixpkgs.nixlore.dev>
-In-Reply-To: <207752@nixpkgs.nixlore.dev>
-References: <207752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haven-cli: 2.2.3 -> 3.0.0
+Date: Mon, 26 Dec 2022 14:21:06 +0000
+Message-ID: <207573.c1365219157@nixpkgs.nixlore.dev>
+In-Reply-To: <207573@nixpkgs.nixlore.dev>
+References: <207573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207752
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207573#issuecomment-1365219157
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 207573` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- haven-cli
