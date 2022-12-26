@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allmark: init at 0.10.0
-Date: Mon, 26 Dec 2022 08:28:43 +0000
-Message-ID: <207781.c1364995761@nixpkgs.nixlore.dev>
-In-Reply-To: <207781@nixpkgs.nixlore.dev>
-References: <207781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karmor: init at 0.11.1
+Date: Mon, 26 Dec 2022 08:28:44 +0000
+Message-ID: <207794.c1364995771@nixpkgs.nixlore.dev>
+In-Reply-To: <207794@nixpkgs.nixlore.dev>
+References: <207794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207781#issuecomment-1364995761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207794#issuecomment-1364995771
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
