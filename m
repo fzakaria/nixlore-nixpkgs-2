@@ -1,46 +1,24 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "kravemir" <kravemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2_net: 2.0.1 -> 2.2.0
-Date: Mon, 26 Dec 2022 18:06:45 +0000
-Message-ID: <207572.r1230189995@nixpkgs.nixlore.dev>
-In-Reply-To: <207572@nixpkgs.nixlore.dev>
-References: <207572@nixpkgs.nixlore.dev>
+Subject: epsonscan2 - scanning utility for Epson scanners
+Date: Mon, 26 Dec 2022 18:07:49 +0000
+Message-ID: <207853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207572#pullrequestreview-1230189995
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207853
+X-GitHub-Login: kravemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Epson Scan 2  is a scanning utility for epson printers and scanners.
 
-LGTM other than the two (new) failures, assuming these packages need to be updated to support the latest version of `SDL2_net`.
+**Metadata**
 
-Result of `nixpkgs-review pr 207572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* homepage URL: https://support.epson.net/linux/en/epsonscan2.php
+* source URL: http://support.epson.net/linux/src/scanner/epsonscan2/
+* license: [LGPL-2.1-or-later](https://spdx.org/licenses/LGPL-2.1-or-later.html)
+* platforms: linux
 
-  2 packages failed to build:
-
-- lzwolf
-- wesnoth (wesnoth-dev)
-
-  17 packages built:
-
-- SDL2_net
-- alephone
-- blobwars
-- chocolateDoom
-- crispyDoom
-- dosbox-staging
-- eternity
-- hedgewars
-- jumpnbump
-- maelstrom
-- manaplus
-- mednafen
-- mednaffe
-- opentyrian
-- prboom-plus
-- rocksndiamonds
-- ultrastardx
-
-Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207853
