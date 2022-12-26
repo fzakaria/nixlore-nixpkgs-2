@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfaketime: 0.9.9 -> 0.9.10
-Date: Mon, 26 Dec 2022 11:57:19 +0000
-Message-ID: <206860.c1365118715@nixpkgs.nixlore.dev>
-In-Reply-To: <206860@nixpkgs.nixlore.dev>
-References: <206860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackgen-nf-font: 2.7.1 -> 2.8.0
+Date: Mon, 26 Dec 2022 12:15:52 +0000
+Message-ID: <206952.r1230062551@nixpkgs.nixlore.dev>
+In-Reply-To: <206952@nixpkgs.nixlore.dev>
+References: <206952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206860#issuecomment-1365118715
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206952#pullrequestreview-1230062551
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Drop patch no-date-in-gzip-man-page.patch as changes made upstream.
+Approved.
 
-Can you put that in the commit message please? And also in the commit message, why you're adding that new patch?
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
