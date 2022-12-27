@@ -1,71 +1,39 @@
-From: "nviets" <nathan.viets@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] working R build
-Date: Tue, 27 Dec 2022 19:19:02 +0000
-Message-ID: <208004.patch.78810c6ca6c4@nixpkgs.nixlore.dev>
-In-Reply-To: <208004@nixpkgs.nixlore.dev>
-References: <208004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python310Packages.angr: 9.2.30 -> 9.2.31
+Date: Tue, 27 Dec 2022 19:19:24 +0000
+Message-ID: <208005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208004/commits/78810c6ca6c41089996dff851ea9e10bd910b5ef
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208005
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xgboost/default.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/xgboost/default.nix b/pkgs/development/libraries/xgboost/default.nix
-index ec862f3899d8..29bd0a62a146 100644
---- a/pkgs/development/libraries/xgboost/default.nix
-+++ b/pkgs/development/libraries/xgboost/default.nix
-@@ -7,8 +7,10 @@
- , doCheck ? true
- , cudaSupport ? config.cudaSupport or false
- , ncclSupport ? false
-+, rSupport ? config.rSupport or false
- , cudaPackages
- , llvmPackages
-+, R
- }:
- 
- assert ncclSupport -> cudaSupport;
-@@ -31,6 +33,8 @@ stdenv.mkDerivation rec {
-     llvmPackages.openmp
-   ] ++ lib.optionals cudaSupport [
-     cudaPackages.autoAddOpenGLRunpathHook
-+  ] ++ lib.optionals rSupport [
-+    R
-   ];
- 
-   buildInputs = [ gtest ] ++ lib.optional cudaSupport cudaPackages.cudatoolkit
-@@ -39,8 +43,10 @@ stdenv.mkDerivation rec {
-   cmakeFlags = lib.optionals doCheck [ "-DGOOGLE_TEST=ON" ]
-     ++ lib.optionals cudaSupport [ "-DUSE_CUDA=ON" "-DCUDA_HOST_COMPILER=${cudaPackages.cudatoolkit.cc}/bin/cc" ]
-     ++ lib.optionals (cudaSupport && lib.versionAtLeast cudaPackages.cudatoolkit.version "11.4.0") [ "-DBUILD_WITH_CUDA_CUB=ON" ]
--    ++ lib.optionals ncclSupport [ "-DUSE_NCCL=ON" ];
-+    ++ lib.optionals ncclSupport [ "-DUSE_NCCL=ON" ]
-+    ++ lib.optionals rSupport [ "-DR_LIB=ON" ];
- 
-+  # tests are expected to fail if rSupport is enabled
-   inherit doCheck;
- 
-   # By default, cmake build will run ctests with all checks enabled
-@@ -57,8 +63,16 @@ stdenv.mkDerivation rec {
-     cp -r ../include $out
-     cp -r ../dmlc-core/include/dmlc $out/include
-     cp -r ../rabit/include/rabit $out/include
-+  ''
-+  + lib.optionalString (!rSupport) ''
-     install -Dm755 ../lib/${libname} $out/lib/${libname}
-     install -Dm755 ../xgboost $out/bin/xgboost
-+  ''
-+  + lib.optionalString rSupport ''
-+    mkdir $out/lib
-+    cp ../lib/xgboost.so $out/lib/xgboost.so
-+  ''
-+  + ''
-     runHook postInstall
-   '';
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208005
+base-commit: d5eaa1fa3367214318dc1e3b0033ee29a69191d2
