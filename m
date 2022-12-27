@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.dsmr-parser: 0.34 -> 1.0.0
-Date: Tue, 27 Dec 2022 21:18:59 +0000
-Message-ID: <208025.patch.98f4e5d1247a@nixpkgs.nixlore.dev>
-In-Reply-To: <208025@nixpkgs.nixlore.dev>
-References: <208025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuifimanager: init at 2.3.4
+Date: Tue, 27 Dec 2022 21:19:17 +0000
+Message-ID: <208023.rc1057919668@nixpkgs.nixlore.dev>
+In-Reply-To: <208023@nixpkgs.nixlore.dev>
+References: <208023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208025/commits/98f4e5d1247a14f9258ac2319e3cba10019ede2a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208023#discussion_r1057919668
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ndokter/dsmr_parser/compare/v0.34...v1.0.0
+> diff --git a/pkgs/development/python-modules/uni-curses/default.nix b/pkgs/development/python-modules/uni-curses/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  buildInputs = [ ncurses ];
+> +  propagatedBuildInputs = [ x256 ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace './unicurses/__init__.py' \
+> +      --replace "find_library('ncursesw')" '"${ncurses}/lib/libncursesw.so.6"' \
+> +      --replace "find_library('panelw')" '"${ncurses}/lib/libpanelw.so.6"'
+> +  '';
 
-Changelog: https://github.com/ndokter/dsmr_parser/blob/v1.0.0/CHANGELOG.rst
----
- pkgs/development/python-modules/dsmr-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dsmr-parser/default.nix b/pkgs/development/python-modules/dsmr-parser/default.nix
-index 8160f31d6bc0..0bce3ebb3f3e 100644
---- a/pkgs/development/python-modules/dsmr-parser/default.nix
-+++ b/pkgs/development/python-modules/dsmr-parser/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "dsmr-parser";
--  version = "0.34";
-+  version = "1.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "ndokter";
-     repo = "dsmr_parser";
-     rev = "v${version}";
--    hash = "sha256-GO+lSgTmFgi/ljt99mteoot+p5BJnGb6ZFky5I3I6Io=";
-+    hash = "sha256-UjwrlNPnv/iBFiX65tcOZjkdC7gZsJzxxCtPdYTdl6Q=";
-   };
- 
-   propagatedBuildInputs = [
+Necessary because `ctypes.util.find_library` does not find the ncurses libraries. I couldn't find a cleaner fix, but if there is one, I'll modify it.
