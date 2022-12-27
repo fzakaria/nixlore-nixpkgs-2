@@ -1,22 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "theesm" <theesm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: fix env vars not being passed verbatim in job wrappers
-Date: Sat, 24 Dec 2022 01:25:08 +0000
-Message-ID: <179899.rc1056710809@nixpkgs.nixlore.dev>
-In-Reply-To: <179899.patch.920bfda35134@nixpkgs.nixlore.dev>
-References: <179899@nixpkgs.nixlore.dev> <179899.patch.920bfda35134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] init labplot, cantor and supporting libraries
+Date: Tue, 27 Dec 2022 20:52:13 +0000
+Message-ID: <179752.rc1057910428@nixpkgs.nixlore.dev>
+In-Reply-To: <179752.rc911444802@nixpkgs.nixlore.dev>
+References: <179752@nixpkgs.nixlore.dev> <179752.rc911444802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179899#discussion_r1056710809
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179752#discussion_r1057910428
+X-GitHub-Login: theesm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -551,4 +551,6 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
->  
->  - `haskellPackages.callHackage` and `haskellPackages.callCabal2nix` (and related functions) no longer keep a reference to the `cabal2nix` call used to generate them. As a result, they will be garbage collected more often.
->  
-> +- `services.borgbackup`: In the borg job wrapper, environment variables are now passed verbatim to the borg process, so that its process environment is the same as in the systemd service. Previously, vars were expanded in the Nix build environment for the job wrapper.
+> diff --git a/pkgs/applications/science/math/labplot/default.nix b/pkgs/applications/science/math/labplot/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    # qtmqtt
+> +    discount
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "LabPlot is a FREE, open source and cross-platform Data Visualization and Analysis software accessible to everyone";
+> +    homepage = "https://labplot.kde.org";
+> +    license = []; # ?? is it multi licenced?
 
-We want to move this to the 23.05 release notes
+```
+license = with licenses; [ asl20 bsd3 cc-by-30 cc0 gpl2Only gpl2Plus gpl3Only gpl3Plus lgpl3Plus mit];
+```
+
+should cover all licenses listed in the [LICENSES · master · Education / LabPlot · GitLab](https://invent.kde.org/education/labplot/-/tree/master/LICENSES) subdir of labplots upstream repository.
