@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: add missing libXdamage
-Date: Tue, 27 Dec 2022 16:59:02 +0000
-Message-ID: <207821.c1366044610@nixpkgs.nixlore.dev>
-In-Reply-To: <207821@nixpkgs.nixlore.dev>
-References: <207821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] draft: per-dso .so resolution cache on glibc
+Date: Tue, 27 Dec 2022 17:00:01 +0000
+Message-ID: <207893.c1366045138@nixpkgs.nixlore.dev>
+In-Reply-To: <207893@nixpkgs.nixlore.dev>
+References: <207893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207821#issuecomment-1366044610
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207893#issuecomment-1366045138
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+looks like the ofborg errors were due to patchelf relocating writable sections into non-writable segments. gonna take that down as another potential bug
