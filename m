@@ -1,28 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nanosaur2: init at 2.1.0, nanosaur: fix build
-Date: Tue, 27 Dec 2022 07:29:27 +0000
-Message-ID: <207881.rc1057491620@nixpkgs.nixlore.dev>
-In-Reply-To: <207881.patch.7f7626fd759b@nixpkgs.nixlore.dev>
-References: <207881@nixpkgs.nixlore.dev> <207881.patch.7f7626fd759b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 2.0.6 -> 2.0.8
+Date: Tue, 27 Dec 2022 07:30:42 +0000
+Message-ID: <207785.merged.1672126242@nixpkgs.nixlore.dev>
+In-Reply-To: <207785@nixpkgs.nixlore.dev>
+References: <207785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207881#discussion_r1057491620
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207785
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/nanosaur2/default.nix b/pkgs/games/nanosaur2/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    sha256 = "sha256-UY+fyn8BA/HfCd2LCj5cfGmQACKUICH6CDCW4q6YDkg=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [
-> +    SDL2
-> +    makeWrapper
-
-```suggestion
-```
+Merged into master as 476548cfd8fdef341f6bf4dec74f9322fae3b1bd.
