@@ -1,49 +1,52 @@
-From: "Lagoja" <Lagoja@users.noreply.github.com>
+From: "John Lago" <750845+Lagoja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devbox: 0.1.2 -> 0.2.0
-Date: Tue, 27 Dec 2022 02:10:52 +0000
-Message-ID: <207900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devbox: 0.1.2 -> 0.2.0
+Date: Tue, 27 Dec 2022 02:10:53 +0000
+Message-ID: <207900.patch.c5b1ad9481da@nixpkgs.nixlore.dev>
+In-Reply-To: <207900@nixpkgs.nixlore.dev>
+References: <207900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207900/commits/c5b1ad9481da1365ded6dab6103bfe1bbde385f5
 X-GitHub-Login: Lagoja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Devbox 0.2.0 Release Notes + Changelog](https://github.com/jetpack-io/devbox/releases/tag/0.2.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tested basic functionality of build by running:
-```bash
-➜  nix-build $NIXPKGS -A devbox
-/nix/store/kha5k17w8s8c6nh2ii49hmvqg5dksxm4-devbox-0.2.0
-➜  /nix/store/kha5k17w8s8c6nh2ii49hmvqg5dksxm4-devbox-0.2.0/bin/devbox version
-0.2.0
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207900
-base-commit: bfb898bc7cba02d0758aa4aca34e25075cbe2faf
+ pkgs/development/tools/devbox/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
+index f2a82621dd7b..ea24dfe5fcd3 100644
+--- a/pkgs/development/tools/devbox/default.nix
++++ b/pkgs/development/tools/devbox/default.nix
+@@ -5,25 +5,25 @@
+ }:
+ buildGoModule rec {
+   pname = "devbox";
+-  version = "0.1.2";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jetpack-io";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-AUZPMNGhYimoqcFNeYg5lj3NGDnna5XE4plC9eEDVXg=";
++    hash = "sha256-zfNVx3u4MtpVzxTK1yvLvPJcHUGcCFwZlGL0rZeCt4M=";
+   };
+ 
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X go.jetpack.io/devbox/build.Version=${version}"
++    "-X go.jetpack.io/devbox/internal/build.Version=${version}"
+   ];
+ 
+   # integration tests want file system access
+   doCheck = false;
+ 
+-  vendorHash = "sha256-tnQCRrpOI1qgsouI7pLO4gLTDwEiHZV1KeNSy07wS4o=";
++  vendorHash = "sha256-KQu1Ik15YR3R+taqOJI9jUlGiVJDkVhytxPTl4sCQOk=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
