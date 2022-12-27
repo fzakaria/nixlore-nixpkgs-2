@@ -1,91 +1,43 @@
-From: "s1341" <github@shmarya.net>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django-scim2: init at 0.17.3
-Date: Tue, 27 Dec 2022 10:19:55 +0000
-Message-ID: <207947.patch.6a31f1b36c46@nixpkgs.nixlore.dev>
-In-Reply-To: <207947@nixpkgs.nixlore.dev>
-References: <207947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nanosaur,nanosaur2,otto-matic: cleanup cmake build
+Date: Tue, 27 Dec 2022 10:23:40 +0000
+Message-ID: <207948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207947/commits/6a31f1b36c468e81eb23a60619b63308642594a1
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207948
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-scim2/default.nix   | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-scim2/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/django-scim2/default.nix b/pkgs/development/python-modules/django-scim2/default.nix
-new file mode 100644
-index 000000000000..041030a23259
---- /dev/null
-+++ b/pkgs/development/python-modules/django-scim2/default.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+
-+# propagates
-+, django
-+, dateutil
-+, scim2-filter-parser
-+, gssapi
-+, ldap
-+, sssd
-+
-+# tests
-+, mock
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "django-scim2";
-+  version = "0.17.3";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "15five";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-5zdGPpjooiFoj+2OoglXhhKsPFB/KOHvrZWZd+1nZqU=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    django
-+    dateutil
-+    scim2-filter-parser
-+    gssapi
-+    ldap
-+    sssd
-+  ];
-+
-+  pythonImportsCheck = [
-+    "django_scim"
-+  ];
-+
-+  checkInputs = [
-+    mock
-+  ];
-+
-+  meta = with lib; {
-+    description = "A SCIM 2.0 Service Provider Implementation (for Django)";
-+    homepage = "https://github.com/15five/django-scim2";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ s1341 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6f6b7ffd490f..2729d2aa908e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2594,6 +2594,8 @@ self: super: with self; {
- 
-   django-scopes = callPackage ../development/python-modules/django-scopes { };
- 
-+  django-scim2 = callPackage ../development/python-modules/django-scim2 { };
-+
-   djangoql = callPackage ../development/python-modules/djangoql { };
- 
-   django-ranged-response = callPackage ../development/python-modules/django-ranged-response { };
+Use the standard way of building cmake projects. This also removes the unnecessary build files from the output.
+
+cc @luxzeitlos
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207948
+base-commit: 942fe7ae60e92c2e00b313aad1dfdbaf4cb9f791
