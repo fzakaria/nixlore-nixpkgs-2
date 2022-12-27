@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.ezyrb: 1.3.0.post2209 -> 1.3.0.post2212
-Date: Tue, 27 Dec 2022 14:35:54 +0000
-Message-ID: <207905.merged.1672151754@nixpkgs.nixlore.dev>
-In-Reply-To: <207905@nixpkgs.nixlore.dev>
-References: <207905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_6_1: enable MGLRU
+Date: Tue, 27 Dec 2022 14:38:18 +0000
+Message-ID: <207975.c1365947840@nixpkgs.nixlore.dev>
+In-Reply-To: <207975@nixpkgs.nixlore.dev>
+References: <207975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207905
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207975#issuecomment-1365947840
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7eb9bc7645b69c53685b205efaf6cc5490b24a10.
+c.f. https://github.com/NixOS/nixpkgs/pull/205269/ for prior art
