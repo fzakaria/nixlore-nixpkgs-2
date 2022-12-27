@@ -1,27 +1,33 @@
-From: "CyborgPotato" <CyborgPotato@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neuron: 7.5 -> 8.2.1
-Date: Sat, 24 Dec 2022 04:21:58 +0000
-Message-ID: <198093.rc1056727701@nixpkgs.nixlore.dev>
-In-Reply-To: <198093.rc1056713884@nixpkgs.nixlore.dev>
-References: <198093@nixpkgs.nixlore.dev> <198093.rc1056713884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rigsofrods: 0.4.7.0 -> 2022.12
+Date: Tue, 27 Dec 2022 18:15:54 +0000
+Message-ID: <198487.c1366087396@nixpkgs.nixlore.dev>
+In-Reply-To: <198487@nixpkgs.nixlore.dev>
+References: <198487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198093#discussion_r1056727701
-X-GitHub-Login: CyborgPotato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198487#issuecomment-1366087396
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/neuron/default.nix b/pkgs/applications/science/biology/neuron/default.nix
-> @@ -1,94 +1,108 @@
-> [...]
-> -  patches = (lib.optionals (stdenv.isDarwin) [ ./neuron-carbon-disable.patch ]);
-> +  buildInputs = lib.optional useIv [
-> +    xorg.libX11
-> +    xorg.libX11.dev
-> +    xorg.libXcomposite
-> +    xorg.libXcomposite.dev
-> +    xorg.libXext
-> +    xorg.libXext.dev
+274f4725f1a builds for me but won't run:
 
-I have minimized the reqs, Xcomposite and Xext require dev, X11 doesn't. Regular Xcomposite and Xext can be removed safely and have in the latest commit
+```
+Loading library /nix/store/xq99gd3dm0a0am3zq02s5390hhy98jf3-ogre-1.11.6/lib/OGRE/Plugin_OctreeSceneManager
+Installing plugin: Octree Scene Manager
+Plugin successfully installed
+Loading library /nix/store/xq99gd3dm0a0am3zq02s5390hhy98jf3-ogre-1.11.6/lib/OGRE/Plugin_CgProgramManager
+Loading library /nix/store/xq99gd3dm0a0am3zq02s5390hhy98jf3-ogre-1.11.6/lib/OGRE/libCaelum.so
+InvalidParametersException: Option named Fixed Pipeline Enabled does not exist. in GLNativeSupport::setConfigOption at /build/source/RenderSystems/GLSupport/src/OgreGLRenderSystemCommon.cpp (line 224)
+
+
+FATAL ERROR: An internal error occured in Rigs of Rods.
+
+Technical details below:
+
+InvalidParametersException: Option named Fixed Pipeline Enabled does not exist. in GLNativeSupport::setConfigOption at /build/source/RenderSystems/GLSupport/src/OgreGLRenderSystemCommon.cpp (line 224)
+```
+
+(Intel graphics on Sway/Wayland)
