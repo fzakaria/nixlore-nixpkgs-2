@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peroxide: init at 0.5.0
-Date: Sat, 24 Dec 2022 01:22:48 +0000
-Message-ID: <181013.c1364431563@nixpkgs.nixlore.dev>
-In-Reply-To: <181013@nixpkgs.nixlore.dev>
-References: <181013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock-effects: changed source repository
+Date: Tue, 27 Dec 2022 16:34:36 +0000
+Message-ID: <180816.c1366031946@nixpkgs.nixlore.dev>
+In-Reply-To: <180816@nixpkgs.nixlore.dev>
+References: <180816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181013#issuecomment-1364431563
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180816#issuecomment-1366031946
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't hesitate to ask if you need any pointers. I'm keen to get this merged. I'd like to backport this to `22.11` as well, so consider putting the release notes in there if you don't mind.
+other repos have switched to this fork too https://repology.org/project/swaylock-effects/versions
