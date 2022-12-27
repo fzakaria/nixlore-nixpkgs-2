@@ -1,15 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] radian: init at 0.6.4
-Date: Tue, 27 Dec 2022 05:35:25 +0000
-Message-ID: <203725.c1365625770@nixpkgs.nixlore.dev>
-In-Reply-To: <203725@nixpkgs.nixlore.dev>
-References: <203725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: init at 4.1.1
+Date: Tue, 27 Dec 2022 08:21:31 +0000
+Message-ID: <204031.c1365705051@nixpkgs.nixlore.dev>
+In-Reply-To: <204031@nixpkgs.nixlore.dev>
+References: <204031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203725#issuecomment-1365625770
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204031#issuecomment-1365705051
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also be quite interested in seeing this merged. I don't know what the etiquette of adding a +1 to a PR here would be, but please take mine. I would be interested to help if required as well.
+Executing `nix run github:huantianad/nixpkgs/webcord#webcord` on my machine permitted me to log-in, text chat, voice communication, and screenshare =)
+
+I vote merge.
