@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "IndeedNotJames" <git@indeednotjames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] drone-runner-docker: 1.8.1 -> 1.8.2
-Date: Tue, 27 Dec 2022 00:11:41 +0000
-Message-ID: <207889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add indeednotjames
+Date: Tue, 27 Dec 2022 00:11:42 +0000
+Message-ID: <207889.patch.448defdc3a8d@nixpkgs.nixlore.dev>
+In-Reply-To: <207889@nixpkgs.nixlore.dev>
+References: <207889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207889/commits/448defdc3a8dfc43d62c662fdb58d6f6a51526ac
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #206161.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit e35ea936eed2fd6727e0ec9bd77d4d1f23efd8dc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207889
-base-commit: e1b816884f558821c2372ecdb6351aa9c03d5b3b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8b7c6d61f83a..0fec9eaa6de7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5995,6 +5995,12 @@
+     githubId = 37965;
+     name = "Léo Stefanesco";
+   };
++  indeednotjames = {
++    email = "nix@indeednotjames.com";
++    github = "IndeedNotJames";
++    githubId = 55066419;
++    name = "Emily Lange";
++  };
+   infinidoge = {
+     name = "Infinidoge";
+     email = "infinidoge@inx.moe";
