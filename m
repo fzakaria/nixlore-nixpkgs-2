@@ -1,17 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php80Packages.composer: 2.5.0 -> 2.5.1
-Date: Tue, 27 Dec 2022 09:10:33 +0000
-Message-ID: <207934.r1230490761@nixpkgs.nixlore.dev>
-In-Reply-To: <207934@nixpkgs.nixlore.dev>
-References: <207934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.vertica-python: 1.1.1 -> 1.2.0
+Date: Tue, 27 Dec 2022 09:12:32 +0000
+Message-ID: <207876.r1230494185@nixpkgs.nixlore.dev>
+In-Reply-To: <207876@nixpkgs.nixlore.dev>
+References: <207876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207934#pullrequestreview-1230490761
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207876#pullrequestreview-1230494185
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
