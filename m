@@ -1,54 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xauth: 1.1.0 -> 1.1.2
-Date: Tue, 27 Dec 2022 21:15:35 +0000
-Message-ID: <208022.patch.29454b186f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <208022@nixpkgs.nixlore.dev>
-References: <208022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tuifimanager: init at 2.3.4
+Date: Tue, 27 Dec 2022 21:16:45 +0000
+Message-ID: <208023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208022/commits/29454b186f9c37b108d12ce9fb886a7ac8483cf5
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208023
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- 1.1.1: https://lists.x.org/archives/xorg-announce/2021-November/003118.html
-- 1.1.2: https://lists.x.org/archives/xorg-announce/2022-April/003158.html
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
+Packaged TUIFIManager and Unicurses
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 179b50fb1ab7..1330aaa6547e 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1724,11 +1724,11 @@ self: with self; {
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xauth = callPackage ({ stdenv, pkg-config, fetchurl, libX11, libXau, libXext, libXmu, xorgproto }: stdenv.mkDerivation {
-     pname = "xauth";
--    version = "1.1";
-+    version = "1.1.2";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/app/xauth-1.1.tar.bz2";
--      sha256 = "032klzzw8r09z36x1272ssd79bcisz8j5p8gbdy111fiknvx27bd";
-+      url = "mirror://xorg/individual/app/xauth-1.1.2.tar.xz";
-+      sha256 = "0072ivzn4z59ysanz838nh8s4mcmdsx6q9xkvlfysv2k37ynmfkq";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     strictDeps = true;
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 3c496ec300b5..f2cb9661233d 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -24,7 +24,7 @@ mirror://xorg/individual/app/transset-1.0.2.tar.bz2
- mirror://xorg/individual/app/twm-1.0.10.tar.bz2
- mirror://xorg/individual/app/viewres-1.0.5.tar.bz2
- mirror://xorg/individual/app/x11perf-1.6.1.tar.bz2
--mirror://xorg/individual/app/xauth-1.1.tar.bz2
-+mirror://xorg/individual/app/xauth-1.1.2.tar.xz
- mirror://xorg/individual/app/xbacklight-1.2.3.tar.bz2
- mirror://xorg/individual/app/xcalc-1.1.0.tar.bz2
- mirror://xorg/individual/app/xclock-1.0.9.tar.bz2
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208023
+base-commit: 2ff38583236430cd9ee860d11e4cd5034d5c5eb7
