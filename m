@@ -1,27 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "anilanar" <anilanar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calico-various,calicoctl,confd-calico: init at 3.24.5
-Date: Tue, 27 Dec 2022 15:43:38 +0000
-Message-ID: <203932.r1230785221@nixpkgs.nixlore.dev>
-In-Reply-To: <203932@nixpkgs.nixlore.dev>
-References: <203932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unityhub: 2.3.2 -> 3.4.1
+Date: Tue, 27 Dec 2022 16:46:54 +0000
+Message-ID: <204005.c1366038379@nixpkgs.nixlore.dev>
+In-Reply-To: <204005@nixpkgs.nixlore.dev>
+References: <204005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203932#pullrequestreview-1230785221
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204005#issuecomment-1366038379
+X-GitHub-Login: anilanar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I ran the app, logged in. At some point, I wanted to change the project directory, so I clicked a button that was going to open a file picker. It crashed. Now I cannot open `unityhub` anymore, it crashes with a gpu related error:
 
-Version for some of the tools is not printed correctly. For instance,
 ```
-[azahi@eonwe:~/.cache/nixpkgs-review/pr-203932-3]$ ./results/calicoctl/bin/calicoctl version
-Client Version:
-Git commit:
-Unable to detect installed Calico version
+[162555:1227/174555.154527:ERROR:gpu_process_host.cc(974)] GPU process exited unexpectedly: exit_code=256
+[162555:1227/174555.354212:ERROR:gpu_process_host.cc(974)] GPU process exited unexpectedly: exit_code=256
+[162555:1227/174555.536978:ERROR:gpu_process_host.cc(974)] GPU process exited unexpectedly: exit_code=256
+[162555:1227/174555.680980:ERROR:gpu_process_host.cc(974)] GPU process exited unexpectedly: exit_code=256
+[162555:1227/174555.804655:ERROR:gpu_process_host.cc(974)] GPU process exited unexpectedly: exit_code=256
+[162555:1227/174555.934669:ERROR:gpu_process_host.cc(974)] GPU process exited unexpectedly: exit_code=256
+[162729:1227/174555.939717:ERROR:gpu_init.cc(481)] Passthrough is not supported, GL is disabled, ANGLE is 
 ```
 
-I'm guessing this is because of missing `ldflags`. It's a minor nitpick and we can ignore this. Other than that LGTM.
-
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+Not sure if this is reproducible by others or a problem on my end.
