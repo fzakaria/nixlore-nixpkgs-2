@@ -1,43 +1,116 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nanosaur,nanosaur2,otto-matic: cleanup cmake build
-Date: Tue, 27 Dec 2022 10:23:40 +0000
-Message-ID: <207948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nanosaur,nanosaur2,otto-matic: cleanup cmake build
+Date: Tue, 27 Dec 2022 10:23:41 +0000
+Message-ID: <207948.patch.89a9ff18f149@nixpkgs.nixlore.dev>
+In-Reply-To: <207948@nixpkgs.nixlore.dev>
+References: <207948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207948/commits/89a9ff18f14970a8f4138fb6e7874e8a49d08840
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Use the standard way of building cmake projects. This also removes the unnecessary build files from the output.
-
-cc @luxzeitlos
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Use the standard way of building cmake projects. This also removes the
+unnecessary build files from the output.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207948
-base-commit: 942fe7ae60e92c2e00b313aad1dfdbaf4cb9f791
+ pkgs/games/nanosaur/default.nix   | 15 +++------------
+ pkgs/games/nanosaur2/default.nix  | 15 +++------------
+ pkgs/games/otto-matic/default.nix | 17 +++++++++--------
+ 3 files changed, 15 insertions(+), 32 deletions(-)
+
+diff --git a/pkgs/games/nanosaur/default.nix b/pkgs/games/nanosaur/default.nix
+index c62fd3c5db72..32c2a0b9ecc9 100644
+--- a/pkgs/games/nanosaur/default.nix
++++ b/pkgs/games/nanosaur/default.nix
+@@ -20,21 +20,12 @@ stdenv.mkDerivation rec {
+     SDL2
+   ];
+ 
+-  configurePhase = ''
+-    runHook preConfigure
+-    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    cmake --build build
+-    runHook postBuild
+-  '';
++  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
+ 
+   installPhase = ''
+     runHook preInstall
+-    mv build $out
++    mkdir -p "$out/bin"
++    mv Nanosaur Data ReadMe.txt "$out/"
+     makeWrapper $out/Nanosaur $out/bin/Nanosaur --chdir "$out"
+     runHook postInstall
+   '';
+diff --git a/pkgs/games/nanosaur2/default.nix b/pkgs/games/nanosaur2/default.nix
+index da0e6dbe7293..e4e0919cd30c 100644
+--- a/pkgs/games/nanosaur2/default.nix
++++ b/pkgs/games/nanosaur2/default.nix
+@@ -20,21 +20,12 @@ stdenv.mkDerivation rec {
+     SDL2
+   ];
+ 
+-  configurePhase = ''
+-    runHook preConfigure
+-    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    cmake --build build
+-    runHook postBuild
+-  '';
++  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
+ 
+   installPhase = ''
+     runHook preInstall
+-    mv build $out
++    mkdir -p "$out/bin"
++    mv Nanosaur2 Data ReadMe.txt "$out/"
+     makeWrapper $out/Nanosaur2 $out/bin/Nanosaur2 --chdir "$out"
+     runHook postInstall
+   '';
+diff --git a/pkgs/games/otto-matic/default.nix b/pkgs/games/otto-matic/default.nix
+index 7523f2070e9a..17b63b263029 100644
+--- a/pkgs/games/otto-matic/default.nix
++++ b/pkgs/games/otto-matic/default.nix
+@@ -12,22 +12,23 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
+-  buildInputs = [
+-    SDL2
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     makeWrapper
+   ];
+ 
++  buildInputs = [
++    SDL2
++  ];
++
++  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/OttoMatic
+-    mv Data $out/share/OttoMatic
+-    install -Dm755 {.,$out/bin}/OttoMatic
+-    wrapProgram $out/bin/OttoMatic --chdir "$out/share/OttoMatic"
++    mkdir -p "$out/bin"
++    mv OttoMatic Data ReadMe.txt "$out/"
++    makeWrapper $out/OttoMatic $out/bin/OttoMatic --chdir "$out"
+ 
+     runHook postInstall
+   '';
