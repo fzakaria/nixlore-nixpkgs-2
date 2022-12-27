@@ -1,122 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.tenacity: 8.0.1 -> 8.1.0, python310Packages.teslajsonpy: 3.6.0 -> 3.7.0
-Date: Tue, 27 Dec 2022 17:36:08 +0000
-Message-ID: <207966.c1366067349@nixpkgs.nixlore.dev>
-In-Reply-To: <207966@nixpkgs.nixlore.dev>
-References: <207966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] repro-get: init at 0.2.1
+Date: Tue, 27 Dec 2022 17:37:06 +0000
+Message-ID: <207988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207966#issuecomment-1366067349
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207988
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 207966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  10 packages marked as broken and skipped:
+Adds `repro-get` as a package, a tool that could unlock a wider ecosystem of packages and could be useful as a fixed-output-derivation fetcher. This helps https://github.com/NixOS/nixpkgs/issues/207981
 
-- python310Packages.optuna
-- python310Packages.pymatgen-lammps
-- python310Packages.pytest-ansible
-- python310Packages.qiskit
-- python310Packages.qiskit-ibmq-provider
-- python39Packages.optuna
-- python39Packages.pymatgen-lammps
-- python39Packages.pytest-ansible
-- python39Packages.qiskit
-- python39Packages.qiskit-ibmq-provider
+###### Things done
 
-  8 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- baserow
-- python310Packages.apache-beam
-- python310Packages.celery-redbeat
-- python310Packages.dm-sonnet
-- python310Packages.tensorflow-datasets
-- python39Packages.apache-beam
-- python39Packages.dm-sonnet
-- python39Packages.tensorflow-datasets
-
-  80 packages built:
-
-- ansible (python310Packages.ansible-core)
-- ansible-later (python310Packages.ansible-later)
-- ansible-lint (python310Packages.ansible-lint)
-- ansible_2_12
-- ansible_2_13
-- apache-airflow (python310Packages.apache-airflow)
-- bikeshed
-- cve-bin-tool
-- deeptools
-- git-annex-remote-googledrive
-- home-assistant-component-tests.nibe_heatpump
-- home-assistant-component-tests.smart_meter_texas
-- hp2p
-- kargo
-- napalm
-- peering-manager
-- python310Packages.aiokef
-- python310Packages.ansible
-- python310Packages.ansible-compat
-- python310Packages.ansible-kernel
-- python310Packages.ansible-runner
-- python310Packages.atomman
-- python310Packages.castepxbin
-- python310Packages.catboost
-- python310Packages.chart-studio
-- python310Packages.cufflinks
-- python310Packages.dash
-- python310Packages.kmapper
-- python310Packages.napalm
-- python310Packages.napalm-hp-procurve
-- python310Packages.netmiko
-- python310Packages.nibe
-- python310Packages.papermill
-- python310Packages.plotly
-- python310Packages.pyathena
-- python310Packages.pymatgen
-- python310Packages.scikit-tda
-- python310Packages.shap
-- python310Packages.smart-meter-texas
-- python310Packages.sumo
-- python310Packages.synergy
-- python310Packages.tenacity
-- python310Packages.teslajsonpy
-- ttp (python310Packages.ttp)
-- python39Packages.aiokef
-- python39Packages.ansible
-- python39Packages.ansible-compat
-- python39Packages.ansible-core
-- python39Packages.ansible-kernel
-- python39Packages.ansible-later
-- python39Packages.ansible-lint
-- python39Packages.ansible-runner
-- python39Packages.apache-airflow
-- python39Packages.atomman
-- python39Packages.castepxbin
-- python39Packages.catboost
-- python39Packages.celery-redbeat
-- python39Packages.chart-studio
-- python39Packages.cufflinks
-- python39Packages.dash
-- python39Packages.kmapper
-- python39Packages.napalm
-- python39Packages.napalm-hp-procurve
-- python39Packages.netmiko
-- python39Packages.nibe
-- python39Packages.papermill
-- python39Packages.plotly
-- python39Packages.pyathena
-- python39Packages.pymatgen
-- python39Packages.scikit-tda
-- python39Packages.shap
-- python39Packages.smart-meter-texas
-- python39Packages.sumo
-- python39Packages.synergy
-- python39Packages.tenacity
-- python39Packages.teslajsonpy
-- python39Packages.ttp
-- quark-engine
-- rapid-photo-downloader
-- theharvester
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207988
+base-commit: ec52b5c4cd8e6125128d553c589e4d60ce6786e2
