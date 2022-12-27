@@ -1,19 +1,15 @@
-From: "csingley" <csingley@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tautulli: 2.10.5 -> 2.11.1
-Date: Tue, 27 Dec 2022 14:23:06 +0000
-Message-ID: <207334.r1230725686@nixpkgs.nixlore.dev>
-In-Reply-To: <207334@nixpkgs.nixlore.dev>
-References: <207334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-cd-minimal: disable `noXlibs`
+Date: Tue, 27 Dec 2022 15:19:33 +0000
+Message-ID: <207105.merged.1672154373@nixpkgs.nixlore.dev>
+In-Reply-To: <207105@nixpkgs.nixlore.dev>
+References: <207105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207334#pullrequestreview-1230725686
-X-GitHub-Login: csingley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207105
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Go forth and pump entropy out of this region
-
-Reviewed-by: csingley <csingley@users.noreply.github.com>
+Merged into master as 0d436e1bb6cfbcb04326ced13d96b8e4d737d84b.
