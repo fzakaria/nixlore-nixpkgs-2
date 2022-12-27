@@ -1,23 +1,29 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] insync: 3.3.5.40925 -> 3.8.5.50499
-Date: Tue, 27 Dec 2022 19:28:19 +0000
-Message-ID: <205954.c1366126782@nixpkgs.nixlore.dev>
-In-Reply-To: <205954@nixpkgs.nixlore.dev>
-References: <205954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
+Date: Tue, 27 Dec 2022 19:34:23 +0000
+Message-ID: <205636.rc1057875174@nixpkgs.nixlore.dev>
+In-Reply-To: <205636.rc1052254365@nixpkgs.nixlore.dev>
+References: <205636@nixpkgs.nixlore.dev> <205636.rc1052254365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205954#issuecomment-1366126782
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1057875174
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am still having trouble getting insync to start with this PR, both as-is and rebased onto nixpkgs master.  Might I be missing something?
+> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +          STNOUPGRADE = "yes";
+> +          inherit (cfg);
+> +        } // config.networking.proxy.envVars;
+> +        wantedBy = [ "multi-user.target" ];
+> +        serviceConfig = {
+> +          Restart = "on-failure";
+> +          SuccessExitStatus = "2 3 4";
+> +          RestartForceExitStatus="3 4";
 
-```
-$ nix-build -A insync-v3
-... 15 minutes of building pyside2 later ...
-$ result/bin/insync start --no-daemon
-Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
-/nix/store/xch0pgrcpmzs4pvx2iabd603hg8xmpp8-insync-3.8.4.50481/lib/insync/insync: symbol lookup error: /nix/store/xch0pgrcpmzs4pvx2iabd603hg8xmpp8-insync-3.8.4.50481/lib/insync/PySide2/plugins/platforminputcontexts/libibusplatforminputcontextplugin.so: undefined symbol: _ZdlPvm, version Qt_5
-```
+Oh, I didn't see your response. In any case, I do think that it should be restarted on failure. It's akin to a web-server and IMO those shouldn't just die forever when things go wrong.
+
+If you like, I could introduce an option `restartOnFailure` or something similar to give users the power to decide for themselves. Or if you're fine with things as they are, you can leave this resolved.
