@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-wallpaperengine: init at 2022-08-22
-Date: Tue, 27 Dec 2022 08:27:13 +0000
-Message-ID: <188136.c1365708566@nixpkgs.nixlore.dev>
-In-Reply-To: <188136@nixpkgs.nixlore.dev>
-References: <188136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-cross.nix: skip job which requires build.canExec host
+Date: Tue, 27 Dec 2022 17:43:57 +0000
+Message-ID: <188339.merged.1672163037@nixpkgs.nixlore.dev>
+In-Reply-To: <188339@nixpkgs.nixlore.dev>
+References: <188339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188136#issuecomment-1365708566
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188339
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/wallpaper-engine-on-nixos-wallpaper-engine-kde-plugin/19744/12
+Merged into master as b536d6946a80efd3de8829cc87d6940a227aafbc.
