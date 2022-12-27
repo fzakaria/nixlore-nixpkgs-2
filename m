@@ -1,17 +1,21 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: add missing libXdamage
-Date: Tue, 27 Dec 2022 09:51:55 +0000
-Message-ID: <207821.r1230527918@nixpkgs.nixlore.dev>
-In-Reply-To: <207821@nixpkgs.nixlore.dev>
-References: <207821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] public-inbox: 1.8.0 -> 1.9.0
+Date: Tue, 27 Dec 2022 10:05:13 +0000
+Message-ID: <207879.r1230538476@nixpkgs.nixlore.dev>
+In-Reply-To: <207879@nixpkgs.nixlore.dev>
+References: <207879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207821#pullrequestreview-1230527918
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207879#pullrequestreview-1230538476
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+These changes LGTM, thanks.
+
+I would prefer if it was possible to disable the `InlineC` machinery, and also if there was a `configFile` option that allowed users to avoid learning the Nix->INI DSL (especially when migrating existing config). Neither of those are directly related to this PR though, so can be tackled later.
+
+Reviewed-by: tazjin <tazjin@users.noreply.github.com>
