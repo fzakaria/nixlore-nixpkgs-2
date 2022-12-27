@@ -1,41 +1,31 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodi: 19.4 -> 19.5
-Date: Tue, 27 Dec 2022 15:43:18 +0000
-Message-ID: <207983.patch.0b3b95355a65@nixpkgs.nixlore.dev>
-In-Reply-To: <207983@nixpkgs.nixlore.dev>
-References: <207983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Peertube: add aarch64-linux support
+Date: Tue, 27 Dec 2022 15:44:55 +0000
+Message-ID: <207982.c1366000160@nixpkgs.nixlore.dev>
+In-Reply-To: <207982@nixpkgs.nixlore.dev>
+References: <207982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207983/commits/0b3b95355a65ecc81cb6b46aab82ede4dd4a4af8
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207982#issuecomment-1366000160
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/unwrapped.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Required changes:
+```diff
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e577001a3ba..964427a46ba 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -499,7 +499,7 @@ in {
+   pdns-recursor = handleTest ./pdns-recursor.nix {};
+   peerflix = handleTest ./peerflix.nix {};
+   peering-manager = handleTest ./web-apps/peering-manager.nix {};
+-  peertube = handleTestOn ["x86_64-linux"] ./web-apps/peertube.nix {};
++  peertube = handleTestOn ["aarch64-linux" "x86_64-linux"] ./web-apps/peertube.nix {};
+   pgadmin4 = handleTest ./pgadmin4.nix {};
+   pgadmin4-standalone = handleTest ./pgadmin4-standalone.nix {};
+   pgjwt = handleTest ./pgjwt.nix {};
 
-diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-index 15bf50cc571d..1dae66723379 100644
---- a/pkgs/applications/video/kodi/unwrapped.nix
-+++ b/pkgs/applications/video/kodi/unwrapped.nix
-@@ -38,15 +38,15 @@ assert usbSupport -> !udevSupport; # libusb-compat-0_1 won't be used if udev is
- assert gbmSupport || waylandSupport || x11Support;
- 
- let
--  kodiReleaseDate = "20220303";
--  kodiVersion = "19.4";
-+  kodiReleaseDate = "20221204";
-+  kodiVersion = "19.5";
-   rel = "Matrix";
- 
-   kodi_src = fetchFromGitHub {
-     owner  = "xbmc";
-     repo   = "xbmc";
-     rev    = "${kodiVersion}-${rel}";
--    sha256 = "sha256-XDtmY3KthiD91kvueQRSamBcdM7fBpRntmZX6KRsCzE=";
-+    sha256 = "sha256-vprhEPxYpY3/AsUgvPNnhBlh0Dl73ekALAblHaUKzd0=";
-   };
- 
-   ffmpeg = stdenv.mkDerivation rec {
+```
