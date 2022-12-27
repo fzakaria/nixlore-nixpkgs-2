@@ -1,29 +1,28 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.builder: Fix gratuitous rebuilds
-Date: Tue, 27 Dec 2022 03:42:34 +0000
-Message-ID: <207902.rc1057422653@nixpkgs.nixlore.dev>
-In-Reply-To: <207902.patch.474198f80850@nixpkgs.nixlore.dev>
-References: <207902@nixpkgs.nixlore.dev> <207902.patch.474198f80850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allmark: init at 0.10.0
+Date: Tue, 27 Dec 2022 03:45:26 +0000
+Message-ID: <207781.rc1057423283@nixpkgs.nixlore.dev>
+In-Reply-To: <207781.patch.28354ec5d1d9@nixpkgs.nixlore.dev>
+References: <207781@nixpkgs.nixlore.dev> <207781.patch.28354ec5d1d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207902#discussion_r1057422653
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207781#discussion_r1057423283
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
-> @@ -93,7 +93,12 @@ in
-> [...]
->        });
->  
-> -  system.stateVersion = "22.05";
-> +  system = {
-> +    # To prevent gratuitous rebuilds on each change to Nixpkgs
-> +    nixos.revision = null;
+> diff --git a/pkgs/servers/allmark/default.nix b/pkgs/servers/allmark/default.nix
+> @@ -0,0 +1,27 @@
+> +{ buildGoPackage, fetchFromGitHub, lib }:
 > +
-> +    stateVersion = "22.05";
+> +buildGoPackage rec {
+> +  pname = "allmark";
+> +  version = "0.10.0";
+> +
+> +  src = fetchFromGitHub {
+> +  owner = "andreaskoch";
 
-This is how the nixos tests set stateVersion, can we do the same here?
-
-https://github.com/NixOS/nixpkgs/blob/7c782c9bc1a7db059d98d4a5e444cd9fe5079037/nixos/modules/testing/test-instrumentation.nix#L134
+```suggestion
+    owner = "andreaskoch";
+```
