@@ -1,15 +1,15 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/trivial: Move pipe note into pipe documentation.
-Date: Mon, 07 Nov 2022 21:15:10 +0000
-Message-ID: <105984.closed.1667855710@nixpkgs.nixlore.dev>
-In-Reply-To: <105984@nixpkgs.nixlore.dev>
-References: <105984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: updates
+Date: Tue, 27 Dec 2022 03:01:54 +0000
+Message-ID: <106055.c1365572318@nixpkgs.nixlore.dev>
+In-Reply-To: <106055@nixpkgs.nixlore.dev>
+References: <106055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105984
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106055#issuecomment-1365572318
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@edwtjo Regarding #107032, what is the intended mechanism for setting custom vmoptions? I don't want to have to modify my `flake.nix` where I `import nixpkgs`, I would much prefer to have a package override.
