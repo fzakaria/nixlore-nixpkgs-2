@@ -1,21 +1,32 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darktable 4.2 fails to build with nixpkg version of lensfun 0.3.95
-Date: Tue, 27 Dec 2022 16:28:54 +0000
-Message-ID: <207610.c1366029071@nixpkgs.nixlore.dev>
-In-Reply-To: <207610@nixpkgs.nixlore.dev>
-References: <207610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-cpp: init at unstable-2021-05-11
+Date: Tue, 27 Dec 2022 16:31:57 +0000
+Message-ID: <207839.rc1057776661@nixpkgs.nixlore.dev>
+In-Reply-To: <207839.patch.16fe46f48e6a@nixpkgs.nixlore.dev>
+References: <207839@nixpkgs.nixlore.dev> <207839.patch.16fe46f48e6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207610#issuecomment-1366029071
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207839#discussion_r1057776661
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/207531 is incomplete, as it'll use the wrong version XML files, since the XML files in master are v2 and release 0.3.3 requires v1. 
+> diff --git a/pkgs/development/libraries/process-cpp/default.nix b/pkgs/development/libraries/process-cpp/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  postPatch = ''
+> +    # Disable tests, seem to fail on NixOS
+> +    sed -i '/tests/d' CMakeLists.txt
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    extra-cmake-modules
 
-I am going to create a git repo that pulls the tarball from the website and checks it into git, which will provide the correct version of the xml files
+[`extra-cmake-modules`](https://invent.kde.org/frameworks/extra-cmake-modules) != [`cmake-extras`](https://gitlab.com/ubports/development/core/cmake-extras/). This actually expects `cmake-extras` which would be a new package… Except that with `tests` not being entered due to the `postPatch` there's nothing left that actually needs its modules, so this can just be removed.
 
-or
-
-we can run the conversion script on the profiles, as is done in the flatpak: https://github.com/flathub/org.darktable.Darktable/blob/master/org.darktable.Darktable.json#L68
+[Only `pkg-config` is left as a dependency](https://gitlab.com/ubports/development/core/lib-cpp/process-cpp/-/blob/ee6d99a3278343f5fdcec7ed3dad38763e257310/CMakeLists.txt#L22):
+```suggestion
+    pkg-config
+```
