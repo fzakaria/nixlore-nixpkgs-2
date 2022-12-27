@@ -1,39 +1,43 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] john: unbreak on aarch64-darwin
-Date: Tue, 27 Dec 2022 09:35:46 +0000
-Message-ID: <207943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] john: unbreak on aarch64-darwin
+Date: Tue, 27 Dec 2022 09:35:47 +0000
+Message-ID: <207943.patch.4f248f1b5a58@nixpkgs.nixlore.dev>
+In-Reply-To: <207943@nixpkgs.nixlore.dev>
+References: <207943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207943/commits/4f248f1b5a58725e894d0559e4bd541503543aa3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207943
-base-commit: 2901df4b7528b8c490fdd97f08cf61722d0372cd
+ pkgs/tools/security/john/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/john/default.nix b/pkgs/tools/security/john/default.nix
+index 6b0d6470ff79..8409bd8d2bc3 100644
+--- a/pkgs/tools/security/john/default.nix
++++ b/pkgs/tools/security/john/default.nix
+@@ -21,6 +21,12 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/openwall/john/commit/154ee1156d62dd207aff0052b04c61796a1fde3b.patch";
+       sha256 = "sha256-3rfS2tu/TF+KW2MQiR+bh4w/FVECciTooDQNTHNw31A=";
+     })
++    (fetchpatch {
++      name = "improve-apple-clang-pseudo-intrinsics-portability.patch";
++      url = "https://github.com/openwall/john/commit/c9825e688d1fb9fdd8942ceb0a6b4457b0f9f9b4.patch";
++      excludes = [ "doc/*" ];
++      sha256 = "sha256-hgoiz7IgR4f66fMP7bV1F8knJttY8g2Hxyk3QfkTu+g=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -83,7 +89,5 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/openwall/john/";
+     maintainers = with maintainers; [ offline matthewbauer ];
+     platforms = platforms.unix;
+-    # never built on aarch64-darwin since first introduction in nixpkgs
+-    broken = stdenv.isDarwin && stdenv.isAarch64;
+   };
+ }
