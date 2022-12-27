@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg:xhost: 1.0.8 -> 1.0.9
-Date: Tue, 27 Dec 2022 21:18:11 +0000
-Message-ID: <208024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg:xhost: 1.0.8 -> 1.0.9
+Date: Tue, 27 Dec 2022 21:18:12 +0000
+Message-ID: <208024.patch.518bede442e8@nixpkgs.nixlore.dev>
+In-Reply-To: <208024@nixpkgs.nixlore.dev>
+References: <208024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208024/commits/518bede442e8be0fc668811d84c7a6df78e5f4ce
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,48 @@ Content-Transfer-Encoding: 8bit
 Adds IPv6 support into command line.
 
 Changes: https://www.spinics.net/lists/xorg/msg60787.html
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208024
-base-commit: d5f5ec1628691ba4fbc85b8fca650cac19ea8003
+ pkgs/servers/x11/xorg/default.nix   | 10 +++++-----
+ pkgs/servers/x11/xorg/tarballs.list |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 179b50fb1ab7..59d66abf994b 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -3002,17 +3002,17 @@ self: with self; {
+   }) {};
+ 
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+-  xhost = callPackage ({ stdenv, pkg-config, fetchurl, libX11, libXau, libXmu, xorgproto }: stdenv.mkDerivation {
++  xhost = callPackage ({ stdenv, pkg-config, fetchurl, libX11, libXau, libXmu, xorgproto, gettext }: stdenv.mkDerivation {
+     pname = "xhost";
+-    version = "1.0.8";
++    version = "1.0.9";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/app/xhost-1.0.8.tar.bz2";
+-      sha256 = "15n3mnd4i5kh4z32qv11580qjgvnng0wry2y753ljrqkkrbkrp52";
++      url = "mirror://xorg/individual/app/xhost-1.0.9.tar.xz";
++      sha256 = "0ib66h78ykc4zki4arh8hkcsgk1mk8yyy0ay5sdb2d908qqvb1pa";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+-    nativeBuildInputs = [ pkg-config ];
++    nativeBuildInputs = [ pkg-config gettext ];
+     buildInputs = [ libX11 libXau libXmu xorgproto ];
+     meta.platforms = lib.platforms.unix;
+   }) {};
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 3c496ec300b5..e6a9a3168897 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -43,7 +43,7 @@ mirror://xorg/individual/app/xfs-1.2.0.tar.bz2
+ mirror://xorg/individual/app/xfsinfo-1.0.6.tar.bz2
+ mirror://xorg/individual/app/xgamma-1.0.6.tar.bz2
+ mirror://xorg/individual/app/xgc-1.0.5.tar.bz2
+-mirror://xorg/individual/app/xhost-1.0.8.tar.bz2
++mirror://xorg/individual/app/xhost-1.0.9.tar.xz
+ mirror://xorg/individual/app/xinit-1.4.1.tar.bz2
+ mirror://xorg/individual/app/xinput-1.6.3.tar.bz2
+ mirror://xorg/individual/app/xkbcomp-1.4.5.tar.bz2
