@@ -1,48 +1,15 @@
-From: "Tomas Antonio Lopez" <entropy.overseer@entropic.network>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jquake: 1.8.1 -> 1.8.4
-Date: Tue, 27 Dec 2022 19:14:22 +0000
-Message-ID: <208001.patch.8041433212b0@nixpkgs.nixlore.dev>
-In-Reply-To: <208001@nixpkgs.nixlore.dev>
-References: <208001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.scikit-hep-testdata: 0.4.24 -> 0.4.25
+Date: Tue, 27 Dec 2022 19:14:39 +0000
+Message-ID: <207894.merged.1672168479@nixpkgs.nixlore.dev>
+In-Reply-To: <207894@nixpkgs.nixlore.dev>
+References: <207894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208001/commits/8041433212b00eb765186f0e2e32870efa8eb08c
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207894
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/jquake/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/misc/jquake/default.nix b/pkgs/applications/misc/jquake/default.nix
-index 22e6764beeba..36b301dc4310 100644
---- a/pkgs/applications/misc/jquake/default.nix
-+++ b/pkgs/applications/misc/jquake/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jquake";
--  version = "1.8.1";
-+  version = "1.8.4";
- 
-   src = fetchurl {
--    url = "https://fleneindre.github.io/downloads/JQuake_${version}_linux.zip";
--    sha256 = "sha256-fIxCcqpv0KAXUBbyinTXr/fkAcufVtpr9FUTJkXSgTs=";
-+    url = "https://github.com/fleneindre/fleneindre.github.io/raw/master/downloads/JQuake_${version}_linux.zip";
-+    sha256 = "sha256-oIYkYmI8uG4zjnm1Jq1mzIcSwRlKbWJqvACygQyp9sA=";
-   };
- 
-   nativeBuildInputs = [ unzip copyDesktopItems ];
-@@ -58,8 +58,8 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Real-time earthquake map of Japan";
-     homepage = "https://jquake.net";
--    downloadPage = "https://jquake.net/?down";
--    changelog = "https://jquake.net/?docu";
-+    downloadPage = "https://jquake.net/en/terms.html?os=linux&arch=any";
-+    changelog = "https://jquake.net/en/changelog.html";
-     maintainers = with maintainers; [ nessdoor ];
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-     license = licenses.unfree;
+Merged into master as d5eaa1fa3367214318dc1e3b0033ee29a69191d2.
