@@ -1,15 +1,28 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elinks 0.16.0
-Date: Tue, 27 Dec 2022 11:47:33 +0000
-Message-ID: <207718.c1365844645@nixpkgs.nixlore.dev>
-In-Reply-To: <207718@nixpkgs.nixlore.dev>
-References: <207718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.builder: Fix gratuitous rebuilds
+Date: Tue, 27 Dec 2022 11:47:47 +0000
+Message-ID: <207902.rc1057632179@nixpkgs.nixlore.dev>
+In-Reply-To: <207902.rc1057422653@nixpkgs.nixlore.dev>
+References: <207902@nixpkgs.nixlore.dev> <207902.rc1057422653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207718#issuecomment-1365844645
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207902#discussion_r1057632179
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for bringing this to my attention :-) I just submitted a corresponding pull request, #207959.
+> diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
+> @@ -93,7 +93,12 @@ in
+> [...]
+>        });
+>  
+> -  system.stateVersion = "22.05";
+> +  system = {
+> +    # To prevent gratuitous rebuilds on each change to Nixpkgs
+> +    nixos.revision = null;
+> +
+> +    stateVersion = "22.05";
+
+Here's how to avoid `stateVersion`
+ - #207958
