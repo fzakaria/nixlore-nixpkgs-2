@@ -1,40 +1,22 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
-Date: Tue, 27 Dec 2022 20:45:23 +0000
-Message-ID: <205636.rc1057907655@nixpkgs.nixlore.dev>
-In-Reply-To: <205636.rc1057894327@nixpkgs.nixlore.dev>
-References: <205636@nixpkgs.nixlore.dev> <205636.rc1057894327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minizip2 -> minizip-ng: 2.10.6 -> 3.0.7
+Date: Tue, 27 Dec 2022 21:45:38 +0000
+Message-ID: <205689.c1366195454@nixpkgs.nixlore.dev>
+In-Reply-To: <205689@nixpkgs.nixlore.dev>
+References: <205689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1057907655
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205689#issuecomment-1366195454
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +        default = "hooks";
-> +        example = "protocol://yourserver:port/PREFIX/:hook-id";
-> +        description = mdDoc ''
-> +          The URL path prefix to use for served hooks.
-> +        '';
-> +      };
-> +      hooks = mkOption {
-> +        type = types.str;
+Enable unit tests and set an alternative lib name, as suggested in #208013. I omitted `-DMZ_LIBCOMP=OFF`.
 
-> the template syntax would be confined inside JSON strings, so there should no problem translating it to Nix syntax
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I guess there are problems with escaping though, e.g.
-```
-"secret": "{{ getenv "XXXTEST_SECRET" | js }}",
-```
-isn't valid JSON, so we can't generate that with `pkgs.formats.json`.
+  2 packages built:
 
-It seems like webhook supports passing multiple `-hooks` flags, so we could have one for each hook, and each hook could be either a structured submodule or a literal string.
-
-```nix
-hooks.hello = { execute-command = "hello"; };
-hooks.helloTemplate = ''{"id": "hello-template", "execute-command": "{{hello "template" | whatever}}"}'';
-```
+- linphone
+- minizip-ng
