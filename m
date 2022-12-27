@@ -1,29 +1,20 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: listen on localhost by default (again)
-Date: Tue, 27 Dec 2022 12:57:12 +0000
-Message-ID: <207913.rc1057664607@nixpkgs.nixlore.dev>
-In-Reply-To: <207913.rc1057429236@nixpkgs.nixlore.dev>
-References: <207913@nixpkgs.nixlore.dev> <207913.rc1057429236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] python310Packages.statsmodels: 0.13.2 -> 0.13.4
+Date: Tue, 27 Dec 2022 12:58:42 +0000
+Message-ID: <207964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207913#discussion_r1057664607
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207964
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-> @@ -364,9 +364,15 @@ in {
-> [...]
-> -              default = "";
->                type = types.str;
-> +              default = "127.0.0.1";
-> +              description = lib.mdDoc ''
-> +                Listening address.
-> +
-> +                ::: {.note}
-> +                This setting intentionally varies from upstreams default to be a bit securer by default.
+Bot-based backport to `release-22.11`, triggered by a label in #199069.
 
-```suggestion
-                This setting intentionally varies from upstream's default to be a bit more secure by default.
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207964
+base-commit: 9e5d1b4818cdb4623b3e8ad1cc7290df4cb552c4
