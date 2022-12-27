@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/paperless-ngx: fix module 1.10.2
-Date: Tue, 27 Dec 2022 16:08:22 +0000
-Message-ID: <207754.c1366014979@nixpkgs.nixlore.dev>
-In-Reply-To: <207754@nixpkgs.nixlore.dev>
-References: <207754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.1.2 -> 1.2.8
+Date: Tue, 27 Dec 2022 16:11:12 +0000
+Message-ID: <207967.r1230805004@nixpkgs.nixlore.dev>
+In-Reply-To: <207967@nixpkgs.nixlore.dev>
+References: <207967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207754#issuecomment-1366014979
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207967#pullrequestreview-1230805004
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elohmeier Good idea. I would add that as an optional parameter later.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
