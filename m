@@ -1,99 +1,83 @@
-From: "Enno Richter" <enno@nerdworks.de>
+From: "andys8" <andys8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boot.loader.raspberryPi.uboot: add Raspberry Pi 4 support
-Date: Tue, 27 Dec 2022 13:29:43 +0000
-Message-ID: <207970.patch.296da1f2318f@nixpkgs.nixlore.dev>
-In-Reply-To: <207970@nixpkgs.nixlore.dev>
-References: <207970@nixpkgs.nixlore.dev>
+Subject: Haskell packages: multistate-0.8.0.4 broken
+Date: Tue, 27 Dec 2022 13:32:44 +0000
+Message-ID: <207971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207970/commits/296da1f2318f6f6880c16629f531581121621663
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207971
+X-GitHub-Login: andys8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../boot/loader/raspberrypi/raspberrypi.nix   |  4 ---
- .../boot/loader/raspberrypi/uboot-builder.nix |  7 ++++-
- .../boot/loader/raspberrypi/uboot-builder.sh  | 27 ++++++++++++-------
- 3 files changed, 24 insertions(+), 14 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
 
-diff --git a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
-index 9c9bee93de8a..4122b02372ce 100644
---- a/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
-+++ b/nixos/modules/system/boot/loader/raspberrypi/raspberrypi.nix
-@@ -117,8 +117,6 @@ in
- 
-           It is possible it already did not work like you expected.
- 
--          It never worked on the Raspberry Pi 4 family.
--
-           These options will be removed by NixOS 24.11.
-         ''
-       ];
-@@ -131,8 +129,6 @@ in
- 
-           It is possible it already did not work like you expected.
- 
--          It never worked on the Raspberry Pi 4 family.
--
-           These options will be removed by NixOS 24.11.
-         ''
-       ];
-diff --git a/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix b/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix
-index a4352ab9a240..23aa5c9ea207 100644
---- a/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix
-+++ b/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.nix
-@@ -15,8 +15,13 @@ let
-         pkgs.ubootRaspberryPi3_64bit
-       else
-         pkgs.ubootRaspberryPi3_32bit
-+    else if version == 4 then
-+      if isAarch64 then
-+        pkgs.ubootRaspberryPi4_64bit
-+      else
-+        pkgs.ubootRaspberryPi4_32bit
-     else
--      throw "U-Boot is not yet supported on the raspberry pi 4.";
-+      throw "Unsupported Raspberry Pi version: ${version}";
- 
-   extlinuxConfBuilder =
-     import ../generic-extlinux-compatible/extlinux-conf-builder.nix {
-diff --git a/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.sh b/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.sh
-index ea591427179f..f350f7dda10d 100644
---- a/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.sh
-+++ b/nixos/modules/system/boot/loader/raspberrypi/uboot-builder.sh
-@@ -21,15 +21,24 @@ copyForced() {
- 
- # Add the firmware files
- fwdir=@firmware@/share/raspberrypi/boot/
--copyForced $fwdir/bootcode.bin  $target/bootcode.bin
--copyForced $fwdir/fixup.dat     $target/fixup.dat
--copyForced $fwdir/fixup_cd.dat  $target/fixup_cd.dat
--copyForced $fwdir/fixup_db.dat  $target/fixup_db.dat
--copyForced $fwdir/fixup_x.dat   $target/fixup_x.dat
--copyForced $fwdir/start.elf     $target/start.elf
--copyForced $fwdir/start_cd.elf  $target/start_cd.elf
--copyForced $fwdir/start_db.elf  $target/start_db.elf
--copyForced $fwdir/start_x.elf   $target/start_x.elf
-+copyForced $fwdir/bcm2711-rpi-4-b.dtb  $target/bcm2711-rpi-4-b.dtb
-+copyForced $fwdir/bootcode.bin         $target/bootcode.bin
-+copyForced $fwdir/fixup.dat            $target/fixup.dat
-+copyForced $fwdir/fixup4.dat           $target/fixup4.dat
-+copyForced $fwdir/fixup4cd.dat         $target/fixup4cd.dat
-+copyForced $fwdir/fixup4db.dat         $target/fixup4db.dat
-+copyForced $fwdir/fixup4x.dat          $target/fixup4x.dat
-+copyForced $fwdir/fixup_cd.dat         $target/fixup_cd.dat
-+copyForced $fwdir/fixup_db.dat         $target/fixup_db.dat
-+copyForced $fwdir/fixup_x.dat          $target/fixup_x.dat
-+copyForced $fwdir/start.elf            $target/start.elf
-+copyForced $fwdir/start4.elf           $target/start4.elf
-+copyForced $fwdir/start4cd.elf         $target/start4cd.elf
-+copyForced $fwdir/start4db.elf         $target/start4db.elf
-+copyForced $fwdir/start4x.elf          $target/start4x.elf
-+copyForced $fwdir/start_cd.elf         $target/start_cd.elf
-+copyForced $fwdir/start_db.elf         $target/start_db.elf
-+copyForced $fwdir/start_x.elf          $target/start_x.elf
- 
- # Add the uboot file
- copyForced @uboot@/u-boot.bin $target/u-boot-rpi.bin
+I don't exactly know. I only wanted to update my packages as always without changes.
+
+```
+nix-env -irf packages.nix
+```
+
+with 
+
+https://github.com/andys8/dotfiles/blob/4af4ac97b589ed4e55ee7cb6fd96950cf5b82e4b/nix/packages.nix
+
+### Build log
+```
+error: Package ‘multistate-0.8.0.4’ in /nix/store/ppy7bhb52mp9dq71akypl9jn05msg6cp-nixpkgs/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix:197386 is marked as broken, refusing to evaluate.
+
+       a) To temporarily allow broken packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_BROKEN=1
+
+        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
+        (Flake) command, `--impure` must be passed in order to read this
+        environment variable.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowBroken = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowBroken = true; }
+       to ~/.config/nixpkgs/config.nix.
+(use '--show-trace' to show detailed location information)
+```
+
+### Additional context
+
+![image](https://user-images.githubusercontent.com/13085980/209673803-a0478f3d-37c8-4cfd-9285-cf725e01eecb.png)
+
+
+### Notify maintainers
+
+Unknown
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-53-generic, Linux Mint, 21 (Vanessa), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(as): `"nixpkgs"`
+ - nixpkgs: `/home/as/.nix-defexpr/channels/nixpkgs`
+```
+
+
+## Update
+
+Found https://github.com/NixOS/nixpkgs/blob/2819a437f7a96e42c874b7e97702263ba111ca71/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml and https://github.com/NixOS/nixpkgs/blob/2819a437f7a96e42c874b7e97702263ba111ca71/pkgs/development/haskell-modules/HACKING.md. Not sure how this is solved in general. Maintainers need to make sure their projects compile for different ghc versions? Or what changed? Or is there a CI job that tells the reason why a package is broken in more detail?
+
+## Update 2
+
+* https://github.com/cdepillabout/nix-haskell-updates-status
+* https://packdeps.haskellers.com/reverse/multistate
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207971
