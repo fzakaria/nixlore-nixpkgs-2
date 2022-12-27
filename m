@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rustPlatform.buildRustPackage: support `finalAttrs` style
-Date: Tue, 27 Dec 2022 13:20:07 +0000
-Message-ID: <194475.c1365897493@nixpkgs.nixlore.dev>
+Date: Tue, 27 Dec 2022 20:07:56 +0000
+Message-ID: <194475.c1366150507@nixpkgs.nixlore.dev>
 In-Reply-To: <194475@nixpkgs.nixlore.dev>
 References: <194475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194475#issuecomment-1365897493
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194475#issuecomment-1366150507
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1607
+Poke @roberth ^^
