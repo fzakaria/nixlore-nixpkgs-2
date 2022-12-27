@@ -1,31 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.pytest-tap: fix copy-&-paste error
-Date: Tue, 27 Dec 2022 14:58:20 +0000
-Message-ID: <207977.patch.63a687ad75da@nixpkgs.nixlore.dev>
-In-Reply-To: <207977@nixpkgs.nixlore.dev>
-References: <207977@nixpkgs.nixlore.dev>
+Subject: Add updater script for `xorg.*` packages
+Date: Tue, 27 Dec 2022 15:00:57 +0000
+Message-ID: <207978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207977/commits/63a687ad75da4e75d7342d522137c3d11cbcb1ad
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207978
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-tap/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+`xorg.*` packages use https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl to generate about 200 packages based on https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/x11/xorg/tarballs.list tarball list.
 
-diff --git a/pkgs/development/python-modules/pytest-tap/default.nix b/pkgs/development/python-modules/pytest-tap/default.nix
-index 8b935c4f91f0..dd545a5b6dd6 100644
---- a/pkgs/development/python-modules/pytest-tap/default.nix
-+++ b/pkgs/development/python-modules/pytest-tap/default.nix
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     "test_unittest_expected_failure"
-   ];
- 
--  pythonImportsCheck = 
-+  pythonImportsCheck = [
-     "pytest_tap"
-   ];
- 
+There are a few problems with it:
+1. It's tedious to update these packages: need to change the file, fetch 200 tarballs from internet to generate one hash
+2. The autogeneration script injects questionable and outdated things like `hardeningDisable = [ "bindnow" "relro" ];`. I don't think it's relevant for most packages (or any at all).
+3. It uses custom `builder.sh` we probably don't need any more.
+4. It has massive overrides file
+5. Most packages have no maintainer assigned. Probably because it's not as easy to plug yourself in via overrides.
+
+~~I suggest moving packages out of `xorg.*` one by one until `xorg.*` disappears.~~
+
+I suggest at least adding an updater that can handle there packages via `$ nix-shell maintainers/scripts/update.nix  --argstr package $p`. That way r-ryantm (or lazy me) can update packages at least individually.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207978
