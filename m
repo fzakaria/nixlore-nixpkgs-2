@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] motion: 4.5.0 -> 4.5.1
-Date: Tue, 27 Dec 2022 12:42:55 +0000
-Message-ID: <207961.patch.aef0a8c9a81a@nixpkgs.nixlore.dev>
-In-Reply-To: <207961@nixpkgs.nixlore.dev>
-References: <207961@nixpkgs.nixlore.dev>
+Subject: `either` does not propagate suboptions
+Date: Tue, 27 Dec 2022 12:48:43 +0000
+Message-ID: <207962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207961/commits/aef0a8c9a81afa6f760a722ee489bd633e12d7e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207962
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/motion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+An option with the type `either foo (submodule ...)` (or `oneOf [ (submodule ...) ... ]`) will not have the suboptions of the submodule appear in the manual. This popped up in https://github.com/NixOS/nixpkgs/pull/191768#discussion_r1007271531.
 
-diff --git a/pkgs/applications/video/motion/default.nix b/pkgs/applications/video/motion/default.nix
-index 73354644b5e4..ddec8efb6a41 100644
---- a/pkgs/applications/video/motion/default.nix
-+++ b/pkgs/applications/video/motion/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "motion";
--  version = "4.5.0";
-+  version = "4.5.1";
- 
-   src = fetchFromGitHub {
-     owner  = "Motion-Project";
-     repo   = "motion";
-     rev    = "release-${version}";
--    sha256 = "sha256-uKEgTQhpslOCfNj8z95/DK4M1Gx4SMRjl1/KPh5KHuc=";
-+    sha256 = "sha256-3TmmLAU/muiI90hrYrctzgVbWS4rXjxzAa0ctVYKSSY=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+The obvious fix would be to add something like `getSubOptions = prefix: lib.attrsets.unionOfDisjoint (t1.getSubOptions prefix) (t2.getSubOptions prefix);` to `either`, but this results in an infinite recursion because of recursively defined types like `(pkgs.formats.yaml {}).type`:
+
+https://github.com/NixOS/nixpkgs/blob/946eafda3cf1fc6b56efe5fd456ddd3828855ddb/pkgs/pkgs-lib/formats.nix#L73-L85
+
+Generating the documentation for an option `foo` of that type will try to get the suboptions for `foo`, which will recurse to get the suboptions for `foo.<name>`, then `foo.<name>.<name>`, etc.
+
+We could hack our way around this by overriding `getSubOptions` manually for recursive types, or setting a maximum recursion depth, but I can't really think of an elegant solution to this. Maybe we should just live with it, and document that `submodule` in `either` is not supported.
+
+cc @infinisil @roberth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/207962
