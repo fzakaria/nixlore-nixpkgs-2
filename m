@@ -1,373 +1,55 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/libvirtd: make it socket-activated
-Date: Tue, 27 Dec 2022 03:56:08 +0000
-Message-ID: <207914.patch.c3ec9a126987@nixpkgs.nixlore.dev>
-In-Reply-To: <207914@nixpkgs.nixlore.dev>
-References: <207914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: use nativeBuildInputs with runCommand instead of inlining
+Date: Tue, 27 Dec 2022 03:57:02 +0000
+Message-ID: <207915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207914/commits/c3ec9a126987797834970255248892f1dc339b43
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207915
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/libvirtd.nix | 302 +++++++++++++---------
- 1 file changed, 185 insertions(+), 117 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 708c577ec1ed..079c78bee1e2 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -1,8 +1,10 @@
- { config, lib, pkgs, ... }:
- 
--with lib;
--
- let
-+  inherit (lib)
-+    optionalString optionals
-+    escapeShellArgs
-+    literalExpression mkIf mkOption mkRenamedOptionModule mkRemovedOptionModule types;
- 
-   cfg = config.virtualisation.libvirtd;
-   vswitch = config.virtualisation.vswitch;
-@@ -212,7 +214,6 @@ in
-   ###### interface
- 
-   options.virtualisation.libvirtd = {
--
-     enable = mkOption {
-       type = types.bool;
-       default = false;
-@@ -224,6 +225,14 @@ in
-       '';
-     };
- 
-+    socketActivated = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = lib.mdDoc ''
-+        If activated libvirtd will be socket-activated rather than run persistently.
-+      '';
-+    };
-+
-     package = mkOption {
-       type = types.package;
-       default = pkgs.libvirt;
-@@ -319,8 +328,8 @@ in
-       {
-         assertion = config.virtualisation.libvirtd.qemu.ovmf.package == null;
-         message = ''
--        The option virtualisation.libvirtd.qemu.ovmf.package is superseded by virtualisation.libvirtd.qemu.ovmf.packages.
--        If this option was set to `foo`, set the option `virtualisation.libvirtd.qemu.ovmf.packages' to `[foo.fd]` instead.
-+          The option virtualisation.libvirtd.qemu.ovmf.package is superseded by virtualisation.libvirtd.qemu.ovmf.packages.
-+          If this option was set to `foo`, set the option `virtualisation.libvirtd.qemu.ovmf.packages' to `[foo.fd]` instead.
-         '';
-       }
-       {
-@@ -360,132 +369,191 @@ in
- 
-     systemd.packages = [ cfg.package ];
- 
--    systemd.services.libvirtd-config = {
--      description = "Libvirt Virtual Machine Management Daemon - configuration";
--      script = ''
--        # Copy default libvirt network config .xml files to /var/lib
--        # Files modified by the user will not be overwritten
--        for i in $(cd ${cfg.package}/var/lib && echo \
--            libvirt/qemu/networks/*.xml \
--            libvirt/nwfilter/*.xml );
--        do
--            mkdir -p /var/lib/$(dirname $i) -m 755
--            if [ ! -e /var/lib/$i ]; then
--              cp -pd ${cfg.package}/var/lib/$i /var/lib/$i
--            fi
--        done
--
--        # Copy generated qemu config to libvirt directory
--        cp -f ${qemuConfigFile} /var/lib/${dirName}/qemu.conf
--
--        # stable (not GC'able as in /nix/store) paths for using in <emulator> section of xml configs
--        for emulator in ${cfg.package}/libexec/libvirt_lxc ${cfg.qemu.package}/bin/qemu-kvm ${cfg.qemu.package}/bin/qemu-system-*; do
--          ln -s --force "$emulator" /run/${dirName}/nix-emulators/
--        done
--
--        for helper in bin/qemu-pr-helper; do
--          ln -s --force ${cfg.qemu.package}/$helper /run/${dirName}/nix-helpers/
--        done
--
--        ${optionalString cfg.qemu.ovmf.enable (let
--          ovmfpackage = pkgs.buildEnv {
--            name = "qemu-ovmf";
--            paths = cfg.qemu.ovmf.packages;
--          };
--        in
--          ''
--          ln -s --force ${ovmfpackage}/FV/AAVMF_CODE.fd /run/${dirName}/nix-ovmf/
--          ln -s --force ${ovmfpackage}/FV/OVMF_CODE.fd /run/${dirName}/nix-ovmf/
--          ln -s --force ${ovmfpackage}/FV/AAVMF_VARS.fd /run/${dirName}/nix-ovmf/
--          ln -s --force ${ovmfpackage}/FV/OVMF_VARS.fd /run/${dirName}/nix-ovmf/
--        '')}
--
--        # Symlink hooks to /var/lib/libvirt
--        ${concatStringsSep "\n" (map (driver:
--          ''
--          mkdir -p /var/lib/${dirName}/hooks/${driver}.d
--          rm -rf /var/lib/${dirName}/hooks/${driver}.d/*
--          ${concatStringsSep "\n" (mapAttrsToList (name: value:
--            "ln -s --force ${value} /var/lib/${dirName}/hooks/${driver}.d/${name}") cfg.hooks.${driver})}
--        '') (attrNames cfg.hooks))}
--      '';
-+    systemd.services = {
-+      libvirtd-config = {
-+        description = "Libvirt Virtual Machine Management Daemon - configuration";
-+        script = ''
-+          # Copy default libvirt network config .xml files to /var/lib
-+          # Files modified by the user will not be overwritten
-+          for i in $(cd ${cfg.package}/var/lib && echo \
-+              libvirt/qemu/networks/*.xml \
-+              libvirt/nwfilter/*.xml );
-+          do
-+              mkdir -p /var/lib/$(dirname $i) -m 755
-+              cp -npd ${cfg.package}/var/lib/$i /var/lib/$i
-+          done
-+
-+          # Copy generated qemu config to libvirt directory
-+          cp -f ${qemuConfigFile} /var/lib/${dirName}/qemu.conf
-+
-+          # stable (not GC'able as in /nix/store) paths for using in <emulator> section of xml configs
-+          for emulator in ${cfg.package}/libexec/libvirt_lxc ${cfg.qemu.package}/bin/qemu-kvm ${cfg.qemu.package}/bin/qemu-system-*; do
-+            ln -s --force "$emulator" /run/${dirName}/nix-emulators/
-+          done
-+
-+          for helper in bin/qemu-pr-helper; do
-+            ln -s --force ${cfg.qemu.package}/$helper /run/${dirName}/nix-helpers/
-+          done
-+
-+          ${optionalString cfg.qemu.ovmf.enable (let
-+            ovmfpackage = pkgs.buildEnv {
-+              name = "qemu-ovmf";
-+              paths = cfg.qemu.ovmf.packages;
-+            };
-+          in
-+            ''
-+            ln -s --force ${ovmfpackage}/FV/AAVMF_CODE.fd /run/${dirName}/nix-ovmf/
-+            ln -s --force ${ovmfpackage}/FV/OVMF_CODE.fd /run/${dirName}/nix-ovmf/
-+            ln -s --force ${ovmfpackage}/FV/AAVMF_VARS.fd /run/${dirName}/nix-ovmf/
-+            ln -s --force ${ovmfpackage}/FV/OVMF_VARS.fd /run/${dirName}/nix-ovmf/
-+          '')}
-+        '';
- 
--      serviceConfig = {
--        Type = "oneshot";
--        RuntimeDirectoryPreserve = "yes";
--        LogsDirectory = subDirs [ "qemu" ];
--        RuntimeDirectory = subDirs [ "nix-emulators" "nix-helpers" "nix-ovmf" ];
--        StateDirectory = subDirs [ "dnsmasq" ];
-+        serviceConfig = {
-+          Type = "oneshot";
-+          RuntimeDirectoryPreserve = "yes";
-+          LogsDirectory = subDirs [ "qemu" ];
-+          RuntimeDirectory = subDirs [ "nix-emulators" "nix-helpers" "nix-ovmf" ];
-+          StateDirectory = subDirs [ "dnsmasq" ];
-+        };
-       };
--    };
- 
--    systemd.services.libvirtd = {
--      wantedBy = [ "multi-user.target" ];
--      requires = [ "libvirtd-config.service" ];
--      after = [ "libvirtd-config.service" ]
--        ++ optional vswitch.enable "ovs-vswitchd.service";
--
--      environment.LIBVIRTD_ARGS = escapeShellArgs (
--        [
--          "--config"
--          configFile
--          "--timeout"
--          "120" # from ${libvirt}/var/lib/sysconfig/libvirtd
--        ] ++ cfg.extraOptions
--      );
--
--      path = [ cfg.qemu.package ] # libvirtd requires qemu-img to manage disk images
--        ++ optional vswitch.enable vswitch.package
--        ++ optional cfg.qemu.swtpm.enable cfg.qemu.swtpm.package;
--
--      serviceConfig = {
--        Type = "notify";
--        KillMode = "process"; # when stopping, leave the VMs alone
--        Restart = "no";
-+      libvirtd = {
-+        wantedBy = optionals (!cfg.socketActivated) [ "multi-user.target" ];
-+        requires = [ "libvirtd-config.service" ];
-+        after = [ "libvirtd-config.service" ]
-+          ++ optionals vswitch.enable [ "ovs-vswitchd.service" ];
-+
-+        environment.LIBVIRTD_ARGS = escapeShellArgs (
-+          [
-+            "--config"
-+            configFile
-+            "--timeout"
-+            "120" # from ${libvirt}/var/lib/sysconfig/libvirtd
-+          ] ++ cfg.extraOptions
-+        );
-+
-+        path = [ cfg.qemu.package ] # libvirtd requires qemu-img to manage disk images
-+          ++ optionals vswitch.enable [ vswitch.package ]
-+          ++ optionals cfg.qemu.swtpm.enable [ cfg.qemu.swtpm.package ];
-+
-+        serviceConfig = {
-+          Type = "notify";
-+          KillMode = "process"; # when stopping, leave the VMs alone
-+          Restart = "no";
-+        };
-+        restartIfChanged = false;
-       };
--      restartIfChanged = false;
--    };
- 
--    systemd.services.virtchd = {
--      path = [ pkgs.cloud-hypervisor ];
--    };
-+      virtchd = {
-+        path = [ pkgs.cloud-hypervisor ];
-+      };
- 
--    systemd.services.libvirt-guests = {
--      wantedBy = [ "multi-user.target" ];
--      path = with pkgs; [ coreutils gawk cfg.package ];
--      restartIfChanged = false;
-+      virtlockd = {
-+        description = "Virtual machine lock manager";
-+        serviceConfig.ExecStart = "@${cfg.package}/sbin/virtlockd virtlockd";
-+        restartIfChanged = false;
-+      };
- 
--      environment.ON_BOOT = "${cfg.onBoot}";
--      environment.ON_SHUTDOWN = "${cfg.onShutdown}";
--      environment.PARALLEL_SHUTDOWN = "${toString cfg.parallelShutdown}";
--    };
-+      virtlogd = {
-+        description = "Virtual machine log manager";
-+        serviceConfig.ExecStart = "@${cfg.package}/sbin/virtlogd virtlogd";
-+        restartIfChanged = false;
-+      };
- 
--    systemd.sockets.virtlogd = {
--      description = "Virtual machine log manager socket";
--      wantedBy = [ "sockets.target" ];
--      listenStreams = [ "/run/${dirName}/virtlogd-sock" ];
--    };
-+      libvirt-guests = {
-+        wantedBy = [ "multi-user.target" ];
-+        path = with pkgs; [ coreutils gawk cfg.package ];
-+        restartIfChanged = false;
- 
--    systemd.services.virtlogd = {
--      description = "Virtual machine log manager";
--      serviceConfig.ExecStart = "@${cfg.package}/sbin/virtlogd virtlogd";
--      restartIfChanged = false;
-+        environment = {
-+          ON_BOOT = "${cfg.onBoot}";
-+          ON_SHUTDOWN = "${cfg.onShutdown}";
-+          PARALLEL_SHUTDOWN = "${toString cfg.parallelShutdown}";
-+        };
-+      };
-     };
- 
--    systemd.sockets.virtlockd = {
--      description = "Virtual machine lock manager socket";
--      wantedBy = [ "sockets.target" ];
--      listenStreams = [ "/run/${dirName}/virtlockd-sock" ];
--    };
-+    systemd.sockets = {
-+      # https://libvirt.org/daemons.html#monolithic-systemd-integration
-+      libvirtd.wantedBy = [ "sockets.target" ];
-+
-+      libvirtd-admin.wantedBy = [ "sockets.target" ];
-+
-+      libvirtd-ro.wantedBy = [ "sockets.target" ];
-+
-+      virtlockd = {
-+        description = "Virtual machine lock manager socket";
-+        wantedBy = [ "sockets.target" ];
-+        listenStreams = [ "/run/${dirName}/virtlockd-sock" ];
-+      };
-+
-+      virtlockd-admin.wantedBy = [ "sockets.target" ];
-+
-+      virtlogd = {
-+        description = "Virtual machine log manager socket";
-+        wantedBy = [ "sockets.target" ];
-+        listenStreams = [ "/run/${dirName}/virtlogd-sock" ];
-+      };
- 
--    systemd.services.virtlockd = {
--      description = "Virtual machine lock manager";
--      serviceConfig.ExecStart = "@${cfg.package}/sbin/virtlockd virtlockd";
--      restartIfChanged = false;
-+      virtlogd-admin.wantedBy = [ "sockets.target" ];
-     };
- 
--    # https://libvirt.org/daemons.html#monolithic-systemd-integration
--    systemd.sockets.libvirtd.wantedBy = [ "sockets.target" ];
-+    systemd.user = {
-+      services = {
-+        libvirtd = {
-+          description = "libvirtd";
-+          after = [ "libvirtd.socket" ];
-+          before = [ "virtlogd.service" ];
-+          wants = [ "libvirtd.socket" "virtlogd.service" ];
-+          wantedBy = optionals (!cfg.socketActivated) [ "default.target" ];
-+          unitConfig.ConditionUser = "!@system";
-+          serviceConfig = {
-+            Type = "exec";
-+            ExecStart = "${pkgs.libvirt}/bin/libvirtd --timeout=30";
-+            Slice = "libvirt.slice";
-+          };
-+        };
-+
-+        virtlogd = {
-+          description = "virtlogd";
-+          after = [ "libvirtd.service" "virtlogd.socket" ];
-+          wants = [ "libvirtd.service" ];
-+          unitConfig.ConditionUser = "!@system";
-+          serviceConfig = {
-+            Type = "exec";
-+            ExecStart = "${pkgs.libvirt}/bin/virtlogd --timeout=30";
-+            Slice = "libvirt.slice";
-+          };
-+        };
-+      };
-+
-+      sockets = {
-+        libvirtd = {
-+          wantedBy = [ "sockets.target" ];
-+          unitConfig.ConditionUser = "!@system";
-+          socketConfig = {
-+            ListenStream = [
-+              "%t/${dirName}/libvirt-sock"
-+              "%t/${dirName}/libvirt-admin-sock"
-+            ];
-+            RuntimeDirectory = dirName;
-+          };
-+        };
-+
-+        virtlogd = {
-+          wantedBy = [ "sockets.target" ];
-+          unitConfig.ConditionUser = "!@system";
-+          socketConfig = {
-+            ListenStream = [
-+              "%t/${dirName}/virtlogd-sock"
-+              "%t/${dirName}/virtlogd-admin-sock"
-+            ];
-+            RuntimeDirectory = dirName;
-+          };
-+        };
-+      };
-+    };
- 
-     security.polkit = {
-       enable = true;
+This makes cross-compilation not only easier, but possible, as most of these derivations didn't reference the packages correctly to allow the binaries to run on the build systwm.
+
+This is based off 26f704b545838084e334f37d434a648c0c564ffd (#206775).
+
+After this was merged, we noticed the install tests weren't pulling in all the necessary dependencies for a system build. This has happened in the past, but nothing obvious stands out when examining this change.
+
+To summarize: this is because `nativeBuildInputs` always picks the `dev` output of a given derivation. This never ocurred for the other packages, as they either had a `bin` output that was specified, or had no dev output at all.
+
+The exception to this is Nix, which has an `out` output with its binaries, and a `dev` output. So, when using `nativeBuildInputs`, `nix.dev` was referenced instead of `nix.out`, which the test VM's store doesn't contain.
+
+In addition to this fix, I've cleaned up the original commit a bit. Specifically, I:
+
+1. Removed usages of `with pkgs` if it wasn't already in use in the derivation.
+2. Removed unrelated formatting changes.
+3. Removed an unrelated move from `runCommand` to `runCommandLocal` in `nixos/modules/installer/tools/nixos-build-vms/build-vms.nix`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux, `tests.installer.simpleUefiSystemdBoot` + `tests.step-ca`
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207915
+base-commit: 77e33fa1bf83a2a3ae2631b7619f0307cc5971e4
