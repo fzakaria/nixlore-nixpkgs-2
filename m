@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nimble refresh throws errors about invalid certificates
-Date: Mon, 26 Dec 2022 04:20:20 +0000
-Message-ID: <201456.c1364872463@nixpkgs.nixlore.dev>
-In-Reply-To: <201456@nixpkgs.nixlore.dev>
-References: <201456@nixpkgs.nixlore.dev>
+Subject: Re: gnome-panel, metacity does not start in GNOME flashback (metacity)
+Date: Tue, 27 Dec 2022 11:21:51 +0000
+Message-ID: <201293.c1365830486@nixpkgs.nixlore.dev>
+In-Reply-To: <201293@nixpkgs.nixlore.dev>
+References: <201293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201456#issuecomment-1364872463
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201293#issuecomment-1365830486
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed at https://github.com/nim-lang/Nim/pull/20669
+#207954 has some logs, closing this in favor of that one.
