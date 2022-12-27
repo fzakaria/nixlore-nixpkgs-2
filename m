@@ -1,19 +1,29 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfk8s: 0.1.8 -> 0.1.10
-Date: Tue, 27 Dec 2022 21:47:49 +0000
-Message-ID: <207575.r1231038345@nixpkgs.nixlore.dev>
-In-Reply-To: <207575@nixpkgs.nixlore.dev>
-References: <207575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pytest-tap: init at 3.3
+Date: Tue, 27 Dec 2022 21:47:59 +0000
+Message-ID: <207977.rc1057928967@nixpkgs.nixlore.dev>
+In-Reply-To: <207977.patch.63a687ad75da@nixpkgs.nixlore.dev>
+References: <207977@nixpkgs.nixlore.dev> <207977.patch.63a687ad75da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207575#pullrequestreview-1231038345
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207977#discussion_r1057928967
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pytest-tap/default.nix b/pkgs/development/python-modules/pytest-tap/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "5f0919a147cf0396b2f10d64d365a0bf8062e06543e93c675c9d37f5605e983c";
+> +  };
+> +
+> +  propagatedBuildInputs = [ pytest tappy ];
+> +
 
-Did not tested but diff, changelog and ofborg LGTM.
+The upstream repo contains [`tests`](https://github.com/python-tap/pytest-tap/tree/main/tests). Whenever possible we should run those tests.
 
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Also, please add `pythonImportsCheck`.
