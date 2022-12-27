@@ -1,39 +1,64 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/4]_ocamlPackages.piaf:_disable_for_OCaml_=E2=89=A5_5.0?=
-Date: Tue, 27 Dec 2022 07:27:01 +0000
-Message-ID: <207926.patch.c7a97b50fe01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages.mrmime: small improvements
+Date: Tue, 27 Dec 2022 07:27:02 +0000
+Message-ID: <207926.patch.b3a8ffadd881@nixpkgs.nixlore.dev>
 In-Reply-To: <207926@nixpkgs.nixlore.dev>
 References: <207926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207926/commits/c7a97b50fe01dbdcdda5bb4d86332834375559e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207926/commits/b3a8ffadd881e51fe3b75dee69788c5f6214a156
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add missing dependencies
+Disable (broken) tests with OCaml ≥ 5.0
+Use dune 3
 ---
- pkgs/development/ocaml-modules/piaf/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/ocaml-modules/mrmime/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/piaf/default.nix b/pkgs/development/ocaml-modules/piaf/default.nix
-index 0d0ec1594d40..7239a70a0b74 100644
---- a/pkgs/development/ocaml-modules/piaf/default.nix
-+++ b/pkgs/development/ocaml-modules/piaf/default.nix
-@@ -1,5 +1,6 @@
- { alcotest-lwt
+diff --git a/pkgs/development/ocaml-modules/mrmime/default.nix b/pkgs/development/ocaml-modules/mrmime/default.nix
+index 50cd04ddb0a7..a2d118765616 100644
+--- a/pkgs/development/ocaml-modules/mrmime/default.nix
++++ b/pkgs/development/ocaml-modules/mrmime/default.nix
+@@ -6,6 +6,7 @@
+ , bigarray-overlap
+ , bigstringaf
  , buildDunePackage
-+, ocaml
- , dune-site
++, cmdliner
+ , emile
  , fetchzip
- , gluten-lwt-unix
-@@ -14,6 +15,9 @@
- , uri
- }:
+ , fmt
+@@ -16,6 +17,7 @@
+ , ke
+ , lib
+ , mirage-crypto-rng
++, ocaml
+ , pecu
+ , prettym
+ , ptime
+@@ -34,7 +36,9 @@ buildDunePackage rec {
+     sha256 = "14k67v0b39b8jq3ny2ymi8g8sqx2gd81mlzsjphdzdqnlx6fk716";
+   };
  
-+lib.throwIf (lib.versionAtLeast ocaml.version "5.0")
-+  "piaf is not available for OCaml ${ocaml.version}"
+-  useDune2 = true;
++  duneVersion = "3";
 +
- buildDunePackage rec {
-   pname = "piaf";
-   version = "0.1.0";
++  buildInputs = [ cmdliner hxd ];
+ 
+   propagatedBuildInputs = [
+     angstrom
+@@ -60,10 +64,9 @@ buildDunePackage rec {
+ 
+   checkInputs = [
+     alcotest
+-    hxd
+     jsonm
+   ];
+-  doCheck = true;
++  doCheck = lib.versionOlder ocaml.version "5.0";
+ 
+   meta = {
+     description = "Parser and generator of mail in OCaml";
