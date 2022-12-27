@@ -1,30 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter.{grammarToPlugin,grammarPlugins}: init
-Date: Tue, 27 Dec 2022 16:17:47 +0000
-Message-ID: <207908.c1366020837@nixpkgs.nixlore.dev>
-In-Reply-To: <207908@nixpkgs.nixlore.dev>
-References: <207908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/version: Only warn about unset stateVersion if used (lite)
+Date: Tue, 27 Dec 2022 16:18:22 +0000
+Message-ID: <207958.rc1057769833@nixpkgs.nixlore.dev>
+In-Reply-To: <207958.patch.91050a9d9d21@nixpkgs.nixlore.dev>
+References: <207958@nixpkgs.nixlore.dev> <207958.patch.91050a9d9d21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207908#issuecomment-1366020837
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207958#discussion_r1057769833
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just installing the parser isn't enough, it should bring nvim-treesitter as a dependency.
+> diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
+> @@ -93,7 +104,23 @@ in
+> [...]
+> +
+> +      nix-instantiate --argstr system x86_64-darwin -A darwin.builder --show-trace
+> +
+> +    or
+> +
+> +      nix-instantiate --argstr system aarch64-darwin -A darwin.builder --show-trace
+> +
+> +    If this error occurred while evaluating the static part of the option
 
-this should already be possible with this:
-```nix
-{
-  dependencies = with self; [ (nvim-treesitter.withGrammars (p: [ p.org ])) ];
-}
-```
-
-> This may create a collision problem
-
-this shouldn't be an issue any more after https://github.com/NixOS/nixpkgs/pull/201548
-
-> my understanding is that nvim-treesitter.grammarPlugins.org just brings the parser but that was already available via tree-sitter-grammars.tree-sitter-org-nvim.
-
-true, since all the nvim-treesitter stuff is mostly about keeping the grammars compatible with the queries using the upstream lock file
+This paragraph might not be necessary because the macOS builder disables documentation: https://github.com/NixOS/nixpkgs/blob/e52e5e0e6bfb34b2eaba08eda8c55e8b79cb4136/nixos/modules/profiles/macos-builder.nix#L27-L28
