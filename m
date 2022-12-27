@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql11Packages.pgrouting: 3.3.2 -> 3.4.2
-Date: Tue, 27 Dec 2022 19:18:13 +0000
-Message-ID: <208003.patch.644c9c2f087a@nixpkgs.nixlore.dev>
-In-Reply-To: <208003@nixpkgs.nixlore.dev>
-References: <208003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adding option to build shared library for R
+Date: Tue, 27 Dec 2022 19:19:01 +0000
+Message-ID: <208004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208003/commits/644c9c2f087a8267fcb318b5bb830f86b65e1320
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208004
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgrouting.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@trivialfis - Can we point the R package to this xgboost? Is it possible to build a single libxgboost.so shared object to satisfy R, Python, and the CLI? The R_LIB argument results in an xgboost.so object instead of libxgboost.so. I don't see an argument in the R package to point to an external shared object instead of building one itself.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgrouting.nix b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-index 68aaa1dd0a4a..5dc21742ef49 100644
---- a/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgrouting";
--  version = "3.3.2";
-+  version = "3.4.2";
- 
-   nativeBuildInputs = [ cmake perl ];
-   buildInputs = [ postgresql boost ];
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner  = "pgRouting";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-H7h+eiH02qLscpiZ8yV5ofL7upeqRBXNQDGYS86f3og=";
-+    sha256 = "sha256-By3XX4ow5+OdvpLlpozZe3674VSehO9T96pQtJy5y6g=";
-   };
- 
-   installPhase = ''
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208004
+base-commit: d5eaa1fa3367214318dc1e3b0033ee29a69191d2
