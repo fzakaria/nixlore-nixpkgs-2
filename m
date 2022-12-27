@@ -1,27 +1,24 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jumanpp: unbreak on aarch64-darwin
-Date: Tue, 27 Dec 2022 12:28:09 +0000
-Message-ID: <207937.rc1057650788@nixpkgs.nixlore.dev>
-In-Reply-To: <207937.rc1057635636@nixpkgs.nixlore.dev>
-References: <207937@nixpkgs.nixlore.dev> <207937.rc1057635636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongoose: unbreak on aarch64-darwin
+Date: Tue, 27 Dec 2022 12:31:17 +0000
+Message-ID: <207945.rc1057652241@nixpkgs.nixlore.dev>
+In-Reply-To: <207945.rc1057633413@nixpkgs.nixlore.dev>
+References: <207945@nixpkgs.nixlore.dev> <207945.rc1057633413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207937#discussion_r1057650788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207945#discussion_r1057652241
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/jumanpp/default.nix b/pkgs/tools/text/jumanpp/default.nix
-> @@ -9,7 +9,22 @@ stdenv.mkDerivation rec {
-> [...]
+> diff --git a/pkgs/development/libraries/science/math/mongoose/default.nix b/pkgs/development/libraries/science/math/mongoose/default.nix
+> @@ -16,17 +19,27 @@ stdenv.mkDerivation rec {
+>      sha256 = "0ymwd4n8p8s0ndh1vcbmjcsm0x2cc2b7v3baww5y6as12873bcrh";
 >    };
 >  
-> -  patches = [ ./0001-Exclude-all-tests-from-the-build.patch ];
 > +  patches = [
-> +    ./0001-Exclude-all-tests-from-the-build.patch
-> +    # https://github.com/ku-nlp/jumanpp/pull/132
 > +    (fetchpatch {
-> +      url = "https://github.com/ku-nlp/jumanpp/commit/cc0d555287c8b214e9d6f0279c449a4e035deee4.patch";
+> +      url = "https://github.com/ScottKolo/Mongoose/commit/39f4a0059ff7bad5bffa84369f31839214ac7877.patch";
 
-Without this patch, the third fetchpatch would be rejected.
+Done.
