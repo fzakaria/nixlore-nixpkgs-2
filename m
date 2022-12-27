@@ -1,15 +1,20 @@
-From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanosaur,nanosaur2,otto-matic: cleanup cmake build
-Date: Tue, 27 Dec 2022 11:07:26 +0000
-Message-ID: <207948.c1365821664@nixpkgs.nixlore.dev>
-In-Reply-To: <207948@nixpkgs.nixlore.dev>
-References: <207948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] Python pyside2/shiboken2: fix build issue for older python versions using libxcrypt
+Date: Tue, 27 Dec 2022 11:19:02 +0000
+Message-ID: <207957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207948#issuecomment-1365821664
-X-GitHub-Login: luxzeitlos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207957
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. I would also suggest we change [Otto-Matic](https://github.com/luxzeitlos/nixpkgs/commit/e52911a34776cad1f46e8198e4f42e4da02d6247), so all 3 are identical.
+Bot-based backport to `release-22.11`, triggered by a label in #207829.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207957
+base-commit: 93c0d5dcf02409fe705500e90af38b33d3a259d3
