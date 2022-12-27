@@ -1,36 +1,17 @@
-From: "SubhrajyotiSen" <subhrajyoti12@gmail.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maestro: 1.17.2 -> 1.18.2
-Date: Tue, 27 Dec 2022 17:50:08 +0000
-Message-ID: <207991.patch.f7fba0329f66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maestro: 1.17.2 -> 1.18.2
+Date: Tue, 27 Dec 2022 17:54:59 +0000
+Message-ID: <207991.r1230885564@nixpkgs.nixlore.dev>
 In-Reply-To: <207991@nixpkgs.nixlore.dev>
 References: <207991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207991/commits/f7fba0329f662ca23f6a2ac2c0e576354a7203a7
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207991#pullrequestreview-1230885564
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/maestro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/mobile/maestro/default.nix b/pkgs/development/mobile/maestro/default.nix
-index ab94b59d52b7..6228b4760b64 100644
---- a/pkgs/development/mobile/maestro/default.nix
-+++ b/pkgs/development/mobile/maestro/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "maestro";
--  version = "1.17.2";
-+  version = "1.18.2";
- 
-   src = fetchurl {
-     url = "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${version}/maestro.zip";
--    sha256 = "1lf0226gl9912qrk4s57bsncv23886b8wk7wri6icg26xp1cxa3v";
-+    sha256 = "02w544q5dwyayl3mcrp0q4b140bpmk0xpcjjqq0i0sbhffzw1jn8";
-   };
- 
-   dontUnpack = true;
+Reviewed-by: msfjarvis <msfjarvis@users.noreply.github.com>
