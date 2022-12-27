@@ -1,39 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.aiosqlite: 0.17.0 -> 0.18.0
-Date: Tue, 27 Dec 2022 19:19:47 +0000
-Message-ID: <208006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.aiosqlite: add changelog to meta
+Date: Tue, 27 Dec 2022 19:19:48 +0000
+Message-ID: <208006.patch.d9e229a3af38@nixpkgs.nixlore.dev>
+In-Reply-To: <208006@nixpkgs.nixlore.dev>
+References: <208006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208006/commits/d9e229a3af383ec75453b6cfe57bc73816d15d9a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208006
-base-commit: 2cc918c11331f153f1d6298f9ef5992c5133ef75
+ .../python-modules/aiosqlite/default.nix            | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiosqlite/default.nix b/pkgs/development/python-modules/aiosqlite/default.nix
+index 022e34e23c1b..a7315b9db6bf 100644
+--- a/pkgs/development/python-modules/aiosqlite/default.nix
++++ b/pkgs/development/python-modules/aiosqlite/default.nix
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-8OaswkvEhkFJJnrIL7Rt+zvkRV+Z/iHfgmCcxua67lE=";
++    hash = "sha256-8OaswkvEhkFJJnrIL7Rt+zvkRV+Z/iHfgmCcxua67lE=";
+   };
+ 
+   checkInputs = [
+@@ -24,14 +24,19 @@ buildPythonPackage rec {
+   ];
+ 
+   # tests are not pick-up automatically by the hook
+-  pytestFlagsArray = [ "aiosqlite/tests/*.py" ];
++  pytestFlagsArray = [
++    "aiosqlite/tests/*.py"
++  ];
+ 
+-  pythonImportsCheck = [ "aiosqlite" ];
++  pythonImportsCheck = [
++    "aiosqlite"
++  ];
+ 
+   meta = with lib; {
+     description = "Asyncio bridge to the standard sqlite3 module";
+     homepage = "https://github.com/jreese/aiosqlite";
++    changelog = "https://github.com/omnilib/aiosqlite/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
