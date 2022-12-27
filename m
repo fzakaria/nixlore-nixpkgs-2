@@ -1,20 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grafana started to listen globally by default instead of only on localhost (22.05 -> 22.11)
-Date: Tue, 27 Dec 2022 03:37:59 +0000
-Message-ID: <207769.c1365585520@nixpkgs.nixlore.dev>
-In-Reply-To: <207769@nixpkgs.nixlore.dev>
-References: <207769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.builder: Fix gratuitous rebuilds
+Date: Tue, 27 Dec 2022 03:42:32 +0000
+Message-ID: <207902.rc1057422644@nixpkgs.nixlore.dev>
+In-Reply-To: <207902.patch.474198f80850@nixpkgs.nixlore.dev>
+References: <207902@nixpkgs.nixlore.dev> <207902.patch.474198f80850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207769#issuecomment-1365585520
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207902#discussion_r1057422644
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Without enabled (and properly configured) firewall this could result in situations where people are exposing their Grafana installation unintentionally.
+> diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
+> @@ -93,7 +93,12 @@ in
+>          };
+>        });
+>  
+> -  system.stateVersion = "22.05";
+> +  system = {
+> +    # To prevent gratuitous rebuilds on each change to Nixpkgs
+> +    nixos.revision = null;
 
-but the default settings should suffice to catch this, right?
+Does it matter if this is null instead of a string?
 
+https://github.com/NixOS/nixpkgs/blob/70c476bbf7e1e33d771837bab6c50fca4d73c7f0/pkgs/top-level/release.nix#L11
 
-This also matches the upstream grafana default https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#http_addr
+https://github.com/NixOS/nixpkgs/blob/e09e6d6f62314754f5ed578bd6ffa8e292a821fc/pkgs/test/nixos-functions/default.nix#L16
