@@ -1,72 +1,68 @@
-From: "Vincent Desjardins" <vdesjardins@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wasmedge: darwin support
-Date: Tue, 27 Dec 2022 00:17:26 +0000
-Message-ID: <207890.patch.52f06ae5b86a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wasmedge: reformat
+Date: Tue, 27 Dec 2022 00:17:27 +0000
+Message-ID: <207890.patch.6346b3b6e39e@nixpkgs.nixlore.dev>
 In-Reply-To: <207890@nixpkgs.nixlore.dev>
 References: <207890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207890/commits/52f06ae5b86a8ed801820bcb7a39344ec30b5007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207890/commits/6346b3b6e39eb23eda3ff250b651f2188d6753c4
 X-GitHub-Login: vdesjardins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/wasmedge/default.nix | 13 +++++++++----
- pkgs/top-level/all-packages.nix             |  1 +
- 2 files changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/tools/wasmedge/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
-index 58b4b89ad9aa..b5a4e23c686f 100644
+index b5a4e23c686f..6038241a3886 100644
 --- a/pkgs/development/tools/wasmedge/default.nix
 +++ b/pkgs/development/tools/wasmedge/default.nix
-@@ -5,6 +5,9 @@
+@@ -5,12 +5,15 @@
  , cmake
  , gtest
  , spdlog
+-, Foundation
+ , libxml2
+ , libffi
 +, Foundation
-+, libxml2
-+, libffi
  }:
  
- llvmPackages.stdenv.mkDerivation rec {
-@@ -18,20 +21,22 @@ llvmPackages.stdenv.mkDerivation rec {
-     sha256 = "sha256-P2Y2WK6G8aEK1Q4hjrS9X+2WbOfy4brclB/+SWP5LTM=";
-   };
+-llvmPackages.stdenv.mkDerivation rec {
++let
++  stdenv = llvmPackages.stdenv;
++in
++stdenv.mkDerivation rec {
+   pname = "wasmedge";
+   version = "0.11.2";
  
-+  nativeBuildInputs = [ cmake llvmPackages.lld ];
-+
-   buildInputs = [
-     boost
-     spdlog
+@@ -29,19 +32,25 @@ llvmPackages.stdenv.mkDerivation rec {
      llvmPackages.llvm
--  ];
--
--  nativeBuildInputs = [ cmake llvmPackages.lld ];
-+    libxml2
-+    libffi
-+  ] ++ lib.optionals llvmPackages.stdenv.isDarwin [ Foundation ];
+     libxml2
+     libffi
+-  ] ++ lib.optionals llvmPackages.stdenv.isDarwin [ Foundation ];
++  ] ++ lib.optionals stdenv.isDarwin [
++    Foundation
++  ];
  
    checkInputs = [ gtest ];
  
    cmakeFlags = [
      "-DCMAKE_BUILD_TYPE=Release"
      "-DWASMEDGE_BUILD_TESTS=OFF" # Tests are downloaded using git
--  ];
-+  ] ++ lib.optional llvmPackages.stdenv.isDarwin "-DWASMEDGE_FORCE_DISABLE_LTO=ON";
+-  ] ++ lib.optional llvmPackages.stdenv.isDarwin "-DWASMEDGE_FORCE_DISABLE_LTO=ON";
++  ] ++ lib.optionals stdenv.isDarwin [
++    "-DWASMEDGE_FORCE_DISABLE_LTO=ON"
++  ];
  
    meta = with lib; {
      homepage = "https://wasmedge.org/";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6246647a2c1d..2d96762e061f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12825,6 +12825,7 @@ with pkgs;
- 
-   wasmedge = callPackage ../development/tools/wasmedge {
-     llvmPackages = llvmPackages_12;
-+    inherit (darwin.apple_sdk.frameworks) Foundation;
+     license = with licenses; [ asl20 ];
+     description = "A lightweight, high-performance, and extensible WebAssembly runtime for cloud native, edge, and decentralized applications";
+     maintainers = with maintainers; [ dit7ya ];
++    # error: no member named 'utimensat' in the global namespace
++    broken = stdenv.isDarwin && stdenv.isx86_64;
    };
- 
-   welkin = callPackage ../tools/graphics/welkin {};
+ }
