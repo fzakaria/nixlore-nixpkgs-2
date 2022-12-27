@@ -1,39 +1,63 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongoose: unbreak on aarch64-darwin
-Date: Tue, 27 Dec 2022 10:16:53 +0000
-Message-ID: <207945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongoose: unbreak on aarch64-darwin
+Date: Tue, 27 Dec 2022 10:16:54 +0000
+Message-ID: <207945.patch.c549ba2a2724@nixpkgs.nixlore.dev>
+In-Reply-To: <207945@nixpkgs.nixlore.dev>
+References: <207945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207945/commits/c549ba2a2724ff9f2a5a686fee69a56c248249bb
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207945
-base-commit: 946eafda3cf1fc6b56efe5fd456ddd3828855ddb
+ .../science/math/mongoose/default.nix         | 22 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/mongoose/default.nix b/pkgs/development/libraries/science/math/mongoose/default.nix
+index 401497379562..c7348c9e4a98 100644
+--- a/pkgs/development/libraries/science/math/mongoose/default.nix
++++ b/pkgs/development/libraries/science/math/mongoose/default.nix
+@@ -1,5 +1,7 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ }:
+ 
+@@ -16,17 +18,27 @@ stdenv.mkDerivation rec {
+     sha256 = "0ymwd4n8p8s0ndh1vcbmjcsm0x2cc2b7v3baww5y6as12873bcrh";
+   };
+ 
++  patches = [
++    # TODO: remove on next release
++    (fetchpatch {
++      name = "add-an-option-to-disable-coverage.patch";
++      url = "https://github.com/ScottKolo/Mongoose/commit/39f4a0059ff7bad5bffa84369f31839214ac7877.patch";
++      sha256 = "sha256-V8lCq22ixCCzLmKtW6bUL8cvJFZzdgYoA4BFs4xYd3c=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+   ];
+ 
++  # ld: file not found: libclang_rt.profile_osx.a
++  cmakeFlags = lib.optional (stdenv.isDarwin && stdenv.isAarch64) "-DENABLE_COVERAGE=OFF";
++
+   meta = with lib; {
+     description = "Graph Coarsening and Partitioning Library";
+     homepage = "https://github.com/ScottKolo/Mongoose";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [];
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ wegank ];
+     platforms = with platforms; unix;
+-    # never built on aarch64-darwin since first introduction in nixpkgs
+-    broken = stdenv.isDarwin && stdenv.isAarch64;
+   };
+ }
