@@ -1,41 +1,77 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "s1341" <github@shmarya.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] django-scim2: init at 0.17.3
-Date: Tue, 27 Dec 2022 10:19:53 +0000
-Message-ID: <207947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.scim2-filter-parser: init at 0.4.0
+Date: Tue, 27 Dec 2022 10:19:54 +0000
+Message-ID: <207947.patch.4c24f62648ae@nixpkgs.nixlore.dev>
+In-Reply-To: <207947@nixpkgs.nixlore.dev>
+References: <207947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207947/commits/4c24f62648ae848e7d14d3e6ddfc41daff3550d0
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inits the `django-scim2` python module, and its dependency `scim2-filter-parser`
-
-This package provides a SCIMv2 service provider implementation for django.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207947
-base-commit: 3485460c0e75f76c04be735aa7c5d716c4566514
+ .../scim2-filter-parser/default.nix           | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scim2-filter-parser/default.nix
+
+diff --git a/pkgs/development/python-modules/scim2-filter-parser/default.nix b/pkgs/development/python-modules/scim2-filter-parser/default.nix
+new file mode 100644
+index 000000000000..34dfecd2ebbb
+--- /dev/null
++++ b/pkgs/development/python-modules/scim2-filter-parser/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, lib, fetchFromGitHub, buildPythonPackage, unittestCheckHook
++, pytest-runner, django
++, sly }:
++
++buildPythonPackage rec {
++  pname = "scim2-filter-parser";
++  version = "0.4.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "15five";
++    repo = pname;
++    # gets rarely updated, we can then just replace the hash
++    rev = "refs/tags/${version}";
++    hash = "sha256-ZemR5tn+T9WWgNB1FYrPJO6zh8g9zjobFZemi+MHkEE=";
++  };
++
++  propagatedBuildInputs = [
++    sly
++  ];
++
++  pythonImportsCheck = [
++    "scim2_filter_parser"
++  ];
++
++  checkInputs = [
++    django
++    pytest-runner
++    unittestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "A customizable parser/transpiler for SCIM2.0 filters";
++    homepage    = "https://github.com/15five/scim2-filter-parser";
++    license     = licenses.mit;
++    maintainers = with maintainers; [ s1341 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4ca17accf532..6f6b7ffd490f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10091,6 +10091,8 @@ self: super: with self; {
+ 
+   schwifty = callPackage ../development/python-modules/schwifty { };
+ 
++  scim2-filter-parser = callPackage ../development/python-modules/scim2-filter-parser { };
++
+   scikit-bio = callPackage ../development/python-modules/scikit-bio { };
+ 
+   scikit-build = callPackage ../development/python-modules/scikit-build { };
