@@ -1,35 +1,39 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openimageio2: 2.2.17.0 -> 2.4.6.1
-Date: Tue, 27 Dec 2022 22:47:28 +0000
-Message-ID: <208013.c1366227252@nixpkgs.nixlore.dev>
-In-Reply-To: <208013@nixpkgs.nixlore.dev>
-References: <208013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-cpp: init at unstable-2021-05-11
+Date: Tue, 27 Dec 2022 23:01:21 +0000
+Message-ID: <207839.rc1057960727@nixpkgs.nixlore.dev>
+In-Reply-To: <207839.patch.16fe46f48e6a@nixpkgs.nixlore.dev>
+References: <207839@nixpkgs.nixlore.dev> <207839.patch.16fe46f48e6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208013#issuecomment-1366227252
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207839#discussion_r1057960727
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not part of your original changes, so I cannot create "suggestions".
+> diff --git a/pkgs/development/libraries/process-cpp/default.nix b/pkgs/development/libraries/process-cpp/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A simple convenience library for handling processes in C++11";
+> +    homepage = "https://gitlab.com/ubports/development/core/lib-cpp/process-cpp";
+> +    license = with licenses; [ gpl3Only lgpl3Only ];
+> +    maintainers = with maintainers; [ onny ];
+> +  };
 
-You may consider to replace the `postPatch` in https://github.com/NixOS/nixpkgs/pull/208013/files#diff-1986409fd6747fb3793cc3a0cb1ea89b703e2e04372f66df8d0ad6daf0706400R72-R77 with an upstream patch:
-
-```diff
---- a/pkgs/development/libraries/opencolorio/default.nix
-+++ b/pkgs/development/libraries/opencolorio/default.nix
-@@ -43,6 +52,12 @@ stdenv.mkDerivation rec {
-       revert = true;
-       sha256 = "sha256-0DF+lwi2nfkUFG0wYvL3HYbhZS6SqGtPWoOabrFS1Eo=";
-     })
-+
-+    (fetchpatch {
-+      name = "pkg-config-absolute-path.patch";
-+      url = "https://github.com/AcademySoftwareFoundation/OpenColorIO/pull/1720.patch";
-+      sha256 = "sha256-IhL8p6OQPEeYGOechqbAHTPCKXG7VVHRIoCiHkA85HE=";
-+    })
-   ];
-
-   nativeBuildInputs = [ cmake ];
+Fails to build on Darwin CI.
+```
+       > [ 11%] Building CXX object src/CMakeFiles/process-cpp.dir/core/posix/child_process.cpp.o
+       > /tmp/nix-build-process-cpp-unstable-2021-05-11.drv-0/source/src/core/posix/child_process.cpp:33:10: fatal error: 'sys/eventfd.h' file not found
+       > #include <sys/eventfd.h>
+       >          ^~~~~~~~~~~~~~~
+       > 1 error generated.
+```
+AFAICT this header seems Linux-specific? Seems normally unavailable on Darwin at least.
+```suggestion
+    platforms = platforms.linux;
+  };
 ```
