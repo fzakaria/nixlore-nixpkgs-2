@@ -1,30 +1,39 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: thumbsup
-Date: Tue, 27 Dec 2022 10:42:55 +0000
-Message-ID: <207952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keycloak: add scim-keycloak-user-storage-spi plugin
+Date: Tue, 27 Dec 2022 10:45:39 +0000
+Message-ID: <207953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207952
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207953
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Thumbsup is a static web gallery generator written in NodeJS. It is just a small smart glue for HTML templates, graphics magic and ffmpeg.
+Adds the `scim-keycloak-user-storage-spi` keycloak plugin to the list of packages plugins.
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://thumbsup.github.io/
-* source URL: https://github.com/thumbsup/thumbsup
-* license: mit
-* platforms: unix, linux, darwin (just about anything running Node and gm and ffmpeg)
-
-
-
-I have already successfully packaged it in 707a5f23fd02e0a5f89c401dda5094f2f01c2908, but nixpkgs is moving too fast so I immediately got conflicts, so I would appreciate if someone more experienced in nixpkgs+node could do it. The process was otherwise simple, no manual tweaks were required.
-
-I would very much appreciate if you could package it for both master and 22.11 release (it worked in 21.11 already, so there shouldn't be any problems).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/207952
+GitHub: https://github.com/NixOS/nixpkgs/pull/207953
+base-commit: d61e6ec71c78c04a3be871a58f5b7df6af20f2bf
