@@ -1,37 +1,15 @@
-From: "Nikita Uvarov" <uv.nikita@gmail.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webex:_42.10.0.24000_=E2=86=92_42.12.0.24485?=
-Date: Tue, 27 Dec 2022 10:10:40 +0000
-Message-ID: <207944.patch.5bf53688d62a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webex:_42.10.0.24000_=E2=86=92_42.12.0.24485?=
+Date: Tue, 27 Dec 2022 10:12:08 +0000
+Message-ID: <207944.c1365781158@nixpkgs.nixlore.dev>
 In-Reply-To: <207944@nixpkgs.nixlore.dev>
 References: <207944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207944/commits/5bf53688d62ab6e8d080f6c395077b01a0804425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207944#issuecomment-1365781158
 X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/webex/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/webex/default.nix b/pkgs/applications/networking/instant-messengers/webex/default.nix
-index f28cc3c25f6e..1c2c3eb9fec7 100644
---- a/pkgs/applications/networking/instant-messengers/webex/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/webex/default.nix
-@@ -55,11 +55,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "webex";
--  version = "42.10.0.24000";
-+  version = "42.12.0.24485";
- 
-   src = fetchurl {
--    url = "https://binaries.webex.com/WebexDesktop-Ubuntu-Gold/20221019145240/Webex_ubuntu.7z";
--    sha256 = "03b77a3fcce76f04cf684bcdecb3bcce97c5a8b6cc36b40967cc14fa9a46c102";
-+    url = "https://binaries.webex.com/WebexDesktop-Ubuntu-Gold/20221206141837/Webex_ubuntu.7z";
-+    sha256 = "4c09c13b760abbdcc8bc1a74d137f8bc23386da4425cbefd8ea75bd0a877fdbf";
-   };
- 
-   buildInputs = [
+It might be good to backport it to 22.11 if possible.
