@@ -1,54 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.aiosqlite: add changelog to meta
-Date: Tue, 27 Dec 2022 19:19:48 +0000
-Message-ID: <208006.patch.d9e229a3af38@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.aiosqlite: 0.17.0 -> 0.18.0
+Date: Tue, 27 Dec 2022 19:19:49 +0000
+Message-ID: <208006.patch.abbb7c533718@nixpkgs.nixlore.dev>
 In-Reply-To: <208006@nixpkgs.nixlore.dev>
 References: <208006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208006/commits/d9e229a3af383ec75453b6cfe57bc73816d15d9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208006/commits/abbb7c533718e9bc918845a31a87e846847060f5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/omnilib/aiosqlite/compare/refs/tags/v0.17.0...v0.18.0
+
+Changelog: https://github.com/omnilib/aiosqlite/blob/v0.18.0/CHANGELOG.md
 ---
- .../python-modules/aiosqlite/default.nix            | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../python-modules/aiosqlite/default.nix      | 27 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiosqlite/default.nix b/pkgs/development/python-modules/aiosqlite/default.nix
-index 022e34e23c1b..a7315b9db6bf 100644
+index a7315b9db6bf..eb85dccf50d2 100644
 --- a/pkgs/development/python-modules/aiosqlite/default.nix
 +++ b/pkgs/development/python-modules/aiosqlite/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
+@@ -1,29 +1,36 @@
+ { lib
+ , aiounittest
+ , buildPythonPackage
+-, fetchPypi
+-, isPy27
++, fetchFromGitHub
++, flit-core
+ , pytestCheckHook
+-, typing-extensions
++, pythonOlder
+ }:
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-8OaswkvEhkFJJnrIL7Rt+zvkRV+Z/iHfgmCcxua67lE=";
-+    hash = "sha256-8OaswkvEhkFJJnrIL7Rt+zvkRV+Z/iHfgmCcxua67lE=";
+ buildPythonPackage rec {
+   pname = "aiosqlite";
+-  version = "0.17.0";
+-  disabled = isPy27;
++  version = "0.18.0";
++  format = "pyproject";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-8OaswkvEhkFJJnrIL7Rt+zvkRV+Z/iHfgmCcxua67lE=";
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "omnilib";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-yPGSKqjOz1EY5/V0oKz2EiZ90q2O4TINoXdxHuB7Gqk=";
    };
  
++  nativeBuildInputs = [
++    flit-core
++  ];
++
    checkInputs = [
-@@ -24,14 +24,19 @@ buildPythonPackage rec {
+     aiounittest
+     pytestCheckHook
+-    typing-extensions
    ];
  
-   # tests are not pick-up automatically by the hook
--  pytestFlagsArray = [ "aiosqlite/tests/*.py" ];
-+  pytestFlagsArray = [
-+    "aiosqlite/tests/*.py"
-+  ];
- 
--  pythonImportsCheck = [ "aiosqlite" ];
-+  pythonImportsCheck = [
-+    "aiosqlite"
-+  ];
- 
-   meta = with lib; {
-     description = "Asyncio bridge to the standard sqlite3 module";
-     homepage = "https://github.com/jreese/aiosqlite";
-+    changelog = "https://github.com/omnilib/aiosqlite/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
--    maintainers = [ maintainers.costrouc ];
-+    maintainers = with maintainers; [ costrouc ];
-   };
- }
+-  # tests are not pick-up automatically by the hook
++  # Tests are not pick-up automatically by the hook
+   pytestFlagsArray = [
+     "aiosqlite/tests/*.py"
+   ];
