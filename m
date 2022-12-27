@@ -1,27 +1,27 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuifimanager: init at 2.3.4
-Date: Tue, 27 Dec 2022 21:19:59 +0000
-Message-ID: <208023.rc1057919892@nixpkgs.nixlore.dev>
-In-Reply-To: <208023.patch.0092b9bc72e7@nixpkgs.nixlore.dev>
-References: <208023@nixpkgs.nixlore.dev> <208023.patch.0092b9bc72e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] antlr4: 4.8.x -> 4.11.x
+Date: Tue, 27 Dec 2022 21:20:55 +0000
+Message-ID: <207851.rc1057920889@nixpkgs.nixlore.dev>
+In-Reply-To: <207851.patch.4a0fefa62c63@nixpkgs.nixlore.dev>
+References: <207851@nixpkgs.nixlore.dev> <207851.patch.4a0fefa62c63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208023#discussion_r1057919892
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207851#discussion_r1057920889
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/file-managers/tuifimanager/default.nix b/pkgs/applications/file-managers/tuifimanager/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
+> @@ -26,8 +27,33 @@ buildPythonPackage rec {
 > [...]
-> +  pname = "tuifimanager";
-> +  version = "2.1.3";
-> +  format = "setuptools";
+> +  disabledTestPaths = [
+> +    # test fixtures are incompatible with more recent antlr4 versions
+> +    "tests/compiler/macros_imports_test.py"
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    repo = pname;
-> +    owner = "GiorgosXou";
-> +    rev = "1470b7b7d95fbf05548bbd60c8dacfc7fe4e9407";
+> +  pythonImportsCheck = [
+> +    "explorerscript"
+> +  ];
 
-Git repo doesn't have tags so I need to specify a commit. This refers to the commit "v.2.1.3"
+Please mark the package as broken instead or regenerate contents of `explorerscript/antlr` directory with a newer version of ANTLR as a build step (there are automatically generated files that are only compatible with ANTLR 4.8).
