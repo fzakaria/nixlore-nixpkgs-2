@@ -1,41 +1,77 @@
-From: "henkery" <henkery@users.noreply.github.com>
+From: "henkery" <jim@reupload.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lunatask: init at version 1.6.4
-Date: Tue, 27 Dec 2022 18:52:07 +0000
-Message-ID: <207997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lunatask: init at version 1.6.4
+Date: Tue, 27 Dec 2022 18:52:08 +0000
+Message-ID: <207997.patch.36c8e5004689@nixpkgs.nixlore.dev>
+In-Reply-To: <207997@nixpkgs.nixlore.dev>
+References: <207997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207997/commits/36c8e5004689b7d7a89bfc5ebd662f6cd86f4c45
 X-GitHub-Login: henkery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added [Lunatask](https://lunatask.app) via appimage as source is not available
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/207997
-base-commit: eccf02f84c03b45f829fb3b54280b4c799be77ed
+ pkgs/applications/misc/lunatask/default.nix | 38 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/misc/lunatask/default.nix
+
+diff --git a/pkgs/applications/misc/lunatask/default.nix b/pkgs/applications/misc/lunatask/default.nix
+new file mode 100644
+index 000000000000..3d1340a05728
+--- /dev/null
++++ b/pkgs/applications/misc/lunatask/default.nix
+@@ -0,0 +1,38 @@
++{ lib, appimageTools, fetchurl }:
++
++let
++  version = "1.6.4";
++  pname = "lunatask";
++
++  src = fetchurl {
++    url = "https://lunatask.app/download/Lunatask-${version}.AppImage";
++    sha256 = "sha256-rvjjzVgtDNryj7GO+ZfK92nZvWRnRPFoy9hEIGjviqQ=";
++  };
++
++  appimageContents = appimageTools.extractType2 {
++    inherit pname version src;
++  };
++
++in appimageTools.wrapType2 rec {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++    install -m 444 -D ${appimageContents}/lunatask.desktop $out/share/applications/lunatask.desktop
++    install -m 444 -D ${appimageContents}/lunatask.png $out/share/icons/hicolor/0x0/apps/lunatask.png
++    substituteInPlace $out/share/applications/lunatask.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++  '';
++
++  meta = with lib; {
++    description = "An all-in-one encrypted todo list, notebook, habit and mood tracker, pomodoro timer, and journaling app";
++    longDescription = ''
++      Lunatask is an all-in-one encrypted todo list, notebook, habit and mood tracker, pomodoro timer, and journaling app. It remembers stuff for you and keeps track of your mental health.
++    '';
++    homepage = "https://lunatask.app";
++    downloadPage = "https://lunatask.app/download";
++    license = licenses.unfree;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ henkery ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4effc9ca5f02..646f7afe33dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8786,6 +8786,8 @@ with pkgs;
+ 
+   ltwheelconf = callPackage ../applications/misc/ltwheelconf { };
+ 
++  lunatask = callPackage ../applications/misc/lunatask { };
++
+   lvmsync = callPackage ../tools/backup/lvmsync { };
+ 
+   kapp = callPackage ../tools/networking/kapp {};
