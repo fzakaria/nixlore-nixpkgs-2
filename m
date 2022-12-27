@@ -1,17 +1,15 @@
-From: "alloveras" <alloveras@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bazel_6: 6.0.0-pre.20220720.3 -> 6.0.0
-Date: Tue, 27 Dec 2022 21:56:55 +0000
-Message-ID: <206934.c1366199340@nixpkgs.nixlore.dev>
-In-Reply-To: <206934@nixpkgs.nixlore.dev>
-References: <206934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] nixos/grafana: allow `@chown` syscalls when using unix sockets
+Date: Tue, 27 Dec 2022 22:22:05 +0000
+Message-ID: <206899.merged.1672179725@nixpkgs.nixlore.dev>
+In-Reply-To: <206899@nixpkgs.nixlore.dev>
+References: <206899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206934#issuecomment-1366199340
-X-GitHub-Login: alloveras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206899
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> for xpc.h also https://github.com/NixOS/nixpkgs/pull/207104 may be needed + maybe some more fixes as I get more failures in different places after fixing xpc.h
-
-It seems I've reached a point where I see similar errors to the ones you were seeing in your build. Before I go in too deep, should I look at resolving those as part of this PR or should I raise separate ones if I figure out how to address the compilation errors related to the Apple SDKs?
+Merged into release-22.11 as d94d9db0cf48de1ff96ae64db2e876b806055ce7.
