@@ -1,72 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.aiosqlite: 0.17.0 -> 0.18.0
-Date: Tue, 27 Dec 2022 19:19:49 +0000
-Message-ID: <208006.patch.abbb7c533718@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] unifi-protect-backup: switch to pythonRelaxDepsHook
+Date: Tue, 27 Dec 2022 19:19:50 +0000
+Message-ID: <208006.patch.a231634393af@nixpkgs.nixlore.dev>
 In-Reply-To: <208006@nixpkgs.nixlore.dev>
 References: <208006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208006/commits/abbb7c533718e9bc918845a31a87e846847060f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208006/commits/a231634393af91b2f1e113ed7cb8019763b6b100
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/omnilib/aiosqlite/compare/refs/tags/v0.17.0...v0.18.0
-
-Changelog: https://github.com/omnilib/aiosqlite/blob/v0.18.0/CHANGELOG.md
 ---
- .../python-modules/aiosqlite/default.nix      | 27 ++++++++++++-------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+ .../backup/unifi-protect-backup/default.nix   | 25 +++++++++++++------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiosqlite/default.nix b/pkgs/development/python-modules/aiosqlite/default.nix
-index a7315b9db6bf..eb85dccf50d2 100644
---- a/pkgs/development/python-modules/aiosqlite/default.nix
-+++ b/pkgs/development/python-modules/aiosqlite/default.nix
-@@ -1,29 +1,36 @@
- { lib
- , aiounittest
- , buildPythonPackage
--, fetchPypi
--, isPy27
+diff --git a/pkgs/applications/backup/unifi-protect-backup/default.nix b/pkgs/applications/backup/unifi-protect-backup/default.nix
+index 16169e98b1ff..d1610516f6f6 100644
+--- a/pkgs/applications/backup/unifi-protect-backup/default.nix
++++ b/pkgs/applications/backup/unifi-protect-backup/default.nix
+@@ -1,4 +1,7 @@
+-{ fetchFromGitHub, python3, lib }:
++{ lib
 +, fetchFromGitHub
-+, flit-core
- , pytestCheckHook
--, typing-extensions
-+, pythonOlder
- }:
++, python3
++}:
  
- buildPythonPackage rec {
-   pname = "aiosqlite";
--  version = "0.17.0";
--  disabled = isPy27;
-+  version = "0.18.0";
-+  format = "pyproject";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-8OaswkvEhkFJJnrIL7Rt+zvkRV+Z/iHfgmCcxua67lE=";
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "omnilib";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-yPGSKqjOz1EY5/V0oKz2EiZ90q2O4TINoXdxHuB7Gqk=";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "unifi-protect-backup";
+@@ -13,15 +16,20 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-Z8qK7LprMyXl5irx9Xrs/RgqvNcFVBqLBSljovr6oiE=";
    };
  
-+  nativeBuildInputs = [
-+    flit-core
+-  preBuild = ''
+-    sed -i 's_click = "8.0.1"_click = "^8"_' pyproject.toml
+-    sed -i 's_pyunifiprotect = .*_pyunifiprotect = "*"_' pyproject.toml
+-    sed -i 's_aiorun = .*_aiorun = "*"_' pyproject.toml
+-    sed -i '/pylint/d' pyproject.toml
+-  '';
++  pythonRelaxDeps = [
++    "aiorun"
++    "aiosqlite"
++    "click"
++    "pyunifiprotect"
 +  ];
 +
-   checkInputs = [
-     aiounittest
-     pytestCheckHook
--    typing-extensions
++  pythonRemoveDeps = [
++    "pylint"
++  ];
+ 
+   nativeBuildInputs = with python3.pkgs; [
+     poetry-core
++    pythonRelaxDepsHook
    ];
  
--  # tests are not pick-up automatically by the hook
-+  # Tests are not pick-up automatically by the hook
-   pytestFlagsArray = [
-     "aiosqlite/tests/*.py"
-   ];
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -39,7 +47,8 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Python tool to backup unifi event clips in realtime";
+     homepage = "https://github.com/ep1cman/unifi-protect-backup";
+-    maintainers = with maintainers; [ ajs124 ];
++    changelog = "https://github.com/ep1cman/unifi-protect-backup/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ajs124 ];
+   };
+ }
