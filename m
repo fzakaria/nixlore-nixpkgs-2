@@ -1,22 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsForQt5.libopenshot-audio: unbreak on aarch64-darwin
-Date: Tue, 27 Dec 2022 18:29:04 +0000
-Message-ID: <207950.rc1057841152@nixpkgs.nixlore.dev>
-In-Reply-To: <207950.patch.d1b54838bd6b@nixpkgs.nixlore.dev>
-References: <207950@nixpkgs.nixlore.dev> <207950.patch.d1b54838bd6b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] antlr4: 4.8.x -> 4.11.x
+Date: Tue, 27 Dec 2022 18:42:11 +0000
+Message-ID: <207851.rc1057847530@nixpkgs.nixlore.dev>
+In-Reply-To: <207851.rc1057629050@nixpkgs.nixlore.dev>
+References: <207851@nixpkgs.nixlore.dev> <207851.rc1057629050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207950#discussion_r1057841152
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207851#discussion_r1057847530
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
-> @@ -28,6 +28,12 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-XtwTZsj/L/sw/28E7Qr5UyghGlBFFXvbmZLGXBB8vg0=";
->    };
->  
-> +  # https://github.com/OpenShot/libopenshot-audio/issues/112
+> diff --git a/pkgs/servers/baserow/default.nix b/pkgs/servers/baserow/default.nix
+> @@ -2,11 +2,20 @@
+> [...]
+> +    packageOverrides = self: super: {
+> +      antlr4-python3-runtime = super.antlr4-python3-runtime.override {
+> +        antlr4 = antlr4_9;
+> +      };
+> +    };
+> +  };
+> +
+> +  baserow_premium = with python.pkgs; ( buildPythonApplication rec {
 
-That issue doesn't provide too much info, is there a better description?
+It used `buildPythonPackage` before after all.
