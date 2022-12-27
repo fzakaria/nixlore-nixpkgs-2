@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "csingley" <csingley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnustep.base: use multiple outputs and support multiple outputs in hook
-Date: Tue, 27 Dec 2022 14:02:43 +0000
-Message-ID: <207443.merged.1672149763@nixpkgs.nixlore.dev>
-In-Reply-To: <207443@nixpkgs.nixlore.dev>
-References: <207443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tautulli: 2.10.5 -> 2.11.1
+Date: Tue, 27 Dec 2022 14:23:06 +0000
+Message-ID: <207334.r1230725686@nixpkgs.nixlore.dev>
+In-Reply-To: <207334@nixpkgs.nixlore.dev>
+References: <207334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207443
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207334#pullrequestreview-1230725686
+X-GitHub-Login: csingley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52bf0b7dc0efba19c585cad40020f69a82aba616.
+Approved.
+
+Go forth and pump entropy out of this region
+
+Reviewed-by: csingley <csingley@users.noreply.github.com>
