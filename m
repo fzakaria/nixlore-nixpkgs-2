@@ -1,15 +1,15 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_5: 5.2.0 -> 5.3.2
-Date: Mon, 26 Dec 2022 19:58:04 +0000
-Message-ID: <200033.c1365414911@nixpkgs.nixlore.dev>
-In-Reply-To: <200033@nixpkgs.nixlore.dev>
-References: <200033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] skytemple: 1.3.10 -> 1.4.7
+Date: Tue, 27 Dec 2022 16:56:01 +0000
+Message-ID: <200020.c1366043002@nixpkgs.nixlore.dev>
+In-Reply-To: <200020@nixpkgs.nixlore.dev>
+References: <200020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200033#issuecomment-1365414911
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020#issuecomment-1366043002
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If straight to 5.4.0 should be better, here's a draft https://github.com/NixOS/nixpkgs/pull/207870
+Please solve the merge conflicts (sorry it took this long for me to look into this pull request).
