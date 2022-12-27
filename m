@@ -1,15 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nanosaur2: init at 2.1.0, nanosaur: fix build
-Date: Tue, 27 Dec 2022 07:31:31 +0000
-Message-ID: <207881.c1365677599@nixpkgs.nixlore.dev>
-In-Reply-To: <207881@nixpkgs.nixlore.dev>
-References: <207881@nixpkgs.nixlore.dev>
+Subject: Re: grafana started to listen globally by default instead of only on localhost (22.05 -> 22.11)
+Date: Tue, 27 Dec 2022 07:39:12 +0000
+Message-ID: <207769.c1365681256@nixpkgs.nixlore.dev>
+In-Reply-To: <207769@nixpkgs.nixlore.dev>
+References: <207769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207881#issuecomment-1365677599
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207769#issuecomment-1365681256
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, please update the PR title to `nanosaur2: init at 2.1.0` - otherwise the CI won't be able to figure out which package to try building.
+> but the default settings should suffice to catch this, right?
+
+Yes, I would think so. Therefore not really dramatic in most cases.
