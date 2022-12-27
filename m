@@ -1,45 +1,30 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ocamlPackages.base64: add missing dependency
-Date: Tue, 27 Dec 2022 07:27:04 +0000
-Message-ID: <207926.patch.54bba73e9764@nixpkgs.nixlore.dev>
-In-Reply-To: <207926@nixpkgs.nixlore.dev>
-References: <207926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nanosaur2: init at 2.1.0, nanosaur: fix build
+Date: Tue, 27 Dec 2022 07:27:39 +0000
+Message-ID: <207881.rc1057490929@nixpkgs.nixlore.dev>
+In-Reply-To: <207881.rc1057411592@nixpkgs.nixlore.dev>
+References: <207881@nixpkgs.nixlore.dev> <207881.rc1057411592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207926/commits/54bba73e976466a65b7edc060712d038cb0a1ee8
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207881#discussion_r1057490929
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/base64/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/games/nanosaur2/default.nix b/pkgs/games/nanosaur2/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [
+> +    SDL2
+> +    makeWrapper
+> +  ];
+> +
+> +  configurePhase = ''
+> +    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 
-diff --git a/pkgs/development/ocaml-modules/base64/default.nix b/pkgs/development/ocaml-modules/base64/default.nix
-index 7310bb968ffc..26230287dd52 100644
---- a/pkgs/development/ocaml-modules/base64/default.nix
-+++ b/pkgs/development/ocaml-modules/base64/default.nix
-@@ -1,18 +1,18 @@
--{ lib, fetchurl, buildDunePackage, ocaml, alcotest, bos, rresult }:
-+{ lib, fetchurl, buildDunePackage, ocaml, findlib, alcotest, bos, rresult }:
- 
- buildDunePackage rec {
-   pname = "base64";
-   version = "3.5.0";
- 
--  minimumOCamlVersion = "4.03";
--
--  useDune2 = true;
-+  minimalOCamlVersion = "4.03";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-base64/releases/download/v${version}/base64-v${version}.tbz";
-     sha256 = "sha256-WJ3pwAV46/54QZismBjTWGxHSyMWts0+HEbMsfYq46Q=";
-   };
- 
-+  propagatedBuildInputs = [ findlib ];
-+
-   # otherwise fmt breaks evaluation
-   doCheck = lib.versionAtLeast ocaml.version "4.08";
-   checkInputs = [ alcotest bos rresult ];
+Keep in mind that each reviewer is a completely independent person. There's enough of us that we can't really talk to each other, but each one of us wants to make things as standardised and up to date to the current best practices as possible. The previous nix files may be left without updates if they're not changed for other reasons, but any changes will get questions... and finally we may just miss something that's picked up by another person. Sorry you're frustrated about the process - we're all trying to do our best here.
+
+To avoid common issues, you can for example run the nixpkgs-hammering and resolve them before submission. Which actually I should've done as well - there's some other fixes I'll add comments for as well.
+(`nix run github:jtojnar/nixpkgs-hammering nanosaur2`)
