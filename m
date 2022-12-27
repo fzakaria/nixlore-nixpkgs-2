@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-panel, metacity does not start in GNOME flashback (metacity)
-Date: Tue, 27 Dec 2022 11:21:51 +0000
-Message-ID: <201293.closed.1672140111@nixpkgs.nixlore.dev>
-In-Reply-To: <201293@nixpkgs.nixlore.dev>
-References: <201293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/environment: accept path for variables and sessionVariables
+Date: Tue, 27 Dec 2022 20:02:29 +0000
+Message-ID: <201427.merged.1672171349@nixpkgs.nixlore.dev>
+In-Reply-To: <201427@nixpkgs.nixlore.dev>
+References: <201427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201293
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201427
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as 0eef5edd1feb8b7572193f03842155da6499a927.
