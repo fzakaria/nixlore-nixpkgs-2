@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use nativeBuildInputs with runCommand instead of inlining
-Date: Tue, 27 Dec 2022 03:58:49 +0000
-Message-ID: <207915.c1365590742@nixpkgs.nixlore.dev>
-In-Reply-To: <207915@nixpkgs.nixlore.dev>
-References: <207915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq-desktop: 1.9.6 -> 1.9.8
+Date: Tue, 27 Dec 2022 04:03:43 +0000
+Message-ID: <207772.merged.1672113823@nixpkgs.nixlore.dev>
+In-Reply-To: <207772@nixpkgs.nixlore.dev>
+References: <207772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207915#issuecomment-1365590742
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207772
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to discuss any of the changes to the original change that aren't the `nix` -> `nix.out` fix.
+Merged into master as 579d20d9fc220847236c1b9dad9f77bca0ff5b00.
