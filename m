@@ -1,15 +1,23 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: only preBuild is passed to go-module
-Date: Tue, 27 Dec 2022 23:32:03 +0000
-Message-ID: <208036.c1366259665@nixpkgs.nixlore.dev>
-In-Reply-To: <208036@nixpkgs.nixlore.dev>
-References: <208036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openimageio2: 2.2.17.0 -> 2.4.6.1
+Date: Tue, 27 Dec 2022 23:37:34 +0000
+Message-ID: <208013.rc1057976603@nixpkgs.nixlore.dev>
+In-Reply-To: <208013.rc1057934715@nixpkgs.nixlore.dev>
+References: <208013@nixpkgs.nixlore.dev> <208013.rc1057934715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208036#issuecomment-1366259665
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208013#discussion_r1057976603
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, no rush. I opened the issue half to document what went wrong, so that other people searching this might find it. I am also happy to help, if you can sketch out what your proposed solution would be, e.g. my naive `modPreBuild` suggestion.
+> diff --git a/pkgs/applications/graphics/openimageio/2.x.nix b/pkgs/applications/graphics/openimageio/2.x.nix
+> @@ -16,13 +16,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "openimageio";
+> -  version = "2.2.17.0";
+> +  version = "2.4.6.0";
+
+Yeah I was a little unclear as to whether they consider that actually "released".
