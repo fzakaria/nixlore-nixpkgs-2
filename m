@@ -1,17 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libusb1 - enable build with examples
-Date: Tue, 27 Dec 2022 08:33:40 +0000
-Message-ID: <207381.c1365712322@nixpkgs.nixlore.dev>
-In-Reply-To: <207381@nixpkgs.nixlore.dev>
-References: <207381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gonic: init
+Date: Tue, 27 Dec 2022 09:13:13 +0000
+Message-ID: <207106.rc1057546553@nixpkgs.nixlore.dev>
+In-Reply-To: <207106.rc1057345752@nixpkgs.nixlore.dev>
+References: <207106@nixpkgs.nixlore.dev> <207106.rc1057345752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207381#issuecomment-1365712322
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207106#discussion_r1057546553
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need to apologise, it's really common.
+> diff --git a/nixos/modules/services/audio/gonic.nix b/nixos/modules/services/audio/gonic.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +        CacheDirectory = "gonic";
+> +        WorkingDirectory = "/var/lib/gonic";
+> +        RuntimeDirectory = "gonic";
+> +        RootDirectory = "/run/gonic";
+> +        ReadWritePaths = "";
+> +        BindReadOnlyPaths = [
+> +          # gonic can access scrobbling services
+> +          "${config.environment.etc."ssl/certs/ca-certificates.crt".source}:/etc/ssl/certs/ca-certificates.crt"
 
-If you want to be extra careful in the future, you can mark the PR as a draft before doing all that and marking it as ready once everything is done :)
+I assume the `-` at the beginning shouldn't be there so I left that out.
