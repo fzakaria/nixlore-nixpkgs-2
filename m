@@ -1,32 +1,22 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flake.nix expose forAllSystems
-Date: Tue, 27 Dec 2022 21:01:12 +0000
-Message-ID: <208020.patch.2c3575249a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <208020@nixpkgs.nixlore.dev>
-References: <208020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.whois: 0.9.18 -> 0.9.19
+Date: Tue, 27 Dec 2022 21:07:30 +0000
+Message-ID: <208018.c1366181848@nixpkgs.nixlore.dev>
+In-Reply-To: <208018@nixpkgs.nixlore.dev>
+References: <208018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208020/commits/2c3575249a4fe32c3d9e088cff8526b9dd5c2ab8
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208018#issuecomment-1366181848
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows flake users to use nixpkgs.lib.forAllSystems
----
- flake.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 208018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/flake.nix b/flake.nix
-index f9442d8ea2d2..d029b8e8457e 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -18,6 +18,8 @@
- 
-         nixos = import ./nixos/lib { lib = final; };
- 
-+        inherit forAllSystems;
-+
-         nixosSystem = args:
-           import ./nixos/lib/eval-config.nix (
-             args // {
+  4 packages built:
+
+- dnstwist
+- home-assistant-component-tests.whois
+- python310Packages.whois
+- python39Packages.whois
