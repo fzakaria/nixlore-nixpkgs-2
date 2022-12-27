@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sanic-testing: 22.9.0 -> 22.12.0
-Date: Tue, 27 Dec 2022 22:08:37 +0000
-Message-ID: <208031.patch.f7bcf776cea5@nixpkgs.nixlore.dev>
-In-Reply-To: <208031@nixpkgs.nixlore.dev>
-References: <208031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openimageio2: 2.2.17.0 -> 2.4.6.1
+Date: Tue, 27 Dec 2022 22:08:53 +0000
+Message-ID: <208013.rc1057934715@nixpkgs.nixlore.dev>
+In-Reply-To: <208013.patch.de947d81f3de@nixpkgs.nixlore.dev>
+References: <208013@nixpkgs.nixlore.dev> <208013.patch.de947d81f3de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208031/commits/f7bcf776cea59d8301f0f89e186bbb94e5ab6d5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208013#discussion_r1057934715
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sanic-testing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/openimageio/2.x.nix b/pkgs/applications/graphics/openimageio/2.x.nix
+> @@ -16,13 +16,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "openimageio";
+> -  version = "2.2.17.0";
+> +  version = "2.4.6.0";
 
-diff --git a/pkgs/development/python-modules/sanic-testing/default.nix b/pkgs/development/python-modules/sanic-testing/default.nix
-index 907950abdfb0..acb174c86997 100644
---- a/pkgs/development/python-modules/sanic-testing/default.nix
-+++ b/pkgs/development/python-modules/sanic-testing/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "sanic-testing";
--  version = "22.9.0";
-+  version = "22.12.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sanic-org";
-     repo = "sanic-testing";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-o0uXeIw2wV9sxGkEH5jPrQvRj1W2CsUU2n+8R8Ta12Y=";
-+    hash = "sha256-pFTF2SQ9giRzPhG24FLqLPJRXaFdQ7Xi5EeltS7J3DI=";
-   };
- 
-   outputs = [
+There is already a more recent tag, but it is not mentioned on the release page: https://github.com/OpenImageIO/oiio/tags
+
+```suggestion
+  version = "2.4.6.1";
+```
+
+(Don't forget to change the commit message and PR title accordingly.)
