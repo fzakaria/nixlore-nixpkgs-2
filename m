@@ -1,89 +1,41 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-boot: skip EFI update to 252
-Date: Tue, 27 Dec 2022 22:26:52 +0000
-Message-ID: <208033.patch.80665d606ab6@nixpkgs.nixlore.dev>
-In-Reply-To: <208033@nixpkgs.nixlore.dev>
-References: <208033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] debian-devscripts: Fix up a /bin/bash reference, add missing symlinks
+Date: Tue, 27 Dec 2022 22:28:06 +0000
+Message-ID: <208034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208033/commits/80665d606ab66a82fc969a24a8d0143914683806
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208034
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That version has a regression that leaves some machines unbootable.
-While we wait for the fix (252.2) to land in master, this is a workaround that
-should save people some pain.
----
- .../loader/systemd-boot/systemd-boot-builder.py   | 15 +++++++++++----
- .../boot/loader/systemd-boot/systemd-boot.nix     |  6 ++++--
- 2 files changed, 15 insertions(+), 6 deletions(-)
- mode change 100644 => 100755 nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+###### Description of changes
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-old mode 100644
-new mode 100755
-index 68da20615917..ad7e2184d2a7
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -16,6 +16,7 @@ import datetime
- import glob
- import os.path
- from typing import NamedTuple, List, Optional
-+from packaging import version
- 
- class SystemIdentifier(NamedTuple):
-     profile: Optional[str]
-@@ -258,12 +259,18 @@ def main() -> None:
-         if available_match is None:
-             raise Exception("could not determine systemd-boot version")
- 
--        installed_version = installed_match.group(1)
--        available_version = available_match.group(1)
-+        installed_version = version.parse(installed_match.group(1))
-+        available_version = version.parse(available_match.group(1))
- 
-+        # systemd 252 has a regression that leaves some machines unbootable, so we skip that update.
-+        # The fix is in 252.2
-+        # See https://github.com/systemd/systemd/issues/25363 and https://github.com/NixOS/nixpkgs/pull/201558#issuecomment-1348603263
-         if installed_version < available_version:
--            print("updating systemd-boot from %s to %s" % (installed_version, available_version))
--            subprocess.check_call(["@systemd@/bin/bootctl", "--esp-path=@efiSysMountPoint@", "update"])
-+            if version.parse('252') <= available_version < version.parse('252.2'):
-+                print("skipping systemd-boot update to %s because of known regression" % available_version)
-+            else:
-+                print("updating systemd-boot from %s to %s" % (installed_version, available_version))
-+                subprocess.check_call(["@systemd@/bin/bootctl", "--esp-path=@efiSysMountPoint@", "update"])
- 
-     mkdir_p("@efiSysMountPoint@/efi/nixos")
-     mkdir_p("@efiSysMountPoint@/loader/entries")
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-index 8cb7c7b8e47b..103d6e583c31 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-@@ -7,12 +7,14 @@ let
- 
-   efi = config.boot.loader.efi;
- 
-+  python3 = pkgs.python3.withPackages (ps: [ ps.packaging ]);
-+
-   systemdBootBuilder = pkgs.substituteAll {
-     src = ./systemd-boot-builder.py;
- 
-     isExecutable = true;
- 
--    inherit (pkgs) python3;
-+    inherit python3;
- 
-     systemd = config.systemd.package;
- 
-@@ -48,7 +50,7 @@ let
-   };
- 
-   checkedSystemdBootBuilder = pkgs.runCommand "systemd-boot" {
--    nativeBuildInputs = [ pkgs.mypy ];
-+    nativeBuildInputs = [ pkgs.mypy python3 ];
-   } ''
-     install -m755 ${systemdBootBuilder} $out
-     mypy \
+Fix up a [`/bin/bash` reference](https://github.com/Debian/devscripts/blob/v2.22.1/lib/Devscripts/Config.pm#L234) and add missing [symlinks](https://github.com/Debian/devscripts/blob/v2.22.1/debian/links).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208034
+base-commit: a99848025d5dd0d9101ab944aaac4a4552cfccd7
