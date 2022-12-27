@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39Packages.coinmetrics-api-client: 2022.9.22.15 -> 2022.11.14.16
-Date: Tue, 27 Dec 2022 09:03:06 +0000
-Message-ID: <207929.r1230485014@nixpkgs.nixlore.dev>
-In-Reply-To: <207929@nixpkgs.nixlore.dev>
-References: <207929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pglast: 4.0 -> 4.1
+Date: Tue, 27 Dec 2022 09:03:48 +0000
+Message-ID: <207916.r1230485550@nixpkgs.nixlore.dev>
+In-Reply-To: <207916@nixpkgs.nixlore.dev>
+References: <207916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207929#pullrequestreview-1230485014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207916#pullrequestreview-1230485550
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
