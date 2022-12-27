@@ -1,15 +1,15 @@
 From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Adding option to build shared library for R
-Date: Tue, 27 Dec 2022 19:50:56 +0000
-Message-ID: <208004.c1366136162@nixpkgs.nixlore.dev>
+Date: Tue, 27 Dec 2022 19:52:26 +0000
+Message-ID: <208004.closed.1672170746@nixpkgs.nixlore.dev>
 In-Reply-To: <208004@nixpkgs.nixlore.dev>
 References: <208004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208004#issuecomment-1366136162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208004
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for confirming, @trivialfis.
+Closed without merging.
