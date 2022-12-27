@@ -1,32 +1,16 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "psydvl" <psydvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.coq: fix typo
-Date: Tue, 27 Dec 2022 18:46:02 +0000
-Message-ID: <207995.patch.685bf1f69094@nixpkgs.nixlore.dev>
-In-Reply-To: <207995@nixpkgs.nixlore.dev>
-References: <207995@nixpkgs.nixlore.dev>
+Subject: Re: bottles: Fail to launch app when path has a single quote
+Date: Tue, 27 Dec 2022 18:50:47 +0000
+Message-ID: <207994.c1366104433@nixpkgs.nixlore.dev>
+In-Reply-To: <207994@nixpkgs.nixlore.dev>
+References: <207994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207995/commits/685bf1f69094172dd56a989ea015886ea0e83e7c
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207994#issuecomment-1366104433
+X-GitHub-Login: psydvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-introduced in d1136611
----
- pkgs/applications/science/logic/coq/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 82c2b0b61419..f223763c9b60 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -89,7 +89,7 @@ self = stdenv.mkDerivation {
- 
-   passthru = {
-     inherit coq-version;
--    inherit ocamlPackages ocamlNativeNuildInputs;
-+    inherit ocamlPackages ocamlNativeBuildInputs;
-     inherit ocamlPropagatedBuildInputs ocamlPropagatedNativeBuildInputs;
-     # For compatibility
-     inherit (ocamlPackages) ocaml camlp5 findlib num ;
+Is's not nixpkgs, but bottles itself bug
+Open issue here: https://github.com/bottlesdevs/Bottles/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc
