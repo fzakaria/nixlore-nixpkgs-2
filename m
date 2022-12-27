@@ -1,15 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/version: Only warn about unset stateVersion if used (lite)
-Date: Tue, 27 Dec 2022 16:18:44 +0000
-Message-ID: <207958.r1230804188@nixpkgs.nixlore.dev>
-In-Reply-To: <207958@nixpkgs.nixlore.dev>
-References: <207958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless-ngx: fix module 1.10.2
+Date: Tue, 27 Dec 2022 16:19:52 +0000
+Message-ID: <207754.c1366022008@nixpkgs.nixlore.dev>
+In-Reply-To: <207754@nixpkgs.nixlore.dev>
+References: <207754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207958#pullrequestreview-1230804188
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207754#issuecomment-1366022008
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great!  Just a few small suggestions
+Ah, sorry I misread your post. The NixOS test could have prevented merging the package update PR. Therefore I think the test is relevant in general. We could disable the test for now because it's more important to fix `master` (and could add NLTK support in another PR)
