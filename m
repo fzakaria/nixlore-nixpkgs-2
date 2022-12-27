@@ -1,17 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.9.8 -> 2.9.10
-Date: Tue, 27 Dec 2022 21:34:54 +0000
-Message-ID: <207700.r1231033531@nixpkgs.nixlore.dev>
-In-Reply-To: <207700@nixpkgs.nixlore.dev>
-References: <207700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake.nix expose forAllSystems
+Date: Tue, 27 Dec 2022 21:37:06 +0000
+Message-ID: <208020.c1366192696@nixpkgs.nixlore.dev>
+In-Reply-To: <208020@nixpkgs.nixlore.dev>
+References: <208020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207700#pullrequestreview-1231033531
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208020#issuecomment-1366192696
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+I guess that once this is in, it will make the project https://github.com/numtide/flake-utils obsolete?
