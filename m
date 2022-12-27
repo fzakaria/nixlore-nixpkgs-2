@@ -1,73 +1,43 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trafficserver: 9.1.3 -> 9.1.4
-Date: Tue, 27 Dec 2022 20:20:52 +0000
-Message-ID: <208014.patch.ede90bb8e12e@nixpkgs.nixlore.dev>
-In-Reply-To: <208014@nixpkgs.nixlore.dev>
-References: <208014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fornalder: unstable-2022-07-23 -> unstable-2022-12-25
+Date: Tue, 27 Dec 2022 20:27:11 +0000
+Message-ID: <208015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208014/commits/ede90bb8e12e26702efec3cc0e6f67745b6df67d
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208015
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-32749 and CVE-2022-40743.
+add figsoda as a maintainer
 
-https://raw.githubusercontent.com/apache/trafficserver/9.1.x/CHANGELOG-9.1.4
+Diff: https://github.com/hpjansson/fornalder/compare/44129f01910a9f16d97d0a3d8b1b376bf3338ea6...3248128fe320d88183d17a65e936092e07d6529b
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/trafficserver.nix               |  1 +
- pkgs/servers/http/trafficserver/default.nix | 11 ++---------
- 2 files changed, 3 insertions(+), 9 deletions(-)
-
-diff --git a/nixos/tests/trafficserver.nix b/nixos/tests/trafficserver.nix
-index 983ded4f172e..e4557c6c50e5 100644
---- a/nixos/tests/trafficserver.nix
-+++ b/nixos/tests/trafficserver.nix
-@@ -172,6 +172,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         assert re.fullmatch(expected, out) is not None, "no matching logs"
- 
-         out = json.loads(ats.succeed(f"traffic_logstats -jf {access_log_path}"))
-+        assert isinstance(out, dict)
-         assert out["total"]["error.total"]["req"] == "0", "unexpected log stat"
-   '';
- })
-diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
-index 6beb81b9a229..48bb698fc3fd 100644
---- a/pkgs/servers/http/trafficserver/default.nix
-+++ b/pkgs/servers/http/trafficserver/default.nix
-@@ -50,11 +50,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "trafficserver";
--  version = "9.1.3";
-+  version = "9.1.4";
- 
-   src = fetchzip {
-     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
--    sha256 = "sha256-Ihhsbn4PvIjWskmbWKajThIwtuiEyldBpmtuQ8RdyHA=";
-+    sha256 = "sha256-+iq+z+1JE6JE6OLcUwRRAe2/EISqb6Ax6pNm8GcB7bc=";
-   };
- 
-   patches = [
-@@ -107,10 +107,6 @@ stdenv.mkDerivation rec {
-       tools/check-unused-dependencies
- 
-     substituteInPlace configure --replace '/usr/bin/file' '${file}/bin/file'
--
--    # TODO: remove after the following change has been released
--    # https://github.com/apache/trafficserver/pull/8683
--    cp ${catch2}/include/catch2/catch.hpp tests/include/catch.hpp
-   '' + lib.optionalString stdenv.isLinux ''
-     substituteInPlace configure \
-       --replace '/usr/include/linux' '${linuxHeaders}/include/linux'
-@@ -125,9 +121,6 @@ stdenv.mkDerivation rec {
-     "--enable-experimental-plugins"
-     (lib.enableFeature enableWCCP "wccp")
- 
--    # the configure script can't auto-locate the following from buildInputs
--    "--with-lzma=${xz.dev}"
--    "--with-zlib=${zlib.dev}"
-     (lib.withFeatureAs withHiredis "hiredis" hiredis)
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/208015
+base-commit: 284727327925b0c9c053efe1a74bd50416e58f3a
