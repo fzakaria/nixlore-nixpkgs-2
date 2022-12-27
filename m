@@ -1,27 +1,20 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/photoprism: init module
-Date: Tue, 27 Dec 2022 17:21:23 +0000
-Message-ID: <207567.rc1057806170@nixpkgs.nixlore.dev>
-In-Reply-To: <207567.patch.fb9e8b9bd4f5@nixpkgs.nixlore.dev>
-References: <207567@nixpkgs.nixlore.dev> <207567.patch.fb9e8b9bd4f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.11] libcamera: 0.0.1 -> 0.0.3
+Date: Tue, 27 Dec 2022 17:25:47 +0000
+Message-ID: <207987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207567#discussion_r1057806170
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207987
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/photoprism.nix b/nixos/modules/services/web-apps/photoprism.nix
-> @@ -0,0 +1,152 @@
-> [...]
-> +        RuntimeDirectory = "photoprism";
-> +
-> +        LoadCredential = lib.optionalString (cfg.passwordFile != null)
-> +          "PHOTOPRISM_ADMIN_PASSWORD:${cfg.passwordFile}";
-> +
-> +        BindReadOnlyPaths = [
-> +          "${config.environment.etc."ssl/certs/ca-certificates.crt".source}:/etc/ssl/certs/ca-certificates.crt"
-> +          builtins.storeDir
+Bot-based backport to `staging-22.11`, triggered by a label in #207045.
 
-are all of these binds actually necessary? if you don't chroot all of this should be ro anyway, and owned by root
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/207987
+base-commit: a32943ce9254256cca469e58b34d16515a28d495
