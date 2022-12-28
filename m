@@ -1,62 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/97] python310Packages.google-cloud-core: adjust inputs
-Date: Wed, 28 Dec 2022 12:14:24 +0000
-Message-ID: <208101.patch.555624c9bf2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/97] python310Packages.google-cloud-bigtable: adjust inputs
+Date: Wed, 28 Dec 2022 12:14:25 +0000
+Message-ID: <208101.patch.a4f5f7c217ec@nixpkgs.nixlore.dev>
 In-Reply-To: <208101@nixpkgs.nixlore.dev>
 References: <208101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/555624c9bf2afefc21f8b8bab1d66d668552db23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/a4f5f7c217ec17b0e05463ff08756e63dfd2fc0a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-core/default.nix  | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ .../google-cloud-bigtable/default.nix               | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-core/default.nix b/pkgs/development/python-modules/google-cloud-core/default.nix
-index d2dac98082f1..910528bbcaf0 100644
---- a/pkgs/development/python-modules/google-cloud-core/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-core/default.nix
-@@ -1,9 +1,11 @@
- { lib
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/google-cloud-bigtable/default.nix b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
+index 7e8f98ce51eb..ecf9162ce8e7 100644
+--- a/pkgs/development/python-modules/google-cloud-bigtable/default.nix
++++ b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
+@@ -3,10 +3,12 @@
  , fetchPypi
--, pytestCheckHook
  , google-api-core
-+, google-auth
+ , google-cloud-core
 +, grpcio
+ , grpc-google-iam-v1
+ , libcst
  , mock
-+, pytestCheckHook
+ , proto-plus
++, protobuf
+ , pytestCheckHook
  , pythonOlder
  }:
- 
-@@ -16,17 +18,24 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-uVKe5wR/2NS/SiGC3mGRVCQN8X++YOrTmQeMGuFSr5o=";
-+    hash = "sha256-uVKe5wR/2NS/SiGC3mGRVCQN8X++YOrTmQeMGuFSr5o=";
-   };
- 
-   propagatedBuildInputs = [
-+    google-auth
+@@ -27,11 +29,18 @@ buildPythonPackage rec {
      google-api-core
-   ];
- 
+     google-cloud-core
+     grpc-google-iam-v1
+-    libcst
+     proto-plus
+-  ];
++    protobuf
++  ] ++ google-api-core.optional-dependencies.grpc;
++
 +  passthru.optional-dependencies = {
-+    grpc = [
-+      grpcio
++    libcst = [
++      libcst
 +    ];
 +  };
-+
+ 
    checkInputs = [
++    grpcio
      mock
      pytestCheckHook
--  ];
-+  ] ++ passthru.optional-dependencies.grpc;
- 
-   # prevent google directory from shadowing google imports
-   preCheck = ''
+   ];
