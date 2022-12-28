@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] haskellPackages: update stackage and hackage
-Date: Wed, 28 Dec 2022 16:45:16 +0000
-Message-ID: <207604.merged.1672245916@nixpkgs.nixlore.dev>
-In-Reply-To: <207604@nixpkgs.nixlore.dev>
-References: <207604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] didyoumean: 1.1.3 -> 1.1.4
+Date: Wed, 28 Dec 2022 16:55:39 +0000
+Message-ID: <207923.merged.1672246539@nixpkgs.nixlore.dev>
+In-Reply-To: <207923@nixpkgs.nixlore.dev>
+References: <207923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207604
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207923
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4422059266b825accc8502dcf9d7d39df91e81e5.
+Merged into master as f891e9b463126d1622010032953c769431f7496f.
