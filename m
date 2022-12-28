@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leafpad: 0.8.18.1 -> 0.8.19
-Date: Wed, 28 Dec 2022 00:06:13 +0000
-Message-ID: <208039.patch.a9ef8bb29253@nixpkgs.nixlore.dev>
-In-Reply-To: <208039@nixpkgs.nixlore.dev>
-References: <208039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] django-scim2: init at 0.17.3
+Date: Wed, 28 Dec 2022 00:06:47 +0000
+Message-ID: <207947.rc1057985095@nixpkgs.nixlore.dev>
+In-Reply-To: <207947.patch.6a31f1b36c46@nixpkgs.nixlore.dev>
+References: <207947@nixpkgs.nixlore.dev> <207947.patch.6a31f1b36c46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208039/commits/a9ef8bb2925352031df95f76f2e7ec8eff08df3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207947#discussion_r1057985095
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/leafpad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/django-scim2/default.nix b/pkgs/development/python-modules/django-scim2/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    rev = "refs/tags/${version}";
+> +    sha256 = "sha256-5zdGPpjooiFoj+2OoglXhhKsPFB/KOHvrZWZd+1nZqU=";
+> +  };
+> +
+> +  buildInputs = [ sssd ];
+> +  propagatedBuildInputs = [
+> +    django
+> +    mock
 
-diff --git a/pkgs/applications/editors/leafpad/default.nix b/pkgs/applications/editors/leafpad/default.nix
-index 0376e3af6bfb..d0b38bcd35a8 100644
---- a/pkgs/applications/editors/leafpad/default.nix
-+++ b/pkgs/applications/editors/leafpad/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, intltool, pkg-config, gtk2 }:
- 
- stdenv.mkDerivation rec {
--  version = "0.8.18.1";
-+  version = "0.8.19";
-   pname = "leafpad";
-   src = fetchurl {
-     url = "https://download.savannah.gnu.org/releases/leafpad/${pname}-${version}.tar.gz";
--    sha256 = "0b0az2wvqgvam7w0ns1j8xp2llslm1rx6h7zcsy06a7j0yp257cm";
-+    sha256 = "sha256-B9P3EvTb0KMyUf0d7hTiGv3J+SCQ/HaMEasKxVatvpc=";
-   };
- 
-   nativeBuildInputs = [ pkg-config intltool ];
+Why do we mock all the time?
