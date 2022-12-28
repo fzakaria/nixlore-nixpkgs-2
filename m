@@ -1,29 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MIDIVisualizer: Add Darwin support
-Date: Wed, 28 Dec 2022 17:51:56 +0000
-Message-ID: <206003.rc1058508164@nixpkgs.nixlore.dev>
-In-Reply-To: <206003.patch.dba05fbc27c6@nixpkgs.nixlore.dev>
-References: <206003@nixpkgs.nixlore.dev> <206003.patch.dba05fbc27c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
+Date: Wed, 28 Dec 2022 19:46:47 +0000
+Message-ID: <205636.r1231917331@nixpkgs.nixlore.dev>
+In-Reply-To: <205636@nixpkgs.nixlore.dev>
+References: <205636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206003#discussion_r1058508164
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#pullrequestreview-1231917331
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/midi-visualizer/default.nix b/pkgs/applications/audio/midi-visualizer/default.nix
-> @@ -1,5 +1,24 @@
-> [...]
-> +, AppKit
-> +, Carbon
-> +, Cocoa
-> +, CoreAudio
-> +, CoreMIDI
-> +, CoreServices
-> +, Kernel
-> +, ...}:
+Approved.
 
-```suggestion
-}:
-```
+I've added a separate `hooksTemplated` option for literal hooks. Setting this option implies `enableTemplate`.
+
+I did not use `either hookType str` because of https://github.com/NixOS/nixpkgs/issues/207962.
+
+I think this is ready now, though a final review wouldn't hurt.
+
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
