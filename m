@@ -1,17 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: `ensure`-style options in NixOS modules
-Date: Wed, 28 Dec 2022 14:48:07 +0000
-Message-ID: <206467.c1366705350@nixpkgs.nixlore.dev>
-In-Reply-To: <206467@nixpkgs.nixlore.dev>
-References: <206467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/goeland: init
+Date: Wed, 28 Dec 2022 16:12:21 +0000
+Message-ID: <206099.c1366763733@nixpkgs.nixlore.dev>
+In-Reply-To: <206099@nixpkgs.nixlore.dev>
+References: <206099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206467#issuecomment-1366705350
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206099#issuecomment-1366763733
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whether we want it or not, having some sort of state is inevitable. We still want to push as much of the configuration to be congruent in the /nix/store, but it would be nice if we had tighter control over that state.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-On my machine, `/run/current-system/activate` is 479 lines of bash, pushing state around on the machine. Most of the data in `/var` is loosely managed. It would be nice to have some declarative tool that does something close to terraform, but only for local resources.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1613
