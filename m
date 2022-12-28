@@ -1,46 +1,61 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python310Packages.pyrdfa3: patch CVE-2022-4396
-Date: Wed, 28 Dec 2022 15:01:46 +0000
-Message-ID: <208115.patch.c87d86a99444@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] ocamlPackages.lustre-v6: 6.103.3 -> 6.107.1
+Date: Wed, 28 Dec 2022 15:01:47 +0000
+Message-ID: <208115.patch.edfcc932a769@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/c87d86a99444674bc79771846dd2f0bb6506f62e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/edfcc932a769f38c4f489288bb2d49ba7d21e361
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f0f06846e95b7bb6f140a4d4eb999967cc08105e)
+(cherry picked from commit 3b73fe076c4fade1f7d16a877aeac0ad963cf93c)
 ---
- pkgs/development/python-modules/pyrdfa3/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../ocaml-modules/lustre-v6/default.nix         | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyrdfa3/default.nix b/pkgs/development/python-modules/pyrdfa3/default.nix
-index 97768e7fed50..610eaa39bd7e 100644
---- a/pkgs/development/python-modules/pyrdfa3/default.nix
-+++ b/pkgs/development/python-modules/pyrdfa3/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , isPy27
- , rdflib
- , html5lib
-@@ -17,6 +18,14 @@ buildPythonPackage rec {
-     sha256 = "sha256-FXZjqSuH3zRbb2m94jXf9feXiRYI4S/h5PqNrWhxMa4=";
+diff --git a/pkgs/development/ocaml-modules/lustre-v6/default.nix b/pkgs/development/ocaml-modules/lustre-v6/default.nix
+index 419ae432ed37..4eb1e55a5a8a 100644
+--- a/pkgs/development/ocaml-modules/lustre-v6/default.nix
++++ b/pkgs/development/ocaml-modules/lustre-v6/default.nix
+@@ -1,29 +1,28 @@
+-{ lib, buildDunePackage, fetchurl, extlib, lutils, rdbg }:
++{ lib, buildDunePackage, fetchurl, extlib, lutils, rdbg, yaml }:
+ 
+ buildDunePackage rec {
+   pname = "lustre-v6";
+-  version = "6.103.3";
++  version = "6.107.1";
+ 
+-  useDune2 = true;
+-
+-  minimalOCamlVersion = "4.05";
++  minimalOCamlVersion = "4.12";
+ 
+   src = fetchurl {
+-    url = "http://www-verimag.imag.fr/DIST-TOOLS/SYNCHRONE/pool/lustre-v6.6.103.3.tgz";
+-    sha512 = "8d452184ee68edda1b5a50717e6a5b13fb21f9204634fc5898280e27a1d79c97a6e7cc04424fc22f34cdd02ed3cc8774dca4f982faf342980b5f9fe0dc1a017d";
++    url = "http://www-verimag.imag.fr/DIST-TOOLS/SYNCHRONE/pool/lustre-v6.v${version}.tgz";
++    hash = "sha256-+OqDwUIiPrtJy1C3DmDNTrtsT8clKKcNWCev4TEMRBc=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2022-4396.patch";
-+      url = "https://github.com/RDFLib/pyrdfa3/commit/ffd1d62dd50d5f4190013b39cedcdfbd81f3ce3e.patch";
-+      hash = "sha256-prRrOwylYcEqKLr/8LIpyJ5Yyt+6+HTUqH5sQXU8tqc=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "'html = pyRdfa.rdflibparsers:StructuredDataParser'" "'html = pyRdfa.rdflibparsers:StructuredDataParser'," \
+   propagatedBuildInputs = [
+     extlib
+     lutils
+     rdbg
++    yaml
+   ];
+ 
+   meta = with lib; {
+     description = "Lustre V6 compiler";
+     homepage = "https://www-verimag.imag.fr/lustre-v6.html";
+-    license = lib.licenses.cecill21;
+-    maintainers = [ lib.maintainers.delta ];
++    license = licenses.cecill21;
++    maintainers = with maintainers; [ delta wegank ];
+     mainProgram = "lv6";
+   };
+ }
