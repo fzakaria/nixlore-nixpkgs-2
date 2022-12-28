@@ -1,89 +1,39 @@
-From: "Patrick Chilton" <chpatrick@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome.gnome-flashback: add VM test
-Date: Wed, 28 Dec 2022 05:09:52 +0000
-Message-ID: <208060.patch.933b978fb93b@nixpkgs.nixlore.dev>
-In-Reply-To: <208060@nixpkgs.nixlore.dev>
-References: <208060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ares: add darwin support
+Date: Wed, 28 Dec 2022 05:32:30 +0000
+Message-ID: <208061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208060/commits/933b978fb93b2f166351f4ab768661d1aa76458e
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208061
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix       |  1 +
- nixos/tests/gnome-flashback.nix | 51 +++++++++++++++++++++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100644 nixos/tests/gnome-flashback.nix
+###### Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e385dfebebf3..15c1fcdf6c3d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -238,6 +238,7 @@ in {
-   gitolite-fcgiwrap = handleTest ./gitolite-fcgiwrap.nix {};
-   glusterfs = handleTest ./glusterfs.nix {};
-   gnome = handleTest ./gnome.nix {};
-+  gnome-flashback = handleTest ./gnome-flashback.nix {};
-   gnome-xorg = handleTest ./gnome-xorg.nix {};
-   go-neb = handleTest ./go-neb.nix {};
-   gobgpd = handleTest ./gobgpd.nix {};
-diff --git a/nixos/tests/gnome-flashback.nix b/nixos/tests/gnome-flashback.nix
-new file mode 100644
-index 000000000000..c97264e6928a
---- /dev/null
-+++ b/nixos/tests/gnome-flashback.nix
-@@ -0,0 +1,51 @@
-+import ./make-test-python.nix ({ pkgs, lib, ...} : {
-+  name = "gnome-flashback";
-+  meta = with lib; {
-+    maintainers = teams.gnome.members ++ [ maintainers.chpatrick ];
-+  };
-+
-+  nodes.machine = { nodes, ... }: let
-+    user = nodes.machine.config.users.users.alice;
-+  in
-+
-+    { imports = [ ./common/user-account.nix ];
-+
-+      services.xserver.enable = true;
-+
-+      services.xserver.displayManager = {
-+        gdm.enable = true;
-+        gdm.debug = true;
-+        autoLogin = {
-+          enable = true;
-+          user = user.name;
-+        };
-+      };
-+
-+      services.xserver.desktopManager.gnome.enable = true;
-+      services.xserver.desktopManager.gnome.debug = true;
-+      services.xserver.desktopManager.gnome.flashback.enableMetacity = true;
-+      services.xserver.displayManager.defaultSession = "gnome-flashback-metacity";
-+    };
-+
-+  testScript = { nodes, ... }: let
-+    user = nodes.machine.config.users.users.alice;
-+    uid = toString user.uid;
-+    xauthority = "/run/user/${uid}/gdm/Xauthority";
-+  in ''
-+      with subtest("Login to GNOME Flashback with GDM"):
-+          machine.wait_for_x()
-+          # Wait for alice to be logged in"
-+          machine.wait_for_unit("default.target", "${user.name}")
-+          machine.wait_for_file("${xauthority}")
-+          machine.succeed("xauth merge ${xauthority}")
-+          # Check that logging in has given the user ownership of devices
-+          assert "alice" in machine.succeed("getfacl -p /dev/snd/timer")
-+
-+      with subtest("Wait for Metacity"):
-+          machine.wait_until_succeeds(
-+              "pgrep metacity"
-+          )
-+          machine.sleep(20)
-+          machine.screenshot("screen")
-+    '';
-+})
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208061
+base-commit: 57dbff4228a9d8fba7aedf439ffdd841a2326427
