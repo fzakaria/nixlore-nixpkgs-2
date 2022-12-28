@@ -1,48 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/97] python310Packages.google-cloud-iam: 2.9.0 -> 2.10.0
-Date: Wed, 28 Dec 2022 12:14:00 +0000
-Message-ID: <208101.patch.2afd589a89b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/97] python310Packages.google-cloud-iam-logging: add changelog to meta
+Date: Wed, 28 Dec 2022 12:14:01 +0000
+Message-ID: <208101.patch.8e3b49b456cd@nixpkgs.nixlore.dev>
 In-Reply-To: <208101@nixpkgs.nixlore.dev>
 References: <208101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/2afd589a89b4aa2121d694f1e694dae0062aeba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/8e3b49b456cd88ccb73e767b8751b3160a09e22f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-iam/releases/tag/v2.10.0
 ---
- .../development/python-modules/google-cloud-iam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/google-cloud-iam-logging/default.nix          | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/google-cloud-iam/default.nix b/pkgs/development/python-modules/google-cloud-iam/default.nix
-index 2c095ba97441..b415a5015e68 100644
---- a/pkgs/development/python-modules/google-cloud-iam/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-iam/default.nix
-@@ -12,21 +12,21 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-iam";
--  version = "2.9.0";
-+  version = "2.10.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/FPuPDJC+AuRNCtKv7pFrpsOlopPFEV/KggDWulRU8A=";
-+    hash = "sha256-8q/Am7x5LFN9Uaw37QdUdwL19J1FgxRKjRL0Vrc+1TI=";
+diff --git a/pkgs/development/python-modules/google-cloud-iam-logging/default.nix b/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
+index 601d213892e2..5c58ad133a11 100644
+--- a/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
++++ b/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
+@@ -42,6 +42,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "IAM Service Logging client library";
+     homepage = "https://github.com/googleapis/python-iam-logging";
++    changelog = "https://github.com/googleapis/python-iam-logging/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   propagatedBuildInputs = [
-     google-api-core
-     libcst
-     proto-plus
--  ];
-+  ] ++ google-api-core.optional-dependencies.grpc;
- 
-   checkInputs = [
-     mock
