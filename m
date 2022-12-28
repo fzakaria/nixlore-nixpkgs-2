@@ -1,41 +1,50 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.paperwm: 38.2 -> unstable-2022-12-14
-Date: Wed, 28 Dec 2022 10:00:28 +0000
-Message-ID: <208087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.paperwm: 38.2 -> unstable-2022-12-14
+Date: Wed, 28 Dec 2022 10:00:29 +0000
+Message-ID: <208087.patch.fbd5b7c68a1d@nixpkgs.nixlore.dev>
+In-Reply-To: <208087@nixpkgs.nixlore.dev>
+References: <208087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208087/commits/fbd5b7c68a1d32cf8448baabe1e56749bd7d17bd
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contains experimental GNOME 43 support, which is probably better than simply refusing to start for current versions of GNOME.
-
-I gave it a spin on my system, and it seems to work.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - x ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Contains experimental GNOME 43 support, which is probably better than
+simply refusing to start for current versions of GNOME.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208087
-base-commit: 2471f4f86d233adc1e3a4f108182997c20eb6972
+ pkgs/desktops/gnome/extensions/paperwm/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/paperwm/default.nix b/pkgs/desktops/gnome/extensions/paperwm/default.nix
+index 4880a9312954..7c63248dfee4 100644
+--- a/pkgs/desktops/gnome/extensions/paperwm/default.nix
++++ b/pkgs/desktops/gnome/extensions/paperwm/default.nix
+@@ -3,15 +3,15 @@
+ , fetchFromGitHub
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation {
+   pname = "gnome-shell-extension-paperwm";
+-  version = "38.2";
++  version = "unstable-2022-12-14";
+ 
+   src = fetchFromGitHub {
+     owner = "paperwm";
+     repo = "PaperWM";
+-    rev = finalAttrs.version;
+-    hash = "sha256-Unhz2+MOygOog6B5sOLtYTpdeodQH+/CMI93gC5nDvI=";
++    rev = "7c0863c944a02d4e8095034403bff6ade3579091";
++    hash = "sha256-EN0sWW/NymRNKrApeFnqg8ax7Et4hr0gKZuvMF4kJYU=";
+   };
+ 
+   dontConfigure = true;
+@@ -33,4 +33,4 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   passthru.extensionUuid = "paperwm@hedning:matrix.org";
+-})
++}
