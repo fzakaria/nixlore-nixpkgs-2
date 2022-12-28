@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsnes-hd: unbreak on x86_64-darwin
-Date: Wed, 28 Dec 2022 05:33:13 +0000
-Message-ID: <207925.c1366381509@nixpkgs.nixlore.dev>
-In-Reply-To: <207925@nixpkgs.nixlore.dev>
-References: <207925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 1.13.1 -> 1.14.0
+Date: Wed, 28 Dec 2022 05:56:49 +0000
+Message-ID: <208046.r1231241363@nixpkgs.nixlore.dev>
+In-Reply-To: <208046@nixpkgs.nixlore.dev>
+References: <208046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207925#issuecomment-1366381509
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208046#pullrequestreview-1231241363
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSamus Yes! Opened #208061.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
