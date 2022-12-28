@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khal: fix build failure
-Date: Wed, 28 Dec 2022 17:45:57 +0000
-Message-ID: <207992.rc1058502668@nixpkgs.nixlore.dev>
-In-Reply-To: <207992.patch.87b4c741b7c4@nixpkgs.nixlore.dev>
-References: <207992@nixpkgs.nixlore.dev> <207992.patch.87b4c741b7c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trafficserver: 9.1.3 -> 9.1.4
+Date: Wed, 28 Dec 2022 17:53:38 +0000
+Message-ID: <208014.c1366823955@nixpkgs.nixlore.dev>
+In-Reply-To: <208014@nixpkgs.nixlore.dev>
+References: <208014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207992#discussion_r1058502668
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208014#issuecomment-1366823955
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
-> @@ -90,6 +90,8 @@ python3.pkgs.buildPythonApplication rec {
->    disabledTests = [
->      # timing based
->      "test_etag"
-> +    "test_bogota"
-> +    "test_event_no_dst"
+Result of `nixpkgs-review pr 208014` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Are those two timing related?
+  1 test built:
+
+- nixosTests.trafficserver
