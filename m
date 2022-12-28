@@ -1,45 +1,42 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] ungoogled-chromium: 108.0.5359.99 -> 108.0.5359.125
-Date: Wed, 28 Dec 2022 15:02:28 +0000
-Message-ID: <208115.patch.fb37dec5231b@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] chromium: 108.0.5359.98 -> 108.0.5359.124
+Date: Wed, 28 Dec 2022 15:02:29 +0000
+Message-ID: <208115.patch.08870d4998c1@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/fb37dec5231b9a8e990d2c5f27ba297c5f56f5a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/08870d4998c195ea895ba9d720be447563136cc2
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9adfad5eaab1f4a0b544fbd33e11c10c1b195854)
+https://chromereleases.googleblog.com/2022/12/stable-channel-update-for-desktop_13.html
+
+This update includes 8 security fixes.
+
+CVEs:
+CVE-2022-4436 CVE-2022-4437 CVE-2022-4438 CVE-2022-4439 CVE-2022-4440
+
+(cherry picked from commit 4d78fa3a59936e36f7fbcb9d9c329523ed73c2e8)
 ---
- .../networking/browsers/chromium/upstream-info.json       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index a823fbf78152..eaed99a8a302 100644
+index a823fbf78152..ffedb3881371 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,8 +45,8 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "108.0.5359.99",
--    "sha256": "0v5ynal3s28s4f9s4s95hblnjxiy6498qmk04s0vf2ixqwi7rivn",
-+    "version": "108.0.5359.125",
-+    "sha256": "0n8aigw7qv6dzd8898xz435kj79z73v916amfaxyz69g57pnpqhn",
-     "sha256bin64": null,
+@@ -1,8 +1,8 @@
+ {
+   "stable": {
+-    "version": "108.0.5359.98",
+-    "sha256": "07jnhd5y7k4zp2ipz052isw7llagxn8l8rbz8x3jkjz3f5wi7dk0",
+-    "sha256bin64": "1hx49932g8abnb5f3a4ly7kjbrkh5bs040dh96zpxvfqx7dn6vrs",
++    "version": "108.0.5359.124",
++    "sha256": "0x9ac6m4xdccjdrk2bmq4y7bhfpgf2dv0q7lsbbsa50vlv1gm3fl",
++    "sha256bin64": "00c11svz9dzkg57484jg7c558l0jz8jbgi5zyjs1w7xp24vpnnpg",
      "deps": {
        "gn": {
-@@ -56,8 +56,8 @@
-         "sha256": "1rhadb6qk867jafr85x2m3asis3jv7x06blhmad2d296p26d5w6x"
-       },
-       "ungoogled-patches": {
--        "rev": "108.0.5359.99-1",
--        "sha256": "0qibibgi54mdwmmcmz613qk9mgjczspvq09bz5m0wpkxbx7hla0i"
-+        "rev": "108.0.5359.125-1",
-+        "sha256": "1dacvzi6j4xyjjnrsb79mhhj7jc992z1di9acl4appfydlqadgv3"
-       }
-     }
-   }
+         "version": "2022-10-05",
