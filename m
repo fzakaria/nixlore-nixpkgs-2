@@ -1,99 +1,66 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] lib.strings: isSimpleCoercibleString -> isStringLike
-Date: Wed, 28 Dec 2022 23:05:25 +0000
-Message-ID: <208168.patch.872a24ebbc80@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] lib.strings: isMoreCoercibleString -> isConvertibleWithToString
+Date: Wed, 28 Dec 2022 23:05:26 +0000
+Message-ID: <208168.patch.834f0d660a79@nixpkgs.nixlore.dev>
 In-Reply-To: <208168@nixpkgs.nixlore.dev>
 References: <208168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208168/commits/872a24ebbc8056142f7930cc0f775237c4ca83f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208168/commits/834f0d660a79e8f08c108237d76fc1b42024289b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Yes, this function name is inconveniently long, but it is important
+for the name to explicitly reference the function and not be mistaken
+for the implicit string conversions, which only happen for a smaller
+set of values.
 ---
- lib/strings.nix | 14 +++++++-------
- lib/types.nix   |  6 +++---
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ lib/strings.nix                            | 11 ++++++-----
+ nixos/modules/services/misc/nix-daemon.nix |  2 +-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/lib/strings.nix b/lib/strings.nix
-index 6d2462d03b2a..0130ea37fb1b 100644
+index 0130ea37fb1b..89574bc8367c 100644
 --- a/lib/strings.nix
 +++ b/lib/strings.nix
-@@ -395,7 +395,7 @@ rec {
-   */
-   toShellVar = name: value:
-     lib.throwIfNot (isValidPosixName name) "toShellVar: ${name} is not a valid shell variable name" (
--    if isAttrs value && ! isSimpleCoercibleToString value then
-+    if isAttrs value && ! isStringLike value then
-       "declare -A ${name}=(${
-         concatStringsSep " " (lib.mapAttrsToList (n: v:
-           "[${escapeShellArg n}]=${escapeShellArg v}"
-@@ -800,7 +800,7 @@ rec {
+@@ -798,19 +798,20 @@ rec {
+   in lib.warnIf (!precise) "Imprecise conversion from float to string ${result}"
+     result;
  
-   /* Soft-deprecated name for isMoreCoercibleToString */
+-  /* Soft-deprecated name for isMoreCoercibleToString */
++  /* Soft-deprecated function. While the original implementation is available as
++     isConvertibleWithToString, consider using isStringLike instead, if suitable. */
    isCoercibleToString = lib.warnIf (lib.isInOldestRelease 2305)
--    "lib.strings.isCoercibleToString is deprecated in favor of either isSimpleCoercibleToString or isMoreCoercibleString. Only use the latter if it needs to return true for null, numbers, booleans and list of similarly coercibles."
-+    "lib.strings.isCoercibleToString is deprecated in favor of either isStringLike or isMoreCoercibleString. Only use the latter if it needs to return true for null, numbers, booleans and list of similarly coercibles."
-     isMoreCoercibleToString;
+-    "lib.strings.isCoercibleToString is deprecated in favor of either isStringLike or isMoreCoercibleString. Only use the latter if it needs to return true for null, numbers, booleans and list of similarly coercibles."
+-    isMoreCoercibleToString;
++    "lib.strings.isCoercibleToString is deprecated in favor of either isStringLike or isConvertibleWithToString. Only use the latter if it needs to return true for null, numbers, booleans and list of similarly coercibles."
++    isConvertibleWithToString;
  
    /* Check whether a list or other value can be passed to toString.
-@@ -814,13 +814,13 @@ rec {
-     x ? outPath ||
-     x ? __toString;
  
--  /* Check whether a value can be coerced to a string,
-+  /* Check whether a value can be coerced to a string.
-      The value must be a string, path, or attribute set.
- 
--     This follows Nix's internal coerceToString(coerceMore = false) logic,
--     except for external types, for which we return false.
-+     String-like values can be used without explicit conversion in
-+     string interpolations and in most functions that expect a string.
-    */
--  isSimpleCoercibleToString = x:
-+  isStringLike = x:
-     elem (typeOf x) [ "path" "string" ] ||
-     x ? outPath ||
-     x ? __toString;
-@@ -838,7 +838,7 @@ rec {
-        => false
+      Many types of value are coercible to string this way, including int, float,
+      null, bool, list of similarly coercible values.
    */
-   isStorePath = x:
--    if isSimpleCoercibleToString x then
-+    if isStringLike x then
-       let str = toString x; in
-       substring 0 1 str == "/"
-       && dirOf str == storeDir
-diff --git a/lib/types.nix b/lib/types.nix
-index deeff36b4a4a..666e6502d161 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -54,7 +54,7 @@ let
-     concatStringsSep
-     escapeNixString
-     hasInfix
--    isSimpleCoercibleToString
-+    isStringLike
-     ;
-   inherit (lib.trivial)
-     boolToString
-@@ -227,7 +227,7 @@ rec {
-       merge = loc: defs:
-         let
-           getType = value:
--            if isAttrs value && isSimpleCoercibleToString value
-+            if isAttrs value && isStringLike value
-             then "stringCoercibleSet"
-             else builtins.typeOf value;
+-  isMoreCoercibleToString = x:
++  isConvertibleWithToString = x:
+     elem (typeOf x) [ "path" "string" "null" "int" "float" "bool" ] ||
+-    (isList x && lib.all isMoreCoercibleToString x) ||
++    (isList x && lib.all isConvertibleWithToString x) ||
+     x ? outPath ||
+     x ? __toString;
  
-@@ -479,7 +479,7 @@ rec {
-     path = mkOptionType {
-       name = "path";
-       descriptionClass = "noun";
--      check = x: isSimpleCoercibleToString x && builtins.substring 0 1 (toString x) == "/";
-+      check = x: isStringLike x && builtins.substring 0 1 (toString x) == "/";
-       merge = mergeEqualOption;
-     };
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 98d5150f2436..9863cc8e574c 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -42,7 +42,7 @@ let
+         else if isDerivation v then toString v
+         else if builtins.isPath v then toString v
+         else if isString v then v
+-        else if strings.isMoreCoercibleToString v then toString v
++        else if strings.isConvertibleWithToString v then toString v
+         else abort "The nix conf value: ${toPretty {} v} can not be encoded";
  
+       mkKeyValue = k: v: "${escape [ "=" ] k} = ${mkValueString v}";
