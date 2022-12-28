@@ -1,41 +1,96 @@
-From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
+From: "Benedikt Broich" <b.broich@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blueprint-compiler: 0.2.0 -> 0.6.0
-Date: Wed, 28 Dec 2022 21:22:15 +0000
-Message-ID: <208157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blueprint-compiler: 0.2.0 -> 0.6.0
+Date: Wed, 28 Dec 2022 21:22:16 +0000
+Message-ID: <208157.patch.d34338eaf0db@nixpkgs.nixlore.dev>
+In-Reply-To: <208157@nixpkgs.nixlore.dev>
+References: <208157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208157/commits/d34338eaf0db692cfc0b94b8196a466c85ad4186
 X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #190223
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208157
-base-commit: 3d7270abd5b28bc8ef6c64a7eb15f41bdc9717f0
+ .../compilers/blueprint/default.nix           | 41 +++++++++++++------
+ 1 file changed, 28 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
+index 8b595fc9c0ac..7ac0a68be05b 100644
+--- a/pkgs/development/compilers/blueprint/default.nix
++++ b/pkgs/development/compilers/blueprint/default.nix
+@@ -1,26 +1,27 @@
+-{ python3
++{ gtk4
++, python3
+ , stdenv
+ , fetchFromGitLab
+ , gobject-introspection
+ , lib
+ , meson
+ , ninja
++, testers
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "blueprint-compiler";
+-  version = "0.2.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "jwestman";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-LXZ6n1oCbPa0taVbUZf52mGECrzXIcF8EaMVJ30rMtc=";
++    repo = "blueprint-compiler";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-L6EGterkZ8EB6xSnJDZ3IMuOumpTpEGnU74X3UgC7k0=";
+   };
+ 
+-  # Requires pythonfuzz, which I've found difficult to package
+-  doCheck = false;
++  doCheck = true;
+ 
+   nativeBuildInputs = [
+     meson
+@@ -29,18 +30,32 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     python3
+-  ];
++    gtk4
++  ] ++ (with python3.pkgs; [
++    pygobject3
++    wrapPython
++  ]);
+ 
+   propagatedBuildInputs = [
+-    # So that the compiler can find GIR and .ui files
+     gobject-introspection
+   ];
+ 
++  postFixup = ''
++    makeWrapperArgs="\
++      --prefix GI_TYPELIB_PATH : $GI_TYPELIB_PATH \
++      --prefix PYTHONPATH : \"$(toPythonPath $out):$(toPythonPath ${python3.pkgs.pygobject3})\""
++    wrapPythonPrograms
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++  };
++
+   meta = with lib; {
+     description = "A markup language for GTK user interface files";
+     homepage = "https://gitlab.gnome.org/jwestman/blueprint-compiler";
+     license = licenses.lgpl3Plus;
+-    maintainers = [ maintainers.ranfdev ];
+-    platforms = platforms.all;
++    maintainers = with maintainers; [ benediktbroich ranfdev ];
++    platforms = platforms.unix;
+   };
+-}
++})
