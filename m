@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
-Date: Wed, 28 Dec 2022 11:04:44 +0000
-Message-ID: <205636.rc1058266130@nixpkgs.nixlore.dev>
+Date: Wed, 28 Dec 2022 11:10:28 +0000
+Message-ID: <205636.rc1058269012@nixpkgs.nixlore.dev>
 In-Reply-To: <205636.rc1057894327@nixpkgs.nixlore.dev>
 References: <205636@nixpkgs.nixlore.dev> <205636.rc1057894327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1058266130
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1058269012
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      hooks = mkOption {
 > +        type = types.str;
 
-This was modified in favor of a string in 3c65372ac93a61ba1a38c9920869f3d92b6aedf2 as per [this comment](https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1051495119) in the current PR.
+Oh, then it seems like we can start with reverting that commit and adding a `freeformType` as suggested.
 
-Thank you very much for the comments. I learned more about options and discovered that probably a few things could be automated e.g checking that `enable` and `package` are of certain option types. 
-To be honest though, I'm kind of mentally done with this PR and am going to move on to other things I was planning on working on and learning during the holiday season. Reading nixos RFCs weren't on my list :wink:
+> To be honest though, I'm kind of mentally done with this PR
+
+That's fine, I can take over. Thanks for the work done!
