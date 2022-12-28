@@ -1,91 +1,79 @@
 From: "Lars Rasmusson" <Lars.Rasmusson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.coolprop: init at 6.4.3
-Date: Wed, 28 Dec 2022 17:11:25 +0000
-Message-ID: <208130.patch.39fc0d3cf936@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.thermo: init at 0.2.23
+Date: Wed, 28 Dec 2022 17:11:26 +0000
+Message-ID: <208130.patch.7bbddbdc9f52@nixpkgs.nixlore.dev>
 In-Reply-To: <208130@nixpkgs.nixlore.dev>
 References: <208130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208130/commits/39fc0d3cf9364f60cc171d81fdcc82575812601c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208130/commits/7bbddbdc9f52b0a1836f21c2e52c94ff2eca9ca4
 X-GitHub-Login: larsr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/coolprop/default.nix       | 52 +++++++++++++++++++
+ .../python-modules/thermo/default.nix         | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/coolprop/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/thermo/default.nix
 
-diff --git a/pkgs/development/python-modules/coolprop/default.nix b/pkgs/development/python-modules/coolprop/default.nix
+diff --git a/pkgs/development/python-modules/thermo/default.nix b/pkgs/development/python-modules/thermo/default.nix
 new file mode 100644
-index 000000000000..59d81d45561a
+index 000000000000..811ca49d7af4
 --- /dev/null
-+++ b/pkgs/development/python-modules/coolprop/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/thermo/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
-+, git
-+, gcc
 +, buildPythonPackage
 +, fetchFromGitHub
-+, setuptools
-+, wheel
-+, cython
-+, requests
-+, jinja2
-+, pyyaml
++, numpy
++, pandas
++, scipy
++, fluids
++, chemicals
++, coolprop
 +}:
 +buildPythonPackage rec {
-+  pname = "coolprop";
-+  version = "6.4.3";
-+  #format = "other";
++  pname = "thermo";
++  version = "0.2.23";
 +
 +  src = fetchFromGitHub {
-+    owner = "CoolProp";
-+    repo = "CoolProp";
-+    rev = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-VU8DEitcfEIIVAsfBc1XfZDh5tQOWAGtRAk5r9ln/hQ=";
++    owner = "CalebBell";
++    repo = "thermo";
++    rev = "refs/tags/${version}";
++    hash = "sha256-n58EdLW9PGj3MWugvqd4/yS53ZdChqhG6K+0Oeb+rAc=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cython
-+    git
-+    gcc
-+  ];
-+
 +  propagatedBuildInputs = [
-+    setuptools
-+    wheel
-+    requests
-+    jinja2
-+    pyyaml
-+  ];
++    numpy
++    pandas
++    scipy
++    coolprop
++    fluids
++    chemicals
 +
-+  preBuild = ''
-+    cd ./wrappers/Python
-+  '';
++  ];
 +
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/CoolProp/CoolProp";
-+    description = "Thermophysical properties for the masses";
++    homepage = "https://github.com/CalebBell/thermo";
++    description = "Thermodynamics and Phase Equilibrium component of Chemical Engineering Design Library (ChEDL)";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ larsr ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fdbdb1f1c384..151ae96c617d 100644
+index 151ae96c617d..d9972b439d3f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1981,6 +1981,8 @@ self: super: with self; {
+@@ -11173,6 +11173,8 @@ self: super: with self; {
+     cudnnSupport = false;
+   };
  
-   cookiecutter = callPackage ../development/python-modules/cookiecutter { };
- 
-+  coolprop = callPackage ../development/python-modules/coolprop { };
++  thermo = callPackage ../development/python-modules/thermo { };
 +
-   cookies = callPackage ../development/python-modules/cookies { };
+   thermobeacon-ble = callPackage ../development/python-modules/thermobeacon-ble { };
  
-   coordinates = callPackage ../development/python-modules/coordinates { };
+   thermopro-ble = callPackage ../development/python-modules/thermopro-ble { };
