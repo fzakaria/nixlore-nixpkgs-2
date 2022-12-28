@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] insync: 3.3.5.40925 -> 3.8.5.50499
-Date: Tue, 27 Dec 2022 23:59:46 +0000
-Message-ID: <205954.rc1057982282@nixpkgs.nixlore.dev>
-In-Reply-To: <205954.patch.7a6a78c9700c@nixpkgs.nixlore.dev>
-References: <205954@nixpkgs.nixlore.dev> <205954.patch.7a6a78c9700c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minizip2 -> minizip-ng: 2.10.6 -> 3.0.7
+Date: Wed, 28 Dec 2022 00:05:48 +0000
+Message-ID: <205689.c1366270421@nixpkgs.nixlore.dev>
+In-Reply-To: <205689@nixpkgs.nixlore.dev>
+References: <205689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205954#discussion_r1057982282
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205689#issuecomment-1366270421
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/insync/v3.nix b/pkgs/applications/networking/insync/v3.nix
-> @@ -3,47 +3,56 @@
-> [...]
-> +    qtlocation
->      qtwebchannel
->      qtwebengine
->      qtwebsockets
-> -    wayland
-> -  ];
-> +    qtserialport
-> +  ]) ++ (with python37Packages; [
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64, though `pkgsStatic.minizip2` and `pkgsCross.aarch64-multiplatform.minizip2` look like they used to build and neither seem to for `minizip-ng`.  Partly my fault for adding the test-enablement. Possibly we should omit the test-related cmake flags if the tests are disabled, and disable the tests for static builds?
 
-Do we really need to use python37?
-
-3.7 is EOL and breakages are not considered when upgrading libraries.
+(can use the `finalAttrs` mechanism to discover the "final" decision as to whether tests are enabled or not, should save repeated logic?)
