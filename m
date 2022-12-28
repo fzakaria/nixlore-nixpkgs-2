@@ -1,33 +1,34 @@
 From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPlugins.orgmode: add treesitter dependencies
-Date: Wed, 28 Dec 2022 15:08:37 +0000
-Message-ID: <208117.patch.025d862be6a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.rest-nvim: add treesitter dependencies
+Date: Wed, 28 Dec 2022 15:08:38 +0000
+Message-ID: <208117.patch.1f573777e36b@nixpkgs.nixlore.dev>
 In-Reply-To: <208117@nixpkgs.nixlore.dev>
 References: <208117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208117/commits/025d862be6a2231278fc68246b3d5b67f7228e6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208117/commits/1f573777e36bb3c9e29d47f3c2f010e1efbddb03
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 08b8ae20412e..7ae95ec948ec 100644
+index 7ae95ec948ec..140a3b317ce9 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -693,6 +693,10 @@ self: super: {
-     configurePhase = "cd vim";
+@@ -719,7 +719,10 @@ self: super: {
+ 
+   # needs  "http" and "json" treesitter grammars too
+   rest-nvim = super.rest-nvim.overrideAttrs (old: {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = with self; [
++      plenary-nvim
++      (nvim-treesitter.withPlugins (p: [ p.http p.json ]))
++    ];
    });
  
-+  orgmode = super.orgmode.overrideAttrs (old: {
-+    dependencies = with self; [ (nvim-treesitter.withPlugins (p: [ p.org ])) ];
-+  });
-+
-   inherit parinfer-rust;
- 
-   plenary-nvim = super.plenary-nvim.overrideAttrs (old: {
+   skim = buildVimPluginFrom2Nix {
