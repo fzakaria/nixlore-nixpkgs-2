@@ -1,42 +1,32 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Vanilla" <osu_Vanilla@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] chromium: 108.0.5359.98 -> 108.0.5359.124
-Date: Wed, 28 Dec 2022 15:02:29 +0000
-Message-ID: <208115.patch.08870d4998c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] androidenv: fix missing `inherit os` in build-tools
+Date: Wed, 28 Dec 2022 15:02:30 +0000
+Message-ID: <208115.patch.1eddd85b2e3c@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/08870d4998c195ea895ba9d720be447563136cc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/1eddd85b2e3c923bbb0972599625eb239132b60a
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2022/12/stable-channel-update-for-desktop_13.html
-
-This update includes 8 security fixes.
-
-CVEs:
-CVE-2022-4436 CVE-2022-4437 CVE-2022-4438 CVE-2022-4439 CVE-2022-4440
-
-(cherry picked from commit 4d78fa3a59936e36f7fbcb9d9c329523ed73c2e8)
+(cherry picked from commit 32c1e7d7db94bb07b8ef807df8c32a6a5c8d75ee)
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/mobile/androidenv/compose-android-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index a823fbf78152..ffedb3881371 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "108.0.5359.98",
--    "sha256": "07jnhd5y7k4zp2ipz052isw7llagxn8l8rbz8x3jkjz3f5wi7dk0",
--    "sha256bin64": "1hx49932g8abnb5f3a4ly7kjbrkh5bs040dh96zpxvfqx7dn6vrs",
-+    "version": "108.0.5359.124",
-+    "sha256": "0x9ac6m4xdccjdrk2bmq4y7bhfpgf2dv0q7lsbbsa50vlv1gm3fl",
-+    "sha256bin64": "00c11svz9dzkg57484jg7c558l0jz8jbgi5zyjs1w7xp24vpnnpg",
-     "deps": {
-       "gn": {
-         "version": "2022-10-05",
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+index 6f3cd94a7791..e6e29aa98479 100644
+--- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
++++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+@@ -123,7 +123,7 @@ rec {
+ 
+   build-tools = map (version:
+     callPackage ./build-tools.nix {
+-      inherit deployAndroidPackage;
++      inherit deployAndroidPackage os;
+       package = packages.build-tools.${version};
+     }
+   ) buildToolsVersions;
