@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2022.12.9 -> 2022.12.11
-Date: Wed, 28 Dec 2022 19:01:35 +0000
-Message-ID: <208138.c1366858328@nixpkgs.nixlore.dev>
-In-Reply-To: <208138@nixpkgs.nixlore.dev>
-References: <208138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome.gnome-flashback: fix crash on start due to not finding .desktops
+Date: Wed, 28 Dec 2022 19:02:29 +0000
+Message-ID: <208060.c1366858866@nixpkgs.nixlore.dev>
+In-Reply-To: <208060@nixpkgs.nixlore.dev>
+References: <208060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208138#issuecomment-1366858328
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208060#issuecomment-1366858866
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 208138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.hahomematic
-- python39Packages.hahomematic
+Then it is probably better to ignore it since ibus needs to be configured to be useable, and adding an non-configured ibus might shadow the configured one from the NixOS module.
