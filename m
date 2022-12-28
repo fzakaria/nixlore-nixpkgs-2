@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] ergochat: 2.10.0 -> 2.11.0
-Date: Wed, 28 Dec 2022 23:08:21 +0000
-Message-ID: <208170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ergochat: 2.10.0 -> 2.11.0
+Date: Wed, 28 Dec 2022 23:08:22 +0000
+Message-ID: <208170.patch.0d835eb907de@nixpkgs.nixlore.dev>
+In-Reply-To: <208170@nixpkgs.nixlore.dev>
+References: <208170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208170/commits/0d835eb907de7fbe1ec0ae92774e939590aa198a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #208162.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit db612e882d6b577ffc2b608e55962f91025df7f6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208170
-base-commit: 594c1e3380d2e89fd61c272f588870ab6494ded9
+ pkgs/servers/irc/ergochat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/irc/ergochat/default.nix b/pkgs/servers/irc/ergochat/default.nix
+index cbcc0cfaad21..d89dd020d7e2 100644
+--- a/pkgs/servers/irc/ergochat/default.nix
++++ b/pkgs/servers/irc/ergochat/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "ergo";
+-  version = "2.10.0";
++  version = "2.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ergochat";
+     repo = "ergo";
+     rev = "v${version}";
+-    sha256 = "sha256-SydseZSEuFhbaU4OMnT8zFLbRfmeKwXsZZeDh8mbZco=";
++    sha256 = "sha256-sZ2HSfYa7Xiu7dw8dUgqaf/tCh66bLlrXC+46J5i3iQ=";
+   };
+ 
+   vendorSha256 = null;
