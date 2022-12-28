@@ -1,15 +1,30 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HIP: can't use GPU with official Tensorflow or PyTorch ROCM containers with Ryzen 5600G
-Date: Wed, 28 Dec 2022 14:10:07 +0000
-Message-ID: <207109.closed.1672236607@nixpkgs.nixlore.dev>
-In-Reply-To: <207109@nixpkgs.nixlore.dev>
-References: <207109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mir: init at 2.11.0
+Date: Wed, 28 Dec 2022 14:13:39 +0000
+Message-ID: <207534.rc1058374797@nixpkgs.nixlore.dev>
+In-Reply-To: <207534.patch.51f8a13f81f7@nixpkgs.nixlore.dev>
+References: <207534@nixpkgs.nixlore.dev> <207534.patch.51f8a13f81f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207109
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207534#discussion_r1058374797
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +    substituteInPlace src/platforms/CMakeLists.txt \
+> +      --replace "\''${CMAKE_INSTALL_PREFIX}/\''${CMAKE_INSTALL_LIBDIR}/mir/server-platform" "\''${CMAKE_INSTALL_LIBDIR}/mir/server-platform"
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    doxygen
+> +    extra-cmake-modules
+
+Seems to just need `pkg-config`, no extra modules from `extra-cmake-modules` or `cmake-extras`.
+```suggestion
+    pkg-config
+```
