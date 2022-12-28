@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] antlr4: 4.8.x -> 4.11.x
-Date: Wed, 28 Dec 2022 11:21:20 +0000
-Message-ID: <207851.rc1058277922@nixpkgs.nixlore.dev>
-In-Reply-To: <207851.rc1057920889@nixpkgs.nixlore.dev>
-References: <207851@nixpkgs.nixlore.dev> <207851.rc1057920889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanshi: 1.3.0 -> 1.3.1
+Date: Wed, 28 Dec 2022 11:22:00 +0000
+Message-ID: <207691.merged.1672226520@nixpkgs.nixlore.dev>
+In-Reply-To: <207691@nixpkgs.nixlore.dev>
+References: <207691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207851#discussion_r1058277922
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207691
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
-> @@ -26,8 +27,33 @@ buildPythonPackage rec {
-> [...]
-> +  disabledTestPaths = [
-> +    # test fixtures are incompatible with more recent antlr4 versions
-> +    "tests/compiler/macros_imports_test.py"
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "explorerscript"
-> +  ];
-
-Applied, thanks!
+Merged into master as ef8a0c4d8c4681ffc08394b94ec182180ec60e99.
