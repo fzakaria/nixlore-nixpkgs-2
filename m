@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HiPhish" <HiPhish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: 3.105.9 -> 3.106.4
-Date: Wed, 28 Dec 2022 21:10:42 +0000
-Message-ID: <208153.patch.51f31c7fde1e@nixpkgs.nixlore.dev>
-In-Reply-To: <208153@nixpkgs.nixlore.dev>
-References: <208153@nixpkgs.nixlore.dev>
+Subject: Re: Please remove the game assets from Wargus
+Date: Wed, 28 Dec 2022 21:15:50 +0000
+Message-ID: <208078.c1366920345@nixpkgs.nixlore.dev>
+In-Reply-To: <208078@nixpkgs.nixlore.dev>
+References: <208078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208153/commits/51f31c7fde1eaf2af4ea34613fae98f8b17601d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208078#issuecomment-1366920345
+X-GitHub-Login: HiPhish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/tutanota-desktop/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Maybe I'm missing something unique about Nix, but why do we even need to require the game assets inside the package? I don't see other game ports doing that (OpenMW, vcmi, eDuke32, fheroes2, Arx Libertatis). Only DXX Rebirth is downloading additional music files, which again I don't know why it is doing this, but at it least it does not taint the license.
 
-diff --git a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
-index 283091ccc57d..cc6d5ceff758 100644
---- a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
-+++ b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
-@@ -3,12 +3,12 @@ electron, libsecret }:
- 
- stdenv.mkDerivation rec {
-   pname = "tutanota-desktop";
--  version = "3.105.9";
-+  version = "3.106.4";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/${pname}-${version}-unpacked-linux.tar.gz";
-     name = "tutanota-desktop-${version}.tar.gz";
--    sha256 = "sha256-PkAxtpyL4rXJfz+YgbVteOP1V0hlF25htvOCkEGFq4k=";
-+    sha256 = "sha256-RU2JEFtYOpxqA02YDuB/V4t/ZZ608EHGMPpwxVOzRz4=";
-   };
- 
-   nativeBuildInputs = [
+Why not just let the user drop in the assets into whatever directory the application expects. Maybe I don't want the remade music. Maybe I have a different language version of the game.
+
+> Plus: not everything on archive.org is necessary illegal, as stated above with regards to software sources. Who was implying that?
+
+I was implying that because Warcraft 2 is still being sold, e.g. on GOG, and I am not aware of any time when the game was given away by Blizzard. Obviously I am not a lawyer, but I would not hold out my neck on this one.
