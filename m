@@ -1,61 +1,91 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] ocamlPackages.lustre-v6: 6.103.3 -> 6.107.1
-Date: Wed, 28 Dec 2022 15:01:47 +0000
-Message-ID: <208115.patch.edfcc932a769@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_047/100]_ocamlPackages.sha:_1.15.1_=E2=86=92_1.15.2?=
+Date: Wed, 28 Dec 2022 15:01:48 +0000
+Message-ID: <208115.patch.840afa4054c2@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/edfcc932a769f38c4f489288bb2d49ba7d21e361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/840afa4054c26ff6556eb7a9f100f8c340cb1853
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b73fe076c4fade1f7d16a877aeac0ad963cf93c)
+(cherry picked from commit 08d53175b4a4ae998fedbff70314906112dd311d)
 ---
- .../ocaml-modules/lustre-v6/default.nix         | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/compilers/haxe/default.nix       |  4 ++--
+ .../ocaml-modules/plotkicadsch/default.nix        |  1 +
+ pkgs/development/ocaml-modules/sha/default.nix    | 15 ++++++---------
+ 3 files changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lustre-v6/default.nix b/pkgs/development/ocaml-modules/lustre-v6/default.nix
-index 419ae432ed37..4eb1e55a5a8a 100644
---- a/pkgs/development/ocaml-modules/lustre-v6/default.nix
-+++ b/pkgs/development/ocaml-modules/lustre-v6/default.nix
-@@ -1,29 +1,28 @@
--{ lib, buildDunePackage, fetchurl, extlib, lutils, rdbg }:
-+{ lib, buildDunePackage, fetchurl, extlib, lutils, rdbg, yaml }:
+diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
+index 7a6c019c16da..6d97e7ada29f 100644
+--- a/pkgs/development/compilers/haxe/default.nix
++++ b/pkgs/development/compilers/haxe/default.nix
+@@ -11,7 +11,7 @@ let
+       ptmap
+       camlp5
+       sha
+-      dune_2
++      dune_3
+       luv
+       extlib
+     ] else if lib.versionAtLeast version "4.0"
+@@ -23,7 +23,7 @@ let
+       ptmap
+       camlp5
+       sha
+-      dune_2
++      dune_3
+       luv
+       extlib-1-7-7
+     ] else with ocaml-ng.ocamlPackages_4_05; [
+diff --git a/pkgs/development/ocaml-modules/plotkicadsch/default.nix b/pkgs/development/ocaml-modules/plotkicadsch/default.nix
+index e08fcdfeb2f3..27b3a0ac5ee7 100644
+--- a/pkgs/development/ocaml-modules/plotkicadsch/default.nix
++++ b/pkgs/development/ocaml-modules/plotkicadsch/default.nix
+@@ -17,6 +17,7 @@
  
  buildDunePackage rec {
-   pname = "lustre-v6";
--  version = "6.103.3";
-+  version = "6.107.1";
+   pname = "plotkicadsch";
++  duneVersion = "3";
+ 
+   inherit (kicadsch) src version;
+ 
+diff --git a/pkgs/development/ocaml-modules/sha/default.nix b/pkgs/development/ocaml-modules/sha/default.nix
+index 4cbb658b6549..4d400d32844a 100644
+--- a/pkgs/development/ocaml-modules/sha/default.nix
++++ b/pkgs/development/ocaml-modules/sha/default.nix
+@@ -1,25 +1,22 @@
+-{ lib, fetchurl, buildDunePackage, stdlib-shims, dune-configurator, ounit }:
++{ lib, fetchurl, buildDunePackage, stdlib-shims, ounit2 }:
+ 
+ buildDunePackage rec {
+   pname = "sha";
+-  version = "1.15.1";
++  version = "1.15.2";
++  duneVersion = "3";
+ 
+   src = fetchurl {
+-    url = "https://github.com/djs55/ocaml-${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
+-    sha256 = "sha256-cRtjydvwgXgimi6F3C48j7LrWgfMO6m9UJKjKlxvp0Q=";
++    url = "https://github.com/djs55/ocaml-${pname}/releases/download/${version}/${pname}-${version}.tbz";
++    hash = "sha256-P71Xs5p8QAaOtBrh7MuhQJOL6144BqTLvXlZOyGD/7c=";
+   };
  
 -  useDune2 = true;
 -
--  minimalOCamlVersion = "4.05";
-+  minimalOCamlVersion = "4.12";
- 
-   src = fetchurl {
--    url = "http://www-verimag.imag.fr/DIST-TOOLS/SYNCHRONE/pool/lustre-v6.6.103.3.tgz";
--    sha512 = "8d452184ee68edda1b5a50717e6a5b13fb21f9204634fc5898280e27a1d79c97a6e7cc04424fc22f34cdd02ed3cc8774dca4f982faf342980b5f9fe0dc1a017d";
-+    url = "http://www-verimag.imag.fr/DIST-TOOLS/SYNCHRONE/pool/lustre-v6.v${version}.tgz";
-+    hash = "sha256-+OqDwUIiPrtJy1C3DmDNTrtsT8clKKcNWCev4TEMRBc=";
-   };
- 
+-  buildInputs = [ dune-configurator ];
+-
    propagatedBuildInputs = [
-     extlib
-     lutils
-     rdbg
-+    yaml
+     stdlib-shims
+   ];
+ 
+   doCheck = true;
+   checkInputs = [
+-    ounit
++    ounit2
    ];
  
    meta = with lib; {
-     description = "Lustre V6 compiler";
-     homepage = "https://www-verimag.imag.fr/lustre-v6.html";
--    license = lib.licenses.cecill21;
--    maintainers = [ lib.maintainers.delta ];
-+    license = licenses.cecill21;
-+    maintainers = with maintainers; [ delta wegank ];
-     mainProgram = "lv6";
-   };
- }
