@@ -1,17 +1,21 @@
-From: "in-pursuit-of-ash" <in-pursuit-of-ash@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualising AArch64 with UEFI - virt-manager complains about insufficient block storage
-Date: Fri, 23 Dec 2022 02:38:33 +0000
-Message-ID: <175202.c1363556104@nixpkgs.nixlore.dev>
-In-Reply-To: <175202@nixpkgs.nixlore.dev>
-References: <175202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] Cura 5.0
+Date: Wed, 28 Dec 2022 16:22:32 +0000
+Message-ID: <175191.c1366770467@nixpkgs.nixlore.dev>
+In-Reply-To: <175191@nixpkgs.nixlore.dev>
+References: <175191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175202#issuecomment-1363556104
-X-GitHub-Login: in-pursuit-of-ash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175191#issuecomment-1366770467
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, the wonders of OSS. Half a year later, I've come to need to virtualise UEFI aarch64 again, and this time, OVMF has cross-compiled without any issues and works great, even when overriding stuff.
+I've made PR #208124 for Cura 5.2.1 where I've come a bit further and with less hacks, based on Alpine's packages.
 
-Not sure whether that's thanks to anyone mentioned here, but I'm really grateful for the nix community. Everything Nix is basically a dream-come-true, and it's great seeing even such obscure issues being solved!
+`curaengine` seems to build, but the `cura` main package still needs to be updated.
+
+It would be great if somebody could try that.
+
+Some inspiration might be taken from @LunNova's branch https://github.com/LunNova/nixpkgs/commits/lunnova/cura-upgrade-2 for that (which I found linked somewhere).
