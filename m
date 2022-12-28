@@ -1,17 +1,17 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/device-tree: fix application of overlays
-Date: Wed, 28 Dec 2022 23:27:05 +0000
-Message-ID: <205595.r1232073419@nixpkgs.nixlore.dev>
-In-Reply-To: <205595@nixpkgs.nixlore.dev>
-References: <205595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minizip2 -> minizip-ng: 2.10.6 -> 3.0.7
+Date: Wed, 28 Dec 2022 23:31:29 +0000
+Message-ID: <205689.c1366980611@nixpkgs.nixlore.dev>
+In-Reply-To: <205689@nixpkgs.nixlore.dev>
+References: <205689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205595#pullrequestreview-1232073419
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205689#issuecomment-1366980611
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Improve compat symlinks as suggested. Fix a broken symlink in the `pkgsStatic`-case (`-ng.so` -> `.so` while `.so` does not exist, because there is only `.a`).
 
-Reviewed-by: Majiir <Majiir@users.noreply.github.com>
+Adding backport to 22.11 to ease backporting of security fixes in #208013.
