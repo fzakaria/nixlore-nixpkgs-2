@@ -1,26 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Cura 5.2.1
-Date: Wed, 28 Dec 2022 18:13:35 +0000
-Message-ID: <208124.rc1058518253@nixpkgs.nixlore.dev>
-In-Reply-To: <208124.patch.acfdd7d4e4ee@nixpkgs.nixlore.dev>
-References: <208124@nixpkgs.nixlore.dev> <208124.patch.acfdd7d4e4ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psi-plus: 1.5.1642 -> 1.5.1644
+Date: Wed, 28 Dec 2022 18:14:23 +0000
+Message-ID: <208133.r1231860061@nixpkgs.nixlore.dev>
+In-Reply-To: <208133@nixpkgs.nixlore.dev>
+References: <208133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208124#discussion_r1058518253
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208133#pullrequestreview-1231860061
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
-> @@ -52,7 +67,11 @@ mkDerivation rec {
->  
->    postFixup = ''
->      wrapPythonPrograms
-> -    wrapQtApp $out/bin/cura
-> +
-> +    # find $out/bin
+Approved.
 
-~~Leftover debug code?~~
-
-Missed that this isn't ready for review.
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
