@@ -1,54 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/97] python310Packages.google-cloud-bigquery-storage: 2.16.2 -> 2.17.0
-Date: Wed, 28 Dec 2022 12:14:12 +0000
-Message-ID: <208101.patch.fe003a9af24d@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/97] pythpn310Packages.google-cloud-dataproc: add changelog to meta
+Date: Wed, 28 Dec 2022 12:14:13 +0000
+Message-ID: <208101.patch.e077e20d1067@nixpkgs.nixlore.dev>
 In-Reply-To: <208101@nixpkgs.nixlore.dev>
 References: <208101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/fe003a9af24dc2f1ed16ced397814b277973deaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/e077e20d10679bb77ed7fe4debed79f26c72d253
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-bigquery-storage/blob/v2.17.0/CHANGELOG.md
 ---
- .../google-cloud-bigquery-storage/default.nix             | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../development/python-modules/google-cloud-dataproc/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix
-index f3be87564be7..650bb81b4b7b 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery-storage/default.nix
-@@ -4,25 +4,27 @@
- , google-api-core
- , google-auth
- , google-cloud-bigquery
-+, protobuf
- , pytestCheckHook
- , pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery-storage";
--  version = "2.16.2";
-+  version = "2.17.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5qyk97b06tuH+FEJBhd1Y1GOFYfIt7FivPjhyede9BY=";
-+    hash = "sha256-AsEcoAmOg+J/g8P5o51PzO9R5z0Nce9zQ/EiIYhmaFw=";
+diff --git a/pkgs/development/python-modules/google-cloud-dataproc/default.nix b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
+index 7e75978a3510..8fac7b052acb 100644
+--- a/pkgs/development/python-modules/google-cloud-dataproc/default.nix
++++ b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
+@@ -47,6 +47,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Google Cloud Dataproc API client library";
+     homepage = "https://github.com/googleapis/python-dataproc";
++    changelog = "https://github.com/googleapis/python-dataproc/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ SuperSandro2000 ];
    };
- 
-   propagatedBuildInputs = [
-     google-api-core
--  ];
-+    protobuf
-+  ] ++ google-api-core.optional-dependencies.grpc;
- 
-   checkInputs = [
-     google-auth
