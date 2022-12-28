@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] psi-plus: 1.5.1642 -> 1.5.1644
-Date: Wed, 28 Dec 2022 17:54:32 +0000
-Message-ID: <208133.patch.9bea102076ab@nixpkgs.nixlore.dev>
-In-Reply-To: <208133@nixpkgs.nixlore.dev>
-References: <208133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.certbot-dns-inwx: 2.1.3 -> 2.2.0
+Date: Wed, 28 Dec 2022 17:54:33 +0000
+Message-ID: <208112.c1366824371@nixpkgs.nixlore.dev>
+In-Reply-To: <208112@nixpkgs.nixlore.dev>
+References: <208112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208133/commits/9bea102076ab715ba7766263298c4d9753a4240b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208112#issuecomment-1366824371
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/psi-plus/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 208112` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-index 138e5989d0fe..22638a4c2083 100644
---- a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
-@@ -43,13 +43,13 @@ assert enablePsiMedia -> enablePlugins;
- 
- mkDerivation rec {
-   pname = "psi-plus";
--  version = "1.5.1642";
-+  version = "1.5.1644";
- 
-   src = fetchFromGitHub {
-     owner = "psi-plus";
-     repo = "psi-plus-snapshots";
-     rev = version;
--    sha256 = "sha256-voaGYYt1CZTxiumKvIVupMxdrLKACnfxvtnYfGuya1I=";
-+    sha256 = "sha256-wSfgV0moBar27xa91ywky7Apr5QHISZ27lQlp02J1Mg=";
-   };
- 
-   cmakeFlags = [
+  2 packages built:
+
+- python310Packages.certbot-dns-inwx
+- python39Packages.certbot-dns-inwx
