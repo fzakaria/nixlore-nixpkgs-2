@@ -1,58 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/97] python310Packages.google-cloud-iam-logging: 1.0.6 -> 1.1.0
-Date: Wed, 28 Dec 2022 12:14:02 +0000
-Message-ID: <208101.patch.9a911023c1a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/97] python310Packages.google-cloud-bigquery-logging: add changelog to meta
+Date: Wed, 28 Dec 2022 12:14:03 +0000
+Message-ID: <208101.patch.da853fc1fd07@nixpkgs.nixlore.dev>
 In-Reply-To: <208101@nixpkgs.nixlore.dev>
 References: <208101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/9a911023c1a49f98775965b24b3df4d42df0a677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/da853fc1fd072b1930238d82a9eac4faaa7fb91c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-iam-logging/blob/v1.1.0/CHANGELOG.md
 ---
- .../google-cloud-iam-logging/default.nix               | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../python-modules/google-cloud-bigquery-logging/default.nix     | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/google-cloud-iam-logging/default.nix b/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
-index 5c58ad133a11..4bf47d5a82be 100644
---- a/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
-@@ -5,6 +5,7 @@
- , grpc-google-iam-v1
- , mock
- , proto-plus
-+, protobuf
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-@@ -12,21 +13,22 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-iam-logging";
--  version = "1.0.6";
-+  version = "1.1.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XiuEki6bNKZ8CzfcBBjnDbAh2yEADZohpP991OTf2DI=";
-+    hash = "sha256-q+R8l14wD0PNxP1xKwZcXlbyln3uwoscAsOvletuetg=";
+diff --git a/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix
+index c46db49774e6..2f48813789f7 100644
+--- a/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix
++++ b/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix
+@@ -42,6 +42,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Bigquery logging client library";
+     homepage = "https://github.com/googleapis/python-bigquery-logging";
++    changelog = "https://github.com/googleapis/python-bigquery-logging/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   propagatedBuildInputs = [
-     google-api-core
-     grpc-google-iam-v1
-     proto-plus
--  ];
-+    protobuf
-+  ] ++ google-api-core.optional-dependencies.grpc;
- 
-   checkInputs = [
-     mock
