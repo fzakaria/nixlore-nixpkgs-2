@@ -1,46 +1,42 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] mautrix-whatsapp: 0.7.2 -> 0.8.0
-Date: Wed, 28 Dec 2022 15:01:59 +0000
-Message-ID: <208115.patch.881ede992432@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] open-stage-control: do not copy node_modules to reduce closure
+Date: Wed, 28 Dec 2022 15:02:00 +0000
+Message-ID: <208115.patch.3f65a56fa1b0@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/881ede9924325c1b70c0078f4b2a34e6ff13e40d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/3f65a56fa1b00c54d3d011c9824ede7dccc46aa1
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/mautrix/whatsapp/releases/tag/v0.8.0
-(cherry picked from commit fa894bf0a7c9b2b4cb6a53606e4d3fced8ad6bae)
+(cherry picked from commit 1dcae8f2d7938fb77d7401969eb14f86f8c8cd28)
 ---
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/open-stage-control/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index 50ec60989701..847aaeffdcad 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
+diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
+index 3c57041e4558..3574dc2f5ac9 100644
+--- a/pkgs/applications/audio/open-stage-control/default.nix
++++ b/pkgs/applications/audio/open-stage-control/default.nix
+@@ -33,16 +33,13 @@ buildNpmPackage rec {
+   makeCacheWritable = true;
+   npmFlags = [ "--legacy-peer-deps" ];
  
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.7.2";
-+  version = "0.8.0";
+-  # Override installPhase so we can copy the only folders that matter (app and node_modules)
++  # Override installPhase so we can copy the only directory that matters (app)
+   installPhase = ''
+     runHook preInstall
  
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-KeuAxrp4DYy0+K1XYF3FxindYoOHHfwtufwKnic46i8=";
-+    hash = "sha256-shCFKTS6ArvjecokNSrgOBr5jO+64+d6OdubTHOWiws=";
-   };
+-    # prune unused deps
+-    npm prune --omit dev --no-save $npmFlags
+-
+     # copy built app and node_modules directories
+     mkdir -p $out/lib/node_modules/open-stage-control
+-    cp -r app node_modules $out/lib/node_modules/open-stage-control/
++    cp -r app $out/lib/node_modules/open-stage-control/
  
-   buildInputs = [ olm ];
- 
--  vendorSha256 = "sha256-oxRxGxYvpO1TeEBAKO1RDwqw4NUSW4XunGdVB6zXjx8=";
-+  vendorSha256 = "sha256-BD1DBzr8iwVq2Qe7Zz1i871ysAYJ7iUlcBftjDYreeM=";
- 
-   doCheck = false;
- 
+     # copy icon
+     install -Dm644 resources/images/logo.png $out/share/icons/hicolor/256x256/apps/open-stage-control.png
