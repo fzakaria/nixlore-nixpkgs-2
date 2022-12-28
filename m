@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 1.13.1 -> 1.14.0
-Date: Wed, 28 Dec 2022 05:56:51 +0000
-Message-ID: <208046.merged.1672207011@nixpkgs.nixlore.dev>
-In-Reply-To: <208046@nixpkgs.nixlore.dev>
-References: <208046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] motion: 4.5.0 -> 4.5.1
+Date: Wed, 28 Dec 2022 06:14:18 +0000
+Message-ID: <207961.merged.1672208058@nixpkgs.nixlore.dev>
+In-Reply-To: <207961@nixpkgs.nixlore.dev>
+References: <207961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208046
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207961
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc0c7a8b9c61a92209ab18fd0b2edfaa5eb36f43.
+Merged into master as 66d8803cad0c2f35643799094e03daa4ef6d2f14.
