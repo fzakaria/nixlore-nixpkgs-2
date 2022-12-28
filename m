@@ -1,39 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/97] python310Packages.google-auth: 2.14.0 -> 2.15.0, python310Packages.google-api-core: 2.10.2 -> 2.11.0
-Date: Wed, 28 Dec 2022 12:13:56 +0000
-Message-ID: <208101@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/97] python310Packages.google-cloud-iam: add changelog to meta
+Date: Wed, 28 Dec 2022 12:13:57 +0000
+Message-ID: <208101.patch.31f2a1bdb584@nixpkgs.nixlore.dev>
+In-Reply-To: <208101@nixpkgs.nixlore.dev>
+References: <208101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/31f2a1bdb5848e8579149faa21551080749f8053
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208101
-base-commit: 84d99c2365d5cf6d3370ad3ca3e3803905a59b3b
+ .../google-cloud-iam/default.nix              | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-cloud-iam/default.nix b/pkgs/development/python-modules/google-cloud-iam/default.nix
+index 21ca4ff099fe..2c095ba97441 100644
+--- a/pkgs/development/python-modules/google-cloud-iam/default.nix
++++ b/pkgs/development/python-modules/google-cloud-iam/default.nix
+@@ -1,28 +1,38 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytestCheckHook
+-, pythonOlder
+ , google-api-core
+ , libcst
+ , mock
+ , proto-plus
+ , pytest-asyncio
++, pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-iam";
+   version = "2.9.0";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-/FPuPDJC+AuRNCtKv7pFrpsOlopPFEV/KggDWulRU8A=";
++    hash = "sha256-/FPuPDJC+AuRNCtKv7pFrpsOlopPFEV/KggDWulRU8A=";
+   };
+ 
+-  propagatedBuildInputs = [ google-api-core libcst proto-plus ];
++  propagatedBuildInputs = [
++    google-api-core
++    libcst
++    proto-plus
++  ];
+ 
+-  checkInputs = [ mock pytestCheckHook pytest-asyncio ];
++  checkInputs = [
++    mock
++    pytest-asyncio
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [
+     "google.cloud.iam_credentials"
+@@ -32,6 +42,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "IAM Service Account Credentials API client library";
+     homepage = "https://github.com/googleapis/python-iam";
++    changelog = "https://github.com/googleapis/python-iam/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ austinbutler SuperSandro2000 ];
+   };
