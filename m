@@ -1,12 +1,12 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] lib.strings.isStorePath: Use isSimpleCoercibleToString
-Date: Wed, 28 Dec 2022 23:05:18 +0000
-Message-ID: <208168.patch.2b4a8db03264@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] lib.strings.toShellVar: Use isSimpleCoercibleString
+Date: Wed, 28 Dec 2022 23:05:19 +0000
+Message-ID: <208168.patch.03063f65a5d5@nixpkgs.nixlore.dev>
 In-Reply-To: <208168@nixpkgs.nixlore.dev>
 References: <208168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208168/commits/2b4a8db032643ae61a3b05c24d121e124e0f8414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208168/commits/03063f65a5d58fc0a72648d475101d86752725ba
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Expecting no change in behavior.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/lib/strings.nix b/lib/strings.nix
-index 039a9ed1db1c..5fba13822e3f 100644
+index 5fba13822e3f..edc31b4e9e36 100644
 --- a/lib/strings.nix
 +++ b/lib/strings.nix
-@@ -829,7 +829,7 @@ rec {
-        => false
+@@ -395,7 +395,7 @@ rec {
    */
-   isStorePath = x:
--    if !(isList x) && isCoercibleToString x then
-+    if isSimpleCoercibleToString x then
-       let str = toString x; in
-       substring 0 1 str == "/"
-       && dirOf str == storeDir
+   toShellVar = name: value:
+     lib.throwIfNot (isValidPosixName name) "toShellVar: ${name} is not a valid shell variable name" (
+-    if isAttrs value && ! isCoercibleToString value then
++    if isAttrs value && ! isSimpleCoercibleToString value then
+       "declare -A ${name}=(${
+         concatStringsSep " " (lib.mapAttrsToList (n: v:
+           "[${escapeShellArg n}]=${escapeShellArg v}"
