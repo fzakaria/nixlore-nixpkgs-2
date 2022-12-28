@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcmi: 1.0.0 -> 1.1.0
-Date: Wed, 28 Dec 2022 12:41:31 +0000
-Message-ID: <208102.patch.a278b2d65df1@nixpkgs.nixlore.dev>
-In-Reply-To: <208102@nixpkgs.nixlore.dev>
-References: <208102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ares: add darwin support
+Date: Wed, 28 Dec 2022 12:42:44 +0000
+Message-ID: <208061.rc1058322809@nixpkgs.nixlore.dev>
+In-Reply-To: <208061.patch.cfe303f7a4e7@nixpkgs.nixlore.dev>
+References: <208061@nixpkgs.nixlore.dev> <208061.patch.cfe303f7a4e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208102/commits/a278b2d65df126e02536544d18c1d24e98eb4adb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208061#discussion_r1058322809
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/vcmi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/emulators/bsnes/ares/default.nix b/pkgs/applications/emulators/bsnes/ares/default.nix
+> @@ -15,6 +16,8 @@
+>  , libpulseaudio
+>  , openal
+>  , udev
+> +, Cocoa
+> +, OpenAL
 
-diff --git a/pkgs/games/vcmi/default.nix b/pkgs/games/vcmi/default.nix
-index d16f3870d828..f38053a65a1d 100644
---- a/pkgs/games/vcmi/default.nix
-+++ b/pkgs/games/vcmi/default.nix
-@@ -24,14 +24,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vcmi";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "vcmi";
-     repo = "vcmi";
-     rev = version;
-     fetchSubmodules = true;
--    hash = "sha256-5PuFq6wDSj5Ye2fUjqcr/VRU0ocus6h2nn+myQTOrhU=";
-+    hash = "sha256-Ah+aAuU2ioUfvtxfcSb4GNqriqY71ee5RhW2L9UMYFY=";
-   };
- 
-   postPatch = ''
+Given the issue #204303, 
+```suggestion
+, darwin
+```
