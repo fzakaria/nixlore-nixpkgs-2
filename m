@@ -1,38 +1,44 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/33] haskellPackages: update stackage and hackage
-Date: Wed, 28 Dec 2022 16:49:08 +0000
-Message-ID: <208126@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/33] shellcheck, haskellPackages.ShellCheck: add maintainer
+Date: Wed, 28 Dec 2022 16:49:09 +0000
+Message-ID: <208126.patch.4cb228c88c6d@nixpkgs.nixlore.dev>
+In-Reply-To: <208126@nixpkgs.nixlore.dev>
+References: <208126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208126/commits/4cb228c88c6d45d025da3776c79be143f0e3c1b9
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
 ---
+ .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 ++
+ pkgs/development/tools/shellcheck/default.nix                   | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-This is the follow-up to #207604. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/208126
-base-commit: 293a28df6d7ff3dec1e61e37cc4ee6e6c0fb0847
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index bc676fba5460..563be6fa4337 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -444,6 +444,8 @@ package-maintainers:
+     - time-domain
+   utdemir:
+     - nix-tree
++  zowoq:
++    - ShellCheck
+ 
+ unsupported-platforms:
+   Allure:                                       [ platforms.darwin ]
+diff --git a/pkgs/development/tools/shellcheck/default.nix b/pkgs/development/tools/shellcheck/default.nix
+index 4bf5113ec1a6..59b744e21df1 100644
+--- a/pkgs/development/tools/shellcheck/default.nix
++++ b/pkgs/development/tools/shellcheck/default.nix
+@@ -46,6 +46,6 @@ let
+ 
+ in
+   overrideMeta shellcheck (old: {
+-    maintainers = with lib.maintainers; [ Profpatsch ];
++    maintainers = with lib.maintainers; [ Profpatsch zowoq ];
+     outputsToInstall = [ "bin" "man" "doc" ];
+   })
