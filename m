@@ -1,34 +1,38 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] libvirt: add changelog to meta
-Date: Wed, 28 Dec 2022 15:01:29 +0000
-Message-ID: <208115.patch.9a322f111e38@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] perlPackages.SysVirt: 8.9.0 -> 8.10.0
+Date: Wed, 28 Dec 2022 15:01:30 +0000
+Message-ID: <208115.patch.3fdc7a6e720a@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/9a322f111e389e6d65bbd6822d4d25e6e52c8ab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/3fdc7a6e720a1f0d4d4e3a78ed62b8cf9eb64c74
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e0c2c183533c41761811b2fbd17accd061e7ad5)
+(cherry picked from commit 59bcb2e371eb96638143a3c177ba4191cb0b2a00)
 ---
- pkgs/development/libraries/libvirt/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-index a9271ab12d88..80c4393a96b5 100644
---- a/pkgs/development/libraries/libvirt/default.nix
-+++ b/pkgs/development/libraries/libvirt/default.nix
-@@ -372,8 +372,9 @@ stdenv.mkDerivation rec {
-   passthru.tests.libvirtd = nixosTests.libvirtd;
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index c8a0271098a0..741ddd6b94ce 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -22634,12 +22634,12 @@ let
  
-   meta = {
--    homepage = "https://libvirt.org/";
-     description = "A toolkit to interact with the virtualization capabilities of recent versions of Linux and other OSes";
-+    homepage = "https://libvirt.org/";
-+    changelog = "https://gitlab.com/libvirt/libvirt/-/raw/v${version}/NEWS.rst";
-     license = licenses.lgpl2Plus;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ fpletz globin lovesegfault ];
+   SysVirt = buildPerlModule rec {
+     pname = "Sys-Virt";
+-    version = "8.9.0";
++    version = "8.10.0";
+     src = fetchFromGitLab {
+       owner = "libvirt";
+       repo = "libvirt-perl";
+       rev = "v${version}";
+-      hash = "sha256-s3N4KU0JnIXHKOme+2Vxapd6o8QeT6lUAb+r5i9Ogv0=";
++      hash = "sha256-rVTofRtnYDF5CmWp3SB2+kJZz4u6+OTzNAUwiDrqdTo=";
+     };
+     nativeBuildInputs = [ pkgs.pkg-config ];
+     buildInputs = [ pkgs.libvirt CPANChanges TestPod TestPodCoverage XMLXPath ];
