@@ -1,46 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python310Packages.foolscap: fix tests with Twisted 22.10.0
-Date: Wed, 28 Dec 2022 15:01:18 +0000
-Message-ID: <208115.patch.9fd324caea44@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] reg: Fix aarch64-darwin build
+Date: Wed, 28 Dec 2022 15:01:19 +0000
+Message-ID: <208115.patch.79196a8fe4ee@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/9fd324caea445753392bf75afa34cb63068fe50f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/79196a8fe4ee8c48d237cfa33c04f821b5cdc473
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 49cfc00fc35e31ae0c682a92d96a61cc95e7dd99)
+(cherry picked from commit 2c78bbbbb45e4854cf714968cdc293c3f31ceba4)
 ---
- pkgs/development/python-modules/foolscap/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/tools/virtualization/reg/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/development/python-modules/foolscap/default.nix b/pkgs/development/python-modules/foolscap/default.nix
-index ea0c17d5524a..09b85c12753e 100644
---- a/pkgs/development/python-modules/foolscap/default.nix
-+++ b/pkgs/development/python-modules/foolscap/default.nix
-@@ -1,6 +1,7 @@
+diff --git a/pkgs/tools/virtualization/reg/default.nix b/pkgs/tools/virtualization/reg/default.nix
+index a1b246aff0d3..eaa937f6f326 100644
+--- a/pkgs/tools/virtualization/reg/default.nix
++++ b/pkgs/tools/virtualization/reg/default.nix
+@@ -1,4 +1,5 @@
  { lib
- , buildPythonPackage
- , fetchPypi
 +, fetchpatch
- , mock
- , pyopenssl
- , pytestCheckHook
-@@ -17,6 +18,14 @@ buildPythonPackage rec {
-     sha256 = "sha256-6dGFU4YNk1joXXZi2c2L84JtUbTs1ICgXfv0/EU2P4Q=";
+ , fetchFromGitHub
+ , buildGoModule
+ }:
+@@ -14,6 +15,20 @@ buildGoModule rec {
+     sha256 = "1jlza1czfssssi3y9zi6kr8k9msfa7vp215ibhwbz4h97av5xw5m";
    };
  
 +  patches = [
++    # https://github.com/genuinetools/reg/pull/218
 +    (fetchpatch {
-+      name = "fix-tests-with-twisted-22.10.0.patch";
-+      url = "https://github.com/warner/foolscap/commit/c04202eb5d4cf052e650ec2985ea6037605fd79e.patch";
-+      hash = "sha256-RldDc18n3WYHdYg0ZmM8PBffIuiGa1NIfdoHs3mEEfc=";
++      name = "update-x-sys-for-go-1.18-on-aarch64-darwin.patch";
++      url = "https://github.com/genuinetools/reg/commit/f37b04ad8be47f1e68ef9b2c5906324d7096231e.patch";
++      hash = "sha256-wmBjPdrpNpxx//I+d+k8DNR11TmyXxb84vXR/MrYHKA=";
++    })
++    (fetchpatch {
++      name = "update-vendored-dependencies.patch";
++      url = "https://github.com/genuinetools/reg/commit/8bb04bc3fd41c089716e65ee905c6feac8bda5a0.patch";
++      hash = "sha256-5nZaayy0xu7sOJHVCp6AotINiF7vXk2Jic8SR8ZrH/g=";
 +    })
 +  ];
 +
-   propagatedBuildInputs = [
-     mock
-     twisted
+   vendorSha256 = null;
+   doCheck = false;
+ 
