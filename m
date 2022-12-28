@@ -1,40 +1,75 @@
-From: "Hraban Luyat" <hraban@0brg.net>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacs: fix argument default scope
-Date: Wed, 28 Dec 2022 09:21:00 +0000
-Message-ID: <208079.patch.bbec83068950@nixpkgs.nixlore.dev>
-In-Reply-To: <208079@nixpkgs.nixlore.dev>
-References: <208079@nixpkgs.nixlore.dev>
+Subject: perl: warning: Setting locale failed after migration to nixos-22.11 channel
+Date: Wed, 28 Dec 2022 09:30:03 +0000
+Message-ID: <208080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208079/commits/bbec8306895096d52b9992ae63325aa5b28de4b9
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208080
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/emacs/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+When and after migrating to `nixos-22.11` channel, I noticed a warning :
 
-diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-index 6b879fe2224b..3f79dd1fbd63 100644
---- a/pkgs/applications/editors/emacs/generic.nix
-+++ b/pkgs/applications/editors/emacs/generic.nix
-@@ -6,7 +6,7 @@
-   , name ? "emacs-${version}${versionModifier}"
-   , patches ? _: [ ]
-   , macportVersion ? null
--}:
-+}@outer:
- { stdenv, llvmPackages_6, lib, fetchurl, fetchpatch, substituteAll, ncurses, libXaw, libXpm
- , Xaw3d, libXcursor,  pkg-config, gettext, libXft, dbus, libpng, libjpeg, giflib
- , libtiff, librsvg, libwebp, gconf, libxml2, imagemagick, gnutls, libselinux
-@@ -33,7 +33,7 @@
- , srcRepo ? true, autoreconfHook ? null, texinfo ? null
- , siteStart ? ./site-start.el
- , nativeComp ? true
--, version ? version
-+, version ? outer.version
- , withAthena ? false
- , withToolkitScrollBars ? true
- , withPgtk ? false, gtk3 ? null
+```console
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+        LANGUAGE = "",
+        LC_ALL = (unset),
+        LC_TIME = "nb_NO.UTF-8",
+        LANG = "en_US.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("en_US.UTF-8").
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Put the following in your `configuration.nix`:
+    ```txt
+    i18n.defaultLocale = "en_US.UTF-8";
+    console = {
+      font = "Lat2-Terminus16";
+      keyMap = "no";
+    };
+    services.xserver.layout = "no";
+    ```
+2. Rebuild your system
+3. Type the Norwegian character `ø` in a terminal, as `root` user
+4. Notice the perl warning before `ø: command not found`
+    ```console
+    # ø
+    perl: warning: Setting locale failed.
+    perl: warning: Please check that your locale settings:
+            LANGUAGE = "",
+            LC_ALL = (unset),
+            LC_TIME = "nb_NO.UTF-8",
+            LANG = "en_US.UTF-8"
+        are supported and installed on your system.
+    perl: warning: Falling back to a fallback locale ("en_US.UTF-8").
+    ø: command not found
+    ```
+
+### Expected behavior
+No warning should appear.
+
+### Notify maintainers
+@SuperSandro2000 (related to https://github.com/NixOS/nixpkgs/pull/177318)
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.81, NixOS, 22.11 (Raccoon), 22.11.656.52e3e80afff`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(me): `"home-manager-22.11.tar.gz"`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208080
