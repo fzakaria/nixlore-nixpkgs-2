@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/binfmt: add interpreter path to sandbox
-Date: Wed, 28 Dec 2022 16:13:25 +0000
-Message-ID: <132694.c1366764409@nixpkgs.nixlore.dev>
+Date: Wed, 28 Dec 2022 20:33:47 +0000
+Message-ID: <132694.merged.1672259627@nixpkgs.nixlore.dev>
 In-Reply-To: <132694@nixpkgs.nixlore.dev>
 References: <132694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132694#issuecomment-1366764409
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132694
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test systemd-binfmt
+Merged into master as 5f5b7824cb822796cd0d77cd439f3e3b1848e072.
