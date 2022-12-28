@@ -1,97 +1,44 @@
-From: "Benedikt Broich" <b.broich@posteo.de>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raider: init at 1.3.1
-Date: Wed, 28 Dec 2022 18:25:31 +0000
-Message-ID: <208136.patch.2e20851982d6@nixpkgs.nixlore.dev>
-In-Reply-To: <208136@nixpkgs.nixlore.dev>
-References: <208136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] androidenv: fix missing packages in repo json
+Date: Wed, 28 Dec 2022 18:25:33 +0000
+Message-ID: <208137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208136/commits/2e20851982d65ea6394dc1794ec7dc2f4288140a
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208137
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/raider/default.nix | 58 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/applications/misc/raider/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/raider/default.nix b/pkgs/applications/misc/raider/default.nix
-new file mode 100644
-index 000000000000..cf368fbe79dc
---- /dev/null
-+++ b/pkgs/applications/misc/raider/default.nix
-@@ -0,0 +1,58 @@
-+{ appstream-glib
-+, blueprint-compiler
-+, desktop-file-utils
-+, fetchFromGitHub
-+, gettext
-+, glib
-+, gtk4
-+, itstool
-+, lib
-+, libadwaita
-+, meson
-+, mesonEmulatorHook
-+, ninja
-+, pkg-config
-+, stdenv
-+, wrapGAppsHook4
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "raider";
-+  version = "1.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ADBeveridge";
-+    repo = "raider";
-+    rev = "v${version}";
-+    hash = "sha256-fyE0CsQp2UVh+7bAQo+GHEF0k8Gwl9j4qclh04AQiVI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    appstream-glib
-+    blueprint-compiler
-+    desktop-file-utils
-+    itstool
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    mesonEmulatorHook
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    libadwaita
-+  ];
-+
-+  postInstall = ''
-+    glib-compile-schemas $out/share/glib-2.0/schemas
-+  '';
-+
-+  meta = with lib; {
-+    description = "Securely delete your files";
-+    homepage = "https://apps.gnome.org/app/com.github.ADBeveridge.Raider";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ benediktbroich ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a87f99d63d08..0b00acfee5ff 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11075,6 +11075,8 @@ with pkgs;
- 
-   quilt = callPackage ../development/tools/quilt { };
- 
-+  raider = callPackage ../applications/misc/raider { };
-+
-   railway = callPackage ../development/tools/railway { };
- 
-   quota = if stdenv.isLinux then linuxquota else unixtools.quota;
+- mkrepo.rb missed packages while merging them, which fixed.
+- Also fix mips-android-sysimage-license by striping licenses' text.
+
+This is part of https://github.com/NixOS/nixpkgs/issues/208047.
+
+- ###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208137
+base-commit: fbc4d64b50e3c7879ddd506b72551b40df7209d4
