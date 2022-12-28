@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5Packages.okular: add option to build without qtspeech
-Date: Wed, 28 Dec 2022 19:44:59 +0000
-Message-ID: <207723.rc1058555220@nixpkgs.nixlore.dev>
-In-Reply-To: <207723.rc1057448271@nixpkgs.nixlore.dev>
-References: <207723@nixpkgs.nixlore.dev> <207723.rc1057448271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: backport a few fixes
+Date: Wed, 28 Dec 2022 19:50:08 +0000
+Message-ID: <207974.c1366881611@nixpkgs.nixlore.dev>
+In-Reply-To: <207974@nixpkgs.nixlore.dev>
+References: <207974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207723#discussion_r1058555220
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207974#issuecomment-1366881611
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/okular.nix b/pkgs/applications/kde/okular.nix
-> @@ -27,6 +29,8 @@ mkDerivation {
->        --replace InitialPreference=3 InitialPreference=1
->    '';
->  
-> +  cmakeFlags = lib.optional withSpeech "-DFORCE_NOT_REQUIRED_DEPENDENCIES=Qt5TextToSpeech";
+Audio wasn't working for me with PipeWire on nixos-22.11. I backported this PR locally, rebuilt the system, and restarted the various pipewire and wireplumber services. Audio is now working again.
 
-I fixed that already
+I would be in favor of backporting this PR to 22.11 if there isn't anyway an upstream release soon.
