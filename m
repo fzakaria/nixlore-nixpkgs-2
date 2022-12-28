@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HiPhish" <HiPhish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.mcstatus: 9.3.0 -> 10.0.1
-Date: Wed, 28 Dec 2022 09:09:50 +0000
-Message-ID: <208077.patch.e48b86bf721e@nixpkgs.nixlore.dev>
-In-Reply-To: <208077@nixpkgs.nixlore.dev>
-References: <208077@nixpkgs.nixlore.dev>
+Subject: Please remove the game assets from Wargus
+Date: Wed, 28 Dec 2022 09:16:30 +0000
+Message-ID: <208078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208077/commits/e48b86bf721e4856a5e7ca0ea0b10aa5b454db78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208078
+X-GitHub-Login: HiPhish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mcstatus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Currently the `wargus` package downloads non-free assets from the internet:
 
-diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
-index f8001dbdd568..6ba2b4874a38 100644
---- a/pkgs/development/python-modules/mcstatus/default.nix
-+++ b/pkgs/development/python-modules/mcstatus/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "mcstatus";
--  version = "9.3.0";
-+  version = "10.0.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "py-mine";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-kNThVElEDqhbCitktBv5tQkjMaU4IsX0dJk63hvLhb0=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-rwEZhN/CbIw5lZ1AGorsagr4RlvCMlCK/M0XzQBCvh8=";
-   };
- 
-   nativeBuildInputs = [
+```nix
+data = runCommand "warcraft2" {
+    buildInputs = [ unzip bchunk p7zip ];
+    meta.license = lib.licenses.unfree;
+  } ''
+    unzip ${dataDownload} "Warcraft.II.Tides.of.Darkness/Warcraft II - Tides of Darkness (1995)/games/WarcrafD/cd/"{WC2BTDP.img,WC2BTDP.cue}
+    bchunk "Warcraft.II.Tides.of.Darkness/Warcraft II - Tides of Darkness (1995)/games/WarcrafD/cd/"{WC2BTDP.img,WC2BTDP.cue} WC2BTDP
+    rm -r Warcraft.II.Tides.of.Darkness
+    7z x WC2BTDP01.iso
+    rm WC2BTDP*.{iso,cdr}
+    cp -r DATA $out
+  '';
+```
+
+While I appreciate wanting to make wargus work out of the box, this has the result of making the entire package non-free. And the file size looks like this is the entire game, not the demo, which could make the entire package illegal. I believe that if anyone downloads wargus he already knows that the engine requires assets and how to add them from a legitimate copy of the game.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208078
