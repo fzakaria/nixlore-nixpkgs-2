@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.5.0 -> 0.5.2
-Date: Wed, 28 Dec 2022 12:58:57 +0000
-Message-ID: <208094.merged.1672232337@nixpkgs.nixlore.dev>
-In-Reply-To: <208094@nixpkgs.nixlore.dev>
-References: <208094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ares: add darwin support
+Date: Wed, 28 Dec 2022 13:02:22 +0000
+Message-ID: <208061.rc1058335298@nixpkgs.nixlore.dev>
+In-Reply-To: <208061.rc1058322809@nixpkgs.nixlore.dev>
+References: <208061@nixpkgs.nixlore.dev> <208061.rc1058322809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208094
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208061#discussion_r1058335298
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69896e5c2e30e05f6f9484080ca2fd85bb5e1714.
+> diff --git a/pkgs/applications/emulators/bsnes/ares/default.nix b/pkgs/applications/emulators/bsnes/ares/default.nix
+> @@ -15,6 +16,8 @@
+>  , libpulseaudio
+>  , openal
+>  , udev
+> +, Cocoa
+> +, OpenAL
+
+Done.
