@@ -1,21 +1,41 @@
-From: "HiPhish" <HiPhish@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please remove the game assets from Wargus
-Date: Wed, 28 Dec 2022 21:15:50 +0000
-Message-ID: <208078.c1366920345@nixpkgs.nixlore.dev>
-In-Reply-To: <208078@nixpkgs.nixlore.dev>
-References: <208078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] burp: 2.2.18 -> 2.4.0
+Date: Wed, 28 Dec 2022 21:16:31 +0000
+Message-ID: <208154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208078#issuecomment-1366920345
-X-GitHub-Login: HiPhish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208154
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I'm missing something unique about Nix, but why do we even need to require the game assets inside the package? I don't see other game ports doing that (OpenMW, vcmi, eDuke32, fheroes2, Arx Libertatis). Only DXX Rebirth is downloading additional music files, which again I don't know why it is doing this, but at it least it does not taint the license.
+###### Description of changes
 
-Why not just let the user drop in the assets into whatever directory the application expects. Maybe I don't want the remade music. Maybe I have a different language version of the game.
+2.4.0 is the current stable according to https://burp.grke.org/download.html
 
-> Plus: not everything on archive.org is necessary illegal, as stated above with regards to software sources. Who was implying that?
+###### Things done
 
-I was implying that because Warcraft 2 is still being sold, e.g. on GOG, and I am not aware of any time when the game was given away by Blizzard. Obviously I am not a lawyer, but I would not hold out my neck on this one.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208154
+base-commit: 451fbb186b239b012f6dd06a7f64f58779d9e0f6
