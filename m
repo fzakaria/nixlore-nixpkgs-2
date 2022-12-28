@@ -1,43 +1,41 @@
-From: "techknowlogick" <techknowlogick@gitea.io>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 1.13.1 -> 1.14.0
-Date: Wed, 28 Dec 2022 02:17:52 +0000
-Message-ID: <208046.patch.8c89ee54be14@nixpkgs.nixlore.dev>
-In-Reply-To: <208046@nixpkgs.nixlore.dev>
-References: <208046@nixpkgs.nixlore.dev>
+Subject: Androidenv is missing cmdline-tools
+Date: Wed, 28 Dec 2022 02:27:01 +0000
+Message-ID: <208047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208046/commits/8c89ee54be14f26b3555c5ce442d45cbb21bae2c
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208047
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/goreleaser/goreleaser/compare/v1.13.1...v1.14.0
----
- pkgs/tools/misc/goreleaser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
+I noticed the tools in Android SDK is obsolete now, so I tried to add the cmdline-tools to the sdk and make sure the avdmanager is working properly. All my work is in https://github.com/hadilq/nixpkgs/tree/android-sdk/refactor-to-fix-problems branch, but right now it has problems to create a PR. So I'll create multiple PRs to merge the changes. However, these changes related to other problems as well:
 
-diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-index d364af728bb0..d8fce4bb58ab 100644
---- a/pkgs/tools/misc/goreleaser/default.nix
-+++ b/pkgs/tools/misc/goreleaser/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "goreleaser";
--  version = "1.13.1";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-KItiCVb1H/XgVZT6f0g/VvvXhhHf6MvMEqQsr62c6d0=";
-+    sha256 = "sha256-Vp0oB5DVhYXIk45pDGADEes+OQApE7XFsIk0enSFMqo=";
-   };
- 
--  vendorSha256 = "sha256-UpQ2yFprWdwE67MR5voPjgY7wqrtw/ZQbt05Tbo50XY=";
-+  vendorSha256 = "sha256-LxQxO5hr+w04UZKqCh4dGteBA08GmXfCtpI8glKajkU=";
- 
-   ldflags = [
-     "-s"
+- mkrepo.rb missed while merging packages, so there's a fix related to this problem in that branch.
+- Fix mips-android-sysimage-license
+- Fix system image download url for default type
+- Missing package.xml in packages by generating them
+- Just one example for shell.nix, so here I add two others
+- Add cmdline-tools and patcher
+- Update all package versions
+- Update platform-tools to depend on libc++
+- Fix problem with avdmanager when trying to create an avd, to do so replaced deploy-androidpackage.nix with deploy-androidpackages.nix to handle deplying multiple system images with the same apiVersion and type in one derivation
+- Fix example/android-sdk-with-emulator-shell.nix to work as expected
+
+This is my first contribution here so please feel free to let me know how many PRs are suitable for these changes, with what order, or any other concerns. Have to mention that it was fun to work with Nix.
+
+**Notify maintainers**
+@jakobkukla @Artturin
+
+**Metadata**
+It's only tested on NixOS  22.05
+
+References:
+- [avdmanager](https://developer.android.com/studio/command-line/avdmanager?hl=id)
+- [cmdline-tools](https://developer.android.com/studio/command-line)
+- [changes branch](https://github.com/hadilq/nixpkgs/tree/android-sdk/refactor-to-fix-problems)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208047
