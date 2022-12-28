@@ -1,15 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua54Packages: set the alias
-Date: Wed, 28 Dec 2022 19:55:16 +0000
-Message-ID: <207862.c1366883829@nixpkgs.nixlore.dev>
-In-Reply-To: <207862@nixpkgs.nixlore.dev>
-References: <207862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] PHP: Bump versions
+Date: Wed, 28 Dec 2022 20:00:03 +0000
+Message-ID: <207605.rc1058561251@nixpkgs.nixlore.dev>
+In-Reply-To: <207605.patch.4557de030973@nixpkgs.nixlore.dev>
+References: <207605@nixpkgs.nixlore.dev> <207605.patch.4557de030973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207862#issuecomment-1366883829
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207605#discussion_r1058561251
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you use those (aka what 's the motivation) ? I wonder if we shoiuldn't rely on lua5_4.pkgs instead. The problem with those luaXXPackages is that they need to be redefined when the original set is modifed (via an overlay for instance).
+> diff --git a/pkgs/development/php-packages/ast/default.nix b/pkgs/development/php-packages/ast/default.nix
+> @@ -1,12 +1,24 @@
+> -{ buildPecl, lib }:
+> +{ buildPecl, lib, fetchFromGitHub, nix-update-script }:
+>  
+> -buildPecl {
+> +let
+> +  version = "v1.1.0";
+
+```suggestion
+  version = "1.1.0";
+```
