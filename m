@@ -1,31 +1,31 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/33] haskell.packages.ghc810.haskell-language-server: Fix eval
-Date: Wed, 28 Dec 2022 16:49:40 +0000
-Message-ID: <208126.patch.7bc38b9128f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/33] haskellPackages.hls-call-hierarchy-plugin: Add assert to reenable on upstream fix
+Date: Wed, 28 Dec 2022 16:49:41 +0000
+Message-ID: <208126.patch.5bbfefc294d5@nixpkgs.nixlore.dev>
 In-Reply-To: <208126@nixpkgs.nixlore.dev>
 References: <208126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208126/commits/7bc38b9128f4865f28dfed16a044a58b707f337b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208126/commits/5bbfefc294d55fab93c89a65357cdebb7ddb34c8
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 2 +-
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index c1f24e49e4d7..baa8752e1e8f 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -127,7 +127,7 @@ self: super: {
-   hls-brittany-plugin =  unmarkBroken (addBuildDepends (with self.hls-brittany-plugin.scope; [
-     brittany czipwith extra ghc-exactprint ghcide hls-plugin-api hls-test-utils lens lsp-types
-     ]) (super.hls-brittany-plugin.overrideScope (lself: lsuper: {
--    brittany = doJailbreak lself.brittany_0_13_1_2;
-+    brittany = doJailbreak (unmarkBroken lself.brittany_0_13_1_2);
-     aeson = lself.aeson_1_5_6_0;
-     multistate = unmarkBroken (dontCheck lsuper.multistate);
-     lsp-types = doJailbreak lsuper.lsp-types; # Checks require aeson >= 2.0
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index dcef033d3d6f..797c2d7d498a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1361,7 +1361,7 @@ self: super: {
+   haskell-language-server = (lib.pipe super.haskell-language-server [
+     dontCheck
+     (disableCabalFlag "stan") # Sorry stan is totally unmaintained and terrible to get to run. It only works on ghc 8.8 or 8.10 anyways …
+-    (disableCabalFlag "callHierarchy") # Disabled temporarily: https://github.com/haskell/haskell-language-server/pull/3431
++    (assert super.hls-call-hierarchy-plugin.version == "1.1.0.0"; disableCabalFlag "callHierarchy") # Disabled temporarily: https://github.com/haskell/haskell-language-server/pull/3431
+   ]).overrideScope (lself: lsuper: {
+     hls-call-hierarchy-plugin = null;
+     # For most ghc versions, we overrideScope Cabal in the configuration-ghc-???.nix,
