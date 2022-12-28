@@ -1,27 +1,17 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "silasdavis" <silasdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] antlr4: 4.8.x -> 4.11.x
-Date: Wed, 28 Dec 2022 10:46:24 +0000
-Message-ID: <207851.rc1058256095@nixpkgs.nixlore.dev>
-In-Reply-To: <207851.rc1057920889@nixpkgs.nixlore.dev>
-References: <207851@nixpkgs.nixlore.dev> <207851.rc1057920889@nixpkgs.nixlore.dev>
+Subject: Re: Font rendering issue on Brave/Chromium on nixos unstable
+Date: Wed, 28 Dec 2022 11:04:49 +0000
+Message-ID: <207984.c1366567580@nixpkgs.nixlore.dev>
+In-Reply-To: <207984@nixpkgs.nixlore.dev>
+References: <207984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207851#discussion_r1058256095
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207984#issuecomment-1366567580
+X-GitHub-Login: silasdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
-> @@ -26,8 +27,33 @@ buildPythonPackage rec {
-> [...]
-> +  disabledTestPaths = [
-> +    # test fixtures are incompatible with more recent antlr4 versions
-> +    "tests/compiler/macros_imports_test.py"
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "explorerscript"
-> +  ];
+To add to this, fonts on intellij can only be described as 'upsetting'...
 
-Yeah, it's fine, mark the package as broken for now (it essentially is even if it can be imported), I will look into this later.
+![image](https://user-images.githubusercontent.com/99715/209802515-e392187b-c55c-43cc-916d-c1061ec32aec.png)
