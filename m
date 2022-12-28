@@ -1,27 +1,22 @@
-From: "cbleslie" <cbleslie@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Monitor Control 4.1.0
-Date: Wed, 28 Dec 2022 13:21:36 +0000
-Message-ID: <208042.c1366649266@nixpkgs.nixlore.dev>
-In-Reply-To: <208042@nixpkgs.nixlore.dev>
-References: <208042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsForQt5.libopenshot-audio: unbreak on aarch64-darwin
+Date: Wed, 28 Dec 2022 13:41:49 +0000
+Message-ID: <207950.rc1058357030@nixpkgs.nixlore.dev>
+In-Reply-To: <207950.rc1057841152@nixpkgs.nixlore.dev>
+References: <207950@nixpkgs.nixlore.dev> <207950.rc1057841152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208042#issuecomment-1366649266
-X-GitHub-Login: cbleslie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207950#discussion_r1058357030
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@totoroot , 
-Happy to make changes, and thank you for your input. 
+> diff --git a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
+> @@ -28,6 +28,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-XtwTZsj/L/sw/28E7Qr5UyghGlBFFXvbmZLGXBB8vg0=";
+>    };
+>  
+> +  # https://github.com/OpenShot/libopenshot-audio/issues/112
 
-Just to be super clear; you want me to:
-- Squash the commits
-- Then create a new commit on that squash; adding myself, again, to the maintainer list, here:`maintainers/maintainer-list.nix`.
-- This would then result in 2 commits in the PR:
-  - The package
-  - The Maintainer's list update
-
-Is the above correct? Or am I misunderstanding?
-
-Thank you for your patience with me.
+I believe https://forum.juce.com/t/juce-and-macos-11-arm/40285/24 gives a better description. Should I leave this link as is?
