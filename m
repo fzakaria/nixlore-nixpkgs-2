@@ -1,17 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: backport a few fixes
-Date: Wed, 28 Dec 2022 19:50:08 +0000
-Message-ID: <207974.c1366881611@nixpkgs.nixlore.dev>
-In-Reply-To: <207974@nixpkgs.nixlore.dev>
-References: <207974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2022.1101.0 -> 2022.1228.0
+Date: Wed, 28 Dec 2022 19:50:18 +0000
+Message-ID: <208019.c1366881697@nixpkgs.nixlore.dev>
+In-Reply-To: <208019@nixpkgs.nixlore.dev>
+References: <208019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207974#issuecomment-1366881611
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208019#issuecomment-1366881697
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Audio wasn't working for me with PipeWire on nixos-22.11. I backported this PR locally, rebuilt the system, and restarted the various pipewire and wireplumber services. Audio is now working again.
+> What do you think about switching to or providing a version that wraps the official AppImage (see below)?
 
-I would be in favor of backporting this PR to 22.11 if there isn't anyway an upstream release soon.
+I would prefer to keep building from source, it is important for reproducibility reasons. But if we have an alternative `osu-lazer-bin` that builds from the AppImage, I don't see any issue.
