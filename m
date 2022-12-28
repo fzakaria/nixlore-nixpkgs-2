@@ -1,27 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.aiosqlite: 0.17.0 -> 0.18.0
-Date: Wed, 28 Dec 2022 22:44:03 +0000
-Message-ID: <208006.rc1058634488@nixpkgs.nixlore.dev>
-In-Reply-To: <208006.rc1058627639@nixpkgs.nixlore.dev>
-References: <208006@nixpkgs.nixlore.dev> <208006.rc1058627639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/environment: fix variables type
+Date: Wed, 28 Dec 2022 23:11:23 +0000
+Message-ID: <208045.c1366974832@nixpkgs.nixlore.dev>
+In-Reply-To: <208045@nixpkgs.nixlore.dev>
+References: <208045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208006#discussion_r1058634488
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208045#issuecomment-1366974832
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/unifi-protect-backup/default.nix b/pkgs/applications/backup/unifi-protect-backup/default.nix
-> @@ -13,15 +15,20 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> -    sed -i '/pylint/d' pyproject.toml
-> -  '';
-> +  pythonRelaxDeps = [
-> +    "aiorun"
-> +    "aiosqlite"
-> +    "click"
-> +    "pyunifiprotect"
-> +  ];
+@winterqt `path` used to accept lists, and `either`/`oneOf` eagerly used the first type that matches.
 
-Wow, we edit the wheel before installPhase. Slightly disgusting and unintuitive.
+I've opened #208168 to change this. That PR allows this PR to be reverted, but I didn't revert it, in case #208168 might be reverted.
+
+Confirmed that it is a proper fix in itself by testing that
+- `nixosTests.gnome` instantiation reproduced the error after reverting this,
+- it does not reproduce the error after #208168 _and_ reverting this.
