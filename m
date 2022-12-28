@@ -1,68 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/97] python310Packages.google-cloud-secret-manager: 2.12.6 -> 2.13.0
-Date: Wed, 28 Dec 2022 12:15:01 +0000
-Message-ID: <208101.patch.3aeaac8f0a2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/97] python310Packages.google-cloud-runtimeconfig: add changelog to meta
+Date: Wed, 28 Dec 2022 12:15:02 +0000
+Message-ID: <208101.patch.81f3bf360493@nixpkgs.nixlore.dev>
 In-Reply-To: <208101@nixpkgs.nixlore.dev>
 References: <208101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/3aeaac8f0a2acdc2bf5505db49bf9a0b5de94495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/81f3bf36049342f85bc8c4e3b4e30d4282579cd8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-secret-manager/blob/v2.13.0/CHANGELOG.md
 ---
- .../google-cloud-secret-manager/default.nix      | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ .../python-modules/google-cloud-runtimeconfig/default.nix  | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-index 12d99020fe49..1c2bc12ae371 100644
---- a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-@@ -3,37 +3,35 @@
- , fetchPypi
- , google-api-core
- , grpc-google-iam-v1
--, libcst
--, mock
- , proto-plus
--, pytestCheckHook
-+, protobuf
- , pytest-asyncio
-+, pytestCheckHook
- , pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix b/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix
+index 3b435ac5adac..000d91139269 100644
+--- a/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix
++++ b/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix
+@@ -28,11 +28,14 @@ buildPythonPackage rec {
+     rm -r google
+   '';
  
- buildPythonPackage rec {
-   pname = "google-cloud-secret-manager";
--  version = "2.12.6";
-+  version = "2.13.0";
-   format = "setuptools";
+-  pythonImportsCheck = [ "google.cloud.runtimeconfig" ];
++  pythonImportsCheck = [
++    "google.cloud.runtimeconfig"
++  ];
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-equimX9D+MOzWQPvxUw4moAvOYU7qB6B4RkPCTQg7PY=";
-+    hash = "sha256-1BBOEdkh0jVBHtSVEnOsXtaCPF/GuXB90FCZeOmue9I=";
+   meta = with lib; {
+     description = "Google Cloud RuntimeConfig API client library";
+-    homepage = "https://pypi.org/project/google-cloud-runtimeconfig";
++    homepage = "https://github.com/googleapis/python-runtimeconfig";
++    changelog = "https://github.com/googleapis/python-runtimeconfig/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ SuperSandro2000 ];
    };
- 
-   propagatedBuildInputs = [
-     google-api-core
-     grpc-google-iam-v1
--    libcst
-     proto-plus
--  ];
-+    protobuf
-+  ] ++ google-api-core.optional-dependencies.grpc;
- 
-   checkInputs = [
--    mock
--    pytestCheckHook
-     pytest-asyncio
-+    pytestCheckHook
-   ];
- 
-   pythonImportsCheck = [
