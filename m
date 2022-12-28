@@ -1,47 +1,48 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubikey-agent: unstable-2022-03-17 -> 0.1.6
-Date: Wed, 28 Dec 2022 16:58:46 +0000
-Message-ID: <208127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubikey-agent: unstable-2022-03-17 -> 0.1.6
+Date: Wed, 28 Dec 2022 16:58:47 +0000
+Message-ID: <208127.patch.dfd957c81929@nixpkgs.nixlore.dev>
+In-Reply-To: <208127@nixpkgs.nixlore.dev>
+References: <208127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208127/commits/dfd957c8192967bb5dc3425f4bfb4ebae9dc7646
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://github.com/FiloSottile/yubikey-agent/compare/205a7ef2554625c7494038600d963123d6311873...v0.1.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- yubikey-agent
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208127
-base-commit: f891e9b463126d1622010032953c769431f7496f
+ pkgs/tools/security/yubikey-agent/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/yubikey-agent/default.nix b/pkgs/tools/security/yubikey-agent/default.nix
+index c4a9dfd5b0fd..76f63e58222b 100644
+--- a/pkgs/tools/security/yubikey-agent/default.nix
++++ b/pkgs/tools/security/yubikey-agent/default.nix
+@@ -3,12 +3,12 @@
+ buildGoModule rec {
+   pname = "yubikey-agent";
+ 
+-  version = "unstable-2022-03-17";
++  version = "0.1.6";
+   src = fetchFromGitHub {
+     owner = "FiloSottile";
+     repo = "yubikey-agent";
+-    rev = "205a7ef2554625c7494038600d963123d6311873";
+-    sha256 = "sha256-wJpN63KY5scmez6yYFsIr3JLEUB+YSl/XvoatIIeRI0=";
++    rev = "v${version}";
++    sha256 = "sha256-Knk1ipBOzjmjrS2OFUMuxi1TkyDcSYlVKezDWT//ERY=";
+   };
+ 
+   buildInputs =
+@@ -21,7 +21,7 @@ buildGoModule rec {
+     substituteInPlace main.go --replace 'notify-send' ${libnotify}/bin/notify-send
+   '';
+ 
+-  vendorSha256 = "sha256-SnjbkDPVjAnCbM2nLqBsuaPZwOmvDTKiUbi/93BlWVQ=";
++  vendorSha256 = "sha256-+IRPs3wm3EvIgfQRpzcVpo2JBaFQlyY/RI1G7XfVS84=";
+ 
+   doCheck = false;
+ 
