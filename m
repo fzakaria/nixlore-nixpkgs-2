@@ -1,47 +1,41 @@
-From: "Anund" <anundm@gmail.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netflix: allow passing flags to google-chrome
-Date: Wed, 28 Dec 2022 09:51:43 +0000
-Message-ID: <208085.patch.816f545d36c6@nixpkgs.nixlore.dev>
-In-Reply-To: <208085@nixpkgs.nixlore.dev>
-References: <208085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qq: init at 2.0.3-543
+Date: Wed, 28 Dec 2022 09:54:27 +0000
+Message-ID: <208086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208085/commits/816f545d36c6be0b1a9085eaaacb5d8b6a05a157
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208086
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/netflix/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/video/netflix/default.nix b/pkgs/applications/video/netflix/default.nix
-index 4f44ddebaef4..8c50e027c0e2 100644
---- a/pkgs/applications/video/netflix/default.nix
-+++ b/pkgs/applications/video/netflix/default.nix
-@@ -5,6 +5,9 @@
- , runtimeShell
- , symlinkJoin
- , writeScriptBin
-+
-+  # command line arguments which are always set e.g "--disable-gpu"
-+, commandLineArgs ? [ ]
- }:
- 
- let
-@@ -43,9 +46,12 @@ let
- 
-   script = writeScriptBin name ''
-     #!${runtimeShell}
--    exec ${google-chrome}/bin/${google-chrome.meta.mainProgram} \
-+    exec ${google-chrome}/bin/${google-chrome.meta.mainProgram} ${lib.escapeShellArgs commandLineArgs} \
-       --app=https://netflix.com \
--      --no-first-run --no-default-browser-check --no-crash-upload
-+      --no-first-run \
-+      --no-default-browser-check \
-+      --no-crash-upload \
-+      "$@"
-   '';
- 
- in
+Added https://aur.archlinux.org/packages/linuxqq-new.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208086
+base-commit: ebcca6e4982c2d753c0b65e529e520b7c32b3bc0
