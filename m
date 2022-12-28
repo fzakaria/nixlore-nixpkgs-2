@@ -1,15 +1,27 @@
-From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing GNOME Circle apps
-Date: Wed, 28 Dec 2022 18:52:22 +0000
-Message-ID: <195280.c1366853673@nixpkgs.nixlore.dev>
-In-Reply-To: <195280@nixpkgs.nixlore.dev>
-References: <195280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: init at 3.3.1
+Date: Wed, 28 Dec 2022 19:37:03 +0000
+Message-ID: <195395.rc1058552367@nixpkgs.nixlore.dev>
+In-Reply-To: <195395.patch.f5cf6cd496a3@nixpkgs.nixlore.dev>
+References: <195395@nixpkgs.nixlore.dev> <195395.patch.f5cf6cd496a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195280#issuecomment-1366853673
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195395#discussion_r1058552367
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the PR for [File Shredder/Raider](https://github.com/NixOS/nixpkgs/pull/208136). It is now merged.
+> diff --git a/pkgs/tools/security/collision/default.nix b/pkgs/tools/security/collision/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    sha256 = "sha256-tzvQF4Gn0ppbst/fV4BGZuXEe7SXJBWcN6uIOXB2huc=";
+> +  };
+> +
+> +  shardsFile = ./shards.nix;
+> +
+> +  crystalBinaries.collision.src = "src/collision.cr";
+> +
+> +  nativeBuildInputs = [ wrapGAppsHook pkg-config ];
+
+This is GTK 4 app so it should use `wrapGAppsHook4`.
