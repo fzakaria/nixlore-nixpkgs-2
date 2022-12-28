@@ -1,39 +1,31 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] lib.types.path: Do not allow lists of strings
-Date: Wed, 28 Dec 2022 23:05:23 +0000
-Message-ID: <208168.patch.29efb2c438ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] nixos/self-deploy: Cleanup after types.path is not allowed to be a list anymore
+Date: Wed, 28 Dec 2022 23:05:24 +0000
+Message-ID: <208168.patch.5b8de3d9d85c@nixpkgs.nixlore.dev>
 In-Reply-To: <208168@nixpkgs.nixlore.dev>
 References: <208168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208168/commits/29efb2c438ba2dd04d545c67a22d1e64576de9f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208168/commits/5b8de3d9d85c121fd027608fe0c049356c6eea30
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/types.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/services/system/self-deploy.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index b5ac0369c539..deeff36b4a4a 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -54,7 +54,6 @@ let
-     concatStringsSep
-     escapeNixString
-     hasInfix
--    isMoreCoercibleToString
-     isSimpleCoercibleToString
-     ;
-   inherit (lib.trivial)
-@@ -480,7 +479,7 @@ rec {
-     path = mkOptionType {
-       name = "path";
-       descriptionClass = "noun";
--      check = x: isMoreCoercibleToString x && builtins.substring 0 1 (toString x) == "/";
-+      check = x: isSimpleCoercibleToString x && builtins.substring 0 1 (toString x) == "/";
-       merge = mergeEqualOption;
-     };
+diff --git a/nixos/modules/services/system/self-deploy.nix b/nixos/modules/services/system/self-deploy.nix
+index 9f5f39970f26..16a793a42253 100644
+--- a/nixos/modules/services/system/self-deploy.nix
++++ b/nixos/modules/services/system/self-deploy.nix
+@@ -18,7 +18,7 @@ let
+     in
+     lib.concatStrings (lib.mapAttrsToList toArg args);
  
+-  isPathType = x: lib.strings.isMoreCoercibleToString x && builtins.substring 0 1 (toString x) == "/";
++  isPathType = x: lib.types.path.check x;
+ 
+ in
+ {
