@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.24.3 -> 3.25.1
-Date: Wed, 28 Dec 2022 22:39:58 +0000
-Message-ID: <206799.c1366963861@nixpkgs.nixlore.dev>
-In-Reply-To: <206799@nixpkgs.nixlore.dev>
-References: <206799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/types: remove loaOf
+Date: Wed, 28 Dec 2022 23:53:36 +0000
+Message-ID: <206809.c1366986704@nixpkgs.nixlore.dev>
+In-Reply-To: <206809@nixpkgs.nixlore.dev>
+References: <206809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206799#issuecomment-1366963861
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206809#issuecomment-1366986704
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think aarch64 -> x86_64 Darwin cross works at all, FWIW.
+I appreciate the attention to detail, but I am reverting this in #208171 because a deprecation process wasn't followed, and it hurts users.
