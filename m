@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/services.tinc: Add all generated /etc/ files to reloadTriggers
-Date: Wed, 28 Dec 2022 21:21:41 +0000
-Message-ID: <206939.merged.1672262501@nixpkgs.nixlore.dev>
-In-Reply-To: <206939@nixpkgs.nixlore.dev>
-References: <206939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.24.3 -> 3.25.1
+Date: Wed, 28 Dec 2022 22:37:01 +0000
+Message-ID: <206799.c1366963020@nixpkgs.nixlore.dev>
+In-Reply-To: <206799@nixpkgs.nixlore.dev>
+References: <206799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206939
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206799#issuecomment-1366963020
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e182da8622a354d44c39b3d7a542dc12cd7baa5f.
+@ofborg build cmakeMinimal  pkgsCross.x86_64-darwin.cmakeMinimal
