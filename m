@@ -1,68 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/97] python310Packages.google-cloud-pubsub: adjust inputs
-Date: Wed, 28 Dec 2022 12:15:09 +0000
-Message-ID: <208101.patch.4a946692853a@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/97] python310Packages.google-cloud-os-config: add changelog to meta
+Date: Wed, 28 Dec 2022 12:15:10 +0000
+Message-ID: <208101.patch.ba0f01af4567@nixpkgs.nixlore.dev>
 In-Reply-To: <208101@nixpkgs.nixlore.dev>
 References: <208101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/4a946692853a12b887f0eb55ec127adf147dedaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/ba0f01af456711a1e8b2e2652a2bfd8287b738f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-pubsub/default.nix            | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ .../python-modules/google-cloud-os-config/default.nix            | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/google-cloud-pubsub/default.nix b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-index 162535b6ec9a..83e17cd096b1 100644
---- a/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-@@ -1,15 +1,16 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, pytestCheckHook
- , google-api-core
- , google-cloud-testutils
- , grpc-google-iam-v1
-+, grpcio
- , grpcio-status
- , libcst
--, mock
- , proto-plus
-+, protobuf
- , pytest-asyncio
-+, pytestCheckHook
- , pythonOlder
- }:
- 
-@@ -26,16 +27,23 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/google-cloud-os-config/default.nix b/pkgs/development/python-modules/google-cloud-os-config/default.nix
+index 18f7dafae7a5..d1d716cd2085 100644
+--- a/pkgs/development/python-modules/google-cloud-os-config/default.nix
++++ b/pkgs/development/python-modules/google-cloud-os-config/default.nix
+@@ -46,6 +46,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Google Cloud OS Config API client library";
+     homepage = "https://github.com/googleapis/python-os-config";
++    changelog = "https://github.com/googleapis/python-os-config/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ SuperSandro2000 ];
    };
- 
-   propagatedBuildInputs = [
--    grpc-google-iam-v1
-     google-api-core
-+    grpc-google-iam-v1
-+    grpcio
-     grpcio-status
-     libcst
-     proto-plus
--  ];
-+    protobuf
-+  ] ++ google-api-core.optional-dependencies.grpc;
-+
-+  passthru.optional-dependencies = {
-+    libcst = [
-+      libcst
-+    ];
-+  };
- 
-   checkInputs = [
-     google-cloud-testutils
--    mock
-     pytestCheckHook
-     pytest-asyncio
-   ];
