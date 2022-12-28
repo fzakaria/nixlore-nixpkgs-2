@@ -1,38 +1,15 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] perlPackages.SysVirt: 8.9.0 -> 8.10.0
-Date: Wed, 28 Dec 2022 15:01:30 +0000
-Message-ID: <208115.patch.3fdc7a6e720a@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] Merge pull request #206072 from NixOS/backport-204162-to-release-22.11
+Date: Wed, 28 Dec 2022 15:01:31 +0000
+Message-ID: <208115.patch.6deb5916b07b@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/3fdc7a6e720a1f0d4d4e3a78ed62b8cf9eb64c74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/6deb5916b07b858ef746ed88f59f6cc9ef61f382
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59bcb2e371eb96638143a3c177ba4191cb0b2a00)
----
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c8a0271098a0..741ddd6b94ce 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -22634,12 +22634,12 @@ let
- 
-   SysVirt = buildPerlModule rec {
-     pname = "Sys-Virt";
--    version = "8.9.0";
-+    version = "8.10.0";
-     src = fetchFromGitLab {
-       owner = "libvirt";
-       repo = "libvirt-perl";
-       rev = "v${version}";
--      hash = "sha256-s3N4KU0JnIXHKOme+2Vxapd6o8QeT6lUAb+r5i9Ogv0=";
-+      hash = "sha256-rVTofRtnYDF5CmWp3SB2+kJZz4u6+OTzNAUwiDrqdTo=";
-     };
-     nativeBuildInputs = [ pkgs.pkg-config ];
-     buildInputs = [ pkgs.libvirt CPANChanges TestPod TestPodCoverage XMLXPath ];
+[nixlore: commit 6deb5916b07b858ef746ed88f59f6cc9ef61f382 is a merge and has no patch of its own.]
