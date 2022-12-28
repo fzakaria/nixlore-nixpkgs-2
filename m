@@ -1,37 +1,68 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] terraform: 1.3.5 -> 1.3.6 (#206370)
-Date: Wed, 28 Dec 2022 15:02:18 +0000
-Message-ID: <208115.patch.8530bee77a1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] xorg.xorgserver: apply CVE patches
+Date: Wed, 28 Dec 2022 15:02:19 +0000
+Message-ID: <208115.patch.2fd0c9d805a1@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/8530bee77a1db9ca592bf04acf16ca26df48b738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/2fd0c9d805a1fdf58bc79da366045b2a4ad0311c
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hashicorp/terraform/releases/tag/v1.3.6
-(cherry picked from commit 716a1ee54b6be9a1aa7cba1cd29b562d660c70c2)
-
-Co-authored-by: zowoq <59103226+zowoq@users.noreply.github.com>
+https://www.mail-archive.com/xorg-announce@lists.x.org/msg01511.html
+(cherry picked from commit a6edc3de150aa9aa1a215ab13b8789664399971b)
 ---
- pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/x11/xorg/overrides.nix | 37 +++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index b6601bb91bfe..fe105fa3b71a 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -168,8 +168,8 @@ rec {
-   mkTerraform = attrs: pluggable (generic attrs);
- 
-   terraform_1 = mkTerraform {
--    version = "1.3.5";
--    sha256 = "sha256-+jmZcIF9+vvjoA/PXWCc3F4l3YnlpZgxs0eGxchiIBE=";
-+    version = "1.3.6";
-+    sha256 = "sha256-aETsvcHoHSwqWCAdn9JPJLcX1Wi1umUghSjkq37OYDU=";
-     vendorSha256 = "sha256-fviukVGBkbxFs2fJpEp/tFMymXex7NRQdcGIIA9W88k=";
-     patches = [ ./provider-path-0_15.patch ];
-     passthru = {
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index baf968fe309f..a8ed51ce7a98 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -807,6 +807,43 @@ self: super:
+             url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/dd8caf39e9e15d8f302e54045dd08d8ebf1025dc.diff";
+             sha256 = "rBiiXQRreMvexW9vOKblcfCYzul+9La01EAhir4FND8=";
+           })
++        ]
++        # TODO: remove with xorgserver >= 21.1.5; https://www.mail-archive.com/xorg-announce@lists.x.org/msg01511.html
++        ++ [
++          (fetchpatch {
++            name = "CVE-2022-46340.diff";
++            url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/b320ca0ffe4c0c872eeb3a93d9bde21f765c7c63.diff";
++            sha256 = "sha256-XPjLwZcJPLVv1ufgqnUxl73HKcJWWTDy2J/oxFiFnAU=";
++          })
++          (fetchpatch {
++            name = "CVE-2022-46341.diff";
++            url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/51eb63b0ee1509c6c6b8922b0e4aa037faa6f78b.diff";
++            sha256 = "sha256-w+tzzoI1TfjjiFw5GNxVBgPc7M2lRY60zl+ySsyV59o=";
++          })
++          (fetchpatch {
++            name = "CVE-2022-46342.diff";
++            url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/b79f32b57cc0c1186b2899bce7cf89f7b325161b.diff";
++            sha256 = "sha256-NytCsqRlqhs8xpOL8PGgluU0nKd7VIY26BXgpzN6WqE=";
++          })
++          (fetchpatch {
++            name = "CVE-2022-46343.diff";
++            url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/842ca3ccef100ce010d1d8f5f6d6cc1915055900.diff";
++            sha256 = "sha256-oUwKwfN6lAvZ60dylm53+/yDeFnYTVdCINpBAfM6LoY=";
++          })
++          (fetchpatch {
++            url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/b8a84cb0f2807b07ab70ca9915fcdee21301b8ca.diff";
++            sha256 = "sha256-Y2x9/P0SgwUAJRjIXivA32NnMso7gQAid+VjcwNUsa8=";
++          })
++          (fetchpatch {
++            name = "CVE-2022-46344.diff";
++            url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/8f454b793e1f13c99872c15f0eed1d7f3b823fe8.diff";
++            sha256 = "sha256-Cr760UPwmm8Qr0o/R8/IlgggXQ6ENTHRz3bP/nsIwbU=";
++          })
++          (fetchpatch {
++            name = "CVE-2022-4283.diff";
++            url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/ccdd431cd8f1cabae9d744f0514b6533c438908c.diff";
++            sha256 = "sha256-IGPsjS7KgRPLrs1ImBXvIFCa8Iu5ZiAHRZvHlBYP8KQ=";
++          })
+         ];
+         buildInputs = commonBuildInputs ++ [ libdrm mesa ];
+         propagatedBuildInputs = attrs.propagatedBuildInputs or [] ++ [ libpciaccess libepoxy ] ++ commonPropagatedBuildInputs ++ lib.optionals stdenv.isLinux [
