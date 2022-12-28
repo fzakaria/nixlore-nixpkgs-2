@@ -1,74 +1,34 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trafficserver: 9.1.3 -> 9.1.4
-Date: Wed, 28 Dec 2022 18:00:15 +0000
-Message-ID: <208135.patch.ad7fb04d1d74@nixpkgs.nixlore.dev>
-In-Reply-To: <208135@nixpkgs.nixlore.dev>
-References: <208135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome.gnome-flashback: fix crash on start due to not finding .desktops
+Date: Wed, 28 Dec 2022 18:01:19 +0000
+Message-ID: <208060.rc1058513115@nixpkgs.nixlore.dev>
+In-Reply-To: <208060.patch.800d3b75f05a@nixpkgs.nixlore.dev>
+References: <208060@nixpkgs.nixlore.dev> <208060.patch.800d3b75f05a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208135/commits/ad7fb04d1d74d201e82d231af8452d751454aa45
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208060#discussion_r1058513115
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-32749 and CVE-2022-40743.
+> diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
+> @@ -180,10 +180,13 @@ let
+> [...]
+> +            # We need to pass the --builtin flag so that gnome-session invokes gnome-session-binary instead of systemd.
+> +            # If systemd is used, it doesn't use the environment we set up here and so it can't find the .desktop files.
+>              preFixup = ''
+>                makeWrapper ${gnome-session}/bin/gnome-session $out \
+> -                --add-flags "--session=gnome-flashback-${wmName}" \
+> +                --add-flags "--session=gnome-flashback-${wmName} --builtin" \
+>                  --set-default XDG_CURRENT_DESKTOP 'GNOME-Flashback:GNOME' \
+> +                --prefix PATH : '${lib.makeSearchPath "bin" [ ibus ]}' \
 
-https://raw.githubusercontent.com/apache/trafficserver/9.1.x/CHANGELOG-9.1.4
-(cherry picked from commit ede90bb8e12e26702efec3cc0e6f67745b6df67d)
----
- nixos/tests/trafficserver.nix               |  1 +
- pkgs/servers/http/trafficserver/default.nix | 11 ++---------
- 2 files changed, 3 insertions(+), 9 deletions(-)
+Is this just done to silence a warning that will disappear when user enables ibus in their configuration?
 
-diff --git a/nixos/tests/trafficserver.nix b/nixos/tests/trafficserver.nix
-index 983ded4f172e..e4557c6c50e5 100644
---- a/nixos/tests/trafficserver.nix
-+++ b/nixos/tests/trafficserver.nix
-@@ -172,6 +172,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         assert re.fullmatch(expected, out) is not None, "no matching logs"
- 
-         out = json.loads(ats.succeed(f"traffic_logstats -jf {access_log_path}"))
-+        assert isinstance(out, dict)
-         assert out["total"]["error.total"]["req"] == "0", "unexpected log stat"
-   '';
- })
-diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
-index 6beb81b9a229..48bb698fc3fd 100644
---- a/pkgs/servers/http/trafficserver/default.nix
-+++ b/pkgs/servers/http/trafficserver/default.nix
-@@ -50,11 +50,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "trafficserver";
--  version = "9.1.3";
-+  version = "9.1.4";
- 
-   src = fetchzip {
-     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
--    sha256 = "sha256-Ihhsbn4PvIjWskmbWKajThIwtuiEyldBpmtuQ8RdyHA=";
-+    sha256 = "sha256-+iq+z+1JE6JE6OLcUwRRAe2/EISqb6Ax6pNm8GcB7bc=";
-   };
- 
-   patches = [
-@@ -107,10 +107,6 @@ stdenv.mkDerivation rec {
-       tools/check-unused-dependencies
- 
-     substituteInPlace configure --replace '/usr/bin/file' '${file}/bin/file'
--
--    # TODO: remove after the following change has been released
--    # https://github.com/apache/trafficserver/pull/8683
--    cp ${catch2}/include/catch2/catch.hpp tests/include/catch.hpp
-   '' + lib.optionalString stdenv.isLinux ''
-     substituteInPlace configure \
-       --replace '/usr/include/linux' '${linuxHeaders}/include/linux'
-@@ -125,9 +121,6 @@ stdenv.mkDerivation rec {
-     "--enable-experimental-plugins"
-     (lib.enableFeature enableWCCP "wccp")
- 
--    # the configure script can't auto-locate the following from buildInputs
--    "--with-lzma=${xz.dev}"
--    "--with-zlib=${zlib.dev}"
-     (lib.withFeatureAs withHiredis "hiredis" hiredis)
-   ];
- 
+```
+i18n.inputMethod.enabled = "ibus";
+i18n.inputMethod.ibus.engines = with pkgs.ibus-engines; [ mozc ];
+```
+
+If that is the case, we might just want to continue ignoring it like we do with GNOME Shell session.
