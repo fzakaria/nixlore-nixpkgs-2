@@ -1,57 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/97] python310Packages.google-cloud-appengine-logging: 1.1.6 -> 1.2.0
-Date: Wed, 28 Dec 2022 12:14:06 +0000
-Message-ID: <208101.patch.22bc63acd5fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/97] python310Packages.cirq-google: update input
+Date: Wed, 28 Dec 2022 12:14:07 +0000
+Message-ID: <208101.patch.374cf3fabfa7@nixpkgs.nixlore.dev>
 In-Reply-To: <208101@nixpkgs.nixlore.dev>
 References: <208101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/22bc63acd5fd29822ca60dcc168fddecdfd3ed3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/374cf3fabfa734699432d6cf2cc97d30c5a598ff
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-appengine-logging/blob/v1.2.0/CHANGELOG.md
 ---
- .../google-cloud-appengine-logging/default.nix            | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/cirq-google/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-index a52fbbaa595d..8b75007f5b17 100644
---- a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-@@ -5,6 +5,7 @@
- , grpc-google-iam-v1
- , mock
- , proto-plus
-+, protobuf
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-@@ -12,21 +13,22 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-appengine-logging";
--  version = "1.1.6";
-+  version = "1.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-N0d/8lqqLT4IXbg0QpxchtJ4PmBOvXc4yGkvNhvHyJc=";
-+    hash = "sha256-pvao522dfnRx6JJe4osRgU+q1LpBvdOTP4W9UVVZNiY=";
-   };
- 
-   propagatedBuildInputs = [
+diff --git a/pkgs/development/python-modules/cirq-google/default.nix b/pkgs/development/python-modules/cirq-google/default.nix
+index ebd420244e4b..eeba8feebe7e 100644
+--- a/pkgs/development/python-modules/cirq-google/default.nix
++++ b/pkgs/development/python-modules/cirq-google/default.nix
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     cirq-core
      google-api-core
-     grpc-google-iam-v1
-     proto-plus
+     protobuf
 -  ];
-+    protobuf
 +  ] ++ google-api-core.optional-dependencies.grpc;
  
    checkInputs = [
-     mock
+     freezegun
