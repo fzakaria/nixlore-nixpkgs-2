@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/goeland: init
-Date: Wed, 28 Dec 2022 16:12:21 +0000
-Message-ID: <206099.c1366763733@nixpkgs.nixlore.dev>
-In-Reply-To: <206099@nixpkgs.nixlore.dev>
-References: <206099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maestral-gui: 1.6.3 -> 1.6.5
+Date: Wed, 28 Dec 2022 16:29:46 +0000
+Message-ID: <206453.c1366775013@nixpkgs.nixlore.dev>
+In-Reply-To: <206453@nixpkgs.nixlore.dev>
+References: <206453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206099#issuecomment-1366763733
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206453#issuecomment-1366775013
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 206453` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1613
+  3 packages built:
+
+- maestral (python310Packages.maestral)
+- maestral-gui
+- python39Packages.maestral
