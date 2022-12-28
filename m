@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.conduit: 5.1.0 -> 6.1.0
-Date: Wed, 28 Dec 2022 14:26:32 +0000
-Message-ID: <208111.patch.bf2067d09da6@nixpkgs.nixlore.dev>
-In-Reply-To: <208111@nixpkgs.nixlore.dev>
-References: <208111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: fix ~/.cache, ~/.config ownership
+Date: Wed, 28 Dec 2022 14:27:27 +0000
+Message-ID: <208089.rc1058384871@nixpkgs.nixlore.dev>
+In-Reply-To: <208089.patch.ab5e4f74ef36@nixpkgs.nixlore.dev>
+References: <208089@nixpkgs.nixlore.dev> <208089.patch.ab5e4f74ef36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208111/commits/bf2067d09da64db45c00ee2f9f6a39c4008a29eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208089#discussion_r1058384871
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/conduit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -150,8 +150,9 @@ let
+> [...]
+>          cd "${config.users.users.${cfg.user}.home}"
+> -        ${install} -d .config/borg
+> -        ${install} -d .cache/borg
+> +        # Create each directory separately to prevent root owned parent dirs
+> +        ${install} -d .config .config/borg
+> +        ${install} -d .cache .cache/borg
+>        '' + optionalString (isLocalPath cfg.repo && !cfg.removableDevice) ''
+>          ${install} -d ${escapeShellArg cfg.repo}
 
-diff --git a/pkgs/development/ocaml-modules/conduit/default.nix b/pkgs/development/ocaml-modules/conduit/default.nix
-index c78839dd4335..d097ec66ac47 100644
---- a/pkgs/development/ocaml-modules/conduit/default.nix
-+++ b/pkgs/development/ocaml-modules/conduit/default.nix
-@@ -5,13 +5,13 @@
- 
- buildDunePackage rec {
-   pname = "conduit";
--  version = "5.1.0";
-+  version = "6.1.0";
- 
-   minimalOCamlVersion = "4.03";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-conduit/releases/download/v${version}/conduit-${version}.tbz";
--    sha256 = "sha256-5RyMPoecu+ngmYmwBZUJODLchmQgiAcuA+Wlmiojkc0=";
-+    sha256 = "sha256-ouKQiGMLvvksGpAhkqCVSKtKaz91p+7mciQm7KHvwF8=";
-   };
- 
-   propagatedBuildInputs = [ astring ipaddr ipaddr-sexp sexplib uri ppx_sexp_conv ];
+Maybe we should use `su ${cfg.user}` instead, which might fix this install line too?
