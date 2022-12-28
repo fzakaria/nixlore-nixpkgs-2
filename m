@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pathvector: 6.0.2 -> 6.0.3
-Date: Wed, 28 Dec 2022 10:11:24 +0000
-Message-ID: <208088.patch.bd61aac1ca04@nixpkgs.nixlore.dev>
-In-Reply-To: <208088@nixpkgs.nixlore.dev>
-References: <208088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: init at 2.0.3-543
+Date: Wed, 28 Dec 2022 10:13:49 +0000
+Message-ID: <208086.c1366536875@nixpkgs.nixlore.dev>
+In-Reply-To: <208086@nixpkgs.nixlore.dev>
+References: <208086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208088/commits/bd61aac1ca04937d07e7c5fd1ae9464a2f3a8ad4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208086#issuecomment-1366536875
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/pathvector/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Having read the comments in the link, I got the impression that this version of QQ is not available to all users. Is this still the case?
 
-diff --git a/pkgs/tools/networking/pathvector/default.nix b/pkgs/tools/networking/pathvector/default.nix
-index 4ca1504070a2..b6c0f0b05cbd 100644
---- a/pkgs/tools/networking/pathvector/default.nix
-+++ b/pkgs/tools/networking/pathvector/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "pathvector";
--  version = "6.0.2";
-+  version = "6.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "natesales";
-     repo = "pathvector";
-     rev = "v${version}";
--    sha256 = "sha256-Rr7SVvi2K20qFTd4Gd2BzBTVIa/lCeBAJHLZ6iV2aSw=";
-+    sha256 = "sha256-WY9208bbJOSDJ9WaV8KIr65GZjqhFjdzwTga0u4oQo4=";
-   };
- 
--  vendorSha256 = "sha256-bqfYILEGgbnla7EUrzjIO2mMAuL6e4WI2OHUwOr6i+g=";
-+  vendorSha256 = "sha256-R3o1L34FXbtRzJ1I2Xj4iWsiFJJWexGWYv2TmvhINe0=";
- 
-   CGO_ENABLED = 0;
- 
+Also, I would prefer that aarch64-linux support be added to the package.
