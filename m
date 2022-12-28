@@ -1,40 +1,49 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Mihai Fufezan" <fufexan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] backport discord changes from master to release-22.11
-Date: Wed, 28 Dec 2022 15:00:28 +0000
-Message-ID: <208114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] discord: add libglvnd and fix electron flags
+Date: Wed, 28 Dec 2022 15:00:29 +0000
+Message-ID: <208114.patch.fecfe8ea5a9c@nixpkgs.nixlore.dev>
+In-Reply-To: <208114@nixpkgs.nixlore.dev>
+References: <208114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208114/commits/fecfe8ea5a9cb2c6406ef97d78b46b85c67496a9
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`git log --oneline --no-merges upstream/release-22.11..upstream/master -- pkgs/applications/networking/instant-messengers/discord`
-and then used `git cherry-pick -x` on the non-backported changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 1c81d6c33aed674aebdeb8e16312e64b01e0a765)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208114
-base-commit: f976b7a4b3e8843a685039bb74c81b9ae6e9fccb
+ .../networking/instant-messengers/discord/linux.nix          | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+index c7d33b4e8d2e..72a9d2d3eba4 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+@@ -1,7 +1,7 @@
+ { pname, version, src, openasar, meta, binaryName, desktopName, autoPatchelfHook
+ , makeDesktopItem, lib, stdenv, wrapGAppsHook, makeShellWrapper, alsa-lib, at-spi2-atk
+ , at-spi2-core, atk, cairo, cups, dbus, expat, fontconfig, freetype, gdk-pixbuf
+-, glib, gtk3, libcxx, libdrm, libnotify, libpulseaudio, libuuid, libX11
++, glib, gtk3, libcxx, libdrm, libglvnd, libnotify, libpulseaudio, libuuid, libX11
+ , libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext, libXfixes
+ , libXi, libXrandr, libXrender, libXtst, libxcb, libxshmfence, mesa, nspr, nss
+ , pango, systemd, libappindicator-gtk3, libdbusmenu, writeScript, python3, runCommand
+@@ -65,6 +65,7 @@ stdenv.mkDerivation rec {
+     gdk-pixbuf
+     glib
+     gtk3
++    libglvnd
+     libnotify
+     libX11
+     libXcomposite
+@@ -98,7 +99,7 @@ stdenv.mkDerivation rec {
+ 
+     wrapProgramShell $out/opt/${binaryName}/${binaryName} \
+         "''${gappsWrapperArgs[@]}" \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}" \
+         --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
+         --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/${binaryName} \
+         --run "${lib.getExe disableBreakingUpdates}"
