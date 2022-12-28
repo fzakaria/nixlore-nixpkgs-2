@@ -1,31 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
-Date: Wed, 28 Dec 2022 12:57:37 +0000
-Message-ID: <205636.rc1058332086@nixpkgs.nixlore.dev>
-In-Reply-To: <205636.rc1057894327@nixpkgs.nixlore.dev>
-References: <205636@nixpkgs.nixlore.dev> <205636.rc1057894327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: add libpulseaudio to LD_LIBRARY_PATH
+Date: Wed, 28 Dec 2022 14:05:13 +0000
+Message-ID: <205790.rc1058370017@nixpkgs.nixlore.dev>
+In-Reply-To: <205790.rc1052489816@nixpkgs.nixlore.dev>
+References: <205790@nixpkgs.nixlore.dev> <205790.rc1052489816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1058332086
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205790#discussion_r1058370017
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +        default = "hooks";
-> +        example = "protocol://yourserver:port/PREFIX/:hook-id";
-> +        description = mdDoc ''
-> +          The URL path prefix to use for served hooks.
-> +        '';
-> +      };
-> +      hooks = mkOption {
-> +        type = types.str;
+> diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
+> @@ -9,6 +9,7 @@
+>  , nodejs
+>  , fetchYarnDeps
+>  , electron
+> +, libpulseaudio
 
-> That's fine, I can take over. Thanks for the work done!
-
-![image](https://user-images.githubusercontent.com/2829538/209815806-3bfe89dd-8405-41c0-8479-ae8169970aa5.png)
-
-You have edit access on the branch. Thanks for taking over
+It now turns out only `pipewire` is required since electron now has `wayland` in its library path by default. I've updated the suggested changes
