@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlibsWrapper: remove deprecated and now unused wrapper package
-Date: Wed, 28 Dec 2022 09:42:07 +0000
-Message-ID: <207938.c1366510402@nixpkgs.nixlore.dev>
-In-Reply-To: <207938@nixpkgs.nixlore.dev>
-References: <207938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-vault: 6.6.0 -> 6.6.1
+Date: Wed, 28 Dec 2022 09:47:51 +0000
+Message-ID: <208049.merged.1672220871@nixpkgs.nixlore.dev>
+In-Reply-To: <208049@nixpkgs.nixlore.dev>
+References: <208049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207938#issuecomment-1366510402
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208049
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased past `gtk2` fix. Should be ready for review now.
+Merged into master as 2471f4f86d233adc1e3a4f108182997c20eb6972.
