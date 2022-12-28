@@ -1,45 +1,34 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/33] haskellPackages.graphmod: unbreak
-Date: Wed, 28 Dec 2022 16:49:24 +0000
-Message-ID: <208126.patch.171068ed83c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/33] haskell.packages.ghc944: Fix ghc-lib attrs
+Date: Wed, 28 Dec 2022 16:49:25 +0000
+Message-ID: <208126.patch.31cbc81000e1@nixpkgs.nixlore.dev>
 In-Reply-To: <208126@nixpkgs.nixlore.dev>
 References: <208126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208126/commits/171068ed83c5d45e376e5155525f8c07fe2354b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208126/commits/31cbc81000e177d57025c35e4bc4eb023d02f52f
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Monkey see, monkey do.
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index ae5f314f3c0b..69a10689fb70 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1860,7 +1860,6 @@ broken-packages:
-   - graphics-drawingcombinators
-   - graphics-formats-collada
-   - graph-matchings
--  - graphmod
-   - graphmod-plugin
-   - graphql-api
-   - graphql-utils
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 4ea68d84090a..08a08bd5b744 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -120073,9 +120073,7 @@ self: {
-        executableHaskellDepends = [ base ];
-        description = "Present the module dependencies of a program as a \"dot\" graph";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "graphmod";
--       broken = true;
-      }) {};
- 
-   "graphmod-plugin" = callPackage
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index 80220b84cf45..f2f18ba669b8 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -86,8 +86,8 @@ in {
+   dec = doJailbreak super.dec;
+   ed25519 = doJailbreak super.ed25519;
+   ghc-byteorder = doJailbreak super.ghc-byteorder;
+-  ghc-lib = doDistribute self.ghc-lib_9_4_3_20221104;
+-  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_4_3_20221104;
++  ghc-lib = doDistribute self.ghc-lib-parser_9_4_4_20221225;
++  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_4_4_20221225;
+   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_4_0_0;
+   hackage-security = doJailbreak super.hackage-security;
+   hashable-time = doJailbreak super.hashable-time;
