@@ -1,76 +1,40 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] gnome.mutter: use finalAttrs pattern
-Date: Wed, 28 Dec 2022 15:01:40 +0000
-Message-ID: <208115.patch.8a0cf1a4e4b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] librewolf: 107.0.1-2 -> 108.0-1
+Date: Wed, 28 Dec 2022 15:01:41 +0000
+Message-ID: <208115.patch.35c5ea7f14e2@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/8a0cf1a4e4b18b9a30e2fef36223a1c9300f2ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/35c5ea7f14e27d6bfd7c778aa39b3cba69e6e003
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will ensure the references to self get updated when using overrideAttrs.
-
-(cherry picked from commit 6a108b2f761dd5cc481852acb172804db20a56f8)
+(cherry picked from commit 5046b3bd1a23a1553a98412603bf86bdaaa56b09)
 ---
- pkgs/desktops/gnome/core/mutter/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ .../networking/browsers/librewolf/src.json             | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-index 8cec010cf53c..ed7bb388d85e 100644
---- a/pkgs/desktops/gnome/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/default.nix
-@@ -47,14 +47,14 @@
- , wayland-protocols
- }:
- 
--let self = stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "mutter";
-   version = "43.2";
- 
-   outputs = [ "out" "dev" "man" "devdoc" ];
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/mutter/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
-     sha256 = "/S63B63DM8wnevhoXlzzkTXhxNeYofnQXojkU9w+u4Q=";
-   };
- 
-@@ -150,12 +150,12 @@ let self = stdenv.mkDerivation rec {
-   separateDebugInfo = true;
- 
-   passthru = {
--    libdir = "${self}/lib/mutter-11";
-+    libdir = "${finalAttrs.finalPackage}/lib/mutter-11";
- 
-     tests = {
-       libdirExists = runCommand "mutter-libdir-exists" {} ''
--        if [[ ! -d ${self.libdir} ]]; then
--          echo "passthru.libdir should contain a directory, “${self.libdir}” is not one."
-+        if [[ ! -d ${finalAttrs.finalPackage.libdir} ]]; then
-+          echo "passthru.libdir should contain a directory, “${finalAttrs.finalPackage.libdir}” is not one."
-           exit 1
-         fi
-         touch $out
-@@ -163,8 +163,8 @@ let self = stdenv.mkDerivation rec {
-     };
- 
-     updateScript = gnome.updateScript {
--      packageName = pname;
--      attrPath = "gnome.${pname}";
-+      packageName = "mutter";
-+      attrPath = "gnome.mutter";
-     };
-   };
- 
-@@ -175,5 +175,4 @@ let self = stdenv.mkDerivation rec {
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-   };
--};
--in self
-+})
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
+index 8cc32b8e3b31..4070556cdce6 100644
+--- a/pkgs/applications/networking/browsers/librewolf/src.json
++++ b/pkgs/applications/networking/browsers/librewolf/src.json
+@@ -1,11 +1,11 @@
+ {
+-  "packageVersion": "107.0.1-2",
++  "packageVersion": "108.0-1",
+   "source": {
+-    "rev": "107.0.1-2",
+-    "sha256": "1s009nbsqihmhnaa20j9g1qyifl3kgsbpgxc8ms5ahx3j97hbpk5"
++    "rev": "108.0-1",
++    "sha256": "1gfqxlcgf7qxgisbj565ndrfhkk68py2jpwrx7k2j7zpszkb2f4m"
+   },
+   "firefox": {
+-    "version": "107.0.1",
+-    "sha512": "e57e4bfcecbcc6dbe73f23577a14a2998c8c3f3d602f85ea06f99e0974e78481b9f7bdb019cb4e9733e59f56be1407edd64a2adb7b284bb4a87b46b1e2295dea"
++    "version": "108.0",
++    "sha512": "fa800f62cca395a51b9a04373a27be48fc3860208e34ecf74d908127638d1eb8c41cf9898be6896777d408127d5c4b7104d9ee89c97da923b2dc6ea32186187e"
+   }
+ }
