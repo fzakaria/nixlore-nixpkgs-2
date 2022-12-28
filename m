@@ -1,54 +1,50 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] qemu: add patches for CVE-2022-4172 & CVE-2022-4144
-Date: Wed, 28 Dec 2022 15:02:31 +0000
-Message-ID: <208115.patch.84ea2f024f9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] mkYarnPackage: fix meta
+Date: Wed, 28 Dec 2022 15:02:32 +0000
+Message-ID: <208115.patch.6d5ae90441c8@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/84ea2f024f9ecd5fc422b01c33ca859556875af6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/6d5ae90441c8506d5b3a64cc10393cb1485a57b2
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/qemu/default.nix           | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
+Correctly inherit meta attributes from `package.json`.
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 46bbc3b914b9..e0c875c1a379 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -117,6 +117,31 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/qemu-project/qemu/-/commit/d307040b18bfcb1393b910f1bae753d5c12a4dc7.patch";
-       sha256 = "sha256-YPhm580lBNuAv7G1snYccKZ2V5ycdV8Ri8mTw5jjFBc=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2022-4172.patch";
-+      url = "https://gitlab.com/qemu-project/qemu/-/commit/defb70980f6bed36100b74e84220f1764c0dd544.patch";
-+      sha256 = "sha256-8HGe3UQB9/8mwYwSmv1vlDUCCfiqFGjk+Pf6Ibvbn9E=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-4144.part-1.patch";
-+      url = "https://gitlab.com/qemu-project/qemu/-/commit/61c34fc194b776ecadc39fb26b061331107e5599.patch";
-+      sha256 = "sha256-g4NGE8P7+lLyL2XAtXt8xSLsrPnvDyi7vbRPTQXgSSE=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-4144.part-2.patch";
-+      url = "https://gitlab.com/qemu-project/qemu/-/commit/b1901de83a9456cde26fc755f71ca2b7b3ef50fc.patch";
-+      sha256 = "sha256-rTFGzrH+ksx1oytMAym9CJJ9VJ5fX8MTjL4wo5/V94s=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-4144.part-3.patch";
-+      url = "https://gitlab.com/qemu-project/qemu/-/commit/8efec0ef8bbc1e75a7ebf6e325a35806ece9b39f.patch";
-+      sha256 = "sha256-Xhe1HyYO6FFGQomwYhmlB+UBKLV6U/A9Rl46C5qhS4M=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-4144.part-4.patch";
-+      url = "https://gitlab.com/qemu-project/qemu/-/commit/6dbbf055148c6f1b7d8a3251a65bd6f3d1e1f622.patch";
-+      sha256 = "sha256-fd2tqcih17LdaECAGhIOpRg8dXSbDa7C4M3hHxhisBE=";
-+    })
-   ]
-   ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch;
+(cherry picked from commit 74ad812b931aef32941c4823a04bf9e90f06fbc1)
+---
+ .../tools/yarn2nix-moretea/yarn2nix/default.nix       | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+index 76d1df8be645..459de3928209 100644
+--- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
++++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
+@@ -303,7 +303,7 @@ in rec {
+         workspaceDependenciesTransitive;
  
+     in stdenv.mkDerivation (builtins.removeAttrs attrs ["yarnNix" "pkgConfig" "workspaceDependencies" "packageResolutions"] // {
+-      inherit src pname;
++      inherit src version pname;
+ 
+       name = baseName;
+ 
+@@ -376,11 +376,10 @@ in rec {
+ 
+       meta = {
+         inherit (nodejs.meta) platforms;
+-        description = packageJSON.description or "";
+-        homepage = packageJSON.homepage or "";
+-        version = packageJSON.version or "";
+-        license = if packageJSON ? license then getLicenseFromSpdxId packageJSON.license else "";
+-      } // (attrs.meta or {});
++      } // lib.optionalAttrs (package ? description) { inherit (package) description; }
++        // lib.optionalAttrs (package ? homepage) { inherit (package) homepage; }
++        // lib.optionalAttrs (package ? license) { license = getLicenseFromSpdxId package.license; }
++        // (attrs.meta or {});
+     });
+ 
+   yarn2nix = mkYarnPackage {
