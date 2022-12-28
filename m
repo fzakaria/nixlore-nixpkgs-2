@@ -1,17 +1,21 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtest: ensure C++17 support
-Date: Wed, 28 Dec 2022 11:28:07 +0000
-Message-ID: <207338.c1366582102@nixpkgs.nixlore.dev>
-In-Reply-To: <207338@nixpkgs.nixlore.dev>
-References: <207338@nixpkgs.nixlore.dev>
+Subject: Re: HIP: can't use GPU with official Tensorflow or PyTorch ROCM containers with Ryzen 5600G
+Date: Wed, 28 Dec 2022 11:45:46 +0000
+Message-ID: <207109.c1366591028@nixpkgs.nixlore.dev>
+In-Reply-To: <207109@nixpkgs.nixlore.dev>
+References: <207109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207338#issuecomment-1366582102
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207109#issuecomment-1366591028
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note the other warning though: always use the same flags for this and the library linking against.
+I don't think that Docker gets into way anymore that much here, because right device nodes appear to be bound from host, and stock seccomp profile which could block syscalls is disabled as well (`seccomp=unconfined`). `docker run` configuration is following what upstream wiki says, unless they're out of date, it should work exactly the same.
 
-We're already building it with C++17 as the default version used by GCC on `x86_64-linux`, so there is at least a chance that this won't cause a lot of trouble. I'd still be nice to do this only when necessary, i.e. `darwin` and the other platforms that are still on older compilers.
+Have you looked into stable-diffusion-webui issues about those segfaults? Maybe those give few pointers:
+- `https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/6032`
+- `https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/4870`
+
+I'm afraid I'm not able to give much insight about this myself, as I don't have CUDA/ROCm capable GPU (...unless Steam Deck APU?).
