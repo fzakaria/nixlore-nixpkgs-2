@@ -1,17 +1,31 @@
-From: "edbentley" <edbentley@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiowaveform: 1.6.0 -> 1.7.0
-Date: Wed, 28 Dec 2022 12:29:20 +0000
-Message-ID: <205705.r1231561775@nixpkgs.nixlore.dev>
-In-Reply-To: <205705@nixpkgs.nixlore.dev>
-References: <205705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: add support for a webhook service option
+Date: Wed, 28 Dec 2022 12:57:37 +0000
+Message-ID: <205636.rc1058332086@nixpkgs.nixlore.dev>
+In-Reply-To: <205636.rc1057894327@nixpkgs.nixlore.dev>
+References: <205636@nixpkgs.nixlore.dev> <205636.rc1057894327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205705#pullrequestreview-1231561775
-X-GitHub-Login: edbentley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205636#discussion_r1058332086
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +        default = "hooks";
+> +        example = "protocol://yourserver:port/PREFIX/:hook-id";
+> +        description = mdDoc ''
+> +          The URL path prefix to use for served hooks.
+> +        '';
+> +      };
+> +      hooks = mkOption {
+> +        type = types.str;
 
-Reviewed-by: edbentley <edbentley@users.noreply.github.com>
+> That's fine, I can take over. Thanks for the work done!
+
+![image](https://user-images.githubusercontent.com/2829538/209815806-3bfe89dd-8405-41c0-8479-ae8169970aa5.png)
+
+You have edit access on the branch. Thanks for taking over
