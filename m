@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cassandra_4: 4.0.7 -> 4.1.0
-Date: Wed, 28 Dec 2022 11:55:43 +0000
-Message-ID: <207180.r1231534804@nixpkgs.nixlore.dev>
-In-Reply-To: <207180@nixpkgs.nixlore.dev>
-References: <207180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade lensfun to 0.3.3
+Date: Wed, 28 Dec 2022 11:59:12 +0000
+Message-ID: <207531.c1366598252@nixpkgs.nixlore.dev>
+In-Reply-To: <207531@nixpkgs.nixlore.dev>
+References: <207531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207180#pullrequestreview-1231534804
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207531#issuecomment-1366598252
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Will look into test failure
+I think I'd prefer running `lensfun_convert_db.py` inside a Nix derivation.
