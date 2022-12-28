@@ -1,50 +1,43 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] linuxPackages.hyperv-daemons: add path conditions for kvp and vss
-Date: Wed, 28 Dec 2022 15:01:22 +0000
-Message-ID: <208115.patch.2b44b63ead1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] ntfy-sh: 1.28.0 -> 1.29.1
+Date: Wed, 28 Dec 2022 15:01:23 +0000
+Message-ID: <208115.patch.afadb563fe48@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/2b44b63ead1e23c3f0ebeb7e664026341fcff9bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/afadb563fe485e71206fd2f18065b73aaaeb2186
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f9743988adab260740f30950614ef88c3a9d3ef9)
+(cherry picked from commit d215aedb48e3ede553f60f098c0a44114687949c)
 ---
- nixos/modules/virtualisation/hyperv-guest.nix     | 2 --
- pkgs/os-specific/linux/hyperv-daemons/default.nix | 6 +++---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/tools/misc/ntfy-sh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/hyperv-guest.nix b/nixos/modules/virtualisation/hyperv-guest.nix
-index 7c73e32be695..cba4f92abe82 100644
---- a/nixos/modules/virtualisation/hyperv-guest.nix
-+++ b/nixos/modules/virtualisation/hyperv-guest.nix
-@@ -56,8 +56,6 @@ in {
-     systemd = {
-       packages = [ config.boot.kernelPackages.hyperv-daemons.lib ];
+diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
+index 3038cc6abc78..dc0d30aede2b 100644
+--- a/pkgs/tools/misc/ntfy-sh/default.nix
++++ b/pkgs/tools/misc/ntfy-sh/default.nix
+@@ -8,16 +8,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "ntfy-sh";
+-  version = "1.28.0";
++  version = "1.29.1";
  
--      services.hv-vss.unitConfig.ConditionPathExists = [ "/dev/vmbus/hv_vss" ];
--
-       targets.hyperv-daemons = {
-         wantedBy = [ "multi-user.target" ];
-       };
-diff --git a/pkgs/os-specific/linux/hyperv-daemons/default.nix b/pkgs/os-specific/linux/hyperv-daemons/default.nix
-index a659908a7a09..12033063c165 100644
---- a/pkgs/os-specific/linux/hyperv-daemons/default.nix
-+++ b/pkgs/os-specific/linux/hyperv-daemons/default.nix
-@@ -73,9 +73,9 @@ in stdenv.mkDerivation {
-   buildCommand = ''
-     system=$lib/lib/systemd/system
+   src = fetchFromGitHub {
+     owner = "binwiederhier";
+     repo = "ntfy";
+     rev = "v${version}";
+-    sha256 = "sha256-pDKeG0Q4cG+UoxpBawHOtO8xVXXxo0Z7nyY2nZSSFvc=";
++    sha256 = "sha256-ikXhST+fvXu7FBeoYMzPq2LhpAw3gfaES1WlhnRO8BY=";
+   };
  
--    install -Dm444 ${service "fcopy" "file copy (FCOPY)" "hv_fcopy" } $system/hv-fcopy.service
--    install -Dm444 ${service "kvp"   "key-value pair (KVP)"     ""  } $system/hv-kvp.service
--    install -Dm444 ${service "vss"   "volume shadow copy (VSS)" ""  } $system/hv-vss.service
-+    install -Dm444 ${service "fcopy" "file copy (FCOPY)"        "hv_fcopy" } $system/hv-fcopy.service
-+    install -Dm444 ${service "kvp"   "key-value pair (KVP)"     "hv_kvp"   } $system/hv-kvp.service
-+    install -Dm444 ${service "vss"   "volume shadow copy (VSS)" "hv_vss"   } $system/hv-vss.service
+-  vendorSha256 = "sha256-oMZCjrCsq6aRxcdF6jQK51sZqOjbrdlbofSQvGO/POg=";
++  vendorSha256 = "sha256-VVqaQFluqV77/+Asu9xSBpCvoYr276UE3Yg+iNkxP0o=";
  
-     cat > $system/hyperv-daemons.target <<EOF
-     [Unit]
+   doCheck = false;
+ 
