@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envfs: init at 1.0.0
-Date: Wed, 28 Dec 2022 17:34:33 +0000
-Message-ID: <208116.merged.1672248873@nixpkgs.nixlore.dev>
-In-Reply-To: <208116@nixpkgs.nixlore.dev>
-References: <208116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.meshtastic: 2.0.6 -> 2.0.7
+Date: Wed, 28 Dec 2022 17:35:36 +0000
+Message-ID: <208092.merged.1672248936@nixpkgs.nixlore.dev>
+In-Reply-To: <208092@nixpkgs.nixlore.dev>
+References: <208092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208116
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208092
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97792fc106ff5aa6b45c271a19b7852afce51da5.
+Merged into master as 2860a01ce36dc1c9e3dd2f9b9b6abf65a89a6e84.
