@@ -1,41 +1,43 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] lib: Add isStringLike
+Subject: [PATCH 0/2] stdenv: bootstrap riscv64-musl
 Date: Wed, 28 Dec 2022 23:05:30 +0000
-Message-ID: <208168.patch.cb98e26aaff7@nixpkgs.nixlore.dev>
-In-Reply-To: <208168@nixpkgs.nixlore.dev>
-References: <208168@nixpkgs.nixlore.dev>
+Message-ID: <208169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208168/commits/cb98e26aaff781ed48a1885e7a6423708fb564b8
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208169
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/lib/default.nix b/lib/default.nix
-index a6da4f4bda0f..f0f136adbc41 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -96,14 +96,16 @@ let
-       concatImapStringsSep makeSearchPath makeSearchPathOutput
-       makeLibraryPath makeBinPath optionalString
-       hasInfix hasPrefix hasSuffix stringToCharacters stringAsChars escape
--      escapeShellArg escapeShellArgs isValidPosixName toShellVar toShellVars
-+      escapeShellArg escapeShellArgs
-+      isStorePath isStringLike
-+      isValidPosixName toShellVar toShellVars
-       escapeRegex escapeXML replaceChars lowerChars
-       upperChars toLower toUpper addContextFrom splitString
-       removePrefix removeSuffix versionOlder versionAtLeast
-       getName getVersion
-       mesonOption mesonBool mesonEnable
-       nameFromURL enableFeature enableFeatureAs withFeature
--      withFeatureAs fixedWidthString fixedWidthNumber isStorePath
-+      withFeatureAs fixedWidthString fixedWidthNumber
-       toInt toIntBase10 readPathsFromFile fileContents;
-     inherit (self.stringsWithDeps) textClosureList textClosureMap
-       noDepEntry fullDepEntry packEntry stringAfter;
+Per [the changelog](http://musl.libc.org/releases.html), musl has had RISC-V support since 1.1.23. We currently have 1.2.3, so it's time to build `pkgsMusl` for RISC-V!
+
+This does not currently work, because there is no supported release of the Rust compiler for the `riscv64gc-unknown-linux-musl` platform: https://doc.rust-lang.org/rustc/platform-support.html
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208169
+base-commit: b4d850f36fad7c3c20932be2c7e5b8cbc87211d5
