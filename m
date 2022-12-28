@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.9.8 -> 2.9.10
-Date: Wed, 28 Dec 2022 11:20:20 +0000
-Message-ID: <207700.merged.1672226420@nixpkgs.nixlore.dev>
-In-Reply-To: <207700@nixpkgs.nixlore.dev>
-References: <207700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] antlr4: 4.8.x -> 4.11.x
+Date: Wed, 28 Dec 2022 11:21:20 +0000
+Message-ID: <207851.rc1058277922@nixpkgs.nixlore.dev>
+In-Reply-To: <207851.rc1057920889@nixpkgs.nixlore.dev>
+References: <207851@nixpkgs.nixlore.dev> <207851.rc1057920889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207700
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207851#discussion_r1058277922
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 408eea55466947e63b9645202c62b05aea4a2789.
+> diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
+> @@ -26,8 +27,33 @@ buildPythonPackage rec {
+> [...]
+> +  disabledTestPaths = [
+> +    # test fixtures are incompatible with more recent antlr4 versions
+> +    "tests/compiler/macros_imports_test.py"
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "explorerscript"
+> +  ];
+
+Applied, thanks!
