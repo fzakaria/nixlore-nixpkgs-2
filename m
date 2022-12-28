@@ -1,19 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] androidenv: fix missing packages in repo json
-Date: Wed, 28 Dec 2022 19:48:13 +0000
-Message-ID: <208137.r1231918026@nixpkgs.nixlore.dev>
-In-Reply-To: <208137@nixpkgs.nixlore.dev>
-References: <208137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raider: init at 1.3.1
+Date: Wed, 28 Dec 2022 19:51:00 +0000
+Message-ID: <208136.rc1058557318@nixpkgs.nixlore.dev>
+In-Reply-To: <208136.rc1058550265@nixpkgs.nixlore.dev>
+References: <208136@nixpkgs.nixlore.dev> <208136.rc1058550265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208137#pullrequestreview-1231918026
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208136#discussion_r1058557318
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/raider/default.nix b/pkgs/applications/misc/raider/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    wrapGAppsHook4
+> +  ];
+> +
+> +  buildInputs = [
+> +    gtk4
+> +    libadwaita
+> +  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+> +    mesonEmulatorHook
 
-Can you just pull compose-android-packages.nix and the example shell.nix from my review (#207919)?
-
-Other than that, looks good.
+I can try. I don't rally know. Found it in a comment somewhere.
