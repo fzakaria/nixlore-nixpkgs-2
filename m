@@ -1,15 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/paperless-ngx: fix module 1.10.2
-Date: Wed, 28 Dec 2022 09:39:58 +0000
-Message-ID: <207754.c1366509031@nixpkgs.nixlore.dev>
-In-Reply-To: <207754@nixpkgs.nixlore.dev>
-References: <207754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlibsWrapper: remove deprecated and now unused wrapper package
+Date: Wed, 28 Dec 2022 09:42:07 +0000
+Message-ID: <207938.c1366510402@nixpkgs.nixlore.dev>
+In-Reply-To: <207938@nixpkgs.nixlore.dev>
+References: <207938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207754#issuecomment-1366509031
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207938#issuecomment-1366510402
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which I totally understand, though why does the test exist at all then? It is obviously neither checked when merging, nor when advancing, so why take the burden of maintanance?
+Rebased past `gtk2` fix. Should be ready for review now.
