@@ -1,39 +1,124 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: 3.2.2 -> 3.2.3
-Date: Wed, 28 Dec 2022 06:11:22 +0000
-Message-ID: <208066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: 3.2.2 -> 3.2.3
+Date: Wed, 28 Dec 2022 06:11:23 +0000
+Message-ID: <208066.patch.ce18194428f1@nixpkgs.nixlore.dev>
+In-Reply-To: <208066@nixpkgs.nixlore.dev>
+References: <208066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208066/commits/ce18194428f12574deeb84c8baceaf0fe5c67a90
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208066
-base-commit: dc0c7a8b9c61a92209ab18fd0b2edfaa5eb36f43
+ pkgs/applications/audio/audacity/default.nix | 32 ++++++--------------
+ pkgs/top-level/all-packages.nix              |  4 +--
+ 2 files changed, 12 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+index 7acf919ea5ea..44ba848bc2b7 100644
+--- a/pkgs/applications/audio/audacity/default.nix
++++ b/pkgs/applications/audio/audacity/default.nix
+@@ -53,30 +53,21 @@
+ , libpng
+ , libjpeg
+ , AppKit
+-, AudioToolbox
+-, AudioUnit
+-, Carbon
+-, CoreAudio
+ , CoreAudioKit
+-, CoreServices
+ }:
+ 
+ # TODO
+ # 1. detach sbsms
+ 
+-let
+-  inherit (lib) optionals;
+-  pname = "audacity";
+-  version = "3.2.2";
+-in
+ stdenv.mkDerivation rec {
+-  inherit pname version;
++  pname = "audacity";
++  version = "3.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "Audacity-${version}";
+-    sha256 = "sha256-vDkIBsXINo7g8lbDfXYTaz2AB6HWPc5resITllVNd6o=";
++    sha256 = "sha256-0F9+4hyUoKb0UP5t02yws/ErogscvI1nsdnSTpcr53E=";
+   };
+ 
+   postPatch = ''
+@@ -84,10 +75,6 @@ stdenv.mkDerivation rec {
+   '' + lib.optionalString stdenv.isLinux ''
+     substituteInPlace libraries/lib-files/FileNames.cpp \
+       --replace /usr/include/linux/magic.h ${linuxHeaders}/include/linux/magic.h
+-  ''
+-  # error: unknown type name 'NSAppearanceName'
+-  + lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
+-    sed -z -i "s/if (@available(macOS 10.14, \*)).*}/}/g" src/AudacityApp.mm
+   '';
+ 
+   nativeBuildInputs = [
+@@ -97,7 +84,7 @@ stdenv.mkDerivation rec {
+     python3
+     makeWrapper
+     wrapGAppsHook
+-  ] ++ optionals stdenv.isLinux [
++  ] ++ lib.optionals stdenv.isLinux [
+     linuxHeaders
+   ];
+ 
+@@ -106,6 +93,9 @@ stdenv.mkDerivation rec {
+     ffmpeg_4
+     file
+     flac
++  ] ++ lib.optionals stdenv.isDarwin [
++    AppKit
++  ] ++ [
+     gtk3
+     lame
+     libid3tag
+@@ -131,7 +121,7 @@ stdenv.mkDerivation rec {
+     portaudio
+     wavpack
+     wxGTK32
+-  ] ++ optionals stdenv.isLinux [
++  ] ++ lib.optionals stdenv.isLinux [
+     alsa-lib # for portaudio
+     at-spi2-core
+     dbus
+@@ -144,10 +134,8 @@ stdenv.mkDerivation rec {
+     libsepol
+     libuuid
+     util-linux
+-  ] ++ optionals stdenv.isDarwin [
+-    AppKit
+-    CoreAudioKit
+-    AudioUnit AudioToolbox CoreAudio CoreServices Carbon # for portaudio
++  ] ++ lib.optionals stdenv.isDarwin [
++    CoreAudioKit # for portaudio
+     libpng
+     libjpeg
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b260e9ac45a..5b7eb82f22e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27713,8 +27713,8 @@ with pkgs;
+   };
+   audaciousQt5 = audacious;
+ 
+-  audacity = callPackage ../applications/audio/audacity {
+-    inherit (darwin.apple_sdk.frameworks) AppKit AudioToolbox AudioUnit Carbon CoreAudio CoreAudioKit CoreServices;
++  audacity = darwin.apple_sdk_11_0.callPackage ../applications/audio/audacity {
++    inherit (darwin.apple_sdk_11_0.frameworks) AppKit CoreAudioKit;
+   };
+ 
+   audio-recorder = callPackage ../applications/audio/audio-recorder { };
