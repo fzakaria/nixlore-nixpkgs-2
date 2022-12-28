@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins 2.361.4 -> 2.375.1
-Date: Wed, 28 Dec 2022 21:55:50 +0000
-Message-ID: <208110.r1232039797@nixpkgs.nixlore.dev>
-In-Reply-To: <208110@nixpkgs.nixlore.dev>
-References: <208110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueprint-compiler: 0.2.0 -> 0.6.0
+Date: Wed, 28 Dec 2022 21:56:32 +0000
+Message-ID: <208157.c1366940887@nixpkgs.nixlore.dev>
+In-Reply-To: <208157@nixpkgs.nixlore.dev>
+References: <208157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208110#pullrequestreview-1232039797
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208157#issuecomment-1366940887
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+@r-ryantm you can close [this draft](https://github.com/NixOS/nixpkgs/pull/190223).
