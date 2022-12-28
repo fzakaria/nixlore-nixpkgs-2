@@ -1,60 +1,15 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] nixos/ntfy-sh: fix & expose nixos test
-Date: Wed, 28 Dec 2022 15:01:25 +0000
-Message-ID: <208115.patch.f2f401090138@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] Merge pull request #206056 from NixOS/backport-204480-to-release-22.11
+Date: Wed, 28 Dec 2022 15:01:26 +0000
+Message-ID: <208115.patch.d96e4f097bcd@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/f2f4010901387a3e883ee935f9443979f394b487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/d96e4f097bcd360240b8c55cd1176710669e7808
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e117045934fa1b49f68465a52ff105b2911a391)
----
- nixos/tests/ntfy-sh.nix             |  1 +
- pkgs/tools/misc/ntfy-sh/default.nix | 11 ++++++++---
- 2 files changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/tests/ntfy-sh.nix b/nixos/tests/ntfy-sh.nix
-index c0c289b904b6..9a36fcdf3922 100644
---- a/nixos/tests/ntfy-sh.nix
-+++ b/nixos/tests/ntfy-sh.nix
-@@ -1,4 +1,5 @@
- import ./make-test-python.nix {
-+  name = "ntfy-sh";
- 
-   nodes.machine = { ... }: {
-     services.ntfy-sh.enable = true;
-diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
-index 76242764da7c..6a258d5829b4 100644
---- a/pkgs/tools/misc/ntfy-sh/default.nix
-+++ b/pkgs/tools/misc/ntfy-sh/default.nix
-@@ -1,4 +1,6 @@
--{ lib, pkgs, nodejs, stdenv, buildGoModule, fetchFromGitHub, debianutils, mkdocs, python3, python3Packages }:
-+{ lib, pkgs, stdenv, buildGoModule, fetchFromGitHub, nixosTests
-+, nodejs, debianutils, mkdocs, python3, python3Packages }:
-+
- 
- let
-   nodeDependencies = (import ./node-composition.nix {
-@@ -41,12 +43,15 @@ buildGoModule rec {
-     DISABLE_ESLINT_PLUGIN=true npm_config_offline=true make web-build docs-build
-   '';
- 
--  passthru.updateScript = ./update.sh;
-+  passthru = {
-+    updateScript = ./update.sh;
-+    tests.ntfy-sh = nixosTests.ntfy-sh;
-+  };
- 
-   meta = with lib; {
-     description = "Send push notifications to your phone or desktop via PUT/POST";
-     homepage = "https://ntfy.sh";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ arjan-s ];
-+    maintainers = with maintainers; [ arjan-s fpletz ];
-   };
- }
+[nixlore: commit d96e4f097bcd360240b8c55cd1176710669e7808 is a merge and has no patch of its own.]
