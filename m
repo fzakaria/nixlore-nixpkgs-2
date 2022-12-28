@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] firefox-unwrapped: 108.0 -> 108.0.1
-Date: Wed, 28 Dec 2022 15:02:25 +0000
-Message-ID: <208115.patch.01beadda69f0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_085/100]_ocamlPackages.lru:_0.3.0_=E2=86=92_0.3.1?=
+Date: Wed, 28 Dec 2022 15:02:26 +0000
+Message-ID: <208115.patch.a722381f2e1b@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/01beadda69f0a47a2efed4e8d124491beb60f61e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/a722381f2e1b1b6528a98867a9fc5ba458681830
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dbf1e1161aebd3645703315006b3222058266d6a)
+(cherry picked from commit 41c2345b47da37102569be6d69460056821a5708)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/lru/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index aae1cecc1a65..37717252cdf3 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -3,10 +3,10 @@
- rec {
-   firefox = buildMozillaMach rec {
-     pname = "firefox";
--    version = "108.0";
-+    version = "108.0.1";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "fa800f62cca395a51b9a04373a27be48fc3860208e34ecf74d908127638d1eb8c41cf9898be6896777d408127d5c4b7104d9ee89c97da923b2dc6ea32186187e";
-+      sha512 = "e6219ed6324422ec293ed96868738e056582bb9f7fb82e59362541f3465c6ebca806d26ecd801156b074c3675bd5a22507b1f1fa53eebf82b7dd35f2b1ff0625";
-     };
+diff --git a/pkgs/development/ocaml-modules/lru/default.nix b/pkgs/development/ocaml-modules/lru/default.nix
+index ec78ec91012c..678023bb8f3d 100644
+--- a/pkgs/development/ocaml-modules/lru/default.nix
++++ b/pkgs/development/ocaml-modules/lru/default.nix
+@@ -2,13 +2,11 @@
  
-     meta = {
+ buildDunePackage rec {
+   pname = "lru";
+-  version = "0.3.0";
+-
+-  useDune2 = true;
++  version = "0.3.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/pqwy/lru/releases/download/v${version}/lru-v${version}.tbz";
+-    sha256 = "1ab9rd7cq15ml8x0wjl44wy99h5z7x4g9vkkz4i2d7n84ghy7vw4";
++    url = "https://github.com/pqwy/lru/releases/download/v${version}/lru-${version}.tbz";
++    hash = "sha256-bL4j0np9WyRPhpwLiBQNR/cPQTpkYu81wACTJdSyNv0=";
+   };
+ 
+   propagatedBuildInputs = [ psq ];
