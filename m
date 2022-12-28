@@ -1,41 +1,36 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] mbedtls: 2.28.1 -> 2.28.2
-Date: Wed, 28 Dec 2022 15:02:24 +0000
-Message-ID: <208115.patch.cceb74609940@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] firefox-unwrapped: 108.0 -> 108.0.1
+Date: Wed, 28 Dec 2022 15:02:25 +0000
+Message-ID: <208115.patch.01beadda69f0@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/cceb746099400d3c5d07eead28b721f8561d432a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/01beadda69f0a47a2efed4e8d124491beb60f61e
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Mbed-TLS/mbedtls/blob/mbedtls-2.28.2/ChangeLog
-
-(cherry picked from commit aac46d7460e525938f99ecef888217f37ad2cda9)
+(cherry picked from commit dbf1e1161aebd3645703315006b3222058266d6a)
 ---
- pkgs/development/libraries/mbedtls/default.nix | 4 ++--
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mbedtls/default.nix b/pkgs/development/libraries/mbedtls/default.nix
-index 2bd924d870c7..d6accade4e6c 100644
---- a/pkgs/development/libraries/mbedtls/default.nix
-+++ b/pkgs/development/libraries/mbedtls/default.nix
-@@ -15,13 +15,13 @@ stdenv.mkDerivation rec {
-   # versions. See
-   #  * https://github.com/NixOS/nixpkgs/pull/119838#issuecomment-822100428
-   #  * https://github.com/NixOS/nixpkgs/commit/0ee02a9d42b5fe1825b0f7cee7a9986bb4ba975d
--  version = "2.28.1"; # nixpkgs-update: no auto update
-+  version = "2.28.2"; # nixpkgs-update: no auto update
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index aae1cecc1a65..37717252cdf3 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ rec {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "108.0";
++    version = "108.0.1";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "fa800f62cca395a51b9a04373a27be48fc3860208e34ecf74d908127638d1eb8c41cf9898be6896777d408127d5c4b7104d9ee89c97da923b2dc6ea32186187e";
++      sha512 = "e6219ed6324422ec293ed96868738e056582bb9f7fb82e59362541f3465c6ebca806d26ecd801156b074c3675bd5a22507b1f1fa53eebf82b7dd35f2b1ff0625";
+     };
  
-   src = fetchFromGitHub {
-     owner = "ARMmbed";
-     repo = "mbedtls";
-     rev = "${pname}-${version}";
--    sha256 = "sha256-brbZB3fINDeVWXf50ct4bxYkoBVyD6bBBijZyFQSnyw=";
-+    sha256 = "sha256-rbWvPrFoY31QyW/TbMndPXTzAJS6qT/bo6J0IL6jRvQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja perl python3 ];
+     meta = {
