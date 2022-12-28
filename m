@@ -1,75 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/97] python310Packages.google-resumable-media: add optional-dependencies
-Date: Wed, 28 Dec 2022 12:14:36 +0000
-Message-ID: <208101.patch.72d9e7b7e8da@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/97] python310Packages.google-cloud-storage: 2.5.0 -> 2.7.0
+Date: Wed, 28 Dec 2022 12:14:37 +0000
+Message-ID: <208101.patch.4ce172cc2d7c@nixpkgs.nixlore.dev>
 In-Reply-To: <208101@nixpkgs.nixlore.dev>
 References: <208101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/72d9e7b7e8da292ae3d4f173dc6016bede9e5928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/4ce172cc2d7cec3871df1c4d27e1938d26e08b40
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/googleapis/python-storage/blob/v2.7.0/CHANGELOG.md
 ---
- .../google-resumable-media/default.nix        | 28 +++++++++++++++++--
- 1 file changed, 25 insertions(+), 3 deletions(-)
+ .../development/python-modules/google-cloud-storage/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/google-resumable-media/default.nix b/pkgs/development/python-modules/google-resumable-media/default.nix
-index 87bc0c3406af..b5e4de424b0c 100644
---- a/pkgs/development/python-modules/google-resumable-media/default.nix
-+++ b/pkgs/development/python-modules/google-resumable-media/default.nix
-@@ -1,27 +1,49 @@
- { lib
-+, aiohttp
- , buildPythonPackage
- , fetchPypi
- , google-auth
- , google-cloud-testutils
- , google-crc32c
- , mock
--, pytestCheckHook
- , pytest-asyncio
-+, pytestCheckHook
-+, pythonOlder
- , requests
- }:
+diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
+index 547a1e4c221a..541997fb72f0 100644
+--- a/pkgs/development/python-modules/google-cloud-storage/default.nix
++++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
+@@ -60,6 +60,7 @@ buildPythonPackage rec {
+     "test_list_buckets"
+     "test_open"
+     "test_anonymous_client_access_to_public_bucket"
++    "test_ctor_w_custom_endpoint_use_auth"
+   ];
  
- buildPythonPackage rec {
-   pname = "google-resumable-media";
-   version = "2.4.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-jVUYUC+SuezISsRneb1PCWlOyzujij58pzeobRXLyh8=";
-   };
- 
--  propagatedBuildInputs = [ google-auth google-crc32c requests ];
-+  propagatedBuildInputs = [
-+    google-auth
-+    google-crc32c
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    requests = [
-+      requests
-+    ];
-+    aiohttp = [
-+      aiohttp
-+    ];
-+  };
- 
--  checkInputs = [ google-cloud-testutils mock pytestCheckHook pytest-asyncio ];
-+  checkInputs = [
-+    google-cloud-testutils
-+    mock
-+    pytest-asyncio
-+    pytestCheckHook
-+  ] ++ passthru.optional-dependencies.requests;
+   disabledTestPaths = [
+@@ -68,6 +69,7 @@ buildPythonPackage rec {
+     "tests/system/test_bucket.py"
+     "tests/system/test_fileio.py"
+     "tests/system/test_kms_integration.py"
++    "tests/unit/test_transfer_manager.py"
+   ];
  
    preCheck = ''
-     # prevent shadowing imports
