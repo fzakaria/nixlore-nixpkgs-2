@@ -1,17 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please remove the game assets from Wargus
-Date: Wed, 28 Dec 2022 23:11:48 +0000
-Message-ID: <208078.c1366975089@nixpkgs.nixlore.dev>
-In-Reply-To: <208078@nixpkgs.nixlore.dev>
-References: <208078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raider: init at 1.3.1
+Date: Wed, 28 Dec 2022 23:12:01 +0000
+Message-ID: <208136.rc1058645137@nixpkgs.nixlore.dev>
+In-Reply-To: <208136.rc1058641623@nixpkgs.nixlore.dev>
+References: <208136@nixpkgs.nixlore.dev> <208136.rc1058641623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208078#issuecomment-1366975089
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208136#discussion_r1058645137
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was implying that because Warcraft 2 is still being sold, e.g. on GOG, and I am not aware of any time when the game was given away by Blizzard. Obviously I am not a lawyer, but I would not hold out my neck on this one.
+> diff --git a/pkgs/applications/misc/raider/default.nix b/pkgs/applications/misc/raider/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    ${glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Securely delete your files";
+> +    homepage = "https://apps.gnome.org/de/app/com.github.ADBeveridge.Raider";
 
-I agree with this, to be clear. It seems that the maintainer doesn't, though. So...
+The de link works for me. Is [this](https://apps.gnome.org/app/com.github.ADBeveridge.Raider/) link working for you?
