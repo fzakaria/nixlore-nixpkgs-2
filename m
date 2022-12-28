@@ -1,91 +1,61 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_047/100]_ocamlPackages.sha:_1.15.1_=E2=86=92_1.15.2?=
-Date: Wed, 28 Dec 2022 15:01:48 +0000
-Message-ID: <208115.patch.840afa4054c2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_048/100]_ocamlPackages.batteries:_3.5.1_=E2=86=92_3.6.0?=
+Date: Wed, 28 Dec 2022 15:01:49 +0000
+Message-ID: <208115.patch.df6e429f2748@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/840afa4054c26ff6556eb7a9f100f8c340cb1853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/df6e429f2748142b1cce9926a4c38b298fb5db5a
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 08d53175b4a4ae998fedbff70314906112dd311d)
+(cherry picked from commit 8a9769cb060320d9947987c2e862b3143c4c1caa)
 ---
- pkgs/development/compilers/haxe/default.nix       |  4 ++--
- .../ocaml-modules/plotkicadsch/default.nix        |  1 +
- pkgs/development/ocaml-modules/sha/default.nix    | 15 ++++++---------
- 3 files changed, 9 insertions(+), 11 deletions(-)
+ pkgs/development/ocaml-modules/batteries/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/haxe/default.nix b/pkgs/development/compilers/haxe/default.nix
-index 7a6c019c16da..6d97e7ada29f 100644
---- a/pkgs/development/compilers/haxe/default.nix
-+++ b/pkgs/development/compilers/haxe/default.nix
-@@ -11,7 +11,7 @@ let
-       ptmap
-       camlp5
-       sha
--      dune_2
-+      dune_3
-       luv
-       extlib
-     ] else if lib.versionAtLeast version "4.0"
-@@ -23,7 +23,7 @@ let
-       ptmap
-       camlp5
-       sha
--      dune_2
-+      dune_3
-       luv
-       extlib-1-7-7
-     ] else with ocaml-ng.ocamlPackages_4_05; [
-diff --git a/pkgs/development/ocaml-modules/plotkicadsch/default.nix b/pkgs/development/ocaml-modules/plotkicadsch/default.nix
-index e08fcdfeb2f3..27b3a0ac5ee7 100644
---- a/pkgs/development/ocaml-modules/plotkicadsch/default.nix
-+++ b/pkgs/development/ocaml-modules/plotkicadsch/default.nix
-@@ -17,6 +17,7 @@
+diff --git a/pkgs/development/ocaml-modules/batteries/default.nix b/pkgs/development/ocaml-modules/batteries/default.nix
+index a6536865d884..f9cb31e9ca9c 100644
+--- a/pkgs/development/ocaml-modules/batteries/default.nix
++++ b/pkgs/development/ocaml-modules/batteries/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, ocaml, findlib, ocamlbuild, qtest, qcheck, num, ounit
++{ stdenv, lib, fetchFromGitHub, ocaml, findlib, ocamlbuild, qtest, qcheck, num, camlp-streams
+ , doCheck ? lib.versionAtLeast ocaml.version "4.08" && !stdenv.isAarch64
+ }:
  
- buildDunePackage rec {
-   pname = "plotkicadsch";
-+  duneVersion = "3";
+@@ -8,18 +8,18 @@ else
  
-   inherit (kicadsch) src version;
+ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-batteries";
+-  version = "3.5.1";
++  version = "3.6.0";
  
-diff --git a/pkgs/development/ocaml-modules/sha/default.nix b/pkgs/development/ocaml-modules/sha/default.nix
-index 4cbb658b6549..4d400d32844a 100644
---- a/pkgs/development/ocaml-modules/sha/default.nix
-+++ b/pkgs/development/ocaml-modules/sha/default.nix
-@@ -1,25 +1,22 @@
--{ lib, fetchurl, buildDunePackage, stdlib-shims, dune-configurator, ounit }:
-+{ lib, fetchurl, buildDunePackage, stdlib-shims, ounit2 }:
- 
- buildDunePackage rec {
-   pname = "sha";
--  version = "1.15.1";
-+  version = "1.15.2";
-+  duneVersion = "3";
- 
-   src = fetchurl {
--    url = "https://github.com/djs55/ocaml-${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
--    sha256 = "sha256-cRtjydvwgXgimi6F3C48j7LrWgfMO6m9UJKjKlxvp0Q=";
-+    url = "https://github.com/djs55/ocaml-${pname}/releases/download/${version}/${pname}-${version}.tbz";
-+    hash = "sha256-P71Xs5p8QAaOtBrh7MuhQJOL6144BqTLvXlZOyGD/7c=";
+   src = fetchFromGitHub {
+     owner = "ocaml-batteries-team";
+     repo = "batteries-included";
+     rev = "v${version}";
+-    sha256 = "sha256-lLlpsg1v7mYFJ61rTdLV2v8/McK1R4HDTTuyka48aBw=";
++    hash = "sha256-D/0h0/70V8jmzHIUR6i2sT2Jz9/+tfR2dQgp4Bxtimc=";
    };
  
--  useDune2 = true;
--
--  buildInputs = [ dune-configurator ];
--
-   propagatedBuildInputs = [
-     stdlib-shims
-   ];
+   nativeBuildInputs = [ ocaml findlib ocamlbuild ];
+-  checkInputs = [ qtest ounit qcheck ];
+-  propagatedBuildInputs = [ num ];
++  checkInputs = [ qtest qcheck ];
++  propagatedBuildInputs = [ camlp-streams num ];
  
-   doCheck = true;
-   checkInputs = [
--    ounit
-+    ounit2
-   ];
+   strictDeps = !doCheck;
  
-   meta = with lib; {
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+   createFindlibDestdir = true;
+ 
+   meta = {
+-    homepage = "http://batteries.forge.ocamlcore.org/";
++    homepage = "https://ocaml-batteries-team.github.io/batteries-included/hdoc2/";
+     description = "OCaml Batteries Included";
+     longDescription = ''
+       A community-driven effort to standardize on an consistent, documented,
