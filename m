@@ -1,39 +1,56 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] nixVersions.nix_2_12: init at 2.12.0
-Date: Wed, 28 Dec 2022 15:01:08 +0000
-Message-ID: <208115.patch.84c265d668aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] element-{web,desktop}: 1.11.15 -> 1.11.16
+Date: Wed, 28 Dec 2022 15:01:09 +0000
+Message-ID: <208115.patch.34cf67883ed7@nixpkgs.nixlore.dev>
 In-Reply-To: <208115@nixpkgs.nixlore.dev>
 References: <208115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/84c265d668aa4972a0c40c1bc0ffcfe4a2a90fac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208115/commits/34cf67883ed72da691b8c7ac33c3c41e2daaed17
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nix/releases/tag/2.12.0
-(cherry picked from commit 343503b44c60a5809b51348b688585a64df6ae1b)
----
- pkgs/tools/package-management/nix/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ChangeLog web: https://github.com/vector-im/element-web/releases/tag/v1.11.16
+ChangeLog desktop: https://github.com/vector-im/element-desktop/releases/tag/v1.11.16
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index c2d016a1bc33..d1992725e796 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -119,6 +119,14 @@ in lib.makeExtensible (self: {
-     ];
-   };
+(cherry picked from commit 8e832b78fdb99c22e254a001028f84a5cb1a81ee)
+---
+ .../instant-messengers/element/element-desktop.nix     |  5 +++++
+ .../networking/instant-messengers/element/pin.json     | 10 +++++-----
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index e192e33c4969..55d8227f5759 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -57,6 +57,11 @@ stdenv.mkDerivation rec {
+     runHook postConfigure
+   '';
  
-+  nix_2_12 = common {
-+    version = "2.12.0";
-+    sha256 = "sha256-sQ9C101CL/eVN5JgH91ozHFWU4+bXr8/Fi/8NQk6xRI=";
-+    patches = [
-+      ./patches/flaky-tests.patch
-+    ];
-+  };
++  # Only affects unused scripts in $out/share/element/electron/scripts. Also
++  # breaks because there are some `node`-scripts with a `npx`-shebang and
++  # this shouldn't be in the closure just for unused scripts.
++  dontPatchShebangs = true;
 +
-   stable = self.nix_2_11;
+   buildPhase = ''
+     runHook preBuild
  
-   unstable = self.stable;
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
+index d3d4eb06ba1d..c92532b74b82 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.json
++++ b/pkgs/applications/networking/instant-messengers/element/pin.json
+@@ -1,7 +1,7 @@
+ {
+-  "version": "1.11.15",
+-  "desktopSrcHash": "l+IjI3uvnOjaJA6IszDSuOO08SMqbUf8rI/u12g5Rxo=",
+-  "desktopYarnHash": "024vd7xiwialfrag325558qjrqlfxzy9xq7jb15ysawand1k2xyv",
+-  "webSrcHash": "YLQ4z333RMx9qyVRTBbDCWLTy5QqLlHmYpmOa8vlCbg=",
+-  "webYarnHash": "1ll2sj9q3h2b76383bqv8a8ckqlk8b131zwx223fnz8mfqsc9br0"
++  "version": "1.11.16",
++  "desktopSrcHash": "EeED62HRpaWN91yxcDvwwNUWmDRU38lyT5ba1S4go6Q=",
++  "desktopYarnHash": "1f0bghcbzab2dkvxmvhhc0dzyk3js09v2sh93gsjsq9mkhld1k0w",
++  "webSrcHash": "T6UcGNm4i+Nc4Yk/mVFc4L9jxWQtOpjps1ZtEhilHW0=",
++  "webYarnHash": "1jyzym34lzadniqrysbm1m5agw03hzw6ymmdxpbay38afrhrciyk"
+ }
