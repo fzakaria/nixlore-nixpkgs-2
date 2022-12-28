@@ -1,16 +1,29 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "m-bdf" <m-bdf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HIP: can't use GPU with official Tensorflow or PyTorch ROCM containers with Ryzen 5600G
-Date: Wed, 28 Dec 2022 01:16:04 +0000
-Message-ID: <207109.c1366298845@nixpkgs.nixlore.dev>
-In-Reply-To: <207109@nixpkgs.nixlore.dev>
-References: <207109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-monitored: init + nixos module
+Date: Wed, 28 Dec 2022 02:05:15 +0000
+Message-ID: <207108.rc1058013521@nixpkgs.nixlore.dev>
+In-Reply-To: <207108.patch.5dddc10db996@nixpkgs.nixlore.dev>
+References: <207108@nixpkgs.nixlore.dev> <207108.patch.5dddc10db996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207109#issuecomment-1366298845
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207108#discussion_r1058013521
+X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do have my user in the "video" and "render" groups, just in case that solves your issue, but I doubt it.
-https://www.gabriel.urdhr.fr/2022/08/28/trying-to-run-stable-diffusion-on-amd-ryzen-5-5600g also suggests adding your user to "render".
+> diff --git a/nixos/modules/programs/nix-monitored.nix b/nixos/modules/programs/nix-monitored.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +        This package can be selected with `which -a nix`.
+> +      '';
+> +      default = pkgs.nix;
+> +      defaultText = literalExpression "pkgs.nix";
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf config.nix.monitored.enable {
+
+```suggestion
+  config = lib.mkIf cfg.enable {
+```
