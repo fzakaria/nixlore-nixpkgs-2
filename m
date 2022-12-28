@@ -1,85 +1,105 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/97] python310Packages.google-cloud-storage: add changelog to meta
-Date: Wed, 28 Dec 2022 12:14:30 +0000
-Message-ID: <208101.patch.561aad508e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/97] python310Packages.google-cloud-kms: add changelog to meta
+Date: Wed, 28 Dec 2022 12:14:31 +0000
+Message-ID: <208101.patch.3ef0bf53425b@nixpkgs.nixlore.dev>
 In-Reply-To: <208101@nixpkgs.nixlore.dev>
 References: <208101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/561aad508e3012a8abddaec5e35aca86b34adfb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101/commits/3ef0bf53425bbafbc658ed9d1010e7ce9ef9513a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google-cloud-automl/default.nix            | 18 ++++++++++++++++--
- .../google-cloud-storage/default.nix           |  7 +++++--
- 2 files changed, 21 insertions(+), 4 deletions(-)
+ .../python-modules/google-cloud-kms/default.nix |  7 ++++++-
+ .../google-cloud-storage/default.nix            | 17 +++++++++++++----
+ 2 files changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-automl/default.nix b/pkgs/development/python-modules/google-cloud-automl/default.nix
-index d46b7aee48dc..b9d26e922a77 100644
---- a/pkgs/development/python-modules/google-cloud-automl/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-automl/default.nix
-@@ -11,6 +11,8 @@
- , pytest-asyncio
+diff --git a/pkgs/development/python-modules/google-cloud-kms/default.nix b/pkgs/development/python-modules/google-cloud-kms/default.nix
+index 0173f38c184c..8029e84a3dd0 100644
+--- a/pkgs/development/python-modules/google-cloud-kms/default.nix
++++ b/pkgs/development/python-modules/google-cloud-kms/default.nix
+@@ -8,15 +8,19 @@
  , mock
- , pythonOlder
-+, pandas
-+, google-cloud-storage
+ , proto-plus
+ , pytest-asyncio
++, pythonOlder
  }:
  
  buildPythonPackage rec {
-@@ -27,9 +29,21 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     google-api-core
--    libcst
-     proto-plus
--  ];
-+    protobuf
-+  ] ++ google-api-core.optional-dependencies.grpc;
+   pname = "google-cloud-kms";
+   version = "2.12.3";
++  format = "setuptools";
 +
-+  passthru.optional-dependencies = {
-+    libcst = [
-+      libcst
-+    ];
-+    pandas = [
-+      pandas
-+    ];
-+    storage = [
-+      google-cloud-storage
-+    ];
-+  };
++  disabled = pythonOlder "3.7";
  
-   checkInputs = [
-     google-cloud-storage
-diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
-index 84f489a220b6..e8a2c01b0766 100644
---- a/pkgs/development/python-modules/google-cloud-storage/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-ooWxYH4B8HY9ybWj0GQqUnfiFXzLCqyXGGZsocV9Od0=";
++    hash = "sha256-ooWxYH4B8HY9ybWj0GQqUnfiFXzLCqyXGGZsocV9Od0=";
+   };
  
--  # disable tests which require credentials and network access
-+  # Disable tests which require credentials and network access
-   disabledTests = [
-     "create"
-     "download"
-@@ -69,11 +69,14 @@ buildPythonPackage rec {
-     rm tests/conformance/test_conformance.py
-   '';
- 
--  pythonImportsCheck = [ "google.cloud.storage" ];
-+  pythonImportsCheck = [
-+    "google.cloud.storage"
-+  ];
- 
+   propagatedBuildInputs = [ grpc-google-iam-v1 google-api-core libcst proto-plus ];
+@@ -34,6 +38,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Google Cloud Storage API client library";
-     homepage = "https://github.com/googleapis/python-storage";
-+    changelog = "https://github.com/googleapis/python-storage/blob/v${version}/CHANGELOG.md";
+     description = "Cloud Key Management Service (KMS) API API client library";
+     homepage = "https://github.com/googleapis/python-kms";
++    changelog = "https://github.com/googleapis/python-kms/blob/v${version}/CHANGELOG.md";
      license = licenses.asl20;
      maintainers = with maintainers; [ SuperSandro2000 ];
    };
+diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
+index e8a2c01b0766..547a1e4c221a 100644
+--- a/pkgs/development/python-modules/google-cloud-storage/default.nix
++++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
+@@ -1,35 +1,44 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytestCheckHook
+ , google-auth
+-, google-cloud-iam
+ , google-cloud-core
++, google-cloud-iam
+ , google-cloud-kms
+ , google-cloud-testutils
+ , google-resumable-media
+ , mock
++, protobuf
++, pytestCheckHook
+ , pythonOlder
++, requests
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-storage";
+-  version = "2.5.0";
++  version = "2.7.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-OC80uR3iIS48LntA7AedJ+4uPbuumbdbG82MYwY84jU=";
++    hash = "sha256-GsLVjS1pPLE0HrxIZZo1J753jZ4tiYlpeidGAlko/xc=";
+   };
+ 
+   propagatedBuildInputs = [
+     google-auth
+     google-cloud-core
+     google-resumable-media
++    requests
+   ];
+ 
++  passthru.optional-dependencies = {
++    protobuf = [
++      protobuf
++    ];
++  };
++
+   checkInputs = [
+     google-cloud-iam
+     google-cloud-kms
