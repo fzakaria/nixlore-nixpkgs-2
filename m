@@ -1,17 +1,15 @@
-From: "Xyz00777" <Xyz00777@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freshrss installation is not working
-Date: Wed, 28 Dec 2022 00:43:03 +0000
-Message-ID: <207728.c1366286850@nixpkgs.nixlore.dev>
-In-Reply-To: <207728@nixpkgs.nixlore.dev>
-References: <207728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-stage-1: Improve test-instrumentation output
+Date: Wed, 28 Dec 2022 00:43:04 +0000
+Message-ID: <207801.merged.1672188184@nixpkgs.nixlore.dev>
+In-Reply-To: <207801@nixpkgs.nixlore.dev>
+References: <207801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207728#issuecomment-1366286850
-X-GitHub-Login: Xyz00777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207801
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still dont create the folder automaticly and give it the correct user. also same permissions error than before.
-its working when i manually create the /mnt/freshrss folder and give it to freshrss:freshrss.
-greetings.
+Merged into master as 18be00a2d947ad5dd2ff6884223750f7d2e3c37e.
