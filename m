@@ -1,26 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stylish: init at unstable-2022-12-05
-Date: Thu, 29 Dec 2022 12:42:11 +0000
-Message-ID: <208224.rc1058931134@nixpkgs.nixlore.dev>
-In-Reply-To: <208224.patch.66a0e92362a6@nixpkgs.nixlore.dev>
-References: <208224@nixpkgs.nixlore.dev> <208224.patch.66a0e92362a6@nixpkgs.nixlore.dev>
+Date: Thu, 29 Dec 2022 12:43:19 +0000
+Message-ID: <208224.rc1058931669@nixpkgs.nixlore.dev>
+In-Reply-To: <208224.patch.e772351a7267@nixpkgs.nixlore.dev>
+References: <208224@nixpkgs.nixlore.dev> <208224.patch.e772351a7267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208224#discussion_r1058931134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208224#discussion_r1058931669
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13718,6 +13718,12 @@
->      githubId = 66133083;
->      name = "Tomas Bravo";
->    };
-> +  tchab = {
+> diff --git a/pkgs/applications/misc/stylish/default.nix b/pkgs/applications/misc/stylish/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "stylish";
+> +  version = "0.0.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "thevinter";
+> +    repo = "styli.sh";
+> +    rev = "d595412a949c6cdc7e151ae0cf929aa1958aa7f1";
 
-The maintainers list deserves its own commit.
-
-No need for a PR, just split this in a new commit with the title `maintainers: add tchab`.
-
-Tutorial: https://stackoverflow.com/questions/6217156/break-a-previous-commit-into-multiple-commits
+They do not use Git tags? It should be something like `rev = version;`
