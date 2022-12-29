@@ -1,33 +1,19 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] OVMF: add suffix for i686
-Date: Thu, 29 Dec 2022 20:47:06 +0000
-Message-ID: <208277.patch.9b0415174eaa@nixpkgs.nixlore.dev>
-In-Reply-To: <208277@nixpkgs.nixlore.dev>
-References: <208277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: 0.5.0 -> 0.5.2
+Date: Thu, 29 Dec 2022 20:50:14 +0000
+Message-ID: <208094.c1367578409@nixpkgs.nixlore.dev>
+In-Reply-To: <208094@nixpkgs.nixlore.dev>
+References: <208094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208277/commits/9b0415174eaa91d5ab5cafee8f43b7d490e6e487
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208094#issuecomment-1367578409
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes eval of the ZFS NixOS tests on i686.
+@pecigonzalo Thank you for the info. I quickly scanned the [release notes of colima v0.5.0](https://github.com/abiosoft/colima/releases/tag/v0.5.0) and found:
 
-Fixes: 22b6f785a7a ("nixos/tests/zfs: Represent real world usage better")
----
- pkgs/applications/virtualization/OVMF/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Support for virtiofs volumes (requires macOS 13 and Lima v0.14.0).
 
-diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index 1e2e8c764a9e..201d11e59742 100644
---- a/pkgs/applications/virtualization/OVMF/default.nix
-+++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -21,6 +21,7 @@ let
-   version = lib.getVersion edk2;
- 
-   suffixes = {
-+    i686 = "FV/OVMF";
-     x86_64 = "FV/OVMF";
-     aarch64 = "FV/AAVMF";
-   };
+So let's head over to https://github.com/NixOS/nixpkgs/pull/206285 review it and bring it to master.
