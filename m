@@ -1,39 +1,38 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] openjfx11: remove unnecessary NIX_CFLAGS_COMPILE options
-Date: Thu, 29 Dec 2022 19:27:59 +0000
-Message-ID: <208268.patch.976849f2e693@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] openjfx11: remove gtk2
+Date: Thu, 29 Dec 2022 19:28:00 +0000
+Message-ID: <208268.patch.45d339096f07@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/976849f2e693549ce96a65ae75c5a3c03e5742fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/45d339096f07cfa283d4b4034291d20f3582a7dd
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/openjfx/11.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ pkgs/development/compilers/openjdk/openjfx/11.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
-index 21a85295453d..d5ec912bfed6 100644
+index d5ec912bfed6..276767fa37a8 100644
 --- a/pkgs/development/compilers/openjdk/openjfx/11.nix
 +++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
-@@ -14,16 +14,6 @@ let
-     java = openjdk11-bootstrap;
-   });
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub, writeText, gradle_7, pkg-config, perl, cmake
+-, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib, ffmpeg_4-headless, python3, ruby, icu68
++, gperf, gtk3, libXtst, libXxf86vm, glib, alsa-lib, ffmpeg_4-headless, python3, ruby, icu68
+ , openjdk11-bootstrap
+ , withMedia ? true
+ , withWebKit ? false
+@@ -24,7 +24,7 @@ let
+       sha256 = "sha256-46DjIzcBHkmp5vnhYnLu78CG72bIBRM4A6mgk2OLOko=";
+     };
  
--  NIX_CFLAGS_COMPILE = [
--    # avoids errors about deprecation of GTypeDebugFlags, GTimeVal, etc.
--    "-DGLIB_DISABLE_DEPRECATION_WARNINGS"
--    # glib-2.62 deprecations
--    # -fcommon: gstreamer workaround for -fno-common toolchains:
--    #   ld: gsttypefindelement.o:(.bss._gst_disable_registry_cache+0x0): multiple definition of
--    #     `_gst_disable_registry_cache'; gst.o:(.bss._gst_disable_registry_cache+0x0): first defined here
--    "-fcommon"
--  ];
--
-   makePackage = args: stdenv.mkDerivation ({
-     version = "${major}${update}-${build}";
+-    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
++    buildInputs = [ gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
+     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
  
+     dontUseCmakeConfigure = true;
