@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] libvirt-glib: remove obsolete gobject-introspection build input
-Date: Thu, 29 Dec 2022 19:28:38 +0000
-Message-ID: <208268.patch.fcda6023e277@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] polkit: remove obsolete gobject-introspection build input
+Date: Thu, 29 Dec 2022 19:28:39 +0000
+Message-ID: <208268.patch.c4dc6ca63561@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/fcda6023e277f186f5dd34c6f2eeba3c7d34520a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/c4dc6ca63561e6d9b70ab093e5cd685dfe0c97e2
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,19 +24,18 @@ on, like ghcjs.
 Tested building natively on x86_64-linux, in
 pkgsCross.aarch64-multiplatform, and in pkgsCross.ghcjs.buildPackages.
 ---
- pkgs/development/libraries/libvirt-glib/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/libraries/polkit/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libvirt-glib/default.nix b/pkgs/development/libraries/libvirt-glib/default.nix
-index 566a1c1b83fa..cff3b32cb7b2 100644
---- a/pkgs/development/libraries/libvirt-glib/default.nix
-+++ b/pkgs/development/libraries/libvirt-glib/default.nix
-@@ -55,8 +55,6 @@ stdenv.mkDerivation rec {
-     libxml2
-   ] ++ lib.optionals stdenv.isLinux [
-     libcap_ng
--  ] ++ lib.optionals withIntrospection [
--    gobject-introspection
+diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+index 5c67eb1b65db..ec05f890f779 100644
+--- a/pkgs/development/libraries/polkit/default.nix
++++ b/pkgs/development/libraries/polkit/default.nix
+@@ -90,7 +90,6 @@ stdenv.mkDerivation rec {
    ];
  
-   strictDeps = true;
+   buildInputs = [
+-    gobject-introspection
+     expat
+     pam
+     dbus
