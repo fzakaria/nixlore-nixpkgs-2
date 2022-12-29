@@ -1,17 +1,15 @@
-From: "HiPhish" <HiPhish@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please remove the game assets from Wargus
-Date: Thu, 29 Dec 2022 10:09:37 +0000
-Message-ID: <208078.c1367209086@nixpkgs.nixlore.dev>
-In-Reply-To: <208078@nixpkgs.nixlore.dev>
-References: <208078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aiohomekit: 2.4.1 -> 2.4.2
+Date: Thu, 29 Dec 2022 10:22:04 +0000
+Message-ID: <208207.merged.1672309324@nixpkgs.nixlore.dev>
+In-Reply-To: <208207@nixpkgs.nixlore.dev>
+References: <208207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208078#issuecomment-1367209086
-X-GitHub-Login: HiPhish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208207
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@astro Can you please explain why you are requiring the game assets in the package definition to begin with? They are not necessary to compile the engine. What if my version of the game has a different checksum because it is from a different region?
-
-@ehmry Especially because we are not lawyers I believe it better to err on the side of caution.
+Merged into master as 5932f05b280d59d6945e72cc9a5b4e79bac088f2.
