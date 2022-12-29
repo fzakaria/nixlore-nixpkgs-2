@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pandas: 1.4.4 -> 1.5.2
-Date: Thu, 29 Dec 2022 12:07:19 +0000
-Message-ID: <201898.c1367274559@nixpkgs.nixlore.dev>
-In-Reply-To: <201898@nixpkgs.nixlore.dev>
-References: <201898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.proxy-py: disable failing tests
+Date: Thu, 29 Dec 2022 14:13:51 +0000
+Message-ID: <201921.c1367357276@nixpkgs.nixlore.dev>
+In-Reply-To: <201921@nixpkgs.nixlore.dev>
+References: <201921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201898#issuecomment-1367274559
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201921#issuecomment-1367357276
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3.pkgs.pandas python3Packages.fastparquet
+Result of `nixpkgs-review pr 201921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.proxy-py
+- python39Packages.proxy-py
