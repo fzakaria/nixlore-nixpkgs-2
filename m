@@ -1,72 +1,84 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.nanoid: init at 2.0.0
-Date: Thu, 29 Dec 2022 13:35:19 +0000
-Message-ID: <208232.patch.73f51168cbe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.syrupy: init at 3.0.6
+Date: Thu, 29 Dec 2022 13:35:20 +0000
+Message-ID: <208232.patch.51dd1f3ed5a6@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/73f51168cbe06c8797ca7f275493e5d545e58d27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/51dd1f3ed5a61a770718d5f5a479d61bf9b75752
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nanoid/default.nix         | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/nanoid/default.nix
+ .../python-modules/syrupy/default.nix         | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/syrupy/default.nix
 
-diff --git a/pkgs/development/python-modules/nanoid/default.nix b/pkgs/development/python-modules/nanoid/default.nix
+diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
 new file mode 100644
-index 000000000000..495e7337f877
+index 000000000000..c3430a2d6f90
 --- /dev/null
-+++ b/pkgs/development/python-modules/nanoid/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/syrupy/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, poetry-core
++, pytest
++, colored
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nanoid";
-+  version = "2.0.0";
-+  format = "setuptools";
++  pname = "syrupy";
++  version = "3.0.6";
++  format = "pyproject";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-WoDK1enG6a46Qfovs0rhiffLQgsqXY+CvZ0jRm5O+mg=";
++  src = fetchFromGitHub {
++    owner = "tophat";
++    repo = "syrupy";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-8DdPgah1cWVY9YZT78otlAv7X00iwxfi+Fkn3OmLgeM=";
 +  };
 +
-+  doCheck = false; # tests not in sdist, git not tagged
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  buildInputs = [
++    pytest
++  ];
++
++  propagatedBuildInputs = [
++    colored
++  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [
-+    "nanoid"
-+  ];
-+
 +  meta = with lib; {
-+    description = "A tiny, secure, URL-friendly, unique string ID generator for Python";
-+    homepage = "https://github.com/puyuan/py-nanoid";
-+    license = licenses.mit;
++    changelog = "https://github.com/tophat/syrupy/releases/tag/v${version}";
++    description = "Pytest Snapshot Test Utility";
++    homepage = "https://github.com/tophat/syrupy";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da85f0e3352d..d2efbb0de3bf 100644
+index d2efbb0de3bf..d05eba3a8407 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6088,6 +6088,8 @@ self: super: with self; {
+@@ -11007,6 +11007,8 @@ self: super: with self; {
  
-   nampa = callPackage ../development/python-modules/nampa { };
+   sysv_ipc = callPackage ../development/python-modules/sysv_ipc { };
  
-+  nanoid = callPackage ../development/python-modules/nanoid { };
++  syrupy = callPackage ../development/python-modules/syrupy { };
 +
-   nanoleaf = callPackage ../development/python-modules/nanoleaf { };
+   tableaudocumentapi = callPackage ../development/python-modules/tableaudocumentapi { };
  
-   nomadnet = callPackage ../development/python-modules/nomadnet { };
+   tables = callPackage ../development/python-modules/tables { };
