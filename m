@@ -1,39 +1,46 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.mayavi: 4.8.0 -> 4.8.1, add darwin support
-Date: Thu, 29 Dec 2022 11:48:52 +0000
-Message-ID: <208223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.envisage: fix runtime error
+Date: Thu, 29 Dec 2022 11:48:53 +0000
+Message-ID: <208223.patch.c5baf7db7f31@nixpkgs.nixlore.dev>
+In-Reply-To: <208223@nixpkgs.nixlore.dev>
+References: <208223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208223/commits/c5baf7db7f31177ec6ad2aa1e10884b7af24ed12
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208223
-base-commit: 904f07f5950a31bae7990c5d6ba94f0d2c148004
+ pkgs/development/python-modules/envisage/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/envisage/default.nix b/pkgs/development/python-modules/envisage/default.nix
+index 9f5cfc2d3e0c..cf7ab6cbab03 100644
+--- a/pkgs/development/python-modules/envisage/default.nix
++++ b/pkgs/development/python-modules/envisage/default.nix
+@@ -2,6 +2,7 @@
+ , apptools
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , ipython
+ , pytestCheckHook
+ , pythonAtLeast
+@@ -22,6 +23,15 @@ buildPythonPackage rec {
+     sha256 = "sha256-AATsUNcYLB4vtyvuooAMDZx8p5fayijb6yJoUKTCW40=";
+   };
+ 
++  patches = [
++    # TODO: remove on next release
++    (fetchpatch {
++      name = "fix-mistake-in-menu-group-specification.patch";
++      url = "https://github.com/enthought/envisage/commit/f23ea3864a5f6ffca665d47dec755992e062029b.patch";
++      sha256 = "sha256-l4CWB4jRkSmoTDoV8CtP2w87Io2cLINKfOSaSPy7cXE=";
++    })
++  ];
++
+   # for the optional dependency ipykernel, only versions < 6 are
+   # supported, so it's not included in the tests, and not propagated
+   propagatedBuildInputs = [
