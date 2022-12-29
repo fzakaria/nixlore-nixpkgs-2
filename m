@@ -1,41 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.ssdp: 1.1.0 -> 1.1.1
-Date: Thu, 29 Dec 2022 13:35:00 +0000
-Message-ID: <208232.patch.e207360d518a@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.statsd: 3.3.0 -> 4.0.1
+Date: Thu, 29 Dec 2022 13:35:01 +0000
+Message-ID: <208232.patch.00a1031c62c2@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/e207360d518ab1115548cdbd89894b7f82220af3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/00a1031c62c2557b6f2ad1b5a3c15a8bc8cff790
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ssdp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/statsd/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ssdp/default.nix b/pkgs/development/python-modules/ssdp/default.nix
-index bd73a6abaead..b21f043f0b5e 100644
---- a/pkgs/development/python-modules/ssdp/default.nix
-+++ b/pkgs/development/python-modules/ssdp/default.nix
-@@ -9,15 +9,15 @@
+diff --git a/pkgs/development/python-modules/statsd/default.nix b/pkgs/development/python-modules/statsd/default.nix
+index da455c02d670..3f9caa13132e 100644
+--- a/pkgs/development/python-modules/statsd/default.nix
++++ b/pkgs/development/python-modules/statsd/default.nix
+@@ -1,19 +1,25 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, setuptools
+ , nose
+ , mock
+ }:
  
  buildPythonPackage rec {
-   pname = "ssdp";
--  version = "1.1.0";
-+  version = "1.1.1";
+   pname = "statsd";
+-  version = "3.3.0";
++  version = "4.0.1";
++  format = "pyproject";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "codingjoe";
-     repo = pname;
--    rev = version;
--    sha256 = "19d2b5frpq2qkfkpz173wpjk5jwhkjpk75p8q92nm8iv41nrzljy";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-D2mww3sEc2SvufWNmT450a2CW+ogROn3RHypljkebuY=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "07yxnlalvcglgwa9pjs1clwrmwx7a4575jai7q05jz3g4i6dprp3";
++    hash = "sha256-mXY9qBv+qNr2s9ItEarMsBqND1LqUh2qs351ikyn0Sg=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   checkInputs = [ nose mock ];
+ 
+   patchPhase = ''
