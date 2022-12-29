@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.twitchapi: 2.5.7.1 -> 3.2.1
-Date: Thu, 29 Dec 2022 13:35:39 +0000
-Message-ID: <208232.patch.fcbec3c53318@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.typed-settings: 1.1.1 -> 2.0.0
+Date: Thu, 29 Dec 2022 13:35:40 +0000
+Message-ID: <208232.patch.96994cfea89b@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/fcbec3c53318137c723af2e4ced3d031e604727c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/96994cfea89b1492662b1383448f1c6c314354b8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/twitchapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/typed-settings/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twitchapi/default.nix b/pkgs/development/python-modules/twitchapi/default.nix
-index 9427d39c20af..96fdbd249746 100644
---- a/pkgs/development/python-modules/twitchapi/default.nix
-+++ b/pkgs/development/python-modules/twitchapi/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/typed-settings/default.nix b/pkgs/development/python-modules/typed-settings/default.nix
+index 81ca0bfd0bf3..f866e631a089 100644
+--- a/pkgs/development/python-modules/typed-settings/default.nix
++++ b/pkgs/development/python-modules/typed-settings/default.nix
+@@ -13,13 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "twitchapi";
--  version = "2.5.7.1";
-+  version = "3.2.1";
- 
+   pname = "typed-settings";
+-  version = "1.1.1";
++  version = "2.0.0";
+   format = "pyproject";
    disabled = pythonOlder "3.7";
  
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "twitchAPI";
-     inherit version;
--    hash = "sha256-ZhmzrHWbwoHL+9FdkVoc+GGxH1v2j7rB/3ZiaWu9kjQ=";
-+    hash = "sha256-E01LkuTnHy2R4Vdr2iLNi7f8KjsIRoDHokyjLAnWieM=";
+-    inherit pname version;
+-    sha256 = "sha256-fbo4oj84j7Vkz2V6B/EqoyRl9OutSpm5Ko9Tctu2DYM=";
++    pname = "typed_settings";
++    inherit version;
++    hash = "sha256-o0cPD/7/DS9aUtLDA1YhxKrxUDE7Elv4B7zlKVSsFJQ=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
