@@ -1,33 +1,51 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] pdfsam-basic: enable JavaFX
-Date: Thu, 29 Dec 2022 19:28:17 +0000
-Message-ID: <208268.patch.3be06e76e319@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] doc: document openjdk changes
+Date: Thu, 29 Dec 2022 19:28:18 +0000
+Message-ID: <208268.patch.e5f214ff21be@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/3be06e76e3193cc34516aa3eba2cf8b6bc19a609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/e5f214ff21be5c5f722d11088a5437f42f0e82dc
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../doc/manual/from_md/release-notes/rl-2305.section.xml  | 8 ++++++++
+ nixos/doc/manual/release-notes/rl-2305.section.md         | 2 ++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1c2fadf4307f..660f979d026c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31675,7 +31675,9 @@ with pkgs;
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+index 1ae5fede272b..274b0a4685bf 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+@@ -851,6 +851,14 @@
+           value of this setting.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>openjdk</literal> from version 11 and above is not
++          build with <literal>openjfx</literal> (i.e.: JavaFX) support
++          by default anymore. You can re-enable it by overriding, e.g.:
++          <literal>openjdk11.override { enableJavaFX = true; };</literal>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://xastir.org/index.php/Main_Page">Xastir</link>
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 2977a9e6a1c7..bebabd1f98af 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -211,6 +211,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-   pdfdiff = callPackage ../applications/misc/pdfdiff { };
+ - The new option `services.tailscale.useRoutingFeatures` controls various settings for using Tailscale features like exit nodes and subnet routers. If you wish to use your machine as an exit node, you can set this setting to `server`, otherwise if you wish to use an exit node you can set this setting to `client`. The strict RPF warning has been removed as the RPF will be loosened automatically based on the value of this setting.
  
--  pdfsam-basic = callPackage ../applications/misc/pdfsam-basic { };
-+  pdfsam-basic = callPackage ../applications/misc/pdfsam-basic {
-+    jdk11 = openjdk11.override { enableJavaFX = true; };
-+  };
++- `openjdk` from version 11 and above is not build with `openjfx` (i.e.: JavaFX) support by default anymore. You can re-enable it by overriding, e.g.: `openjdk11.override { enableJavaFX = true; };`.
++
+ - [Xastir](https://xastir.org/index.php/Main_Page) can now access AX.25 interfaces via the `libax25` package.
  
-   mupdf = callPackage ../applications/misc/mupdf { };
-   mupdf_1_17 = callPackage ../applications/misc/mupdf/1.17.nix { };
+ - `nixos-version` now accepts `--configuration-revision` to display more information about the current generation revision
