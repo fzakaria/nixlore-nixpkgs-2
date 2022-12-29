@@ -1,17 +1,19 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "luizirber" <luizirber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Linux kernel updates 2022-12-23
-Date: Thu, 29 Dec 2022 18:47:15 +0000
-Message-ID: <207392.c1367518379@nixpkgs.nixlore.dev>
-In-Reply-To: <207392@nixpkgs.nixlore.dev>
-References: <207392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] python3Packages.tox: 3.27.1 -> 4.0.16
+Date: Thu, 29 Dec 2022 19:41:55 +0000
+Message-ID: <207364.c1367543979@nixpkgs.nixlore.dev>
+In-Reply-To: <207364@nixpkgs.nixlore.dev>
+References: <207364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207392#issuecomment-1367518379
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207364#issuecomment-1367543979
+X-GitHub-Login: luizirber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just a remind, there's a known BTRFS bug in 6.1.1 which forced switch to readonly after a lot of disk writes.
+> Please split into one commit per package with correctly formatted committ messages, e.g. `python310Packages.tox: 3.27.1 -> 4.0.16`.
 
-:thinking: Oops, NVM. It seems only exists in 6.2 but not 6.1.1.
+Broke into one commit per message, and rebased to `python-updates` instead of `staging`.
+
+Should I mark it ready to review and run more CI checks?
