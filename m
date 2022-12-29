@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] gpsd: remove obsolete gobject-introspection build input
-Date: Thu, 29 Dec 2022 19:28:41 +0000
-Message-ID: <208268.patch.448dde20b1ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3.pkgs.pygobject: remove obsolete gobject-introspection build input
+Date: Thu, 29 Dec 2022 19:28:42 +0000
+Message-ID: <208268.patch.309e4dc8b99f@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/448dde20b1eefda05c668b18b03b157a20ff916e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/309e4dc8b99f9648c125ffde1430578674602c11
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,18 +24,20 @@ on, like ghcjs.
 Tested building natively on x86_64-linux, in
 pkgsCross.aarch64-multiplatform, and in pkgsCross.ghcjs.buildPackages.
 ---
- pkgs/servers/gpsd/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/pygobject/3.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/gpsd/default.nix b/pkgs/servers/gpsd/default.nix
-index d1b11dfd3d55..e8bc31abed83 100644
---- a/pkgs/servers/gpsd/default.nix
-+++ b/pkgs/servers/gpsd/default.nix
-@@ -59,7 +59,6 @@ stdenv.mkDerivation rec {
-     atk
-     dbus-glib
-     gdk-pixbuf
+diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
+index 20c45462d9ed..893fd1e64564 100644
+--- a/pkgs/development/python-modules/pygobject/3.nix
++++ b/pkgs/development/python-modules/pygobject/3.nix
+@@ -42,8 +42,7 @@ buildPythonPackage rec {
+   ];
+ 
+   buildInputs = [
+-    # # .so files link to these
 -    gobject-introspection
-     libX11
-     libXaw
-     libXext
++    # # .so files link to this
+     glib
+   ] ++ lib.optionals stdenv.isDarwin [
+     ncurses
