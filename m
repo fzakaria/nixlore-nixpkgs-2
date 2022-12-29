@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libusb1: add option to build with examples
-Date: Thu, 29 Dec 2022 01:00:29 +0000
-Message-ID: <207880.merged.1672275629@nixpkgs.nixlore.dev>
-In-Reply-To: <207880@nixpkgs.nixlore.dev>
-References: <207880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repro-get: init at 0.2.1
+Date: Thu, 29 Dec 2022 01:09:08 +0000
+Message-ID: <207988.r1232110550@nixpkgs.nixlore.dev>
+In-Reply-To: <207988@nixpkgs.nixlore.dev>
+References: <207988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207880
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207988#pullrequestreview-1232110550
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7f0ed55fecd24b49d3a6e31d2e7bf751a5639a50.
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
