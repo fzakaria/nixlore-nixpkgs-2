@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.twill: 3.0.2 -> 3.1
-Date: Thu, 29 Dec 2022 13:35:38 +0000
-Message-ID: <208232.patch.8f899dbe485c@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.twitchapi: 2.5.7.1 -> 3.2.1
+Date: Thu, 29 Dec 2022 13:35:39 +0000
+Message-ID: <208232.patch.fcbec3c53318@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/8f899dbe485c35453ba8e6d520fa0fb29a5dad50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/fcbec3c53318137c723af2e4ced3d031e604727c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/twill/default.nix | 4 ++--
+ pkgs/development/python-modules/twitchapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twill/default.nix b/pkgs/development/python-modules/twill/default.nix
-index f68ec91e1cbb..fdc750fa8962 100644
---- a/pkgs/development/python-modules/twill/default.nix
-+++ b/pkgs/development/python-modules/twill/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/twitchapi/default.nix b/pkgs/development/python-modules/twitchapi/default.nix
+index 9427d39c20af..96fdbd249746 100644
+--- a/pkgs/development/python-modules/twitchapi/default.nix
++++ b/pkgs/development/python-modules/twitchapi/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "twill";
--  version = "3.0.2";
-+  version = "3.1";
-   format = "setuptools";
+   pname = "twitchapi";
+-  version = "2.5.7.1";
++  version = "3.2.1";
  
-   disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.7";
  
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-dWtrdkiR1+IBfeF9jwbOjKE2UMXDJji0iOb+USbY7zk=";
-+    hash = "sha256-tWcZRvBvkRyQ7gD5zjocBzFVlzQ0Mhf1unF3gUkhB94=";
+     pname = "twitchAPI";
+     inherit version;
+-    hash = "sha256-ZhmzrHWbwoHL+9FdkVoc+GGxH1v2j7rB/3ZiaWu9kjQ=";
++    hash = "sha256-E01LkuTnHy2R4Vdr2iLNi7f8KjsIRoDHokyjLAnWieM=";
    };
  
    propagatedBuildInputs = [
