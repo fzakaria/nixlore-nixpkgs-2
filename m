@@ -1,19 +1,27 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: aarch64-linux: gcc9 -> gcc12
-Date: Thu, 29 Dec 2022 14:38:36 +0000
-Message-ID: <207135.r1232543713@nixpkgs.nixlore.dev>
-In-Reply-To: <207135@nixpkgs.nixlore.dev>
-References: <207135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] sac2c: init at v1.3.3-MijasCosta-1026-g3af2
+Date: Thu, 29 Dec 2022 14:42:55 +0000
+Message-ID: <207183.rc1058990973@nixpkgs.nixlore.dev>
+In-Reply-To: <207183.rc1058972981@nixpkgs.nixlore.dev>
+References: <207183@nixpkgs.nixlore.dev> <207183.rc1058972981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207135#pullrequestreview-1232543713
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207183#discussion_r1058990973
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/sac2c/sac2c-unwrapped.nix b/pkgs/development/compilers/sac2c/sac2c-unwrapped.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    gnum4
+> +    python3
+> +  ];
+> +
+> +  buildInputs = [
+> +    libuuid
+> +    libxcrypt
+> +    cudaPackages.cudatoolkit
 
-Just reminding that this cannot be merged until the files are uploaded to nixos.org and the appropriate URLs inserted.
-
-I am also working on independently verifying the hashes here.
+see for example [Blender](https://github.com/NixOS/nixpkgs/blob/f03f529febbaab7326e9e9b76babca20c73ea445/pkgs/applications/misc/blender/default.nix#L8)
