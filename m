@@ -1,24 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove `inherit (darwin)` in all-packages.nix
-Date: Thu, 29 Dec 2022 17:37:14 +0000
-Message-ID: <207899.rc1059075999@nixpkgs.nixlore.dev>
-In-Reply-To: <207899.patch.54b62afa7d40@nixpkgs.nixlore.dev>
-References: <207899@nixpkgs.nixlore.dev> <207899.patch.54b62afa7d40@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottles: fix gstreamer for 32 bit
+Date: Thu, 29 Dec 2022 17:38:16 +0000
+Message-ID: <207687.c1367485477@nixpkgs.nixlore.dev>
+In-Reply-To: <207687@nixpkgs.nixlore.dev>
+References: <207687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207899#discussion_r1059075999
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207687#issuecomment-1367485477
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2404,19 +2363,15 @@ with pkgs;
->  
->    termonad = callPackage ../applications/terminal-emulators/termonad { };
->  
-> -  tilda = callPackage ../applications/terminal-emulators/tilda {
-> -    gtk = gtk3;
-> -  };
-
-this change (and the corresponding derivation) have nothing to do with darwin, should be split out
+bump, this is a pretty big fix for stuff that depends on gstreamer
