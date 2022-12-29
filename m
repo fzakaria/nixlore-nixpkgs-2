@@ -1,27 +1,15 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/types: make `either` expose submodules
-Date: Thu, 29 Dec 2022 22:03:54 +0000
-Message-ID: <208227.rc1059165851@nixpkgs.nixlore.dev>
-In-Reply-To: <208227.patch.e8fba92ebbc0@nixpkgs.nixlore.dev>
-References: <208227@nixpkgs.nixlore.dev> <208227.patch.e8fba92ebbc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra_3_0: 3.0.26 -> 3.0.28
+Date: Thu, 29 Dec 2022 22:07:33 +0000
+Message-ID: <208263.merged.1672351653@nixpkgs.nixlore.dev>
+In-Reply-To: <208263@nixpkgs.nixlore.dev>
+References: <208263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208227#discussion_r1059165851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208263
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -4,20 +4,18 @@ with lib;
-> [...]
-> -    in valueType;
-> +  jsonValue = with types; recursive (t:
-> +    nullOr (oneOf [
-> +      bool
-> +      int
-> +      float
-> +      str
-> +      (lazyAttrsOf t)
-
-Off-topic: choice between `attrsOf` and `lazyAttrsOf` should probably be a `formats.json` parameter.
+Merged into master as 2ba0c1ba67d75837d67f0b00f415fec689e88fbb.
