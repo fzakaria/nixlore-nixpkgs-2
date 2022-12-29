@@ -1,27 +1,19 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prefetch-npm-deps: download dev deps for git deps with install scripts
-Date: Thu, 29 Dec 2022 14:29:30 +0000
-Message-ID: <206476.rc1058984164@nixpkgs.nixlore.dev>
-In-Reply-To: <206476.rc1058691212@nixpkgs.nixlore.dev>
-References: <206476@nixpkgs.nixlore.dev> <206476.rc1058691212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2022.Q3.5 -> 2022.Q4.4
+Date: Thu, 29 Dec 2022 17:50:48 +0000
+Message-ID: <206120.r1232673456@nixpkgs.nixlore.dev>
+In-Reply-To: <206120@nixpkgs.nixlore.dev>
+References: <206120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476#discussion_r1058984164
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206120#pullrequestreview-1232673456
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
-> @@ -36,11 +36,12 @@
-> [...]
-> +        makeTest = { name, src, hash, forceGitDeps ? false }: testers.invalidateFetcherByDrvHash fetchNpmDeps
-> +          ({
-> +            inherit name hash;
->  
-> -          src = makeTestSrc { inherit name src; };
-> -        };
-> +            src = makeTestSrc { inherit name src; };
-> +          } // lib.optionalAttrs forceGitDeps { I_LOVE_JS = true; });
+Approved.
 
-This one looks good now too except for a quick note in the documentation (or it could be in an error diagnostic message tbh)
+Tested locally, builds and works as expected.
+
+Reviewed-by: farnoy <farnoy@users.noreply.github.com>
