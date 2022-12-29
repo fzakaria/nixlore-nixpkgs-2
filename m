@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: remove readline6 attr
-Date: Thu, 29 Dec 2022 10:15:58 +0000
-Message-ID: <207783.merged.1672308958@nixpkgs.nixlore.dev>
-In-Reply-To: <207783@nixpkgs.nixlore.dev>
-References: <207783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.thunar: 4.18.0 -> 4.18.1
+Date: Thu, 29 Dec 2022 10:56:50 +0000
+Message-ID: <207671.merged.1672311410@nixpkgs.nixlore.dev>
+In-Reply-To: <207671@nixpkgs.nixlore.dev>
+References: <207671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207783
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207671
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d879125d61a0be8ecb2afddaca8f2b0530db0260.
+Merged into master as 19a27a2e6e6436515ffbfa3727d50133409a8918.
