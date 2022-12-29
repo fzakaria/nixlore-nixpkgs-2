@@ -1,15 +1,19 @@
-From: "pecigonzalo" <pecigonzalo@users.noreply.github.com>
+From: "t-chab" <t-chab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.5.0 -> 0.5.2
-Date: Thu, 29 Dec 2022 15:40:12 +0000
-Message-ID: <208094.c1367417633@nixpkgs.nixlore.dev>
-In-Reply-To: <208094@nixpkgs.nixlore.dev>
-References: <208094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stylish: init at unstable-2022-12-05
+Date: Thu, 29 Dec 2022 15:41:55 +0000
+Message-ID: <208224.rc1059021252@nixpkgs.nixlore.dev>
+In-Reply-To: <208224.rc1058983726@nixpkgs.nixlore.dev>
+References: <208224@nixpkgs.nixlore.dev> <208224.rc1058983726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208094#issuecomment-1367417633
-X-GitHub-Login: pecigonzalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208224#discussion_r1059021252
+X-GitHub-Login: t-chab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It runs, but many features do not work. eg. try running with type 'vz'
+> diff --git a/pkgs/applications/misc/stylish/default.nix b/pkgs/applications/misc/stylish/default.nix
+> @@ -0,0 +1,38 @@
+> +{ lib
+
+Fixed.
