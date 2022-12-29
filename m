@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] .editorconfig: disallow trailing whitespace for markdown again
-Date: Thu, 29 Dec 2022 01:02:47 +0000
-Message-ID: <208176.r1232108057@nixpkgs.nixlore.dev>
-In-Reply-To: <208176@nixpkgs.nixlore.dev>
-References: <208176@nixpkgs.nixlore.dev>
+Subject: Re: Please remove the game assets from Wargus
+Date: Thu, 29 Dec 2022 01:04:19 +0000
+Message-ID: <208078.c1367007864@nixpkgs.nixlore.dev>
+In-Reply-To: <208078@nixpkgs.nixlore.dev>
+References: <208078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208176#pullrequestreview-1232108057
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208078#issuecomment-1367007864
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zowoq <zowoq@users.noreply.github.com>
+I am right now waiting for the archive.org download so I can create a PR to use `requireFile` instead.
