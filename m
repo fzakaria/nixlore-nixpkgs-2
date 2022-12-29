@@ -1,29 +1,22 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rigsofrods: 0.4.7.0 -> 2022.12
-Date: Wed, 28 Dec 2022 20:08:44 +0000
-Message-ID: <198487.c1366890642@nixpkgs.nixlore.dev>
-In-Reply-To: <198487@nixpkgs.nixlore.dev>
-References: <198487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aiosmtplib: 1.1.7 -> 2.0.0
+Date: Thu, 29 Dec 2022 14:46:19 +0000
+Message-ID: <198285.c1367380652@nixpkgs.nixlore.dev>
+In-Reply-To: <198285@nixpkgs.nixlore.dev>
+References: <198285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198487#issuecomment-1366890642
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198285#issuecomment-1367380652
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So it's the same error with @rapenne-s. Does it occur on every launch?
+Result of `nixpkgs-review pr 198285` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Interesting. It worked on the 2nd attempt. :fireworks: 
+  4 packages built:
 
-Repository browser is still troublesome though:
-```
-FileNotFoundException: Cannot locate resource arrow_rotate_anticlockwise.png in resource group FlagsRG. in ResourceGroupManager::openResource at /build/source/OgreMain/src/OgreResourceGroupManager.cpp (line 704)
-
-
-FATAL ERROR: An internal error occured in Rigs of Rods.
-
-Technical details below:
-
-FileNotFoundException: Cannot locate resource arrow_rotate_anticlockwise.png in resource group FlagsRG. in ResourceGroupManager::openResource at /build/source/OgreMain/src/OgreResourceGroupManager.cpp (line 704)
-```
+- python310Packages.aiosmtplib
+- python310Packages.fastapi-mail
+- python39Packages.aiosmtplib
+- python39Packages.fastapi-mail
