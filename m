@@ -1,41 +1,70 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boost181: init at 1.81.0
-Date: Thu, 29 Dec 2022 09:30:26 +0000
-Message-ID: <208210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boost181: init at 1.81.0
+Date: Thu, 29 Dec 2022 09:30:27 +0000
+Message-ID: <208210.patch.6463ec06e338@nixpkgs.nixlore.dev>
+In-Reply-To: <208210@nixpkgs.nixlore.dev>
+References: <208210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208210/commits/6463ec06e338387c620a7a2ac03733d0513aef01
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.boost.org/users/history/version_1_81_0.html
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208210
-base-commit: d6210ed35c15af9aa085954a1dcbefdeb6a2da40
+ pkgs/development/libraries/boost/1.81.nix    | 14 ++++++++++++++
+ pkgs/development/libraries/boost/default.nix |  1 +
+ pkgs/top-level/all-packages.nix              |  3 ++-
+ 3 files changed, 17 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/boost/1.81.nix
+
+diff --git a/pkgs/development/libraries/boost/1.81.nix b/pkgs/development/libraries/boost/1.81.nix
+new file mode 100644
+index 000000000000..2376255303e2
+--- /dev/null
++++ b/pkgs/development/libraries/boost/1.81.nix
+@@ -0,0 +1,14 @@
++{ callPackage, fetchurl, fetchpatch, ... } @ args:
++
++callPackage ./generic.nix (args // rec {
++  version = "1.81.0";
++
++  src = fetchurl {
++    urls = [
++      "mirror://sourceforge/boost/boost_${builtins.replaceStrings ["."] ["_"] version}.tar.bz2"
++      "https://boostorg.jfrog.io/artifactory/main/release/${version}/source/boost_${builtins.replaceStrings ["."] ["_"] version}.tar.bz2"
++    ];
++    # SHA256 from http://www.boost.org/users/history/version_1_81_0.html
++    sha256 = "71feeed900fbccca04a3b4f2f84a7c217186f28a940ed8b7ed4725986baf99fa";
++  };
++})
+diff --git a/pkgs/development/libraries/boost/default.nix b/pkgs/development/libraries/boost/default.nix
+index d6eaa8dff818..8c20d42c730d 100644
+--- a/pkgs/development/libraries/boost/default.nix
++++ b/pkgs/development/libraries/boost/default.nix
+@@ -33,4 +33,5 @@ in {
+   boost178 = makeBoost ./1.78.nix;
+   boost179 = makeBoost ./1.79.nix;
+   boost180 = makeBoost ./1.80.nix;
++  boost181 = makeBoost ./1.81.nix;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c3b977a9061..9d5da89684d0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18676,12 +18676,13 @@ with pkgs;
+     boost178
+     boost179
+     boost180
++    boost181
+   ;
+ 
+   boost15x = boost159;
+   boost16x = boost169;
+   boost17x = boost179;
+-  boost18x = boost180;
++  boost18x = boost181;
+   boost = boost17x;
+ 
+   boost_process = callPackage ../development/libraries/boost-process { };
