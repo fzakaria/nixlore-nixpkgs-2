@@ -1,40 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sanic: 22.9.1 -> 22.12.0
-Date: Thu, 29 Dec 2022 18:01:49 +0000
-Message-ID: <208258.patch.964e4e3db3aa@nixpkgs.nixlore.dev>
-In-Reply-To: <208258@nixpkgs.nixlore.dev>
-References: <208258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: update
+Date: Thu, 29 Dec 2022 18:04:32 +0000
+Message-ID: <208247.c1367498297@nixpkgs.nixlore.dev>
+In-Reply-To: <208247@nixpkgs.nixlore.dev>
+References: <208247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208258/commits/964e4e3db3aa583d41edb6de354fae505d9c18fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208247#issuecomment-1367498297
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sanic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-index 3302fa028ea9..36c20604852c 100644
---- a/pkgs/development/python-modules/sanic/default.nix
-+++ b/pkgs/development/python-modules/sanic/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "sanic";
--  version = "22.9.1";
-+  version = "22.12.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "sanic-org";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KbcHnAdr59hk7W36BiTb/hD74ktj/DGzq1vcuZ/lGfQ=";
-+    hash = "sha256-Vj780rP5rJ+YsMWlb3BR9LTKT/nTt0C2H3J0X9sysj8=";
-   };
- 
-   propagatedBuildInputs = [
+boots
+![image](https://user-images.githubusercontent.com/20619776/209991913-b99ec89c-06fb-4d6e-936f-055b0463b75f.png)
