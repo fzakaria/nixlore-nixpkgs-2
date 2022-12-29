@@ -1,17 +1,21 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins 2.361.4 -> 2.375.1
-Date: Thu, 29 Dec 2022 09:56:41 +0000
-Message-ID: <208110.c1367200684@nixpkgs.nixlore.dev>
-In-Reply-To: <208110@nixpkgs.nixlore.dev>
-References: <208110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aiohomekit: 2.4.1 -> 2.4.2
+Date: Thu, 29 Dec 2022 09:58:38 +0000
+Message-ID: <208207.c1367201624@nixpkgs.nixlore.dev>
+In-Reply-To: <208207@nixpkgs.nixlore.dev>
+References: <208207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208110#issuecomment-1367200684
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208207#issuecomment-1367201624
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ajs124 This is my first nixpkgs contribution, and so I wanted to check if there's any other steps I would need to take here to get the pkg update merged? I'd read through the [contributing doc](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and [this wiki page](https://nixos.wiki/wiki/Nixpkgs/Contributing), but didn't see anything else. Am I right that I'd just need to wait for a maintainer to merge it?
+Result of `nixpkgs-review pr 208207` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you for your contribution! Usually everyone can review and test it. People with access to nixpkgs repo can merge it after that.
+  3 packages built:
+
+- home-assistant-component-tests.homekit_controller
+- python310Packages.aiohomekit
+- python39Packages.aiohomekit
