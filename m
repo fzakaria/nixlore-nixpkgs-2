@@ -1,43 +1,32 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chibi: fix wrapping on darwin
-Date: Thu, 29 Dec 2022 05:35:52 +0000
-Message-ID: <208194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chibi: fix wrapping on darwin
+Date: Thu, 29 Dec 2022 05:35:53 +0000
+Message-ID: <208194.patch.182e336979c0@nixpkgs.nixlore.dev>
+In-Reply-To: <208194@nixpkgs.nixlore.dev>
+References: <208194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208194/commits/182e336979c079d9b8b0724d22005543abf1299a
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #193690, which seems to be stalled.
-
-Closes #190889.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208194
-base-commit: 3d7270abd5b28bc8ef6c64a7eb15f41bdc9717f0
+ pkgs/development/interpreters/chibi/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/chibi/default.nix b/pkgs/development/interpreters/chibi/default.nix
+index 4a8b639071ab..f6aeeb7fc489 100644
+--- a/pkgs/development/interpreters/chibi/default.nix
++++ b/pkgs/development/interpreters/chibi/default.nix
+@@ -19,7 +19,8 @@ stdenv.mkDerivation rec {
+ 
+   fixupPhase = ''
+     wrapProgram "$out/bin/chibi-scheme" \
+-      --prefix CHIBI_MODULE_PATH : "$out/share/chibi:$out/lib/chibi"
++      --prefix CHIBI_MODULE_PATH : "$out/share/chibi:$out/lib/chibi" \
++      ${lib.optionalString stdenv.isDarwin "--prefix DYLD_LIBRARY_PATH : $out/lib"}
+ 
+     for f in chibi-doc chibi-ffi snow-chibi; do
+       substituteInPlace "$out/bin/$f" \
