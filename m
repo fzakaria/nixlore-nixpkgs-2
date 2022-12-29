@@ -1,65 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.nbsphinx: add changelog to meta
-Date: Thu, 29 Dec 2022 19:08:21 +0000
-Message-ID: <208266.patch.ecb4d43bb136@nixpkgs.nixlore.dev>
-In-Reply-To: <208266@nixpkgs.nixlore.dev>
-References: <208266@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fxload:_updated_to_newer_version_from_libusb1?= =?utf-8?q?=E2=80=99s_examples?=
+Date: Thu, 29 Dec 2022 19:09:42 +0000
+Message-ID: <208253.rc1059111025@nixpkgs.nixlore.dev>
+In-Reply-To: <208253.rc1059108321@nixpkgs.nixlore.dev>
+References: <208253@nixpkgs.nixlore.dev> <208253.rc1059108321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208266/commits/ecb4d43bb13695a6a51f1d8a17f2abecf5a726f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208253#discussion_r1059111025
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
----
- pkgs/development/python-modules/nbsphinx/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
+> @@ -1,37 +1,30 @@
+> [...]
+> +, libusb1
+> +}:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "fxload";
+> -  version = "2002.04.11";
+> +  version = libusb1.version;
+> +  libusb = libusb1.override { withExamples = true; };
 
-diff --git a/pkgs/development/python-modules/nbsphinx/default.nix b/pkgs/development/python-modules/nbsphinx/default.nix
-index 2a0f7a60e89f..ac562279a1e0 100644
---- a/pkgs/development/python-modules/nbsphinx/default.nix
-+++ b/pkgs/development/python-modules/nbsphinx/default.nix
-@@ -7,7 +7,7 @@
- , nbformat
- , sphinx
- , traitlets
--, isPy3k
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-@@ -15,9 +15,11 @@ buildPythonPackage rec {
-   version = "0.8.11";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-q+GMBLM9m837PWbxGV9rDVHuykY+ywf2Bh3kl+QzFuQ=";
-+    hash = "sha256-q+GMBLM9m837PWbxGV9rDVHuykY+ywf2Bh3kl+QzFuQ=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -33,16 +35,16 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   JUPYTER_PATH = "${nbconvert}/share/jupyter";
-+
-   pythonImportsCheck = [
-     "nbsphinx"
-   ];
- 
--  disabled = !isPy3k;
--
-   meta = with lib; {
-     description = "Jupyter Notebook Tools for Sphinx";
-     homepage = "https://nbsphinx.readthedocs.io/";
-+    changelog = "https://github.com/spatialaudio/nbsphinx/blob/${version}/NEWS.rst";
-     license = licenses.mit;
--    maintainers = [ maintainers.costrouc ];
-+    maintainers = with maintainers; [ costrouc ];
-   };
- }
+It's for values that are made available from the built derivation (e.g. so someone could do `fxload.libusb` elsewhere to get the value) and it does not get passed to the builder as it would here. I imagine it should be either a passthru attr or in a `let ... in` statement since there's no reason to pass it to the builder, but I'll defer to someone more authoritative if anyone else chimes in saying otherwise
+
+Passthru in docs: https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-passthru
