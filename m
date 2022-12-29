@@ -1,930 +1,1205 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] rocm-llvm: rewrite and separate
-Date: Thu, 29 Dec 2022 18:12:46 +0000
-Message-ID: <208259.patch.0ee533a8e00d@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] rocm-related: standardize
+Date: Thu, 29 Dec 2022 18:12:47 +0000
+Message-ID: <208259.patch.785ed480aafd@nixpkgs.nixlore.dev>
 In-Reply-To: <208259@nixpkgs.nixlore.dev>
 References: <208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/0ee533a8e00d7131b7a7d5d6d5f605f18af07426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/785ed480aafdde6cbbffb7605f1cd988f8524dab
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/llvm/rocm/0000-fix-openmp.patch |  18 +
- .../compilers/llvm/rocm/default.nix           | 620 ++++++++++++++++--
- pkgs/development/compilers/llvm/rocm/llvm.nix | 190 ++++--
- pkgs/top-level/all-packages.nix               |   1 +
- 4 files changed, 731 insertions(+), 98 deletions(-)
- create mode 100644 pkgs/development/compilers/llvm/rocm/0000-fix-openmp.patch
+rocminfo: standardize
 
-diff --git a/pkgs/development/compilers/llvm/rocm/0000-fix-openmp.patch b/pkgs/development/compilers/llvm/rocm/0000-fix-openmp.patch
-new file mode 100644
-index 000000000000..2811df7d29f7
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/rocm/0000-fix-openmp.patch
-@@ -0,0 +1,18 @@
-+diff --git a/libomptarget/plugins/amdgpu/impl/impl.cpp b/libomptarget/plugins/amdgpu/impl/impl.cpp
-+index 80e024789..3a14e0889 100644
-+--- a/libomptarget/plugins/amdgpu/impl/impl.cpp
-++++ b/libomptarget/plugins/amdgpu/impl/impl.cpp
-+@@ -21,10 +21,11 @@ bool is_locked(void *ptr, hsa_status_t *err_p, void **agentBaseAddress) {
-+   info.size = sizeof(hsa_amd_pointer_info_t);
-+   err = hsa_amd_pointer_info(ptr, &info, nullptr, nullptr, nullptr);
-+ 
-+-  if (err != HSA_STATUS_SUCCESS)
-++  if (err != HSA_STATUS_SUCCESS) {
-+     DP("Error when getting pointer info\n");
-+-  else
-++  } else {
-+     is_locked = (info.type == HSA_EXT_POINTER_TYPE_LOCKED);
-++  }
-+ 
-+   if (is_locked && agentBaseAddress != nullptr) {
-+     // When user passes in a basePtr+offset we need to fix the
-diff --git a/pkgs/development/compilers/llvm/rocm/default.nix b/pkgs/development/compilers/llvm/rocm/default.nix
-index 7ff3c4bfa110..4f96c567a631 100644
---- a/pkgs/development/compilers/llvm/rocm/default.nix
-+++ b/pkgs/development/compilers/llvm/rocm/default.nix
-@@ -1,54 +1,600 @@
--{ stdenv, lib, buildPackages, fetchFromGitHub, callPackage, wrapCCWith, overrideCC }:
-+{ lib
-+, stdenv
-+, callPackage
-+, overrideCC
-+, wrapCCWith
-+, wrapBintoolsWith
-+, runCommand
-+, lit
-+, glibc
-+, spirv-llvm-translator
-+, xz
-+, swig
-+, lua5_3
-+, gtest
-+, hipcc
-+, rocm-comgr
-+, vulkan-loader
-+, vulkan-headers
-+, glslang
-+, shaderc
-+, perl
-+, rocm-device-libs
-+, rocm-runtime
-+, elfutils
-+, python3Packages
-+}:
+rocm-thunk: standardize
+
+rocm-opencl-icd: standardize
+
+rocclr: standardize
+
+rocm-device-libs: standardize
+
+rocm-comgr: standardize
+
+rocm-opencl-runtime: standardize
+
+rocm-runtime: standardize
+
+clang-ocl: standardize
+
+composable_kernel: standardize
+
+hipcub: standardize
+
+hipsparse: standardize
+
+miopengemm: standardize
+
+rccl: standardize
+
+rocfft: standardize
+
+rocprim: standardize
+
+rocsparse: standardize
+
+rocmlir: standardize
+
+rocrand: standardize
+
+tensile: standardize
+
+rocm-cmake: standardize
+
+rocm-smi: standardize
+
+miopen: standardize
+---
+ .../libraries/clang-ocl/default.nix           | 13 +--
+ .../libraries/composable_kernel/default.nix   |  6 +-
+ pkgs/development/libraries/hipcub/default.nix |  6 --
+ .../libraries/hipsparse/default.nix           |  6 --
+ pkgs/development/libraries/miopen/default.nix | 21 ++---
+ .../libraries/miopengemm/default.nix          |  6 +-
+ pkgs/development/libraries/rccl/default.nix   |  6 --
+ pkgs/development/libraries/rocclr/default.nix | 11 ++-
+ pkgs/development/libraries/rocfft/default.nix | 10 +--
+ .../libraries/rocm-comgr/default.nix          | 33 ++++----
+ .../libraries/rocm-device-libs/default.nix    | 29 ++++---
+ .../libraries/rocm-opencl-icd/default.nix     | 10 ++-
+ .../libraries/rocm-opencl-runtime/default.nix | 33 ++------
+ .../libraries/rocm-runtime/default.nix        | 40 +++++----
+ .../libraries/rocm-thunk/default.nix          | 42 +++++-----
+ .../development/libraries/rocmlir/default.nix | 60 ++++++++++++--
+ .../development/libraries/rocprim/default.nix |  9 +-
+ .../development/libraries/rocrand/default.nix |  9 +-
+ .../libraries/rocsparse/default.nix           |  6 --
+ .../development/libraries/tensile/default.nix |  1 +
+ .../build-managers/rocm-cmake/default.nix     |  1 +
+ pkgs/development/tools/rocminfo/default.nix   | 33 ++++----
+ pkgs/tools/system/rocm-smi/default.nix        |  1 +
+ pkgs/top-level/all-packages.nix               | 82 +++++++++++++------
+ 24 files changed, 254 insertions(+), 220 deletions(-)
+
+diff --git a/pkgs/development/libraries/clang-ocl/default.nix b/pkgs/development/libraries/clang-ocl/default.nix
+index 3341bc680fb0..8cbace27d4fb 100644
+--- a/pkgs/development/libraries/clang-ocl/default.nix
++++ b/pkgs/development/libraries/clang-ocl/default.nix
+@@ -5,7 +5,6 @@
+ , cmake
+ , rocm-cmake
+ , rocm-device-libs
+-, clang
+ }:
  
- let
--  version = "5.4.0";
--  src = fetchFromGitHub {
--    owner = "RadeonOpenCompute";
--    repo = "llvm-project";
--    rev = "rocm-${version}";
--    hash = "sha256-rlVo77h344PLGj/mIzsw+/ndWywsBsiKDXsEDpWSUno=";
-+  # Stage 1
-+  # Base
-+  llvm = callPackage ./llvm.nix { };
-+
-+  # Projects
-+  clang-unwrapped = callPackage ./llvm.nix rec {
-+    targetName = "clang";
-+    targetDir = targetName;
-+    extraBuildInputs = [ llvm ];
-+
-+    extraCMakeFlags = [
-+      "-DCMAKE_POLICY_DEFAULT_CMP0116=NEW"
-+      "-DCLANG_INCLUDE_DOCS=ON"
-+      "-DCLANG_INCLUDE_TESTS=ON"
-+    ];
-+
-+    extraPostPatch = ''
-+      # Looks like they forgot to add finding libedit to the standalone build
-+      ln -s ../cmake/Modules/FindLibEdit.cmake cmake/modules
-+
-+      substituteInPlace CMakeLists.txt \
-+        --replace "include(CheckIncludeFile)" "include(CheckIncludeFile)''\nfind_package(LibEdit)"
-+
-+      # `No such file or directory: '/build/source/clang/tools/scan-build/bin/scan-build'`
-+      rm test/Analysis/scan-build/*.test
-+      rm test/Analysis/scan-build/rebuild_index/rebuild_index.test
-+
-+      # `does not depend on a module exporting 'baz.h'`
-+      rm test/Modules/header-attribs.cpp
-+
-+      # `fatal error: 'stdio.h' file not found`
-+      rm test/OpenMP/amdgcn_emit_llvm.c
-+    '';
-+
-+    extraPostInstall = ''
-+      mv bin/clang-tblgen $out/bin
-+    '';
-   };
--in rec {
--  clang = wrapCCWith rec {
--    cc = llvm;
-+
-+  lld = callPackage ./llvm.nix rec {
-+    buildMan = false; # No man pages to build
-+    targetName = "lld";
-+    targetDir = targetName;
-+    extraBuildInputs = [ llvm ];
-+    extraCMakeFlags = [ "-DCMAKE_POLICY_DEFAULT_CMP0116=NEW" ];
-+    checkTargets = [ "check-lld" ];
-+  };
-+
-+  # Runtimes
-+  runtimes = callPackage ./llvm.nix {
-+    buildDocs = false;
-+    buildMan = false;
-+    buildTests = false;
-+    targetDir = "runtimes";
-+
-+    targetRuntimes = [
-+      # "libc" https://github.com/llvm/llvm-project/issues/57719
-+      "libunwind"
-+      "libcxxabi"
-+      "libcxx"
-+      "compiler-rt"
-+    ];
-+
-+    extraBuildInputs = [ llvm ];
-+
-+    extraCMakeFlags = [
-+      "-DCMAKE_POLICY_DEFAULT_CMP0114=NEW"
-+      "-DLIBCXX_INCLUDE_BENCHMARKS=OFF"
-+      "-DLIBCXX_CXX_ABI=libcxxabi"
-+    ];
-+
-+    extraLicenses = [ lib.licenses.mit ];
-+  };
-+
-+  # Stage 2
-+  # Helpers
-+  rStdenv = overrideCC stdenv (wrapCCWith rec {
-+    inherit bintools;
-+    libcxx = runtimes;
-+    cc = clang-unwrapped;
-+
-+    extraPackages = [
-+      llvm
-+      lld
-+    ];
-+
-+    nixSupport.cc-cflags = [
-+      "-resource-dir=$out/resource-root"
-+      "-fuse-ld=lld"
-+      "-rtlib=compiler-rt"
-+      "-unwindlib=libunwind"
-+      "-Wno-unused-command-line-argument"
-+    ];
-+
-     extraBuildCommands = ''
-       clang_version=`${cc}/bin/clang -v 2>&1 | grep "clang version " | grep -E -o "[0-9.-]+"`
--      rsrc="$out/resource-root"
--      mkdir "$rsrc"
--      ln -s "${cc}/lib/clang/$clang_version/include" "$rsrc"
--      ln -s "${cc}/lib/clang/$clang_version/lib" "$rsrc/lib"
--      echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
--      echo "--gcc-toolchain=${stdenv.cc.cc}" >> $out/nix-support/cc-cflags
--      rm $out/nix-support/add-hardening.sh
--      touch $out/nix-support/add-hardening.sh
--      # GPU compilation uses builtin lld
--      substituteInPlace $out/bin/clang \
--        --replace '-MM) dontLink=1 ;;' $'-MM | --cuda-device-only) dontLink=1 ;;\n--cuda-host-only | --cuda-compile-host-device) dontLink=0 ;;'
--      substituteInPlace $out/bin/clang++ \
--        --replace '-MM) dontLink=1 ;;' $'-MM | --cuda-device-only) dontLink=1 ;;\n--cuda-host-only | --cuda-compile-host-device) dontLink=0 ;;'
-+      mkdir -p $out/resource-root
-+      ln -s ${cc}/lib/clang/$clang_version/include $out/resource-root
-+      ln -s ${runtimes}/lib $out/resource-root
-+    '';
-+  });
-+
-+  bintools = wrapBintoolsWith { bintools = bintools-unwrapped; };
-+
-+  bintools-unwrapped = runCommand "rocm-llvm-binutils-${llvm.version}" { preferLocalBuild = true; } ''
-+    mkdir -p $out/bin
-+
-+    for prog in ${lld}/bin/*; do
-+      ln -s $prog $out/bin/$(basename $prog)
-+    done
-+
-+    for prog in ${llvm}/bin/*; do
-+      ln -sf $prog $out/bin/$(basename $prog)
-+    done
-+
-+    ln -s ${llvm}/bin/llvm-ar $out/bin/ar
-+    ln -s ${llvm}/bin/llvm-as $out/bin/as
-+    ln -s ${llvm}/bin/llvm-dwp $out/bin/dwp
-+    ln -s ${llvm}/bin/llvm-nm $out/bin/nm
-+    ln -s ${llvm}/bin/llvm-objcopy $out/bin/objcopy
-+    ln -s ${llvm}/bin/llvm-objdump $out/bin/objdump
-+    ln -s ${llvm}/bin/llvm-ranlib $out/bin/ranlib
-+    ln -s ${llvm}/bin/llvm-readelf $out/bin/readelf
-+    ln -s ${llvm}/bin/llvm-size $out/bin/size
-+    ln -s ${llvm}/bin/llvm-strip $out/bin/strip
-+    ln -s ${lld}/bin/lld $out/bin/ld
-+  '';
-+in rec {
-+  inherit
-+  llvm
-+  clang-unwrapped
-+  lld
-+  bintools
-+  bintools-unwrapped;
-+
-+  # Runtimes
-+  libc = callPackage ./llvm.nix rec {
-+    stdenv = rStdenv;
-+    targetName = "libc";
-+    targetDir = "runtimes";
-+    targetRuntimes = [ targetName ];
-+    isBroken = true; # https://github.com/llvm/llvm-project/issues/57719
-+  };
-+
-+  libunwind = callPackage ./llvm.nix rec {
-+    stdenv = rStdenv;
-+    buildMan = false; # No man pages to build
-+    targetName = "libunwind";
-+    targetDir = "runtimes";
-+    targetRuntimes = [ targetName ];
-+
-+    extraCMakeFlags = [
-+      "-DLIBUNWIND_INCLUDE_DOCS=ON"
-+      "-DLIBUNWIND_INCLUDE_TESTS=ON"
-+      "-DLIBUNWIND_USE_COMPILER_RT=ON"
-+    ];
-+  };
-+
-+  libcxxabi = callPackage ./llvm.nix rec {
-+    stdenv = rStdenv;
-+    buildDocs = false; # No documentation to build
-+    buildMan = false; # No man pages to build
-+    targetName = "libcxxabi";
-+    targetDir = "runtimes";
-+
-+    targetRuntimes = [
-+      "libunwind"
-+      targetName
-+      "libcxx"
-+    ];
-+
-+    extraCMakeFlags = [
-+      "-DLIBCXXABI_INCLUDE_TESTS=ON"
-+      "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
-+      "-DLIBCXXABI_USE_COMPILER_RT=ON"
-+
-+      # Workaround having to build combined
-+      "-DLIBUNWIND_INCLUDE_DOCS=OFF"
-+      "-DLIBUNWIND_INCLUDE_TESTS=OFF"
-+      "-DLIBUNWIND_USE_COMPILER_RT=ON"
-+      "-DLIBUNWIND_INSTALL_LIBRARY=OFF"
-+      "-DLIBUNWIND_INSTALL_HEADERS=OFF"
-+      "-DLIBCXX_INCLUDE_DOCS=OFF"
-+      "-DLIBCXX_INCLUDE_TESTS=OFF"
-+      "-DLIBCXX_USE_COMPILER_RT=ON"
-+      "-DLIBCXX_CXX_ABI=libcxxabi"
-+      "-DLIBCXX_INSTALL_LIBRARY=OFF"
-+      "-DLIBCXX_INSTALL_HEADERS=OFF"
-+    ];
-+  };
-+
-+  libcxx = callPackage ./llvm.nix rec {
-+    stdenv = rStdenv;
-+    buildMan = false; # No man pages to build
-+    targetName = "libcxx";
-+    targetDir = "runtimes";
-+
-+    targetRuntimes = [
-+      "libunwind"
-+      "libcxxabi"
-+      targetName
-+    ];
-+
-+    extraCMakeFlags = [
-+      "-DLIBCXX_INCLUDE_DOCS=ON"
-+      "-DLIBCXX_INCLUDE_TESTS=ON"
-+      "-DLIBCXX_USE_COMPILER_RT=ON"
-+      "-DLIBCXX_CXX_ABI=libcxxabi"
-+
-+      # Workaround having to build combined
-+      "-DLIBUNWIND_INCLUDE_DOCS=OFF"
-+      "-DLIBUNWIND_INCLUDE_TESTS=OFF"
-+      "-DLIBUNWIND_USE_COMPILER_RT=ON"
-+      "-DLIBUNWIND_INSTALL_LIBRARY=OFF"
-+      "-DLIBUNWIND_INSTALL_HEADERS=OFF"
-+      "-DLIBCXXABI_INCLUDE_TESTS=OFF"
-+      "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
-+      "-DLIBCXXABI_USE_COMPILER_RT=ON"
-+      "-DLIBCXXABI_INSTALL_LIBRARY=OFF"
-+      "-DLIBCXXABI_INSTALL_HEADERS=OFF"
-+    ];
-+
-+    # Most of these can't find `bash` or `mkdir`, might just be hard-coded paths, or PATH is altered
-+    extraPostPatch = ''
-+      chmod +w -R ../libcxx/test/{libcxx,std}
-+      rm -rf ../libcxx/test/libcxx/input.output/filesystems
-+      rm ../libcxx/test/libcxx/selftest/remote-substitutions.sh.cpp
-+      rm ../libcxx/test/std/input.output/file.streams/fstreams/filebuf.virtuals/pbackfail.pass.cpp
-+      rm ../libcxx/test/std/localization/locales/locale.convenience/conversions/conversions.buffer/pbackfail.pass.cpp
-+      rm ../libcxx/test/std/utilities/optional/optional.object/optional.object.assign/emplace_initializer_list.pass.cpp
-+      rm ../libcxx/test/std/utilities/optional/optional.object/optional.object.assign/nullopt_t.pass.cpp
-+      rm -rf ../libcxx/test/std/utilities/optional/optional.object/optional.object.ctor
-+      rm -rf ../libcxx/test/std/input.output/filesystems/{class.directory_entry,class.directory_iterator,class.rec.dir.itr,fs.op.funcs}
-+    '';
-+  };
-+
-+  compiler-rt = callPackage ./llvm.nix rec {
-+    stdenv = rStdenv;
-+    buildDocs = false; # No documentation to build
-+    buildMan = false; # No man pages to build
-+    targetName = "compiler-rt";
-+    targetDir = "runtimes";
-+
-+    targetRuntimes = [
-+      "libunwind"
-+      "libcxxabi"
-+      "libcxx"
-+      targetName
-+    ];
-+
-+    extraCMakeFlags = [
-+      "-DCMAKE_POLICY_DEFAULT_CMP0114=NEW"
-+      "-DCOMPILER_RT_INCLUDE_TESTS=ON"
-+      "-DCOMPILER_RT_USE_LLVM_UNWINDER=ON"
-+      "-DCOMPILER_RT_CXX_LIBRARY=libcxx"
-+      "-DCOMPILER_RT_CAN_EXECUTE_TESTS=OFF" # We can't run most of these
-+
-+      # Workaround having to build combined
-+      "-DLIBUNWIND_INCLUDE_DOCS=OFF"
-+      "-DLIBUNWIND_INCLUDE_TESTS=OFF"
-+      "-DLIBUNWIND_USE_COMPILER_RT=ON"
-+      "-DLIBUNWIND_INSTALL_LIBRARY=OFF"
-+      "-DLIBUNWIND_INSTALL_HEADERS=OFF"
-+      "-DLIBCXXABI_INCLUDE_TESTS=OFF"
-+      "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
-+      "-DLIBCXXABI_USE_COMPILER_RT=ON"
-+      "-DLIBCXXABI_INSTALL_LIBRARY=OFF"
-+      "-DLIBCXXABI_INSTALL_HEADERS=OFF"
-+      "-DLIBCXX_INCLUDE_DOCS=OFF"
-+      "-DLIBCXX_INCLUDE_TESTS=OFF"
-+      "-DLIBCXX_USE_COMPILER_RT=ON"
-+      "-DLIBCXX_CXX_ABI=libcxxabi"
-+      "-DLIBCXX_INSTALL_LIBRARY=OFF"
-+      "-DLIBCXX_INSTALL_HEADERS=OFF"
-+    ];
-+
-+    extraPostPatch = ''
-+      # `No such file or directory: 'ldd'`
-+      substituteInPlace ../compiler-rt/test/lit.common.cfg.py \
-+        --replace "'ldd'," "'${glibc.bin}/bin/ldd',"
-+
-+      # We can run these
-+      substituteInPlace ../compiler-rt/test/CMakeLists.txt \
-+        --replace "endfunction()" "endfunction()''\nadd_subdirectory(builtins)''\nadd_subdirectory(shadowcallstack)"
-     '';
-+
-+    extraLicenses = [ lib.licenses.mit ];
-   };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -22,17 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     rocm-cmake
+-    clang
+   ];
  
--  clangNoCompilerRt = wrapCCWith rec {
--    cc = llvm;
-+  # Stage 3
-+  # Helpers
-+  rocmClangStdenv = overrideCC stdenv clang;
-+
-+  clang = wrapCCWith rec {
-+    # inherit libc libcxx bintools;
-+    inherit libcxx bintools;
-+
-+    # We do this to avoid HIP pathing problems, and mimic a monolithic install
-+    cc = stdenv.mkDerivation (finalAttrs: {
-+      inherit (clang-unwrapped) pname version;
-+      dontUnpack = true;
-+
-+      installPhase = ''
-+        runHook preInstall
-+
-+        clang_version=`${clang-unwrapped}/bin/clang -v 2>&1 | grep "clang version " | grep -E -o "[0-9.-]+"`
-+        mkdir -p $out/{bin,include/c++/v1,lib/{cmake,clang/$clang_version/{include,lib}},libexec,share}
-+
-+        for path in ${llvm} ${clang-unwrapped} ${lld} ${libunwind} ${libcxxabi} ${libcxx} ${compiler-rt}; do
-+          cp -as $path/* $out
-+          chmod +w $out/{*,include/c++/v1,lib/{clang/$clang_version/include,cmake}}
-+          rm -f $out/lib/libc++.so
-+        done
-+
-+        ln -s $out/lib/* $out/lib/clang/$clang_version/lib
-+        ln -s $out/include/* $out/lib/clang/$clang_version/include
-+
-+        runHook postInstall
-+      '';
-+
-+      passthru.isClang = true;
-+    });
-+
-+    extraPackages = [
-+      llvm
-+      lld
-+      libunwind
-+      libcxxabi
-+      compiler-rt
-+    ];
-+
-+    nixSupport.cc-cflags = [
-+      "-resource-dir=$out/resource-root"
-+      "-fuse-ld=lld"
-+      "-rtlib=compiler-rt"
-+      "-unwindlib=libunwind"
-+      "-Wno-unused-command-line-argument"
-+    ];
-+
-     extraBuildCommands = ''
-       clang_version=`${cc}/bin/clang -v 2>&1 | grep "clang version " | grep -E -o "[0-9.-]+"`
--      rsrc="$out/resource-root"
--      mkdir "$rsrc"
--      ln -s "${cc}/lib/clang/$clang_version/include" "$rsrc"
--      echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
--      echo "--gcc-toolchain=${stdenv.cc.cc}" >> $out/nix-support/cc-cflags
-+      mkdir -p $out/resource-root
-+      ln -s ${cc}/lib/clang/$clang_version/{include,lib} $out/resource-root
-+
-+      # Not sure why, but hardening seems to make things break
-       rm $out/nix-support/add-hardening.sh
-       touch $out/nix-support/add-hardening.sh
--      # GPU compilation uses builtin lld
--      substituteInPlace $out/bin/clang \
--        --replace '-MM) dontLink=1 ;;' $'-MM | --cuda-device-only) dontLink=1 ;;\n--cuda-host-only | --cuda-compile-host-device) dontLink=0 ;;'
--      substituteInPlace $out/bin/clang++ \
--        --replace '-MM) dontLink=1 ;;' $'-MM | --cuda-device-only) dontLink=1 ;;\n--cuda-host-only | --cuda-compile-host-device) dontLink=0 ;;'
-+
-+      # GPU compilation uses builtin `lld`
-+      substituteInPlace $out/bin/{clang,clang++} \
-+        --replace "-MM) dontLink=1 ;;" "-MM | --cuda-device-only) dontLink=1 ;;''\n--cuda-host-only | --cuda-compile-host-device) dontLink=0 ;;"
-     '';
-   };
+-  buildInputs = [
+-    rocm-device-libs
+-  ];
+-
+-  cmakeFlags = [
+-    "-DCMAKE_C_COMPILER=clang"
+-    "-DCMAKE_CXX_COMPILER=clang++"
+-  ];
++  buildInputs = [ rocm-device-libs ];
  
--  llvm = callPackage ./llvm.nix {
--    inherit src version;
-+  # Base
-+  # Unfortunately, we cannot build `clang-tools-extra` separately.
-+  clang-tools-extra = callPackage ./llvm.nix {
-+    stdenv = rocmClangStdenv;
-+    buildTests = false; # `invalid operands to binary expression ('std::basic_stringstream<char>' and 'const llvm::StringRef')`
-+    targetName = "clang-tools-extra";
-+
-+    targetProjects = [
-+      "clang"
-+      "clang-tools-extra"
-+    ];
-+
-+    extraBuildInputs = [ gtest ];
-+
-+    extraCMakeFlags = [
-+      "-DLLVM_INCLUDE_DOCS=OFF"
-+      "-DLLVM_INCLUDE_TESTS=OFF"
-+      "-DCLANG_INCLUDE_DOCS=OFF"
-+      "-DCLANG_INCLUDE_TESTS=ON"
-+      "-DCLANG_TOOLS_EXTRA_INCLUDE_DOCS=ON"
-+    ];
-+
-+    extraPostInstall = ''
-+      # Remove LLVM and Clang
-+      for path in `find ${llvm} ${clang-unwrapped}`; do
-+        if [ $path != ${llvm} ] && [ $path != ${clang-unwrapped} ]; then
-+          rm -f $out''${path#${llvm}} $out''${path#${clang-unwrapped}} || true
-+        fi
-+      done
-+
-+      # Cleanup empty directories
-+      find $out -type d -empty -delete
-+    '';
-+  };
-+
-+  # Projects
-+  libclc = let
-+    spirv = (spirv-llvm-translator.override { inherit llvm; });
-+  in callPackage ./llvm.nix rec {
-+    stdenv = rocmClangStdenv;
-+    buildDocs = false; # No documentation to build
-+    buildMan = false; # No man pages to build
-+    targetName = "libclc";
-+    targetDir = targetName;
-+    extraBuildInputs = [ spirv ];
-+
-+    # `spirv-mesa3d` isn't compiling with LLVM 15.0.0, it does with LLVM 14.0.0
-+    # Try removing the `spirv-mesa3d` and `clspv` patches next update
-+    # `clspv` tests fail, unresolved calls
-+    extraPostPatch = ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace "find_program( LLVM_CLANG clang PATHS \''${LLVM_BINDIR} NO_DEFAULT_PATH )" \
-+          "find_program( LLVM_CLANG clang PATHS \"${clang}/bin\" NO_DEFAULT_PATH )" \
-+        --replace "find_program( LLVM_SPIRV llvm-spirv PATHS \''${LLVM_BINDIR} NO_DEFAULT_PATH )" \
-+          "find_program( LLVM_SPIRV llvm-spirv PATHS \"${spirv}/bin\" NO_DEFAULT_PATH )" \
-+        --replace "  spirv-mesa3d-" "" \
-+        --replace "  spirv64-mesa3d-" "" \
-+        --replace "NOT \''${t} MATCHES" \
-+          "NOT \''${ARCH} STREQUAL \"clspv\" AND NOT \''${ARCH} STREQUAL \"clspv64\" AND NOT \''${t} MATCHES"
-+    '';
-+
-+    checkTargets = [ ];
-+  };
-+
-+  lldb = callPackage ./llvm.nix rec {
-+    stdenv = rocmClangStdenv;
-+    buildTests = false; # ld.lld: error: unable to find library -lllvm_gtest_main
-+    targetName = "lldb";
-+    targetDir = targetName;
-+    extraNativeBuildInputs = [ python3Packages.sphinx-automodapi ];
-+
-+    extraBuildInputs = [
-+      xz
-+      swig
-+      lua5_3
-+      gtest
-+    ];
-+
-+    extraCMakeFlags = [
-+      "-DLLVM_EXTERNAL_LIT=${lit}/bin/.lit-wrapped"
-+      "-DLLDB_INCLUDE_TESTS=ON"
-+      "-DLLDB_INCLUDE_UNITTESTS=ON"
-+    ];
-+  };
-+
-+  mlir = callPackage ./llvm.nix rec {
-+    stdenv = rocmClangStdenv;
-+    buildDocs = false; # No decent way to hack this to work
-+    buildMan = false; # No man pages to build
-+    targetName = "mlir";
-+    targetDir = targetName;
-+    extraNativeBuildInputs = [ hipcc ];
-+
-+    extraBuildInputs = [
-+      rocm-comgr
-+      vulkan-headers
-+      vulkan-loader
-+      glslang
-+      shaderc
-+    ];
-+
-+    extraCMakeFlags = [
-+      "-DCMAKE_POLICY_DEFAULT_CMP0116=NEW"
-+      "-DMLIR_INCLUDE_DOCS=ON"
-+      "-DMLIR_INCLUDE_TESTS=ON"
-+      "-DMLIR_ENABLE_ROCM_RUNNER=ON"
-+      "-DMLIR_ENABLE_SPIRV_CPU_RUNNER=ON"
-+      "-DMLIR_ENABLE_VULKAN_RUNNER=ON"
-+      "-DROCM_TEST_CHIPSET=gfx000" # CPU runner
-+    ];
-+
-+    extraPostPatch = ''
-+      chmod +w ../llvm
-+      mkdir -p ../llvm/build/bin
-+      ln -s ${lit}/bin/lit ../llvm/build/bin/llvm-lit
-+
-+      substituteInPlace test/CMakeLists.txt \
-+        --replace "FileCheck count not" "" \
-+        --replace "list(APPEND MLIR_TEST_DEPENDS mlir_rocm_runtime)" ""
-+
-+      substituteInPlace lib/ExecutionEngine/CMakeLists.txt \
-+        --replace "return()" ""
-+
-+      # Remove problematic tests
-+      rm test/CAPI/execution_engine.c
-+      rm test/Target/LLVMIR/llvmir-intrinsics.mlir
-+      rm test/Target/LLVMIR/llvmir.mlir
-+      rm test/Target/LLVMIR/openmp-llvm.mlir
-+      rm test/mlir-cpu-runner/*.mlir
-+      rm test/mlir-vulkan-runner/*.mlir
-+    '';
-+
-+    extraPostInstall = ''
-+      mkdir -p $out/bin
-+      mv bin/mlir-tblgen $out/bin
-+    '';
-+
-+    checkTargets = [ "check-${targetName}" ];
-+  };
-+
-+  polly = callPackage ./llvm.nix rec {
-+    stdenv = rocmClangStdenv;
-+    targetName = "polly";
-+    targetDir = targetName;
-+    checkTargets = [ "check-${targetName}" ];
-+  };
-+
-+  flang = callPackage ./llvm.nix rec {
-+    stdenv = rocmClangStdenv;
-+    buildTests = false; # `Executable "flang1" doesn't exist!`
-+    targetName = "flang";
-+    targetDir = targetName;
-+    extraNativeBuildInputs = [ python3Packages.sphinx-markdown-tables ];
-+    extraBuildInputs = [ mlir ];
-+
-+    extraCMakeFlags = [
-+      "-DCMAKE_POLICY_DEFAULT_CMP0116=NEW"
-+      "-DCLANG_DIR=${clang-unwrapped}/lib/cmake/clang"
-+      "-DFLANG_INCLUDE_TESTS=OFF"
-+      "-DMLIR_TABLEGEN_EXE=${mlir}/bin/mlir-tblgen"
-+    ];
-+
-+    extraPostPatch = ''
-+      substituteInPlace test/CMakeLists.txt \
-+        --replace "FileCheck" "" \
-+        --replace "count" "" \
-+        --replace "not" ""
-+
-+      substituteInPlace docs/CMakeLists.txt \
-+        --replace "CLANG_TABLEGEN_EXE clang-tblgen" "CLANG_TABLEGEN_EXE ${clang-unwrapped}/bin/clang-tblgen"
-+    '';
-+  };
-+
-+  openmp = callPackage ./llvm.nix rec {
-+    stdenv = rocmClangStdenv;
-+    buildTests = false; # Too many failures, most pass
-+    targetName = "openmp";
-+    targetDir = targetName;
-+    extraPatches = [ ./0000-fix-openmp.patch ];
-+    extraNativeBuildInputs = [ perl ];
-+
-+    extraBuildInputs = [
-+      rocm-device-libs
-+      rocm-runtime
-+      elfutils
-+    ];
-+
-+    extraCMakeFlags = [
-+      "-DCMAKE_MODULE_PATH=/build/source/llvm/cmake/modules" # For docs
-+      "-DCLANG_TOOL=${clang}/bin/clang"
-+      "-DCLANG_OFFLOAD_BUNDLER_TOOL=${clang-unwrapped}/bin/clang-offload-bundler"
-+      "-DOPENMP_LLVM_TOOLS_DIR=${llvm}/bin"
-+      "-DOPENMP_LLVM_LIT_EXECUTABLE=${lit}/bin/.lit-wrapped"
-+      "-DDEVICELIBS_ROOT=${rocm-device-libs.src}"
-+    ];
-+
-+    extraPostPatch = ''
-+      # We can't build this target at the moment
-+      substituteInPlace libomptarget/DeviceRTL/CMakeLists.txt \
-+        --replace "gfx1010" ""
-+    '';
-+
-+    checkTargets = [ "check-${targetName}" ];
-+    extraLicenses = [ lib.licenses.mit ];
-+  };
-+
-+  # Runtimes
-+  pstl = callPackage ./llvm.nix rec {
-+    stdenv = rocmClangStdenv;
-+    buildDocs = false; # No documentation to build
-+    buildMan = false; # No man pages to build
-+    buildTests = false; # Too many errors
-+    targetName = "pstl";
-+    targetDir = "runtimes";
-+    targetRuntimes = [ targetName ];
-+    checkTargets = [ "check-${targetName}" ];
+   passthru.updateScript = rocmUpdateScript {
+     name = finalAttrs.pname;
+@@ -45,6 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/RadeonOpenCompute/clang-ocl";
+     license = with licenses; [ mit ];
+     maintainers = teams.rocm.members;
+-    broken = finalAttrs.version != clang.version;
++    broken = finalAttrs.version != stdenv.cc.cc.version;
    };
- }
-diff --git a/pkgs/development/compilers/llvm/rocm/llvm.nix b/pkgs/development/compilers/llvm/rocm/llvm.nix
-index b148b936ca56..82aee79cfe4a 100644
---- a/pkgs/development/compilers/llvm/rocm/llvm.nix
-+++ b/pkgs/development/compilers/llvm/rocm/llvm.nix
-@@ -1,22 +1,44 @@
--{ stdenv
--, lib
--, fetchgit
+ })
+diff --git a/pkgs/development/libraries/composable_kernel/default.nix b/pkgs/development/libraries/composable_kernel/default.nix
+index f41a97b99ad7..82419873cbeb 100644
+--- a/pkgs/development/libraries/composable_kernel/default.nix
++++ b/pkgs/development/libraries/composable_kernel/default.nix
+@@ -6,6 +6,7 @@
+ , rocm-cmake
+ , hip
+ , openmp
++, clang-tools-extra
+ , gtest
+ , buildTests ? false
+ , buildExamples ? false
+@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     rocm-cmake
+     hip
++    clang-tools-extra
+   ];
+ 
+   buildInputs = [
+@@ -85,8 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/ROCmSoftwarePlatform/composable_kernel";
+     license = with licenses; [ mit ];
+     maintainers = teams.rocm.members;
+-    # Several tests seem to either not compile or have a race condition
+-    # Undefined reference to symbol '_ZTIN7testing4TestE'
++    # Well, at least we're getting something that makes sense now
++    # undefined symbol: testing::Message::Message()
+     # Try removing this next update
+     broken = buildTests;
+   };
+diff --git a/pkgs/development/libraries/hipcub/default.nix b/pkgs/development/libraries/hipcub/default.nix
+index 68f31e991d61..8a6ea0ca43c2 100644
+--- a/pkgs/development/libraries/hipcub/default.nix
++++ b/pkgs/development/libraries/hipcub/default.nix
+@@ -4,9 +4,6 @@
+ , rocmUpdateScript
+ , cmake
+ , rocm-cmake
+-, rocm-runtime
+-, rocm-device-libs
+-, rocm-comgr
+ , rocprim
+ , hip
+ , gtest
+@@ -42,9 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    rocm-runtime
+-    rocm-device-libs
+-    rocm-comgr
+     rocprim
+   ] ++ lib.optionals buildTests [
+     gtest
+diff --git a/pkgs/development/libraries/hipsparse/default.nix b/pkgs/development/libraries/hipsparse/default.nix
+index fc1e62e65208..a1582a4ee484 100644
+--- a/pkgs/development/libraries/hipsparse/default.nix
++++ b/pkgs/development/libraries/hipsparse/default.nix
+@@ -4,9 +4,6 @@
+ , rocmUpdateScript
+ , cmake
+ , rocm-cmake
+-, rocm-runtime
+-, rocm-device-libs
+-, rocm-comgr
+ , rocsparse
+ , hip
+ , gfortran
+@@ -41,9 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    rocm-runtime
+-    rocm-device-libs
+-    rocm-comgr
+     rocsparse
+     git
+   ] ++ lib.optionals buildTests [
+diff --git a/pkgs/development/libraries/miopen/default.nix b/pkgs/development/libraries/miopen/default.nix
+index d48adb09a04c..513b492ee981 100644
+--- a/pkgs/development/libraries/miopen/default.nix
++++ b/pkgs/development/libraries/miopen/default.nix
+@@ -6,14 +6,10 @@
+ , pkg-config
+ , cmake
+ , rocm-cmake
+-, rocm-runtime
+-, rocm-device-libs
+-, rocm-comgr
+-, rocm-opencl-runtime
+ , rocblas
+ , rocmlir
+ , hip
+-, clang
++, clang-tools-extra
+ , clang-ocl
+ , llvm
+ , miopengemm
+@@ -84,15 +80,11 @@ in stdenv.mkDerivation (finalAttrs: {
+     cmake
+     rocm-cmake
+     hip
+-    clang
+-    llvm
++    clang-tools-extra
+   ];
+ 
+   buildInputs = [
+-    rocm-runtime
+-    rocm-device-libs
+-    rocm-comgr
+-    rocm-opencl-runtime
++    llvm
+     rocblas
+     rocmlir
+     clang-ocl
+@@ -126,8 +118,6 @@ in stdenv.mkDerivation (finalAttrs: {
+     "-DCMAKE_CXX_COMPILER=hipcc"
+     "-DMIOPEN_BACKEND=HIP"
+   ] ++ lib.optionals useOpenCL [
+-    "-DCMAKE_C_COMPILER=${clang}/bin/clang"
+-    "-DCMAKE_CXX_COMPILER=${clang}/bin/clang++"
+     "-DMIOPEN_BACKEND=OpenCL"
+   ] ++ lib.optionals buildTests [
+     "-DBUILD_TESTS=ON"
+@@ -148,8 +138,7 @@ in stdenv.mkDerivation (finalAttrs: {
+       --replace "3 REQUIRED PATHS /opt/rocm)" "3 REQUIRED PATHS ${hip})" \
+       --replace "hip REQUIRED PATHS /opt/rocm" "hip REQUIRED PATHS ${hip}" \
+       --replace "rocblas REQUIRED PATHS /opt/rocm" "rocblas REQUIRED PATHS ${rocblas}" \
+-      --replace "miopengemm PATHS /opt/rocm" "miopengemm PATHS ${miopengemm}" \
+-      --replace "set(MIOPEN_TIDY_ERRORS ALL)" "" # Fix clang-tidy at some point
++      --replace "miopengemm PATHS /opt/rocm" "miopengemm PATHS ${miopengemm}"
+   '' + lib.optionalString (!buildTests) ''
+     substituteInPlace CMakeLists.txt \
+       --replace "add_subdirectory(test)" ""
+@@ -180,7 +169,7 @@ in stdenv.mkDerivation (finalAttrs: {
+   '' + lib.optionalString buildTests ''
+     mkdir -p $test/bin
+     mv bin/test_* $test/bin
+-    patchelf --set-rpath ${lib.makeLibraryPath (finalAttrs.buildInputs ++ [ hip ])}:$out/lib $test/bin/*
++    patchelf --set-rpath $out/lib:${lib.makeLibraryPath (finalAttrs.buildInputs ++ [ hip ])} $test/bin/*
+   '';
+ 
+   passthru.updateScript = rocmUpdateScript {
+diff --git a/pkgs/development/libraries/miopengemm/default.nix b/pkgs/development/libraries/miopengemm/default.nix
+index ecc5ba09aad8..03d30906f94a 100644
+--- a/pkgs/development/libraries/miopengemm/default.nix
++++ b/pkgs/development/libraries/miopengemm/default.nix
+@@ -5,7 +5,6 @@
+ , cmake
+ , rocm-cmake
+ , rocm-opencl-runtime
+-, clang
+ , texlive
+ , doxygen
+ , sphinx
+@@ -54,7 +53,6 @@ in stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     rocm-cmake
+-    clang
+   ];
+ 
+   buildInputs = [
+@@ -70,8 +68,6 @@ in stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    "-DCMAKE_C_COMPILER=clang"
+-    "-DCMAKE_CXX_COMPILER=clang++"
+     # Manually define CMAKE_INSTALL_<DIR>
+     # See: https://github.com/NixOS/nixpkgs/pull/197838
+     "-DCMAKE_INSTALL_BINDIR=bin"
+@@ -121,6 +117,6 @@ in stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/ROCmSoftwarePlatform/MIOpenGEMM";
+     license = with licenses; [ mit ];
+     maintainers = teams.rocm.members;
+-    broken = finalAttrs.version != clang.version;
++    broken = finalAttrs.version != stdenv.cc.version;
+   };
+ })
+diff --git a/pkgs/development/libraries/rccl/default.nix b/pkgs/development/libraries/rccl/default.nix
+index 6a9b48545749..4a8df477e15e 100644
+--- a/pkgs/development/libraries/rccl/default.nix
++++ b/pkgs/development/libraries/rccl/default.nix
+@@ -4,9 +4,6 @@
+ , rocmUpdateScript
+ , cmake
+ , rocm-cmake
+-, rocm-runtime
+-, rocm-device-libs
+-, rocm-comgr
+ , rocm-smi
+ , hip
+ , gtest
+@@ -38,9 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    rocm-runtime
+-    rocm-device-libs
+-    rocm-comgr
+     rocm-smi
+     gtest
+   ] ++ lib.optionals buildTests [
+diff --git a/pkgs/development/libraries/rocclr/default.nix b/pkgs/development/libraries/rocclr/default.nix
+index 2837f57897e7..bd0eb6bafbb6 100644
+--- a/pkgs/development/libraries/rocclr/default.nix
++++ b/pkgs/development/libraries/rocclr/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
 +{ lib
 +, stdenv
  , fetchFromGitHub
--, writeScript
-+, rocmUpdateScript
-+, pkg-config
+ , fetchpatch
+ , rocmUpdateScript
+@@ -26,18 +27,19 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
+-  prePatch = ''
++  postPatch = ''
+     substituteInPlace device/comgrctx.cpp \
+       --replace "libamd_comgr.so" "${rocm-comgr}/lib/libamd_comgr.so"
+   '';
+ 
+-  buildPhase = "";
++  dontConfigure = true;
++  dontBuild = true;
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+     mkdir -p $out
+-    cp -r * $out/
++    cp -a * $out/
+ 
+     runHook postInstall
+   '';
+@@ -57,5 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # to be supported yet by the build infrastructure. Recheck in
+     # the future.
+     platforms = [ "x86_64-linux" ];
++    broken = finalAttrs.version != stdenv.cc.version;
+   };
+ })
+diff --git a/pkgs/development/libraries/rocfft/default.nix b/pkgs/development/libraries/rocfft/default.nix
+index 8dbf5f16a447..b71f0dc5b07f 100644
+--- a/pkgs/development/libraries/rocfft/default.nix
++++ b/pkgs/development/libraries/rocfft/default.nix
+@@ -4,17 +4,14 @@
+ , rocmUpdateScript
  , cmake
- , ninja
--, python3
-+, git
-+, doxygen
-+, sphinx
-+, lit
- , libxml2
--, libffi
--, libbfd
- , libxcrypt
--, ncurses
-+, libedit
-+, libffi
-+, mpfr
- , zlib
--, debugVersion ? false
--, enableManpages ? false
--
--, version
--, src
-+, ncurses
-+, python3Packages
-+, buildDocs ? true
-+, buildMan ? true
-+, buildTests ? true
-+, targetName ? "llvm"
-+, targetDir ? "llvm"
-+, targetProjects ? [ ]
-+, targetRuntimes ? [ ]
-+, extraPatches ? [ ]
-+, extraNativeBuildInputs ? [ ]
-+, extraBuildInputs ? [ ]
-+, extraCMakeFlags ? [ ]
-+, extraPostPatch ? ""
-+, checkTargets ? [(
-+  lib.optionalString buildTests (
-+    if targetDir == "runtimes"
-+    then "check-runtimes"
-+    else "check-all"
-+  )
-+)]
-+, extraPostInstall ? ""
-+, extraLicenses ? [ ]
-+, isBroken ? false
+ , rocm-cmake
+-, rocm-runtime
+-, rocm-device-libs
+-, rocm-comgr
+ , hip
++, openmp
+ , sqlite
+ , python3
+ , gtest
+ , boost
+ , fftw
+ , fftwFloat
+-, llvmPackages
+ , buildTests ? false
+ , buildBenchmarks ? false
+ }:
+@@ -45,9 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    rocm-runtime
+-    rocm-device-libs
+-    rocm-comgr
+     sqlite
+     python3
+   ] ++ lib.optionals buildTests [
+@@ -56,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     boost
+     fftw
+     fftwFloat
+-    llvmPackages.openmp
++    openmp
+   ];
+ 
+   propogatedBuildInputs = lib.optionals buildTests [
+diff --git a/pkgs/development/libraries/rocm-comgr/default.nix b/pkgs/development/libraries/rocm-comgr/default.nix
+index 2d26f72fc1b0..93c56f5178d8 100644
+--- a/pkgs/development/libraries/rocm-comgr/default.nix
++++ b/pkgs/development/libraries/rocm-comgr/default.nix
+@@ -3,12 +3,17 @@
+ , fetchFromGitHub
+ , rocmUpdateScript
+ , cmake
+-, clang
++, rocm-cmake
+ , rocm-device-libs
+-, llvm
++, libxml2
  }:
  
- let
-@@ -25,73 +47,119 @@ let
-     else if stdenv.isAarch64 then "AArch64"
-     else throw "Unsupported ROCm LLVM platform";
- in stdenv.mkDerivation (finalAttrs: {
--  inherit src version;
+-stdenv.mkDerivation (finalAttrs: {
++let
++  llvmNativeTarget =
++    if stdenv.isx86_64 then "X86"
++    else if stdenv.isAarch64 then "AArch64"
++    else throw "Unsupported ROCm LLVM platform";
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "rocm-comgr";
+   version = "5.4.0";
+ 
+@@ -19,21 +24,20 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-qLsrBTeSop7lIQv8gZDwgpvGZJOAq90zsvMi1QpfbAs=";
+   };
+ 
+-  sourceRoot = "source/lib/comgr";
 -
--  pname = "rocm-llvm";
-+  pname = "rocm-llvm-${targetName}";
-+  version = "5.4.0";
-+
-+  outputs = [
-+    "out"
-+  ] ++ lib.optionals buildDocs [
-+    "doc"
-+  ] ++ lib.optionals buildMan [
-+    "man"
-+    "info" # Avoid `attribute 'info' missing` when using with wrapCC
+-  nativeBuildInputs = [ cmake ];
++  patches = [ ./cmake.patch ];
++  sourceRoot = "${finalAttrs.src.name}/lib/comgr";
+ 
+-  buildInputs = [ clang rocm-device-libs llvm ];
++  nativeBuildInputs = [
++    cmake
++    rocm-cmake
 +  ];
  
--  sourceRoot = "${src.name}/llvm";
-+  patches = extraPatches;
+-  cmakeFlags = [
+-    "-DCMAKE_C_COMPILER=${clang}/bin/clang"
+-    "-DCMAKE_CXX_COMPILER=${clang}/bin/clang++"
+-    "-DCMAKE_PREFIX_PATH=${llvm}/lib/cmake/llvm"
+-    "-DLLD_INCLUDE_DIRS=${llvm}/include"
+-    "-DLLVM_TARGETS_TO_BUILD=\"AMDGPU;X86\""
++  buildInputs = [
++    rocm-device-libs
++    libxml2
+   ];
  
--  nativeBuildInputs = [ cmake ninja python3 ];
-+  src = fetchFromGitHub {
-+    owner = "RadeonOpenCompute";
-+    repo = "llvm-project";
-+    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-rlVo77h344PLGj/mIzsw+/ndWywsBsiKDXsEDpWSUno=";
-+  };
+-  patches = [ ./cmake.patch ];
++  cmakeFlags = [ "-DLLVM_TARGETS_TO_BUILD=AMDGPU;X86" ];
  
--  buildInputs = [ libxml2 libxcrypt ];
+   passthru.updateScript = rocmUpdateScript {
+     name = finalAttrs.pname;
+@@ -47,5 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.ncsa;
+     maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+     platforms = platforms.linux;
++    broken = finalAttrs.version != stdenv.cc.version;
+   };
+ })
+diff --git a/pkgs/development/libraries/rocm-device-libs/default.nix b/pkgs/development/libraries/rocm-device-libs/default.nix
+index b6245eea8449..e37baad6f891 100644
+--- a/pkgs/development/libraries/rocm-device-libs/default.nix
++++ b/pkgs/development/libraries/rocm-device-libs/default.nix
+@@ -1,12 +1,18 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , rocmUpdateScript
+ , cmake
+-, clang
+-, llvm
++, rocm-cmake
++, libxml2
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++let
++  llvmNativeTarget =
++    if stdenv.isx86_64 then "X86"
++    else if stdenv.isAarch64 then "AArch64"
++    else throw "Unsupported ROCm LLVM platform";
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "rocm-device-libs";
+   version = "5.4.0";
+ 
+@@ -17,17 +23,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-8gxvgy2GlROxM5qKtZVu5Lxa1FmTIVlBTpfp8rxhNhk=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
+-
+-  buildInputs = [ clang llvm ];
++  patches = [ ./cmake.patch ];
+ 
+-  cmakeFlags = [
+-    "-DCMAKE_PREFIX_PATH=${llvm}/lib/cmake/llvm;${llvm}/lib/cmake/clang"
+-    "-DLLVM_TARGETS_TO_BUILD='AMDGPU;X86'"
+-    "-DCLANG=${clang}/bin/clang"
++  nativeBuildInputs = [
++    cmake
++    rocm-cmake
+   ];
+ 
+-  patches = [ ./cmake.patch ];
++  buildInputs = [ libxml2 ];
++  cmakeFlags = [ "-DLLVM_TARGETS_TO_BUILD=AMDGPU;${llvmNativeTarget}" ];
+ 
+   passthru.updateScript = rocmUpdateScript {
+     name = finalAttrs.pname;
+@@ -41,5 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.ncsa;
+     maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+     platforms = platforms.linux;
++    broken = finalAttrs.version != stdenv.cc.version;
+   };
+ })
+diff --git a/pkgs/development/libraries/rocm-opencl-icd/default.nix b/pkgs/development/libraries/rocm-opencl-icd/default.nix
+index fb78c4f04dd0..4602d3646e47 100644
+--- a/pkgs/development/libraries/rocm-opencl-icd/default.nix
++++ b/pkgs/development/libraries/rocm-opencl-icd/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, callPackage, stdenv, rocm-opencl-runtime }:
++{ lib
++, stdenv
++, callPackage
++, rocm-opencl-runtime
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rocm-opencl-icd";
+@@ -11,12 +15,12 @@ stdenv.mkDerivation rec {
+     echo "${rocm-opencl-runtime}/lib/libamdocl64.so" > $out/etc/OpenCL/vendors/amdocl64.icd
+   '';
+ 
+-  passthru.impureTests = { rocm-opencl = callPackage ./test.nix {}; };
++  passthru.impureTests = { rocm-opencl = callPackage ./test.nix { }; };
+ 
+   meta = with lib; {
+     description = "OpenCL ICD definition for AMD GPUs using the ROCm stack";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ lovesegfault ];
++    maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/libraries/rocm-opencl-runtime/default.nix b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
+index 1d250195c23c..ee588999a1b1 100644
+--- a/pkgs/development/libraries/rocm-opencl-runtime/default.nix
++++ b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
+@@ -1,23 +1,15 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , rocmUpdateScript
+ , addOpenGLRunpath
+ , cmake
+-, rocm-cmake
+-, clang
++, rocm-comgr
++, rocm-runtime
++, rocclr
+ , glew
+-, libglvnd
+ , libX11
+-, llvm
+-, mesa
+ , numactl
+-, python3
+-, rocclr
+-, rocm-comgr
+-, rocm-device-libs
+-, rocm-runtime
+-, rocm-thunk
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -31,27 +23,19 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-E1+Y/fgp5b+7H1LN+O1fwVi0/XRCgvsiSxTY3u/q+8I=";
+   };
+ 
+-  nativeBuildInputs = [ cmake rocm-cmake ];
++  nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+-    clang
++    rocm-comgr
++    rocm-runtime
+     glew
+-    libglvnd
+     libX11
+-    llvm
+-    mesa
+     numactl
+-    python3
+-    rocm-comgr
+-    rocm-device-libs
+-    rocm-runtime
+-    rocm-thunk
+   ];
+ 
+   cmakeFlags = [
+     "-DAMD_OPENCL_PATH=${finalAttrs.src}"
+     "-DROCCLR_PATH=${rocclr}"
+-    "-DCPACK_PACKAGING_INSTALL_PREFIX=/opt/rocm/opencl"
+   ];
+ 
+   dontStrip = true;
+@@ -80,5 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = with licenses; [ asl20 mit ];
+     maintainers = with maintainers; [ acowley lovesegfault ] ++ teams.rocm.members;
+     platforms = platforms.linux;
++    broken = finalAttrs.version != stdenv.cc.version;
+   };
+ })
+diff --git a/pkgs/development/libraries/rocm-runtime/default.nix b/pkgs/development/libraries/rocm-runtime/default.nix
+index 86ddf5b77038..b7e1212fd1b1 100644
+--- a/pkgs/development/libraries/rocm-runtime/default.nix
++++ b/pkgs/development/libraries/rocm-runtime/default.nix
+@@ -1,17 +1,18 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , rocmUpdateScript
+-, addOpenGLRunpath
+-, cmake
+ , pkg-config
++, cmake
+ , xxd
+-, elfutils
++, rocm-device-libs
++, rocm-thunk
++, libelf
+ , libdrm
+-, llvm
+ , numactl
+-, rocm-device-libs
+-, rocm-thunk }:
++, valgrind
++, libxml2
++}:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rocm-runtime";
+@@ -24,13 +25,22 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-M9kv1Oe5ZZfd9H/+KUJUoK9L1EdyS2qRp2mJDK0dnPE=";
+   };
+ 
+-  sourceRoot = "source/src";
+-
+-  nativeBuildInputs = [ cmake pkg-config xxd ];
++  sourceRoot = "${finalAttrs.src.name}/src";
+ 
+-  buildInputs = [ elfutils libdrm llvm numactl ];
 +  nativeBuildInputs = [
 +    pkg-config
 +    cmake
-+    ninja
-+    git
-+    python3Packages.python
-+  ] ++ lib.optionals (buildDocs || buildMan) [
-+    doxygen
-+    sphinx
-+    python3Packages.recommonmark
-+  ] ++ lib.optionals (buildTests && !finalAttrs.passthru.isLLVM) [
-+    lit
-+  ] ++ extraNativeBuildInputs;
++    xxd
++  ];
+ 
+-  cmakeFlags = [ "-DCMAKE_PREFIX_PATH=${rocm-thunk}" ];
++  buildInputs = [
++    rocm-thunk
++    libelf
++    libdrm
++    numactl
++    valgrind
++    libxml2
++  ];
+ 
+   postPatch = ''
+     patchShebangs image/blit_src/create_hsaco_ascii_file.sh
+@@ -45,7 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   fixupPhase = ''
+-    rm -rf $out/hsa
++    rm -rf $out/hsa/*
++    ln -s $out/{include,lib} $out/hsa
+   '';
+ 
+   passthru.updateScript = rocmUpdateScript {
+@@ -59,5 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/RadeonOpenCompute/ROCR-Runtime";
+     license = with licenses; [ ncsa ];
+     maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
++    broken = finalAttrs.version != stdenv.cc.version;
+   };
+ })
+diff --git a/pkgs/development/libraries/rocm-thunk/default.nix b/pkgs/development/libraries/rocm-thunk/default.nix
+index 6bca7a89fc48..bc966e501268 100644
+--- a/pkgs/development/libraries/rocm-thunk/default.nix
++++ b/pkgs/development/libraries/rocm-thunk/default.nix
+@@ -2,10 +2,12 @@
+ , stdenv
+ , fetchFromGitHub
+ , rocmUpdateScript
+-, cmake
+ , pkg-config
++, cmake
++, rocm-cmake
+ , libdrm
+ , numactl
++, valgrind
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -19,24 +21,25 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-EU5toaKzVeZpdm/YhaQ0bXq0eoYwYQ5qGLUJzxgZVjE=";
+   };
+ 
+-  preConfigure = ''
+-    export cmakeFlags="$cmakeFlags "
+-  '';
+-
+-  nativeBuildInputs = [ cmake pkg-config ];
+-
+-  buildInputs = [ libdrm numactl ];
+-
+-  # https://github.com/RadeonOpenCompute/ROCT-Thunk-Interface/issues/75
+-  postPatch = ''
+-    substituteInPlace libhsakmt.pc.in \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+-  '';
+-
+-  postInstall = ''
+-    cp -r $src/include $out
+-  '';
++  nativeBuildInputs = [
++    pkg-config
++    cmake
++    rocm-cmake
++  ];
 +
 +  buildInputs = [
-+    libxml2
-+    libxcrypt
-+    libedit
-+    libffi
-+    mpfr
-+  ] ++ extraBuildInputs;
++    libdrm
++    numactl
++    valgrind
++  ];
 +
-+  propagatedBuildInputs = lib.optionals finalAttrs.passthru.isLLVM [
++  cmakeFlags = [
++    # Manually define CMAKE_INSTALL_<DIR>
++    # See: https://github.com/NixOS/nixpkgs/pull/197838
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++  ];
+ 
+   passthru.updateScript = rocmUpdateScript {
+     name = finalAttrs.pname;
+@@ -49,5 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/RadeonOpenCompute/ROCT-Thunk-Interface";
+     license = with licenses; [ bsd2 mit ];
+     maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
++    broken = finalAttrs.version != stdenv.cc.version;
+   };
+ })
+diff --git a/pkgs/development/libraries/rocmlir/default.nix b/pkgs/development/libraries/rocmlir/default.nix
+index e40eb1b813c1..90bb1ad211ce 100644
+--- a/pkgs/development/libraries/rocmlir/default.nix
++++ b/pkgs/development/libraries/rocmlir/default.nix
+@@ -3,17 +3,36 @@
+ , fetchFromGitHub
+ , rocmUpdateScript
+ , cmake
+-, clang
++, ninja
++, hip
++, rocminfo
+ , git
+ , libxml2
+ , libedit
++, zlib
++, ncurses
+ , python3
++, buildRockCompiler ? false
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++# Theoretically, we could have our MLIR have an output
++# with the source and built objects so that we can just
++# use it as the external LLVM repo for this
++let
++  llvmNativeTarget =
++    if stdenv.isx86_64 then "X86"
++    else if stdenv.isAarch64 then "AArch64"
++    else throw "Unsupported ROCm LLVM platform";
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "rocmlir";
+   version = "5.4.0";
+ 
++  outputs = [
++    "out"
++  ] ++ lib.optionals (!buildRockCompiler) [
++    "external"
++  ];
++
+   src = fetchFromGitHub {
+     owner = "ROCmSoftwarePlatform";
+     repo = "rocMLIR";
+@@ -23,7 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     cmake
+-    clang
++    ninja
++  ] ++ lib.optionals (!buildRockCompiler) [
++    hip
+   ];
+ 
+   buildInputs = [
+@@ -33,12 +54,39 @@ stdenv.mkDerivation (finalAttrs: {
+     python3
+   ];
+ 
++  propagatedBuildInputs = [
 +    zlib
 +    ncurses
 +  ];
++
+   cmakeFlags = [
+-    "-DCMAKE_C_COMPILER=clang"
+-    "-DCMAKE_CXX_COMPILER=clang++"
++    "-DLLVM_TARGETS_TO_BUILD=AMDGPU;${llvmNativeTarget}"
++    "-DLLVM_ENABLE_ZLIB=ON"
++    "-DLLVM_ENABLE_TERMINFO=ON"
++  ] ++ lib.optionals buildRockCompiler [
+     "-DBUILD_FAT_LIBROCKCOMPILER=ON"
++  ] ++ lib.optionals (!buildRockCompiler) [
++    "-DROCM_PATH=${rocminfo}"
++    "-DROCM_TEST_CHIPSET=gfx000"
+   ];
  
--  propagatedBuildInputs = [ ncurses zlib ];
-+  sourceRoot = "${finalAttrs.src.name}/${targetDir}";
++  dontBuild = true;
++  doCheck = true;
++
++  # Certain libs aren't being generated, try enabling tests next update
++  checkTarget = if buildRockCompiler
++                then "librockCompiler"
++                else "check-mlir-miopen-build-only";
++
++  postInstall = let
++    libPath = lib.makeLibraryPath [ zlib ncurses hip stdenv.cc.cc ];
++  in lib.optionals (!buildRockCompiler) ''
++    mkdir -p $external/lib
++    cp -a external/llvm-project/llvm/lib/{*.a*,*.so*} $external/lib
++    patchelf --set-rpath $external/lib:$out/lib:${libPath} $external/lib/*.so*
++    patchelf --set-rpath $out/lib:$external/lib:${libPath} $out/{bin/*,lib/*.so*}
++  '';
++
+   passthru.updateScript = rocmUpdateScript {
+     name = finalAttrs.pname;
+     owner = finalAttrs.src.owner;
+@@ -52,6 +100,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/ROCmSoftwarePlatform/rocMLIR";
+     license = with licenses; [ asl20 ];
+     maintainers = teams.rocm.members;
+-    broken = finalAttrs.version != clang.version;
++    broken = finalAttrs.version != stdenv.cc.version;
+   };
+ })
+diff --git a/pkgs/development/libraries/rocprim/default.nix b/pkgs/development/libraries/rocprim/default.nix
+index 9b5fabf0fb00..3ad3871bbd3d 100644
+--- a/pkgs/development/libraries/rocprim/default.nix
++++ b/pkgs/development/libraries/rocprim/default.nix
+@@ -4,9 +4,6 @@
+ , rocmUpdateScript
+ , cmake
+ , rocm-cmake
+-, rocm-runtime
+-, rocm-device-libs
+-, rocm-comgr
+ , hip
+ , gtest
+ , gbenchmark
+@@ -39,11 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hip
+   ];
  
--  cmakeFlags = with stdenv; [
--    "-DCMAKE_BUILD_TYPE=${if debugVersion then "Debug" else "Release"}"
--    "-DLLVM_INSTALL_UTILS=ON" # Needed by rustc
-+  cmakeFlags = [
-     "-DLLVM_TARGETS_TO_BUILD=AMDGPU;${llvmNativeTarget}"
--    "-DLLVM_ENABLE_PROJECTS=clang;lld;compiler-rt"
--  ]
--  ++ lib.optionals enableManpages [
--    "-DLLVM_BINUTILS_INCDIR=${libbfd.dev}/include"
-+  ] ++ lib.optionals (finalAttrs.passthru.isLLVM && targetProjects != [ ]) [
-+    "-DLLVM_ENABLE_PROJECTS=${lib.concatStringsSep ";" targetProjects}"
-+  ] ++ lib.optionals ((finalAttrs.passthru.isLLVM || targetDir == "runtimes") && targetRuntimes != [ ]) [
-+    "-DLLVM_ENABLE_RUNTIMES=${lib.concatStringsSep ";" targetRuntimes}"
-+  ] ++ lib.optionals (finalAttrs.passthru.isLLVM || finalAttrs.passthru.isClang) [
-+    "-DLLVM_ENABLE_RTTI=ON"
-+    "-DLLVM_ENABLE_EH=ON"
-+  ] ++ lib.optionals (buildDocs || buildMan) [
-+    "-DLLVM_INCLUDE_DOCS=ON"
-     "-DLLVM_BUILD_DOCS=ON"
-+    # "-DLLVM_ENABLE_DOXYGEN=ON" Way too slow, only uses one core
-     "-DLLVM_ENABLE_SPHINX=ON"
-+    "-DLLVM_ENABLE_OCAMLDOC=OFF"
-+    "-DSPHINX_OUTPUT_HTML=ON"
-     "-DSPHINX_OUTPUT_MAN=ON"
--    "-DSPHINX_OUTPUT_HTML=OFF"
-     "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
--  ];
--
--  postPatch = ''
-+  ] ++ lib.optionals buildTests [
-+    "-DLLVM_INCLUDE_TESTS=ON"
-+    "-DLLVM_BUILD_TESTS=ON"
-+  ] ++ lib.optionals (buildTests && !finalAttrs.passthru.isLLVM) [
-+    "-DLLVM_EXTERNAL_LIT=${lit}/bin/.lit-wrapped"
-+  ] ++ extraCMakeFlags;
-+
-+  postPatch = lib.optionalString finalAttrs.passthru.isLLVM ''
-     patchShebangs lib/OffloadArch/make_generated_offload_arch_h.sh
--    substituteInPlace ../clang/cmake/modules/CMakeLists.txt \
--      --replace 'FILES_MATCHING' 'NO_SOURCE_PERMISSIONS FILES_MATCHING'
--  '';
-+  '' + lib.optionalString (buildTests && finalAttrs.passthru.isLLVM) ''
-+    # FileSystem permissions tests fail with various special bits
-+    rm test/tools/llvm-objcopy/ELF/mirror-permissions-unix.test
-+    rm unittests/Support/Path.cpp
-+
-+    substituteInPlace unittests/Support/CMakeLists.txt \
-+      --replace "Path.cpp" ""
-+  '' + extraPostPatch;
-+
-+  doCheck = buildTests;
-+  checkTarget = lib.concatStringsSep " " checkTargets;
-+
-+  postInstall = lib.optionalString finalAttrs.passthru.isLLVM ''
-+    # `lit` expects these for some test suites
-+    mv bin/{FileCheck,not,count,yaml2obj,obj2yaml} $out/bin
-+  '' + lib.optionalString buildMan ''
-+    mkdir -p $info
-+  '' + extraPostInstall;
+-  buildInputs = [
+-    rocm-runtime
+-    rocm-device-libs
+-    rocm-comgr
+-  ] ++ lib.optionals buildTests [
++  buildInputs = lib.optionals buildTests [
+     gtest
+   ] ++ lib.optionals buildBenchmarks [
+     gbenchmark
+diff --git a/pkgs/development/libraries/rocrand/default.nix b/pkgs/development/libraries/rocrand/default.nix
+index f0b1cb3e69b6..a06615ec4122 100644
+--- a/pkgs/development/libraries/rocrand/default.nix
++++ b/pkgs/development/libraries/rocrand/default.nix
+@@ -4,9 +4,6 @@
+ , rocmUpdateScript
+ , cmake
+ , rocm-cmake
+-, rocm-runtime
+-, rocm-device-libs
+-, rocm-comgr
+ , hip
+ , gtest
+ , gbenchmark
+@@ -40,11 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hip
+   ];
  
-   passthru = {
--    isClang = true;
--
--    updateScript = writeScript "update.sh" ''
--      #!/usr/bin/env nix-shell
--      #!nix-shell -i bash -p curl jq common-updater-scripts nix-prefetch-github
--
--      version="$(curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
--        -sL "https://api.github.com/repos/RadeonOpenCompute/llvm-project/releases?per_page=1" | jq '.[0].tag_name | split("-") | .[1]' --raw-output)"
--
--      IFS='.' read -a version_arr <<< "$version"
--
--      if [ "''${#version_arr[*]}" == 2 ]; then
--        version="''${version}.0"
--      fi
--
--      current_version="$(grep "version =" pkgs/development/compilers/llvm/rocm/default.nix | cut -d'"' -f2)"
--      if [[ "$version" != "$current_version" ]]; then
--        tarball_meta="$(nix-prefetch-github RadeonOpenCompute llvm-project --rev "rocm-$version")"
--        tarball_hash="$(nix to-base64 sha256-$(jq -r '.sha256' <<< "$tarball_meta"))"
--        sed -i "pkgs/development/compilers/llvm/rocm/default.nix" \
--          -e 's,version = "\(.*\)",version = "'"$version"'",' \
--          -e 's,hash = "\(.*\)",hash = "sha256-'"$tarball_hash"'",'
--      else
--        echo rocm-llvm already up-to-date
--      fi
--    '';
-+    isLLVM = targetDir == "llvm";
-+    isClang = targetDir == "clang" || builtins.elem "clang" targetProjects;
-+
-+    updateScript = rocmUpdateScript {
-+      name = finalAttrs.pname;
-+      owner = finalAttrs.src.owner;
-+      repo = finalAttrs.src.repo;
-     };
-+  };
+-  buildInputs = [
+-    rocm-runtime
+-    rocm-device-libs
+-    rocm-comgr
+-  ] ++ lib.optionals buildTests [
++  buildInputs = lib.optionals buildTests [
+     gtest
+   ] ++ lib.optionals buildBenchmarks [
+     gbenchmark
+diff --git a/pkgs/development/libraries/rocsparse/default.nix b/pkgs/development/libraries/rocsparse/default.nix
+index 0edee46cfeb3..c0ee717d4bfc 100644
+--- a/pkgs/development/libraries/rocsparse/default.nix
++++ b/pkgs/development/libraries/rocsparse/default.nix
+@@ -5,9 +5,6 @@
+ , rocmUpdateScript
+ , cmake
+ , rocm-cmake
+-, rocm-runtime
+-, rocm-device-libs
+-, rocm-comgr
+ , rocprim
+ , hip
+ , gfortran
+@@ -46,9 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   meta = with lib; {
-     description = "ROCm fork of the LLVM compiler infrastructure";
-     homepage = "https://github.com/RadeonOpenCompute/llvm-project";
--    license = with licenses; [ ncsa ];
-+    license = with licenses; [ ncsa ] ++ extraLicenses;
-     maintainers = with maintainers; [ acowley lovesegfault ] ++ teams.rocm.members;
+   buildInputs = [
+-    rocm-runtime
+-    rocm-device-libs
+-    rocm-comgr
+     rocprim
+     git
+   ] ++ lib.optionals (buildTests || buildBenchmarks) [
+diff --git a/pkgs/development/libraries/tensile/default.nix b/pkgs/development/libraries/tensile/default.nix
+index df3b580c059f..c45b15134f5f 100644
+--- a/pkgs/development/libraries/tensile/default.nix
++++ b/pkgs/development/libraries/tensile/default.nix
+@@ -36,5 +36,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/ROCmSoftwarePlatform/Tensile";
+     license = with licenses; [ mit ];
+     maintainers = teams.rocm.members;
++    broken = version != stdenv.cc.version;
+   };
+ }
+diff --git a/pkgs/development/tools/build-managers/rocm-cmake/default.nix b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
+index 0a3e44e02299..0d7913543f10 100644
+--- a/pkgs/development/tools/build-managers/rocm-cmake/default.nix
++++ b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
+@@ -30,5 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.mit;
+     maintainers = teams.rocm.members;
+     platforms = platforms.unix;
++    broken = finalAttrs.version != stdenv.cc.version;
+   };
+ })
+diff --git a/pkgs/development/tools/rocminfo/default.nix b/pkgs/development/tools/rocminfo/default.nix
+index 34dcb52526bd..2a714829d91c 100644
+--- a/pkgs/development/tools/rocminfo/default.nix
++++ b/pkgs/development/tools/rocminfo/default.nix
+@@ -1,13 +1,12 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , rocmUpdateScript
+-, fetchpatch
+ , cmake
+-, rocm-runtime
+-, python3
+ , rocm-cmake
++, rocm-runtime
+ , busybox
++, python3
+ , gnugrep
+   # rocminfo requires that the calling user have a password and be in
+   # the video group. If we let rocm_agent_enumerator rely upon
+@@ -29,25 +28,21 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-4wZTm5AZgG8xEd6uYqxWq4bWZgcSYZ2WYA1z4RAPF8U=";
+   };
+ 
+-  enableParallelBuilding = true;
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ rocm-cmake rocm-runtime ];
+-
+-  cmakeFlags = [
+-    "-DROCM_DIR=${rocm-runtime}"
+-    "-DROCRTST_BLD_TYPE=Release"
++  nativeBuildInputs = [
++    cmake
++    rocm-cmake
+   ];
+ 
++  buildInputs = [ rocm-runtime ];
++  propagatedBuildInputs = [ python3 ];
++  cmakeFlags = [ "-DROCRTST_BLD_TYPE=Release" ];
++
+   prePatch = ''
+-    sed 's,#!/usr/bin/env python3,#!${python3}/bin/python,' -i rocm_agent_enumerator
++    patchShebangs rocm_agent_enumerator
+     sed 's,lsmod | grep ,${busybox}/bin/lsmod | ${gnugrep}/bin/grep ,' -i rocminfo.cc
+   '';
+ 
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp rocminfo $out/bin
+-    cp rocm_agent_enumerator $out/bin
+-  '' + lib.optionalString (defaultTargets != []) ''
++  postInstall = lib.optionalString (defaultTargets != [ ]) ''
+     echo '${lib.concatStringsSep "\n" defaultTargets}' > $out/bin/target.lst
+   '';
+ 
+@@ -63,6 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.ncsa;
+     maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
      platforms = platforms.linux;
-+    broken = isBroken;
+-    broken = stdenv.isAarch64;
++    broken = stdenv.isAarch64 || finalAttrs.version != stdenv.cc.version;
+   };
+ })
+diff --git a/pkgs/tools/system/rocm-smi/default.nix b/pkgs/tools/system/rocm-smi/default.nix
+index 33bda1e56455..0f303cc78531 100644
+--- a/pkgs/tools/system/rocm-smi/default.nix
++++ b/pkgs/tools/system/rocm-smi/default.nix
+@@ -37,5 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+     platforms = [ "x86_64-linux" ];
++    broken = finalAttrs.version != stdenv.cc.version;
    };
  })
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d55ddeeca6f9..22c43b4d3451 100644
+index 22c43b4d3451..511f5b705e08 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13843,6 +13843,7 @@ with pkgs;
-   clangStdenv = if stdenv.cc.isClang then stdenv else lowPrio llvmPackages.stdenv;
-   clang-sierraHack-stdenv = overrideCC stdenv buildPackages.clang-sierraHack;
-   libcxxStdenv = if stdenv.isDarwin then stdenv else lowPrio llvmPackages.libcxxStdenv;
-+  rocmClangStdenv = llvmPackages_rocm.rocmClangStdenv;
+@@ -15133,66 +15133,100 @@ with pkgs;
+   rml = callPackage ../development/compilers/rml { };
  
-   clasp-common-lisp = callPackage ../development/compilers/clasp {
-     llvmPackages = llvmPackages_6;
+   composable_kernel = callPackage ../development/libraries/composable_kernel {
+-    inherit (llvmPackages) openmp;
++    inherit (llvmPackages_rocm) openmp clang-tools-extra;
++    stdenv = rocmClangStdenv;
+   };
+ 
+   clang-ocl = callPackage ../development/libraries/clang-ocl {
+-    inherit (llvmPackages_rocm) clang;
++    stdenv = rocmClangStdenv;
+   };
+ 
+   rgxg = callPackage ../tools/text/rgxg { };
+ 
+-  rocclr = callPackage ../development/libraries/rocclr { };
++  rocclr = callPackage ../development/libraries/rocclr {
++    stdenv = rocmClangStdenv;
++  };
+ 
+   hip = callPackage ../development/compilers/hip {
+     inherit (llvmPackages_rocm) clang llvm;
+   };
+ 
+-  hipcub = callPackage ../development/libraries/hipcub { };
++  hipcub = callPackage ../development/libraries/hipcub {
++    stdenv = rocmClangStdenv;
++  };
+ 
+-  hipsparse = callPackage ../development/libraries/hipsparse { };
++  hipsparse = callPackage ../development/libraries/hipsparse {
++    stdenv = rocmClangStdenv;
++  };
+ 
+-  rccl = callPackage ../development/libraries/rccl { };
++  rccl = callPackage ../development/libraries/rccl {
++    stdenv = rocmClangStdenv;
++  };
+ 
+-  rocm-cmake = callPackage ../development/tools/build-managers/rocm-cmake { };
++  rocm-cmake = callPackage ../development/tools/build-managers/rocm-cmake {
++    stdenv = rocmClangStdenv;
++  };
+ 
+   rocm-comgr = callPackage ../development/libraries/rocm-comgr {
+-    inherit (llvmPackages_rocm) clang llvm;
++    stdenv = rocmClangStdenv;
+   };
+ 
+   rocm-device-libs = callPackage ../development/libraries/rocm-device-libs {
+-    inherit (llvmPackages_rocm) clang llvm;
++    stdenv = rocmClangStdenv;
+   };
+ 
+-  rocm-opencl-icd = callPackage ../development/libraries/rocm-opencl-icd { };
++  rocm-opencl-icd = callPackage ../development/libraries/rocm-opencl-icd {
++    stdenv = rocmClangStdenv;
++  };
+ 
+   rocm-opencl-runtime = callPackage ../development/libraries/rocm-opencl-runtime {
+-    inherit (llvmPackages_rocm) clang llvm;
++    stdenv = rocmClangStdenv;
+   };
+ 
+   rocm-runtime = callPackage ../development/libraries/rocm-runtime {
+-    inherit (llvmPackages_rocm) llvm;
++    stdenv = rocmClangStdenv;
+   };
+ 
+-  rocm-smi = python3Packages.callPackage ../tools/system/rocm-smi { };
++  rocm-smi = python3Packages.callPackage ../tools/system/rocm-smi {
++    stdenv = rocmClangStdenv;
++  };
+ 
+-  rocm-thunk = callPackage ../development/libraries/rocm-thunk { };
++  rocm-thunk = callPackage ../development/libraries/rocm-thunk {
++    stdenv = rocmClangStdenv;
++  };
+ 
+-  rocminfo = callPackage ../development/tools/rocminfo { };
++  rocminfo = callPackage ../development/tools/rocminfo {
++    stdenv = rocmClangStdenv;
++  };
+ 
+   rocmlir = callPackage ../development/libraries/rocmlir {
+-    inherit (llvmPackages_rocm) clang;
++    stdenv = rocmClangStdenv;
+   };
+ 
+-  rocprim = callPackage ../development/libraries/rocprim { };
++  rocmlir-rock = rocmlir.override {
++    buildRockCompiler = true;
++  };
+ 
+-  rocsparse = callPackage ../development/libraries/rocsparse { };
++  rocprim = callPackage ../development/libraries/rocprim {
++    stdenv = rocmClangStdenv;
++  };
+ 
+-  rocfft = callPackage ../development/libraries/rocfft { };
++  rocsparse = callPackage ../development/libraries/rocsparse {
++    stdenv = rocmClangStdenv;
++  };
+ 
+-  rocrand = callPackage ../development/libraries/rocrand { };
++  rocfft = callPackage ../development/libraries/rocfft {
++    inherit (llvmPackages_rocm) openmp;
++    stdenv = rocmClangStdenv;
++  };
+ 
+-  tensile = python3Packages.callPackage ../development/libraries/tensile { };
++  rocrand = callPackage ../development/libraries/rocrand {
++    stdenv = rocmClangStdenv;
++  };
++
++  tensile = python3Packages.callPackage ../development/libraries/tensile {
++    stdenv = rocmClangStdenv;
++  };
+ 
+   rocwmma = callPackage ../development/libraries/rocwmma {
+     inherit (llvmPackages) openmp;
+@@ -15203,13 +15237,15 @@ with pkgs;
+   };
+ 
+   miopengemm = callPackage ../development/libraries/miopengemm {
+-    inherit (llvmPackages_rocm) clang;
++    stdenv = rocmClangStdenv;
+   };
+ 
+   rocthrust = callPackage ../development/libraries/rocthrust { };
+ 
+   miopen = callPackage ../development/libraries/miopen {
+-    inherit (llvmPackages_rocm) clang llvm;
++    inherit (llvmPackages_rocm) llvm clang-tools-extra;
++    stdenv = rocmClangStdenv;
++    rocmlir = rocmlir-rock;
+     boost = boost.override { enableStatic = true; };
+   };
+ 
