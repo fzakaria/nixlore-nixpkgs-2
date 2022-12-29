@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.stem: 1.8.0 -> 1.8.1
-Date: Thu, 29 Dec 2022 13:35:02 +0000
-Message-ID: <208232.patch.9270985e662d@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.stravalib: 0.10.4 -> 1.1.0
+Date: Thu, 29 Dec 2022 13:35:03 +0000
+Message-ID: <208232.patch.49d262033a6e@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/9270985e662dd5f435b3fd5f87ee787078e52695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/49d262033a6e3329085d2fd650a3d5bfe85129d3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/stem/default.nix | 4 ++--
+ pkgs/development/python-modules/stravalib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stem/default.nix b/pkgs/development/python-modules/stem/default.nix
-index 9ad5e2285ffb..1259e4cc91bb 100644
---- a/pkgs/development/python-modules/stem/default.nix
-+++ b/pkgs/development/python-modules/stem/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/stravalib/default.nix b/pkgs/development/python-modules/stravalib/default.nix
+index a06a375be0e5..c59ffc8253b7 100644
+--- a/pkgs/development/python-modules/stravalib/default.nix
++++ b/pkgs/development/python-modules/stravalib/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "stem";
--  version = "1.8.0";
-+  version = "1.8.1";
+   pname = "stravalib";
+-  version = "0.10.4";
++  version = "1.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1hk8alc0r4m669ggngdfvryndd0fbx0w62sclcmg55af4ak8xd50";
-+    sha256 = "sha256-gdQ6fGaLqde8EQOy56kR6dFIKUs3PSelmujaee96Pi8=";
+-    sha256 = "451817c68a11e0c77db9cb628e3c4df0f4806c5a481536598ab3baa1d1c21215";
++    sha256 = "sha256-qn46u1Kq2fkEL/JnjDNKbJZMTz/pitveNFPaf2xkbYs=";
    };
  
-   postPatch = ''
+   checkInputs = [
