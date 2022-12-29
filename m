@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] libsecret: remove obsolete gobject-introspection build input
-Date: Thu, 29 Dec 2022 19:28:37 +0000
-Message-ID: <208268.patch.f7af17693e6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] libvirt-glib: remove obsolete gobject-introspection build input
+Date: Thu, 29 Dec 2022 19:28:38 +0000
+Message-ID: <208268.patch.fcda6023e277@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/f7af17693e6cc56ec59d9ef771b855d87cb0aeec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/fcda6023e277f186f5dd34c6f2eeba3c7d34520a
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,18 +24,19 @@ on, like ghcjs.
 Tested building natively on x86_64-linux, in
 pkgsCross.aarch64-multiplatform, and in pkgsCross.ghcjs.buildPackages.
 ---
- pkgs/development/libraries/libsecret/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/libraries/libvirt-glib/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
-index fd2cadf1602d..364503b5b10c 100644
---- a/pkgs/development/libraries/libsecret/default.nix
-+++ b/pkgs/development/libraries/libsecret/default.nix
-@@ -52,7 +52,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     libgcrypt
+diff --git a/pkgs/development/libraries/libvirt-glib/default.nix b/pkgs/development/libraries/libvirt-glib/default.nix
+index 566a1c1b83fa..cff3b32cb7b2 100644
+--- a/pkgs/development/libraries/libvirt-glib/default.nix
++++ b/pkgs/development/libraries/libvirt-glib/default.nix
+@@ -55,8 +55,6 @@ stdenv.mkDerivation rec {
+     libxml2
+   ] ++ lib.optionals stdenv.isLinux [
+     libcap_ng
+-  ] ++ lib.optionals withIntrospection [
 -    gobject-introspection
    ];
  
-   propagatedBuildInputs = [
+   strictDeps = true;
