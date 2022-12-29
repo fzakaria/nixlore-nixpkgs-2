@@ -1,38 +1,44 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] openjfx11: remove gtk2
-Date: Thu, 29 Dec 2022 19:28:00 +0000
-Message-ID: <208268.patch.45d339096f07@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] openjfx15: add with{Media,Webkit} options
+Date: Thu, 29 Dec 2022 19:28:01 +0000
+Message-ID: <208268.patch.390227326d78@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/45d339096f07cfa283d4b4034291d20f3582a7dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/390227326d789f54cb699cde172dea223dd24e9b
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/openjfx/11.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/openjdk/openjfx/15.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
-index d5ec912bfed6..276767fa37a8 100644
---- a/pkgs/development/compilers/openjdk/openjfx/11.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchFromGitHub, writeText, gradle_7, pkg-config, perl, cmake
--, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib, ffmpeg_4-headless, python3, ruby, icu68
-+, gperf, gtk3, libXtst, libXxf86vm, glib, alsa-lib, ffmpeg_4-headless, python3, ruby, icu68
- , openjdk11-bootstrap
- , withMedia ? true
- , withWebKit ? false
-@@ -24,7 +24,7 @@ let
-       sha256 = "sha256-46DjIzcBHkmp5vnhYnLu78CG72bIBRM4A6mgk2OLOko=";
-     };
+diff --git a/pkgs/development/compilers/openjdk/openjfx/15.nix b/pkgs/development/compilers/openjdk/openjfx/15.nix
+index 788baabde848..1db77048b3c6 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/15.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/15.nix
+@@ -1,6 +1,9 @@
+ { stdenv, lib, fetchFromGitHub, writeText, openjdk11_headless, gradle_6
+ , pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib
+-, ffmpeg_4-headless, python3, ruby }:
++, ffmpeg_4-headless, python3, ruby
++, withMedia ? true
++, withWebKit ? false
++}:
  
--    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
-+    buildInputs = [ gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
-     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
+ let
+   major = "15";
+@@ -76,8 +79,8 @@ in makePackage {
+   pname = "openjfx-modular-sdk";
  
-     dontUseCmakeConfigure = true;
+   gradleProperties = ''
+-    COMPILE_MEDIA = true
+-    COMPILE_WEBKIT = false
++    COMPILE_MEDIA = ${lib.boolToString withMedia}
++    COMPILE_WEBKIT = ${lib.boolToString withWebKit}
+   '';
+ 
+   preBuild = ''
