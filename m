@@ -1,27 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove `inherit (darwin)` in all-packages.nix
-Date: Thu, 29 Dec 2022 17:17:52 +0000
-Message-ID: <207899.rc1059067980@nixpkgs.nixlore.dev>
-In-Reply-To: <207899.patch.54b62afa7d40@nixpkgs.nixlore.dev>
-References: <207899@nixpkgs.nixlore.dev> <207899.patch.54b62afa7d40@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {got, qdrant}: unbreak on x86_64-darwin
+Date: Thu, 29 Dec 2022 17:19:37 +0000
+Message-ID: <207993.c1367475945@nixpkgs.nixlore.dev>
+In-Reply-To: <207993@nixpkgs.nixlore.dev>
+References: <207993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207899#discussion_r1059067980
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207993#issuecomment-1367475945
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-> @@ -52,13 +52,16 @@
-> [...]
-> +, darwin
->  }:
->  
->  # TODO
->  # 1. detach sbsms
->  
-> +let
-> +  inherit (lib) optionals;
-
-unrelated change
+Nice work! Thanks, @prusnak! 👏
