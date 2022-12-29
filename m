@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python311Packages.jedi: disable some tests
-Date: Thu, 29 Dec 2022 12:50:17 +0000
-Message-ID: <207737.c1367297261@nixpkgs.nixlore.dev>
-In-Reply-To: <207737@nixpkgs.nixlore.dev>
-References: <207737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2022.1101.0 -> 2022.1228.0
+Date: Thu, 29 Dec 2022 13:12:28 +0000
+Message-ID: <208019.c1367310178@nixpkgs.nixlore.dev>
+In-Reply-To: <208019@nixpkgs.nixlore.dev>
+References: <208019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737#issuecomment-1367297261
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208019#issuecomment-1367310178
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The passthru test derivation needs a format set.
+> I agree, leaving the AppImage for a separate osu-lazer-bin (at some point) sounds good.
+
+Would you like to work on it @delan ?
