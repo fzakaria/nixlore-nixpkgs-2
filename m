@@ -1,31 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: init at 2.0.3-543
-Date: Thu, 29 Dec 2022 07:12:06 +0000
-Message-ID: <208086.rc1058776485@nixpkgs.nixlore.dev>
-In-Reply-To: <208086.patch.354f6e9b7c4d@nixpkgs.nixlore.dev>
-References: <208086@nixpkgs.nixlore.dev> <208086.patch.354f6e9b7c4d@nixpkgs.nixlore.dev>
+Subject: Re: Acme renew shouldn't run if nginx failed to start.
+Date: Thu, 29 Dec 2022 07:21:54 +0000
+Message-ID: <208200.c1367120962@nixpkgs.nixlore.dev>
+In-Reply-To: <208200@nixpkgs.nixlore.dev>
+References: <208200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208086#discussion_r1058776485
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208200#issuecomment-1367120962
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/qq/default.nix b/pkgs/applications/networking/instant-messengers/qq/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +      name = "qq";
-> +    })
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://im.qq.com/linuxqq/";
-> +    description = "Messaging app";
-> +    platforms = [ "x86_64-linux" ];
+It looks like the
 
-Oops. Also this.
-
-```suggestion
-    platforms = [ "x86_64-linux" "aarch64-linux" ];
 ```
+proxy_http_version 1.1;
+```
+caused nginx to fail to start about 7 different "switches" ago, and the server was never running.
+
+Nginx should validate it's configuration at "build" time, not unit start time, if your configuration is broken it shouldn't compile, not trigger downstream issues!
+
+cc @thoughtpolice @raskin @fpletz @globin @ajs124
