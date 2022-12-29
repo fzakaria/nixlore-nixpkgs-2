@@ -1,41 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python310Packages.limits: 2.7.0 -> 2.7.2
-Date: Thu, 29 Dec 2022 18:11:38 +0000
-Message-ID: <208259.patch.6ba4739114de@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] Merge staging-next into staging
+Date: Thu, 29 Dec 2022 18:11:39 +0000
+Message-ID: <208259.patch.9e23ec4f1c26@nixpkgs.nixlore.dev>
 In-Reply-To: <208259@nixpkgs.nixlore.dev>
 References: <208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/6ba4739114dee7d0374f6acc38d26d666f50fc8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/9e23ec4f1c26b129e33f6d493b1c8fd23f56e43d
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/alisaifee/limits/compare/2.7.0...2.7.2
----
- pkgs/development/python-modules/limits/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/limits/default.nix b/pkgs/development/python-modules/limits/default.nix
-index 2b4499e29e8e..f298bef4892f 100644
---- a/pkgs/development/python-modules/limits/default.nix
-+++ b/pkgs/development/python-modules/limits/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "limits";
--  version = "2.7.0";
-+  version = "2.7.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     postFetch = ''
-       rm "$out/limits/_version.py"
-     '';
--    hash = "sha256-TBZElCogPtoR2qX1YjBgpYh99LhrvLHFtr2ogemo9/c=";
-+    hash = "sha256-sL4/BE1qNfR33rZwBcwHo3UeVMfkNz7rwBNF4LBtSIw=";
-   };
- 
-   propagatedBuildInputs = [
+[nixlore: commit 9e23ec4f1c26b129e33f6d493b1c8fd23f56e43d is a merge and has no patch of its own.]
