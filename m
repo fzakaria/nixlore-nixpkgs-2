@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.QtPy: 2.2.0 -> 2.3.0
-Date: Thu, 29 Dec 2022 13:34:15 +0000
-Message-ID: <208232.patch.a6c5e4aa48b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.radish-bdd: 0.14.0 -> 0.14.2
+Date: Thu, 29 Dec 2022 13:34:16 +0000
+Message-ID: <208232.patch.7c265e1391e0@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/a6c5e4aa48b4859f144e93156b90bd459c25a978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/7c265e1391e0f69b30777e2800de462e354059d0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qtpy/default.nix | 4 ++--
+ pkgs/development/python-modules/radish-bdd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtpy/default.nix b/pkgs/development/python-modules/qtpy/default.nix
-index 97d2111677f3..f1c601f76810 100644
---- a/pkgs/development/python-modules/qtpy/default.nix
-+++ b/pkgs/development/python-modules/qtpy/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/radish-bdd/default.nix b/pkgs/development/python-modules/radish-bdd/default.nix
+index 258cd012716c..322db5b8f9cd 100644
+--- a/pkgs/development/python-modules/radish-bdd/default.nix
++++ b/pkgs/development/python-modules/radish-bdd/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "QtPy";
--  version = "2.2.0";
-+  version = "2.3.0";
+   pname = "radish-bdd";
+-  version = "0.14.0";
++  version = "0.14.2";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-2F8bEh8kpBrSbFXERuZqvbfFKIOfjE8R8VbsRUGQORQ=";
-+    sha256 = "sha256-BgPJyDzMA1pHF6EpCL9rxssiUJgn6i7A6Uwtp8ntV8U=";
+   disabled = pythonOlder "3.7";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = "radish";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7C8XgGlpNVUONSfg9DsIS8Awpy6iDzFOLAFs1xpfHXI=";
++    hash = "sha256-Xyj9yA4Rif3/BWEBnFubXQxwMM0IkHQ1koFZ+HWYQcI=";
    };
  
    propagatedBuildInputs = [
