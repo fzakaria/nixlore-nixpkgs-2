@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.weasyprint: 57.0 -> 57.2
-Date: Thu, 29 Dec 2022 03:22:34 +0000
-Message-ID: <208186.patch.dcba20d372fa@nixpkgs.nixlore.dev>
-In-Reply-To: <208186@nixpkgs.nixlore.dev>
-References: <208186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terraform-providers: update 2022-12-29
+Date: Thu, 29 Dec 2022 03:32:29 +0000
+Message-ID: <208183.merged.1672284749@nixpkgs.nixlore.dev>
+In-Reply-To: <208183@nixpkgs.nixlore.dev>
+References: <208183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208186/commits/dcba20d372fa5d3b6592b72c2576fe99b899a36d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208183
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weasyprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-index 71ae956d6df8..96b7ec489800 100644
---- a/pkgs/development/python-modules/weasyprint/default.nix
-+++ b/pkgs/development/python-modules/weasyprint/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "weasyprint";
--  version = "57.0";
-+  version = "57.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "weasyprint";
--    hash = "sha256-e29cwTgZ6afYdIwdvw6NJET3pIGKmDOfgtzKqCK/kRs=";
-+    hash = "sha256-uOnvLcvPvILpkhWs/Wj5R7K18ZmbWxVtt1+r44C6fpo=";
-   };
- 
-   patches = [
+Merged into master as 109dcb6baa78a6017cb999e405e2944b1a3c50e3.
