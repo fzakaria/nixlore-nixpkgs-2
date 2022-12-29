@@ -1,27 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svt-av1: 1.2.1 -> 1.4.1
-Date: Thu, 29 Dec 2022 14:33:08 +0000
-Message-ID: <207624.rc1058985876@nixpkgs.nixlore.dev>
-In-Reply-To: <207624.patch.9ac2ccfe92f3@nixpkgs.nixlore.dev>
-References: <207624@nixpkgs.nixlore.dev> <207624.patch.9ac2ccfe92f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khal: fix build failure
+Date: Thu, 29 Dec 2022 14:34:02 +0000
+Message-ID: <207992.rc1058986332@nixpkgs.nixlore.dev>
+In-Reply-To: <207992.rc1058502668@nixpkgs.nixlore.dev>
+References: <207992@nixpkgs.nixlore.dev> <207992.rc1058502668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207624#discussion_r1058985876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207992#discussion_r1058986332
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/video/svt-av1/default.nix b/pkgs/tools/video/svt-av1/default.nix
-> @@ -1,20 +1,35 @@
-> [...]
-> +  passthru.updateScript = gitUpdater {
-> +    rev-prefix = "v";
-> +  };
->  
->    meta = with lib; {
-> +    homepage = "https://gitlab.com/AOMediaCodec/SVT-AV1";
->      description = "AV1-compliant encoder/decoder library core";
-> +
+> diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+> @@ -90,6 +90,8 @@ python3.pkgs.buildPythonApplication rec {
+>    disabledTests = [
+>      # timing based
+>      "test_etag"
+> +    "test_bogota"
+> +    "test_event_no_dst"
 
-There should not be blank lines here
+timezones are not timing. Timing is when the tests fail due to high machine load.
