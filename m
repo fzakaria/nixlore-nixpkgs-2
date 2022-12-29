@@ -1,39 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.ttp: 0.9.1 -> 0.9.2
-Date: Thu, 29 Dec 2022 13:35:36 +0000
-Message-ID: <208232.patch.8867ba18082b@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.turnt: 1.8.0 -> 1.9.0
+Date: Thu, 29 Dec 2022 13:35:37 +0000
+Message-ID: <208232.patch.68db460e6fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/8867ba18082bf29d2a7854df79937a54a7b507dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/68db460e6fc0d771a21581265fe48729fab85429
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ttp/default.nix | 4 ++--
+ pkgs/development/python-modules/turnt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ttp/default.nix b/pkgs/development/python-modules/ttp/default.nix
-index afa66b288ab2..0301a8673165 100644
---- a/pkgs/development/python-modules/ttp/default.nix
-+++ b/pkgs/development/python-modules/ttp/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/turnt/default.nix b/pkgs/development/python-modules/turnt/default.nix
+index a04d16a959fd..b6c0549c040a 100644
+--- a/pkgs/development/python-modules/turnt/default.nix
++++ b/pkgs/development/python-modules/turnt/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "ttp";
--  version = "0.9.1";
-+  version = "0.9.2";
-   format = "pyproject";
+   pname = "turnt";
+-  version = "1.8.0";
++  version = "1.9.0";
+   format = "flit";
  
-   src = fetchFromGitHub {
-     owner = "dmulyalin";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-FhuIYXktcNnOVX+KU5cDOd2Qk7AcWaSKvfB/BZYpsZo=";
-+    hash = "sha256-KhQRC4zcLCnYUtQm08wJzb/YwBquOEGR5L0YUmnzheg=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c6cfcb68a3353032c4ce6fff352196e723d05f9cee23eaf4f36d4dcfd89b8e49";
++    sha256 = "sha256-X0uJmY2MVnvM50LDBXDn9hK4NuHAil4Kf39V/8b8OIQ=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
