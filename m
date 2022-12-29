@@ -1,51 +1,32 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] doc: document openjdk changes
-Date: Thu, 29 Dec 2022 19:28:18 +0000
-Message-ID: <208268.patch.e5f214ff21be@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] openjfx19: expose it to all-packages.nix
+Date: Thu, 29 Dec 2022 19:28:19 +0000
+Message-ID: <208268.patch.a42fdc6aa91e@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/e5f214ff21be5c5f722d11088a5437f42f0e82dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/a42fdc6aa91e23a1d0a1ac7b9ffa2817a3a28c3c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The other versions are also exposed, this is the only one that is not.
 ---
- .../doc/manual/from_md/release-notes/rl-2305.section.xml  | 8 ++++++++
- nixos/doc/manual/release-notes/rl-2305.section.md         | 2 ++
- 2 files changed, 10 insertions(+)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-index 1ae5fede272b..274b0a4685bf 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-@@ -851,6 +851,14 @@
-           value of this setting.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <literal>openjdk</literal> from version 11 and above is not
-+          build with <literal>openjfx</literal> (i.e.: JavaFX) support
-+          by default anymore. You can re-enable it by overriding, e.g.:
-+          <literal>openjdk11.override { enableJavaFX = true; };</literal>.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <link xlink:href="https://xastir.org/index.php/Main_Page">Xastir</link>
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 2977a9e6a1c7..bebabd1f98af 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -211,6 +211,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 660f979d026c..33cc985b01b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14906,7 +14906,7 @@ with pkgs;
  
- - The new option `services.tailscale.useRoutingFeatures` controls various settings for using Tailscale features like exit nodes and subnet routers. If you wish to use your machine as an exit node, you can set this setting to `server`, otherwise if you wish to use an exit node you can set this setting to `client`. The strict RPF warning has been removed as the RPF will be loosened automatically based on the value of this setting.
+   hugs = callPackage ../development/interpreters/hugs { };
  
-+- `openjdk` from version 11 and above is not build with `openjfx` (i.e.: JavaFX) support by default anymore. You can re-enable it by overriding, e.g.: `openjdk11.override { enableJavaFX = true; };`.
-+
- - [Xastir](https://xastir.org/index.php/Main_Page) can now access AX.25 interfaces via the `libax25` package.
+-  inherit (javaPackages) openjfx11 openjfx15 openjfx17;
++  inherit (javaPackages) openjfx11 openjfx15 openjfx17 openjfx19;
+   openjfx = openjfx17;
  
- - `nixos-version` now accepts `--configuration-revision` to display more information about the current generation revision
+   openjdk8-bootstrap = javaPackages.compiler.openjdk8-bootstrap;
