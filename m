@@ -1,12 +1,12 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] openjdk18: disable JavaFX by default
-Date: Thu, 29 Dec 2022 19:28:14 +0000
-Message-ID: <208268.patch.6ba603bcc9cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] openjdk19: disable JavaFX by default
+Date: Thu, 29 Dec 2022 19:28:15 +0000
+Message-ID: <208268.patch.ce6bc62d4807@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/6ba603bcc9cfe1f959651f6d048fca2b2edb36a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/ce6bc62d4807157a58300d8f4872dd7e46653169
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,17 +22,17 @@ reduce the closure size significantly and reduce the attack surface of
 Java applications for most users. Derivations that needs it can always
 override the parameter themselves.
 ---
- pkgs/development/compilers/openjdk/18.nix | 2 +-
+ pkgs/development/compilers/openjdk/19.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/openjdk/18.nix b/pkgs/development/compilers/openjdk/18.nix
-index 37b51a1ee4ce..4726e145d152 100644
---- a/pkgs/development/compilers/openjdk/18.nix
-+++ b/pkgs/development/compilers/openjdk/18.nix
-@@ -4,7 +4,7 @@
- , libXi, libXinerama, libXcursor, libXrandr, fontconfig, openjdk18-bootstrap
- , setJavaClassPath
- , headless ? false
+diff --git a/pkgs/development/compilers/openjdk/19.nix b/pkgs/development/compilers/openjdk/19.nix
+index 57b18065bca9..c79c3d34bd44 100644
+--- a/pkgs/development/compilers/openjdk/19.nix
++++ b/pkgs/development/compilers/openjdk/19.nix
+@@ -7,7 +7,7 @@
+ # TODO(@sternenseemann): gtk3 fails to evaluate in pkgsCross.ghcjs.buildPackages
+ # which should be fixable, this is a no-rebuild workaround for GHC.
+ , headless ? stdenv.targetPlatform.isGhcjs
 -, enableJavaFX ? openjfx.meta.available, openjfx
 +, enableJavaFX ? false, openjfx
  , enableGnome2 ? true, gtk3, gnome_vfs, glib, GConf
