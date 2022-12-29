@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bfcns" <bfcns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mgba: remove `inherit (libsForQt5)` reference on all-packages.nix
-Date: Thu, 29 Dec 2022 19:40:26 +0000
-Message-ID: <208264.merged.1672342826@nixpkgs.nixlore.dev>
-In-Reply-To: <208264@nixpkgs.nixlore.dev>
-References: <208264@nixpkgs.nixlore.dev>
+Subject: authpass
+Date: Thu, 29 Dec 2022 19:49:43 +0000
+Message-ID: <208272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208264
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208272
+X-GitHub-Login: bfcns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f02497ed03a0c4797e8cd16e7fc9de627e78beb6.
+**Project description**
+Free and Open Source password manager for Android, iOS, MacOS, Linux and Windows. Compatible with KeePass.
+
+* homepage URL: https://authpass.app/
+* source URL: https://github.com/authpass/authpass
+* license: gpl2+
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208272
