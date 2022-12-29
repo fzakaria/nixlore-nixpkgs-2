@@ -1,59 +1,82 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/apcupsd: wrap CLI with "-f ${configFile}"
-Date: Thu, 29 Dec 2022 23:03:59 +0000
-Message-ID: <208295.patch.9be4ff526369@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/apcupsd.nix: init
+Date: Thu, 29 Dec 2022 23:04:00 +0000
+Message-ID: <208295.patch.91ea7449ed1c@nixpkgs.nixlore.dev>
 In-Reply-To: <208295@nixpkgs.nixlore.dev>
 References: <208295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208295/commits/9be4ff526369611ae81b6852d6bcde48b7e434f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208295/commits/91ea7449ed1c31224b0562aa1f1c8db079c0d7de
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ensures that the CLI is in sync with the service configuration.
-
-(I tried building apcupsd with --sysconfdir=/etc instead, but it wants
-to install stuff there at build time, so I backed out.)
-
-Fixes https://github.com/NixOS/nixpkgs/issues/208204.
+This verifies that https://github.com/NixOS/nixpkgs/issues/208204
+("apcupsd: apcaccess does not respect config from services.apcupsd") is
+fixed.
 ---
- nixos/modules/services/monitoring/apcupsd.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/apcupsd.nix   | 41 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 nixos/tests/apcupsd.nix
 
-diff --git a/nixos/modules/services/monitoring/apcupsd.nix b/nixos/modules/services/monitoring/apcupsd.nix
-index d4216b44cdc8..666479c78a84 100644
---- a/nixos/modules/services/monitoring/apcupsd.nix
-+++ b/nixos/modules/services/monitoring/apcupsd.nix
-@@ -62,6 +62,21 @@ let
- 
-   );
- 
-+  # Ensure the CLI uses our generated configFile
-+  wrappedBinaries = pkgs.runCommandLocal "apcupsd-wrapped-binaries"
-+    { nativeBuildInputs = [ pkgs.makeWrapper ]; }
-+    ''
-+      for p in "${lib.getBin pkgs.apcupsd}/bin/"*; do
-+          bname=$(basename "$p")
-+          makeWrapper "$p" "$out/bin/$bname" --add-flags "-f ${configFile}"
-+      done
-+    '';
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 36a5c9843c2f..09b0cad72ef7 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -78,6 +78,7 @@ in {
+   allTerminfo = handleTest ./all-terminfo.nix {};
+   alps = handleTest ./alps.nix {};
+   amazon-init-shell = handleTest ./amazon-init-shell.nix {};
++  apcupsd = handleTest ./apcupsd.nix {};
+   apfs = handleTest ./apfs.nix {};
+   apparmor = handleTest ./apparmor.nix {};
+   atd = handleTest ./atd.nix {};
+diff --git a/nixos/tests/apcupsd.nix b/nixos/tests/apcupsd.nix
+new file mode 100644
+index 000000000000..287140f039d8
+--- /dev/null
++++ b/nixos/tests/apcupsd.nix
+@@ -0,0 +1,41 @@
++let
++  # arbitrary address
++  ipAddr = "192.168.42.42";
++in
++import ./make-test-python.nix ({ lib, pkgs, ... }: {
++  name = "apcupsd";
++  meta.maintainers = with lib.maintainers; [ bjornfor ];
 +
-+  apcupsdWrapped = pkgs.symlinkJoin {
-+    name = "apcupsd-wrapped";
-+    # Put wrappers first so they "win"
-+    paths = [ wrappedBinaries pkgs.apcupsd ];
++  nodes = {
++    machine = {
++      services.apcupsd = {
++        enable = true;
++        configText = ''
++          UPSTYPE usb
++          BATTERYLEVEL 42
++          # Configure NISIP so that the only way apcaccess can work is to read
++          # this config.
++          NISIP ${ipAddr}
++        '';
++      };
++      networking.interfaces.eth1 = {
++        ipv4.addresses = [{
++          address = ipAddr;
++          prefixLength = 24;
++        }];
++      };
++    };
 +  };
- in
- 
- {
-@@ -138,7 +153,7 @@ in
-     } ];
- 
-     # Give users access to the "apcaccess" tool
--    environment.systemPackages = [ pkgs.apcupsd ];
-+    environment.systemPackages = [ apcupsdWrapped ];
- 
-     # NOTE 1: apcupsd runs as root because it needs permission to run
-     # "shutdown"
++
++  # Check that the service starts, that the CLI (apcaccess) works and that it
++  # uses the config (ipAddr) defined in the service config.
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("apcupsd.service")
++    machine.wait_for_open_port(3551, "${ipAddr}")
++    res = machine.succeed("apcaccess")
++    expect_line="MBATTCHG : 42 Percent"
++    assert "MBATTCHG : 42 Percent" in res, f"expected apcaccess output to contain '{expect_line}' but got '{res}'"
++    machine.shutdown()
++  '';
++})
