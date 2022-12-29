@@ -1,42 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.timezonefinder: 6.0.2 -> 6.1.9
-Date: Thu, 29 Dec 2022 13:35:26 +0000
-Message-ID: <208232.patch.b7655b80d053@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.torchinfo: 1.7.1 -> 1.64
+Date: Thu, 29 Dec 2022 13:35:27 +0000
+Message-ID: <208232.patch.ef92e33096d9@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/b7655b80d0533cb94bc6a264b612b9ea0981082a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/ef92e33096d9de730d45305c14fb78a55c09100e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/timezonefinder/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/torchinfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/timezonefinder/default.nix b/pkgs/development/python-modules/timezonefinder/default.nix
-index f5dc5f7c346f..c747cac05c02 100644
---- a/pkgs/development/python-modules/timezonefinder/default.nix
-+++ b/pkgs/development/python-modules/timezonefinder/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/torchinfo/default.nix b/pkgs/development/python-modules/torchinfo/default.nix
+index f751a046aeca..c18f1c68be98 100644
+--- a/pkgs/development/python-modules/torchinfo/default.nix
++++ b/pkgs/development/python-modules/torchinfo/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "timezonefinder";
--  version = "6.0.2";
-+  version = "6.1.9";
-   format = "pyproject";
+   pname = "torchinfo";
+-  version = "1.7.1";
++  version = "1.64";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -19,8 +19,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "jannikmi";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "TylerYep";
      repo = pname;
--    rev = version;
--    hash = "sha256-jquaA/+alSRUaa2wXQ6YoDR4EY9OlZCAdcxS5TR0CAU=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-A5s1npvgJGp6SvIqoXGRmFN3iE0pqMUl1ZTi07ix5b0=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-jiQ24gx3N9djvTTB6IthzxcuGWX2/php0Up3IdEDvm8=";
++    hash = "sha256-gcl8RxCD017FP4LtB60WVtOh7jg2Otv/vNd9hKneEAU=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
