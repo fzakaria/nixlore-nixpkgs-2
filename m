@@ -1,62 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python3Packages.sqlitedict: 2.0.0 -> 2.1.0
-Date: Thu, 29 Dec 2022 13:34:57 +0000
-Message-ID: <208232.patch.3719a7bb2684@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python3Packages.sqlparse: 0.4.2 -> 0.4.3
+Date: Thu, 29 Dec 2022 13:34:58 +0000
+Message-ID: <208232.patch.539f174c2834@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/3719a7bb2684b195c0f0856245b2d0554066f938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/539f174c28346323df925c65fcda7cea866c832e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlitedict/default.nix          | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sqlparse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlitedict/default.nix b/pkgs/development/python-modules/sqlitedict/default.nix
-index 5634eb41601a..bb373761504d 100644
---- a/pkgs/development/python-modules/sqlitedict/default.nix
-+++ b/pkgs/development/python-modules/sqlitedict/default.nix
-@@ -1,18 +1,20 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, py
-+, pytest-benchmark
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
+index 29e92cdecb93..16b5626da199 100644
+--- a/pkgs/development/python-modules/sqlparse/default.nix
++++ b/pkgs/development/python-modules/sqlparse/default.nix
+@@ -8,13 +8,13 @@
  
  buildPythonPackage rec {
-   pname = "sqlitedict";
--  version = "2.0.0";
-+  version = "2.1.0";
+   pname = "sqlparse";
+-  version = "0.4.2";
++  version = "0.4.3";
  
-   src = fetchFromGitHub {
-     owner = "RaRe-Technologies";
-     repo = "sqlitedict";
--    rev = "refs/tags/${version}";
--    sha256 = "sha256-8dmGn5h3NigCdDtnDYjpjntRpyjk7ivRp1B8x8nUgpE=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-GfvvkQ6a75UBPn70IFOvjvL1MedSc4siiIjA3IsQnic=";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0c00730c74263a94e5a9919ade150dfc3b19c574389985446148402998287dae";
++    sha256 = "sha256-acqASEa7EU0uw4DkNgqKNA24PwzPOvzusUBN8Cj1cmg=";
    };
  
-   preCheck = ''
-@@ -20,9 +22,15 @@ buildPythonPackage rec {
-   '';
- 
-   checkInputs = [
-+    py
-+    pytest-benchmark
-     pytestCheckHook
-   ];
- 
-+  pytestFlagsArray = [
-+    "--benchmark-disable"
-+  ];
-+
-   meta = with lib; {
-     description = "Persistent, thread-safe dict";
-     homepage = "https://github.com/RaRe-Technologies/sqlitedict";
+   nativeBuildInputs = [ installShellFiles ];
