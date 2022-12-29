@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "delan" <delan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer-bin: init at 2022.1228.0
-Date: Thu, 29 Dec 2022 16:34:39 +0000
-Message-ID: <208236.c1367450985@nixpkgs.nixlore.dev>
-In-Reply-To: <208236@nixpkgs.nixlore.dev>
-References: <208236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: update description to mention osu-lazer-bin
+Date: Thu, 29 Dec 2022 16:36:53 +0000
+Message-ID: <208248.c1367452227@nixpkgs.nixlore.dev>
+In-Reply-To: <208248@nixpkgs.nixlore.dev>
+References: <208248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208236#issuecomment-1367450985
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208248#issuecomment-1367452227
+X-GitHub-Login: delan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> Well, you didn't need to do this in a separate PR
+
+Ohh, good to know! Next time ^.^;;
