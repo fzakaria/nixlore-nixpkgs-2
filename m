@@ -1,25 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/nebula: don't run as root; add relay support
-Date: Thu, 29 Dec 2022 06:32:00 +0000
-Message-ID: <208189.rc1058753931@nixpkgs.nixlore.dev>
-In-Reply-To: <208189.rc1058750679@nixpkgs.nixlore.dev>
-References: <208189@nixpkgs.nixlore.dev> <208189.rc1058750679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: init at 2.0.3-543
+Date: Thu, 29 Dec 2022 06:39:31 +0000
+Message-ID: <208086.rc1058761618@nixpkgs.nixlore.dev>
+In-Reply-To: <208086.rc1058723855@nixpkgs.nixlore.dev>
+References: <208086@nixpkgs.nixlore.dev> <208086.rc1058723855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208189#discussion_r1058753931
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208086#discussion_r1058761618
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
-> @@ -157,6 +172,10 @@ in
->              am_lighthouse = netCfg.isLighthouse;
->              hosts = netCfg.lighthouses;
->            };
-> +          relay = {
-> +            am_relay = netCfg.isRelay;
-> +            relays = netCfg.relays;
-> +          };
+> diff --git a/pkgs/applications/networking/instant-messengers/qq/default.nix b/pkgs/applications/networking/instant-messengers/qq/default.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +  mirror = "https://dldir1.qq.com/qqfile/qq/QQNT/50eed662";
+> +in stdenv.mkDerivation rec {
+> +
+> +  pname = "qq";
+> +  version = "2.0.3-543";
+> +
+> +  src = fetchurl {
+> +    url = "${mirror}/QQ-v${version}_x64.deb";
 
-I basically did this to have it be parallel to lighthouse config since it's a very similar format.
+Huh? Should I use the AppImage or the RPM instead? It is proprietary
