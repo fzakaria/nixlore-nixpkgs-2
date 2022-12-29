@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs import service does not respect requestEncryptionCredentials being a list
-Date: Thu, 29 Dec 2022 05:00:31 +0000
-Message-ID: <202164.closed.1672290031@nixpkgs.nixlore.dev>
-In-Reply-To: <202164@nixpkgs.nixlore.dev>
-References: <202164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.executing: 0.8.2 -> 1.2.0
+Date: Thu, 29 Dec 2022 12:04:35 +0000
+Message-ID: <202076.c1367272898@nixpkgs.nixlore.dev>
+In-Reply-To: <202076@nixpkgs.nixlore.dev>
+References: <202076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202164
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202076#issuecomment-1367272898
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please squash your commits next time!!!
