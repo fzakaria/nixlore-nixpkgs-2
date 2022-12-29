@@ -1,41 +1,70 @@
-From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
+From: "Dominic Steinitz" <dominic@steinitz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.pgaudit: init at 1.7.0
-Date: Thu, 29 Dec 2022 15:43:30 +0000
-Message-ID: <208250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pgaudit: init at 1.7.0
+Date: Thu, 29 Dec 2022 15:43:31 +0000
+Message-ID: <208250.patch.1aaf43022fc0@nixpkgs.nixlore.dev>
+In-Reply-To: <208250@nixpkgs.nixlore.dev>
+References: <208250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208250/commits/1aaf43022fc002e59ad4a3971da4339ffdff83e1
 X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Audit logging extension for Postgres: https://github.com/pgaudit/pgaudit
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208250
-base-commit: b6fee1a4eb5d3f4fc565c1f898c9852c3b519bea
+ pkgs/servers/sql/postgresql/ext/pgaudit.nix | 31 +++++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix    |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/pgaudit.nix
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pgaudit.nix b/pkgs/servers/sql/postgresql/ext/pgaudit.nix
+new file mode 100644
+index 000000000000..c5e536363fda
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/pgaudit.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchFromGitHub, libkrb5, openssl, postgresql }:
++
++stdenv.mkDerivation rec {
++  pname = "pgaudit";
++  version = "1.7.0";
++
++  src = fetchFromGitHub {
++    owner = "pgaudit";
++    repo = "pgaudit";
++    rev = version;
++    hash = "sha256-8pShPr4HJaJQPjW1iPJIpj3CutTx8Tgr+rOqoXtgCcw=";
++  };
++
++  buildInputs = [ libkrb5 openssl postgresql ];
++
++  makeFlags = [ "USE_PGXS=1" ];
++
++  installPhase = ''
++    install -D -t $out/lib *.so
++    install -D -t $out/share/postgresql/extension *.sql
++    install -D -t $out/share/postgresql/extension *.control
++  '';
++
++  meta = with lib; {
++    description = "Open Source PostgreSQL Audit Logging";
++    homepage = "https://github.com/pgaudit/pgaudit";
++    maintainers = with maintainers; [ idontgetoutmuch ];
++    platforms = postgresql.meta.platforms;
++    license = licenses.postgresql;
++  };
++}
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 80065bde4ba1..2bf9db061a91 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -24,6 +24,8 @@ self: super: {
+ 
+     pg_similarity = super.callPackage ./ext/pg_similarity.nix { };
+ 
++    pgaudit = super.callPackage ./ext/pgaudit.nix { };
++
+     pgroonga = super.callPackage ./ext/pgroonga.nix { };
+ 
+     pgvector = super.callPackage ./ext/pgvector.nix { };
