@@ -1,32 +1,29 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib/types: make `either` expose submodules
-Date: Thu, 29 Dec 2022 21:37:25 +0000
-Message-ID: <208227.rc1059157477@nixpkgs.nixlore.dev>
-In-Reply-To: <208227.patch.f15728151ff2@nixpkgs.nixlore.dev>
-References: <208227@nixpkgs.nixlore.dev> <208227.patch.f15728151ff2@nixpkgs.nixlore.dev>
+Date: Thu, 29 Dec 2022 21:40:57 +0000
+Message-ID: <208227.rc1059158371@nixpkgs.nixlore.dev>
+In-Reply-To: <208227.patch.e44066260435@nixpkgs.nixlore.dev>
+References: <208227@nixpkgs.nixlore.dev> <208227.patch.e44066260435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208227#discussion_r1059157477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208227#discussion_r1059158371
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -869,9 +869,17 @@ rec {
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -829,6 +829,17 @@ rec {
 > [...]
->    # TODO: Merge this into mergeOptionDecls
->    fixupOptionType = loc: opt:
-> -    if opt.type.getSubModules or null == null
-> +    builtins.addErrorContext ''
-> +      while evaluating the type of option `${showOption loc}`
-> +
-> +      ====================================
-> +      A possible cause for this error is that `${showOption loc}` has a recursively
+>            else mergeOneOption loc defs;
+> +      getSubOptions = prefix: t2.getSubOptions prefix // t1.getSubOptions prefix;
+> +      getSubModules =
+> +        if t1.getSubModules == null && t2.getSubModules == null then null
+> +        else if t1.getSubModules == null then t2.getSubModules
+> +        # FIXME If both t1 and t2 have submodules, we should return the concatenation of both lists;
+> +        # however this causes "option is already defined" errors seemingly due to `fixupOptionType`
+> +        # for types of the form `either someSubmodule (listOf someSubmodule)`.
 
-```suggestion
-      A possible cause for the error is that `${showOption loc}` has a recursively
-```
+Perhaps `listOf` could convert the returned options with a `"${prefix}*."` prefix. 
 
-Probably this is a bit removed from the actual message, so "this" may seem a bit too close.
-Also I would expect the computation to diverge to new thunks rather than the same one, so the recursion may not be detected? (Maybe I just don't understand)
+Another possibility is to turn `t: either submodule t` into a specialized type constructor to make this behavior explicit. (Not a big fan of that?)
