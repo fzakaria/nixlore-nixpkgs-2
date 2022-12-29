@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] easyrsa: 3.0.8 -> 3.1.1
-Date: Thu, 29 Dec 2022 15:05:47 +0000
-Message-ID: <207911.rc1059002766@nixpkgs.nixlore.dev>
-In-Reply-To: <207911.patch.aebbd7a48385@nixpkgs.nixlore.dev>
-References: <207911@nixpkgs.nixlore.dev> <207911.patch.aebbd7a48385@nixpkgs.nixlore.dev>
+Date: Thu, 29 Dec 2022 15:07:00 +0000
+Message-ID: <207911.rc1059003381@nixpkgs.nixlore.dev>
+In-Reply-To: <207911.patch.53d105f80eae@nixpkgs.nixlore.dev>
+References: <207911@nixpkgs.nixlore.dev> <207911.patch.53d105f80eae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207911#discussion_r1059002766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207911#discussion_r1059003381
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/easyrsa/default.nix b/pkgs/tools/networking/easyrsa/default.nix
-> @@ -1,33 +1,42 @@
+> diff --git a/pkgs/tools/networking/easyrsa/2.x.nix b/pkgs/tools/networking/easyrsa/2.x.nix
+> @@ -1,47 +0,0 @@
 > [...]
-> +    # Replace /usr/ with $out/ as this is where easyrsa finds its files.
-> +    # Also set things like the git version and date to something constant.
->      substituteInPlace $out/bin/easyrsa \
-> -      --subst-var out \
-> -      --subst-var-by openssl ${openssl.bin}/bin/openssl
-> +      --replace /usr/ $out/ \
-> +      --replace '~VER~' '${version}' \
-> +      --replace '~GITHEAD~' '${gitRev}' \
+> -, makeWrapper
+> -, gnugrep
+> -, openssl
+> -}:
+> -
+> -stdenv.mkDerivation rec {
+> -  pname = "easyrsa";
+> -  version = "2.2.0";
 
-```suggestion
-      --replace '~GITHEAD~' 'v${version}' \
-```
+This should be an extra commit
