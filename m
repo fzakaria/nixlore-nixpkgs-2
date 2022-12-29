@@ -1,39 +1,52 @@
 From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] vulkan-extension-layer: 1.3.231.0 -> 1.3.236.0
-Date: Thu, 29 Dec 2022 18:12:08 +0000
-Message-ID: <208259.patch.eaaafb78663b@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] vulkan-tools-lunarg: 1.3.231.0 -> 1.3.236.0
+Date: Thu, 29 Dec 2022 18:12:09 +0000
+Message-ID: <208259.patch.d9f6f43d2b4b@nixpkgs.nixlore.dev>
 In-Reply-To: <208259@nixpkgs.nixlore.dev>
 References: <208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/eaaafb78663b8c988f8f77a02d13cc654a277bb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/d9f6f43d2b4be0a324e05cd10902fde374570e25
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/vulkan-extension-layer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/graphics/vulkan-tools-lunarg/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vulkan-extension-layer/default.nix b/pkgs/tools/graphics/vulkan-extension-layer/default.nix
-index 6a8056dfe41d..bf60e8ed85f3 100644
---- a/pkgs/tools/graphics/vulkan-extension-layer/default.nix
-+++ b/pkgs/tools/graphics/vulkan-extension-layer/default.nix
-@@ -2,14 +2,14 @@
- 
+diff --git a/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix b/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
+index e8d3907251ba..11cef8eeb886 100644
+--- a/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
++++ b/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
+@@ -11,6 +11,7 @@
+ , libffi
+ , libxcb
+ , wayland
++, which
+ , xcbutilkeysyms
+ , xcbutilwm
+ , vulkan-headers
+@@ -23,18 +24,18 @@
  stdenv.mkDerivation rec {
-   pname = "vulkan-extension-layer";
+   pname = "vulkan-tools-lunarg";
+   # The version must match that in vulkan-headers
 -  version = "1.3.231.0";
 +  version = "1.3.236.0";
  
    src = (assert version == vulkan-headers.version;
      fetchFromGitHub {
-       owner = "KhronosGroup";
-       repo = "Vulkan-ExtensionLayer";
+       owner = "LunarG";
+       repo = "VulkanTools";
        rev = "sdk-${version}";
--      hash = "sha256-8Z9w+3WFPYp8QKEUVkEQCGy9LXMWYlZDgGt8i34T5DU=";
-+      hash = "sha256-NlBS7UuV2AZPY5VyoqTnTf63M7fHIPQDZRtMZ4XwMzA=";
+-      hash = "sha256-qomhouuKVv4Dat9Sv7X68Dw6bRnaUjj6iEXC9pCqX4E=";
++      hash = "sha256-0dGD3InmEd9hO8+uVGMqBHXXfyX8tswyuOaZCftudz0=";
+       fetchSubmodules = true;
      });
  
-   nativeBuildInputs = [ cmake jq ];
+-  nativeBuildInputs = [ cmake python3 jq ];
++  nativeBuildInputs = [ cmake python3 jq which ];
+ 
+   buildInputs = [
+     expat
