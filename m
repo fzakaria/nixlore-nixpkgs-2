@@ -1,78 +1,30 @@
-From: "tchab" <dev@chabs.name>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stylish: init at unstable-2022-12-05
-Date: Thu, 29 Dec 2022 12:23:26 +0000
-Message-ID: <208224.patch.e772351a7267@nixpkgs.nixlore.dev>
-In-Reply-To: <208224@nixpkgs.nixlore.dev>
-References: <208224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kasmweb: init at 1.12.0
+Date: Thu, 29 Dec 2022 12:26:41 +0000
+Message-ID: <208196.rc1058924099@nixpkgs.nixlore.dev>
+In-Reply-To: <208196.r1232451068@nixpkgs.nixlore.dev>
+References: <208196@nixpkgs.nixlore.dev> <208196.r1232451068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208224/commits/e772351a7267c065be6ebb6ea5fd3088fda40985
-X-GitHub-Login: t-chab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208196#discussion_r1058924099
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/stylish/default.nix | 39 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/applications/misc/stylish/default.nix
+> diff --git a/nixos/modules/services/web-apps/kasmweb.nix b/nixos/modules/services/web-apps/kasmweb.nix
+> @@ -0,0 +1,342 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
 
-diff --git a/pkgs/applications/misc/stylish/default.nix b/pkgs/applications/misc/stylish/default.nix
-new file mode 100644
-index 000000000000..43fcc0bb1934
---- /dev/null
-+++ b/pkgs/applications/misc/stylish/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "stylish";
-+  version = "unstable-2022-12-05";
-+
-+  src = fetchFromGitHub {
-+    owner = "thevinter";
-+    repo = "styli.sh";
-+    rev = "d595412a949c6cdc7e151ae0cf929aa1958aa7f1";
-+    hash = "sha256-lFnzrYnTFWe8bvK//aC1+TapWIFNsNP60Msn7D0tk/0=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp "${src}/styli.sh" $out/bin
-+    chmod +x $out/bin/styli.sh
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/thevinter/styli.sh";
-+    description = "A shell script to manage wallpapers";
-+    longDescription = ''
-+      Styli.sh is a Bash script that aims to automate the tedious process
-+      of finding new wallpapers, downloading and switching them via the
-+      configs.
-+      Styli.sh can search for specific wallpapers from unsplash or download
-+      a random image from the specified subreddits. If you have pywal it also
-+      can set automatically your terminal colors.
-+    '';
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ tchab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f19bc2784f39..41afe532b8f8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12018,6 +12018,8 @@ with pkgs;
-   strongswanTNC = strongswan.override { enableTNC = true; };
-   strongswanNM  = strongswan.override { enableNetworkManager = true; };
- 
-+  stylish = callPackage ../applications/misc/stylish { };
-+
-   stylish-haskell = haskell.lib.compose.justStaticExecutables haskellPackages.stylish-haskell;
- 
-   su = shadow.su;
+```suggestion
+```
+
+Well, that thing of abusing `with lib;` should be avoided. 
+
+https://nix.dev/anti-patterns/language#with-attrset-expression
+
+Yes, you will see many things like this on the whole Nixpkgs codebase, because the codebase is old and we are little by little cleaning it up.
+
+P.S.: by removing this line, some code below will become invalid "as is". Just prefix `lib.` in the missing functions.
