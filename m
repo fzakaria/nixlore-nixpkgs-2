@@ -1,16 +1,16 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: update
-Date: Thu, 29 Dec 2022 18:04:32 +0000
-Message-ID: <208247.c1367498297@nixpkgs.nixlore.dev>
-In-Reply-To: <208247@nixpkgs.nixlore.dev>
-References: <208247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] haskellPackages: update stackage and hackage
+Date: Thu, 29 Dec 2022 18:04:36 +0000
+Message-ID: <208126.c1367498328@nixpkgs.nixlore.dev>
+In-Reply-To: <208126@nixpkgs.nixlore.dev>
+References: <208126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208247#issuecomment-1367498297
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208126#issuecomment-1367498328
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-boots
-![image](https://user-images.githubusercontent.com/20619776/209991913-b99ec89c-06fb-4d6e-936f-055b0463b75f.png)
+@siraben 
+I am uncertain if those nixpkgs-review postings have any use on haskell-updates PR. We have our own hydra job to find issues. Did you do this on purpose or didn’t you just look very closely at what PR you are targeting?
