@@ -1,15 +1,49 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor: resolve missing QPainterPath issue
-Date: Thu, 29 Dec 2022 21:27:42 +0000
-Message-ID: <208150.merged.1672349262@nixpkgs.nixlore.dev>
-In-Reply-To: <208150@nixpkgs.nixlore.dev>
-References: <208150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nimPackages: add a few new packages
+Date: Thu, 29 Dec 2022 21:29:15 +0000
+Message-ID: <208283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208150
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208283
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e8ffd0c8c3dd8c8271ebe673e69d5997a0a75a6.
+###### Description of changes
+
+https://github.com/OpenSystemsLab/base32.nim
+https://git.sr.ht/~ehmry/nim_cbor
+https://github.com/zevv/npeg
+https://github.com/jangko/nimSHA2
+https://git.sr.ht/~ehmry/nim-tkrzw
+
+Add some packages that are used in multiple external package repositories[[0]](https://codeberg.org/eris/nix-eris)[[1]](https://git.syndicate-lang.org/ehmry/syndicate-flake).
+
+These will be inevitably get merged because they are dependencies of some [NGI](https://nlnet.nl/) stuff, and the stuff that NGI funds is packaged whenever possible.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208283
+base-commit: ec5228dc4c5fe2412ee9f0987447c6d510f13189
