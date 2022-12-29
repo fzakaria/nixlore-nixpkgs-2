@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor: resolve missing QPainterPath issue
-Date: Thu, 29 Dec 2022 21:35:13 +0000
-Message-ID: <208150.c1367596265@nixpkgs.nixlore.dev>
-In-Reply-To: <208150@nixpkgs.nixlore.dev>
-References: <208150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvc: remove anthonyroussel from maintainers
+Date: Thu, 29 Dec 2022 21:35:46 +0000
+Message-ID: <208274.r1232775361@nixpkgs.nixlore.dev>
+In-Reply-To: <208274@nixpkgs.nixlore.dev>
+References: <208274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208150#issuecomment-1367596265
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208274#pullrequestreview-1232775361
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #208285 for `release-22.11`.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
