@@ -1,45 +1,56 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Systemd stage 1 fsck
-Date: Thu, 29 Dec 2022 19:32:49 +0000
-Message-ID: <208269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] systemd-stage-1: managerEnvironment option
+Date: Thu, 29 Dec 2022 19:32:50 +0000
+Message-ID: <208269.patch.988184ca82a0@nixpkgs.nixlore.dev>
+In-Reply-To: <208269@nixpkgs.nixlore.dev>
+References: <208269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208269/commits/988184ca82a083eae130cc49e7240682fb0962e0
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Until now, systemd-stage-1 has not supported fsck, which is a major problem.
-
-Incidentally, this will also technically help with hibernation. Currently, the unit ordering isn't quite right, so you'll find `/sysroot` mounting at the same time that `systemd-hibernate-resume` is starting, which is *very dangerous*. The problem is that mount units in stage 1 don't get the `After=local-fs-pre.target` dependency, which is the sync point that `systemd-hibernate-resume` orders itself before. But `systemd-fsck` *is* ordered after `local-fs-pre.target`, so it works if fsck is working. Realistically, I think the lack of this ordering on the mount units should be considered a bug in systemd, and the patch to fix that bug is like one line, but I haven't opened an issue/PR about that yet.
-
-Targeting staging because the systemd patch that changes how systemd finds fsck had to be modified.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208269
-base-commit: 7f09c17574c40b0e9bef811857440c6d96454e71
+ nixos/modules/system/boot/systemd/initrd.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index 620d76aef20d..8d8bf9117581 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -158,6 +158,16 @@ in {
+       '';
+     };
+ 
++    managerEnvironment = mkOption {
++      type = with types; attrsOf (nullOr (oneOf [ str path package ]));
++      default = {};
++      example = { SYSTEMD_LOG_LEVEL = "debug"; };
++      description = lib.mdDoc ''
++        Environment variables of PID 1. These variables are
++        *not* passed to started units.
++      '';
++    };
++
+     contents = mkOption {
+       description = lib.mdDoc "Set of files that have to be linked into the initrd";
+       example = literalExpression ''
+@@ -357,6 +367,8 @@ in {
+         umount = "${cfg.package.util-linux}/bin/umount";
+       };
+ 
++      managerEnvironment.PATH = "/bin:/sbin";
++
+       contents = {
+         "/init".source = "${cfg.package}/lib/systemd/systemd";
+         "/etc/systemd/system".source = stage1Units;
+@@ -365,6 +377,7 @@ in {
+           [Manager]
+           DefaultEnvironment=PATH=/bin:/sbin ${optionalString (isBool cfg.emergencyAccess && cfg.emergencyAccess) "SYSTEMD_SULOGIN_FORCE=1"}
+           ${cfg.extraConfig}
++          ManagerEnvironment=${lib.concatStringsSep " " (lib.mapAttrsToList (n: v: "${n}=${lib.escapeShellArg v}") cfg.managerEnvironment)}
+         '';
+ 
+         "/lib/modules".source = "${modulesClosure}/lib/modules";
