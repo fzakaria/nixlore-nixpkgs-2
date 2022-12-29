@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] django-scim2: init at 0.17.3
-Date: Thu, 29 Dec 2022 11:06:03 +0000
-Message-ID: <207947.r1232030997@nixpkgs.nixlore.dev>
-In-Reply-To: <207947@nixpkgs.nixlore.dev>
-References: <207947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-httpserver: add changelog to meta
+Date: Thu, 29 Dec 2022 11:12:02 +0000
+Message-ID: <207721.merged.1672312322@nixpkgs.nixlore.dev>
+In-Reply-To: <207721@nixpkgs.nixlore.dev>
+References: <207721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207947#pullrequestreview-1232030997
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207721
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please one commit per package touched. Also note that the commit message should use the full attribute, e.g. `python3Packages.django-scim2`, not just `django-scim2`.
+Merged into staging as 967daf62ee1d15ca280f4ee7c4bf7c31ec9ed2d5.
