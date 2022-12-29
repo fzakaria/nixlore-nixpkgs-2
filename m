@@ -1,27 +1,33 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fxload:_updated_to_newer_version_from_libusb1?= =?utf-8?q?=E2=80=99s_examples?=
-Date: Thu, 29 Dec 2022 19:15:36 +0000
-Message-ID: <208253.rc1059113123@nixpkgs.nixlore.dev>
-In-Reply-To: <208253.rc1059108321@nixpkgs.nixlore.dev>
-References: <208253@nixpkgs.nixlore.dev> <208253.rc1059108321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kasmweb: init at 1.12.0
+Date: Thu, 29 Dec 2022 19:17:14 +0000
+Message-ID: <208196.rc1059113640@nixpkgs.nixlore.dev>
+In-Reply-To: <208196.rc1058928700@nixpkgs.nixlore.dev>
+References: <208196@nixpkgs.nixlore.dev> <208196.rc1058928700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208253#discussion_r1059113123
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208196#discussion_r1059113640
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
-> @@ -1,37 +1,30 @@
+> diff --git a/nixos/modules/services/web-apps/kasmweb.nix b/nixos/modules/services/web-apps/kasmweb.nix
+> @@ -0,0 +1,342 @@
 > [...]
-> +, libusb1
-> +}:
->  
->  stdenv.mkDerivation rec {
->    pname = "fxload";
-> -  version = "2002.04.11";
-> +  version = libusb1.version;
-> +  libusb = libusb1.override { withExamples = true; };
+> +    system.activationScripts.kasmweb-make-ready = let
+> +      docker = config.virtualisation.oci-containers.backend;
+> +      dockerBin = "${pkgs.${docker}}/bin/${docker}";
+> +      api_hostname = "kasm_api";
+> +      manager_hostname = "kasm_proxy";
+> +      sed = "${pkgs.gnused}/bin/sed";
+> +    in ''
+> +      mkdir -p ${cfg.datastorePath}/log
 
-i like it! makes sense, i’ll wait as well for more input as i still don’t fully grasp it. i’ll try to use it later today and if i get it to work with passthru will push this change
+This script should be somehow outsourced, living in a (say) `./make-ready.sh` file.
+
+This way, you will need to create a subdir `services/web-apps/kasmweb/` and move `kasmweb.nix` inside it, optionally under the name `default.nix`.
+
+The other thing to do is use `lib.substituteAll` in order to substitute the many string interpolations you did.
+
+The next other thing is to make this `make-ready.sh` script a nix-shell script, declaring all these dependencies - openssl, docker, gnused...
