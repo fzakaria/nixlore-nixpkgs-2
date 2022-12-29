@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frp: 0.45.0 -> 0.46.1
-Date: Thu, 29 Dec 2022 06:23:04 +0000
-Message-ID: <208197.patch.bd4aede85c5f@nixpkgs.nixlore.dev>
-In-Reply-To: <208197@nixpkgs.nixlore.dev>
-References: <208197@nixpkgs.nixlore.dev>
+Subject: StumpWM is outdated and broken
+Date: Thu, 29 Dec 2022 06:25:41 +0000
+Message-ID: <208198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208197/commits/bd4aede85c5f7d4a1e73279c43fea73e00060092
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208198
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/frp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of issue
 
-diff --git a/pkgs/tools/networking/frp/default.nix b/pkgs/tools/networking/frp/default.nix
-index fc5e675ec9aa..4d6c54564bb2 100644
---- a/pkgs/tools/networking/frp/default.nix
-+++ b/pkgs/tools/networking/frp/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "frp";
--  version = "0.45.0";
-+  version = "0.46.1";
- 
-   src = fetchFromGitHub {
-     owner = "fatedier";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ybcc1k0XSX+ZiG7Z1Bwai1RCypZfrHqhi3uJNhJYILo=";
-+    sha256 = "sha256-/itziNmIDIuj3sKpB+SEiiwvJqdH5nmTkpFdMSY5L0g=";
-   };
- 
--  vendorSha256 = "sha256-ZwBSptOsFcxz+xBpjrsvnLvky8kSN4uFx1fXcdDwAmk=";
-+  vendorHash = "sha256-dU9rhYgYgP1qTPR3ykUgyg+B1bBVJwizWooyCpdpnm0=";
- 
-   doCheck = false;
- 
+StumpWM is currently broken and fails to build on nixos-22.11 and nixos-unstable, which affects `services.xserver.windowManager.stumpwm`. #203659 mentions StumpWM, but does not refer to its current broken state.
+
+Updating the generated package at `pkgs/development/lisp-modules/quicklisp-to-nix-output/stumpwm.nix`, which is outdated, would solve the issue. Alternatively, it might be desirable to use `lisp-modules-new` by @Uthar?
+
+###### Checklist
+
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+`nix search` name: `lispPackages.stumpwm`
+
+current version: 20211209-git
+desired version: 20221106-git
+
+maintainers: @sternenseemann
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208198
