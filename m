@@ -1,39 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.reproject: 0.9 -> 0.9.1
-Date: Thu, 29 Dec 2022 13:34:26 +0000
-Message-ID: <208232.patch.2359aa440b9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.requests-toolbelt: 0.9.1 -> 0.10.1
+Date: Thu, 29 Dec 2022 13:34:27 +0000
+Message-ID: <208232.patch.1a3881d351f9@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/2359aa440b9e7831f32bbe4f7d046ad82d014676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/1a3881d351f96dba60a50fbbd680163b7ac1430c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/reproject/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../requests-toolbelt/default.nix             | 23 ++-----------------
+ 1 file changed, 2 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reproject/default.nix b/pkgs/development/python-modules/reproject/default.nix
-index a8643ca65073..da889482998c 100644
---- a/pkgs/development/python-modules/reproject/default.nix
-+++ b/pkgs/development/python-modules/reproject/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/requests-toolbelt/default.nix b/pkgs/development/python-modules/requests-toolbelt/default.nix
+index af6788d173fc..1b86cddc50f6 100644
+--- a/pkgs/development/python-modules/requests-toolbelt/default.nix
++++ b/pkgs/development/python-modules/requests-toolbelt/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "reproject";
--  version = "0.9";
-+  version = "0.9.1";
+   pname = "requests-toolbelt";
+-  version = "0.9.1";
++  version = "0.10.1";
    format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-zhjI4MjlCV9zR0nNcss+C36CZXY/imGsalfKMGacfi0=";
-+    hash = "sha256-pXSUVeTrxtSqKTa286xdCAAFipg38iR4XSO6CRfWXtc=";
+-    hash = "sha256-loCJ1FhK1K18FxRU8KXG2sI5celHJSHqO21J1hCqb8A=";
++    hash = "sha256-YuCff/XMvakncqKfOUpJw61ssYHVaLEzdiayq7Yopj0=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
+@@ -29,25 +29,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      # Fix collections.abc deprecation warning, https://github.com/requests/toolbelt/pull/246
+-      name = "fix-collections-abc-deprecation.patch";
+-      url = "https://github.com/requests/toolbelt/commit/7188b06330e5260be20bce8cbcf0d5ae44e34eaf.patch";
+-      sha256 = "sha256-pRkG77sNglG/KsRX6JaPgk4QxmmSBXypFRp/vNA3ot4=";
+-    })
+-    # Make pyopenssl optional
+-    (fetchpatch {
+-      url = "https://github.com/requests/toolbelt/commit/c7c1f8626b73e5715e6ecc1de0833fabdfd67323.patch";
+-      sha256 = "sha256-OhE3nyYyKKRHs9rCq8EJYebwaYyjWjbvbtL79MIMMRc=";
+-    })
+-    # Make pyopenssl optional
+-    (fetchpatch {
+-      url = "https://github.com/requests/toolbelt/commit/2453f32f1c995e7b19294750a4177bc32326826e.patch";
+-      sha256 = "sha256-qmKHp+aVeazZt8X+sZeYfZCB56SE0OvFvWCXRZtkCew=";
+-    })
+-  ];
+-
+   disabledTests = [
+     # https://github.com/requests/toolbelt/issues/306
+     "test_no_content_length_header"
