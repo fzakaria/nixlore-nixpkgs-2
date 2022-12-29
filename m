@@ -1,15 +1,41 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_027/100]_Merge_pull_request_#205052_from_SuperSandro2000?= =?utf-8?q?/python310Packages.jso=E2=80=A6?=
-Date: Thu, 29 Dec 2022 18:11:37 +0000
-Message-ID: <208259.patch.1656ba237b4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python310Packages.limits: 2.7.0 -> 2.7.2
+Date: Thu, 29 Dec 2022 18:11:38 +0000
+Message-ID: <208259.patch.6ba4739114de@nixpkgs.nixlore.dev>
 In-Reply-To: <208259@nixpkgs.nixlore.dev>
 References: <208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/1656ba237b4c4001e6ebfb520bdba1877bd6b6a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/6ba4739114dee7d0374f6acc38d26d666f50fc8d
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1656ba237b4c4001e6ebfb520bdba1877bd6b6a8 is a merge and has no patch of its own.]
+Diff: https://github.com/alisaifee/limits/compare/2.7.0...2.7.2
+---
+ pkgs/development/python-modules/limits/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/limits/default.nix b/pkgs/development/python-modules/limits/default.nix
+index 2b4499e29e8e..f298bef4892f 100644
+--- a/pkgs/development/python-modules/limits/default.nix
++++ b/pkgs/development/python-modules/limits/default.nix
+@@ -17,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "limits";
+-  version = "2.7.0";
++  version = "2.7.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm "$out/limits/_version.py"
+     '';
+-    hash = "sha256-TBZElCogPtoR2qX1YjBgpYh99LhrvLHFtr2ogemo9/c=";
++    hash = "sha256-sL4/BE1qNfR33rZwBcwHo3UeVMfkNz7rwBNF4LBtSIw=";
+   };
+ 
+   propagatedBuildInputs = [
