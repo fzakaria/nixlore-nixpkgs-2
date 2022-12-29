@@ -1,57 +1,79 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nimPackages.nimSHA2: init at unstable-2021-09-09
-Date: Thu, 29 Dec 2022 21:29:18 +0000
-Message-ID: <208283.patch.133ee119aada@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nimPackages.tkrzw: init at 20220922
+Date: Thu, 29 Dec 2022 21:29:19 +0000
+Message-ID: <208283.patch.902a8aa67ccc@nixpkgs.nixlore.dev>
 In-Reply-To: <208283@nixpkgs.nixlore.dev>
 References: <208283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208283/commits/133ee119aadac08330ba35896c7b2fd5053b642d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208283/commits/902a8aa67ccc49228b7798ee486a063292ebe4b1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nim-packages/nimSHA2/default.nix           | 18 ++++++++++++++++++
- pkgs/top-level/nim-packages.nix                |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/nim-packages/nimSHA2/default.nix
+ pkgs/development/libraries/tkrzw/default.nix  |  3 ++-
+ .../nim-packages/tkrzw/default.nix            | 21 +++++++++++++++++++
+ pkgs/top-level/nim-packages.nix               |  2 ++
+ 3 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/nim-packages/tkrzw/default.nix
 
-diff --git a/pkgs/development/nim-packages/nimSHA2/default.nix b/pkgs/development/nim-packages/nimSHA2/default.nix
+diff --git a/pkgs/development/libraries/tkrzw/default.nix b/pkgs/development/libraries/tkrzw/default.nix
+index 4ede98f75099..db963e5d8623 100644
+--- a/pkgs/development/libraries/tkrzw/default.nix
++++ b/pkgs/development/libraries/tkrzw/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchurl, nimPackages }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tkrzw";
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false; # memory intensive
+ 
++  passthru.tests.nim = nimPackages.tkrzw;
+   meta = with lib; {
+     description = "A set of implementations of DBM";
+     homepage = "https://dbmx.net/tkrzw/";
+diff --git a/pkgs/development/nim-packages/tkrzw/default.nix b/pkgs/development/nim-packages/tkrzw/default.nix
 new file mode 100644
-index 000000000000..812b179b5d70
+index 000000000000..1988260ac485
 --- /dev/null
-+++ b/pkgs/development/nim-packages/nimSHA2/default.nix
-@@ -0,0 +1,18 @@
-+{ lib, buildNimPackage, fetchFromGitHub }:
++++ b/pkgs/development/nim-packages/tkrzw/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildNimPackage, fetchFromSourcehut, pkg-config, tkrzw }:
 +
 +buildNimPackage rec {
-+  pname = "nimSHA2";
-+  version = "unstable-2021-09-09";
-+  src = fetchFromGitHub {
-+    owner = "jangko";
-+    repo = pname;
-+    rev = "b8f666069dff1ed0c5142dd1ca692f0e71434716";
-+    hash = "sha256-Wqb3mQ7638UOTze71mf6WMyGiw9qTwhbJiGGb+9OR2k=";
++  pname = "tkrzw";
++  version = "20220922";
++  src = fetchFromSourcehut {
++    owner = "~ehmry";
++    repo = "nim-${pname}";
++    rev = version;
++    hash = "sha256-66rUuK+wUrqs1QYjteZcaIrfg+LHQNcR+XM+EtVuGsA=";
 +  };
++  propagatedNativeBuildInputs = [ pkg-config ];
++  propagatedBuildInputs = [ tkrzw ];
 +  doCheck = true;
-+  meta = src.meta // {
-+    description = "Secure Hash Algorithm 2";
-+    maintainers = with lib.maintainers; [ ehmry ];
-+    license = lib.licenses.mit;
-+  };
++  meta = with lib;
++    src.meta // {
++      description = "Nim wrappers over some of the Tkrzw C++ library";
++      license = lib.licenses.apsl20;
++      maintainers = with lib.maintainers; [ ehmry ];
++    };
 +}
 diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-index d4f780239298..decd0b569ac9 100644
+index decd0b569ac9..23a46a39690b 100644
 --- a/pkgs/top-level/nim-packages.nix
 +++ b/pkgs/top-level/nim-packages.nix
-@@ -49,6 +49,8 @@ lib.makeScope newScope (self:
+@@ -90,6 +90,8 @@ lib.makeScope newScope (self:
  
-     nimbox = callPackage ../development/nim-packages/nimbox { };
+     tempfile = callPackage ../development/nim-packages/tempfile { };
  
-+    nimSHA2 = callPackage ../development/nim-packages/nimSHA2 { };
++    tkrzw = callPackage ../development/nim-packages/tkrzw { inherit (pkgs) tkrzw; };
 +
-     nimsimd = callPackage ../development/nim-packages/nimsimd { };
+     ui = callPackage ../development/nim-packages/ui { inherit (pkgs) libui; };
  
-     noise = callPackage ../development/nim-packages/noise { };
+     unicodedb = callPackage ../development/nim-packages/unicodedb { };
