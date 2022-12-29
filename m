@@ -1,37 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.turnt: 1.8.0 -> 1.9.0
-Date: Thu, 29 Dec 2022 13:35:37 +0000
-Message-ID: <208232.patch.68db460e6fc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.twill: 3.0.2 -> 3.1
+Date: Thu, 29 Dec 2022 13:35:38 +0000
+Message-ID: <208232.patch.8f899dbe485c@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/68db460e6fc0d771a21581265fe48729fab85429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/8f899dbe485c35453ba8e6d520fa0fb29a5dad50
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/turnt/default.nix | 4 ++--
+ pkgs/development/python-modules/twill/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/turnt/default.nix b/pkgs/development/python-modules/turnt/default.nix
-index a04d16a959fd..b6c0549c040a 100644
---- a/pkgs/development/python-modules/turnt/default.nix
-+++ b/pkgs/development/python-modules/turnt/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/twill/default.nix b/pkgs/development/python-modules/twill/default.nix
+index f68ec91e1cbb..fdc750fa8962 100644
+--- a/pkgs/development/python-modules/twill/default.nix
++++ b/pkgs/development/python-modules/twill/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "turnt";
--  version = "1.8.0";
-+  version = "1.9.0";
-   format = "flit";
+   pname = "twill";
+-  version = "3.0.2";
++  version = "3.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c6cfcb68a3353032c4ce6fff352196e723d05f9cee23eaf4f36d4dcfd89b8e49";
-+    sha256 = "sha256-X0uJmY2MVnvM50LDBXDn9hK4NuHAil4Kf39V/8b8OIQ=";
+-    hash = "sha256-dWtrdkiR1+IBfeF9jwbOjKE2UMXDJji0iOb+USbY7zk=";
++    hash = "sha256-tWcZRvBvkRyQ7gD5zjocBzFVlzQ0Mhf1unF3gUkhB94=";
    };
  
    propagatedBuildInputs = [
