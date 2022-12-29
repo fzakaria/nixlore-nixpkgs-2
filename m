@@ -1,26 +1,27 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: 16.2.10 -> 17.2.5
-Date: Thu, 29 Dec 2022 04:18:32 +0000
-Message-ID: <206396.c1367062595@nixpkgs.nixlore.dev>
-In-Reply-To: <206396@nixpkgs.nixlore.dev>
-References: <206396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] prefetch-npm-deps: download dev deps for git deps with install scripts
+Date: Thu, 29 Dec 2022 05:25:53 +0000
+Message-ID: <206476.rc1058734947@nixpkgs.nixlore.dev>
+In-Reply-To: <206476.rc1058689383@nixpkgs.nixlore.dev>
+References: <206476@nixpkgs.nixlore.dev> <206476.rc1058689383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206396#issuecomment-1367062595
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476#discussion_r1058734947
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 206396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs b/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
+> @@ -0,0 +1,364 @@
+> [...]
+> +                Some(
+> +                    Url::parse(&format!(
+> +                        "https://git.sr.ht/{user}/{project}/archive/{commit}.tar.gz"
+> +                    ))
+> +                    .ok()?,
+> +                )
+> +            }
+> +            _ => None,
 
-  6 packages built:
-
-- ceph (ceph-dev)
-- ceph-client
-- ceph-csi
-- libceph
-- qemu_full
-- sambaFull (samba4Full)
-
-Edit: Building ceph again failed for me. Maybe it depends on the order of targets built/load on the build server. I built it a few times with `nix-build -A ceph --check --keep-failed` and it was not always good.
+The main issue with this is then deciding what's a registry dep and what's not. I fixed this by no longer checking if something is a Git dep if their scheme is `http` or `https`, as `hosted-git-info` does. (Do we even care about this case?)
