@@ -1,36 +1,25 @@
-From: "arcadio" <arcadio@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: StumpWM is outdated and broken
-Date: Thu, 29 Dec 2022 06:25:41 +0000
-Message-ID: <208198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/nebula: don't run as root; add relay support
+Date: Thu, 29 Dec 2022 06:32:00 +0000
+Message-ID: <208189.rc1058753931@nixpkgs.nixlore.dev>
+In-Reply-To: <208189.rc1058750679@nixpkgs.nixlore.dev>
+References: <208189@nixpkgs.nixlore.dev> <208189.rc1058750679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208198
-X-GitHub-Login: arcadio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208189#discussion_r1058753931
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of issue
+> diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
+> @@ -157,6 +172,10 @@ in
+>              am_lighthouse = netCfg.isLighthouse;
+>              hosts = netCfg.lighthouses;
+>            };
+> +          relay = {
+> +            am_relay = netCfg.isRelay;
+> +            relays = netCfg.relays;
+> +          };
 
-StumpWM is currently broken and fails to build on nixos-22.11 and nixos-unstable, which affects `services.xserver.windowManager.stumpwm`. #203659 mentions StumpWM, but does not refer to its current broken state.
-
-Updating the generated package at `pkgs/development/lisp-modules/quicklisp-to-nix-output/stumpwm.nix`, which is outdated, would solve the issue. Alternatively, it might be desirable to use `lisp-modules-new` by @Uthar?
-
-###### Checklist
-
-- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-`nix search` name: `lispPackages.stumpwm`
-
-current version: 20211209-git
-desired version: 20221106-git
-
-maintainers: @sternenseemann
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/208198
+I basically did this to have it be parallel to lighthouse config since it's a very similar format.
