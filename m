@@ -1,43 +1,58 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] libuv: fix musl libc dlerror test expectation
-Date: Thu, 29 Dec 2022 18:11:10 +0000
-Message-ID: <208259@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] openjfx15: gradle_5 -> gradle_6
+Date: Thu, 29 Dec 2022 18:11:11 +0000
+Message-ID: <208259.patch.2ee1577a1a91@nixpkgs.nixlore.dev>
+In-Reply-To: <208259@nixpkgs.nixlore.dev>
+References: <208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/2ee1577a1a91b6ba1577ef70ed31670a1e1836ca
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #189180
-Replaces #189650
-Maintainer CC: @cstrahan
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208259
-base-commit: 540ab07e3c193a6fb802bd2c619429821d3522e0
+ pkgs/development/compilers/openjdk/openjfx/15.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/openjfx/15.nix b/pkgs/development/compilers/openjdk/openjfx/15.nix
+index 8c041988296f..788baabde848 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/15.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/15.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, writeText, openjdk11_headless, gradle_5
++{ stdenv, lib, fetchFromGitHub, writeText, openjdk11_headless, gradle_6
+ , pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst, libXxf86vm, glib, alsa-lib
+ , ffmpeg_4-headless, python3, ruby }:
+ 
+@@ -7,7 +7,7 @@ let
+   update = ".0.1";
+   build = "+1";
+   repover = "${major}${update}${build}";
+-  gradle_ = (gradle_5.override {
++  gradle_ = (gradle_6.override {
+     java = openjdk11_headless;
+   });
+ 
+@@ -69,10 +69,7 @@ let
+ 
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    # Downloaded AWT jars differ by platform.
+-    outputHash = {
+-      x86_64-linux = "0hmyr5nnjgwyw3fcwqf0crqg9lny27jfirycg3xmkzbcrwqd6qkw";
+-    }.${stdenv.system} or (throw "Unsupported platform");
++    outputHash = "sha256-fGLTMM9s/Vn7eMzn6OQR3tL0cGbAYc7c4J4/aW3JvkI=";
+   };
+ 
+ in makePackage {
+@@ -80,7 +77,7 @@ in makePackage {
+ 
+   gradleProperties = ''
+     COMPILE_MEDIA = true
+-    COMPILE_WEBKIT = true
++    COMPILE_WEBKIT = false
+   '';
+ 
+   preBuild = ''
