@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discourage/prohibit inheriting from package sets in callPackage
-Date: Wed, 28 Dec 2022 23:22:35 +0000
-Message-ID: <204303.c1366978241@nixpkgs.nixlore.dev>
-In-Reply-To: <204303@nixpkgs.nixlore.dev>
-References: <204303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] unpin various packages to openssl_1_1
+Date: Thu, 29 Dec 2022 01:34:00 +0000
+Message-ID: <204069.merged.1672277640@nixpkgs.nixlore.dev>
+In-Reply-To: <204069@nixpkgs.nixlore.dev>
+References: <204069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204303#issuecomment-1366978241
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204069
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (On a second read... did you ask why the sdks are under Darwin, not top level?)
-
-In a certain sense, yes.
+Merged into master as 8a20bdef65ae360406deaf93a3dab25a036e7e07.
