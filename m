@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aeppl: 0.0.39 -> 0.0.50
-Date: Thu, 29 Dec 2022 20:50:04 +0000
-Message-ID: <208026.c1367578360@nixpkgs.nixlore.dev>
-In-Reply-To: <208026@nixpkgs.nixlore.dev>
-References: <208026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keystore-explorer: 5.4.4 -> 5.5.1
+Date: Thu, 29 Dec 2022 20:51:13 +0000
+Message-ID: <207907.rc1059144142@nixpkgs.nixlore.dev>
+In-Reply-To: <207907.rc1058999466@nixpkgs.nixlore.dev>
+References: <207907@nixpkgs.nixlore.dev> <207907.rc1058999466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208026#issuecomment-1367578360
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207907#discussion_r1059144142
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pymc` should be updated first as it removes `aeppl` as dependency.
+> diff --git a/pkgs/applications/misc/keystore-explorer/default.nix b/pkgs/applications/misc/keystore-explorer/default.nix
+> @@ -1,13 +1,14 @@
+> [...]
+>    src = fetchzip {
+> -    url = "https://github.com/kaikramer/keystore-explorer/releases/download/v${version}/kse-544.zip";
+> -    sha256 = "01kpa8g6p6vcqq9y70w5bm8jbw4kp55pbywj2zrhgjibrhgjqi0b";
+> +    url = "https://github.com/kaikramer/keystore-explorer/releases/download/v${version}/kse-551.zip";
+> +    sha256 = "2C/LkUUuef30PkN7HL0CtcNOjR5uNo9XaCiTatv5hgA=";
+>    };
+>  
+> +  nativeBuildInputs = [ glib wrapGAppsHook ];
+
+This actually belongs in buildInputs, you are right. Without it, system file dialogs don't open and the program hangs.
