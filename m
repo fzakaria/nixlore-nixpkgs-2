@@ -1,46 +1,60 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] lit: 14.0.0 -> 15.0.6
-Date: Thu, 29 Dec 2022 18:12:43 +0000
-Message-ID: <208259.patch.7f864b4a32f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] spirv-llvm-translator: allow rocm versioning
+Date: Thu, 29 Dec 2022 18:12:44 +0000
+Message-ID: <208259.patch.8be466f7444d@nixpkgs.nixlore.dev>
 In-Reply-To: <208259@nixpkgs.nixlore.dev>
 References: <208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/7f864b4a32f0c556e85400d6b0a7659576c48045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/8be466f7444daaef4d308a46dae2671c006a9cdb
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/lit/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../compilers/spirv-llvm-translator/default.nix    | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/lit/default.nix b/pkgs/development/tools/misc/lit/default.nix
-index aa991e8ea978..5a255df46806 100644
---- a/pkgs/development/tools/misc/lit/default.nix
-+++ b/pkgs/development/tools/misc/lit/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+index 971b3e8399df..052df63aecb0 100644
+--- a/pkgs/development/compilers/spirv-llvm-translator/default.nix
++++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
+@@ -10,12 +10,14 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "lit";
--  version = "14.0.0";
-+  version = "15.0.6";
+ let
+   llvmMajor = lib.versions.major llvm.version;
++  isROCm = lib.hasPrefix "rocm" llvm.pname;
  
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "45e08ce87b0ea56ab632aa02fa857418a5dd241a711c7c756878b73a130c3efe";
-+    hash = "sha256-S06OQfDmDyutls21HxyQ016ku3FTTsDOP8Di67d9f+k=";
++  # ROCm will always be at the latest version
+   branch =
+-    if llvmMajor == "15" then rec {
++    if llvmMajor == "15" || isROCm then rec {
+       version = "15.0.0";
+       rev = "v${version}";
+-      hash = "sha256-111yL6Wh8hykoGz1QmT1F7lfGDEmG4U3iqmqrJxizOg=";
++      hash = "sha256-OsDohXRxovtEXaWiRGp8gJ0dXmoALyO+ZimeSO8aPVI=";
+     } else if llvmMajor == "14" then rec{
+       version = "14.0.0";
+       rev = "v${version}";
+@@ -36,15 +38,17 @@ stdenv.mkDerivation {
+     inherit (branch) rev hash;
    };
  
-   passthru = {
-@@ -14,6 +14,9 @@ python3.pkgs.buildPythonApplication rec {
-   };
+-  nativeBuildInputs = [ pkg-config cmake llvm.dev spirv-tools ];
++  nativeBuildInputs = [ pkg-config cmake spirv-tools ]
++    ++ (if isROCm then [ llvm ] else [ llvm.dev ]);
  
-   # Non-standard test suite. Needs custom checkPhase.
-+  # Needs LLVM's `FileCheck` and `not`: `$out/bin/lit tests`
-+  # There should be `llvmPackages.lit` since older LLVM versions may
-+  # have the possibility of not correctly interfacing with newer lit versions
-   doCheck = false;
+-  buildInputs = [ spirv-headers llvm ];
++  buildInputs = [ spirv-headers ]
++    ++ lib.optionals (!isROCm) [ llvm ];
  
-   meta = {
+   checkInputs = [ lit ];
+ 
+   cmakeFlags = [
+     "-DLLVM_INCLUDE_TESTS=ON"
+-    "-DLLVM_DIR=${llvm.dev}"
++    "-DLLVM_DIR=${(if isROCm then llvm else llvm.dev)}"
+     "-DBUILD_SHARED_LIBS=YES"
+     "-DLLVM_SPIRV_BUILD_EXTERNAL=YES"
+     # RPATH of binary /nix/store/.../bin/llvm-spirv contains a forbidden reference to /build/
