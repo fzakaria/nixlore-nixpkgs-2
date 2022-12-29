@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aaschmid" <aaschmid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: init at 2.0.3-543
-Date: Thu, 29 Dec 2022 08:30:59 +0000
-Message-ID: <208086.r1232290685@nixpkgs.nixlore.dev>
-In-Reply-To: <208086@nixpkgs.nixlore.dev>
-References: <208086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: 0.5.0 -> 0.5.2
+Date: Thu, 29 Dec 2022 08:37:29 +0000
+Message-ID: <208094.c1367156424@nixpkgs.nixlore.dev>
+In-Reply-To: <208094@nixpkgs.nixlore.dev>
+References: <208094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208086#pullrequestreview-1232290685
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208094#issuecomment-1367156424
+X-GitHub-Login: aaschmid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM + Tested on aarch64-linux.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Has worked for me on `x86_64-darwin` and current `master`.
