@@ -1,37 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.trio: 0.21.0 -> 0.22.0
-Date: Thu, 29 Dec 2022 13:35:33 +0000
-Message-ID: <208232.patch.a0c4c05557ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python3Packages.trove-classifiers: 2022.12.1 -> 2022.12.22
+Date: Thu, 29 Dec 2022 13:35:34 +0000
+Message-ID: <208232.patch.5f668e684a48@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/a0c4c05557ae6adc336445ebd7e36c3cb45333d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/5f668e684a487cb4755be07dbfc1b0da579f0c49
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/trio/default.nix | 4 ++--
+ pkgs/development/python-modules/trove-classifiers/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
-index 7bbfb6f2ca9c..ca262f773461 100644
---- a/pkgs/development/python-modules/trio/default.nix
-+++ b/pkgs/development/python-modules/trio/default.nix
-@@ -17,12 +17,12 @@
+diff --git a/pkgs/development/python-modules/trove-classifiers/default.nix b/pkgs/development/python-modules/trove-classifiers/default.nix
+index 4e87963e9e8d..c8e99f7971ec 100644
+--- a/pkgs/development/python-modules/trove-classifiers/default.nix
++++ b/pkgs/development/python-modules/trove-classifiers/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "trio";
--  version = "0.21.0";
-+  version = "0.22.0";
-   disabled = pythonOlder "3.7";
+   pname = "trove-classifiers";
+-  version = "2022.12.1";
++  version = "2022.12.22";
+ 
+   format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-Uj85t7ae73NQHOv+Gq/UAKmq1bA1Q6Dt7VKVJIj/HBM=";
-+    sha256 = "sha256-zmjxxUAKR7E3xaTecsfJAb1OeiT73r/ptB3oxsBOqs8=";
+-    sha256 = "8eccd9c075038ef2ec73276e2422d0dbf4d632f9133f029632d0df35374caf77";
++    sha256 = "sha256-/g/j8IWYcWGu4qWoU8fMfN9kUVxZZdV62Wj92Mw7A2I=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
