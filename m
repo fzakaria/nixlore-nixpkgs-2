@@ -1,60 +1,69 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] spirv-llvm-translator: allow rocm versioning
-Date: Thu, 29 Dec 2022 18:12:44 +0000
-Message-ID: <208259.patch.8be466f7444d@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages: sphinx-markdown-tables: init at 0.0.17
+Date: Thu, 29 Dec 2022 18:12:45 +0000
+Message-ID: <208259.patch.3b271b7ebc25@nixpkgs.nixlore.dev>
 In-Reply-To: <208259@nixpkgs.nixlore.dev>
 References: <208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/8be466f7444daaef4d308a46dae2671c006a9cdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/3b271b7ebc25648daa08997e7758dad11e321d21
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/spirv-llvm-translator/default.nix    | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../sphinx-markdown-tables/default.nix        | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-markdown-tables/default.nix
 
-diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-index 971b3e8399df..052df63aecb0 100644
---- a/pkgs/development/compilers/spirv-llvm-translator/default.nix
-+++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-@@ -10,12 +10,14 @@
+diff --git a/pkgs/development/python-modules/sphinx-markdown-tables/default.nix b/pkgs/development/python-modules/sphinx-markdown-tables/default.nix
+new file mode 100644
+index 000000000000..55fb0b41f43e
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinx-markdown-tables/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, sphinx
++, markdown
++}:
++
++buildPythonPackage rec {
++  pname = "sphinx-markdown-tables";
++  version = "0.0.17";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-a8bT1ADqzP7r0ohEa8CN2DCDNnxYuF1A/mwS1371kvE=";
++  };
++
++  propagatedBuildInputs = [
++    sphinx
++    markdown
++  ];
++
++  pythonImportsCheck = [ "sphinx_markdown_tables" ];
++
++  meta = with lib; {
++    description = "Sphinx extension for rendering tables written in markdown";
++    homepage = "https://github.com/ryanfox/sphinx-markdown-tables";
++    maintainers = with maintainers; [ Madouura ];
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b01fe6539998..b14d5cd23b8b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10679,6 +10679,8 @@ self: super: with self; {
  
- let
-   llvmMajor = lib.versions.major llvm.version;
-+  isROCm = lib.hasPrefix "rocm" llvm.pname;
+   sphinx-markdown-parser = callPackage ../development/python-modules/sphinx-markdown-parser { };
  
-+  # ROCm will always be at the latest version
-   branch =
--    if llvmMajor == "15" then rec {
-+    if llvmMajor == "15" || isROCm then rec {
-       version = "15.0.0";
-       rev = "v${version}";
--      hash = "sha256-111yL6Wh8hykoGz1QmT1F7lfGDEmG4U3iqmqrJxizOg=";
-+      hash = "sha256-OsDohXRxovtEXaWiRGp8gJ0dXmoALyO+ZimeSO8aPVI=";
-     } else if llvmMajor == "14" then rec{
-       version = "14.0.0";
-       rev = "v${version}";
-@@ -36,15 +38,17 @@ stdenv.mkDerivation {
-     inherit (branch) rev hash;
-   };
++  sphinx-markdown-tables = callPackage ../development/python-modules/sphinx-markdown-tables { };
++
+   sphinx-material = callPackage ../development/python-modules/sphinx-material { };
  
--  nativeBuildInputs = [ pkg-config cmake llvm.dev spirv-tools ];
-+  nativeBuildInputs = [ pkg-config cmake spirv-tools ]
-+    ++ (if isROCm then [ llvm ] else [ llvm.dev ]);
- 
--  buildInputs = [ spirv-headers llvm ];
-+  buildInputs = [ spirv-headers ]
-+    ++ lib.optionals (!isROCm) [ llvm ];
- 
-   checkInputs = [ lit ];
- 
-   cmakeFlags = [
-     "-DLLVM_INCLUDE_TESTS=ON"
--    "-DLLVM_DIR=${llvm.dev}"
-+    "-DLLVM_DIR=${(if isROCm then llvm else llvm.dev)}"
-     "-DBUILD_SHARED_LIBS=YES"
-     "-DLLVM_SPIRV_BUILD_EXTERNAL=YES"
-     # RPATH of binary /nix/store/.../bin/llvm-spirv contains a forbidden reference to /build/
+   sphinx-navtree = callPackage ../development/python-modules/sphinx-navtree { };
