@@ -1,48 +1,46 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] sphinx-automodapi: fix tests
-Date: Thu, 29 Dec 2022 18:12:42 +0000
-Message-ID: <208259.patch.61ac4200206f@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] lit: 14.0.0 -> 15.0.6
+Date: Thu, 29 Dec 2022 18:12:43 +0000
+Message-ID: <208259.patch.7f864b4a32f0@nixpkgs.nixlore.dev>
 In-Reply-To: <208259@nixpkgs.nixlore.dev>
 References: <208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/61ac4200206f23026e198aa98779f28ae05ba389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/7f864b4a32f0c556e85400d6b0a7659576c48045
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sphinx-automodapi/default.nix | 3 +++
- pkgs/top-level/python-packages.nix                            | 4 +++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/lit/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-automodapi/default.nix b/pkgs/development/python-modules/sphinx-automodapi/default.nix
-index c8b586d0fc6e..9145cc416e79 100644
---- a/pkgs/development/python-modules/sphinx-automodapi/default.nix
-+++ b/pkgs/development/python-modules/sphinx-automodapi/default.nix
-@@ -36,6 +36,9 @@ buildPythonPackage rec {
-   postPatch = ''
-     substituteInPlace "sphinx_automodapi/tests/helpers.py" \
-       --replace '[0]), None)' "[0]), (None, '${testInventory}'))"
-+
-+    substituteInPlace "sphinx_automodapi/tests/test_cases.py" \
-+      --replace '[0]), None)' "[0]), (None, '${testInventory}'))"
-   '';
+diff --git a/pkgs/development/tools/misc/lit/default.nix b/pkgs/development/tools/misc/lit/default.nix
+index aa991e8ea978..5a255df46806 100644
+--- a/pkgs/development/tools/misc/lit/default.nix
++++ b/pkgs/development/tools/misc/lit/default.nix
+@@ -2,11 +2,11 @@
  
-   checkInputs = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 077c04a8c2f1..b01fe6539998 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10571,7 +10571,9 @@ self: super: with self; {
+ python3.pkgs.buildPythonApplication rec {
+   pname = "lit";
+-  version = "14.0.0";
++  version = "15.0.6";
  
-   spinners = callPackage ../development/python-modules/spinners { };
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "45e08ce87b0ea56ab632aa02fa857418a5dd241a711c7c756878b73a130c3efe";
++    hash = "sha256-S06OQfDmDyutls21HxyQ016ku3FTTsDOP8Di67d9f+k=";
+   };
  
--  sphinx-automodapi = callPackage ../development/python-modules/sphinx-automodapi { };
-+  sphinx-automodapi = callPackage ../development/python-modules/sphinx-automodapi {
-+    graphviz = pkgs.graphviz;
-+  };
+   passthru = {
+@@ -14,6 +14,9 @@ python3.pkgs.buildPythonApplication rec {
+   };
  
-   sphinx-better-theme = callPackage ../development/python-modules/sphinx-better-theme { };
+   # Non-standard test suite. Needs custom checkPhase.
++  # Needs LLVM's `FileCheck` and `not`: `$out/bin/lit tests`
++  # There should be `llvmPackages.lit` since older LLVM versions may
++  # have the possibility of not correctly interfacing with newer lit versions
+   doCheck = false;
  
+   meta = {
