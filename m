@@ -1,45 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: backport a few fixes
-Date: Thu, 29 Dec 2022 00:19:28 +0000
-Message-ID: <208174.patch.d73ffd4d0f87@nixpkgs.nixlore.dev>
-In-Reply-To: <208174@nixpkgs.nixlore.dev>
-References: <208174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "lib/types: remove loaOf"
+Date: Thu, 29 Dec 2022 00:20:07 +0000
+Message-ID: <208171.c1366994989@nixpkgs.nixlore.dev>
+In-Reply-To: <208171@nixpkgs.nixlore.dev>
+References: <208171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208174/commits/d73ffd4d0f87adeaeed26fd0ca461172a4f0419d
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208171#issuecomment-1366994989
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes non-working audio mentioned in #207974.
-
-(cherry picked from commit c88535bc54bd665d82172a581286f4ccc429becb)
----
- pkgs/development/libraries/pipewire/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index ed1e528d3216..55c022aeac61 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -125,6 +125,19 @@ let
-         url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/b46d8a8c921a8da6883610ad4b68da95bf59b59e.diff";
-         hash = "sha256-2VHBwXbzUAGP/fG4xxoFLHSb9oXQK1BPuNv3zAV8cEg=";
-       })
-+
-+      # FIXME: backports, remove after 0.3.64
-+      # fix bluetooth issues
-+      (fetchpatch {
-+        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/c7b3ef0d9ff16a1e69a299870860bebcb628e298.patch";
-+        hash = "sha256-hiZ6VUhMu8NgwX5DZ/JRVl/g1Go0nZQSjQVrmqIzXoY=";
-+      })
-+
-+      # fix routes getting lost
-+      (fetchpatch {
-+        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/89ac6b353521fb9a6d6eb6bb74724c4fa968f75c.patch";
-+        hash = "sha256-vzHiKWGmyuUF2iDS/ZQws+bCXVYYEl048JaMckY/fGI=";
-+      })
-     ];
- 
-     nativeBuildInputs = [
+This is a reasonable deprecation process, but I can also see others. Thanks for the pointers on your approach, however. I appreciate it.
