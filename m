@@ -1,38 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.sphinx-mdinclude: 0.5.2 -> 0.5.3
-Date: Thu, 29 Dec 2022 13:34:52 +0000
-Message-ID: <208232.patch.5f3a7bf8bd74@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.sphinx-rtd-theme: 1.0.0 -> 1.1.1
+Date: Thu, 29 Dec 2022 13:34:53 +0000
+Message-ID: <208232.patch.f2e460fc9b28@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/5f3a7bf8bd743519aa18c21fedfe2d5bca630b8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/f2e460fc9b28796eaaf61da1e2ddbdad1226acba
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sphinx-mdinclude/default.nix | 4 ++--
+ pkgs/development/python-modules/sphinx-rtd-theme/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-mdinclude/default.nix b/pkgs/development/python-modules/sphinx-mdinclude/default.nix
-index 246c30e79664..ad4f1b5d326e 100644
---- a/pkgs/development/python-modules/sphinx-mdinclude/default.nix
-+++ b/pkgs/development/python-modules/sphinx-mdinclude/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
+index 514ce279fe79..3259b47963fd 100644
+--- a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
++++ b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "sphinx-mdinclude";
--  version = "0.5.2";
-+  version = "0.5.3";
-   format = "flit";
+   pname = "sphinx-rtd-theme";
+-  version = "1.0.0";
++  version = "1.1.1";
  
    src = fetchPypi {
-     pname = "sphinx_mdinclude";
+     pname = "sphinx_rtd_theme";
      inherit version;
--    hash = "sha256-F7UVe1xNrz+vCbJOCxwyJQoxfwSCORW+qu9vDH7oEPc=";
-+    hash = "sha256-KZjj0YswIsmYPRtyGR/jfiX/zNVBZcvjrLIszu3ZGvQ=";
+-    sha256 = "0p3abj91c3l72ajj5jwblscsdf1jflrnn0djx2h5y6f2wjbx9ipf";
++    sha256 = "sha256-YUbIRfHhlHs8PdRDLCiZihaTzMdCtPmtfGMSnwdXwQM=";
    };
  
-   nativeBuildInputs = [ flit-core ];
+   postPatch = ''
