@@ -1,41 +1,58 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpng: 1.6.37 -> 1.6.39
-Date: Thu, 29 Dec 2022 22:55:13 +0000
-Message-ID: <208294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpng: 1.6.37 -> 1.6.39
+Date: Thu, 29 Dec 2022 22:55:14 +0000
+Message-ID: <208294.patch.c2eda91e0125@nixpkgs.nixlore.dev>
+In-Reply-To: <208294@nixpkgs.nixlore.dev>
+References: <208294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208294/commits/c2eda91e012577ef86faa358ad0940111357c1a0
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See https://github.com/glennrp/libpng/blob/v1.6.39/CHANGES#L6106
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208294
-base-commit: a760f99e225f58b31950169363d067609f716a01
+ pkgs/development/libraries/libpng/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
+index 2293dfc00a0c..b757d20b71d5 100644
+--- a/pkgs/development/libraries/libpng/default.nix
++++ b/pkgs/development/libraries/libpng/default.nix
+@@ -3,20 +3,20 @@
+ assert zlib != null;
+ 
+ let
+-  patchVersion = "1.6.37";
++  patchVersion = "1.6.39";
+   patch_src = fetchurl {
+     url = "mirror://sourceforge/libpng-apng/libpng-${patchVersion}-apng.patch.gz";
+-    sha256 = "1dh0250mw9b2hx7cdmnb2blk7ddl49n6vx8zz7jdmiwxy38v4fw2";
++    hash = "sha256-SsS26roAzeISxI22XLlCkQc/68oixcef2ocJFQLoDP0=";
+   };
+   whenPatched = lib.optionalString apngSupport;
+ 
+ in stdenv.mkDerivation rec {
+   pname = "libpng" + whenPatched "-apng";
+-  version = "1.6.37";
++  version = "1.6.39";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/libpng/libpng-${version}.tar.xz";
+-    sha256 = "1jl8in381z0128vgxnvn33nln6hzckl7l7j9nqvkaf1m9n1p0pjh";
++    hash = "sha256-H0aWznC07l+F8eFiPcEimyEAKfpLeu5XPfPiunsDaTc=";
+   };
+   postPatch = whenPatched "gunzip < ${patch_src} | patch -Np1";
+ 
+@@ -32,8 +32,9 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "The official reference implementation for the PNG file format" + whenPatched " with animation patch";
+     homepage = "http://www.libpng.org/pub/png/libpng.html";
++    changelog = "https://github.com/glennrp/libpng/blob/v1.6.39/CHANGES";
+     license = licenses.libpng2;
+     platforms = platforms.all;
+-    maintainers = [ maintainers.vcunat ];
++    maintainers = with maintainers; [ vcunat ];
+   };
+ }
