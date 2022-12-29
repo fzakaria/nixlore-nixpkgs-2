@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] logseq: 0.8.12 -> 0.8.15
-Date: Thu, 29 Dec 2022 19:37:51 +0000
-Message-ID: <208271.patch.6bd4251f17ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] logseq: add changelog to meta
+Date: Thu, 29 Dec 2022 19:37:52 +0000
+Message-ID: <208271.patch.1dfd691395fd@nixpkgs.nixlore.dev>
 In-Reply-To: <208271@nixpkgs.nixlore.dev>
 References: <208271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208271/commits/6bd4251f17ceb38ef461a5c5af0f7fafc44d3d30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208271/commits/1dfd691395fd9cc6879b8794baa835e464e6b179
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/logseq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/logseq/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index 54e3e98d48b8..3d07e7ab40c9 100644
+index 3d07e7ab40c9..505dd6002680 100644
 --- a/pkgs/applications/misc/logseq/default.nix
 +++ b/pkgs/applications/misc/logseq/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron, git }:
++{ lib
++, stdenv
++, fetchurl
++, appimageTools
++, makeWrapper
++, electron
++, git
++}:
  
  stdenv.mkDerivation rec {
    pname = "logseq";
--  version = "0.8.12";
-+  version = "0.8.15";
- 
-   src = fetchurl {
-     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
--    sha256 = "sha256-I1jGPNGlZ53N3ZlN9nN/GSgQIfdoUeclyuMl+PpNVY4=";
-+    sha256 = "sha256-lE/bO/zpqChvdf8vfNqbC5iIpXAZDb36/N7Tpsj7PWY=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
+@@ -52,6 +59,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A local-first, non-linear, outliner notebook for organizing and sharing your personal knowledge base";
+     homepage = "https://github.com/logseq/logseq";
++    changelog = "https://github.com/logseq/logseq/releases/tag/${version}";
+     license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ weihua ];
+     platforms = [ "x86_64-linux" ];
