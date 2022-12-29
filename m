@@ -1,180 +1,54 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/flexget: make it RFC42 compliant
-Date: Thu, 29 Dec 2022 06:44:32 +0000
-Message-ID: <208199.patch.c851fc335a45@nixpkgs.nixlore.dev>
-In-Reply-To: <208199@nixpkgs.nixlore.dev>
-References: <208199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: init at 2.0.3-543
+Date: Thu, 29 Dec 2022 06:55:27 +0000
+Message-ID: <208086.rc1058771094@nixpkgs.nixlore.dev>
+In-Reply-To: <208086.patch.354f6e9b7c4d@nixpkgs.nixlore.dev>
+References: <208086@nixpkgs.nixlore.dev> <208086.patch.354f6e9b7c4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208199/commits/c851fc335a45a6ed2586bd65fc1c9c72c739f76e
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208086#discussion_r1058771094
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/flexget.nix | 116 ++++++++++++---------
- 1 file changed, 66 insertions(+), 50 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/qq/default.nix b/pkgs/applications/networking/instant-messengers/qq/default.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +
+> +  unpackCmd = "mkdir root; ${dpkg}/bin/dpkg-deb -x $curSrc root";
+> +
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +    wrapGAppsHook
+> +    copyDesktopItems
+> +  ];
 
-diff --git a/nixos/modules/services/torrent/flexget.nix b/nixos/modules/services/torrent/flexget.nix
-index 2a9ffac18d9b..aed315d4e7b5 100644
---- a/nixos/modules/services/torrent/flexget.nix
-+++ b/nixos/modules/services/torrent/flexget.nix
-@@ -1,59 +1,74 @@
- { config, lib, pkgs, ... }:
- 
--with lib;
--
- let
-   cfg = config.services.flexget;
--  pkg = pkgs.flexget;
--  ymlFile = pkgs.writeText "flexget.yml" ''
--    ${cfg.config}
-+  pkg = lib.getBin pkgs.flexget;
-+  fmt = pkgs.formats.yaml { };
- 
--    ${optionalString cfg.systemScheduler "schedules: no"}
--'';
--  configFile = "${toString cfg.homeDir}/flexget.yml";
--in {
--  options = {
--    services.flexget = {
--      enable = mkEnableOption (lib.mdDoc "Run FlexGet Daemon");
-+  fileName = "flexget.yml";
-+  configFile =
-+    let
-+      t = fmt.generate "flexget-unchecked.yml"
-+        # use // instead of recursiveUpdate as we *want* to override schedules fully
-+        (cfg.settings // optionalAttrs (cfg.systemScheduler) { schedules = false; });
-+    in
-+    pkgs.runCommandLocal
-+      fileName
-+      { buildInputs = [ pkg ]; }
-+      ''
-+        install -Dm644 ${t} $out
-+        flexget -L DEBUG -c $out check
-+      '';
- 
--      user = mkOption {
--        default = "deluge";
--        example = "some_user";
--        type = types.str;
--        description = lib.mdDoc "The user under which to run flexget.";
--      };
-+  inherit (lib)
-+    optionalAttrs replaceStrings
-+    mkRemovedOptionModule mkEnableOption mkOption mkIf types;
- 
--      homeDir = mkOption {
--        default = "/var/lib/deluge";
--        example = "/home/flexget";
--        type = types.path;
--        description = lib.mdDoc "Where files live.";
--      };
-+in
-+{
-+  imports = [
-+    (mkRemovedOptionModule [ "services" "flexget" "config" ] "Use services.flexget.settings instead")
-+  ];
- 
--      interval = mkOption {
--        default = "10m";
--        example = "1h";
--        type = types.str;
--        description = lib.mdDoc "When to perform a {command}`flexget` run. See {command}`man 7 systemd.time` for the format.";
--      };
-+  options.services.flexget = {
-+    enable = mkEnableOption (lib.mdDoc "Run FlexGet Daemon");
- 
--      systemScheduler = mkOption {
--        default = true;
--        example = false;
--        type = types.bool;
--        description = lib.mdDoc "When true, execute the runs via the flexget-runner.timer. If false, you have to specify the settings yourself in the YML file.";
--      };
-+    user = mkOption {
-+      default = "deluge";
-+      example = "some_user";
-+      type = types.str;
-+      description = lib.mdDoc "The user under which to run flexget.";
-+    };
- 
--      config = mkOption {
--        default = "";
--        type = types.lines;
--        description = lib.mdDoc "The YAML configuration for FlexGet.";
--      };
-+    homeDir = mkOption {
-+      default = "/var/lib/deluge";
-+      example = "/home/flexget";
-+      type = types.path;
-+      description = lib.mdDoc "Where files live.";
-+    };
-+
-+    interval = mkOption {
-+      default = "10m";
-+      example = "1h";
-+      type = types.str;
-+      description = lib.mdDoc "When to perform a {command}`flexget` run. See {command}`man 7 systemd.time` for the format.";
-+    };
-+
-+    systemScheduler = mkOption {
-+      default = true;
-+      example = false;
-+      type = types.bool;
-+      description = lib.mdDoc "When true, execute the runs via the flexget-runner.timer. If false, you have to specify the settings yourself in the YML file.";
-+    };
-+
-+    settings = mkOption {
-+      default = { };
-+      type = fmt.type;
-+      description = lib.mdDoc "The configuration for FlexGet as an attribute set.";
-     };
-   };
- 
-   config = mkIf cfg.enable {
--
-     environment.systemPackages = [ pkg ];
- 
-     systemd.services = {
-@@ -63,13 +78,14 @@ in {
-         serviceConfig = {
-           User = cfg.user;
-           Environment = "TZ=${config.time.timeZone}";
--          ExecStartPre = "${pkgs.coreutils}/bin/install -m644 ${ymlFile} ${configFile}";
--          ExecStart = "${pkg}/bin/flexget -c ${configFile} daemon start";
--          ExecStop = "${pkg}/bin/flexget -c ${configFile} daemon stop";
--          ExecReload = "${pkg}/bin/flexget -c ${configFile} daemon reload";
-+          ExecStartPre = "${pkgs.coreutils}/bin/install -m644 ${configFile} ${cfg.homeDir}/${fileName}";
-+          ExecStart = "${pkg}/bin/flexget -c ./${fileName} daemon start";
-+          ExecStop = "${pkg}/bin/flexget -c ./${fileName} daemon stop";
-+          ExecReload = "${pkg}/bin/flexget -c ./${fileName} daemon reload";
-           Restart = "on-failure";
-+          RestartSec = "2s";
-           PrivateTmp = true;
--          WorkingDirectory = toString cfg.homeDir;
-+          WorkingDirectory = cfg.homeDir;
-         };
-         wantedBy = [ "multi-user.target" ];
-       };
-@@ -80,9 +96,9 @@ in {
-         wants = [ "flexget.service" ];
-         serviceConfig = {
-           User = cfg.user;
--          ExecStart = "${pkg}/bin/flexget -c ${configFile} execute";
-+          ExecStart = "${pkg}/bin/flexget -c ./${fileName} execute";
-           PrivateTmp = true;
--          WorkingDirectory = toString cfg.homeDir;
-+          WorkingDirectory = cfg.homeDir;
-         };
-       };
-     };
-@@ -91,7 +107,7 @@ in {
-       description = "Run FlexGet every ${cfg.interval}";
-       wantedBy = [ "timers.target" ];
-       timerConfig = {
--        OnBootSec = "5m";
-+        OnBootSec = cfg.interval;
-         OnUnitInactiveSec = cfg.interval;
-         Unit = "flexget-runner.service";
-       };
+```suggestion
+let
+  version = "2.0.3-543";
+  srcs = {
+    x86_64-linux = fetchurl {
+      url = "https://dldir1.qq.com/qqfile/qq/QQNT/50eed662/QQ-v${version}_x64.deb";
+      sha256 = "sha256-O8zaVHt/oXserPVHe/r6pAFpWFeLDVsiaazgaX7kxu8=";
+    };
+    aarch64-linux = fetchurl {
+      url = "https://dldir1.qq.com/qqfile/qq/QQNT/50eed662/QQ-v${version}_arm64.deb";
+      sha256 = "sha256-01ZpcoSDc5b0MCKAMq16N4cXzbouHNckOGsv+Z4et7w=";
+    };
+  };
+  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+in
+stdenv.mkDerivation rec {
+  pname = "qq";
+  inherit version src;
+
+  unpackCmd = "dpkg-deb -x $curSrc source";
+
+  nativeBuildInputs = [
+    autoPatchelfHook
+    wrapGAppsHook
+    copyDesktopItems
+    dpkg
+  ];
+```
