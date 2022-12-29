@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] libqrtr-glib: remove obsolete gobject-introspection build input
-Date: Thu, 29 Dec 2022 19:28:35 +0000
-Message-ID: <208268.patch.61f992088023@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] librsvg: remove obsolete gobject-introspection build input
+Date: Thu, 29 Dec 2022 19:28:36 +0000
+Message-ID: <208268.patch.883eeac4ec71@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/61f9920880237002a03c7be39dec58b0ebb9d458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/883eeac4ec71880766f9bfacc042e3d910b95820
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,18 +24,19 @@ on, like ghcjs.
 Tested building natively on x86_64-linux, in
 pkgsCross.aarch64-multiplatform, and in pkgsCross.ghcjs.buildPackages.
 ---
- pkgs/development/libraries/libqrtr-glib/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/libraries/librsvg/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqrtr-glib/default.nix b/pkgs/development/libraries/libqrtr-glib/default.nix
-index 6e01cda91625..9309c48a8c6a 100644
---- a/pkgs/development/libraries/libqrtr-glib/default.nix
-+++ b/pkgs/development/libraries/libqrtr-glib/default.nix
-@@ -45,7 +45,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index a60da602e070..a78bf86a18c3 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -71,8 +71,6 @@ stdenv.mkDerivation rec {
+     bzip2
+     pango
+     libintl
+-  ] ++ lib.optionals withIntrospection [
 -    gobject-introspection
-     glib
-   ];
- 
+   ] ++ lib.optionals stdenv.isDarwin [
+     ApplicationServices
+     Foundation
