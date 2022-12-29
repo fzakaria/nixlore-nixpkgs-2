@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] PHP: Bump versions
-Date: Thu, 29 Dec 2022 17:26:27 +0000
-Message-ID: <207605.c1367479317@nixpkgs.nixlore.dev>
-In-Reply-To: <207605@nixpkgs.nixlore.dev>
-References: <207605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove `inherit (darwin)` in all-packages.nix
+Date: Thu, 29 Dec 2022 17:28:28 +0000
+Message-ID: <207899.rc1059072476@nixpkgs.nixlore.dev>
+In-Reply-To: <207899.patch.54b62afa7d40@nixpkgs.nixlore.dev>
+References: <207899@nixpkgs.nixlore.dev> <207899.patch.54b62afa7d40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207605#issuecomment-1367479317
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207899#discussion_r1059072476
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg  build php.packages.box php.packages.phive php.packages.php-cs-fixer php.packages.phpmd php.packages.composer php.packages.grumphp php.packages.psalm php.packages.phpstan php.packages.psalm php.packages.phpstan php.packages.phpcbf php.packages.phpcs php.packages.phin php.packages.psysh php.extensions.xdebug php.extensions.ds php.extensions.redis php.extensions.pcov php.extensions.apcu php.extensions.amqp php.extensions.ast php.extensions.swoole php.extensions.openswoole
+> diff --git a/pkgs/applications/terminal-emulators/alacritty/default.nix b/pkgs/applications/terminal-emulators/alacritty/default.nix
+> @@ -1,36 +1,29 @@
+> -{ stdenv
+> -, lib
+> +{ lib
+> +, stdenv
+
+import reordering is unrelated to removing inherits and makes this piece (and others like it) much harder to review than is necessary. would be nice to split it out
