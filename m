@@ -1,111 +1,37 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] nodejs-{16,18,19}_x: backport `npm pack` fixes from npm v9
-Date: Thu, 29 Dec 2022 18:11:25 +0000
-Message-ID: <208259.patch.6a5211f123c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] doc/languages-frameworks/javascript: use --ignore-scripts flag in example
+Date: Thu, 29 Dec 2022 18:11:26 +0000
+Message-ID: <208259.patch.f1292b31d60b@nixpkgs.nixlore.dev>
 In-Reply-To: <208259@nixpkgs.nixlore.dev>
 References: <208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/6a5211f123c14f95cbbb6d17c21d9e78cb178952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/f1292b31d60bb804b1a9cc486a7cfd06b47c9a11
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Presenting an example with a patch (without even providing that patch!) is not ideal. Since `npm pack` now obeys `--ignore-scripts`, we can use that instead.
 ---
- pkgs/development/web/nodejs/npm-patches.nix | 23 +++++++++++++++++++++
- pkgs/development/web/nodejs/v16.nix         |  4 +++-
- pkgs/development/web/nodejs/v18.nix         |  4 +++-
- pkgs/development/web/nodejs/v19.nix         |  4 +++-
- 4 files changed, 32 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/web/nodejs/npm-patches.nix
+ doc/languages-frameworks/javascript.section.md | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/npm-patches.nix b/pkgs/development/web/nodejs/npm-patches.nix
-new file mode 100644
-index 000000000000..28432f806dc6
---- /dev/null
-+++ b/pkgs/development/web/nodejs/npm-patches.nix
-@@ -0,0 +1,23 @@
-+{ fetchpatch }:
-+
-+[
-+  # Makes `npm pack` obey `--foreground-scripts`
-+  (fetchpatch {
-+    name = "libnpmpack-obey-foreground-scripts.patch";
-+    url = "https://github.com/npm/cli/commit/e4e8ae20aef9e27e57282e87e8757d5b364abb39.patch";
-+    hash = "sha256-NQ8CZBfRqAOMe0Ysg3cq1FiferWKTzXC1QXgzX+f8OU=";
-+    stripLen = 2;
-+    extraPrefix = "deps/npm/node_modules/";
-+    includes = [ "deps/npm/node_modules/libnpmpack/lib/index.js" ];
-+  })
-+
-+  # Makes `npm pack` obey `--ignore-scripts`
-+  (fetchpatch {
-+    name = "libnpmpack-obey-ignore-scripts.patch";
-+    url = "https://github.com/npm/cli/commit/a990c3c9a0e67f0a8b6454213675e159fe49432d.patch";
-+    hash = "sha256-eA5YST9RxMMjk5FCwEbl1HQUpXZuwWZkx5WC4yJium8=";
-+    stripLen = 2;
-+    extraPrefix = "deps/npm/node_modules/";
-+    includes = [ "deps/npm/node_modules/libnpmpack/lib/index.js" ];
-+  })
-+]
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index a35c347c3d14..8483e7251b4e 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -5,6 +5,8 @@ let
-     inherit openssl;
-     python = python3;
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index e4e6643dd66a..76cf6e03c257 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -175,10 +175,11 @@ buildNpmPackage rec {
+     hash = "sha256-BR+ZGkBBfd0dSQqAvujsbgsEPFYw/ThrylxUbOksYxM=";
    };
-+
-+  npmPatches = callPackage ./npm-patches.nix { };
- in
-   buildNodejs {
-     inherit enableNpm;
-@@ -13,5 +15,5 @@ in
-     patches = [
-       ./disable-darwin-v8-system-instrumentation.patch
-       ./bypass-darwin-xcrun-node16.patch
--    ];
-+    ] ++ npmPatches;
-   }
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 29f133a81105..b91f2c9f2c2b 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -5,6 +5,8 @@ let
-     inherit openssl;
-     python = python3;
-   };
-+
-+  npmPatches = callPackage ./npm-patches.nix { };
- in
- buildNodejs {
-   inherit enableNpm;
-@@ -21,5 +23,5 @@ buildNodejs {
  
-     ./disable-darwin-v8-system-instrumentation.patch
-     ./bypass-darwin-xcrun-node16.patch
--  ];
-+  ] ++ npmPatches;
- }
-diff --git a/pkgs/development/web/nodejs/v19.nix b/pkgs/development/web/nodejs/v19.nix
-index cbed3bbef9aa..335477aa7ddc 100644
---- a/pkgs/development/web/nodejs/v19.nix
-+++ b/pkgs/development/web/nodejs/v19.nix
-@@ -5,6 +5,8 @@ let
-     inherit openssl;
-     python = python3;
-   };
+-  patches = [ ./remove-prepack-script.patch ];
+-
+   npmDepsHash = "sha256-tuEfyePwlOy2/mOPdXbqJskO6IowvAP4DWg8xSZwbJw=";
+ 
++  # The prepack script runs the build script, which we'd rather do in the build phase.
++  npmPackFlags = [ "--ignore-scripts" ];
 +
-+  npmPatches = callPackage ./npm-patches.nix { };
- in
- buildNodejs {
-   inherit enableNpm;
-@@ -14,5 +16,5 @@ buildNodejs {
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
-     ./bypass-darwin-xcrun-node16.patch
--  ];
-+  ] ++ npmPatches;
- }
+   NODE_OPTIONS = "--openssl-legacy-provider";
+ 
+   meta = with lib; {
