@@ -1,52 +1,38 @@
 From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] vulkan-tools-lunarg: 1.3.236.0 -> 1.3.239.0
-Date: Thu, 29 Dec 2022 19:27:28 +0000
-Message-ID: <208268.patch.7a5a9bbf9e11@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] spirv-cross: 1.3.236.0 -> 1.3.239.0
+Date: Thu, 29 Dec 2022 19:27:29 +0000
+Message-ID: <208268.patch.44a1fb1b9c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/7a5a9bbf9e11c47f39f9a9e8011159f598d2330d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/44a1fb1b9c9daa2a6086b79ca5d70f01eb399230
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/vulkan-tools-lunarg/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/graphics/spirv-cross/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix b/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
-index 11cef8eeb886..ec1862df9cd7 100644
---- a/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
-+++ b/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
-@@ -10,6 +10,7 @@
- , libXrandr
- , libffi
- , libxcb
-+, pkg-config
- , wayland
- , which
- , xcbutilkeysyms
-@@ -24,18 +25,18 @@
- stdenv.mkDerivation rec {
-   pname = "vulkan-tools-lunarg";
-   # The version must match that in vulkan-headers
+diff --git a/pkgs/tools/graphics/spirv-cross/default.nix b/pkgs/tools/graphics/spirv-cross/default.nix
+index 4a75e28deb8a..b66c2d0a7590 100644
+--- a/pkgs/tools/graphics/spirv-cross/default.nix
++++ b/pkgs/tools/graphics/spirv-cross/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "spirv-cross";
 -  version = "1.3.236.0";
 +  version = "1.3.239.0";
  
-   src = (assert version == vulkan-headers.version;
-     fetchFromGitHub {
-       owner = "LunarG";
-       repo = "VulkanTools";
-       rev = "sdk-${version}";
--      hash = "sha256-0dGD3InmEd9hO8+uVGMqBHXXfyX8tswyuOaZCftudz0=";
-+      hash = "sha256-zgkuTy9ccg8D/riA1CM/PnbXW1R0jWEINtcEVilETwk=";
-       fetchSubmodules = true;
-     });
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Cross";
+     rev = "sdk-${finalAttrs.version}";
+-    hash = "sha256-zx/fjDKgteWizC3O1bL4WSwwPNw2/2m0xCnCiOttgAo=";
++    hash = "sha256-Awtsz4iMuS3JuvaYHRxjo56EnnZPjo9YGfeYAi7lmJY=";
+   };
  
--  nativeBuildInputs = [ cmake python3 jq which ];
-+  nativeBuildInputs = [ cmake python3 jq which pkg-config ];
- 
-   buildInputs = [
-     expat
+   nativeBuildInputs = [ cmake python3 ];
