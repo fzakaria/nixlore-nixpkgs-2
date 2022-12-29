@@ -1,40 +1,33 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] openjdk19: disable JavaFX by default
-Date: Thu, 29 Dec 2022 19:28:15 +0000
-Message-ID: <208268.patch.ce6bc62d4807@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] bisq-desktop: enable JavaFX
+Date: Thu, 29 Dec 2022 19:28:16 +0000
+Message-ID: <208268.patch.ad11f9c9ab40@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/ce6bc62d4807157a58300d8f4872dd7e46653169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/ad11f9c9ab4041a56cafa21da7e2e2d588da7cf5
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JavaFX is an optional component of Java since version 11, not used by
-most applications and also a source of many security issues (i.e.: it
-bundles both media codecs and WebKit). Also, it is only available in
-some platforms.
-
-So this commit will disable JavaFX by default, that will allow us to
-reduce the closure size significantly and reduce the attack surface of
-Java applications for most users. Derivations that needs it can always
-override the parameter themselves.
 ---
- pkgs/development/compilers/openjdk/19.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/openjdk/19.nix b/pkgs/development/compilers/openjdk/19.nix
-index 57b18065bca9..c79c3d34bd44 100644
---- a/pkgs/development/compilers/openjdk/19.nix
-+++ b/pkgs/development/compilers/openjdk/19.nix
-@@ -7,7 +7,7 @@
- # TODO(@sternenseemann): gtk3 fails to evaluate in pkgsCross.ghcjs.buildPackages
- # which should be fixable, this is a no-rebuild workaround for GHC.
- , headless ? stdenv.targetPlatform.isGhcjs
--, enableJavaFX ? openjfx.meta.available, openjfx
-+, enableJavaFX ? false, openjfx
- , enableGnome2 ? true, gtk3, gnome_vfs, glib, GConf
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f463f0abdaf5..1c2fadf4307f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2921,7 +2921,9 @@ with pkgs;
+ 
+   bcachefs-tools = callPackage ../tools/filesystems/bcachefs-tools { };
+ 
+-  bisq-desktop = callPackage ../applications/blockchains/bisq-desktop { };
++  bisq-desktop = callPackage ../applications/blockchains/bisq-desktop {
++    openjdk11 = openjdk11.override { enableJavaFX = true; };
++  };
+ 
+   bic = callPackage ../development/interpreters/bic { };
  
