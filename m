@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terraform-providers: update 2022-12-29
-Date: Thu, 29 Dec 2022 03:32:29 +0000
-Message-ID: <208183.merged.1672284749@nixpkgs.nixlore.dev>
-In-Reply-To: <208183@nixpkgs.nixlore.dev>
-References: <208183@nixpkgs.nixlore.dev>
+Subject: Give a more useful error message when running non-nix ELF binaries on NixOS
+Date: Thu, 29 Dec 2022 03:45:50 +0000
+Message-ID: <208187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208183
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208187
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 109dcb6baa78a6017cb999e405e2944b1a3c50e3.
+## Issue description
+```
+$ ./foo
+bash: ./foo: No such file or directory
+```
+This error message is just awful.
+
+We all know what the issue is and why this can't be made to work, but we *could* at least improve the error message by creating a stub ELF interpreter in the default location that just prints out an error message when called.
+
+This would need to interact with modules like `nix-ld` appropriately, but seems doable enough.
+
+Thoughts?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208187
