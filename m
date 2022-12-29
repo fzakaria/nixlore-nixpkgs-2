@@ -1,38 +1,40 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] openjfx19: remove gtk2
-Date: Thu, 29 Dec 2022 19:28:06 +0000
-Message-ID: <208268.patch.a41cfc36f5f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] openjdk11: disable JavaFX by default
+Date: Thu, 29 Dec 2022 19:28:07 +0000
+Message-ID: <208268.patch.c51774444c97@nixpkgs.nixlore.dev>
 In-Reply-To: <208268@nixpkgs.nixlore.dev>
 References: <208268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/a41cfc36f5f52e6f348730deb51644bca4b54046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268/commits/c51774444c97a349c4e10ed7e5100f5d33c5b968
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/openjfx/19.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+JavaFX is an optional component of Java since version 11, not used by
+most applications and also a source of many security issues (i.e.: it
+bundles both media codecs and WebKit). Also, it is only available in
+some platforms.
 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/19.nix b/pkgs/development/compilers/openjdk/openjfx/19.nix
-index bb909a31624d..e0c23e4734b1 100644
---- a/pkgs/development/compilers/openjdk/openjfx/19.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/19.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchFromGitHub, fetchpatch, writeText, openjdk17_headless
--, openjdk19_headless, gradle_7, pkg-config, perl, cmake, gperf, gtk2, gtk3, libXtst
-+, openjdk19_headless, gradle_7, pkg-config, perl, cmake, gperf, gtk3, libXtst
- , libXxf86vm, glib, alsa-lib, ffmpeg_4, python3, ruby, icu68
- , withMedia ? true
- , withWebKit ? false
-@@ -38,7 +38,7 @@ let
-       })
-     ];
+So this commit will disable JavaFX by default, that will allow us to
+reduce the closure size significantly and reduce the attack surface of
+Java applications for most users. Derivations that needs it can always
+override the parameter themselves.
+---
+ pkgs/development/compilers/openjdk/11.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
+index 26bafc1046c7..e5980a711a3c 100644
+--- a/pkgs/development/compilers/openjdk/11.nix
++++ b/pkgs/development/compilers/openjdk/11.nix
+@@ -4,7 +4,7 @@
+ , libXcursor, libXrandr, fontconfig, openjdk11-bootstrap
+ , setJavaClassPath
+ , headless ? false
+-, enableJavaFX ? openjfx.meta.available, openjfx
++, enableJavaFX ? false, openjfx
+ , enableGnome2 ? true, gtk3, gnome_vfs, glib, GConf
+ }:
  
--    buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4 icu68 ];
-+    buildInputs = [ gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4 icu68 ];
-     nativeBuildInputs = [ gradle_ perl pkg-config cmake gperf python3 ruby ];
- 
-     dontUseCmakeConfigure = true;
