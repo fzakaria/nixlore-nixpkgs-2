@@ -1,42 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.reolink: 0.61 -> 0.63
-Date: Thu, 29 Dec 2022 13:34:24 +0000
-Message-ID: <208232.patch.3fc0fc46d93b@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.reportlab: 3.6.11 -> 3.6.12
+Date: Thu, 29 Dec 2022 13:34:25 +0000
+Message-ID: <208232.patch.640a0469e86c@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/3fc0fc46d93beb34ac0992c4ef514757d032062e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/640a0469e86cdbd98fc99f14fad036c174d7d26d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fwestenberg/reolink/releases/tag/v0.62
-https://github.com/fwestenberg/reolink/releases/tag/v0.63
 ---
- pkgs/development/python-modules/reolink/default.nix | 4 ++--
+ pkgs/development/python-modules/reportlab/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reolink/default.nix b/pkgs/development/python-modules/reolink/default.nix
-index 070c665e8a41..13b1c662c8a4 100644
---- a/pkgs/development/python-modules/reolink/default.nix
-+++ b/pkgs/development/python-modules/reolink/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/reportlab/default.nix b/pkgs/development/python-modules/reportlab/default.nix
+index 7a58aaddaace..a84ed43c5c05 100644
+--- a/pkgs/development/python-modules/reportlab/default.nix
++++ b/pkgs/development/python-modules/reportlab/default.nix
+@@ -12,11 +12,11 @@ let
+   ft = freetype.overrideAttrs (oldArgs: { dontDisableStatic = true; });
+ in buildPythonPackage rec {
+   pname = "reportlab";
+-  version = "3.6.11";
++  version = "3.6.12";
  
- buildPythonPackage rec {
-   pname = "reolink";
--  version = "0.61";
-+  version = "0.63";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "fwestenberg";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XUYTDHh0oTro6BT+h4LjRdMukOZTlWP+giFpjLciZNQ=";
-+    hash = "sha256-qwS7frXRk4gCBoAyBFLlbpYsyQZYqMLGB/pdznwyCoA=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-BPxEIPBUiBXQYj4DHIah9/PzAD5pnZr3FIdC4tcrAko=";
++    sha256 = "sha256-sTzr9OOXu6FFQrzQIzOLb/LBUaOhKqvKie7L+XLLNho=";
    };
  
-   propagatedBuildInputs = [
+   patches = [
