@@ -1,19 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] PHP: Bump versions
-Date: Thu, 29 Dec 2022 11:31:47 +0000
-Message-ID: <207605.c1367256273@nixpkgs.nixlore.dev>
-In-Reply-To: <207605@nixpkgs.nixlore.dev>
-References: <207605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] django-scim2: init at 0.17.3
+Date: Thu, 29 Dec 2022 11:41:01 +0000
+Message-ID: <207947.rc1058904029@nixpkgs.nixlore.dev>
+In-Reply-To: <207947.rc1058888276@nixpkgs.nixlore.dev>
+References: <207947@nixpkgs.nixlore.dev> <207947.rc1058888276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207605#issuecomment-1367256273
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207947#discussion_r1058904029
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having issues with `nix-update`, setting back this PR to draft in the meantime.
+> diff --git a/pkgs/development/python-modules/django-scim2/default.nix b/pkgs/development/python-modules/django-scim2/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  nativeBuildInputs = [ pythonRelaxDepsHook ];
+> +  pythonRelaxDeps = [
+> +    "django"
+> +  ];
+> +
+> +  pythonImportsCheck = [ "django_scim" ];
+> +
+> +  checkInputs = [  mock tox ];
 
-I discussed the issue with @Mic92 already:
-
-![image](https://user-images.githubusercontent.com/252042/209945156-cc07215a-164c-4195-a1e6-84495cb35031.png)
+`unittestCheckHook` does not work, the tests all fail. `tox` did work. What should I do?
