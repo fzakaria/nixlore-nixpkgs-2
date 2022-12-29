@@ -1,27 +1,21 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kasmweb: init at 1.12.0
-Date: Thu, 29 Dec 2022 14:59:47 +0000
-Message-ID: <208196.rc1058999610@nixpkgs.nixlore.dev>
-In-Reply-To: <208196.rc1058929899@nixpkgs.nixlore.dev>
-References: <208196@nixpkgs.nixlore.dev> <208196.rc1058929899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.simplisafe-python: 2022.12.0 -> 2022.12.1
+Date: Thu, 29 Dec 2022 15:01:49 +0000
+Message-ID: <208241.c1367391956@nixpkgs.nixlore.dev>
+In-Reply-To: <208241@nixpkgs.nixlore.dev>
+References: <208241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208196#discussion_r1058999610
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208241#issuecomment-1367391956
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/kasmweb/default.nix b/pkgs/servers/web-apps/kasmweb/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    rm bin/utils/yq*
-> +    cp -r bin conf www $out/
-> +  '';
-> +
-> +
-> +  meta = with lib; {
-> +    homepage = "https://www.kasmweb.com/";
-> +    description = "Streaming containerized apps and desktops to end-users. The Workspaces platform provides enterprise-class orchestration, data loss prevention, and web streaming technology to enable the delivery of containerized workloads to your browser.";
+Result of `nixpkgs-review pr 208241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sure. Will fix.
+  3 packages built:
+
+- home-assistant-component-tests.simplisafe
+- python310Packages.simplisafe-python
+- python39Packages.simplisafe-python
