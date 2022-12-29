@@ -1,27 +1,16 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keystore-explorer: 5.4.4 -> 5.5.1
-Date: Thu, 29 Dec 2022 20:51:13 +0000
-Message-ID: <207907.rc1059144142@nixpkgs.nixlore.dev>
-In-Reply-To: <207907.rc1058999466@nixpkgs.nixlore.dev>
-References: <207907@nixpkgs.nixlore.dev> <207907.rc1058999466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age: 1.0.0 -> 1.1.1
+Date: Thu, 29 Dec 2022 21:00:55 +0000
+Message-ID: <208043.c1367582821@nixpkgs.nixlore.dev>
+In-Reply-To: <208043@nixpkgs.nixlore.dev>
+References: <208043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207907#discussion_r1059144142
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208043#issuecomment-1367582821
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keystore-explorer/default.nix b/pkgs/applications/misc/keystore-explorer/default.nix
-> @@ -1,13 +1,14 @@
-> [...]
->    src = fetchzip {
-> -    url = "https://github.com/kaikramer/keystore-explorer/releases/download/v${version}/kse-544.zip";
-> -    sha256 = "01kpa8g6p6vcqq9y70w5bm8jbw4kp55pbywj2zrhgjibrhgjqi0b";
-> +    url = "https://github.com/kaikramer/keystore-explorer/releases/download/v${version}/kse-551.zip";
-> +    sha256 = "2C/LkUUuef30PkN7HL0CtcNOjR5uNo9XaCiTatv5hgA=";
->    };
->  
-> +  nativeBuildInputs = [ glib wrapGAppsHook ];
-
-This actually belongs in buildInputs, you are right. Without it, system file dialogs don't open and the program hangs.
+Converted to draft.
+Working with upstream on a few changes to both CCTV https://github.com/C2SP/CCTV/pull/2 and age https://github.com/FiloSottile/age/pull/476 so the change to this package can be simplified down to ~~adding `proxyVendor = true` and~~ updating hashes.
