@@ -1,41 +1,45 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] release-notes/25.05: add Mattermost details
-Date: Thu, 29 Dec 2022 02:44:56 +0000
-Message-ID: <208181.patch.8a348ba6dacf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] {mattermost,mattermostLatest}: fix string escapes
+Date: Thu, 29 Dec 2022 02:44:57 +0000
+Message-ID: <208181.patch.be25f66a9f46@nixpkgs.nixlore.dev>
 In-Reply-To: <208181@nixpkgs.nixlore.dev>
 References: <208181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208181/commits/8a348ba6dacfd3b052114635cae0a92fd7532440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208181/commits/be25f66a9f4643e0d002c9d69f6abb855a4ff7bd
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/ma/mattermost/package.nix       | 2 +-
+ pkgs/by-name/ma/mattermostLatest/package.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 44af73915382..ae954b6750df 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -31,6 +31,18 @@
- 
- - `nixos-option` has been rewritten to a Nix expression called by a simple bash script. This lowers our maintenance threshold, makes eval errors less verbose, adds support for flake-based configurations, descending into `attrsOf` and `listOf` submodule options, and `--show-trace`.
- 
-+- The Mattermost module ({option}`services.mattermost`) and packages (`mattermost` and `mmctl`) have been substantially updated:
-+  - `pkgs.mattermostLatest` is now an option to track the latest (non-prerelease) Mattermost release. We test upgrade migrations from ESR releases (`pkgs.mattermost`) to `pkgs.mattermostLatest`.
-+  - The Mattermost frontend is now built from source and can be overridden.
-+    - Note that the Mattermost derivation containing both the webapp and server is now wrapped to allow them to be built independently, so overrides to both webapp and server look like `mattermost.overrideAttrs (prev: { webapp = prev.webapp.override { ... }; server = prev.server.override { ... }; })` now.
-+  - `services.mattermost.listenAddress` has been split into {option}`services.mattermost.host` and {option}`services.mattermost.port`. If your `listenAddress` contained a port, you will need to edit your configuration.
-+  - Mattermost now supports peer authentication on both MySQL and Postgres database backends. Updating {option}`system.stateVersion` to 25.05 or later will result in peer authentication being used by default if the Mattermost server would otherwise be connecting to localhost. This is the recommended configuration.
-+  - The Mattermost module will produce eval warnings if a database password would end up in the Nix store, and recommend alternatives such as peer authentication or using the environment file.
-+  - Mattermost's entire test suite is now enabled by default, which will extend build time from sources by up to an hour. A `withoutTests` passthru has been added in case you want to skip it.
-+  - We now support `mmctl` for Mattermost administration if both {option}`services.mattermost.socket.enable` and {option}`services.mattermost.socket.export` are set, which export the Mattermost control socket path into the system environment.
-+  - A new `pkgs.mattermost.buildPlugin` function has been added, which allows plugins to be built from source, including webapp frontends with a supported package-lock.json. See the Mattermost NixOS test and [manual](https://nixos.org/manual/nixpkgs/unstable/#sec-mattermost-plugins-build) for an example.
-+  - Note that the Mattermost module will create an account _without_ a well-known UID if the username differs from the default (`mattermost`). If you used Mattermost with a nonstandard username, you may want to review the module changes before upgrading.
-+
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
- ## New Modules {#sec-release-25.05-new-modules}
+diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
+index 55d2cc7c6488..4cea5382b88e 100644
+--- a/pkgs/by-name/ma/mattermost/package.nix
++++ b/pkgs/by-name/ma/mattermost/package.nix
+@@ -18,7 +18,7 @@
+     # the version regex here as well.
+     #
+     # Ensure you also check ../mattermostLatest/package.nix.
+-    regex = "^v(9\.11\.[0-9]+)$";
++    regex = "^v(9\\.11\\.[0-9]+)$";
+     version = "9.11.7";
+     srcHash = "sha256-KeGpYy3jr7/B2mtBk9em2MXJBJR2+Wajmvtz/yT4SG8=";
+     vendorHash = "sha256-alLPBfnA1o6bUUgPRqvYW/98UKR9wltmFTzKIGtVEm4=";
+diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
+index 6fe04afdd92e..3b3b2674c756 100644
+--- a/pkgs/by-name/ma/mattermostLatest/package.nix
++++ b/pkgs/by-name/ma/mattermostLatest/package.nix
+@@ -10,7 +10,7 @@ mattermost.override {
+     # See https://docs.mattermost.com/about/mattermost-server-releases.html
+     # and make sure the version regex is up to date here.
+     # Ensure you also check ../mattermost/package.nix for ESR releases.
+-    regex = "^v(10\.[0-9]+\.[0-9]+)$";
++    regex = "^v(10\\.[0-9]+\\.[0-9]+)$";
+     version = "10.4.1";
+     srcHash = "sha256-e7uT30tWhJpEQzlcDUY2huFcupDbe4l8B19Dgub2pg0=";
+     vendorHash = "sha256-AcemUxcBoytE/ZoXqaIlxkzAnmGV/C1laDqziMuE+XE=";
