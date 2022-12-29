@@ -1,134 +1,41 @@
-From: "Madoura" <madouura@gmail.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] rocprofiler: init at 5.4.0
-Date: Thu, 29 Dec 2022 18:12:50 +0000
-Message-ID: <208259.patch.b94354510967@nixpkgs.nixlore.dev>
-In-Reply-To: <208259@nixpkgs.nixlore.dev>
-References: <208259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] woodpecker: 0.15.5 -> 0.15.6
+Date: Thu, 29 Dec 2022 18:12:58 +0000
+Message-ID: <208260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/b943545109674c85163b9e034a6f4798262ef3c3
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208260
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...0000-dont-require-hsa_amd_aqlprofile.patch | 20 ++++++
- .../libraries/rocprofiler/default.nix         | 65 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 3 files changed, 89 insertions(+)
- create mode 100644 pkgs/development/libraries/rocprofiler/0000-dont-require-hsa_amd_aqlprofile.patch
- create mode 100644 pkgs/development/libraries/rocprofiler/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/rocprofiler/0000-dont-require-hsa_amd_aqlprofile.patch b/pkgs/development/libraries/rocprofiler/0000-dont-require-hsa_amd_aqlprofile.patch
-new file mode 100644
-index 000000000000..b70163b08e48
---- /dev/null
-+++ b/pkgs/development/libraries/rocprofiler/0000-dont-require-hsa_amd_aqlprofile.patch
-@@ -0,0 +1,20 @@
-+diff --git a/src/util/hsa_rsrc_factory.cpp b/src/util/hsa_rsrc_factory.cpp
-+index 643ff16..c08d98f 100644
-+--- a/src/util/hsa_rsrc_factory.cpp
-++++ b/src/util/hsa_rsrc_factory.cpp
-+@@ -127,15 +127,6 @@ HsaRsrcFactory::HsaRsrcFactory(bool initialize_hsa) : initialize_hsa_(initialize
-+   if (cpu_pool_ == NULL) CHECK_STATUS("CPU memory pool is not found", HSA_STATUS_ERROR);
-+   if (kern_arg_pool_ == NULL) CHECK_STATUS("Kern-arg memory pool is not found", HSA_STATUS_ERROR);
-+
-+-  // Get AqlProfile API table
-+-  aqlprofile_api_ = {0};
-+-#ifdef ROCP_LD_AQLPROFILE
-+-  status = LoadAqlProfileLib(&aqlprofile_api_);
-+-#else
-+-  status = hsa_api_.hsa_system_get_major_extension_table(HSA_EXTENSION_AMD_AQLPROFILE, hsa_ven_amd_aqlprofile_VERSION_MAJOR, sizeof(aqlprofile_api_), &aqlprofile_api_);
-+-#endif
-+-  CHECK_STATUS("aqlprofile API table load failed", status);
-+-
-+   // Get Loader API table
-+   loader_api_ = {0};
-+   status = hsa_api_.hsa_system_get_major_extension_table(HSA_EXTENSION_AMD_LOADER, 1, sizeof(loader_api_), &loader_api_);
-diff --git a/pkgs/development/libraries/rocprofiler/default.nix b/pkgs/development/libraries/rocprofiler/default.nix
-new file mode 100644
-index 000000000000..0d0639edbe53
---- /dev/null
-+++ b/pkgs/development/libraries/rocprofiler/default.nix
-@@ -0,0 +1,65 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rocmUpdateScript
-+, cmake
-+, rocm-runtime
-+, rocm-thunk
-+, roctracer
-+, numactl
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rocprofiler";
-+  version = "5.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCm-Developer-Tools";
-+    repo = "rocprofiler";
-+    rev = "rocm-${finalAttrs.version}";
-+    hash = "sha256-CpD/+soMN8WTeSb5X7dsnZ596PMkw+4EVsVSvFtKCak=";
-+  };
-+
-+  patches = [ ./0000-dont-require-hsa_amd_aqlprofile.patch ];
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [
-+    rocm-thunk
-+    rocm-runtime
-+    numactl
-+  ];
-+
-+  cmakeFlags = [
-+    "-DPROF_API_HEADER_PATH=${roctracer.src}/inc/ext"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs bin test
-+
-+    substituteInPlace cmake_modules/env.cmake \
-+      --replace "FATAL_ERROR \"AQL_PROFILE" "WARNING \"AQL_PROFILE"
-+  '';
-+
-+  postInstall = ''
-+    patchelf --set-rpath $out/lib:${lib.makeLibraryPath finalAttrs.buildInputs} $out/lib/rocprofiler/librocprof-tool.so
-+  '';
-+
-+  passthru.updateScript = rocmUpdateScript {
-+    name = finalAttrs.pname;
-+    owner = finalAttrs.src.owner;
-+    repo = finalAttrs.src.repo;
-+  };
-+
-+  meta = with lib; {
-+    description = "Profiling with perf-counters and derived metrics";
-+    homepage = "https://github.com/ROCm-Developer-Tools/rocprofiler";
-+    license = with licenses; [ mit ]; # mitx11
-+    maintainers = teams.rocm.members;
-+    broken = finalAttrs.version != stdenv.cc.version;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08f3d9f25ba2..228dc4a6b4d6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15137,6 +15137,10 @@ with pkgs;
-     stdenv = rocmClangStdenv;
-   };
- 
-+  rocprofiler = callPackage ../development/libraries/rocprofiler {
-+    stdenv = rocmClangStdenv;
-+  };
-+
-   clang-ocl = callPackage ../development/libraries/clang-ocl {
-     stdenv = rocmClangStdenv;
-   };
+https://github.com/woodpecker-ci/woodpecker/releases/tag/v0.15.6
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208260
+base-commit: 3302bc3ddda5b1f72f7382b259d25856ed763a5e
