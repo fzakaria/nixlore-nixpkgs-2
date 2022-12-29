@@ -1,71 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.fastecdsa: add changelog to meta
-Date: Thu, 29 Dec 2022 08:01:19 +0000
-Message-ID: <208202.patch.1fe5d05974a5@nixpkgs.nixlore.dev>
-In-Reply-To: <208202@nixpkgs.nixlore.dev>
-References: <208202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reaper: 6.71 -> 6.73
+Date: Thu, 29 Dec 2022 08:11:23 +0000
+Message-ID: <208203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208202/commits/1fe5d05974a519384a27b94432e0b6bd7126f655
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208203
+X-GitHub-Login: ryanorendorff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
----
- .../python-modules/fastecdsa/default.nix       | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/fastecdsa/default.nix b/pkgs/development/python-modules/fastecdsa/default.nix
-index 1b8536dd316b..aaca3df71aa5 100644
---- a/pkgs/development/python-modules/fastecdsa/default.nix
-+++ b/pkgs/development/python-modules/fastecdsa/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , gmp
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-@@ -10,14 +11,20 @@ buildPythonPackage rec {
-   version = "2.3.1";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-8ZjORPaUbKuwKYip9J0U78QQ26XiEemDIbqdhzeyP/g=";
-+    hash = "sha256-8ZjORPaUbKuwKYip9J0U78QQ26XiEemDIbqdhzeyP/g=";
-   };
- 
--  buildInputs = [ gmp ];
-+  buildInputs = [
-+    gmp
-+  ];
- 
--  checkInputs = [ pytestCheckHook ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   disabledTestPaths = [
-     # skip tests which require being online to download test vectors
-@@ -30,11 +37,14 @@ buildPythonPackage rec {
-   # but the installed package works just fine
-   doCheck = false;
- 
--  pythonImportsCheck = [ "fastecdsa" ];
-+  pythonImportsCheck = [
-+    "fastecdsa"
-+  ];
- 
-   meta = with lib; {
-     description = "Fast elliptic curve digital signatures";
-     homepage = "https://github.com/AntonKueltz/fastecdsa";
-+    changelog = "https://github.com/AntonKueltz/fastecdsa/blob/v${version}/CHANGELOG.md";
-     license = licenses.unlicense;
-     maintainers = with maintainers; [ prusnak ];
-   };
+Bump reaper to 6.73 using nix-update for x86_64 and nix-prefetch-url for aarch64
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208203
+base-commit: 3d7270abd5b28bc8ef6c64a7eb15f41bdc9717f0
