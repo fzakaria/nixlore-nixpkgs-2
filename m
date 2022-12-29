@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nativeCheckInputs
-Date: Thu, 29 Dec 2022 15:48:49 +0000
-Message-ID: <206742.c1367422847@nixpkgs.nixlore.dev>
-In-Reply-To: <206742@nixpkgs.nixlore.dev>
-References: <206742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wsdd: 0.7.0 -> 0.7.1
+Date: Thu, 29 Dec 2022 15:50:49 +0000
+Message-ID: <206843.c1367423888@nixpkgs.nixlore.dev>
+In-Reply-To: <206843@nixpkgs.nixlore.dev>
+References: <206843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742#issuecomment-1367422847
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206843#issuecomment-1367423888
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/issues-with-checkinputs-and-cross-compilation/24279/2
+@GrahamcOfBorg test samba-wsdd
