@@ -1,24 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qtbase depends on gdb via valgrind
-Date: Thu, 29 Dec 2022 15:22:45 +0000
-Message-ID: <208246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer-bin: init at 2022.1228.0
+Date: Thu, 29 Dec 2022 15:25:39 +0000
+Message-ID: <208236.rc1059012894@nixpkgs.nixlore.dev>
+In-Reply-To: <208236@nixpkgs.nixlore.dev>
+References: <208236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208246
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208236#discussion_r1059012894
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+> @@ -77,7 +77,7 @@ buildDotnetModule rec {
+>    })];
+>  
+>    meta = with lib; {
+> -    description = "Rhythm is just a *click* away";
+> +    description = "Rhythm is just a *click* away (no score submission or multiplayer)";
 
-https://github.com/NixOS/nixpkgs/blob/f4d8e06c43ef51db63e934b732f6032afec3af03/pkgs/development/libraries/qt-6/modules/qtbase.nix#L143
-
-This means nearly all qt6 packages depend on gdb which is 641M on its own.
-
-Why is that the case? I can't imagine needing Valgrind for "production" qt6 builds but I have no knowledge in this domain. 
-
-cc @milahu @NixOS/qt-kde
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/208246
+Can you make this change in a separate commit?
