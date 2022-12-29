@@ -1,18 +1,20 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.git-brunch: unbreak
-Date: Thu, 29 Dec 2022 04:19:29 +0000
-Message-ID: <208131.c1367062884@nixpkgs.nixlore.dev>
-In-Reply-To: <208131@nixpkgs.nixlore.dev>
-References: <208131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] kodi: 19.4 -> 19.5
+Date: Thu, 29 Dec 2022 04:24:53 +0000
+Message-ID: <208191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208131#issuecomment-1367062884
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208191
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is exactly right.  Thanks!
+Bot-based backport to `release-22.11`, triggered by a label in #207983.
 
-Also, it looks like `git-brunch` is already 1.6.0.0 on `haskell-updates` so this should be good to go!
-https://github.com/NixOS/nixpkgs/pull/208126
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208191
+base-commit: ee2a9e55bbade99e04dd6c7ef675926e6cc3db90
