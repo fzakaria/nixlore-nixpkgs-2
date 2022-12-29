@@ -1,63 +1,59 @@
-From: "figsoda" <figsoda@pm.me>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] difftastic: 0.39.0 -> 0.40.0
-Date: Wed, 28 Dec 2022 23:56:54 +0000
-Message-ID: <208172.patch.2e41b522c8f7@nixpkgs.nixlore.dev>
-In-Reply-To: <208172@nixpkgs.nixlore.dev>
-References: <208172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/docs: add a ctags script for nixos options
+Date: Thu, 29 Dec 2022 00:00:41 +0000
+Message-ID: <208173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208172/commits/2e41b522c8f793d4d9f9752785ec0eafde4dfd51
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208173
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wilfred/difftastic/compare/0.39.0...0.40.0
+###### Description of changes
 
-Changelog: https://github.com/Wilfred/difftastic/raw/0.40.0/CHANGELOG.md
+This is basically the change made by https://github.com/NixOS/nixpkgs/pull/65024
+
+This branch is very WIP and I'm frankly not sure when I'll get back to it. For instance, I'm not sure where to put the script in the tree right now as it's late and I'm tired.
+
+to use it:
+```
+$ nix eval --raw --expr '(import ./opts-tags.nix).tags' --impure > opts-tags
+```
+then you can configure your editor, for instance with `'tags'` in vim, to load tags from that file (as well as [nix-doc](https://github.com/lf-/nix-doc) generated nix function ctags!)
+
+output looks like this:
+```
+dev/nixpkgs - [nixos-tags●] » head opts-tags
+_module.args    /home/jade/dev/nixpkgs/lib/modules.nix  157
+_module.check   /home/jade/dev/nixpkgs/lib/modules.nix  221
+_module.freeformType    /home/jade/dev/nixpkgs/lib/modules.nix       228
+_module.specialArgs     /home/jade/dev/nixpkgs/lib/modules.nix       244
+appstream.enable        /home/jade/dev/nixpkgs/nixos/modules/config/appstream.nix    6
+assertions      /home/jade/dev/nixpkgs/nixos/modules/misc/assertions.nix     9
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/text/difftastic/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/text/difftastic/default.nix b/pkgs/tools/text/difftastic/default.nix
-index 9eaa93473251..581f441202e8 100644
---- a/pkgs/tools/text/difftastic/default.nix
-+++ b/pkgs/tools/text/difftastic/default.nix
-@@ -9,24 +9,24 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "difftastic";
--  version = "0.39.0";
-+  version = "0.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "wilfred";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-PyjgnO5LXV0UGNqpb2J39Ni077L5MjHc5ZkK/r8//II=";
-+    sha256 = "sha256-zLps/R3KMx51eGdHINmvq9Cv4JTkVSont3Gktwgxsrg=";
-   };
- 
-   depsExtraArgs = {
-     postBuild = let
--      mimallocPatch = (fetchpatch {
-+      mimallocPatch = fetchpatch {
-         name = "mimalloc-older-macos-fixes.patch";
-         url = "https://github.com/microsoft/mimalloc/commit/40e0507a5959ee218f308d33aec212c3ebeef3bb.patch";
-         stripLen = 1;
-         extraPrefix = "libmimalloc-sys/c_src/mimalloc/";
-         sha256 = "1cqgay6ayzxsj8v1dy8405kwd8av34m4bjc84iyg9r52amlijbg4";
--      });
-+      };
-     in ''
-       pushd $name
-       patch -p1 < ${mimallocPatch}
-@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
-       popd
-     '';
-   };
--  cargoSha256 = "sha256-jVs5KokgofAqhNLfr/RJ9qOHwBYMnkqc2EcAFezS9/0=";
-+  cargoSha256 = "sha256-kVJwGEY0TvsKzTbcSgOSWIhx8MbH/KNB3Q8KvQfhCac=";
- 
-   passthru.tests.version = testers.testVersion { package = difftastic; };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/208173
+base-commit: 848219e767d29102979429a39a3d29e9eb533164
