@@ -1,41 +1,122 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yubioath-flutter: slight refactor and cleanup
-Date: Thu, 29 Dec 2022 20:59:45 +0000
-Message-ID: <208279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yubioath-flutter: slight refactor and cleanup
+Date: Thu, 29 Dec 2022 20:59:46 +0000
+Message-ID: <208279.patch.cb8de6b91034@nixpkgs.nixlore.dev>
+In-Reply-To: <208279@nixpkgs.nixlore.dev>
+References: <208279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208279/commits/cb8de6b9103498e188afff5f26018a1174574963
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- .desktop file now works properly
-- the binary no longer has the generic name "authenticator"
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208279
-base-commit: 891ed931cbcf7bd2b0c54673a9d87708d54a122b
+ .../misc/yubioath-flutter/default.nix         | 52 ++++++++++++-------
+ .../misc/yubioath-flutter/helper.nix          |  2 +-
+ 2 files changed, 33 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/applications/misc/yubioath-flutter/default.nix b/pkgs/applications/misc/yubioath-flutter/default.nix
+index d858605e9044..11e414677cd6 100644
+--- a/pkgs/applications/misc/yubioath-flutter/default.nix
++++ b/pkgs/applications/misc/yubioath-flutter/default.nix
+@@ -5,53 +5,65 @@
+ , stdenv
+ , pcre2
+ }:
+-
+ let
+   vendorHashes = {
+     x86_64-linux = "sha256-BwhWA8N0S55XkljDKPNkDhsj0QSpmJJ5MwEnrPjymS8=";
+     aarch64-linux = "sha256-T1aGz3+2Sls+rkUVDUo39Ky2igg+dxGSUaf3qpV7ovQ=";
+   };
+-
++in
++flutter.mkFlutterApp rec {
++  pname = "yubioath-flutter";
+   version = "6.0.2";
++
+   src = fetchFromGitHub {
+     owner = "Yubico";
+     repo = "yubioath-flutter";
+     rev = version;
+     sha256 = "13nh5qpq02c6azfdh4cbzhlrq0hs9is45q5z5cnxg84hrx26hd4k";
+   };
+-  meta = with lib; {
+-    description = "Yubico Authenticator for Desktop";
+-    homepage = "https://github.com/Yubico/yubioath-flutter";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ lukegb ];
+-    platforms = builtins.attrNames vendorHashes;
+-  };
+ 
+-  helper = python3.pkgs.callPackage ./helper.nix { inherit src version meta; };
+-in
+-flutter.mkFlutterApp rec {
+-  pname = "yubioath-flutter";
+-  inherit src version meta;
+-
+-  passthru.helper = helper;
++  passthru.helper = python3.pkgs.callPackage ./helper.nix { inherit src version meta; };
+ 
+-  vendorHash = vendorHashes."${stdenv.system}";
++  vendorHash = vendorHashes.${stdenv.system};
+ 
+   postPatch = ''
+     substituteInPlace linux/CMakeLists.txt \
+-      --replace "../build/linux/helper" "${helper}/libexec/helper"
++      --replace "../build/linux/helper" "${passthru.helper}/libexec/helper"
+   '';
+ 
+   preInstall = ''
+     # Make sure we have permission to delete things CMake has copied in to our build directory from elsewhere.
+-    chmod -R +w build/
++    chmod -R +w build
+   '';
++
+   postInstall = ''
+     # Swap the authenticator-helper symlink with the correct symlink.
+-    ln -fs "${helper}/bin/authenticator-helper" "$out/app/helper/authenticator-helper"
++    ln -fs "${passthru.helper}/bin/authenticator-helper" "$out/app/helper/authenticator-helper"
++
++    # Cleanup.
++    rm -rf \
++      "$out/app/README.adoc" \
++      "$out/app/desktop_integration.sh" \
++      "$out/app/linux_support" \
++      $out/bin/* # We will repopulate this directory later.
++
++    # Symlink binary.
++    ln -sf "$out/app/authenticator" "$out/bin/yubioath-flutter"
++
++    # Set the correct path to the binary in desktop file.
++    substituteInPlace "$out/share/applications/com.yubico.authenticator.desktop" \
++      --replace "@EXEC_PATH/authenticator" "$out/bin/yubioath-flutter"
+   '';
+ 
+   buildInputs = [
+     pcre2
+   ];
++
++  meta = with lib; {
++    description = "Yubico Authenticator for Desktop";
++    homepage = "https://github.com/Yubico/yubioath-flutter";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ lukegb ];
++    platforms = builtins.attrNames vendorHashes;
++  };
+ }
+diff --git a/pkgs/applications/misc/yubioath-flutter/helper.nix b/pkgs/applications/misc/yubioath-flutter/helper.nix
+index a37ae01990ab..12e5f52d6b2e 100644
+--- a/pkgs/applications/misc/yubioath-flutter/helper.nix
++++ b/pkgs/applications/misc/yubioath-flutter/helper.nix
+@@ -12,7 +12,7 @@
+ , meta
+ }:
+ 
+-buildPythonApplication rec {
++buildPythonApplication {
+   pname = "yubioath-flutter-helper";
+   inherit src version meta;
+ 
