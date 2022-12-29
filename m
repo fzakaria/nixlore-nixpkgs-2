@@ -1,27 +1,27 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "zamazan4ik" <zamazan4ik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Give a more useful error message when running non-nix ELF binaries on NixOS
-Date: Thu, 29 Dec 2022 03:45:50 +0000
-Message-ID: <208187@nixpkgs.nixlore.dev>
+Subject: Build clang package with PGO
+Date: Thu, 29 Dec 2022 03:52:11 +0000
+Message-ID: <208188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208187
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208188
+X-GitHub-Login: zamazan4ik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-$ ./foo
-bash: ./foo: No such file or directory
-```
-This error message is just awful.
+### Describe the bug
+LLVM supports building Clang with PGO (https://llvm.org/docs/HowToBuildWithPGO.html). Using PGO for compilers has a huge impact on compiler performance. E.g. many distros are already building GCC (which also supports PGO builds) with PGO. I think for the users would be beneficial to have faster Clang binaries.
 
-We all know what the issue is and why this can't be made to work, but we *could* at least improve the error message by creating a stub ELF interpreter in the default location that just prints out an error message when called.
+Locally I usually build my own Clang version. According to my tests, it could bring up to 20% performance.
 
-This would need to interact with modules like `nix-ld` appropriately, but seems doable enough.
+Additionally, you could consider using LLVM BOLT as an additional optimization step, but I guess it should be discussed in another issue after the PGO implementation.
 
-Thoughts?
+### Expected behavior
+`clang` package will be PGO-optimized.
+
+### Other notes
+It's not actually a bug - just an improvement request. Feel free to assign to the more proper category.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/208187
+GitHub: https://github.com/NixOS/nixpkgs/issues/208188
