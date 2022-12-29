@@ -1,27 +1,27 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ax25-apps: init at 0.0.8-rc5
-Date: Thu, 29 Dec 2022 16:54:27 +0000
-Message-ID: <208255.rc1059057673@nixpkgs.nixlore.dev>
-In-Reply-To: <208255.patch.d050d9d91d83@nixpkgs.nixlore.dev>
-References: <208255@nixpkgs.nixlore.dev> <208255.patch.d050d9d91d83@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wargus: remove download of data files
+Date: Thu, 29 Dec 2022 16:54:44 +0000
+Message-ID: <208180.rc1059057808@nixpkgs.nixlore.dev>
+In-Reply-To: <208180.patch.0322654e173c@nixpkgs.nixlore.dev>
+References: <208180@nixpkgs.nixlore.dev> <208180.patch.0322654e173c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208255#discussion_r1059057673
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208180#discussion_r1059057808
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/ax25-apps/default.nix b/pkgs/applications/radio/ax25-apps/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/games/wargus/default.nix b/pkgs/games/wargus/default.nix
+> @@ -1,27 +1,26 @@
 > [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "ax25-apps";
-> +  version = "0.0.8-rc5";
-> +
-> +  buildInputs = [ libax25 ncurses ];
-> +
-> +  # Due to recent unsolvable administrative domain problems with linux-ax25.org,
+> +    name = "WC2BTDP01.iso";
+> +    sha256 = "0wc4wqb9afxykah8lq1jw0sl564j5gs1shrr67cflfsaiscr4qxm";
+>    };
+>  
+>    data = runCommand "warcraft2" {
+> -    buildInputs = [ unzip bchunk p7zip ];
+> +    buildInputs = [ p7zip ];
+>      meta.license = lib.licenses.unfree;
 
-Keeping this here as explained in previous PRs: https://github.com/NixOS/nixpkgs/pull/207585#discussion_r1056980443
+This leaves a dependency on `export NIXPKGS_ALLOW_UNFREE=1` (or `nixpkgs.config.allowUnfree`). I suspect the original issue want's to avoid needing to set either (as wargus itself is free).
