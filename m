@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "HiPhish" <HiPhish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.mizani: 0.7.4 -> 0.8.1, python310Packages.plotnine: 0.9.0 -> 0.10.1
-Date: Thu, 29 Dec 2022 10:07:59 +0000
-Message-ID: <208143.merged.1672308479@nixpkgs.nixlore.dev>
-In-Reply-To: <208143@nixpkgs.nixlore.dev>
-References: <208143@nixpkgs.nixlore.dev>
+Subject: Re: Please remove the game assets from Wargus
+Date: Thu, 29 Dec 2022 10:09:37 +0000
+Message-ID: <208078.c1367209086@nixpkgs.nixlore.dev>
+In-Reply-To: <208078@nixpkgs.nixlore.dev>
+References: <208078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208143
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208078#issuecomment-1367209086
+X-GitHub-Login: HiPhish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba9b5904a8907cf48d7a5140f5254ba570585d69.
+@astro Can you please explain why you are requiring the game assets in the package definition to begin with? They are not necessary to compile the engine. What if my version of the game has a different checksum because it is from a different region?
+
+@ehmry Especially because we are not lawyers I believe it better to err on the side of caution.
