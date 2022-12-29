@@ -1,54 +1,72 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ax25-apps: init at 0.0.8-rc5
-Date: Thu, 29 Dec 2022 16:53:00 +0000
-Message-ID: <208255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ax25-apps: init at 0.0.8-rc5
+Date: Thu, 29 Dec 2022 16:53:01 +0000
+Message-ID: <208255.patch.d050d9d91d83@nixpkgs.nixlore.dev>
+In-Reply-To: <208255@nixpkgs.nixlore.dev>
+References: <208255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208255/commits/d050d9d91d83d07a6e2e73589316b5ca1b6726d2
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adding `ax25-apps` which provides specific user applications for hamradio that use AX.25
-Net/ROM or ROSE network protocols:
-
- * `axcall`: a general purpose AX.25, NET/ROM and ROSE connection program.
- * `axlisten`: a network monitor of all AX.25 traffic heard by the system.
- * `ax25ipd`: an RFC1226 compliant daemon which provides encapsulation of
-   AX.25 traffic over IP.
- * `ax25mond`: retransmits data received from sockets into an AX.25 monitor
-   socket.
-
-This is the last of the codebases being hosted by Deutscher Amateur Radio Club. The others are:
-
-  * https://github.com/NixOS/nixpkgs/pull/205376
-  * https://github.com/NixOS/nixpkgs/pull/207585
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208255
-base-commit: 449d97e1d7940a293cccb33d1513adac7d6e833c
+ pkgs/applications/radio/ax25-apps/default.nix | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/radio/ax25-apps/default.nix
+
+diff --git a/pkgs/applications/radio/ax25-apps/default.nix b/pkgs/applications/radio/ax25-apps/default.nix
+new file mode 100644
+index 000000000000..4f9ecd3580f8
+--- /dev/null
++++ b/pkgs/applications/radio/ax25-apps/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, fetchurl
++, libax25
++, ncurses
++}:
++
++stdenv.mkDerivation rec {
++  pname = "ax25-apps";
++  version = "0.0.8-rc5";
++
++  buildInputs = [ libax25 ncurses ];
++
++  # Due to recent unsolvable administrative domain problems with linux-ax25.org,
++  # the new domain is linux-ax25.in-berlin.de
++  src = fetchurl {
++    url = "https://linux-ax25.in-berlin.de/pub/ax25-apps/ax25-apps-${version}.tar.gz";
++    sha256 = "sha256-MzQOIyy5tbJKmojMrgtOcsaQTFJvs3rqt2hUgholz5Y=";
++  };
++
++  configureFlags = [
++    "--sysconfdir=/etc"
++    "--program-transform-name=s@^call$@ax&@;s@^listen$@ax&@"
++  ];
++
++  meta = with lib; {
++    description = "AX.25 ham radio applications";
++    homepage = "https://linux-ax25.in-berlin.de/wiki/Main_Page";
++    license = licenses.lgpl21Only;
++    maintainers = with maintainers; [ sarcasticadmin ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 543c4eb77454..31c4c516e3b5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27747,6 +27747,8 @@ with pkgs;
+ 
+   avocode = callPackage ../applications/graphics/avocode {};
+ 
++  ax25-apps = callPackage ../applications/radio/ax25-apps {};
++
+   ax25-tools = callPackage ../applications/radio/ax25-tools {};
+ 
+   azpainter = callPackage ../applications/graphics/azpainter { };
