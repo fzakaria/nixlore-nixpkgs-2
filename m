@@ -1,43 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/supergfxd: make config file read/write
-Date: Thu, 29 Dec 2022 11:18:31 +0000
-Message-ID: <208220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/supergfxd: make config file read/write
+Date: Thu, 29 Dec 2022 11:18:32 +0000
+Message-ID: <208220.patch.25bb55495b38@nixpkgs.nixlore.dev>
+In-Reply-To: <208220@nixpkgs.nixlore.dev>
+References: <208220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208220/commits/25bb55495b38f70715bbaabf88ef45d50cbd7e8b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I was going to patch this out (and also from asusctl), but haven't had the time, and people are hitting this so let's put a band-aid on for now.
-
-Fixes #208206.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208220
-base-commit: 5affcefe9b9c38c170ac67df6bb778c3bd5d926a
+ nixos/modules/services/hardware/supergfxd.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/hardware/supergfxd.nix b/nixos/modules/services/hardware/supergfxd.nix
+index cb604db91dc3..df339e4ba011 100644
+--- a/nixos/modules/services/hardware/supergfxd.nix
++++ b/nixos/modules/services/hardware/supergfxd.nix
+@@ -23,7 +23,10 @@ in
+   config = lib.mkIf cfg.enable {
+     environment.systemPackages = [ pkgs.supergfxctl ];
+ 
+-    environment.etc."supergfxd.conf" = lib.mkIf (cfg.settings != null) { source = json.generate "supergfxd.conf" cfg.settings; };
++    environment.etc."supergfxd.conf" = lib.mkIf (cfg.settings != null) {
++      source = json.generate "supergfxd.conf" cfg.settings;
++      mode = "0644";
++    };
+ 
+     services.dbus.enable = true;
+ 
