@@ -1,52 +1,44 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] vulkan-tools-lunarg: 1.3.231.0 -> 1.3.236.0
-Date: Thu, 29 Dec 2022 18:12:09 +0000
-Message-ID: <208259.patch.d9f6f43d2b4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python310Packages.tomlkit: 0.11.4 -> 0.11.6
+Date: Thu, 29 Dec 2022 18:12:10 +0000
+Message-ID: <208259.patch.620c7eaeeeae@nixpkgs.nixlore.dev>
 In-Reply-To: <208259@nixpkgs.nixlore.dev>
 References: <208259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/d9f6f43d2b4be0a324e05cd10902fde374570e25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208259/commits/620c7eaeeeaed47156d51b04e50ea220614cfa62
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/vulkan-tools-lunarg/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tomlkit/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix b/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
-index e8d3907251ba..11cef8eeb886 100644
---- a/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
-+++ b/pkgs/tools/graphics/vulkan-tools-lunarg/default.nix
-@@ -11,6 +11,7 @@
- , libffi
- , libxcb
- , wayland
-+, which
- , xcbutilkeysyms
- , xcbutilwm
- , vulkan-headers
-@@ -23,18 +24,18 @@
- stdenv.mkDerivation rec {
-   pname = "vulkan-tools-lunarg";
-   # The version must match that in vulkan-headers
--  version = "1.3.231.0";
-+  version = "1.3.236.0";
+diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
+index 6bd461db75a2..03ccef3a7832 100644
+--- a/pkgs/development/python-modules/tomlkit/default.nix
++++ b/pkgs/development/python-modules/tomlkit/default.nix
+@@ -10,11 +10,11 @@
  
-   src = (assert version == vulkan-headers.version;
-     fetchFromGitHub {
-       owner = "LunarG";
-       repo = "VulkanTools";
-       rev = "sdk-${version}";
--      hash = "sha256-qomhouuKVv4Dat9Sv7X68Dw6bRnaUjj6iEXC9pCqX4E=";
-+      hash = "sha256-0dGD3InmEd9hO8+uVGMqBHXXfyX8tswyuOaZCftudz0=";
-       fetchSubmodules = true;
-     });
+ buildPythonPackage rec {
+   pname = "tomlkit";
+-  version = "0.11.4";
++  version = "0.11.6";
  
--  nativeBuildInputs = [ cmake python3 jq ];
-+  nativeBuildInputs = [ cmake python3 jq which ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-MjWpAQ+uVDI+cnw6wG+3IHUv5mNbNCbjedrsYPvUSoM=";
++    hash = "sha256-cblS5XIWiJN/sCz501TbzweFBmFJ0oVeRFMevdK2XXM=";
+   };
  
-   buildInputs = [
-     expat
+   propagatedBuildInputs =
+@@ -30,6 +30,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/sdispater/tomlkit";
++    changelog = "https://github.com/sdispater/tomlkit/blob/${version}/CHANGELOG.md";
+     description = "Style-preserving TOML library for Python";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jakewaksbaum ];
