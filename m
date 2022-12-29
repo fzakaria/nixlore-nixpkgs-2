@@ -1,37 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.terminado: 0.15.0 -> 0.17.1
-Date: Thu, 29 Dec 2022 13:35:16 +0000
-Message-ID: <208232.patch.bf2179d3f7dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.tern: 2.10.1 -> 2.11.0
+Date: Thu, 29 Dec 2022 13:35:17 +0000
+Message-ID: <208232.patch.7804423d769c@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/bf2179d3f7dd76aa005a267147de8d84e8b3ebdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/7804423d769c2137300b8e3cd40e3c80d99cb6d5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/terminado/default.nix | 4 ++--
+ pkgs/development/python-modules/tern/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/terminado/default.nix b/pkgs/development/python-modules/terminado/default.nix
-index ac5481e13a8e..92586f37243e 100644
---- a/pkgs/development/python-modules/terminado/default.nix
-+++ b/pkgs/development/python-modules/terminado/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/tern/default.nix b/pkgs/development/python-modules/tern/default.nix
+index 4769dc64e7ab..2e95c6acc2fc 100644
+--- a/pkgs/development/python-modules/tern/default.nix
++++ b/pkgs/development/python-modules/tern/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "terminado";
--  version = "0.15.0";
-+  version = "0.17.1";
-   format = "pyproject";
+   pname = "tern";
+-  version = "2.10.1";
++  version = "2.11.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-q07u3M/MHmE0v+6GEGr5CFLGnWAohOo6Hoym1Ehum/4=";
-+    sha256 = "sha256-bMu806T4olpewEmR85oLjbUt/NSH6g5XjZd+Z1I4AzM=";
+-    hash = "sha256-MMsq8/Obe3ogQSjiP8EebYseUJGcchMOczUrxE9jht4=";
++    hash = "sha256-MELPpz7UeOKSAW7hC2xDIog/bdLUflU00vvIbAePNBA=";
    };
  
-   nativeBuildInputs = [
+   preBuild = ''
