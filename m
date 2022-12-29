@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxysql: 2.4.4 -> 2.4.5
-Date: Thu, 29 Dec 2022 17:23:06 +0000
-Message-ID: <207554.merged.1672334586@nixpkgs.nixlore.dev>
-In-Reply-To: <207554@nixpkgs.nixlore.dev>
-References: <207554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gawk: 5.1.1 -> 5.2.1
+Date: Thu, 29 Dec 2022 18:02:41 +0000
+Message-ID: <207478.merged.1672336961@nixpkgs.nixlore.dev>
+In-Reply-To: <207478@nixpkgs.nixlore.dev>
+References: <207478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207554
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207478
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d60f6630fba4e2fdf2e99c9ab365cbb7c6c5163.
+Merged into staging as a760f99e225f58b31950169363d067609f716a01.
