@@ -1,36 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.scikit-survival: 0.18.0 -> 0.19.0.post1
-Date: Thu, 29 Dec 2022 13:34:39 +0000
-Message-ID: <208232.patch.b60a370d42ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.setuptools-scm: 7.0.5 -> 7.1.0
+Date: Thu, 29 Dec 2022 13:34:40 +0000
+Message-ID: <208232.patch.8d8e62e74f51@nixpkgs.nixlore.dev>
 In-Reply-To: <208232@nixpkgs.nixlore.dev>
 References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/b60a370d42ea64a8b4490950da51e2705347e778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232/commits/8d8e62e74f511160a599471549a98bc9e4f4818d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scikit-survival/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/setuptools-scm/default.nix     | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-survival/default.nix b/pkgs/development/python-modules/scikit-survival/default.nix
-index 1dd50b6380d8..38d602e291bc 100644
---- a/pkgs/development/python-modules/scikit-survival/default.nix
-+++ b/pkgs/development/python-modules/scikit-survival/default.nix
-@@ -17,11 +17,11 @@
+diff --git a/pkgs/development/python-modules/setuptools-scm/default.nix b/pkgs/development/python-modules/setuptools-scm/default.nix
+index b4e8cc5afa62..dc338bd41120 100644
+--- a/pkgs/development/python-modules/setuptools-scm/default.nix
++++ b/pkgs/development/python-modules/setuptools-scm/default.nix
+@@ -5,24 +5,33 @@
+ , typing-extensions
+ , tomli
+ , setuptools
++, pythonOlder
+ , lib
+ }:
  
  buildPythonPackage rec {
-   pname = "scikit-survival";
--  version = "0.18.0";
-+  version = "0.19.0.post1";
+   pname = "setuptools-scm";
+-  version = "7.0.5";
++  version = "7.1.0";
++  format = "pyproject";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-LfQESmKxSJ4tWlp3EZTBajOxZC3IEOUtJmX8A5ROpmU=";
-+    sha256 = "sha256-UBhUCpRXyd5gLxaf38wBURo2DIoUgMmROogGF3bwWJk=";
+     pname = "setuptools_scm";
+     inherit version;
+-    sha256 = "sha256-Ax4Tr3cdb4krlBrbbqBFRbv5Hrxc5ox4qvP/9uH7SEQ=";
++    hash = "sha256-bFCDRadxqtfVbr/w5wYovysOx1c3Yr6ZYCFHMN4njyc=";
    };
  
-   nativeBuildInputs = [
++  nativeBuildInputs = [
++    packaging
++    setuptools
++    typing-extensions
++  ];
++
+   propagatedBuildInputs = [
+     packaging
++    setuptools
+     typing-extensions
++  ] ++ lib.optionals (pythonOlder "3.11") [
+     tomli
+-    setuptools
+   ];
+ 
+   pythonImportsCheck = [
