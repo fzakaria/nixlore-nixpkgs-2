@@ -1,17 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] dvc: remove anthonyroussel from maintainers
-Date: Thu, 29 Dec 2022 21:44:35 +0000
-Message-ID: <208286.r1232778261@nixpkgs.nixlore.dev>
-In-Reply-To: <208286@nixpkgs.nixlore.dev>
-References: <208286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker: 0.15.5 -> 0.15.6
+Date: Thu, 29 Dec 2022 21:51:50 +0000
+Message-ID: <208260.c1367602418@nixpkgs.nixlore.dev>
+In-Reply-To: <208260@nixpkgs.nixlore.dev>
+References: <208260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208286#pullrequestreview-1232778261
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208260#issuecomment-1367602418
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+@ofborg eval
