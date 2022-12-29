@@ -1,60 +1,51 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] bcachefs-tools: add symlink for mount.bcachefs and fix runtime deps
-Date: Thu, 29 Dec 2022 17:57:21 +0000
-Message-ID: <208257.patch.1e6cf6f3dc96@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/bcachefs: fix boot with systemd enabled initrd
+Date: Thu, 29 Dec 2022 17:57:22 +0000
+Message-ID: <208257.patch.655e07253340@nixpkgs.nixlore.dev>
 In-Reply-To: <208257@nixpkgs.nixlore.dev>
 References: <208257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208257/commits/1e6cf6f3dc967dbf1f20a5a7f3515dcaa316c22d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208257/commits/655e07253340c2fcc2dbbd894f12362dc7950800
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/bcachefs-tools/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ nixos/modules/tasks/filesystems/bcachefs.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index 4e52a1d9e567..a68166c8c275 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -13,9 +13,12 @@
- , zstd
- , lz4
- , python3Packages
-+, util-linux
- , udev
- , valgrind
- , nixosTests
-+, makeWrapper
-+, getopt
- , fuse3
- , fuseSupport ? false
- }:
-@@ -39,7 +42,9 @@ stdenv.mkDerivation {
-                 "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools"
-   '';
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+index ac41ba5f93a4..e3ad52a7b056 100644
+--- a/nixos/modules/tasks/filesystems/bcachefs.nix
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -42,7 +42,11 @@ in
+ {
+   config = mkIf (elem "bcachefs" config.boot.supportedFilesystems) (mkMerge [
+     {
+-      system.fsPackages = [ pkgs.bcachefs-tools ];
++      # We do not want to include bachefs in the fsPackages for systemd-initrd
++      # because we provide the unwrapped version of mount.bcachefs
++      # through the extraBin option, which will make it available for use.
++      system.fsPackages = lib.optional (!config.boot.initrd.systemd.enable) pkgs.bcachefs-tools;
++      environment.systemPackages = lib.optional (config.boot.initrd.systemd.enable) pkgs.bcachefs-tools;
  
--  nativeBuildInputs = [ pkg-config docutils python3Packages.python ];
-+  nativeBuildInputs = [
-+    pkg-config docutils python3Packages.python makeWrapper
-+  ];
+       # use kernel package with bcachefs support until it's in mainline
+       boot.kernelPackages = pkgs.linuxPackages_testing_bcachefs;
+@@ -52,7 +56,14 @@ in
+       # chacha20 and poly1305 are required only for decryption attempts
+       boot.initrd.availableKernelModules = [ "bcachefs" "sha256" "chacha20" "poly1305" ];
  
-   buildInputs = [
-     libuuid libscrypt libsodium keyutils liburcu zlib libaio
-@@ -54,6 +59,13 @@ stdenv.mkDerivation {
-     rm tests/test_fuse.py
-   '';
- 
-+  # this symlink is needed for mount -t bcachefs to work
-+  postFixup = ''
-+    ln -s $out/bin/mount.bcachefs.sh $out/bin/mount.bcachefs
-+    wrapProgram $out/bin/mount.bcachefs.sh \
-+      --prefix PATH : ${lib.makeBinPath [ getopt util-linux ]}
-+  '';
+-      boot.initrd.extraUtilsCommands = ''
++      boot.initrd.systemd.extraBin = {
++        "bcachefs" = "${pkgs.bcachefs-tools}/bin/bcachefs";
++        "mount.bcachefs" = pkgs.runCommand "mount.bcachefs" {} ''
++          cp -pdv ${pkgs.bcachefs-tools}/bin/.mount.bcachefs.sh-wrapped $out
++        '';
++      };
 +
-   installFlags = [ "PREFIX=${placeholder "out"}" ];
- 
-   passthru.tests = {
++      boot.initrd.extraUtilsCommands = lib.mkIf (!config.boot.initrd.systemd.enable) ''
+         copy_bin_and_libs ${pkgs.bcachefs-tools}/bin/bcachefs
+       '';
+       boot.initrd.extraUtilsCommandsTest = ''
