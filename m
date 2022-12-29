@@ -1,41 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.inotify:_2.3_=E2=86=92_2.4.1?=
-Date: Thu, 29 Dec 2022 05:33:59 +0000
-Message-ID: <208193@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_ocamlPackages.xml-light:_disable_for_OCaml_?= =?utf-8?q?=E2=89=A5_5.0?=
+Date: Thu, 29 Dec 2022 05:34:00 +0000
+Message-ID: <208193.patch.5f5b2ae7f941@nixpkgs.nixlore.dev>
+In-Reply-To: <208193@nixpkgs.nixlore.dev>
+References: <208193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208193/commits/5f5b2ae7f94141f06da799a040f1952d978a8369
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Support for OCaml 5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208193
-base-commit: 3d7270abd5b28bc8ef6c64a7eb15f41bdc9717f0
+ pkgs/development/ocaml-modules/xml-light/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/xml-light/default.nix b/pkgs/development/ocaml-modules/xml-light/default.nix
+index 010d7f8e1dbf..f91eb0b5b5cd 100644
+--- a/pkgs/development/ocaml-modules/xml-light/default.nix
++++ b/pkgs/development/ocaml-modules/xml-light/default.nix
+@@ -1,5 +1,8 @@
+ { stdenv, lib, fetchFromGitHub, ocaml, findlib, gitUpdater }:
+ 
++lib.throwIf (lib.versionAtLeast ocaml.version "5.0")
++  "xml-light is not available for OCaml ${ocaml.version}"
++
+ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-xml-light";
+   version = "2.4";
