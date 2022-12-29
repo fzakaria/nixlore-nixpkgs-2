@@ -1,22 +1,43 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] `types.path`: Do not allow lists of strings
-Date: Thu, 29 Dec 2022 11:16:26 +0000
-Message-ID: <208168.c1367248706@nixpkgs.nixlore.dev>
-In-Reply-To: <208168@nixpkgs.nixlore.dev>
-References: <208168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/supergfxd: make config file read/write
+Date: Thu, 29 Dec 2022 11:18:31 +0000
+Message-ID: <208220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208168#issuecomment-1367248706
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208220
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> naming of the two functions
+###### Description of changes
 
-I've tried to stay close to both the existing name and the Nix (C++) code. "Stringlike" is not an existing concept in Nix or Nixpkgs.
+I was going to patch this out (and also from asusctl), but haven't had the time, and people are hitting this so let's put a band-aid on for now.
 
-> I think the original `isCoercibleToString` is clear in what it means
+Fixes #208206.
 
-It appears clear, but people have used it wrong because the name is not precise. Ostensibly they've expected it to work like `coerceToString(more = false)`, but we can't just change the meaning of the function.
-Arguably they were reasonable to make that assumption. In Nix, the default is `more = false`, and it is about coercions, not the `toString` function. These coercions are used for string concatenation, interpolation, functions like `baseNameOf`, etc, so people expect this.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208220
+base-commit: 5affcefe9b9c38c170ac67df6bb778c3bd5d926a
