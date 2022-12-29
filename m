@@ -1,41 +1,33 @@
-From: "SharzyL" <SharzyL@users.noreply.github.com>
+From: "SharzyL" <me@sharzy.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parsec-bin: fix desktop entry exec and icon
-Date: Thu, 29 Dec 2022 04:03:59 +0000
-Message-ID: <208190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parsec-bin: fix desktop entry exec and icon
+Date: Thu, 29 Dec 2022 04:04:00 +0000
+Message-ID: <208190.patch.bfd10b629d49@nixpkgs.nixlore.dev>
+In-Reply-To: <208190@nixpkgs.nixlore.dev>
+References: <208190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208190/commits/bfd10b629d4994083cb25c00c67c2d778d8f317e
 X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The package `parsec-bin` directly copy upstream `.desktop` file, which hardcoded `/usr/bin` and `/usr/share` for its `Exec` and `Icon`, making the desktop entry not usable. This PR fixed it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208190
-base-commit: 109dcb6baa78a6017cb999e405e2944b1a3c50e3
+ pkgs/applications/misc/parsec/bin.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/misc/parsec/bin.nix b/pkgs/applications/misc/parsec/bin.nix
+index 502ee9f7f016..b15ee2644a74 100644
+--- a/pkgs/applications/misc/parsec/bin.nix
++++ b/pkgs/applications/misc/parsec/bin.nix
+@@ -67,6 +67,10 @@ stdenvNoCC.mkDerivation {
+       --prefix LD_LIBRARY_PATH : "$runtimeDependenciesPath" \
+       --run "$prepareParsec"
+ 
++    substituteInPlace $out/share/applications/parsecd.desktop \
++      --replace "/usr/bin/parsecd" "parsecd" \
++      --replace "/usr/share/icons" "${placeholder "out"}/share/icons"
++
+     runHook postInstall
+   '';
+ 
