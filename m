@@ -1,41 +1,163 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "Hadi" <hadilashkari@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] androidenv: Support deploying multiple packages in one derivation
-Date: Fri, 30 Dec 2022 17:07:28 +0000
-Message-ID: <208380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] androidenv: Replace deploy-androidpackage.nix with deploy-androidpackages.nix
+Date: Fri, 30 Dec 2022 17:07:29 +0000
+Message-ID: <208380.patch.bceccb7f707c@nixpkgs.nixlore.dev>
+In-Reply-To: <208380@nixpkgs.nixlore.dev>
+References: <208380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208380/commits/bceccb7f707c0b0cfba7288cfcb11c4832ac1272
 X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Support deploying multiple packages in one derivation. This will be needed in the future PRs that wants to solve a problem with `avdmanager`.
-This is a part of https://github.com/NixOS/nixpkgs/issues/208047.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208380
-base-commit: 8a1c058e42037856cb7084295dac69dd78d502f4
+ .../androidenv/compose-android-packages.nix   | 13 ++++-
+ .../androidenv/deploy-androidpackage.nix      | 46 ---------------
+ .../androidenv/deploy-androidpackages.nix     | 58 +++++++++++++++++++
+ 3 files changed, 70 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/development/mobile/androidenv/deploy-androidpackage.nix
+ create mode 100644 pkgs/development/mobile/androidenv/deploy-androidpackages.nix
+
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+index 78635dce7f8f..a862aef1f3c1 100644
+--- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
++++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+@@ -112,8 +112,19 @@ let
+   ] ++ extraLicenses);
+ in
+ rec {
+-  deployAndroidPackage = callPackage ./deploy-androidpackage.nix {
++  deployAndroidPackages = callPackage ./deploy-androidpackages.nix {
++    inherit stdenv lib mkLicenses;
+   };
++  deployAndroidPackage = ({package, os ? null, buildInputs ? [], patchInstructions ? "", meta ? {}, ...}@args:
++    let
++      extraParams = removeAttrs args [ "package" "os" "buildInputs" "patchInstructions" ];
++    in
++    deployAndroidPackages ({
++      inherit os buildInputs meta;
++      packages = [ package ];
++      patchesInstructions = { "${package.name}" = patchInstructions; };
++    } // extraParams
++  ));
+ 
+   platform-tools = callPackage ./platform-tools.nix {
+     inherit deployAndroidPackage;
+diff --git a/pkgs/development/mobile/androidenv/deploy-androidpackage.nix b/pkgs/development/mobile/androidenv/deploy-androidpackage.nix
+deleted file mode 100644
+index f23558ebc5c4..000000000000
+--- a/pkgs/development/mobile/androidenv/deploy-androidpackage.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{stdenv, unzip}:
+-{package, os ? null, buildInputs ? [], patchInstructions ? "", meta ? {}, ...}@args:
+-
+-let
+-  extraParams = removeAttrs args [ "package" "os" "buildInputs" "patchInstructions" ];
+-in
+-stdenv.mkDerivation ({
+-  pname = package.name;
+-  version = package.revision;
+-  src = if os != null && builtins.hasAttr os package.archives then package.archives.${os} else package.archives.all;
+-  buildInputs = [ unzip ] ++ buildInputs;
+-  preferLocalBuild = true;
+-
+-  # Most Android Zip packages have a root folder, but some don't. We unpack
+-  # the zip file in a folder and we try to discover whether it has a single root
+-  # folder. If this is the case, we adjust the current working folder.
+-  unpackPhase = ''
+-    mkdir extractedzip
+-    cd extractedzip
+-    unpackFile "$src"
+-    if [ "$(find . -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 1 ]
+-    then
+-        cd "$(find . -mindepth 1 -maxdepth 1 -type d)"
+-    fi
+-    sourceRoot="$PWD"
+-  '';
+-
+-  installPhase = ''
+-    packageBaseDir=$out/libexec/android-sdk/${package.path}
+-    mkdir -p $packageBaseDir
+-    cd $packageBaseDir
+-    cp -a $sourceRoot/* .
+-    ${patchInstructions}
+-  '';
+-
+-  # We never attempt to strip. This is not required since we're doing binary
+-  # deployments. Moreover, some executables that have been patched with patchelf
+-  # may not work any longer after they have been stripped.
+-  dontStrip = true;
+-  dontPatchELF = true;
+-  dontAutoPatchelf = true;
+-
+-  meta = {
+-    description = package.displayName;
+-  } // meta;
+-} // extraParams)
+diff --git a/pkgs/development/mobile/androidenv/deploy-androidpackages.nix b/pkgs/development/mobile/androidenv/deploy-androidpackages.nix
+new file mode 100644
+index 000000000000..96eebe2bc954
+--- /dev/null
++++ b/pkgs/development/mobile/androidenv/deploy-androidpackages.nix
+@@ -0,0 +1,58 @@
++{stdenv, lib, unzip, mkLicenses}:
++{packages, os ? null, buildInputs ? [], patchesInstructions ? {}, meta ? {}, ...}@args:
++
++let
++  extraParams = removeAttrs args [ "packages" "os" "buildInputs" "patchesInstructions" ];
++  sortedPackages = builtins.sort (x: y: builtins.lessThan x.name y.name) packages;
++in
++stdenv.mkDerivation ({
++  pname = lib.concatMapStringsSep "-" (package: package.name) sortedPackages;
++  version = lib.concatMapStringsSep "-" (package: package.revision) sortedPackages;
++  src = map (package:
++    if os != null && builtins.hasAttr os package.archives then package.archives.${os} else package.archives.all
++  ) packages;
++  buildInputs = [ unzip ] ++ buildInputs;
++  preferLocalBuild = true;
++
++  unpackPhase = ''
++    buildDir=$PWD
++    i=0
++    for srcArchive in $src; do
++      extractedZip="extractedzip-$i"
++      i=$((i+1))
++      cd "$buildDir"
++      mkdir "$extractedZip"
++      cd "$extractedZip"
++      unpackFile "$srcArchive"
++    done
++  '';
++
++  installPhase = lib.concatStrings (lib.imap0 (i: package: ''
++    cd $buildDir/extractedzip-${toString i}
++
++    # Most Android Zip packages have a root folder, but some don't. We unpack
++    # the zip file in a folder and we try to discover whether it has a single root
++    # folder. If this is the case, we adjust the current working folder.
++    if [ "$(find . -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 1 ]; then
++        cd "$(find . -mindepth 1 -maxdepth 1 -type d)"
++    fi
++    extractedZip="$PWD"
++
++    packageBaseDir=$out/libexec/android-sdk/${package.path}
++    mkdir -p $packageBaseDir
++    cd $packageBaseDir
++    cp -a $extractedZip/* .
++    ${patchesInstructions.${package.name}}
++  '') packages);
++
++  # We never attempt to strip. This is not required since we're doing binary
++  # deployments. Moreover, some executables that have been patched with patchelf
++  # may not work any longer after they have been stripped.
++  dontStrip = true;
++  dontPatchELF = true;
++  dontAutoPatchelf = true;
++
++  meta = {
++    description = lib.concatMapStringsSep "\n" (package: package.displayName) packages;
++  } // meta;
++} // extraParams)
