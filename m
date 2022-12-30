@@ -1,19 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rare: 1.9.3 -> 1.9.4
-Date: Fri, 30 Dec 2022 00:01:53 +0000
-Message-ID: <208211.c1367644636@nixpkgs.nixlore.dev>
-In-Reply-To: <208211@nixpkgs.nixlore.dev>
-References: <208211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] haskellPackages: update stackage and hackage
+Date: Fri, 30 Dec 2022 00:22:58 +0000
+Message-ID: <208126.c1367655431@nixpkgs.nixlore.dev>
+In-Reply-To: <208126@nixpkgs.nixlore.dev>
+References: <208126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208211#issuecomment-1367644636
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208126#issuecomment-1367655431
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 208211` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- rare
+@maralorn this was mistargeted, I was running a script that ran nixpkgs-review automatically based on some criteria with the rebuild count.
