@@ -1,15 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eventstore: 22.6.0 -> 22.10.0
-Date: Thu, 29 Dec 2022 22:26:32 +0000
-Message-ID: <202571.c1367615224@nixpkgs.nixlore.dev>
-In-Reply-To: <202571@nixpkgs.nixlore.dev>
-References: <202571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt6: only move dev tools to dev output
+Date: Fri, 30 Dec 2022 12:26:16 +0000
+Message-ID: <202625.merged.1672403176@nixpkgs.nixlore.dev>
+In-Reply-To: <202625@nixpkgs.nixlore.dev>
+References: <202625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202571#issuecomment-1367615224
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202625
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the skips and also during that improved the `disabledTests` argument a bit, this PR is now ready to merge
+Merged into master as bb0949f4e294941e5d638ad87d6af1ee77186142.
