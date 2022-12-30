@@ -1,23 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyarrow: disable failing test
-Date: Fri, 30 Dec 2022 06:25:39 +0000
-Message-ID: <208284.rc1059258265@nixpkgs.nixlore.dev>
-In-Reply-To: <208284@nixpkgs.nixlore.dev>
-References: <208284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: 2.0.3-543 -> 3.0.0-565
+Date: Fri, 30 Dec 2022 06:30:10 +0000
+Message-ID: <208321.r1232902711@nixpkgs.nixlore.dev>
+In-Reply-To: <208321@nixpkgs.nixlore.dev>
+References: <208321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208284#discussion_r1059258265
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208321#pullrequestreview-1232902711
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycarwings2/default.nix b/pkgs/development/python-modules/pycarwings2/default.nix
-> @@ -20,7 +20,7 @@ buildPythonPackage rec {
->      owner = "filcole";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "04k1la7wix6sp668nqpwdhd3057b2bzcz7h2b9a57cxlifl8pjxf";
-> +    sha256 = "04k1la2wix6sp668nqpwdhd3057b2bzcz7h2b9a57cxlifl8pjxf";
+Approved.
 
-Is this intentional?
+Just tested the desktop file. It works correctly.
+
+Reviewed-by: fee1-dead <fee1-dead@users.noreply.github.com>
