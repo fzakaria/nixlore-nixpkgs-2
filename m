@@ -1,15 +1,15 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ulogd: init at 2.0.8
-Date: Fri, 30 Dec 2022 14:58:02 +0000
-Message-ID: <207453.c1367958835@nixpkgs.nixlore.dev>
-In-Reply-To: <207453@nixpkgs.nixlore.dev>
-References: <207453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmctl: 7.5.1 -> 7.5.2
+Date: Fri, 30 Dec 2022 15:03:10 +0000
+Message-ID: <207385.c1367961183@nixpkgs.nixlore.dev>
+In-Reply-To: <207385@nixpkgs.nixlore.dev>
+References: <207385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207453#issuecomment-1367958835
-X-GitHub-Login: p-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207385#issuecomment-1367961183
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#103804 can probably be closed now
+Why do we need to wait for the mattermost update first?
