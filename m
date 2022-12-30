@@ -1,24 +1,24 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "sir4ur0n" <sir4ur0n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zxfer: init at 1.1.7
-Date: Fri, 30 Dec 2022 10:41:42 +0000
-Message-ID: <208338.rc1059335082@nixpkgs.nixlore.dev>
-In-Reply-To: <208338.patch.72d43ddf5280@nixpkgs.nixlore.dev>
-References: <208338@nixpkgs.nixlore.dev> <208338.patch.72d43ddf5280@nixpkgs.nixlore.dev>
+Subject: Create a `code-maat` package
+Date: Fri, 30 Dec 2022 10:43:02 +0000
+Message-ID: <208339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208338#discussion_r1059335082
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208339
+X-GitHub-Login: sir4ur0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/system/zxfer/default.nix b/pkgs/applications/system/zxfer/default.nix
-> @@ -0,0 +1,45 @@
-> +{ coreutils
-> +, fetchFromGitHub
-> +, gawk
-> +, gnugrep
-> +, gnused
-> +, lib
+**Project description**
+[Code Maat](https://github.com/adamtornhill/code-maat) is a command line tool used to mine and analyze data from version-control systems (VCS).
 
-There's a convention for putting `lib` first on the list, then going in the order they're used.
+**Metadata**
+
+* homepage URL: https://github.com/adamtornhill/code-maat
+* source URL: https://github.com/adamtornhill/code-maat
+* license: [GNU General Public License v3.0](http://www.gnu.org/licenses/gpl.html)
+* platforms: all (executable JAR)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208339
