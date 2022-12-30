@@ -1,39 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive: 2021-final -> 2022.20221227
-Date: Fri, 30 Dec 2022 03:22:12 +0000
-Message-ID: <208313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: 2021.20220321 -> 2022.20221227
+Date: Fri, 30 Dec 2022 03:22:13 +0000
+Message-ID: <208313.patch.b680e743fdb4@nixpkgs.nixlore.dev>
+In-Reply-To: <208313@nixpkgs.nixlore.dev>
+References: <208313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208313/commits/b680e743fdb46121a31f57e4d95db94de4ad899b
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208313
-base-commit: 215933a9387c7d9c57babb6246003ba39896b5d5
+ pkgs/tools/typesetting/biber/default.nix      |   10 +-
+ pkgs/tools/typesetting/tex/texlive/bin.nix    |   23 +-
+ .../tools/typesetting/tex/texlive/default.nix |   28 +-
+ .../typesetting/tex/texlive/fixedHashes.nix   | 3103 +++----
+ pkgs/tools/typesetting/tex/texlive/pkgs.nix   | 7100 ++++++++++-------
+ 5 files changed, 5984 insertions(+), 4280 deletions(-)
+
+[nixlore: this patch is 1258915 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/typesetting/biber/default.nix b/pkgs/tools/typesetting/biber/default.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix b/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/pkgs.nix b/pkgs/tools/typesetting/tex/texlive/pkgs.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b680e743fdb46121a31f57e4d95db94de4ad899b.patch
