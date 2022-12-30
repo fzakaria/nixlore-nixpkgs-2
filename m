@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdb: backport readline-8.2 fix
-Date: Fri, 30 Dec 2022 08:17:13 +0000
-Message-ID: <208327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdb: backport readline-8.2 fix
+Date: Fri, 30 Dec 2022 08:17:14 +0000
+Message-ID: <208327.patch.3f5d99e914f7@nixpkgs.nixlore.dev>
+In-Reply-To: <208327@nixpkgs.nixlore.dev>
+References: <208327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208327/commits/3f5d99e914f7878c124aa97bf2fe6bda27fbe802
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,31 +20,33 @@ Without the change gdb fails build on `readline-8.2` as:
           |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
           |          |
           |          const char*
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208327
-base-commit: a760f99e225f58b31950169363d067609f716a01
+ pkgs/development/tools/misc/gdb/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index 4486636a9f50..53b02cc16ea8 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, targetPackages
+ 
+ # Build time
+-, fetchurl, pkg-config, perl, texinfo, setupDebugInfoDirs, buildPackages
++, fetchurl, fetchpatch, pkg-config, perl, texinfo, setupDebugInfoDirs, buildPackages
+ 
+ # Run time
+ , ncurses, readline, gmp, mpfr, expat, libipt, zlib, dejagnu, sourceHighlight
+@@ -47,6 +47,12 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./debug-info-from-env.patch
++    # backport readline=8.2 support
++    (fetchpatch {
++      name = "readline-8.2.patch";
++      url = "https://sourceware.org/git/?p=binutils-gdb.git;a=commitdiff_plain;h=1add37b567a7dee39d99f37b37802034c3fce9c4";
++      hash = "sha256-KmQXylPAWNGXF8wtXCCArhUzHi+GUY8ii2Xpx8R08jE=";
++    })
+   ] ++ lib.optionals stdenv.isDarwin [
+     ./darwin-target-match.patch
+   # Does not nave to be conditional. We apply it conditionally
