@@ -1,44 +1,41 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cbqn: drop obsolete darwin flags
-Date: Fri, 30 Dec 2022 17:50:37 +0000
-Message-ID: <208389.patch.c7667f198fb5@nixpkgs.nixlore.dev>
-In-Reply-To: <208389@nixpkgs.nixlore.dev>
-References: <208389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.notion-client: init at 2.0.0
+Date: Fri, 30 Dec 2022 17:53:04 +0000
+Message-ID: <208390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208389/commits/c7667f198fb589dbd9d13860afce25e007edfb9a
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208390
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was already done in f5c7a97d534a6cd0a5774e9f3a5fd045f998374d, but
-reverted later by accident.
----
- pkgs/development/interpreters/bqn/cbqn/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-index 195ebe55893e..fbd78c81ebbf 100644
---- a/pkgs/development/interpreters/bqn/cbqn/default.nix
-+++ b/pkgs/development/interpreters/bqn/cbqn/default.nix
-@@ -45,7 +45,6 @@ stdenv.mkDerivation rec {
-     pkg-config
-   ];
- 
--  # TODO(@sternenseemann): allow building against dzaima's replxx fork
-   buildInputs = [
-     libffi
-   ];
-@@ -79,11 +78,6 @@ stdenv.mkDerivation rec {
-   '')
-   + lib.optionalString enableReplxx ''
-     cp -r ${replxx-submodule} build/replxxLocal/
--  ''
--  # Need to adjust ld flags for darwin manually
--  # https://github.com/dzaima/CBQN/issues/26
--  + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    makeFlagsArray+=(LD_LIBS="-ldl -lffi")
-   '';
- 
-   outputs = [
+I would like to be able to use the `notion-client` [python library](https://github.com/ramnes/notion-sdk-py) to interact with [Notion](https://www.notion.so/) from within nixpkgs!
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208390
+base-commit: 171ac46b9f63ec61166307af9f4aff03377f88a6
