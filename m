@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio_legacy_fs: 2022-10-24T18-35-07Z -> 2023-02-10T18-48-39Z
-Date: Fri, 30 Dec 2022 20:40:07 +0000
-Message-ID: <208404.patch.e7f3f62f39ac@nixpkgs.nixlore.dev>
-In-Reply-To: <208404@nixpkgs.nixlore.dev>
-References: <208404@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.cryptography:_fix_invalid_platf?= =?utf-8?q?orm_for_Rust_on_cross-=E2=80=A6?=
+Date: Fri, 30 Dec 2022 20:45:15 +0000
+Message-ID: <208401.rc1059515858@nixpkgs.nixlore.dev>
+In-Reply-To: <208401.rc1059513655@nixpkgs.nixlore.dev>
+References: <208401@nixpkgs.nixlore.dev> <208401.rc1059513655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208404/commits/e7f3f62f39ac4afe64c38a5a5fc8f254fad09d15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208401#discussion_r1059515858
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/minio/legacy_fs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+> @@ -69,6 +75,11 @@ buildPythonPackage rec {
+>      pytz
+>    ];
+>  
+> +  CARGO_BUILD_TARGET = "${rust.toRustTargetSpec stdenv.hostPlatform}";
+> +  PYO3_CROSS_LIB_DIR = "${python}/lib/${python.libPrefix}";
+> +  "CARGO_TARGET_${lib.toUpper (builtins.replaceStrings ["-"] ["_"] (rust.toRustTarget stdenv.hostPlatform))}_LINKER" =
+> +    "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
 
-diff --git a/pkgs/servers/minio/legacy_fs.nix b/pkgs/servers/minio/legacy_fs.nix
-index 13c29ac6e399..40c76b36439c 100644
---- a/pkgs/servers/minio/legacy_fs.nix
-+++ b/pkgs/servers/minio/legacy_fs.nix
-@@ -15,16 +15,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2022-10-24T18-35-07Z";
-+  version = "2023-02-10T18-48-39Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-sABNzhyfBNU5pWyE/VWHUzuSyKsx0glj01ectJPakV8=";
-+    sha256 = "sha256-PHGxfmSGs0EG8IhYjJIamqG15+rLCADJrb4DFQiz3pg=";
-   };
- 
--  vendorSha256 = "sha256-wB3UiuptT6D0CIUlHC1d5k0rjIxNeh5yAWOmYpyLGmA=";
-+  vendorHash = "sha256-MXpTF9fX+J1h2ghj6VSSJuvo8/uEZf9bVhW2pR//ex4=";
- 
-   doCheck = false;
- 
+That is the question... I took those variables from here https://github.com/PyO3/setuptools-rust/blob/main/.github/workflows/ci.yml#L270 and here https://github.com/PyO3/setuptools-rust/issues/294#issuecomment-1264326401. The `CARGO_BUILD_TARGET` and `PYO3_CROSS_LIB_DIR` seem reasonable, but I am not sure about `CARGO_TARGET_*`. It is kind of weird to have to specify the linker. No other package except of `crosvm` has to do this (that is where I took it from anyway).
