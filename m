@@ -1,27 +1,19 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fxload:_updated_to_newer_version_from_libusb1?= =?utf-8?q?=E2=80=99s_examples?=
-Date: Fri, 30 Dec 2022 16:44:26 +0000
-Message-ID: <208253.rc1059459730@nixpkgs.nixlore.dev>
-In-Reply-To: <208253.rc1059108321@nixpkgs.nixlore.dev>
-References: <208253@nixpkgs.nixlore.dev> <208253.rc1059108321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-machete: 3.13.0 -> 3.13.2
+Date: Fri, 30 Dec 2022 16:46:41 +0000
+Message-ID: <208337.r1233176858@nixpkgs.nixlore.dev>
+In-Reply-To: <208337@nixpkgs.nixlore.dev>
+References: <208337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208253#discussion_r1059459730
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208337#pullrequestreview-1233176858
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
-> @@ -1,37 +1,30 @@
-> [...]
-> +, libusb1
-> +}:
->  
->  stdenv.mkDerivation rec {
->    pname = "fxload";
-> -  version = "2002.04.11";
-> +  version = libusb1.version;
-> +  libusb = libusb1.override { withExamples = true; };
+Approved.
 
-@AndersonTorres what do you think?  can this be resolved?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
