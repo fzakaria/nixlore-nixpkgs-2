@@ -1,17 +1,25 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] draft: per-dso .so resolution cache on glibc
-Date: Fri, 30 Dec 2022 00:02:40 +0000
-Message-ID: <207893.c1367645099@nixpkgs.nixlore.dev>
+Date: Fri, 30 Dec 2022 00:03:03 +0000
+Message-ID: <207893.c1367645349@nixpkgs.nixlore.dev>
 In-Reply-To: <207893@nixpkgs.nixlore.dev>
 References: <207893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207893#issuecomment-1367645099
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207893#issuecomment-1367645349
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's mostly about not behaving *too* differently from other systems that use glibc. approaches like shrinkwrap work perfectly fine (better than this, depending on your metric), but it doesn't allow replacing libraries using LD_LIBRARY_PATH for testing purposes or other reasons. that's probably a rather rare thing to do, but if we can avoid baking such a difference in behavior into the core of nixos it's probably worth doing.
+Interesting approach - might be worth sharing the ideas with the GNU libc or musl mailing list.
+Maybe there's an idea here worth expanding to the linking specification.
 
-the guix approach probably has namespacing issues. if you use `dlmopen` to create different namespaces those will all use the same `ld.so.cache` the initial executable used, which can conflict with what the runpaths of the libraries being loaded into the namespace link to (thus reintroducing unstable locators!). it also requires a file in the filesystem, which comes with location issues (as discussed there), which comes with possible path traversal attacks and difficulties for downstream derivations that use eg buildEnv or other merging systems. the merging problems could all be fixed, but avoiding the altogether would be quite nice.
+Can you show using `readelf -x .secion-name` to demonstrate the output.
+
+here's a real question:
+If we are willing to patch the dynamic loader (ldso) -- why even put all this information into the single executable and have to muck with patchelf?
+
+This is the question I keep asking. We need to challenge the notion that we must even have a single binary.
+
+Very cool PR -- been enjoying following along your debugging adventures :)
