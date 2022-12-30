@@ -1,15 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.notion-client: init at 2.0.0
-Date: Fri, 30 Dec 2022 21:44:20 +0000
-Message-ID: <208390.merged.1672436660@nixpkgs.nixlore.dev>
-In-Reply-To: <208390@nixpkgs.nixlore.dev>
-References: <208390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xnec2c: init at 4.4.12
+Date: Fri, 30 Dec 2022 21:44:36 +0000
+Message-ID: <208365.rc1059527227@nixpkgs.nixlore.dev>
+In-Reply-To: <208365.patch.bab5a9ca87e0@nixpkgs.nixlore.dev>
+References: <208365@nixpkgs.nixlore.dev> <208365.patch.bab5a9ca87e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208390
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208365#discussion_r1059527227
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f47000809e838c90c9a1c39736a223fa5218b6c.
+> diff --git a/pkgs/applications/science/physics/xnec2c/default.nix b/pkgs/applications/science/physics/xnec2c/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, autoreconfHook
+> +, pkg-config
+> +, which
+> +, gtk3
+> +, openblas
+
+```suggestion
+, blas
+, lapack
+```
+That version uses the wrappers and makes it easy to switch out against other implementations.
