@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-wormhole-rs: 0.5.0 -> 0.6.0
-Date: Fri, 30 Dec 2022 11:59:15 +0000
-Message-ID: <207170.c1367881149@nixpkgs.nixlore.dev>
-In-Reply-To: <207170@nixpkgs.nixlore.dev>
-References: <207170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ulogd: init at 2.0.8
+Date: Fri, 30 Dec 2022 13:13:53 +0000
+Message-ID: <207453.merged.1672406033@nixpkgs.nixlore.dev>
+In-Reply-To: <207453@nixpkgs.nixlore.dev>
+References: <207453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207170#issuecomment-1367881149
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207453
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+Merged into master as 30307eba489f410f8f7aad23d62a3d797e9dd5d7.
