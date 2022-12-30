@@ -1,39 +1,83 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] hercules-ci-agent: Remove released patch
-Date: Fri, 30 Dec 2022 22:55:12 +0000
-Message-ID: <208421.patch.413c75fa1a6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] systemd: fix evaluation in pkgsCross.ghcjs.buildPackages
+Date: Fri, 30 Dec 2022 22:55:13 +0000
+Message-ID: <208421.patch.1ee0f4c2aa2f@nixpkgs.nixlore.dev>
 In-Reply-To: <208421@nixpkgs.nixlore.dev>
 References: <208421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208421/commits/413c75fa1a6d40385af396eb0755ad688b85a6a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208421/commits/1ee0f4c2aa2f6f70dca68c0d9bc51663a923bf2b
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix           | 10 ----------
- 1 file changed, 10 deletions(-)
+GHC's js backend depends on systemd via emscripten via closure compiler
+via jdk via cups. Before it fails to evaluate, though, since
+llvmPackages looks into `targetPackages.stdenv.cc` to determine which
+C++ library to use (something that should be rectified in the future).
+[Unfortunately], for `pkgsCross.ghcjs`, `stdenv.cc` throws which blows
+up evaluating `pkgsCross.buildPackages.llvmPackages.clang`.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c9609bd7b848..d95864a76617 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1456,16 +1456,6 @@ self: super: {
-   servant-swagger-ui-core = doJailbreak super.servant-swagger-ui-core;
+This is in principle unnecessary. We want to build
+`pkgsCross.ghcjs.buildPackages.haskell.compiler.native-bignum.ghcHEAD`
+which depends on `pkgsCross.ghcjs.buildPackages.systemd` which needs
+clang and friends only in `nativeBuildInputs`, so
+`pkgsCross.ghcjs.buildPackages.buildPackages.llvmPackages.clang`.
+Unfortunately, due to the nature of splicing, we first evaluate the
+“adjacent” derivation before we can access the spliced derivation we are
+actually interested in. If the former
+fails (`pkgsCross.ghcjs.buildPackages.llvmPackages.clang`), we can't do
+the latter.
+
+The solution is to just not rely on splicing in this case and take
+`buildPackages.llvmPackages.clang` directly (relative to
+`buildPackages.systemd` in this case!) which avoids the whole problem.
+
+[Unfortunately]: https://github.com/NixOS/nixpkgs/commit/c739c420db5b9d56c335414be1696c57f2dbbb6a#diff-3209527bd27cbc775f579b1e295b0264c850859c7245d526965cec456b8c70a4R61
+---
+ pkgs/os-specific/linux/systemd/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 91746b9f1090..4e3f3762370d 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -70,9 +70,16 @@
  
-   hercules-ci-agent = lib.pipe super.hercules-ci-agent [
--    (appendPatches [
--      # haskell-updates branch, will be merged in 0.9.10
--      (fetchpatch2 {
--        name = "hercules-ci-agent-cachix-1.1";
--        url = "https://github.com/hercules-ci/hercules-ci-agent/commit/b76d888548da37a96ae47f1be871de6605d38edd.patch";
--        sha256 = "sha256-kqEkDHbatcYS8LuQlGV/1j/6LXWviQoDQAHDr6DBbDU=";
--        stripLen = 1;
--        includes = [ "*.hs" ];
--      })
--    ])
-     (self.generateOptparseApplicativeCompletions [ "hercules-ci-agent" ])
-   ];
+   # the (optional) BPF feature requires bpftool, libbpf, clang and llvm-strip to be available during build time.
+   # Only libbpf should be a runtime dependency.
++  # Note: llvmPackages is explicitly taken from buildPackages instead of relying
++  # on splicing. Splicing will evaluate the adjacent (pkgsHostTarget) llvmPackages
++  # which is sometimes problematic: llvmPackages.clang looks at targetPackages.stdenv.cc
++  # which, in the unfortunate case of pkgsCross.ghcjs, `throw`s. If we explicitly
++  # take buildPackages.llvmPackages, this is no problem because
++  # `buildPackages.targetPackages.stdenv.cc == stdenv.cc` relative to us. Working
++  # around this is important, because systemd is in the dependency closure of
++  # GHC via emscripten and jdk.
+ , bpftools
+ , libbpf
+-, llvmPackages
+ 
+ , withAnalyze ? true
+ , withApparmor ? true
+@@ -86,7 +93,7 @@
+ , withHostnamed ? true
+ , withHwdb ? true
+ , withImportd ? !stdenv.hostPlatform.isMusl
+-, withLibBPF ? lib.versionAtLeast llvmPackages.clang.version "10.0"
++, withLibBPF ? lib.versionAtLeast buildPackages.llvmPackages.clang.version "10.0"
+ , withLocaled ? true
+ , withLogind ? true
+ , withMachined ? true
+@@ -368,8 +375,8 @@ stdenv.mkDerivation {
+     ]
+     ++ lib.optionals withLibBPF [
+       bpftools
+-      llvmPackages.clang
+-      llvmPackages.libllvm
++      buildPackages.llvmPackages.clang
++      buildPackages.llvmPackages.libllvm
+     ]
+   ;
  
