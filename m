@@ -1,104 +1,42 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Garage 0.8+ do not build on Darwin
-Date: Fri, 30 Dec 2022 14:09:45 +0000
-Message-ID: <208366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] molsketch: init at 0.7.3
+Date: Fri, 30 Dec 2022 14:10:23 +0000
+Message-ID: <208367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208366
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208367
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build `garage_0_8` introduced in this PR https://github.com/NixOS/nixpkgs/pull/196195 on Darwin (x86 or aarch64)
-2. failed tests
+###### Description of changes
+2d molecule editor
 
-### Build log
-```
+![image](https://user-images.githubusercontent.com/20619776/210079097-5bffc640-ce8b-49e3-9637-311da45ffec7.png)
 
-failures:
+###### Things done
 
----- k2v::item::test_items_and_indices stdout ----
-thread 'k2v::item::test_items_and_indices' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- admin::test_admin_bucket_perms stdout ----
-thread 'admin::test_admin_bucket_perms' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- k2v::poll::test_poll stdout ----
-thread 'k2v::poll::test_poll' panicked at 'Command exited with code 1: Could not assign garage node layout', src/garage/tests/common/ext/process.rs:46:31
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
----- k2v::batch::test_batch stdout ----
-thread 'k2v::batch::test_batch' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- bucket::test_bucket_all stdout ----
-thread 'bucket::test_bucket_all' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- k2v::item::test_item_return_format stdout ----
-thread 'k2v::item::test_item_return_format' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- k2v::errorcodes::test_error_codes stdout ----
-thread 'k2v::errorcodes::test_error_codes' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- k2v::simple::test_simple stdout ----
-thread 'k2v::simple::test_simple' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::list::test_listmultipart stdout ----
-thread 's3::list::test_listmultipart' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::list::test_listobjectsv1 stdout ----
-thread 's3::list::test_listobjectsv1' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::list::test_listobjectsv2 stdout ----
-thread 's3::list::test_listobjectsv2' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::multipart::test_uploadlistpart stdout ----
-thread 's3::multipart::test_uploadlistpart' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::multipart::test_uploadpartcopy stdout ----
-thread 's3::multipart::test_uploadpartcopy' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::objects::test_deleteobject stdout ----
-thread 's3::objects::test_deleteobject' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::objects::test_getobject stdout ----
-thread 's3::objects::test_getobject' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::objects::test_putobject stdout ----
-thread 's3::objects::test_putobject' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::simple::test_simple stdout ----
-thread 's3::simple::test_simple' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::streaming_signature::test_create_bucket_streaming stdout ----
-thread 's3::streaming_signature::test_create_bucket_streaming' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::streaming_signature::test_put_website_streaming stdout ----
-thread 's3::streaming_signature::test_put_website_streaming' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::streaming_signature::test_putobject_streaming stdout ----
-thread 's3::streaming_signature::test_putobject_streaming' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::website::test_website_s3_api stdout ----
-thread 's3::website::test_website_s3_api' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-
----- s3::website::test_website stdout ----
-thread 's3::website::test_website' panicked at 'Once instance has previously been poisoned', src/garage/tests/common/garage.rs:215:19
-```
-
-### Additional context
-
-I discussed with upstream and got this information:
-> Once instance was poisonned indicatez that the garage server launched for the tests stopped unexpectedly
-> Can be because the garage binary in $PATH isn't the correct one
-> (The integration tests spawns a separate process that acts as a garage server, the garage server itself is not embedded in the task so it uses exec)
-> If you want to debug more througklthoroughly, you can instrument the code of the integration testing framework in src/garage/tests
-
-### Notify maintainers
-
-@NickCao @0x4A6F @teutat3s
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/208366
+GitHub: https://github.com/NixOS/nixpkgs/pull/208367
+base-commit: e4c38ad4e69dc93c1366d576712f529585ec52ad
