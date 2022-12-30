@@ -1,27 +1,43 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.cryptography:_fix_invalid_platf?= =?utf-8?q?orm_for_Rust_on_cross-=E2=80=A6?=
-Date: Fri, 30 Dec 2022 21:00:20 +0000
-Message-ID: <208401.rc1059518627@nixpkgs.nixlore.dev>
-In-Reply-To: <208401.rc1059513733@nixpkgs.nixlore.dev>
-References: <208401@nixpkgs.nixlore.dev> <208401.rc1059513733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] doc: markdown transition fixes
+Date: Fri, 30 Dec 2022 21:01:39 +0000
+Message-ID: <208407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208401#discussion_r1059518627
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208407
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -47,9 +51,11 @@ buildPythonPackage rec {
-> [...]
->      cffi
->    ] ++ [
-> -    rustPlatform.cargoSetupHook
->      setuptools-rust
-> -  ] ++ (with rustPlatform; [ rust.cargo rust.rustc ]);
-> +    rustPlatform.cargoSetupHook
-> +    rustc
-> +    cargo
+###### Description of changes
 
-Or should this be propagated inputs for `setuptools-rust`?
+https://github.com/NixOS/nixpkgs/issues/175586#issuecomment-1368012288 reported problem for downstream users of the docs infra. changes to the option factories shouldn't be controversial, but the change to `_module.args` is different. not sure whether this is a good way to solve the problem, very much open to other ideas.
+
+should probably be backported to 22.11 in the end
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208407
+base-commit: c735db25e8fc3c4bb54d17db15d7049a3c593062
