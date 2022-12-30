@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: add wayland support and remove missing libGLES.so error
-Date: Fri, 30 Dec 2022 13:23:54 +0000
-Message-ID: <208361.c1367918705@nixpkgs.nixlore.dev>
-In-Reply-To: <208361@nixpkgs.nixlore.dev>
-References: <208361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] makePkgconfigItem: fix cross
+Date: Fri, 30 Dec 2022 13:25:39 +0000
+Message-ID: <208362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208361#issuecomment-1367918705
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208362
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-22.11`, triggered by a label in #208358.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1624
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208362
+base-commit: 913a47cd064cc06440ea84e5e0452039a85781f0
