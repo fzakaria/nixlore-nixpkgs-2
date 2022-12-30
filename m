@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.azure-mgmt-containerservice: 21.0.0 -> 21.1.0
-Date: Fri, 30 Dec 2022 08:10:30 +0000
-Message-ID: <208325.patch.899dbfd561e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.azure-mgmt-containerservice: add changelog to meta
+Date: Fri, 30 Dec 2022 08:10:31 +0000
+Message-ID: <208325.patch.d969909f3f1a@nixpkgs.nixlore.dev>
 In-Reply-To: <208325@nixpkgs.nixlore.dev>
 References: <208325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208325/commits/899dbfd561e3111d217896e63cf43b1a6563e02f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208325/commits/d969909f3f1a8af3c85d0daa8704199ad789617e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/azure-mgmt-containerservice/default.nix       | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-index 77db6ebc714f..114eaf3c9c49 100644
+index 114eaf3c9c49..726984df9803 100644
 --- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-containerservice";
--  version = "21.0.0";
-+  version = "21.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    hash = "sha256-9Jhhd/qmphNnmWphXtFr6V52WA7KtKA8lI6cKsdGsOE=";
-+    hash = "sha256-5EOythXO7spLzzlqDWrwcdkkJAMH9W8OBv96rYaWxAY=";
+@@ -39,6 +39,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "This is the Microsoft Azure Container Service Management Client Library";
+     homepage = "https://github.com/Azure/azure-sdk-for-python";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-containerservice_${version}/sdk/containerservice/azure-mgmt-containerservice/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ maxwilson ];
    };
- 
-   propagatedBuildInputs = [
