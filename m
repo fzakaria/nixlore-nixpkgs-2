@@ -1,31 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fxload:_updated_to_newer_version_from_libusb1?= =?utf-8?q?=E2=80=99s_examples?=
-Date: Fri, 30 Dec 2022 16:47:28 +0000
-Message-ID: <208253.rc1059460555@nixpkgs.nixlore.dev>
-In-Reply-To: <208253.rc1059108321@nixpkgs.nixlore.dev>
-References: <208253@nixpkgs.nixlore.dev> <208253.rc1059108321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wargus: remove download of data files
+Date: Fri, 30 Dec 2022 16:49:24 +0000
+Message-ID: <208180.rc1059461125@nixpkgs.nixlore.dev>
+In-Reply-To: <208180.rc1059063458@nixpkgs.nixlore.dev>
+References: <208180@nixpkgs.nixlore.dev> <208180.rc1059063458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208253#discussion_r1059460555
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208180#discussion_r1059461125
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
-> @@ -1,37 +1,30 @@
+> diff --git a/pkgs/games/wargus/default.nix b/pkgs/games/wargus/default.nix
+> @@ -1,27 +1,26 @@
 > [...]
-> +, libusb1
-> +}:
->  
->  stdenv.mkDerivation rec {
->    pname = "fxload";
-> -  version = "2002.04.11";
-> +  version = libusb1.version;
-> +  libusb = libusb1.override { withExamples = true; };
+> -    url = "https://archive.org/download/warcraft-ii-tides-of-darkness_202105/Warcess.zip";
+> -    sha256 = "0yxgvf8xpv1w2bjmny4a38pa3xcdgqckk9abj21ilkc5zqzqmm9b";
+> +  dataDownload = requireFile {
+> +    message = ''
+> +      Provide a Warcraft II CD-ROM image.
+> +    '';
+> +    name = "WC2BTDP01.iso";
+> +    sha256 = "0wc4wqb9afxykah8lq1jw0sl564j5gs1shrr67cflfsaiscr4qxm";
 
-> @lilyinstarlight made the change…quite a weird syntax to be honest, i’m still not 100% sure how it works. seems `passthru` object have specific handling. quite anti pattern in functional programming
-
-It's actually a shorthand for `passthru = { libusb = [...]; }`. There's no special handling, just a bit of a wacky syntax. It would work with any nested attrs, not just `passthru`
-
-Edit: See the `{ foo.bar = 1; }` example at https://nixos.org/manual/nix/stable/language/index.html
+You'll need to instruct the user to run wartool on the datafiles themselves.
