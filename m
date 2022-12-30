@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php80Extensions.blackfire: 1.78.1 -> 1.86.3
-Date: Fri, 30 Dec 2022 23:44:04 +0000
-Message-ID: <207765.r1233313126@nixpkgs.nixlore.dev>
-In-Reply-To: <207765@nixpkgs.nixlore.dev>
-References: <207765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-screenshooter: 1.9.11 -> 1.10.1
+Date: Fri, 30 Dec 2022 23:50:49 +0000
+Message-ID: <207678.c1368125986@nixpkgs.nixlore.dev>
+In-Reply-To: <207678@nixpkgs.nixlore.dev>
+References: <207678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207765#pullrequestreview-1233313126
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207678#issuecomment-1368125986
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks !
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1627
