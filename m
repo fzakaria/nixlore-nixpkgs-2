@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide: remove issue #56943 workarounds
-Date: Fri, 30 Dec 2022 16:00:44 +0000
-Message-ID: <208268.r1233155871@nixpkgs.nixlore.dev>
-In-Reply-To: <208268@nixpkgs.nixlore.dev>
-References: <208268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-bin: 7.3.3 -> 7.4.3
+Date: Fri, 30 Dec 2022 16:10:36 +0000
+Message-ID: <208091.r1233160059@nixpkgs.nixlore.dev>
+In-Reply-To: <208091@nixpkgs.nixlore.dev>
+References: <208091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268#pullrequestreview-1233155871
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208091#pullrequestreview-1233160059
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Builds and works on `aarch64-darwin`. Thank you!
+
+Reviewed-by: tricktron <tricktron@users.noreply.github.com>
