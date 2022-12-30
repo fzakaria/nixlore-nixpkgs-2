@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtbase depends on gdb via valgrind
-Date: Fri, 30 Dec 2022 14:18:11 +0000
-Message-ID: <208246.c1367943386@nixpkgs.nixlore.dev>
-In-Reply-To: <208246@nixpkgs.nixlore.dev>
-References: <208246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kitty: 0.26.2 -> 0.26.5
+Date: Fri, 30 Dec 2022 14:21:34 +0000
+Message-ID: <208251.rc1059408964@nixpkgs.nixlore.dev>
+In-Reply-To: <208251.rc1059225955@nixpkgs.nixlore.dev>
+References: <208251@nixpkgs.nixlore.dev> <208251.rc1059225955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208246#issuecomment-1367943386
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208251#discussion_r1059408964
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should have been a build time dependency for qtbase. And as it is only referenced in dev output, it should normally not be referenced in system closures, except for issues like https://github.com/NixOS/nixpkgs/pull/192778
- 
-Edit, quazip wasn't fixed by that, https://github.com/NixOS/nixpkgs/pull/192778#issuecomment-1257003631. let me look into it tomorrow.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1886,7 +1886,7 @@ with pkgs;
+>  
+>    kitty = callPackage ../applications/terminal-emulators/kitty {
+
+Done.
