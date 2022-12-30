@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkgmap-splitter: 652 -> 653
-Date: Fri, 30 Dec 2022 13:14:19 +0000
-Message-ID: <208331.merged.1672406059@nixpkgs.nixlore.dev>
-In-Reply-To: <208331@nixpkgs.nixlore.dev>
-References: <208331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: 2.0.3-543 -> 3.0.0-565
+Date: Fri, 30 Dec 2022 13:18:41 +0000
+Message-ID: <208321.r1233081666@nixpkgs.nixlore.dev>
+In-Reply-To: <208321@nixpkgs.nixlore.dev>
+References: <208321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208331
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208321#pullrequestreview-1233081666
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3d2a34b1b3aa679979b10a0c939658a1582b0f9.
+Approved.
+
+Reviewed-by: fee1-dead <fee1-dead@users.noreply.github.com>
