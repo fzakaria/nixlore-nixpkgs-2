@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghostie: init at 0.2.1
-Date: Fri, 30 Dec 2022 23:15:07 +0000
-Message-ID: <208375.r1233309801@nixpkgs.nixlore.dev>
-In-Reply-To: <208375@nixpkgs.nixlore.dev>
-References: <208375@nixpkgs.nixlore.dev>
+Subject: Re: Build clang package with PGO
+Date: Fri, 30 Dec 2022 23:16:57 +0000
+Message-ID: <208188.c1368120536@nixpkgs.nixlore.dev>
+In-Reply-To: <208188@nixpkgs.nixlore.dev>
+References: <208188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208375#pullrequestreview-1233309801
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208188#issuecomment-1368120536
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+FWIW, the community explicitly made the decision to turn off PGO in GCC in order to have proper reproducibility: https://github.com/NixOS/nixpkgs/pull/112928
