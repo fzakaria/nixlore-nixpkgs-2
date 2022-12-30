@@ -1,19 +1,27 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skaffold: 2.0.3 -> 2.0.4
-Date: Fri, 30 Dec 2022 09:31:25 +0000
-Message-ID: <208097.r1232973105@nixpkgs.nixlore.dev>
-In-Reply-To: <208097@nixpkgs.nixlore.dev>
-References: <208097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kasmweb: init at 1.12.0
+Date: Fri, 30 Dec 2022 09:37:41 +0000
+Message-ID: <208196.rc1059312428@nixpkgs.nixlore.dev>
+In-Reply-To: <208196.rc1058928700@nixpkgs.nixlore.dev>
+References: <208196@nixpkgs.nixlore.dev> <208196.rc1058928700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208097#pullrequestreview-1232973105
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208196#discussion_r1059312428
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/kasmweb.nix b/nixos/modules/services/web-apps/kasmweb.nix
+> @@ -0,0 +1,342 @@
+> [...]
+> +    system.activationScripts.kasmweb-make-ready = let
+> +      docker = config.virtualisation.oci-containers.backend;
+> +      dockerBin = "${pkgs.${docker}}/bin/${docker}";
+> +      api_hostname = "kasm_api";
+> +      manager_hostname = "kasm_proxy";
+> +      sed = "${pkgs.gnused}/bin/sed";
+> +    in ''
+> +      mkdir -p ${cfg.datastorePath}/log
 
-Did not tested but diff, changelog and ofborg LGTM.
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Ok. I'll start by shipping the shell script as a separate file.
