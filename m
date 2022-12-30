@@ -1,13 +1,13 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] Update haskellPackages including a bump of Hackage and Stackage pin
-Date: Thu, 29 Dec 2022 15:00:47 +0000
-Message-ID: <122117.rc1059000076@nixpkgs.nixlore.dev>
+Date: Fri, 30 Dec 2022 10:55:26 +0000
+Message-ID: <122117.rc1059339885@nixpkgs.nixlore.dev>
 In-Reply-To: <122117.rc1058479008@nixpkgs.nixlore.dev>
 References: <122117@nixpkgs.nixlore.dev> <122117.rc1058479008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122117#discussion_r1059000076
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122117#discussion_r1059339885
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# See: https://github.com/NixOS/nixpkgs/pull/122023
 > +export LC_ALL=C.UTF-8
 
-Ah, sorry. Then it’s not nixos in your case. Anyway: The question is: Is there a reasonable encoding that we can expect to find on every system? I guess en_US.UTF-8 is the safest bet? At least better than what we have?
+`en_US.UTF-8` is relatively likely to not be present on NixOS systems nowadays. Plain `C` should be present on any POSIX-conformant system? `C.UTF-8` doesn't exist on macOS where `en_US.UTF-8` is always available though.
