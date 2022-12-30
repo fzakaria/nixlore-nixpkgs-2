@@ -1,24 +1,19 @@
-From: "sir4ur0n" <sir4ur0n@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Create a `code-maat` package
-Date: Fri, 30 Dec 2022 10:43:02 +0000
-Message-ID: <208339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wslu: 4.0.0 -> 4.1.0
+Date: Fri, 30 Dec 2022 10:43:52 +0000
+Message-ID: <208305.c1367851110@nixpkgs.nixlore.dev>
+In-Reply-To: <208305@nixpkgs.nixlore.dev>
+References: <208305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208339
-X-GitHub-Login: sir4ur0n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208305#issuecomment-1367851110
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-[Code Maat](https://github.com/adamtornhill/code-maat) is a command line tool used to mine and analyze data from version-control systems (VCS).
+Result of `nixpkgs-review pr 208305` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  1 package built:
 
-* homepage URL: https://github.com/adamtornhill/code-maat
-* source URL: https://github.com/adamtornhill/code-maat
-* license: [GNU General Public License v3.0](http://www.gnu.org/licenses/gpl.html)
-* platforms: all (executable JAR)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/208339
+- wslu
