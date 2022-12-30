@@ -1,39 +1,42 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "nuttycom" <nuttycom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyPackages.rails-html-sanitizer: 1.4.3 -> 1.4.4
-Date: Fri, 30 Dec 2022 23:41:54 +0000
-Message-ID: <208427.patch.baeb8f89f72c@nixpkgs.nixlore.dev>
-In-Reply-To: <208427@nixpkgs.nixlore.dev>
-References: <208427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add a patch to allow `true-name` to build with current template-haskell.
+Date: Fri, 30 Dec 2022 23:42:19 +0000
+Message-ID: <208428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208427/commits/baeb8f89f72c5f9420b2496c7a5b69702275d280
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208428
+X-GitHub-Login: nuttycom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-23517, CVE-2022-23518, CVE-2022-23519 and CVE-2022-23520.
+###### Description of changes
 
-https://github.com/rails/rails-html-sanitizer/releases/tag/v1.4.4
-(cherry picked from commit c8980dbb3edf5312e932f0c1a2d54c001cc364f6)
+This patches the Haskell `true-name` package to build with current ghc versions available from nixpkgs.
+The patch includes the updates included in the 0.1.0.4 version of `true-name` (which has never had a Hackage release) and also applies https://github.com/liyang/true-name/pull/4.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/ruby-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index d702c04dac15..2b5d1349d177 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -2442,10 +2442,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1mj0b7ay10a2fgwj70kjw7mlyrp7a5la8lx8zmwhy40bkansdfrf";
-+      sha256 = "sha256-iV0Mh6K2YjiR6FwdUHx/FqzaTnfZRpL1N981unE5i9U=";
-       type = "gem";
-     };
--    version = "1.4.3";
-+    version = "1.4.4";
-   };
-   rainbow = {
-     groups = ["default"];
+GitHub: https://github.com/NixOS/nixpkgs/pull/208428
+base-commit: cd202151e97f9308f5d4119deec062ce6fe741ba
