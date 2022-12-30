@@ -1,19 +1,19 @@
-From: "ErinvanderVeen" <ErinvanderVeen@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] olive-editor: resolve missing QPainterPath issue
-Date: Fri, 30 Dec 2022 13:53:56 +0000
-Message-ID: <208285.r1233097674@nixpkgs.nixlore.dev>
-In-Reply-To: <208285@nixpkgs.nixlore.dev>
-References: <208285@nixpkgs.nixlore.dev>
+Subject: Re: qtbase depends on gdb via valgrind
+Date: Fri, 30 Dec 2022 14:06:30 +0000
+Message-ID: <208246.c1367937787@nixpkgs.nixlore.dev>
+In-Reply-To: <208246@nixpkgs.nixlore.dev>
+References: <208246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208285#pullrequestreview-1233097674
-X-GitHub-Login: ErinvanderVeen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208246#issuecomment-1367937787
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@milahu The inputs are only propagated in the `dev` output and that's what other packages use.
 
-As the author of this commit, I think these changes satisfy the criteria for backports.
+I only came across this because I found gdb in my system closure. `nix why-depends` showed \<the package\> -> quazip -> qtbase -> valgrind -> gdb
 
-Reviewed-by: ErinvanderVeen <ErinvanderVeen@users.noreply.github.com>
+@NickCao why did you add valgrind to qt6's propagatedBuildInputs?
