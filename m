@@ -1,40 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils: gold is not available for riscv target
-Date: Fri, 30 Dec 2022 05:44:16 +0000
-Message-ID: <208318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils: gold is not available for riscv target
+Date: Fri, 30 Dec 2022 05:44:17 +0000
+Message-ID: <208318.patch.54362c797c75@nixpkgs.nixlore.dev>
+In-Reply-To: <208318@nixpkgs.nixlore.dev>
+References: <208318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208318/commits/54362c797c75c0926021f8302a4874175a39d623
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes https://github.com/NixOS/nixpkgs/issues/207672
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208318
-base-commit: 215933a9387c7d9c57babb6246003ba39896b5d5
+ pkgs/development/tools/misc/binutils/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index c1c7da574444..3d53c5122f00 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -1,5 +1,5 @@
+ let
+-  execFormatIsELF = platform: platform.parsed.kernel.execFormat.name == "elf";
++  withGold = platform: platform.parsed.kernel.execFormat.name == "elf" && !platform.isRiscV;
+ in
+ 
+ { stdenv
+@@ -18,7 +18,7 @@ in
+ , texinfo
+ , zlib
+ 
+-, enableGold ? execFormatIsELF stdenv.targetPlatform
++, enableGold ? withGold stdenv.targetPlatform
+ , enableShared ? !stdenv.hostPlatform.isStatic
+   # WARN: Enabling all targets increases output size to a multiple.
+ , withAllTargets ? false
+@@ -26,7 +26,7 @@ in
+ 
+ # WARN: configure silently disables ld.gold if it's unsupported, so we need to
+ # make sure that intent matches result ourselves.
+-assert enableGold -> execFormatIsELF stdenv.targetPlatform;
++assert enableGold -> withGold stdenv.targetPlatform;
+ 
+ 
+ let
