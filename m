@@ -1,52 +1,48 @@
-From: "David Anderson" <dave@natulte.net>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fwupd: allow customization of uefi_capsule.conf.
-Date: Fri, 30 Dec 2022 08:12:55 +0000
-Message-ID: <208326.patch.be04ea8b0228@nixpkgs.nixlore.dev>
-In-Reply-To: <208326@nixpkgs.nixlore.dev>
-References: <208326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdb: backport readline-8.2 fix
+Date: Fri, 30 Dec 2022 08:17:13 +0000
+Message-ID: <208327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208326/commits/be04ea8b02284d28498ada207fb8ad5d293cda8d
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208327
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: David Anderson <dave@natulte.net>
----
- nixos/modules/services/hardware/fwupd.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Without the change gdb fails build on `readline-8.2` as:
 
-diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
-index 8d7651f97c39..4de2a5faa27f 100644
---- a/nixos/modules/services/hardware/fwupd.nix
-+++ b/nixos/modules/services/hardware/fwupd.nix
-@@ -19,10 +19,11 @@ let
-       };
-     };
-     "fwupd/uefi_capsule.conf" = {
--      source = pkgs.writeText "uefi_capsule.conf" ''
--        [uefi_capsule]
--        OverrideESPMountPoint=${config.boot.loader.efi.efiSysMountPoint}
--      '';
-+      source = format.generate "uefi_capsule.conf" {
-+        uefi_capsule = {
-+          OverrideESPMountPoint = config.boot.loader.efi.efiSysMountPoint;
-+        } // cfg.uefiCapsuleSettings;
-+      };
-     };
-   };
- 
-@@ -134,6 +135,12 @@ in {
-           Configurations for the fwupd daemon.
-         '';
-       };
-+
-+      uefiCapsuleSettings = mkOption {
-+        type = format.type.nestedTypes.elemType;
-+        default = {};
-+        description = lib.mdDoc "Settings for uefi_capsule.conf";
-+      };
-     };
-   };
- 
+    ../../gdb/completer.c: In function 'char* gdb_completion_word_break_characters_throw()':
+    ../../gdb/completer.c:2014:10: error: invalid conversion from 'const char*' to 'char*' [-fpermissive]
+     2014 |   return rl_completer_word_break_characters;
+          |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+          |          |
+          |          const char*
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208327
+base-commit: a760f99e225f58b31950169363d067609f716a01
