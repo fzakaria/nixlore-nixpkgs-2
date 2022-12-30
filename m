@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.labelbox: 3.33.1 -> 3.34.0
-Date: Fri, 30 Dec 2022 12:38:31 +0000
-Message-ID: <208357.patch.e2cb520d80c6@nixpkgs.nixlore.dev>
-In-Reply-To: <208357@nixpkgs.nixlore.dev>
-References: <208357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wargus: remove download of data files
+Date: Fri, 30 Dec 2022 12:39:19 +0000
+Message-ID: <208180.rc1059373090@nixpkgs.nixlore.dev>
+In-Reply-To: <208180.rc1059063458@nixpkgs.nixlore.dev>
+References: <208180@nixpkgs.nixlore.dev> <208180.rc1059063458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208357/commits/e2cb520d80c612868252df917a1822e5c45a07ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208180#discussion_r1059373090
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/labelbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/wargus/default.nix b/pkgs/games/wargus/default.nix
+> @@ -1,27 +1,26 @@
+> [...]
+> -    url = "https://archive.org/download/warcraft-ii-tides-of-darkness_202105/Warcess.zip";
+> -    sha256 = "0yxgvf8xpv1w2bjmny4a38pa3xcdgqckk9abj21ilkc5zqzqmm9b";
+> +  dataDownload = requireFile {
+> +    message = ''
+> +      Provide a Warcraft II CD-ROM image.
+> +    '';
+> +    name = "WC2BTDP01.iso";
+> +    sha256 = "0wc4wqb9afxykah8lq1jw0sl564j5gs1shrr67cflfsaiscr4qxm";
 
-diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
-index 15c533c91fce..3e5efd48e9c7 100644
---- a/pkgs/development/python-modules/labelbox/default.nix
-+++ b/pkgs/development/python-modules/labelbox/default.nix
-@@ -28,7 +28,7 @@
- 
- buildPythonPackage rec {
-   pname = "labelbox";
--  version = "3.33.1";
-+  version = "3.34.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "Labelbox";
-     repo = "labelbox-python";
-     rev = "refs/tags/v.${version}";
--    hash = "sha256-lYhgBELeVtNUp6ZvcSTIeKp2YkaGt6MH8BbzSERGHXw=";
-+    hash = "sha256-x/XvcGiFS//f/le3JAd2n/tuUy9MBrCsISpkIkCCNis=";
-   };
- 
-   postPatch = ''
+Is the original PR not working for you? It still does for me. It took a few days to figure it out.
