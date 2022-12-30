@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgnord: init at 0.1.10
-Date: Fri, 30 Dec 2022 21:04:44 +0000
-Message-ID: <208333.rc1059519411@nixpkgs.nixlore.dev>
-In-Reply-To: <208333.patch.deead5ccfa24@nixpkgs.nixlore.dev>
-References: <208333@nixpkgs.nixlore.dev> <208333.patch.deead5ccfa24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalanchego: init at 1.9.7
+Date: Fri, 30 Dec 2022 21:05:42 +0000
+Message-ID: <208376.rc1059519594@nixpkgs.nixlore.dev>
+In-Reply-To: <208376.patch.f2c75f068dad@nixpkgs.nixlore.dev>
+References: <208376@nixpkgs.nixlore.dev> <208376.patch.f2c75f068dad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208333#discussion_r1059519411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208376#discussion_r1059519594
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/wgnord/default.nix b/pkgs/applications/networking/wgnord/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/applications/networking/avalanchego/default.nix b/pkgs/applications/networking/avalanchego/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +      --replace '$conf_dir/countries.txt' "$out/share/countries.txt" \
-> +      --replace '$conf_dir/countries_iso31662.txt' "$out/share/countries_iso31662.txt"
-> +  '';
+> +  src = fetchFromGitHub {
+> +    owner = "ava-labs";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-Uim2Q3LvNEV0C5/gFdAiXKy2oKbhhc/ifRyz5BIh6zE=";
+> +  };
 > +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    install -Dm755 ${pname} -t $out/bin/
+> +  # go mod vendor has a bug, see: golang/go#57529
 
 ```suggestion
-    install -Dm755 wgnord -t $out/bin/
+  # go mod vendor has a bug, see: https://github.com/golang/go/issues/57529
 ```
