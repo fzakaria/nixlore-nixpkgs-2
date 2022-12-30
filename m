@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cloudflared: wait for network-online.target
-Date: Fri, 30 Dec 2022 22:32:45 +0000
-Message-ID: <208377.rc1059536967@nixpkgs.nixlore.dev>
-In-Reply-To: <208377.patch.b8ac7d3f120a@nixpkgs.nixlore.dev>
-References: <208377@nixpkgs.nixlore.dev> <208377.patch.b8ac7d3f120a@nixpkgs.nixlore.dev>
+Date: Fri, 30 Dec 2022 22:36:27 +0000
+Message-ID: <208377.rc1059537673@nixpkgs.nixlore.dev>
+In-Reply-To: <208377.rc1059536967@nixpkgs.nixlore.dev>
+References: <208377@nixpkgs.nixlore.dev> <208377.rc1059536967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208377#discussion_r1059536967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208377#discussion_r1059537673
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -            after = [ "network.target" ];
 > +            after = [ "network-online.target" ];
 
-I'm reading https://www.freedesktop.org/software/systemd/man/systemd.special.html and wonder whether network.target should not be removed here (just append network-online.target). Thoughts?
+The idea being that After=network.target will ensure proper shutdown of the service when the system gets powered off. I'm not sure what network-online.target does there. I'm guessing NOP?
