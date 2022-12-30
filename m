@@ -1,176 +1,394 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] modules: add mkAliasOptionModuleMD
-Date: Fri, 30 Dec 2022 21:01:40 +0000
-Message-ID: <208407.patch.ecd5063d6bf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] modules: add mkPackageOptionMD
+Date: Fri, 30 Dec 2022 21:01:41 +0000
+Message-ID: <208407.patch.96bf046aca2e@nixpkgs.nixlore.dev>
 In-Reply-To: <208407@nixpkgs.nixlore.dev>
 References: <208407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208407/commits/ecd5063d6bf06b83adc9a6949293f7a071d87655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208407/commits/96bf046aca2e2076b30089e7c9e5b2c2708ee877
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mkAliasOptionModule should not default to mdDoc descriptions because
-that can break out-of-tree users of documentation infrastructure. add an
-explicitly-MD variant for now, to be removed some time after the MD
-transition is complete.
+another transitional option factory, like mkAliasOptionModuleMD.
 ---
- lib/default.nix                                 |  3 ++-
- lib/modules.nix                                 | 13 +++++++++++--
- nixos/lib/make-options-doc/mergeJSON.py         |  8 +++++---
- nixos/modules/config/users-groups.nix           |  4 ++--
- nixos/modules/rename.nix                        |  2 +-
- nixos/modules/services/networking/ssh/sshd.nix  |  4 ++--
- nixos/modules/services/torrent/transmission.nix |  4 ++--
- nixos/modules/services/x11/picom.nix            |  2 +-
- 8 files changed, 26 insertions(+), 14 deletions(-)
+ lib/default.nix                                      |  2 +-
+ lib/options.nix                                      |  7 ++++++-
+ .../development/option-declarations.section.md       |  4 +++-
+ .../development/option-declarations.section.xml      | 12 +++++++++++-
+ nixos/lib/make-options-doc/mergeJSON.py              |  1 +
+ nixos/modules/misc/documentation.nix                 |  2 +-
+ nixos/modules/programs/_1password-gui.nix            |  2 +-
+ nixos/modules/programs/_1password.nix                |  2 +-
+ nixos/modules/programs/flashrom.nix                  |  2 +-
+ nixos/modules/programs/skim.nix                      |  4 ++--
+ nixos/modules/programs/streamdeck-ui.nix             |  2 +-
+ nixos/modules/services/databases/dgraph.nix          |  2 +-
+ nixos/modules/services/mail/listmonk.nix             |  2 +-
+ nixos/modules/services/misc/input-remapper.nix       |  2 +-
+ nixos/modules/services/misc/polaris.nix              |  2 +-
+ nixos/modules/services/networking/openconnect.nix    |  2 +-
+ nixos/modules/services/networking/shellhub-agent.nix |  2 +-
+ nixos/modules/services/networking/vdirsyncer.nix     |  2 +-
+ nixos/modules/services/networking/webhook.nix        |  2 +-
+ nixos/modules/services/torrent/transmission.nix      |  2 +-
+ .../services/x11/window-managers/katriawm.nix        |  4 ++--
+ nixos/modules/services/x11/window-managers/qtile.nix |  2 +-
+ nixos/modules/system/boot/systemd/initrd.nix         |  2 +-
+ 23 files changed, 42 insertions(+), 24 deletions(-)
 
 diff --git a/lib/default.nix b/lib/default.nix
-index f0f136adbc41..b23bb418a0b6 100644
+index b23bb418a0b6..9c7ef2cdc7e9 100644
 --- a/lib/default.nix
 +++ b/lib/default.nix
-@@ -130,7 +130,8 @@ let
-       mkAliasAndWrapDefinitions fixMergeModules mkRemovedOptionModule
-       mkRenamedOptionModule mkRenamedOptionModuleWith
-       mkMergedOptionModule mkChangedOptionModule
--      mkAliasOptionModule mkDerivedConfig doRename;
-+      mkAliasOptionModule mkDerivedConfig doRename
-+      mkAliasOptionModuleMD;
-     inherit (self.options) isOption mkEnableOption mkSinkUndeclaredOptions
-       mergeDefaultOption mergeOneOption mergeEqualOption mergeUniqueOption
-       getValues getFiles
-diff --git a/lib/modules.nix b/lib/modules.nix
-index caabfee5710e..166c24a3a055 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1108,6 +1108,15 @@ rec {
-     visible = true;
-     warn = false;
-     use = id;
-+    wrapDescription = lib.id;
-+  };
+@@ -138,7 +138,7 @@ let
+       optionAttrSetToDocList optionAttrSetToDocList'
+       scrubOptionValue literalExpression literalExample literalDocBook
+       showOption showOptionWithDefLocs showFiles
+-      unknownModule mkOption mkPackageOption
++      unknownModule mkOption mkPackageOption mkPackageOptionMD
+       mdDoc literalMD;
+     inherit (self.types) isType setType defaultTypeMerge defaultFunctor
+       isOptionType mkOptionType;
+diff --git a/lib/options.nix b/lib/options.nix
+index 9425e803c056..ce66bfb9d5d9 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -136,7 +136,7 @@ rec {
+       let default' = if !isList default then [ default ] else default;
+       in mkOption {
+         type = lib.types.package;
+-        description = lib.mdDoc "The ${name} package to use.";
++        description = "The ${name} package to use.";
+         default = attrByPath default'
+           (throw "${concatStringsSep "." default'} cannot be found in pkgs") pkgs;
+         defaultText = literalExpression ("pkgs." + concatStringsSep "." default');
+@@ -144,6 +144,11 @@ rec {
+           (if isList example then "pkgs." + concatStringsSep "." example else example);
+       };
+ 
++  /* Like mkPackageOption, but emit an mdDoc description instead of DocBook. */
++  mkPackageOptionMD = args: name: extra:
++    let option = mkPackageOption args name extra;
++    in option // { description = lib.mdDoc option.description; };
 +
-+  /* Transitional version of mkAliasOptionModule that uses MD docs. */
-+  mkAliasOptionModuleMD = from: to: doRename {
-+    inherit from to;
-+    visible = true;
-+    warn = false;
-+    use = id;
-   };
+   /* This option accepts anything, but it does not produce any result.
  
-   /* mkDerivedConfig : Option a -> (a -> Definition b) -> Definition b
-@@ -1130,7 +1139,7 @@ rec {
-       (opt.highestPrio or defaultOverridePriority)
-       (f opt.value);
+      This is useful for sharing a module across different module sets
+diff --git a/nixos/doc/manual/development/option-declarations.section.md b/nixos/doc/manual/development/option-declarations.section.md
+index f89aae573068..aa747f47c9c8 100644
+--- a/nixos/doc/manual/development/option-declarations.section.md
++++ b/nixos/doc/manual/development/option-declarations.section.md
+@@ -88,7 +88,7 @@ lib.mkOption {
+ }
+ ```
  
--  doRename = { from, to, visible, warn, use, withPriority ? true }:
-+  doRename = { from, to, visible, warn, use, withPriority ? true, wrapDescription ? lib.mdDoc }:
-     { config, options, ... }:
-     let
-       fromOpt = getAttrFromPath from options;
-@@ -1141,7 +1150,7 @@ rec {
-     {
-       options = setAttrByPath from (mkOption {
-         inherit visible;
--        description = lib.mdDoc "Alias of {option}`${showOption to}`.";
-+        description = wrapDescription "Alias of {option}`${showOption to}`.";
-         apply = x: use (toOf config);
-       } // optionalAttrs (toType != null) {
-         type = toType;
+-### `mkPackageOption` {#sec-option-declarations-util-mkPackageOption}
++### `mkPackageOption`, `mkPackageOptionMD` {#sec-option-declarations-util-mkPackageOption}
+ 
+ Usage:
+ 
+@@ -106,6 +106,8 @@ The second argument is the name of the option, used in the description "The \<na
+ 
+ You can omit the default path if the name of the option is also attribute path in nixpkgs.
+ 
++During the transition to CommonMark documentation `mkPackageOption` creates an option with a DocBook description attribute, once the transition is completed it will create a CommonMark description instead. `mkPackageOptionMD` always creates an option with a CommonMark description attribute and will be removed some time after the transition is completed.
++
+ ::: {#ex-options-declarations-util-mkPackageOption .title}
+ Examples:
+ 
+diff --git a/nixos/doc/manual/from_md/development/option-declarations.section.xml b/nixos/doc/manual/from_md/development/option-declarations.section.xml
+index 2e6a12d53095..cc4893939c28 100644
+--- a/nixos/doc/manual/from_md/development/option-declarations.section.xml
++++ b/nixos/doc/manual/from_md/development/option-declarations.section.xml
+@@ -138,7 +138,8 @@ lib.mkOption {
+ }
+ </programlisting>
+       <section xml:id="sec-option-declarations-util-mkPackageOption">
+-        <title><literal>mkPackageOption</literal></title>
++        <title><literal>mkPackageOption</literal>,
++        <literal>mkPackageOptionMD</literal></title>
+         <para>
+           Usage:
+         </para>
+@@ -172,6 +173,15 @@ mkPackageOption pkgs &quot;name&quot; { default = [ &quot;path&quot; &quot;in&qu
+           You can omit the default path if the name of the option is
+           also attribute path in nixpkgs.
+         </para>
++        <para>
++          During the transition to CommonMark documentation
++          <literal>mkPackageOption</literal> creates an option with a
++          DocBook description attribute, once the transition is
++          completed it will create a CommonMark description instead.
++          <literal>mkPackageOptionMD</literal> always creates an option
++          with a CommonMark description attribute and will be removed
++          some time after the transition is completed.
++        </para>
+         <anchor xml:id="ex-options-declarations-util-mkPackageOption" />
+         <para>
+           Examples:
 diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
-index 750cd24fc653..1e06fe92a223 100644
+index 1e06fe92a223..7b14af40c313 100644
 --- a/nixos/lib/make-options-doc/mergeJSON.py
 +++ b/nixos/lib/make-options-doc/mergeJSON.py
-@@ -306,14 +306,16 @@ if hasDocBookErrors:
-     print("Explanation: The documentation contains descriptions, examples, or defaults written in DocBook. " +
-         "NixOS is in the process of migrating from DocBook to Markdown, and " +
-         "DocBook is disallowed for in-tree modules. To change your contribution to "+
--        "use Markdown, apply mdDoc and literalMD. For example:\n" +
-+        "use Markdown, apply mdDoc and literalMD and use the *MD variants of option creation " +
-+        "functions where they are available. For example:\n" +
+@@ -315,6 +315,7 @@ if hasDocBookErrors:
+         "  };\n" +
          "\n" +
-         "  example.foo = mkOption {\n" +
-         "    description = lib.mdDoc ''your description'';\n" +
-         "    defaultText = lib.literalMD ''your description of default'';\n" +
--        "  }\n" +
-+        "  };\n" +
-         "\n" +
--        "  example.enable = mkEnableOption (lib.mdDoc ''your thing'');",
-+        "  example.enable = mkEnableOption (lib.mdDoc ''your thing'');\n" +
-+        "  imports = [ (mkAliasOptionModuleMD [ \"example\" \"args\" ] [ \"example\" \"settings\" ]) ];",
+         "  example.enable = mkEnableOption (lib.mdDoc ''your thing'');\n" +
++        "  example.package = mkPackageOptionMD pkgs \"your-package\" {};\n" +
+         "  imports = [ (mkAliasOptionModuleMD [ \"example\" \"args\" ] [ \"example\" \"settings\" ]) ];",
          file = sys.stderr)
  
- if hasErrors:
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 19319b9309cd..76092e738ebd 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -444,8 +444,8 @@ let
+diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+index 64a8f7846b46..e44a9899772f 100644
+--- a/nixos/modules/misc/documentation.nix
++++ b/nixos/modules/misc/documentation.nix
+@@ -50,7 +50,7 @@ let
+           (name: value:
+             let
+               wholeName = "${namePrefix}.${name}";
+-              guard = lib.warn "Attempt to evaluate package ${wholeName} in option documentation; this is not supported and will eventually be an error. Use `mkPackageOption` or `literalExpression` instead.";
++              guard = lib.warn "Attempt to evaluate package ${wholeName} in option documentation; this is not supported and will eventually be an error. Use `mkPackageOption{,MD}` or `literalExpression` instead.";
+             in if isAttrs value then
+               scrubDerivations wholeName value
+               // optionalAttrs (isDerivation value) {
+diff --git a/nixos/modules/programs/_1password-gui.nix b/nixos/modules/programs/_1password-gui.nix
+index 83ef6037fb5a..27c0d34a2eed 100644
+--- a/nixos/modules/programs/_1password-gui.nix
++++ b/nixos/modules/programs/_1password-gui.nix
+@@ -27,7 +27,7 @@ in
+         '';
+       };
  
- in {
-   imports = [
--    (mkAliasOptionModule [ "users" "extraUsers" ] [ "users" "users" ])
--    (mkAliasOptionModule [ "users" "extraGroups" ] [ "users" "groups" ])
-+    (mkAliasOptionModuleMD [ "users" "extraUsers" ] [ "users" "users" ])
-+    (mkAliasOptionModuleMD [ "users" "extraGroups" ] [ "users" "groups" ])
-     (mkRenamedOptionModule ["security" "initialRootPassword"] ["users" "users" "root" "initialHashedPassword"])
-   ];
+-      package = mkPackageOption pkgs "1Password GUI" {
++      package = mkPackageOptionMD pkgs "1Password GUI" {
+         default = [ "_1password-gui" ];
+       };
+     };
+diff --git a/nixos/modules/programs/_1password.nix b/nixos/modules/programs/_1password.nix
+index 91246150755d..8537484c7e67 100644
+--- a/nixos/modules/programs/_1password.nix
++++ b/nixos/modules/programs/_1password.nix
+@@ -18,7 +18,7 @@ in
+     programs._1password = {
+       enable = mkEnableOption (lib.mdDoc "the 1Password CLI tool");
  
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index aef42d0f4db1..d88baac7a5d4 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -14,7 +14,7 @@ with lib;
+-      package = mkPackageOption pkgs "1Password CLI" {
++      package = mkPackageOptionMD pkgs "1Password CLI" {
+         default = [ "_1password" ];
+       };
+     };
+diff --git a/nixos/modules/programs/flashrom.nix b/nixos/modules/programs/flashrom.nix
+index ff495558c9e0..294b208a3720 100644
+--- a/nixos/modules/programs/flashrom.nix
++++ b/nixos/modules/programs/flashrom.nix
+@@ -16,7 +16,7 @@ in
+         group.
+       '';
+     };
+-    package = mkPackageOption pkgs "flashrom" { };
++    package = mkPackageOptionMD pkgs "flashrom" { };
+   };
  
-     # This alias module can't be where _module.check is defined because it would
-     # be added to submodules as well there
--    (mkAliasOptionModule [ "environment" "checkConfigurationOptions" ] [ "_module" "check" ])
-+    (mkAliasOptionModuleMD [ "environment" "checkConfigurationOptions" ] [ "_module" "check" ])
- 
-     # Completely removed modules
-     (mkRemovedOptionModule [ "environment" "blcr" "enable" ] "The BLCR module has been removed")
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index af8200c7e295..37d7518ab3c4 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -79,8 +79,8 @@ in
- 
+   config = mkIf cfg.enable {
+diff --git a/nixos/modules/programs/skim.nix b/nixos/modules/programs/skim.nix
+index 57a5d68ec3d5..8dadf322606e 100644
+--- a/nixos/modules/programs/skim.nix
++++ b/nixos/modules/programs/skim.nix
+@@ -1,6 +1,6 @@
+ { pkgs, config, lib, ... }:
+ let
+-  inherit (lib) mdDoc mkEnableOption mkPackageOption optional optionalString;
++  inherit (lib) mdDoc mkEnableOption mkPackageOptionMD optional optionalString;
+   cfg = config.programs.skim;
+ in
  {
-   imports = [
--    (mkAliasOptionModule [ "services" "sshd" "enable" ] [ "services" "openssh" "enable" ])
--    (mkAliasOptionModule [ "services" "openssh" "knownHosts" ] [ "programs" "ssh" "knownHosts" ])
-+    (mkAliasOptionModuleMD [ "services" "sshd" "enable" ] [ "services" "openssh" "enable" ])
-+    (mkAliasOptionModuleMD [ "services" "openssh" "knownHosts" ] [ "programs" "ssh" "knownHosts" ])
-     (mkRenamedOptionModule [ "services" "openssh" "challengeResponseAuthentication" ] [ "services" "openssh" "kbdInteractiveAuthentication" ])
-   ];
+@@ -8,7 +8,7 @@ in
+     programs.skim = {
+       fuzzyCompletion = mkEnableOption (mdDoc "fuzzy completion with skim");
+       keybindings = mkEnableOption (mdDoc "skim keybindings");
+-      package = mkPackageOption pkgs "skim" {};
++      package = mkPackageOptionMD pkgs "skim" {};
+     };
+   };
  
+diff --git a/nixos/modules/programs/streamdeck-ui.nix b/nixos/modules/programs/streamdeck-ui.nix
+index 113d1d49e151..4c055029e39b 100644
+--- a/nixos/modules/programs/streamdeck-ui.nix
++++ b/nixos/modules/programs/streamdeck-ui.nix
+@@ -15,7 +15,7 @@ in
+       description = lib.mdDoc "Whether streamdeck-ui should be started automatically.";
+     };
+ 
+-    package = mkPackageOption pkgs "streamdeck-ui" {
++    package = mkPackageOptionMD pkgs "streamdeck-ui" {
+       default = [ "streamdeck-ui" ];
+     };
+ 
+diff --git a/nixos/modules/services/databases/dgraph.nix b/nixos/modules/services/databases/dgraph.nix
+index 5726851a43f9..887164fa5b94 100644
+--- a/nixos/modules/services/databases/dgraph.nix
++++ b/nixos/modules/services/databases/dgraph.nix
+@@ -55,7 +55,7 @@ in
+     services.dgraph = {
+       enable = mkEnableOption (lib.mdDoc "Dgraph native GraphQL database with a graph backend");
+ 
+-      package = lib.mkPackageOption pkgs "dgraph" { };
++      package = lib.mkPackageOptionMD pkgs "dgraph" { };
+ 
+       settings = mkOption {
+         type = settingsFormat.type;
+diff --git a/nixos/modules/services/mail/listmonk.nix b/nixos/modules/services/mail/listmonk.nix
+index 8b636bd5b1ff..251362fdd89d 100644
+--- a/nixos/modules/services/mail/listmonk.nix
++++ b/nixos/modules/services/mail/listmonk.nix
+@@ -128,7 +128,7 @@ in {
+           '';
+         };
+       };
+-      package = mkPackageOption pkgs "listmonk" {};
++      package = mkPackageOptionMD pkgs "listmonk" {};
+       settings = mkOption {
+         type = types.submodule { freeformType = tomlFormat.type; };
+         description = lib.mdDoc ''
+diff --git a/nixos/modules/services/misc/input-remapper.nix b/nixos/modules/services/misc/input-remapper.nix
+index 51e1abdc98a0..6353966f5c3f 100644
+--- a/nixos/modules/services/misc/input-remapper.nix
++++ b/nixos/modules/services/misc/input-remapper.nix
+@@ -7,7 +7,7 @@ let cfg = config.services.input-remapper; in
+   options = {
+     services.input-remapper = {
+       enable = mkEnableOption (lib.mdDoc "input-remapper, an easy to use tool to change the mapping of your input device buttons.");
+-      package = options.mkPackageOption pkgs "input-remapper" { };
++      package = mkPackageOptionMD pkgs "input-remapper" { };
+       enableUdevRules = mkEnableOption (lib.mdDoc "udev rules added by input-remapper to handle hotplugged devices. Currently disabled by default due to https://github.com/sezanzeb/input-remapper/issues/140");
+       serviceWantedBy = mkOption {
+         default = [ "graphical.target" ];
+diff --git a/nixos/modules/services/misc/polaris.nix b/nixos/modules/services/misc/polaris.nix
+index 83da486083b4..70f097f02840 100644
+--- a/nixos/modules/services/misc/polaris.nix
++++ b/nixos/modules/services/misc/polaris.nix
+@@ -13,7 +13,7 @@ in
+     services.polaris = {
+       enable = mkEnableOption (lib.mdDoc "Polaris Music Server");
+ 
+-      package = mkPackageOption pkgs "polaris" { };
++      package = mkPackageOptionMD pkgs "polaris" { };
+ 
+       user = mkOption {
+         type = types.str;
+diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
+index 4676b1733af6..5a02bd072257 100644
+--- a/nixos/modules/services/networking/openconnect.nix
++++ b/nixos/modules/services/networking/openconnect.nix
+@@ -116,7 +116,7 @@ let
+   };
+ in {
+   options.networking.openconnect = {
+-    package = mkPackageOption pkgs "openconnect" { };
++    package = mkPackageOptionMD pkgs "openconnect" { };
+ 
+     interfaces = mkOption {
+       description = lib.mdDoc "OpenConnect interfaces.";
+diff --git a/nixos/modules/services/networking/shellhub-agent.nix b/nixos/modules/services/networking/shellhub-agent.nix
+index ad33c50f9d63..7cce23cb9c4e 100644
+--- a/nixos/modules/services/networking/shellhub-agent.nix
++++ b/nixos/modules/services/networking/shellhub-agent.nix
+@@ -14,7 +14,7 @@ in
+ 
+       enable = mkEnableOption (lib.mdDoc "ShellHub Agent daemon");
+ 
+-      package = mkPackageOption pkgs "shellhub-agent" { };
++      package = mkPackageOptionMD pkgs "shellhub-agent" { };
+ 
+       preferredHostname = mkOption {
+         type = types.str;
+diff --git a/nixos/modules/services/networking/vdirsyncer.nix b/nixos/modules/services/networking/vdirsyncer.nix
+index 6a069943434d..f9b880c763e3 100644
+--- a/nixos/modules/services/networking/vdirsyncer.nix
++++ b/nixos/modules/services/networking/vdirsyncer.nix
+@@ -71,7 +71,7 @@ in
+     services.vdirsyncer = {
+       enable = mkEnableOption (mdDoc "vdirsyncer");
+ 
+-      package = mkPackageOption pkgs "vdirsyncer" {};
++      package = mkPackageOptionMD pkgs "vdirsyncer" {};
+ 
+       jobs = mkOption {
+         description = mdDoc "vdirsyncer job configurations";
+diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
+index b020db6961c3..2a78491941cf 100644
+--- a/nixos/modules/services/networking/webhook.nix
++++ b/nixos/modules/services/networking/webhook.nix
+@@ -36,7 +36,7 @@ in {
+         which execute configured commands for any person or service that knows the URL
+       '');
+ 
+-      package = mkPackageOption pkgs "webhook" {};
++      package = mkPackageOptionMD pkgs "webhook" {};
+       user = mkOption {
+         type = types.str;
+         default = defaultUser;
 diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-index 437823384833..11a9bb850c4c 100644
+index 11a9bb850c4c..752ab91fe631 100644
 --- a/nixos/modules/services/torrent/transmission.nix
 +++ b/nixos/modules/services/torrent/transmission.nix
-@@ -19,8 +19,8 @@ in
-   imports = [
-     (mkRenamedOptionModule ["services" "transmission" "port"]
-                            ["services" "transmission" "settings" "rpc-port"])
--    (mkAliasOptionModule ["services" "transmission" "openFirewall"]
--                         ["services" "transmission" "openPeerPorts"])
-+    (mkAliasOptionModuleMD ["services" "transmission" "openFirewall"]
-+                           ["services" "transmission" "openPeerPorts"])
-   ];
-   options = {
-     services.transmission = {
-diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
-index 4a0578de09cb..1d6f3daa4022 100644
---- a/nixos/modules/services/x11/picom.nix
-+++ b/nixos/modules/services/x11/picom.nix
-@@ -41,7 +41,7 @@ let
- in {
+@@ -174,7 +174,7 @@ in
+         };
+       };
  
-   imports = [
--    (mkAliasOptionModule [ "services" "compton" ] [ "services" "picom" ])
-+    (mkAliasOptionModuleMD [ "services" "compton" ] [ "services" "picom" ])
-     (mkRemovedOptionModule [ "services" "picom" "refreshRate" ] ''
-       This option corresponds to `refresh-rate`, which has been unused
-       since picom v6 and was subsequently removed by upstream.
+-      package = mkPackageOption pkgs "transmission" {};
++      package = mkPackageOptionMD pkgs "transmission" {};
+ 
+       downloadDirPermissions = mkOption {
+         type = with types; nullOr str;
+diff --git a/nixos/modules/services/x11/window-managers/katriawm.nix b/nixos/modules/services/x11/window-managers/katriawm.nix
+index 106631792ff4..9a3fd5f3ca44 100644
+--- a/nixos/modules/services/x11/window-managers/katriawm.nix
++++ b/nixos/modules/services/x11/window-managers/katriawm.nix
+@@ -1,7 +1,7 @@
+ { config, lib, pkgs, ... }:
+ 
+ let
+-  inherit (lib) mdDoc mkEnableOption mkIf mkPackageOption singleton;
++  inherit (lib) mdDoc mkEnableOption mkIf mkPackageOptionMD singleton;
+   cfg = config.services.xserver.windowManager.katriawm;
+ in
+ {
+@@ -9,7 +9,7 @@ in
+   options = {
+     services.xserver.windowManager.katriawm = {
+       enable = mkEnableOption (mdDoc "katriawm");
+-      package = mkPackageOption pkgs "katriawm" {};
++      package = mkPackageOptionMD pkgs "katriawm" {};
+     };
+   };
+ 
+diff --git a/nixos/modules/services/x11/window-managers/qtile.nix b/nixos/modules/services/x11/window-managers/qtile.nix
+index 523642591d94..fc27566d49ee 100644
+--- a/nixos/modules/services/x11/window-managers/qtile.nix
++++ b/nixos/modules/services/x11/window-managers/qtile.nix
+@@ -10,7 +10,7 @@ in
+   options.services.xserver.windowManager.qtile = {
+     enable = mkEnableOption (lib.mdDoc "qtile");
+ 
+-    package = mkPackageOption pkgs "qtile" { };
++    package = mkPackageOptionMD pkgs "qtile" { };
+   };
+ 
+   config = mkIf cfg.enable {
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index 196f44ccd783..d30f61146e18 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -142,7 +142,7 @@ in {
+       '';
+     };
+ 
+-    package = (mkPackageOption pkgs "systemd" {
++    package = (mkPackageOptionMD pkgs "systemd" {
+       default = "systemdStage1";
+     }) // {
+       visible = false;
