@@ -1,17 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "harryprayiv" <harryprayiv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacemaker: fix pacemaker not restarting properly
-Date: Fri, 30 Dec 2022 00:32:13 +0000
-Message-ID: <208035.r1232831039@nixpkgs.nixlore.dev>
-In-Reply-To: <208035@nixpkgs.nixlore.dev>
-References: <208035@nixpkgs.nixlore.dev>
+Subject: Re: Haskell packages: multistate-0.8.0.4 broken
+Date: Fri, 30 Dec 2022 00:35:50 +0000
+Message-ID: <207971.c1367661230@nixpkgs.nixlore.dev>
+In-Reply-To: <207971@nixpkgs.nixlore.dev>
+References: <207971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208035#pullrequestreview-1232831039
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207971#issuecomment-1367661230
+X-GitHub-Login: harryprayiv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: astro <astro@users.noreply.github.com>
+I was mistaken about the xmonad dependency.  Thanks for your help.
