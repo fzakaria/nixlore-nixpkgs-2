@@ -1,24 +1,25 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bcachefs-tools: add symlink for mount.bcachefs and fix runtime deps
-Date: Fri, 30 Dec 2022 09:02:41 +0000
-Message-ID: <208257.rc1059300351@nixpkgs.nixlore.dev>
-In-Reply-To: <208257.patch.655e07253340@nixpkgs.nixlore.dev>
-References: <208257@nixpkgs.nixlore.dev> <208257.patch.655e07253340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: Add information about the doDist variable
+Date: Fri, 30 Dec 2022 09:06:16 +0000
+Message-ID: <208252.rc1059301503@nixpkgs.nixlore.dev>
+In-Reply-To: <208252.patch.540c14338d1d@nixpkgs.nixlore.dev>
+References: <208252@nixpkgs.nixlore.dev> <208252.patch.540c14338d1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208257#discussion_r1059300351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208252#discussion_r1059301503
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -42,7 +42,10 @@ in
->  {
->    config = mkIf (elem "bcachefs" config.boot.supportedFilesystems) (mkMerge [
->      {
-> -      system.fsPackages = [ pkgs.bcachefs-tools ];
-> +      # we don't want bachefs in fsPackages for systemd-initrd because we will
-> +      # to provide the unwrapped version of mount.bcachefs via extraBin into scope.
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -837,6 +837,10 @@ The distribution phase is intended to produce a source distribution of the packa
+>  
+>  #### Variables controlling the distribution phase {#variables-controlling-the-distribution-phase}
+>  
+> +##### `doDist` {#var-stdenv-doDist}
+> +
+> +Set to true to enable the distribution phase.
+> +
 
-I think this comment needs rewording. (I failed to parse it.)
+What's the default value? Is there a corresponding "dont*"  variable?
