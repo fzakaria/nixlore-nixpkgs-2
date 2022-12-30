@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terraform-providers: update 2022-12-30
-Date: Fri, 30 Dec 2022 04:49:12 +0000
-Message-ID: <208312.merged.1672375752@nixpkgs.nixlore.dev>
-In-Reply-To: <208312@nixpkgs.nixlore.dev>
-References: <208312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allmark: fix homepage
+Date: Fri, 30 Dec 2022 05:04:35 +0000
+Message-ID: <208297.r1232882654@nixpkgs.nixlore.dev>
+In-Reply-To: <208297@nixpkgs.nixlore.dev>
+References: <208297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208312
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208297#pullrequestreview-1232882654
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e363dcd8092de606201c285f3ced18e79a527e74.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
