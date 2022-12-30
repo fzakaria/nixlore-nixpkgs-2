@@ -1,15 +1,22 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "richousrick" <richousrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] libvncserver: 0.9.13 -> 0.9.14
-Date: Fri, 30 Dec 2022 23:06:40 +0000
-Message-ID: <207310.merged.1672441600@nixpkgs.nixlore.dev>
-In-Reply-To: <207310@nixpkgs.nixlore.dev>
-References: <207310@nixpkgs.nixlore.dev>
+Subject: Re: Invalid nftables configuration flushes rulesets.
+Date: Fri, 30 Dec 2022 23:10:01 +0000
+Message-ID: <207058.c1368118958@nixpkgs.nixlore.dev>
+In-Reply-To: <207058@nixpkgs.nixlore.dev>
+References: <207058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207310
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207058#issuecomment-1368118958
+X-GitHub-Login: richousrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 0c5a734cdeadc39d253018ad0f83fb77eac7ab08.
+Sorry for the late response.
+
+@ajs124 
+>  your usecase where you have the file separately would probably be fixed by doing networking.nftables.rulesetFile = ./netfilter; instead of networking.nftables.rulesetFile = toString ./netfilter;.
+
+This solved that issue; really sorry, for some reason I thought that it was expecting a string.
+
+@duament I meant restart the system.
