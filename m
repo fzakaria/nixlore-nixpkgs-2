@@ -1,32 +1,47 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/compilers/souffle/default.nix
-Date: Fri, 30 Dec 2022 15:37:56 +0000
-Message-ID: <208373.patch.6003306bd124@nixpkgs.nixlore.dev>
-In-Reply-To: <208373@nixpkgs.nixlore.dev>
-References: <208373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ventoy-bin: remove `inherit (libsForQt5)` reference on all-packages.nix
+Date: Fri, 30 Dec 2022 15:53:52 +0000
+Message-ID: <208374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208373/commits/6003306bd1242378810f602ea402c76da0a209fe
-X-GitHub-Login: bcardiff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208374
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/souffle/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+According to the issue linked at the end, filling arguments for `callPackage` in all-packages.nix breaks splicing and makes the expressions incompatible with cross-compilation.
 
-diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
-index 718697b5d94c..96d3b5f6fc42 100644
---- a/pkgs/development/compilers/souffle/default.nix
-+++ b/pkgs/development/compilers/souffle/default.nix
-@@ -19,7 +19,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-wdTBSmyA2I+gaSV577NNKA2oY2fdVTGmvV7h15NY1tU=";
-   };
- 
--  patches = [ ./threads.patch ] ++ [
-+  patches = [
-+    ./threads.patch
-     (fetchpatch {
-       name = "missing-override.patch";
-       url = "https://github.com/souffle-lang/souffle/commit/da2d778f0cca94f206686546fa56b9ffc738ad75.patch";
+This issue is more pronounced in the many `inherit (darwin)` calls. However, it is present in similar contexts too.
+
+The idea here is not the smartest: it just hides those inheritances from `all-packages.nix` and sends them to the `default.nix` expressions.
+
+Issue: https://github.com/NixOS/nixpkgs/issues/204303
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208374
+base-commit: dea47fa228a4befa22bdda738f6348dd8a41e22c
