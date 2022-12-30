@@ -1,28 +1,17 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2022-12-19 -> 2022-12-26
-Date: Fri, 30 Dec 2022 19:09:04 +0000
-Message-ID: <207949.r1233224148@nixpkgs.nixlore.dev>
-In-Reply-To: <207949@nixpkgs.nixlore.dev>
-References: <207949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uptime-kuma: add option to enable apprise support
+Date: Fri, 30 Dec 2022 19:32:31 +0000
+Message-ID: <208038.r1233230616@nixpkgs.nixlore.dev>
+In-Reply-To: <208038@nixpkgs.nixlore.dev>
+References: <208038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207949#pullrequestreview-1233224148
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208038#pullrequestreview-1233230616
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM. Works fine with my neovim setup.
-
----
-Result of `nixpkgs-review pr 207949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.matklad.rust-analyzer (vscode-extensions.rust-lang.rust-analyzer)
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+I think this should be part of a additionalPackages or something like this option module, I don't want to have `apprise` in my unit for this kind of service personally.
