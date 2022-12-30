@@ -1,36 +1,55 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/29] haskell.compiler.ghcHEAD: use LLVM 14
-Date: Fri, 30 Dec 2022 22:55:14 +0000
-Message-ID: <208421.patch.a05354790bb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/29] emscripten: fake cc-wrapper-esque passthru attrs for GHC
+Date: Fri, 30 Dec 2022 22:55:15 +0000
+Message-ID: <208421.patch.12af3ee5c596@nixpkgs.nixlore.dev>
 In-Reply-To: <208421@nixpkgs.nixlore.dev>
 References: <208421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208421/commits/a05354790bb2474249eca45b0156f518626999c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208421/commits/12af3ee5c596b0a6798b299c97336fa3f5f063ed
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be required for the JavaScript backend to work.
----
- pkgs/top-level/haskell-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+For the GHC JavaScript backend, we'll use emscripten in place of
+targetCC. To avoid having too much special logic for this, we'll make
+the emscripten derivation look like the result of wrapCC as far as GHC
+is concerned, i.e. we need targetPrefix and bintools.
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 35281cf5f086..b4beafcfd3c4 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -277,9 +277,9 @@ in {
-       # https://github.com/xattr/xattr/issues/44 and
-       # https://github.com/xattr/xattr/issues/55 are solved.
-       inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
--      # 2022-08-04: Support range >= 10 && < 14
--      buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
--      llvmPackages = pkgs.llvmPackages_12;
-+      # 2022-08-04: Support range >= 10 && < 15
-+      buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_14;
-+      llvmPackages = pkgs.llvmPackages_14;
-     };
+For bintools, we'll just reexpose emscripten, as it has emar, the only
+relevant bintools. That the other ones are missing doesn't matter in
+practice, as the GHC build system won't attempt to use them.
+
+targetPrefix can immediately be (ab)used to make sure GHC will correctly
+call emcc etc. instead of plain cc.
+---
+ pkgs/development/compilers/emscripten/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+index 44ba33247b40..eca67f832102 100644
+--- a/pkgs/development/compilers/emscripten/default.nix
++++ b/pkgs/development/compilers/emscripten/default.nix
+@@ -3,6 +3,7 @@
+ , llvmPackages
+ , symlinkJoin, makeWrapper, substituteAll
+ , mkYarnModules
++, emscripten
+ }:
  
-     ghcjs = compiler.ghcjs810;
+ stdenv.mkDerivation rec {
+@@ -116,6 +117,13 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru = {
++    # HACK: Make emscripten look more like a cc-wrapper to GHC
++    # when building the javascript backend.
++    targetPrefix = "em";
++    bintools = emscripten;
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/emscripten-core/emscripten";
+     description = "An LLVM-to-JavaScript Compiler";
