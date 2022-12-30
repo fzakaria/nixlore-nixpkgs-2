@@ -1,52 +1,39 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/29] haskell.compiler.ghcHEAD: 9.5.20220921 -> 9.7.20221224
-Date: Fri, 30 Dec 2022 22:55:11 +0000
-Message-ID: <208421.patch.3665c429d349@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/29] hercules-ci-agent: Remove released patch
+Date: Fri, 30 Dec 2022 22:55:12 +0000
+Message-ID: <208421.patch.413c75fa1a6d@nixpkgs.nixlore.dev>
 In-Reply-To: <208421@nixpkgs.nixlore.dev>
 References: <208421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208421/commits/3665c429d349fbda46b0651e554cca8434452748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208421/commits/413c75fa1a6d40385af396eb0755ad688b85a6a2
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally building a cross compiler using hadrian is possible, but there
-are some outstanding issues regarding external libraries in the package
-db which causes issues with ghc-bignum.
 ---
- pkgs/development/compilers/ghc/common-hadrian.nix | 6 ------
- pkgs/development/compilers/ghc/head.nix           | 6 +++---
- 2 files changed, 3 insertions(+), 9 deletions(-)
+ .../haskell-modules/configuration-common.nix           | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 1ca3c9efde94..c54e6a4baf86 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -156,12 +156,6 @@
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c9609bd7b848..d95864a76617 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1456,16 +1456,6 @@ self: super: {
+   servant-swagger-ui-core = doJailbreak super.servant-swagger-ui-core;
  
- assert !enableNativeBignum -> gmp != null;
+   hercules-ci-agent = lib.pipe super.hercules-ci-agent [
+-    (appendPatches [
+-      # haskell-updates branch, will be merged in 0.9.10
+-      (fetchpatch2 {
+-        name = "hercules-ci-agent-cachix-1.1";
+-        url = "https://github.com/hercules-ci/hercules-ci-agent/commit/b76d888548da37a96ae47f1be871de6605d38edd.patch";
+-        sha256 = "sha256-kqEkDHbatcYS8LuQlGV/1j/6LXWviQoDQAHDr6DBbDU=";
+-        stripLen = 1;
+-        includes = [ "*.hs" ];
+-      })
+-    ])
+     (self.generateOptparseApplicativeCompletions [ "hercules-ci-agent" ])
+   ];
  
--assert stdenv.hostPlatform == stdenv.targetPlatform || throw ''
--  hadrian doesn't support building an installable GHC cross-compiler at the moment.
--  Consider using GHC 9.4 or lower which support this via the make build system.
--  See also: https://gitlab.haskell.org/ghc/ghc/-/issues/22090
--'';
--
- let
-   src = (if rev != null then fetchgit else fetchurl) ({
-     inherit url sha256;
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 6158be43d810..19739ecbd14f 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -1,5 +1,5 @@
- import ./common-hadrian.nix {
--  version = "9.5.20220921";
--  rev = "2463df2fe21b5b37ecada3df8c6726c534d24590";
--  sha256 = "1k2h4myqbs31fdzw5n4iw0qn44mp7d33kjwrr15ix4r54r8yskzs";
-+  version = "9.7.20221224";
-+  rev = "a5bd0eb8dd1d03c54e1b0b476ebbc4cc886d6f19";
-+  sha256 = "1rrds9alzpy4vyh2isan32h1zmf44nsr8552wbsn1y3fg6bnpbxi";
- }
