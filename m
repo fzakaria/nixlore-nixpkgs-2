@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: Deduplicate modules.
-Date: Fri, 30 Dec 2022 18:16:29 +0000
-Message-ID: <207874.r1233208651@nixpkgs.nixlore.dev>
-In-Reply-To: <207874@nixpkgs.nixlore.dev>
-References: <207874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python311Packages.jedi: disable some tests
+Date: Fri, 30 Dec 2022 18:44:55 +0000
+Message-ID: <207737.c1368048522@nixpkgs.nixlore.dev>
+In-Reply-To: <207737@nixpkgs.nixlore.dev>
+References: <207737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207874#pullrequestreview-1233208651
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207737#issuecomment-1368048522
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Cherry-picked into python-updates.
