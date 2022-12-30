@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/nginx: fix config validation with hostnames in proxy_pass
-Date: Fri, 30 Dec 2022 21:14:03 +0000
-Message-ID: <207413.c1368092233@nixpkgs.nixlore.dev>
-In-Reply-To: <207413@nixpkgs.nixlore.dev>
-References: <207413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacparser: 1.3.7 -> 1.4.0
+Date: Fri, 30 Dec 2022 22:51:11 +0000
+Message-ID: <207278.r1233306558@nixpkgs.nixlore.dev>
+In-Reply-To: <207278@nixpkgs.nixlore.dev>
+References: <207278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207413#issuecomment-1368092233
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207278#pullrequestreview-1233306558
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can make it work with what is arguably an ugly pile of hacks. If you think this is too hacky, we can revert introducing the validation. I am also hesitating, other opinions welcome.
+Approved.
 
-To be honest the cleanest solution would probably be to change the nginx code to better fit our usecase and try to upstream that.
+`nixpkgs-review` happy, nixos x86_64 & aarch64-linux. `pkgsMusl` variant builds. Changes in the intervening releases look very small, so probably fine to direct-backport.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
