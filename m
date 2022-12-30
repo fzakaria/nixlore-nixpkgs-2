@@ -1,21 +1,38 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] burp: 2.2.18 -> 2.4.0
-Date: Fri, 30 Dec 2022 22:53:16 +0000
-Message-ID: <208154.r1233306837@nixpkgs.nixlore.dev>
-In-Reply-To: <208154@nixpkgs.nixlore.dev>
-References: <208154@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/29] haskellPackages: update stackage and hackage
+Date: Fri, 30 Dec 2022 22:54:55 +0000
+Message-ID: <208421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208154#pullrequestreview-1233306837
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208421
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### This Merge
 
-Looks good to me and produces a working binary. I'm no longer using burp personally, so I'm unable to actually test it, but working binary usually indicates that everything is fine.
+This PR is the regular merge of the `haskell-updates` branch into `master`.
 
-I'm going to remove myself as a maintainer for burp, if someone wants to step up, feel free.
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
 
-Reviewed-by: tokudan <tokudan@users.noreply.github.com>
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #208126. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208421
+base-commit: 05968fc7e41177096305caa0b9360574367ce9fa
