@@ -1,15 +1,22 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: skip EFI update to 252.1
-Date: Fri, 30 Dec 2022 19:45:56 +0000
-Message-ID: <208033.merged.1672429556@nixpkgs.nixlore.dev>
-In-Reply-To: <208033@nixpkgs.nixlore.dev>
-References: <208033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] draft: per-dso .so resolution cache on glibc
+Date: Fri, 30 Dec 2022 21:18:24 +0000
+Message-ID: <207893.rc1059522056@nixpkgs.nixlore.dev>
+In-Reply-To: <207893.patch.f45568c82b85@nixpkgs.nixlore.dev>
+References: <207893@nixpkgs.nixlore.dev> <207893.patch.f45568c82b85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208033
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207893#discussion_r1059522056
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe51ed28f3a5a8e0d6bd1c0994b877766a955351.
+> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+> @@ -167,6 +169,7 @@ stdenv.mkDerivation ({
+>    # out as the first output is an exception exclusive to glibc
+>    outputs = [ "out" "bin" "dev" "static" ];
+>  
+> +  dontStrip = true;
+
+We should comment why this is required
