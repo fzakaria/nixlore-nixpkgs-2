@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin4: 6.17 -> 6.18
-Date: Fri, 30 Dec 2022 08:46:45 +0000
-Message-ID: <207406.c1367797385@nixpkgs.nixlore.dev>
-In-Reply-To: <207406@nixpkgs.nixlore.dev>
-References: <207406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: systemd: add systemd.user.tmpfiles.rules, systemd.user.tmpfiles.users.<name>.rules
+Date: Fri, 30 Dec 2022 10:17:29 +0000
+Message-ID: <207468.c1367840132@nixpkgs.nixlore.dev>
+In-Reply-To: <207468@nixpkgs.nixlore.dev>
+References: <207468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207406#issuecomment-1367797385
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207468#issuecomment-1367840132
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1622
+`/etc/xdg` is not in systemd's `$XDG_CONFIG_DIRS`. But `/run/current-system/sw/etc/xdg` and `/etc/profiles/per-user/$USER/etc/xdg` are, which are linked from installed packages. So we can use `environment.systemPackages` for rules for all users and `users.users.$USER.packages` for per-user rules.
