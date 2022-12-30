@@ -1,30 +1,21 @@
-From: "figsoda" <figsoda@pm.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghostie: mark broken on x86_64-darwin
-Date: Fri, 30 Dec 2022 16:15:32 +0000
-Message-ID: <208375.patch.c653df755957@nixpkgs.nixlore.dev>
-In-Reply-To: <208375@nixpkgs.nixlore.dev>
-References: <208375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pybravia: 0.2.3 -> 0.2.4
+Date: Fri, 30 Dec 2022 16:33:09 +0000
+Message-ID: <208336.c1367997869@nixpkgs.nixlore.dev>
+In-Reply-To: <208336@nixpkgs.nixlore.dev>
+References: <208336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208375/commits/c653df755957eb02b879c5d44c91d6d47a5e4b34
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208336#issuecomment-1367997869
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ghostie/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 208336` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/ghostie/default.nix b/pkgs/tools/misc/ghostie/default.nix
-index daacd1d652fe..61143ed7d1bd 100644
---- a/pkgs/tools/misc/ghostie/default.nix
-+++ b/pkgs/tools/misc/ghostie/default.nix
-@@ -45,6 +45,7 @@ rustPlatform.buildRustPackage rec {
-     changelog = "https://github.com/attriaayush/ghostie/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ matthiasbeyer ];
-+    broken = stdenv.isx86_64 && stdenv.isDarwin;
-   };
- }
- 
+  3 packages built:
+
+- home-assistant-component-tests.braviatv
+- python310Packages.pybravia
+- python39Packages.pybravia
