@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide: remove issue #56943 workarounds
-Date: Fri, 30 Dec 2022 16:42:16 +0000
-Message-ID: <208268.c1368005265@nixpkgs.nixlore.dev>
-In-Reply-To: <208268@nixpkgs.nixlore.dev>
-References: <208268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pybravia: 0.2.3 -> 0.2.4
+Date: Fri, 30 Dec 2022 16:42:50 +0000
+Message-ID: <208336.merged.1672418570@nixpkgs.nixlore.dev>
+In-Reply-To: <208336@nixpkgs.nixlore.dev>
+References: <208336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208268#issuecomment-1368005265
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208336
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that some of the other setup hooks (¿was it gdk-pixbuf, or the maybe the removed `hicolor-icon-theme`?) may suffer from the same problem, even though the comment, if present, only tends to mention g-i.
-
-Running the programs might not be a best check, since many of the necessary variables will likely already be present in the environment (propagated from e.g. terminal emulator or window manager). But if you checked the wrappers with diffoscope and there were no differences then it should be probably.
+Merged into master as 74be9234a25ac313e637362110a35c5da9c640e3.
