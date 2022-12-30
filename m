@@ -1,20 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyskyqremote: 0.3.22 -> 0.3.23
-Date: Fri, 30 Dec 2022 16:38:43 +0000
-Message-ID: <208334.c1368003993@nixpkgs.nixlore.dev>
-In-Reply-To: <208334@nixpkgs.nixlore.dev>
-References: <208334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.azure-mgmt-containerservice: 21.0.0 -> 21.1.0
+Date: Fri, 30 Dec 2022 16:39:29 +0000
+Message-ID: <208325.r1233174135@nixpkgs.nixlore.dev>
+In-Reply-To: <208325@nixpkgs.nixlore.dev>
+References: <208325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208334#issuecomment-1368003993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208325#pullrequestreview-1233174135
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 208334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- python310Packages.pyskyqremote
-- python39Packages.pyskyqremote
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
