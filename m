@@ -1,90 +1,39 @@
-From: "jacobi petrucciani" <j@cobi.dev>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.notion-client: init at 2.0.0
-Date: Fri, 30 Dec 2022 17:53:05 +0000
-Message-ID: <208390.patch.fda7b23b3236@nixpkgs.nixlore.dev>
-In-Reply-To: <208390@nixpkgs.nixlore.dev>
-References: <208390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hilbish: 1.2.0 -> 2.0.1
+Date: Fri, 30 Dec 2022 17:55:51 +0000
+Message-ID: <208391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208390/commits/fda7b23b323617ca249aacd5ef38667408e8bd3b
-X-GitHub-Login: jpetrucciani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208391
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/notion-client/default.nix  | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/notion-client/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/notion-client/default.nix b/pkgs/development/python-modules/notion-client/default.nix
-new file mode 100644
-index 000000000000..839dde55c4f4
---- /dev/null
-+++ b/pkgs/development/python-modules/notion-client/default.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, pytestCheckHook
-+, anyio
-+, httpx
-+, pytest-asyncio
-+, pytest-vcr
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "notion-client";
-+  version = "2.0.0";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "ramnes";
-+    repo = "notion-sdk-py";
-+    rev = version;
-+    sha256 = "sha256-zfG1OgH/2ytDUC+ogIY9/nP+xkgjiMt9+HVcWEMXoj8=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    httpx
-+  ];
-+
-+  # disable coverage options as they don't provide us value, and they break the defalt pytestCheckHook
-+  preCheck = ''
-+    sed -i '/addopts/d' ./setup.cfg
-+  '';
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    anyio
-+    pytest-asyncio
-+    pytest-vcr
-+  ];
-+
-+  pythonImportsCheck = [
-+    "notion_client"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python client for the official Notion API";
-+    homepage = "https://github.com/ramnes/notion-sdk-py";
-+    changelog = "https://github.com/ramnes/notion-sdk-py/releases/tag/${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jpetrucciani ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b6b60b54216..ffe12a5c982e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6331,6 +6331,8 @@ self: super: with self; {
- 
-   notify2 = callPackage ../development/python-modules/notify2 { };
- 
-+  notion-client = callPackage ../development/python-modules/notion-client { };
-+
-   notmuch = callPackage ../development/python-modules/notmuch {
-     inherit (pkgs) notmuch;
-   };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208391
+base-commit: 171ac46b9f63ec61166307af9f4aff03377f88a6
