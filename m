@@ -1,39 +1,55 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remote-touchpad: 1.2.2 -> 1.2.3
-Date: Fri, 30 Dec 2022 14:39:03 +0000
-Message-ID: <208368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remote-touchpad: 1.2.2 -> 1.2.3
+Date: Fri, 30 Dec 2022 14:39:04 +0000
+Message-ID: <208368.patch.6fd317a671e5@nixpkgs.nixlore.dev>
+In-Reply-To: <208368@nixpkgs.nixlore.dev>
+References: <208368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208368/commits/6fd317a671e576ebc7ca45b83a64d8d718c8b3b1
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208368
-base-commit: 8507321ef814735e8cdd24047dd191bc0a0b228c
+ pkgs/tools/inputmethods/remote-touchpad/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/remote-touchpad/default.nix b/pkgs/tools/inputmethods/remote-touchpad/default.nix
+index 35e334a2fe7f..a086892caf44 100644
+--- a/pkgs/tools/inputmethods/remote-touchpad/default.nix
++++ b/pkgs/tools/inputmethods/remote-touchpad/default.nix
+@@ -1,27 +1,27 @@
+ { buildGoModule
+ , fetchFromGitHub
+ , lib
+-, libX11
+ , libXi
++, libXrandr
+ , libXt
+ , libXtst
+ }:
+ 
+ buildGoModule rec {
+   pname = "remote-touchpad";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "unrud";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-KkrBWrZBvALM0TdF8AlW5Zf+r8EO9I76Otkq4cA+ikg=";
++    sha256 = "sha256-Yakx4eHcw3p8UAg3zAiWVrZyOFChhC5wWa0uJIKJn5g=";
+   };
+ 
+-  buildInputs = [ libX11 libXi libXt libXtst ];
++  buildInputs = [ libXi libXrandr libXt libXtst ];
+   tags = [ "portal,x11" ];
+ 
+-  vendorSha256 = "sha256-lEl0SOqbw6PARgO1qIN20p13BbexfCeJug1ZkuahV+k=";
++  vendorSha256 = "sha256-xlGAxKr2fav8WgAO+zW6ZTL7QgkdyUqRdQIOErDjRTg=";
+ 
+   meta = with lib; {
+     description = "Control mouse and keyboard from the webbrowser of a smartphone.";
