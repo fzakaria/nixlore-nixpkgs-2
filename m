@@ -1,55 +1,27 @@
-From: "Kris Nuttycombe" <kris@nutty.land>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.true-name: Add a patch to allow building with current template-haskell.
-Date: Fri, 30 Dec 2022 23:42:20 +0000
-Message-ID: <208428.patch.2d3c98f2a3c2@nixpkgs.nixlore.dev>
-In-Reply-To: <208428@nixpkgs.nixlore.dev>
-References: <208428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systems/architecture: add nehalem, microarchitecture levels
+Date: Fri, 30 Dec 2022 23:52:17 +0000
+Message-ID: <208398.rc1059550627@nixpkgs.nixlore.dev>
+In-Reply-To: <208398.rc1059500400@nixpkgs.nixlore.dev>
+References: <208398@nixpkgs.nixlore.dev> <208398.rc1059500400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208428/commits/2d3c98f2a3c2de92c88191458ee875069081c876
-X-GitHub-Login: nuttycom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208398#discussion_r1059550627
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates the `true-name` package to include changes up to version
-0.1.0.4, as well as compilation failures when building with
-template-haskell version 2.16 and higher.
----
- .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
- .../configuration-hackage2nix/broken.yaml            |  1 -
- 2 files changed, 12 insertions(+), 1 deletion(-)
+> diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+> @@ -28,6 +29,12 @@ rec {
+>      znver1         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+>      znver2         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+>      znver3         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+> +    # Microarchitecture levels
+> +    # https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels
+> +    x86-64         = [ ];
+> +    x86-64-v2      = [ "sse3" "ssse3" "sse4_1" "sse4_2"                                                  ];
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index aa0538289992..fa599029392a 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2370,4 +2370,16 @@ self: super: {
-   } super.postgrest));
- 
-   html-charset = dontCheck super.html-charset;
-+
-+  # true-name-0.1.0.4 has been tagged, but has not been released to Hackage.
-+  # Also, beyond 0.1.0.4 an additional patch is required to make true-name
-+  # compatible with current versions of template-haskell
-+  # https://github.com/liyang/true-name/pull/4
-+  true-name = appendPatch (fetchpatch {
-+    url = "https://github.com/liyang/true-name/compare/0.1.0.3...nuttycom:true-name:update_template_haskell.patch";
-+    hash = "sha256-ZMBXGGc2X5AKXYbqgkLXkg5BhEwyj022E37sUEWahtc=";
-+  }) (overrideCabal (drv: {
-+    revision = null;
-+    editedCabalFile = null;
-+  }) super.true-name);
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 69a10689fb70..33e8627195f2 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5416,7 +5416,6 @@ broken-packages:
-   - trivia
-   - tropical
-   - tropical-geometry
--  - true-name
-   - tsession
-   - tslib
-   - tsparse
+> At least the wiki pages says that `aes-ni` is not included in the feature levels `Instruction set extensions not concerned with general-purpose computation, including [AES-NI](https://en.wikipedia.org/wiki/AES-NI) and [RDRAND](https://en.wikipedia.org/wiki/RDRAND), are excluded from the level requirements.` https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels at the very bottom of the chapter.
+
+That was not the point of my question: is there a x86_64-v2 processor that **do not have** `aes-ni` ? Not exactly the same as: "is `aes-ni` included in the theoretical microarchitecture level specification of `x86_64-v2` ?"
