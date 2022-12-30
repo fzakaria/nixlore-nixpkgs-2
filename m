@@ -1,39 +1,54 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hilbish: 1.2.0 -> 2.0.1
-Date: Fri, 30 Dec 2022 17:55:51 +0000
-Message-ID: <208391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hilbish: 1.2.0 -> 2.0.1
+Date: Fri, 30 Dec 2022 17:55:52 +0000
+Message-ID: <208391.patch.7758895eda73@nixpkgs.nixlore.dev>
+In-Reply-To: <208391@nixpkgs.nixlore.dev>
+References: <208391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208391/commits/7758895eda73ec2e86253cfc2c8e2ca7f42addee
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208391
-base-commit: 171ac46b9f63ec61166307af9f4aff03377f88a6
+ pkgs/shells/hilbish/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/shells/hilbish/default.nix b/pkgs/shells/hilbish/default.nix
+index c956f0fc44a7..c1980309e1f1 100644
+--- a/pkgs/shells/hilbish/default.nix
++++ b/pkgs/shells/hilbish/default.nix
+@@ -2,19 +2,19 @@
+ 
+ buildGoModule rec {
+   pname = "hilbish";
+-  version = "1.2.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Rosettea";
+     repo = "Hilbish";
+     rev = "v${version}";
+-    sha256 = "sha256-fUGeQM+7FRGTRL3J4c2+c+NTwrM6d99F2ucKsou2kRk=";
++    sha256 = "sha256-5GPJVusF3/WbEE5VH45Wyxq40wbNxgjO8QI2cLMpdN0=";
+     fetchSubmodules = true;
+   };
+ 
+   subPackages = [ "." ];
+ 
+-  vendorSha256 = "sha256-j7YAt7+kUJXdd/9LaRZny3MxYdd+0n5G3AffeDMo5DY=";
++  vendorSha256 = "sha256-Kiy1JR3X++naY2XNLpnGujrNQt7qlL0zxv8E96cHmHo=";
+ 
+   ldflags = [
+     "-s"
+@@ -28,7 +28,7 @@ buildGoModule rec {
+     cp .hilbishrc.lua $out/share/hilbish/
+     cp -r docs -t $out/share/hilbish/
+     cp -r libs -t $out/share/hilbish/
+-    cp -r prelude/ $out/share/hilbish/
++    cp -r nature $out/share/hilbish/
+   '';
+ 
+   meta = with lib; {
