@@ -1,107 +1,129 @@
 From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] julia2nix.jl: Add short varsion of options and improve error handling
-Date: Fri, 30 Dec 2022 17:02:07 +0000
-Message-ID: <208379.patch.83ba3f8e5111@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] julia: Refine build system
+Date: Fri, 30 Dec 2022 17:02:08 +0000
+Message-ID: <208379.patch.36c2e7a42dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <208379@nixpkgs.nixlore.dev>
 References: <208379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208379/commits/83ba3f8e511119ab63fe05cd3ac9d25769de4b8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208379/commits/36c2e7a42dcc3d9601fd7c088473880440f0d1ec
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/julia-modules/julia2nix.jl | 41 ++++++++++++++-------
- 1 file changed, 27 insertions(+), 14 deletions(-)
+- Make lib, packages, and help functions from build-julia-package.nix
+  available to Julia packages to facilitate overwriting the
+  buildPhase and add non Julia dependencies.
 
-diff --git a/pkgs/development/julia-modules/julia2nix.jl b/pkgs/development/julia-modules/julia2nix.jl
-index 4d6cdf176d93..2016b9fd2858 100644
---- a/pkgs/development/julia-modules/julia2nix.jl
-+++ b/pkgs/development/julia-modules/julia2nix.jl
-@@ -4,6 +4,7 @@
+- Remove temporary and log files after build to avoid collisions
+---
+ .../compilers/julia/build-julia-package.nix       | 14 ++++++++++----
+ pkgs/development/julia-modules/default.nix        |  7 ++++++-
+ pkgs/top-level/julia-packages.nix                 | 15 ++++++++++++---
+ 3 files changed, 28 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/julia/build-julia-package.nix b/pkgs/development/compilers/julia/build-julia-package.nix
+index bbbcbe097cfe..8200e1c68627 100644
+--- a/pkgs/development/compilers/julia/build-julia-package.nix
++++ b/pkgs/development/compilers/julia/build-julia-package.nix
+@@ -5,6 +5,9 @@
+ , file
+ , julia
+ , computeRequiredJuliaPackages
++, computeJuliaDepotPath
++, computeJuliaLoadPath
++, computeJuliaArtifacts
+ }:
  
- using Pkg
- using Pkg.Artifacts
-+using Pkg.Types: PkgError
- using SHA
- using Base.Filesystem: isfile, cp
+ # Build an individual package
+@@ -49,16 +52,15 @@
  
-@@ -128,24 +129,28 @@ end
+ let
+   requiredJuliaPackages' = computeRequiredJuliaPackages requiredJuliaPackages;
++  juliaDepotPath = computeJuliaDepotPath requiredJuliaPackages';
++  juliaLoadPath = computeJuliaLoadPath requiredJuliaPackages';
++  juliaArtifacts = computeJuliaArtifacts requiredJuliaPackages';
  
- function print_usage()
-     println("""
--    julia2nix [--help] [--project project.toml] pkg ...
-+    julia2nix [-h | --help] [-p | --project project.toml] pkg ...
+-  juliaDepotPath = lib.concatMapStringsSep ":" (p: p + "/shared/julia") requiredJuliaPackages';
+-  juliaLoadPath = lib.concatMapStringsSep ":" (p: p + "/share/julia/packages") requiredJuliaPackages';
  
--    Print to stdout a 'nix' list of expressions for packages 'pkg ...' end their
--    dependencies suitable for importing into a nix Julia environment. If the '--project'
--    option is used then produce definitions for the packages in project.toml (inc.
--    dependencies).
-+    Print to stdout a 'nix' list of expressions for packages 'pkg ...'
-+    end their dependencies suitable for importing into a nix Julia
-+    environment. If the '--project' option is used then produce
-+    definitions for the packages in project.toml (inc.  dependencies).
+   # Must use attrs.nativeBuildInputs before they are removed by the removeAttrs
+   # below, or everything fails.
+   nativeBuildInputs' = [ julia file patchelf ] ++ nativeBuildInputs;
  
-     OPTIONS
--    --help           Print this message
--    --project FILE   Produce definitions for packages in FILE (a Project.toml file)
-+    -h, --help           Print this message
-+    -p, --project FILE   Produce definitions for packages in FILE
-+                         (a Project.toml file)
-     """)
- end
+-  juliaArtifacts = lib.filter (p: p ? isJuliaArtifact && p.isJuliaArtifact == true) requiredJuliaPackages';
+-
+   # This step is required because when
+   # a = { test = [ "a" "b" ]; }; b = { test = [ "c" "d" ]; };
+   # (a // b).test = [ "c" "d" ];
+@@ -130,6 +132,10 @@ in stdenv.mkDerivation ({
  
- function main(args = Base.ARGS)
--    if length(args) == 0 || args[1] == "--help"
-+    if length(args) == 0 || args[1] == "--help" || args[1] == "-h"
-         print_usage()
-         exit(0)
--    elseif length(args) == 2 && args[1] == "--project"
-+    elseif length(args) >= 2 && (args[1] == "--project" || args[1] == "-p")
-+        if length(args) > 2
-+            @warn "Ignoring arguments after $(args[2])"
-+        end
-         nix_definitions_from_project_toml(args[2])
-     else
-         nix_definitions_from_pkgs_names(args)
-@@ -164,16 +169,20 @@ end
+     julia -e 'import ${attrs.pname}'
  
- function nix_definitions_from_pkgs_names(args)
-     path = julia_init()
--    pkgs = map(p -> Pkg.REPLMode.parse_package(Pkg.REPLMode.lex(p), ())[1], args)
-     try
-+        pkgs = map(p -> Pkg.REPLMode.parse_package(Pkg.REPLMode.lex(p), ())[1], args)
-         Pkg.activate(path)
-         Pkg.Registry.add()
++    # these may cause collisions
++    rm -r $out/share/julia/logs || true
++    rm -r $out/share/julia/scratchspaces || true
++
+     runHook postBuild
+   '';
  
-         Pkg.add(pkgs)
-         pkgs_deps = Pkg.dependencies()
-         nix_pkg_defs(pkgs_deps)
--    catch
--        @error "One or more packages not found, check the names."
-+    catch e
-+        if isa(e, PkgError)
-+            Base.showerror(Base.stdout, e)
-+        else
-+            @error "One or more packages or package versions not found."
-+        end
-         exit(1)
-     end
- end
-@@ -194,8 +203,12 @@ function nix_definitions_from_project_toml(ptoml)
-         end
-         pkgs_deps = Pkg.dependencies()
-         nix_pkg_defs(pkgs_deps)
--    catch
--        @error "Error processing $(ptoml)."
-+    catch e
-+        if isa(e, PkgError)
-+            Base.showerror(Base.stdout, e)
-+        else
-+            @error "Error processing $(ptoml)."
-+        end
-         exit(1)
-     end
- end
+diff --git a/pkgs/development/julia-modules/default.nix b/pkgs/development/julia-modules/default.nix
+index fafa0c86ab4f..4db569473420 100644
+--- a/pkgs/development/julia-modules/default.nix
++++ b/pkgs/development/julia-modules/default.nix
+@@ -1,6 +1,11 @@
+-{ fetchurl
++{ pkgs
++, lib
++, fetchurl
+ , juliaPkgs
+ , computeRequiredJuliaPackages
++, computeJuliaDepotPath
++, computeJuliaLoadPath
++, computeJuliaArtifacts
+ }:
+ 
+ with juliaPkgs;
+diff --git a/pkgs/top-level/julia-packages.nix b/pkgs/top-level/julia-packages.nix
+index 9cc075d10f4f..6107c3aad9cb 100644
+--- a/pkgs/top-level/julia-packages.nix
++++ b/pkgs/top-level/julia-packages.nix
+@@ -14,7 +14,7 @@ makeScope newScope (self:
+     buildJuliaPackage = callPackage ../development/compilers/julia/build-julia-package.nix {
+       inherit lib stdenv;
+       inherit julia;
+-      inherit computeRequiredJuliaPackages;
++      inherit computeRequiredJuliaPackages computeJuliaDepotPath computeJuliaLoadPath computeJuliaArtifacts;
+     };
+ 
+     # Given a list of required Julia package derivations, get a list of
+@@ -27,10 +27,15 @@ makeScope newScope (self:
+                   ++ (foldr (p: a: a ++ (dependencies p.requiredJuliaPackages)) [] (filter hasJuliaPackage  packages')));
+       in unique packages ++ (dependencies packages);
+ 
++    computeJuliaDepotPath = jpkgs: lib.concatMapStringsSep ":" (p: p + "/shared/julia") jpkgs;
++    computeJuliaLoadPath = jpkgs: lib.concatMapStringsSep ":" (p: p + "/share/julia/packages") jpkgs;
++    computeJuliaArtifacts = jpkgs: lib.filter (p: p ? isJuliaArtifact && p.isJuliaArtifact == true) jpkgs;
++
+     # The pname must correspond to the name 'PkgName' of the package
+     # as used in the Julia command "using PkgName".
+     juliaPkgsList = callPackage ../development/julia-modules {
+-      inherit juliaPkgs;
++      inherit juliaPkgs pkgs lib;
++      inherit computeRequiredJuliaPackages computeJuliaDepotPath computeJuliaLoadPath computeJuliaArtifacts;
+     };
+ 
+     # Build the attribute set of the Julia packages from the packages definitions.
+@@ -44,6 +49,10 @@ makeScope newScope (self:
+ 
+     inherit callPackage buildJuliaPackage computeRequiredJuliaPackages;
+ 
+-    pkgs = juliaPkgs // { inherit buildJuliaPackage computeRequiredJuliaPackages juliaPackagesFromList; };
++    pkgs = juliaPkgs // {
++      inherit buildJuliaPackage computeRequiredJuliaPackages;
++      inherit juliaPackagesFromList computeJuliaDepotPath;
++      inherit computeJuliaLoadPath computeJuliaArtifacts;
++    };
+ 
+   })
