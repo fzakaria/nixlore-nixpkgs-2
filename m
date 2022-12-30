@@ -1,42 +1,80 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] molsketch: init at 0.7.3
-Date: Fri, 30 Dec 2022 14:10:23 +0000
-Message-ID: <208367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] molsketch: init at 0.7.3
+Date: Fri, 30 Dec 2022 14:10:24 +0000
+Message-ID: <208367.patch.ca34a788fe4b@nixpkgs.nixlore.dev>
+In-Reply-To: <208367@nixpkgs.nixlore.dev>
+References: <208367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208367/commits/ca34a788fe4bb96b8bb14a9db195fb33eb7fe11f
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-2d molecule editor
-
-![image](https://user-images.githubusercontent.com/20619776/210079097-5bffc640-ce8b-49e3-9637-311da45ffec7.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: markuskowa <markus.kowalewski@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208367
-base-commit: e4c38ad4e69dc93c1366d576712f529585ec52ad
+ .../editors/molsketch/default.nix             | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/applications/editors/molsketch/default.nix
+
+diff --git a/pkgs/applications/editors/molsketch/default.nix b/pkgs/applications/editors/molsketch/default.nix
+new file mode 100644
+index 000000000000..cb94cef3a328
+--- /dev/null
++++ b/pkgs/applications/editors/molsketch/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, stdenv
++, mkDerivation
++, fetchurl
++, cmake
++, pkg-config
++, hicolor-icon-theme
++, openbabel
++, desktop-file-utils
++, qttranslations
++}:
++
++mkDerivation rec {
++  pname = "molsketch";
++  version = "0.7.3";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/molsketch/Molsketch-${version}-src.tar.gz";
++    hash = "sha256-82iNJRiXqESwidjifKBf0+ljcqbFD1WehsXI8VUgrwQ=";
++  };
++
++  preConfigure = ''
++    cmakeFlags="$cmakeFlags -DMSK_PREFIX=$out"
++  '';
++
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [
++    hicolor-icon-theme
++    openbabel
++    desktop-file-utils
++    qttranslations
++  ];
++
++  meta = with lib; {
++    description = "2D molecule editor";
++    homepage = "https://sourceforge.net/projects/molsketch/";
++    license = licenses.gpl2Plus;
++    maintainers = [ maintainers.fortuneteller2k ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c3c3409e7bf7..a90f1e387190 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29285,6 +29285,8 @@ with pkgs;
+ 
+   moe =  callPackage ../applications/editors/moe { };
+ 
++  molsketch = libsForQt5.callPackage ../applications/editors/molsketch { };
++
+   pattypan = callPackage ../applications/misc/pattypan {};
+ 
+   praat = callPackage ../applications/audio/praat { };
