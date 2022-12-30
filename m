@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pybravia: 0.2.3 -> 0.2.4
-Date: Fri, 30 Dec 2022 16:42:50 +0000
-Message-ID: <208336.merged.1672418570@nixpkgs.nixlore.dev>
-In-Reply-To: <208336@nixpkgs.nixlore.dev>
-References: <208336@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fxload:_updated_to_newer_version_from_libusb1?= =?utf-8?q?=E2=80=99s_examples?=
+Date: Fri, 30 Dec 2022 16:44:26 +0000
+Message-ID: <208253.rc1059459730@nixpkgs.nixlore.dev>
+In-Reply-To: <208253.rc1059108321@nixpkgs.nixlore.dev>
+References: <208253@nixpkgs.nixlore.dev> <208253.rc1059108321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208336
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208253#discussion_r1059459730
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74be9234a25ac313e637362110a35c5da9c640e3.
+> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
+> @@ -1,37 +1,30 @@
+> [...]
+> +, libusb1
+> +}:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "fxload";
+> -  version = "2002.04.11";
+> +  version = libusb1.version;
+> +  libusb = libusb1.override { withExamples = true; };
+
+@AndersonTorres what do you think?  can this be resolved?
