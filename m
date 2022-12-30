@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keystore-explorer: 5.4.4 -> 5.5.1
-Date: Fri, 30 Dec 2022 13:52:37 +0000
-Message-ID: <207907.merged.1672408357@nixpkgs.nixlore.dev>
-In-Reply-To: <207907@nixpkgs.nixlore.dev>
-References: <207907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/photoprism: init module
+Date: Fri, 30 Dec 2022 15:08:25 +0000
+Message-ID: <207567.c1367963999@nixpkgs.nixlore.dev>
+In-Reply-To: <207567@nixpkgs.nixlore.dev>
+References: <207567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207907
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207567#issuecomment-1367963999
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04f4be9a29f41ad2b0907942a1820da2ada1431e.
+Tested it on my system successfully
+
+Maybe add a wrapper script around nsenter to manage the database easily. I had to to this manually to reindex faces:
+```
+sudo nsenter -t 467850 -m -S 64600 -G 64600 --wdns=/var/lib/photoprism /var/lib/photoprism/photoprism-manage faces index
+```
+467850 is the PID of the service and 64600 the UID of the photoprism user
+
+Also it should follow https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md and use a settings option instead of extraConfig to avoid specific options like originalPath.
