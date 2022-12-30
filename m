@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libcbor: 0.9.0 -> 0.10.0
-Date: Fri, 30 Dec 2022 20:55:02 +0000
-Message-ID: <208406.patch.eaa0e34921b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libcbor: add some key reverse dependencies to passthru.tests
+Date: Fri, 30 Dec 2022 20:55:03 +0000
+Message-ID: <208406.patch.5732c263b78c@nixpkgs.nixlore.dev>
 In-Reply-To: <208406@nixpkgs.nixlore.dev>
 References: <208406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208406/commits/eaa0e34921b5ed0081acbf5801aa5f90e81d461f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208406/commits/5732c263b78cebd8b2ab9ee87703100b2528c97c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libcbor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/libraries/libcbor/default.nix | 22 ++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/libcbor/default.nix b/pkgs/development/libraries/libcbor/default.nix
-index 9473c4823fc4..34b2a27527db 100644
+index 34b2a27527db..7fef7c443793 100644
 --- a/pkgs/development/libraries/libcbor/default.nix
 +++ b/pkgs/development/libraries/libcbor/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,4 +1,15 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, cmocka }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, cmocka
++
++# for passthru.tests
++, libfido2
++, mysql80
++, openssh
++, systemd
++}:
  
  stdenv.mkDerivation rec {
    pname = "libcbor";
--  version = "0.9.0";
-+  version = "0.10.0";
+@@ -18,6 +29,15 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "PJK";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Wp/48yQA17mf/dTgeMcMDvPpKOPkfLhQkCnzgGLpLtk=";
-+    sha256 = "sha256-YJSIZ7o191/0QJf1fH6LUYykS2pvP17knSeRO2WcDeM=";
-   };
+   cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" "-DBUILD_SHARED_LIBS=on" ];
  
-   nativeBuildInputs = [ cmake ];
++  passthru.tests = {
++    inherit libfido2 mysql80;
++    openssh = (openssh.override { withFIDO = true; });
++    systemd = (systemd.override {
++      withFido2 = true;
++      withCryptsetup = true;
++    });
++  };
++
+   meta = with lib; {
+     description = "CBOR protocol implementation for C and others";
+     homepage = "https://github.com/PJK/libcbor";
