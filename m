@@ -1,36 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_terraform-providers.tencentcloud:_1.79.2_=E2=86=92_?= =?utf-8?q?1.79.3?=
-Date: Fri, 30 Dec 2022 03:12:30 +0000
-Message-ID: <208312.patch.006d77af8855@nixpkgs.nixlore.dev>
-In-Reply-To: <208312@nixpkgs.nixlore.dev>
-References: <208312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kitty: 0.26.2 -> 0.26.5
+Date: Fri, 30 Dec 2022 03:17:04 +0000
+Message-ID: <208251.rc1059225955@nixpkgs.nixlore.dev>
+In-Reply-To: <208251.patch.3126ef6a4084@nixpkgs.nixlore.dev>
+References: <208251@nixpkgs.nixlore.dev> <208251.patch.3126ef6a4084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208312/commits/006d77af88554c73a2dd651cd6b4cc480e542853
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208251#discussion_r1059225955
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1886,7 +1886,7 @@ with pkgs;
+>  
+>    kitty = callPackage ../applications/terminal-emulators/kitty {
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 22fb6800ec8e..5abc909ef232 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1095,11 +1095,11 @@
-     "vendorHash": "sha256-2wPmLpjhG6QgG+BUCO0oIzHjBOWIOYuptgdtSIm9TZw="
-   },
-   "tencentcloud": {
--    "hash": "sha256-mN52iD0HdsfzPxo9hLFlKxiwIm7641cnjUYk8XyRP0s=",
-+    "hash": "sha256-vXd0yZ57bEdZ0OcIANMWdDN8PzOKnXJKw7HgjcOhSeE=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.79.2",
-+    "rev": "v1.79.3",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Consider `darwin.apple_sdk_11_0.callPackage` instead of `callPackage` here? 
+Per https://nixos.org/manual/nixpkgs/unstable/#sec-darwin behaves the same as pure `callPackage` on Linux, but forces new SDK on darwin.
