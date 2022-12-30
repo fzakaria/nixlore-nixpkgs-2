@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinegrow: add version 7, keep version 6
-Date: Fri, 30 Dec 2022 08:46:47 +0000
-Message-ID: <206717.c1367797395@nixpkgs.nixlore.dev>
-In-Reply-To: <206717@nixpkgs.nixlore.dev>
-References: <206717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cloudflared: fix invalid systemd unit, required options with defaults
+Date: Fri, 30 Dec 2022 10:53:37 +0000
+Message-ID: <206674.rc1059339243@nixpkgs.nixlore.dev>
+In-Reply-To: <206674.rc1058578023@nixpkgs.nixlore.dev>
+References: <206674@nixpkgs.nixlore.dev> <206674.rc1058578023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206717#issuecomment-1367797395
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206674#discussion_r1059339243
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/cloudflared.nix b/nixos/modules/services/networking/cloudflared.nix
+> @@ -217,8 +214,7 @@ in
+>                  };
+>  
+>                  path = mkOption {
+> -                  type = with types; nullOr str;
+> -                  default = null;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1622
+Oops, I didn't realise this was for the submodule - in my configuration I'm just using `attrsOf str`. I've reverted this.
