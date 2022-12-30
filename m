@@ -1,31 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghostie: init at 0.2.1
-Date: Fri, 30 Dec 2022 23:13:08 +0000
-Message-ID: <208375.rc1059544454@nixpkgs.nixlore.dev>
-In-Reply-To: <208375.patch.c653df755957@nixpkgs.nixlore.dev>
-References: <208375@nixpkgs.nixlore.dev> <208375.patch.c653df755957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systems/architecture: add nehalem, microarchitecture levels
+Date: Fri, 30 Dec 2022 23:13:21 +0000
+Message-ID: <208398.rc1059544472@nixpkgs.nixlore.dev>
+In-Reply-To: <208398.rc1059500400@nixpkgs.nixlore.dev>
+References: <208398@nixpkgs.nixlore.dev> <208398.rc1059500400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208375#discussion_r1059544454
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208398#discussion_r1059544472
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ghostie/default.nix b/pkgs/tools/misc/ghostie/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = [
-> +    openssl
-> +    sqlite
-> +  ];
+> diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+> @@ -28,6 +29,12 @@ rec {
+>      znver1         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+>      znver2         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+>      znver3         = [ "sse3" "ssse3" "sse4_1" "sse4_2" "sse4a" "aes" "avx" "avx2"          "fma"        ];
+> +    # Microarchitecture levels
+> +    # https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels
+> +    x86-64         = [ ];
+> +    x86-64-v2      = [ "sse3" "ssse3" "sse4_1" "sse4_2"                                                  ];
 
-```suggestion
-  ] ++ lib.optionals stdenv.isDarwin [
-    darwin.apple_sdk.frameworks.Cocoa
-  ];
-```
+At least the wiki pages says that `aes-ni` is not included in the feature levels  `Instruction set extensions not concerned with general-purpose computation, including [AES-NI](https://en.wikipedia.org/wiki/AES-NI) and [RDRAND](https://en.wikipedia.org/wiki/RDRAND), are excluded from the level requirements.` https://en.wikipedia.org/wiki/X86-64#Microarchitecture_levels at the very bottom of the chapter.
