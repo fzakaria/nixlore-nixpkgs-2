@@ -1,27 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: 2.0.3-543 -> 3.0.0-565
-Date: Fri, 30 Dec 2022 11:33:29 +0000
-Message-ID: <208321.rc1059352820@nixpkgs.nixlore.dev>
-In-Reply-To: <208321.rc1059352108@nixpkgs.nixlore.dev>
-References: <208321@nixpkgs.nixlore.dev> <208321.rc1059352108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] magic-wormhole-rs: 0.5.0 -> 0.6.0
+Date: Fri, 30 Dec 2022 11:51:07 +0000
+Message-ID: <208347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208321#discussion_r1059352820
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208347
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/qq/default.nix b/pkgs/applications/networking/instant-messengers/qq/default.nix
-> @@ -67,28 +67,18 @@ stdenv.mkDerivation {
-> [...]
-> -    mkdir -p "$out/opt"
-> -    cp -r "opt/"* $out/opt
-> +    mkdir -p $out/bin
-> +    cp -r opt $out/opt
-> +    cp -r usr/share $out/share
-> +    substituteInPlace $out/share/applications/qq.desktop \
-> +      --replace "/opt" "$out/opt" \
-> +      --replace "/usr/share" "$out/share"
+Bot-based backport to `release-22.11`, triggered by a label in #207170.
 
-Done. Thanks!
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208347
+base-commit: 913a47cd064cc06440ea84e5e0452039a85781f0
