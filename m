@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: minor code tweaks
-Date: Fri, 30 Dec 2022 08:36:20 +0000
-Message-ID: <208323.c1367793733@nixpkgs.nixlore.dev>
-In-Reply-To: <208323@nixpkgs.nixlore.dev>
-References: <208323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uncrustify: 0.75.1 -> 0.76.0
+Date: Fri, 30 Dec 2022 08:38:33 +0000
+Message-ID: <208302.merged.1672389513@nixpkgs.nixlore.dev>
+In-Reply-To: <208302@nixpkgs.nixlore.dev>
+References: <208302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208323#issuecomment-1367793733
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208302
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed to remove the `@` from the comment so I don't get pinged as this is pushed between branches.
+Merged into master as 58faa444c8f4ac0e55ccc7a57020977c85354d5b.
