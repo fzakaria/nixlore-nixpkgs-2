@@ -1,66 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gcsfuse: add changelog to meta
-Date: Fri, 30 Dec 2022 22:07:54 +0000
-Message-ID: <208416.patch.0f1e65656d43@nixpkgs.nixlore.dev>
-In-Reply-To: <208416@nixpkgs.nixlore.dev>
-References: <208416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pods: 1.0.0-rc.3 -> 1.0.1
+Date: Fri, 30 Dec 2022 22:09:11 +0000
+Message-ID: <208417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208416/commits/0f1e65656d43369ec2f477f33122f4039c2d9922
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208417
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/gcsfuse/default.nix | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+Diff: https://github.com/marhkb/pods/compare/v1.0.0-rc.3...v1.0.1
 
-diff --git a/pkgs/tools/filesystems/gcsfuse/default.nix b/pkgs/tools/filesystems/gcsfuse/default.nix
-index f58bd415c413..f45d4cd95b69 100644
---- a/pkgs/tools/filesystems/gcsfuse/default.nix
-+++ b/pkgs/tools/filesystems/gcsfuse/default.nix
-@@ -1,4 +1,7 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
- 
- buildGoModule rec {
-   pname = "gcsfuse";
-@@ -7,15 +10,22 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "googlecloudplatform";
-     repo = "gcsfuse";
--    rev = "v${version}";
--    sha256 = "sha256-rtBqXC1CTkbKDP6pzkRQ7GnM5f4xt6eUMW3n9wZu0hc=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-rtBqXC1CTkbKDP6pzkRQ7GnM5f4xt6eUMW3n9wZu0hc=";
-   };
- 
-   vendorSha256 = null;
- 
--  subPackages = [ "." "tools/mount_gcsfuse" ];
-+  subPackages = [
-+    "."
-+    "tools/mount_gcsfuse"
-+  ];
- 
--  ldflags = [ "-s" "-w" "-X main.gcsfuseVersion=${version}" ];
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.gcsfuseVersion=${version}"
-+  ];
- 
-   preCheck =
-     let skippedTests = [
-@@ -35,6 +45,7 @@ buildGoModule rec {
-   meta = with lib;{
-     description = "A user-space file system for interacting with Google Cloud Storage";
-     homepage = "https://cloud.google.com/storage/docs/gcs-fuse";
-+    changelog = "https://github.com/GoogleCloudPlatform/gcsfuse/releases/tag/v${version}";
-     license = licenses.asl20;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ aaronjheng ];
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208417
+base-commit: f7c85bd720224dd2f71f77450d4503a6030e1b79
