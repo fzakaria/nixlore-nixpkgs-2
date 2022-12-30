@@ -1,42 +1,46 @@
-From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueprint-compiler: 0.2.0 -> 0.6.0
-Date: Fri, 30 Dec 2022 11:17:34 +0000
-Message-ID: <208157.rc1059347644@nixpkgs.nixlore.dev>
-In-Reply-To: <208157.rc1059077989@nixpkgs.nixlore.dev>
-References: <208157@nixpkgs.nixlore.dev> <208157.rc1059077989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim: 0.8.1 -> 0.8.2
+Date: Fri, 30 Dec 2022 11:20:04 +0000
+Message-ID: <208344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208157#discussion_r1059347644
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208344
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/blueprint/default.nix b/pkgs/development/compilers/blueprint/default.nix
-> @@ -29,18 +30,32 @@ stdenv.mkDerivation rec {
-> [...]
->    propagatedBuildInputs = [
-> -    # So that the compiler can find GIR and .ui files
->      gobject-introspection
->    ];
->  
-> +  postFixup = ''
-> +    makeWrapperArgs="\
-> +      --prefix GI_TYPELIB_PATH : $GI_TYPELIB_PATH \
+###### Description of changes
 
-I had the following error:
-```
-Traceback (most recent call last):
-  File "/home/bene/git/nixpkgs/./result/bin/blueprint-compiler", line 37, in <module>
-    from blueprintcompiler import main
-  File "/nix/store/45rfii5jp79c0k5yijxawwix6xpk2cd8-blueprint-compiler-0.6.0/lib/python3.10/site-packages/blueprintcompiler/main.py", line 25, in <module>
-    from .lsp import LanguageServer
-  File "/nix/store/45rfii5jp79c0k5yijxawwix6xpk2cd8-blueprint-compiler-0.6.0/lib/python3.10/site-packages/blueprintcompiler/lsp.py", line 24, in <module>
-    from .completions import complete
-  File "/nix/store/45rfii5jp79c0k5yijxawwix6xpk2cd8-blueprint-compiler-0.6.0/lib/python3.10/site-packages/blueprintcompiler/completions.py", line 22, in <module>
-    from . import gir, language
-  File "/nix/store/45rfii5jp79c0k5yijxawwix6xpk2cd8-blueprint-compiler-0.6.0/lib/python3.10/site-packages/blueprintcompiler/gir.py", line 24, in <module>
-    import gi # type: ignore
-ModuleNotFoundError: No module named 'gi'
-```
-I searched for the error and found [this](https://github.com/NixOS/nixpkgs/issues/25493)  with your comment. I just used and it worked. So it needed gtk4 to get the version test to work. Maybe you can explain your suggested implementation a bit more.
+Changelog: https://github.com/neovim/neovim/releases/tag/v0.8.2
+
+###### Things done
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+`nixpkgs-review rev HEAD` tells that some packages are broken...
+Full output: https://gist.github.com/GaetanLepage/59b34fcab483e74032a4fb8de499e5ed
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208344
+base-commit: a3f612564c15e8471dd17c15efaf7ede83c57763
