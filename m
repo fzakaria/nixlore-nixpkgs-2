@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fwupd: allow customization of uefi_capsule.conf.
-Date: Fri, 30 Dec 2022 08:19:00 +0000
-Message-ID: <208326.c1367787753@nixpkgs.nixlore.dev>
-In-Reply-To: <208326@nixpkgs.nixlore.dev>
-References: <208326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: minor code tweaks
+Date: Fri, 30 Dec 2022 08:36:17 +0000
+Message-ID: <208323.merged.1672389377@nixpkgs.nixlore.dev>
+In-Reply-To: <208323@nixpkgs.nixlore.dev>
+References: <208323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208326#issuecomment-1367787753
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208323
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-disablecapsuleupdateondisk-in-etc-fwupd-uefi-capsule-conf/23751/6
+Merged into master as e74582c9ffeabe2284a95938463c40286ff2cc2c.
