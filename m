@@ -1,15 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscripten: 3.1.17 -> 3.1.24
-Date: Thu, 29 Dec 2022 23:52:16 +0000
-Message-ID: <206005.c1367641967@nixpkgs.nixlore.dev>
-In-Reply-To: <206005@nixpkgs.nixlore.dev>
-References: <206005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] insync: 3.3.5.40925 -> 3.8.5.50499
+Date: Fri, 30 Dec 2022 00:16:38 +0000
+Message-ID: <205954.c1367652276@nixpkgs.nixlore.dev>
+In-Reply-To: <205954@nixpkgs.nixlore.dev>
+References: <205954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206005#issuecomment-1367641967
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205954#issuecomment-1367652276
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the binaryen and llvm issues mentioned in the issue, this looks good to me!
+Here you go, I got lots of great help from @lilyinstarlight  in NixOS matrix dev channel. This new version should work more reliably now.
+
+@benley please test again!
