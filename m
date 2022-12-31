@@ -1,25 +1,19 @@
-From: "fr5dh" <fr5dh@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vlfrx-tools
-Date: Sat, 31 Dec 2022 10:52:24 +0000
-Message-ID: <208480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabcode: unstable-2021-02-16 -> unstable-2022-06-17
+Date: Sat, 31 Dec 2022 10:52:58 +0000
+Message-ID: <208477.r1233348866@nixpkgs.nixlore.dev>
+In-Reply-To: <208477@nixpkgs.nixlore.dev>
+References: <208477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208480
-X-GitHub-Login: fr5dh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208477#pullrequestreview-1233348866
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**A modular software toolkit for timestamped signal processing and storage.**
+Approved.
 
-Designed for VLF radio signal processing, it also has applications for meteor forward scatter, seismographic and natural radioactivity recording, ELF and magnetometers, radio astronomy, bat detection, amateur radio, and other projects which require precision timestamps preserved through signal capture, storage, and post-processing.
+tested generation and reading of data; LGTM
 
-The software is suitable for heavy-duty post processing of recorded data, and for remote or headless embedded data capture in industrial and scientific applications.
-
-* homepage URL: http://www.abelian.org/vlfrx-tools/
-* source URL: http://www.abelian.org/vlfrx-tools/vlfrx-tools-0.9m.tgz
-* license: Simplified BSD license
-* platforms: Linux, BSD
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/208480
+Reviewed-by: xaverdh <xaverdh@users.noreply.github.com>
