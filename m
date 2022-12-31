@@ -1,36 +1,45 @@
 From: "Juanjo Presa" <juanjop@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] urbit: add metadata
-Date: Sat, 31 Dec 2022 11:16:47 +0000
-Message-ID: <208483.patch.182b5a60c3bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] urbit: remove trailing whitespaces
+Date: Sat, 31 Dec 2022 11:16:48 +0000
+Message-ID: <208483.patch.80c68cee3523@nixpkgs.nixlore.dev>
 In-Reply-To: <208483@nixpkgs.nixlore.dev>
 References: <208483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208483/commits/182b5a60c3bf34ae4da8d0260e3447d5f980d5c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208483/commits/80c68cee35231b27aa04bc1693b961e5cf50378e
 X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/urbit/urbit.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/misc/urbit/fetch-github-lfs.nix | 2 +-
+ pkgs/misc/urbit/softfloat3.nix       | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/urbit/urbit.nix b/pkgs/misc/urbit/urbit.nix
-index ac5924107cb7..077bc44a24a4 100644
---- a/pkgs/misc/urbit/urbit.nix
-+++ b/pkgs/misc/urbit/urbit.nix
-@@ -80,7 +80,12 @@ in stdenv.mkDerivation {
+diff --git a/pkgs/misc/urbit/fetch-github-lfs.nix b/pkgs/misc/urbit/fetch-github-lfs.nix
+index a7f782a70537..5f82a7b1d55d 100644
+--- a/pkgs/misc/urbit/fetch-github-lfs.nix
++++ b/pkgs/misc/urbit/fetch-github-lfs.nix
+@@ -86,7 +86,7 @@ let
  
-   inherit enableParallelBuilding doCheck dontStrip;
+       header "download lfs data from remote"
  
--  meta = {
-+  meta = with lib; {
-+    description = "An operating function";
-+    homepage = "https://urbit.org";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ uningan ];
-+    platforms = with platforms; linux;
-     debug = enableDebug;
-     arguments = lib.optionals enableDebug [ "-g" ];
-   };
+-      # Pozor/Achtung: the href contains credential and signature information, 
++      # Pozor/Achtung: the href contains credential and signature information,
+       # so we avoid echoing it to stdout/err.
+       "''${curl[@]}" -s --output "$out" "$href"
+     '';
+diff --git a/pkgs/misc/urbit/softfloat3.nix b/pkgs/misc/urbit/softfloat3.nix
+index cae76a36620d..4b45b7b55a45 100644
+--- a/pkgs/misc/urbit/softfloat3.nix
++++ b/pkgs/misc/urbit/softfloat3.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   preBuild = ''
+-    cd build/Linux-x86_64-GCC 
++    cd build/Linux-x86_64-GCC
+   '';
+ 
+   installPhase = ''
