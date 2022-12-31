@@ -1,41 +1,69 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "Moritz 'e1mo' Fromm" <git@e1mo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-xmpp-alerts: Fix broken binary
-Date: Sat, 31 Dec 2022 15:10:51 +0000
-Message-ID: <208511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-xmpp-alerts: Fix broken binary
+Date: Sat, 31 Dec 2022 15:10:52 +0000
+Message-ID: <208511.patch.e85943f32e72@nixpkgs.nixlore.dev>
+In-Reply-To: <208511@nixpkgs.nixlore.dev>
+References: <208511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208511/commits/e85943f32e72a94fe88bdaaa9801fa56eed53c22
 X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The binary was broken after the update to 0.5.6 (#205559) due to a regression in upstream (the module name was changed but not updated in the appropriate entrypoint). A patch is applied until fixed in upstream (See jelmer/prometheus-xmpp-alerts#33). A very simple test should detect future regressions like this and prevent breaking the package and associated module.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The binary was broken after the update to 0.5.6 (#205559) due to a
+regression in upstream (the module name was changed but not updated in
+the appropriate entrypoint). A patch is applied until fixed in upstream.
+A very simple test should detect future regressions like this and prevent
+breaking the package and associated module.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208511
-base-commit: 27a3fda9e86e67142c33be91f40d91f8f8fda3b2
+ .../monitoring/prometheus/xmpp-alerts.nix     | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/servers/monitoring/prometheus/xmpp-alerts.nix b/pkgs/servers/monitoring/prometheus/xmpp-alerts.nix
+index af5f631a8d78..2a1368bfcbea 100644
+--- a/pkgs/servers/monitoring/prometheus/xmpp-alerts.nix
++++ b/pkgs/servers/monitoring/prometheus/xmpp-alerts.nix
+@@ -2,6 +2,9 @@
+ , fetchFromGitHub
+ , python3Packages
+ , prometheus-alertmanager
++, fetchpatch
++, runCommand
++, prometheus-xmpp-alerts
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -15,6 +18,16 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "sha256-PwShGS1rbfZCK5OS6Cnn+mduOpWAD4fC69mcGB5GB1c=";
+   };
+ 
++  patches = [
++    # Required until https://github.com/jelmer/prometheus-xmpp-alerts/pull/33 is merged
++    # and contained in a release
++    (fetchpatch {
++      name = "Fix-outdated-entrypoint-definiton.patch";
++      url = "https://github.com/jelmer/prometheus-xmpp-alerts/commit/c41dd41dbd3c781b874bcf0708f6976e6252b621.patch";
++      hash = "sha256-G7fRLSXbkI5EDgGf4n9xSVs54IPD0ev8rTEFffRvLY0=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace setup.cfg \
+       --replace "bs4" "beautifulsoup4"
+@@ -39,6 +52,14 @@ python3Packages.buildPythonApplication rec {
+ 
+   pythonImportsCheck = [ "prometheus_xmpp" ];
+ 
++  passthru.tests = {
++    binaryWorks = runCommand "${pname}-binary-test" {} ''
++      # Running with --help to avoid it erroring due to a missing config file
++      ${prometheus-xmpp-alerts}/bin/prometheus-xmpp-alerts --help | tee $out
++      grep "usage: prometheus-xmpp-alerts" $out
++    '';
++  };
++
+   meta = {
+     description = "XMPP Web hook for Prometheus";
+     homepage = "https://github.com/jelmer/prometheus-xmpp-alerts";
