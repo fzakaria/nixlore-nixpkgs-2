@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dataexplorer: 3.7.3 -> 3.7.4
-Date: Sat, 31 Dec 2022 16:49:47 +0000
-Message-ID: <208523.patch.cde346ccd522@nixpkgs.nixlore.dev>
-In-Reply-To: <208523@nixpkgs.nixlore.dev>
-References: <208523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] urbit: 0.7.3 -> 1.15
+Date: Sat, 31 Dec 2022 16:52:11 +0000
+Message-ID: <208483.c1368251662@nixpkgs.nixlore.dev>
+In-Reply-To: <208483@nixpkgs.nixlore.dev>
+References: <208483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208523/commits/cde346ccd522b09595abce60631b087665811075
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208483#issuecomment-1368251662
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/science/electronics/dataexplorer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Well, is not copy-paste, effectively upstream goal is much more wide: 
 
-diff --git a/pkgs/applications/science/electronics/dataexplorer/default.nix b/pkgs/applications/science/electronics/dataexplorer/default.nix
-index 9d06f614870a..33b99d5befd0 100644
---- a/pkgs/applications/science/electronics/dataexplorer/default.nix
-+++ b/pkgs/applications/science/electronics/dataexplorer/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dataexplorer";
--  version = "3.7.3";
-+  version = "3.7.4";
- 
-   src = fetchurl {
-     url = "mirror://savannah/dataexplorer/dataexplorer-${version}-src.tar.gz";
--    sha256 = "sha256-cqvlPV4i9m0x3hbruC5y2APsyjfI5y9RT8XVzsDaT/Q=";
-+    sha256 = "sha256-bghI7Hun7ZKUVEj7T58K0oaclnhUGd4z+eIqZF3eXHQ=";
-   };
- 
-   nativeBuildInputs = [ ant makeWrapper ];
+Oh, sorry!
+
+You have copied only 5%, not the 100% of upstream git repo, so it is only a _extraction_, not a copy-paste!
+(Even if this was _almost untouched from upstream (urbit build system)_)
+
+My imprecision shattered the whole critique! (or maybe only 5%, dunno...)
+
+> I have extracted only minimal for binary build
+
+Including machine-generated files as if they were pristine sources is not "minimal".
+
+This is low quality code.
