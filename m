@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.cairo2: 0.6.2 -> 0.6.4
-Date: Sat, 31 Dec 2022 08:23:51 +0000
-Message-ID: <208467.patch.7cec36f3551c@nixpkgs.nixlore.dev>
-In-Reply-To: <208467@nixpkgs.nixlore.dev>
-References: <208467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Julia build system
+Date: Sat, 31 Dec 2022 08:25:41 +0000
+Message-ID: <208379.rc1059609614@nixpkgs.nixlore.dev>
+In-Reply-To: <208379.rc1059554867@nixpkgs.nixlore.dev>
+References: <208379@nixpkgs.nixlore.dev> <208379.rc1059554867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208467/commits/7cec36f3551c27f8270da00ecba696fd5533fa7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208379#discussion_r1059609614
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/cairo2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/julia/build-julia-package.nix b/pkgs/development/compilers/julia/build-julia-package.nix
+> @@ -0,0 +1,158 @@
+> [...]
+> +  # Need to install before building
+> +  dontInstall = true;
+> +
+> +  # Patch interpreter of bundled binary files
+> +  postFixup = if isJuliaArtifact  then ''
+> +    if [[ -d "$out"/share/julia/artifacts/${attrs.juliaPath}/bin ]]; then
+> +      for fn in $(echo $out/share/julia/artifacts/${attrs.juliaPath}/bin/*); do
+> +        if [[ $(file $fn) =~ .*[[:space:]]+ELF[[:space:]]+.*[[:space:]]+dynamically[[:space:]]linked,[[:space:]]interpreter ]]; then
 
-diff --git a/pkgs/development/ocaml-modules/cairo2/default.nix b/pkgs/development/ocaml-modules/cairo2/default.nix
-index 1801a0679b56..0b560f2004f6 100644
---- a/pkgs/development/ocaml-modules/cairo2/default.nix
-+++ b/pkgs/development/ocaml-modules/cairo2/default.nix
-@@ -3,11 +3,11 @@
- 
- buildDunePackage rec {
-   pname = "cairo2";
--  version = "0.6.2";
-+  version = "0.6.4";
- 
-   src = fetchurl {
-     url = "https://github.com/Chris00/ocaml-cairo/releases/download/${version}/cairo2-${version}.tbz";
--    sha256 = "sha256-a7P1kiVmIwT6Fhtwxs29ffgO4iexsulxUoc9cnJmEK4=";
-+    sha256 = "sha256-QDVzUtcgXTpXNYVWQ4MMs0Xy24OP+dGaUyAYdg1GigU=";
-   };
- 
-   minimalOCamlVersion = "4.02";
+`patchelf` gives an error if you try to change the interpreter of a statically linked binary. Isn't better to make a more accurate selection of files than to ignore errors?
