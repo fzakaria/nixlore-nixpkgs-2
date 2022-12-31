@@ -1,27 +1,17 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] androidenv: Support deploying multiple packages in one derivation
-Date: Sat, 31 Dec 2022 16:25:42 +0000
-Message-ID: <208380.rc1059661021@nixpkgs.nixlore.dev>
-In-Reply-To: <208380.rc1059524852@nixpkgs.nixlore.dev>
-References: <208380@nixpkgs.nixlore.dev> <208380.rc1059524852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: 2.0.3-543 -> 3.0.0-565
+Date: Sat, 31 Dec 2022 16:26:05 +0000
+Message-ID: <208321.c1368248781@nixpkgs.nixlore.dev>
+In-Reply-To: <208321@nixpkgs.nixlore.dev>
+References: <208321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208380#discussion_r1059661021
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208321#issuecomment-1368248781
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/deploy-androidpackages.nix b/pkgs/development/mobile/androidenv/deploy-androidpackages.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  installPhase = lib.concatStrings (lib.imap0 (i: package: ''
-> +    cd $buildDir/extractedzip-${toString i}
-> +
-> +    # Most Android Zip packages have a root folder, but some don't. We unpack
-> +    # the zip file in a folder and we try to discover whether it has a single root
-> +    # folder. If this is the case, we adjust the current working folder.
-> +    if [ "$(find . -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 1 ]
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Fixed in https://github.com/NixOS/nixpkgs/commit/bceccb7f707c0b0cfba7288cfcb11c4832ac1272
+https://discourse.nixos.org/t/prs-already-reviewed/2617/762
