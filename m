@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] box64: More platforms, dynarec option, hello test, extra maintainer
-Date: Sat, 31 Dec 2022 23:29:18 +0000
-Message-ID: <206790.c1368293695@nixpkgs.nixlore.dev>
-In-Reply-To: <206790@nixpkgs.nixlore.dev>
-References: <206790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplescreenrecorder: Make available on more platforms
+Date: Sat, 31 Dec 2022 23:29:19 +0000
+Message-ID: <206731.c1368293697@nixpkgs.nixlore.dev>
+In-Reply-To: <206731@nixpkgs.nixlore.dev>
+References: <206731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206790#issuecomment-1368293695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206731#issuecomment-1368293697
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
