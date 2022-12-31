@@ -1,29 +1,39 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitea: 1.17.4 -> 1.18.0
-Date: Sat, 31 Dec 2022 23:53:48 +0000
-Message-ID: <208290.c1368295329@nixpkgs.nixlore.dev>
-In-Reply-To: <208290@nixpkgs.nixlore.dev>
-References: <208290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: make the build reproducible
+Date: Sat, 31 Dec 2022 23:55:30 +0000
+Message-ID: <208103.rc1059689552@nixpkgs.nixlore.dev>
+In-Reply-To: <208103.patch.90c4a2ebc351@nixpkgs.nixlore.dev>
+References: <208103@nixpkgs.nixlore.dev> <208103.patch.90c4a2ebc351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208290#issuecomment-1368295329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208103#discussion_r1059689552
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fails to build on darwin:
+> diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+> @@ -19,6 +20,16 @@ let
+> [...]
+> +      then
+> +        let deterministicLuajit =
+> +          lua.override {
+> +            deterministicStringIds = true;
+> +            self = deterministicLuajit;
+> +          };
+> +        in deterministicLuajit.withPackages(ps: [ ps.mpack ps.lpeg ])
+> +      else lua;
 
+```suggestion
+  codegenLua = let
+    deterministicLuajit = lua.override {
+      deterministicStringIds = true;
+      self = deterministicLuajit;
+     };
+  in
+    if lua.pkgs.isLuaJIT then
+      deterministicLuajit.withPackages (ps: with ps; [ mpack lpeg ])
+    else
+      lua;
 ```
-/nix/store/za0pnll14dv61b124n6xxnjapd150lcr-go-1.19.4/share/go/pkg/tool/darwin_amd64/link: running clang failed: exit status 1
-Undefined symbols for architecture x86_64:
-  "_pam_start_confdir", referenced from:
-      __cgo_897673d6bfaf_Cfunc_pam_start_confdir in 000032.o
-      _check_pam_start_confdir in 000033.o
-     (maybe you meant: _check_pam_start_confdir, __cgo_897673d6bfaf_Cfunc_check_pam_start_confdir , __cgo_897673d6bfaf_Cfunc_pam_start_confdir )
-ld: symbol(s) not found for architecture x86_64
-clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-error: builder for '/nix/store/zqr2xx5a66km81m8av714sm45gy3ym0g-gitea-1.18.0.drv' failed with exit code 1;
-```
-
-I would try to use sdk 11 otherwise just mark it broken.
+a tiny reformat can make wonders for readability
