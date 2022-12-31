@@ -1,23 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
-Date: Sat, 31 Dec 2022 13:17:20 +0000
-Message-ID: <206559.c1368214651@nixpkgs.nixlore.dev>
-In-Reply-To: <206559@nixpkgs.nixlore.dev>
-References: <206559@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.8.1_=E2=86=92_1.8.9?=
+Date: Sat, 31 Dec 2022 13:25:53 +0000
+Message-ID: <206653.r1233355967@nixpkgs.nixlore.dev>
+In-Reply-To: <206653@nixpkgs.nixlore.dev>
+References: <206653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#issuecomment-1368214651
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206653#pullrequestreview-1233355967
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I checked through the rest of nixpkgs and it appears that `patchelf`-ing `crashpad_handler` is common
+Approved.
 
-Besides packages based on precompiled binaries, I found this happening only on Chromium. I still think it'd be preferred to avoid this. Upstream's patch is satisfying IMO.
+I don't see much sense in constantly removing and re-introducing `patches = [ ...` lines in the build script. It is a reality, that patching openafs will not go away anytime soon. There is always only a really small time window right after an openafs release in which no patches are required at all. So, for my taste, just leave it and the necessary tooling in the build script to reduce the noise between commits.
 
-> There are some errors during the build, `flac` should be added to the build inputs. Also `ninja` can be added to the native build inputs to slightly improve compilation speed.
+Anyhow, thanks, and I am fine with both!
 
-Thanks for the suggestions, I added them.
-
-Sorry all for the ~3 days delay, I was very busy. I think this PR is ready now.
+Reviewed-by: spacefrogg <spacefrogg@users.noreply.github.com>
