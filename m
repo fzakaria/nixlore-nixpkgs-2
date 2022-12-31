@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] windmill: init at 1.60.0
-Date: Sat, 31 Dec 2022 14:32:01 +0000
-Message-ID: <186810.rc1059652034@nixpkgs.nixlore.dev>
-In-Reply-To: <186810.patch.be4a41abc677@nixpkgs.nixlore.dev>
-References: <186810@nixpkgs.nixlore.dev> <186810.patch.be4a41abc677@nixpkgs.nixlore.dev>
+Date: Sat, 31 Dec 2022 14:48:31 +0000
+Message-ID: <186810.rc1059653694@nixpkgs.nixlore.dev>
+In-Reply-To: <186810.rc1059652034@nixpkgs.nixlore.dev>
+References: <186810@nixpkgs.nixlore.dev> <186810.rc1059652034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186810#discussion_r1059652034
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186810#discussion_r1059653694
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # a Cargo dep requires nightly rustfmt
 
-Should we use nightly things, especially nightly Rust things?
+We already use it - https://github.com/NixOS/nixpkgs/blob/54c0e4c4bb095ff374f7a29879a92aa2954e2dd0/pkgs/development/tools/rust/bindgen/unwrapped.nix#L7
