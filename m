@@ -1,23 +1,22 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yewtube: init at 2.9.0, replace mps-youtube
-Date: Sat, 31 Dec 2022 11:29:47 +0000
-Message-ID: <208214.c1368203550@nixpkgs.nixlore.dev>
-In-Reply-To: <208214@nixpkgs.nixlore.dev>
-References: <208214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Reduce the closure size of various qt6 packages
+Date: Sat, 31 Dec 2022 11:30:34 +0000
+Message-ID: <208440.rc1059630768@nixpkgs.nixlore.dev>
+In-Reply-To: <208440.patch.496a2f43b445@nixpkgs.nixlore.dev>
+References: <208440@nixpkgs.nixlore.dev> <208440.patch.496a2f43b445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208214#issuecomment-1368203550
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208440#discussion_r1059630768
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> maybe because I am not part of the NixOS github organization?
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+> @@ -140,7 +139,6 @@ stdenv.mkDerivation rec {
+>      libthai
+>      libdrm
+>      libdatrie
+> -    valgrind
 
-That's probably it. I think you should both request to be added [here](https://discourse.nixos.org/t/join-the-package-maintainer-team/3751), so you can get pinged by ofborg
-
-> > would you like to be added to the maintainer list for yewtube?
-> 
-> Gladly, thank you :) .
-
-Great! I just added you
+Would be nice to have the explanation for this in the commit message.
