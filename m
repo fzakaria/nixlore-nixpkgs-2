@@ -1,39 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ugrep: add cahngelog to meta
-Date: Sat, 31 Dec 2022 06:13:53 +0000
-Message-ID: <208455.patch.6b20c8741ec2@nixpkgs.nixlore.dev>
-In-Reply-To: <208455@nixpkgs.nixlore.dev>
-References: <208455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a patch to allow `true-name` to build with current template-haskell.
+Date: Sat, 31 Dec 2022 06:16:16 +0000
+Message-ID: <208428.rc1059594611@nixpkgs.nixlore.dev>
+In-Reply-To: <208428.patch.2d3c98f2a3c2@nixpkgs.nixlore.dev>
+References: <208428@nixpkgs.nixlore.dev> <208428.patch.2d3c98f2a3c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208455/commits/6b20c8741ec29c720a213c281aeeb770cf5d259c
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208428#discussion_r1059594611
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ugrep/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2370,4 +2370,11 @@ self: super: {
+> [...]
+>  
+>    html-charset = dontCheck super.html-charset;
+> +
+> +  # true-name-0.1.0.4 has been tagged, but has not been released to Hackage.
+> +  # Also, beyond 0.1.0.4 an additional patch is required to make true-name
+> +  # compatible with current versions of template-haskell
+> +  # https://github.com/liyang/true-name/pull/4
+> +  true-name = appendPatch ./patches/true-name.patch
 
-diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
-index 004fbd6fbc99..8ba2d116f538 100644
---- a/pkgs/tools/text/ugrep/default.nix
-+++ b/pkgs/tools/text/ugrep/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     owner = "Genivia";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-mELI0mAkIERq8lfO5CdZcVgrsR5sybMEjKXJVPeg+dg=";
-+    hash = "sha256-mELI0mAkIERq8lfO5CdZcVgrsR5sybMEjKXJVPeg+dg=";
-   };
- 
-   buildInputs = [
-@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Ultra fast grep with interactive query UI";
-     homepage = "https://github.com/Genivia/ugrep";
-+    changelog = "https://github.com/Genivia/ugrep/releases/tag/v${version}";
-     maintainers = with maintainers; [ numkem ];
-     license = licenses.bsd3;
-     platforms = platforms.all;
+We try not to carry around patches in Nixpkgs if at all possible.
+
+Could you fetch this patch with `fetchpatch`?  There should be a bunch of examples of that in this file.
