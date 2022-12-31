@@ -1,27 +1,45 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Julia build system
-Date: Sat, 31 Dec 2022 00:24:32 +0000
-Message-ID: <208379.rc1059554867@nixpkgs.nixlore.dev>
-In-Reply-To: <208379.patch.8918dcc7e90e@nixpkgs.nixlore.dev>
-References: <208379@nixpkgs.nixlore.dev> <208379.patch.8918dcc7e90e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alice-tools: init at 0.12.1
+Date: Sat, 31 Dec 2022 00:26:47 +0000
+Message-ID: <208433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208379#discussion_r1059554867
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208433
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/build-julia-package.nix b/pkgs/development/compilers/julia/build-julia-package.nix
-> @@ -0,0 +1,158 @@
-> [...]
-> +  # Need to install before building
-> +  dontInstall = true;
-> +
-> +  # Patch interpreter of bundled binary files
-> +  postFixup = if isJuliaArtifact  then ''
-> +    if [[ -d "$out"/share/julia/artifacts/${attrs.juliaPath}/bin ]]; then
-> +      for fn in $(echo $out/share/julia/artifacts/${attrs.juliaPath}/bin/*); do
-> +        if [[ $(file $fn) =~ .*[[:space:]]+ELF[[:space:]]+.*[[:space:]]+dynamically[[:space:]]linked,[[:space:]]interpreter ]]; then
+###### Description of changes
 
-There's an `isELF` function, but still we need a way to know if it is dynamically linked.
+Packages [alice-tools](https://github.com/nunuhara/alice-tools), a collection of tools for viewing and converting file formats used in AliceSoft games.
+
+![image](https://user-images.githubusercontent.com/23431373/211100421-b94c3a7d-9ead-445c-b649-1e1814ca1ad3.png)
+
+I have checked CLI/Qt5/Qt6 variants on x86_64-linux & aarch64-linux, and CLI/Qt5 variants on x86_64-darwin. My macOS version is seemingly too old for Qt6 so trying to use those binaries just errors on my end. I have checked the builds by opening the graphics-containing archive from one of my games, browsing through its contents and extracting some of the assets into png & webp formats.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208433
+base-commit: e15d68cb218353dd4f172b48061560bed819af3a
