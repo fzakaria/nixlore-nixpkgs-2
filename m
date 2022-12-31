@@ -1,28 +1,41 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] urbit: 0.7.3 -> 1.15
-Date: Sat, 31 Dec 2022 16:52:11 +0000
-Message-ID: <208483.c1368251662@nixpkgs.nixlore.dev>
-In-Reply-To: <208483@nixpkgs.nixlore.dev>
-References: <208483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin.builder: Recommend graceful shutdowns
+Date: Sat, 31 Dec 2022 16:52:58 +0000
+Message-ID: <208524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208483#issuecomment-1368251662
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208524
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well, is not copy-paste, effectively upstream goal is much more wide: 
+… to prevent the builder from getting corrupted
 
-Oh, sorry!
+###### Description of changes
 
-You have copied only 5%, not the 100% of upstream git repo, so it is only a _extraction_, not a copy-paste!
-(Even if this was _almost untouched from upstream (urbit build system)_)
+###### Things done
 
-My imprecision shattered the whole critique! (or maybe only 5%, dunno...)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> I have extracted only minimal for binary build
-
-Including machine-generated files as if they were pristine sources is not "minimal".
-
-This is low quality code.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208524
+base-commit: 2f32ba7f449b47d1b8ea2796fa521030f1c20169
