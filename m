@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vtm: 0.9.8g -> 0.9.8l
-Date: Sat, 31 Dec 2022 07:04:46 +0000
-Message-ID: <208457.patch.017afd8301a6@nixpkgs.nixlore.dev>
-In-Reply-To: <208457@nixpkgs.nixlore.dev>
-References: <208457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] privacyidea: 3.7.4 -> 3.8
+Date: Sat, 31 Dec 2022 07:05:01 +0000
+Message-ID: <208289.c1368176072@nixpkgs.nixlore.dev>
+In-Reply-To: <208289@nixpkgs.nixlore.dev>
+References: <208289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208457/commits/017afd8301a67cd02ee50ffe4bc234342ca6b703
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208289#issuecomment-1368176072
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vtm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi. I'm currently trying to configure 2FA stack around privacyidea. I've used your branch to upgrade my test instance from 3.7.4 to 3.8 and can confirm, that the same error about customuserattribute_seq happens to me.
 
-diff --git a/pkgs/tools/misc/vtm/default.nix b/pkgs/tools/misc/vtm/default.nix
-index 45a23b287070..fb68b5191b2e 100644
---- a/pkgs/tools/misc/vtm/default.nix
-+++ b/pkgs/tools/misc/vtm/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vtm";
--  version = "0.9.8g";
-+  version = "0.9.8l";
- 
-   src = fetchFromGitHub {
-     owner = "netxs-group";
-     repo = "vtm";
-     rev = "v${version}";
--    sha256 = "sha256-Q+QPRIk7EtcSZBrm9RCxSbz9cgznZQBnPwm9Qm+gH24=";
-+    sha256 = "sha256-6hZvnZXnoS97uQKxBbSJmMN1bGp42p0v4kJH7F+3mjU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Btw, thank you for maintaining the package, it's really cool to be able to build whole auth solution in NixOS :+1:
