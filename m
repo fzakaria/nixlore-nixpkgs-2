@@ -1,27 +1,17 @@
-From: "seryl" <seryl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shairport-sync: 3.3.9 -> 4.1.1
-Date: Fri, 30 Dec 2022 23:27:15 +0000
-Message-ID: <203869.rc1059546632@nixpkgs.nixlore.dev>
-In-Reply-To: <203869.patch.9722f8221842@nixpkgs.nixlore.dev>
-References: <203869@nixpkgs.nixlore.dev> <203869.patch.9722f8221842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-watcom-v2-unwrapped: unstable-2022-10-03 -> unstable-2023-01-30, more platforms
+Date: Sat, 31 Dec 2022 23:29:21 +0000
+Message-ID: <203943.c1368293700@nixpkgs.nixlore.dev>
+In-Reply-To: <203943@nixpkgs.nixlore.dev>
+References: <203943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203869#discussion_r1059546632
-X-GitHub-Login: seryl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203943#issuecomment-1368293700
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/shairport-sync/default.nix b/pkgs/servers/shairport-sync/default.nix
-> @@ -1,35 +1,73 @@
-> [...]
-> +, libuuid
-> +, vim
-> +, popt
-> +, libconfig
-> +, libpulseaudio
-> +, libjack2
-> +, pipewire
-> +, soxr
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please add `, unixtools` here as well
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1636
