@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inkscape won't run, can't load libpoppler.
-Date: Sat, 31 Dec 2022 15:11:45 +0000
-Message-ID: <207117.c1368239811@nixpkgs.nixlore.dev>
-In-Reply-To: <207117@nixpkgs.nixlore.dev>
-References: <207117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] oneko, xearth, xskat, xsok, x11_ssh_askpass: unbreak on aarch64-darwin
+Date: Sat, 31 Dec 2022 16:26:03 +0000
+Message-ID: <207321.c1368248774@nixpkgs.nixlore.dev>
+In-Reply-To: <207321@nixpkgs.nixlore.dev>
+References: <207321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207117#issuecomment-1368239811
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207321#issuecomment-1368248774
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-inkscape launches fine for me (NixOS) on nixpkgs branch `nixpkgs-unstable` and `nixos-22.11`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/762
