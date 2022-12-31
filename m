@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdds: 2.0.2 -> 2.0.3
-Date: Sat, 31 Dec 2022 00:18:54 +0000
-Message-ID: <208432.patch.6cbfdbde0e15@nixpkgs.nixlore.dev>
-In-Reply-To: <208432@nixpkgs.nixlore.dev>
-References: <208432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] `types.path`: Do not allow lists of strings
+Date: Sat, 31 Dec 2022 00:20:51 +0000
+Message-ID: <208168.rc1059554428@nixpkgs.nixlore.dev>
+In-Reply-To: <208168.patch.d103811173b7@nixpkgs.nixlore.dev>
+References: <208168@nixpkgs.nixlore.dev> <208168.patch.d103811173b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208432/commits/6cbfdbde0e157b1d60c6424fe7d6c51c1ad74537
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208168#discussion_r1059554428
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mdds/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -798,10 +799,31 @@ rec {
+> [...]
+> +    elem (typeOf x) [ "null" "int" "float" "bool" ] ||
+> +    (isList x && lib.all isConvertibleWithToString x);
+> +
+> +  /* Check whether a value can be coerced to a string.
+> +     The value must be a string, path, or attribute set.
+> +
+> +     StringLike values can be used without explicit conversion in most functions
+> +     that expect a string.
 
-diff --git a/pkgs/development/libraries/mdds/default.nix b/pkgs/development/libraries/mdds/default.nix
-index d85e24f90781..8fd8fdf34159 100644
---- a/pkgs/development/libraries/mdds/default.nix
-+++ b/pkgs/development/libraries/mdds/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mdds";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   src = fetchFromGitLab {
-     owner = "mdds";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-jCzF0REocpnP56LfY42zlGTXyKyz4GPovDshhrh4jyo=";
-+    sha256 = "sha256-Y9uBJKM34UTEj/3c1w69QHhvwFcMNlAohEco0O0B+xI=";
-   };
- 
-   postInstall = ''
+```suggestion
+     String-like values can be used without explicit conversion in most places
+     that expect a string.
+```
+
+Importantly, in interpolations.
+
+I've actually had in my TODO list for a while to add a `types.stringLike` meant to replace the `either str path` (or, worse, `either str package`) idiom e.g. in [`system.build.installBootLoader`](https://github.com/NixOS/nixpkgs/blob/83d75023879180ffe21169216ad86573a153a303/nixos/modules/system/activation/top-level.nix#L188), [`console.font`](https://github.com/NixOS/nixpkgs/blob/83d75023879180ffe21169216ad86573a153a303/nixos/modules/config/console.nix#L48), etc. Essentially options whose type is "anything Nix accepts in an interpolation".
