@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osinfo-db: 20220830 -> 20221130
-Date: Sat, 31 Dec 2022 00:02:05 +0000
-Message-ID: <208430.patch.c3598987e0cd@nixpkgs.nixlore.dev>
-In-Reply-To: <208430@nixpkgs.nixlore.dev>
-References: <208430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] `types.path`: Do not allow lists of strings
+Date: Sat, 31 Dec 2022 00:11:24 +0000
+Message-ID: <208168.c1368130624@nixpkgs.nixlore.dev>
+In-Reply-To: <208168@nixpkgs.nixlore.dev>
+References: <208168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208430/commits/c3598987e0cda493f5e157c1d54fc402d8090ec2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208168#issuecomment-1368130624
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/osinfo-db/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/osinfo-db/default.nix b/pkgs/data/misc/osinfo-db/default.nix
-index 0f11459a1702..67c3dc7a3c12 100644
---- a/pkgs/data/misc/osinfo-db/default.nix
-+++ b/pkgs/data/misc/osinfo-db/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "osinfo-db";
--  version = "20220830";
-+  version = "20221130";
- 
-   src = fetchurl {
-     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.xz";
--    sha256 = "sha256-gRFkPZDeq4ONt/IT8VS+8uBXNQqcg0JF7gHdZEM7qvs=";
-+    sha256 = "sha256-opVMrXob7yZ5lJmHxjiI8eCBsJ4R+3JQVDcvA37HcX8=";
-   };
- 
-   nativeBuildInputs = [
+> I would prefer something like `isStringLike`
+
+> > "Stringlike" is not an existing concept in Nix or Nixpkgs.
+
+> I think we could probably be bold and coin "string-like" for the simple coercion behaviour.
+
+You've convinced me. `isStringLike` it is.
+
+I've changed the names and I've added two more commits at the end hoping for a performance improvement. I'm waiting for the ofborg eval performance report for that.
