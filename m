@@ -1,39 +1,85 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdesktop: 4.4.1 -> 4.5.3
-Date: Sat, 31 Dec 2022 00:46:38 +0000
-Message-ID: <208437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tdesktop: 4.4.1 -> 4.5.3
+Date: Sat, 31 Dec 2022 00:46:39 +0000
+Message-ID: <208437.patch.32b88691bf36@nixpkgs.nixlore.dev>
+In-Reply-To: <208437@nixpkgs.nixlore.dev>
+References: <208437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208437/commits/32b88691bf36e69dccb197d0e88e9b49f80a8245
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208437
-base-commit: 8661785f1e9ca8180706b535d1e5aee51a360c1f
+ .../instant-messengers/telegram/tdesktop/default.nix        | 6 +++---
+ .../instant-messengers/telegram/tdesktop/tg_owt.nix         | 6 +++---
+ pkgs/top-level/all-packages.nix                             | 2 +-
+ 3 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index 1df0aee84219..a62bf67790bc 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -67,7 +67,7 @@
+ let
+   tg_owt = callPackage ./tg_owt.nix {
+     abseil-cpp = abseil-cpp.override {
+-      cxxStandard = "17";
++      cxxStandard = "20";
+     };
+   };
+   # Aarch64 default gcc9 will cause ICE. For reference #108305
+@@ -75,7 +75,7 @@ let
+ in
+ env.mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "4.4.1";
++  version = "4.5.3";
+   # Note: Update via pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
+ 
+   # Telegram-Desktop with submodules
+@@ -84,7 +84,7 @@ env.mkDerivation rec {
+     repo = "tdesktop";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "0c30kxgp48ha1xv3l59ry21n2c536ax8a15cfk2n1r5n1ns2pfq0";
++    sha256 = "060ajv9dd87qs202jr09i842vww1x25mg7vriyvmyw6rz0qf0d8l";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
+index ec6c1352016b..e80ccd2105aa 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "tg_owt";
+-  version = "unstable-2022-09-14";
++  version = "unstable-2023-01-05";
+ 
+   src = fetchFromGitHub {
+     owner = "desktop-app";
+     repo = "tg_owt";
+-    rev = "621f3da55331733bf0d1b223786b96b68c03dca1";
+-    sha256 = "0xh4mm8lpiyj3c62iarsld8q82a1w81x3dxdlcwq8s6sg3r04fns";
++    rev = "5098730b9eb6173f0b52068fe2555b7c1015123a";
++    sha256 = "0dnh0l9qb9q43cvm4wfgmgqp48grqqz9fb7f48nvys1b6pzhh3pk";
+     fetchSubmodules = true;
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d2827699754..5796397c42df 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32627,7 +32627,7 @@ with pkgs;
+   taskopen = callPackage ../applications/misc/taskopen { };
+ 
+   tdesktop = qt6Packages.callPackage ../applications/networking/instant-messengers/telegram/tdesktop {
+-    abseil-cpp = abseil-cpp_202111;
++    abseil-cpp = abseil-cpp_202206;
+   };
+ 
+   telegram-bot-api = callPackage ../servers/telegram-bot-api { };
