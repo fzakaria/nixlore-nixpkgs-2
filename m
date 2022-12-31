@@ -1,26 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xnec2c: init at 4.4.12
-Date: Sat, 31 Dec 2022 19:21:03 +0000
-Message-ID: <208365.rc1059673132@nixpkgs.nixlore.dev>
-In-Reply-To: <208365.rc1059527227@nixpkgs.nixlore.dev>
-References: <208365@nixpkgs.nixlore.dev> <208365.rc1059527227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcerf: 2.1 -> 2.3
+Date: Sat, 31 Dec 2022 19:36:10 +0000
+Message-ID: <208454.c1368270249@nixpkgs.nixlore.dev>
+In-Reply-To: <208454@nixpkgs.nixlore.dev>
+References: <208454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208365#discussion_r1059673132
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208454#issuecomment-1368270249
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/physics/xnec2c/default.nix b/pkgs/applications/science/physics/xnec2c/default.nix
-> @@ -0,0 +1,31 @@
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +, autoreconfHook
-> +, pkg-config
-> +, which
-> +, gtk3
-> +, openblas
-
-Thanks!
+`nixpkgs-review` happy, aarch64-linux
