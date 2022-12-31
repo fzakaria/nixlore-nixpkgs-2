@@ -1,31 +1,39 @@
-From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] craftos-pc: Add tomodachi94 to maintainers
-Date: Sat, 31 Dec 2022 22:15:27 +0000
-Message-ID: <208549.patch.fb8cf494a107@nixpkgs.nixlore.dev>
-In-Reply-To: <208549@nixpkgs.nixlore.dev>
-References: <208549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python310Packages.innertube: init at 2.1.0
+Date: Sat, 31 Dec 2022 22:20:42 +0000
+Message-ID: <208550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208549/commits/fb8cf494a107f4a899cc3fd2aee054317bd0336c
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208550
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/craftos-pc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/emulators/craftos-pc/default.nix b/pkgs/applications/emulators/craftos-pc/default.nix
-index 1de8fd3c3a3d..202d49c19add 100644
---- a/pkgs/applications/emulators/craftos-pc/default.nix
-+++ b/pkgs/applications/emulators/craftos-pc/default.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.craftos-pc.cc";
-     license = with licenses; [ mit free ];
-     platforms = platforms.linux;
--    maintainers = [ maintainers.siraben ];
-+    maintainers = with maintainers; [ siraben tomodachi94 ];
-     mainProgram = "craftos";
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208550
+base-commit: 407160f7003c4200b7fbc8031bbcd94587814ec6
