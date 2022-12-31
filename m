@@ -1,15 +1,15 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inkscape won't run, can't load libpoppler.
-Date: Sat, 31 Dec 2022 17:47:45 +0000
-Message-ID: <207117.c1368258007@nixpkgs.nixlore.dev>
-In-Reply-To: <207117@nixpkgs.nixlore.dev>
-References: <207117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsyncd: unbreak on aarch64-darwin
+Date: Sat, 31 Dec 2022 22:07:26 +0000
+Message-ID: <207328.merged.1672524446@nixpkgs.nixlore.dev>
+In-Reply-To: <207328@nixpkgs.nixlore.dev>
+References: <207328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207117#issuecomment-1368258007
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207328
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just did a nixos-rebuild, but it's still not working for me. Same error message. I'm on `nixos-unstable`.
+Merged into master as ec75c32673ea0aa149ff6b4fe216087707b56160.
