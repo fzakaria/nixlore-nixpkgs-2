@@ -1,36 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpress: 6.0.3 -> 6.1.1
-Date: Sat, 31 Dec 2022 17:53:16 +0000
-Message-ID: <208529.patch.fe98aa753058@nixpkgs.nixlore.dev>
-In-Reply-To: <208529@nixpkgs.nixlore.dev>
-References: <208529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/linux: document some tips in debugging stdenv bootstrap tower
+Date: Sat, 31 Dec 2022 17:54:08 +0000
+Message-ID: <208478.c1368258659@nixpkgs.nixlore.dev>
+In-Reply-To: <208478@nixpkgs.nixlore.dev>
+References: <208478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208529/commits/fe98aa75305892d36860881a88853243bbacb256
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208478#issuecomment-1368258659
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index d14a1559e468..0ef9fbfc924e 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wordpress";
--  version = "6.0.3";
-+  version = "6.1.1";
- 
-   src = fetchurl {
-     url = "https://wordpress.org/${pname}-${version}.tar.gz";
--    sha256 = "sha256-eSi0qwzXoJ1wYUzi34s7QbBbwRm2hfXoyGFivhPBq5o=";
-+    sha256 = "sha256-IR6FSmm3Pd8cCHNQTH1oIaLYsEP1obVjr0bDJkD7H60=";
-   };
- 
-   installPhase = ''
+There are some other utilities present in the final stdenv like xz and things rebuilt multiple times during the bootstrap like perl. Should those be addressed here?
