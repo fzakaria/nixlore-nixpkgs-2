@@ -1,36 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] orc: 0.4.32 -> 0.4.33
-Date: Sat, 31 Dec 2022 12:14:31 +0000
-Message-ID: <208489.patch.05c8b62e2750@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] orc: add some key reverse-dependencies to passthru.tests
+Date: Sat, 31 Dec 2022 12:14:32 +0000
+Message-ID: <208489.patch.1e1b7c77654d@nixpkgs.nixlore.dev>
 In-Reply-To: <208489@nixpkgs.nixlore.dev>
 References: <208489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208489/commits/05c8b62e27509f4808036ac8552e83869affc0de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208489/commits/1e1b7c77654d7b907000b7bb73ad3e674aaa0539
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/orc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/orc/default.nix | 23 ++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/orc/default.nix b/pkgs/development/compilers/orc/default.nix
-index 5ea72781e41f..a752c994bbf5 100644
+index a752c994bbf5..771830d8b6ac 100644
 --- a/pkgs/development/compilers/orc/default.nix
 +++ b/pkgs/development/compilers/orc/default.nix
-@@ -5,11 +5,11 @@
+@@ -1,6 +1,19 @@
+-{ lib, stdenv, fetchurl, meson, ninja
+-, gtk-doc ? null, file, docbook_xsl
++{ lib
++, stdenv
++, fetchurl
++, meson
++, ninja
++, file
++, docbook_xsl
++, gtk-doc ? null
+ , buildDevDoc ? gtk-doc != null
++
++# for passthru.tests
++, gnuradio
++, gst_all_1
++, qt6
++, vips
++
+ }: let
    inherit (lib) optional optionals;
  in stdenv.mkDerivation rec {
-   pname = "orc";
--  version = "0.4.32";
-+  version = "0.4.33";
+@@ -35,6 +48,12 @@ in stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/orc/${pname}-${version}.tar.xz";
--    sha256 = "1w0qmyj3v9sb2g7ff39pp38b9850y9hyy0bag26ifrby5f7ksvm6";
-+    sha256 = "sha256-hE5tfbgIb3k/V2GNPUto0p2ZsWA05xQw3zwhz9PDVCo=";
-   };
+   doCheck = true;
  
-   postPatch = lib.optionalString stdenv.isAarch32 ''
++  passthru.tests = {
++    inherit (gst_all_1) gst-plugins-good gst-plugins-bad gst-plugins-ugly;
++    inherit gnuradio vips;
++    qt6-qtmultimedia = qt6.qtmultimedia;
++  };
++
+   meta = with lib; {
+     description = "The Oil Runtime Compiler";
+     homepage = "https://gstreamer.freedesktop.org/projects/orc.html";
