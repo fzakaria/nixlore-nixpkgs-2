@@ -1,57 +1,41 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] orc: add some key reverse-dependencies to passthru.tests
-Date: Sat, 31 Dec 2022 12:14:32 +0000
-Message-ID: <208489.patch.1e1b7c77654d@nixpkgs.nixlore.dev>
-In-Reply-To: <208489@nixpkgs.nixlore.dev>
-References: <208489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ocamlPackages.brr: init at 0.0.4
+Date: Sat, 31 Dec 2022 12:19:10 +0000
+Message-ID: <208490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208489/commits/1e1b7c77654d7b907000b7bb73ad3e674aaa0539
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208490
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/orc/default.nix | 23 ++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/orc/default.nix b/pkgs/development/compilers/orc/default.nix
-index a752c994bbf5..771830d8b6ac 100644
---- a/pkgs/development/compilers/orc/default.nix
-+++ b/pkgs/development/compilers/orc/default.nix
-@@ -1,6 +1,19 @@
--{ lib, stdenv, fetchurl, meson, ninja
--, gtk-doc ? null, file, docbook_xsl
-+{ lib
-+, stdenv
-+, fetchurl
-+, meson
-+, ninja
-+, file
-+, docbook_xsl
-+, gtk-doc ? null
- , buildDevDoc ? gtk-doc != null
-+
-+# for passthru.tests
-+, gnuradio
-+, gst_all_1
-+, qt6
-+, vips
-+
- }: let
-   inherit (lib) optional optionals;
- in stdenv.mkDerivation rec {
-@@ -35,6 +48,12 @@ in stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
-+  passthru.tests = {
-+    inherit (gst_all_1) gst-plugins-good gst-plugins-bad gst-plugins-ugly;
-+    inherit gnuradio vips;
-+    qt6-qtmultimedia = qt6.qtmultimedia;
-+  };
-+
-   meta = with lib; {
-     description = "The Oil Runtime Compiler";
-     homepage = "https://gstreamer.freedesktop.org/projects/orc.html";
+https://erratique.ch/software/brr
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208490
+base-commit: 3e32cdca5994248bd1185c7c6f89cd463fb447f5
