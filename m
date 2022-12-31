@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] pacparser: 1.3.7 -> 1.4.0
-Date: Sat, 31 Dec 2022 15:40:26 +0000
-Message-ID: <208423.merged.1672501226@nixpkgs.nixlore.dev>
-In-Reply-To: <208423@nixpkgs.nixlore.dev>
-References: <208423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoserver: 2.21.2 -> 2.22.0
+Date: Sat, 31 Dec 2022 15:45:51 +0000
+Message-ID: <208516.c1368243896@nixpkgs.nixlore.dev>
+In-Reply-To: <208516@nixpkgs.nixlore.dev>
+References: <208516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208423
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208516#issuecomment-1368243896
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 5353b10bd9a05533a94cf2e5629cf18b0af089dc.
+[GeoServer 2.22.0 Release](https://geoserver.org/announcements/vulnerability/2022/11/18/geoserver-2-22-0-released.html)
