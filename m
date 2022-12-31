@@ -1,21 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: markdown transition fixes
-Date: Sat, 31 Dec 2022 15:58:01 +0000
-Message-ID: <208407.c1368245290@nixpkgs.nixlore.dev>
-In-Reply-To: <208407@nixpkgs.nixlore.dev>
-References: <208407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] urbit: 0.7.3 -> 1.15
+Date: Sat, 31 Dec 2022 16:01:15 +0000
+Message-ID: <208483.c1368245699@nixpkgs.nixlore.dev>
+In-Reply-To: <208483@nixpkgs.nixlore.dev>
+References: <208483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208407#issuecomment-1368245290
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208483#issuecomment-1368245699
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A possible alternative to adding more *MD variants would be to treat mdDoc as a generic Markdown marker
+Well, is not copy-paste, effectively upstream goal is much more wide: static binaries, cross build, release tarballs, debug builds, test networks and more.
 
-had thought about that, but that would somewhat violate the current invariant that mdDoc wraps only text. it'd be okay here because it's immediately unwrapped again, but we'd rather avoid that inconsistency. (mkEnableOption uses this approach instead of an *MD variant because there mdDoc *does* wrap only text)
-
-> But for now, maybe we can just use specialArgs._moduleVisible and set _module.*.visible based on that?
-
-certainly, but we'd still want a more elaborate name for the new specialArg just to be extra safe there's no collisions with users.
+I have extracted only minimal for binary build. Mainly libs ( some urbit owned, some vendored and some other override from nixpkgs).
