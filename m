@@ -1,29 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oculante: init at 0.6.38
-Date: Sat, 31 Dec 2022 16:26:28 +0000
-Message-ID: <208393.rc1059661061@nixpkgs.nixlore.dev>
-In-Reply-To: <208393.patch.2e59fd5ffc1a@nixpkgs.nixlore.dev>
-References: <208393@nixpkgs.nixlore.dev> <208393.patch.2e59fd5ffc1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] androidenv: Support deploying multiple packages in one derivation
+Date: Sat, 31 Dec 2022 16:26:35 +0000
+Message-ID: <208380.rc1059661079@nixpkgs.nixlore.dev>
+In-Reply-To: <208380.rc1059526018@nixpkgs.nixlore.dev>
+References: <208380@nixpkgs.nixlore.dev> <208380.rc1059526018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208393#discussion_r1059661061
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208380#discussion_r1059661079
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/oculante/default.nix b/pkgs/applications/graphics/oculante/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/development/mobile/androidenv/deploy-androidpackages.nix b/pkgs/development/mobile/androidenv/deploy-androidpackages.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +    ] ++
-> +    lib.optionals stdenv.isDarwin [
-> +      libobjc
-> +    ];
-> +
-> +  postFixup = lib.optionalString stdenv.isLinux ''
-> +    patchelf $out/bin/oculante \
-> +      --add-rpath ${lib.makeLibraryPath [libGL]}
+> +  unpackPhase = ''
+> +    buildDir=$PWD
+> +    i=0
+> +    for srcArchive in $src; do
+> +      extractedZip="extractedzip-$i"
+> +      i=$(($i+1))
+> +      cd $buildDir
+> +      mkdir $extractedZip
 
-```suggestion
-      --add-rpath ${lib.makeLibraryPath [ libGL ]}
-```
+Not sure what you asked for, but here it's https://github.com/NixOS/nixpkgs/commit/bceccb7f707c0b0cfba7288cfcb11c4832ac1272
