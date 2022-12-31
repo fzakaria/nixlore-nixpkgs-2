@@ -1,43 +1,40 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon: 31.4.1.1 -> 31.4.2
-Date: Sat, 31 Dec 2022 23:02:22 +0000
-Message-ID: <208555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon: 31.4.1.1 -> 31.4.2
+Date: Sat, 31 Dec 2022 23:02:23 +0000
+Message-ID: <208555.patch.ee82cb3532c2@nixpkgs.nixlore.dev>
+In-Reply-To: <208555@nixpkgs.nixlore.dev>
+References: <208555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208555/commits/ee82cb3532c27808a40c16dd3bcc7f282dc1a339
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.palemoon.org/releasenotes.shtml
-
-![image](https://user-images.githubusercontent.com/23431373/210157104-7af7818a-7032-4ddd-a4dd-70ad2284b75f.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208555
-base-commit: 8ba56d7c0d7490680f2d51ba46a141eca7c46afa
+ pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index 3e08b228159c..9efa3e79dc05 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -45,7 +45,7 @@ assert with lib.strings; (
+ 
+ stdenv.mkDerivation rec {
+   pname = "palemoon";
+-  version = "31.4.1.1";
++  version = "31.4.2";
+ 
+   src = fetchFromGitea {
+     domain = "repo.palemoon.org";
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+     repo = "Pale-Moon";
+     rev = "${version}_Release";
+     fetchSubmodules = true;
+-    sha256 = "sha256-lr8xT9tRxVjg1DxUZuCyWuCFBPPdmkvsnmAsoX8o/6Y=";
++    sha256 = "sha256-vJhjQfsa05fFNL24tUBHfKoKZG2aLXp5xBdUqqGDtAE=";
+   };
+ 
+   nativeBuildInputs = [
