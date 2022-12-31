@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddosify: 0.10.0 -> 0.11.0
-Date: Sat, 31 Dec 2022 02:30:10 +0000
-Message-ID: <208445.patch.74403e3d4467@nixpkgs.nixlore.dev>
-In-Reply-To: <208445@nixpkgs.nixlore.dev>
-References: <208445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oculante: init at 0.6.38
+Date: Sat, 31 Dec 2022 02:31:37 +0000
+Message-ID: <208393.rc1059570482@nixpkgs.nixlore.dev>
+In-Reply-To: <208393.patch.2e59fd5ffc1a@nixpkgs.nixlore.dev>
+References: <208393@nixpkgs.nixlore.dev> <208393.patch.2e59fd5ffc1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208445/commits/74403e3d446766bc0d0040d6d72df6a0dffd1598
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208393#discussion_r1059570482
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ddosify/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/graphics/oculante/default.nix b/pkgs/applications/graphics/oculante/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  postInstall = ''
+> +    wrapProgram $out/bin/oculante \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libGL ]}
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A minimalistic crossplatform image viewer written in Rust";
+> +    homepage = "https://github.com/woelper/oculante";
 
-diff --git a/pkgs/development/tools/ddosify/default.nix b/pkgs/development/tools/ddosify/default.nix
-index cfea7946cf3b..e84cd012fd37 100644
---- a/pkgs/development/tools/ddosify/default.nix
-+++ b/pkgs/development/tools/ddosify/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "ddosify";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-90qC0oWUC2nHDbTZsoDeiKuoHVl3YGRyFm0qj42DnOA=";
-+    sha256 = "sha256-fIY9nOMEauMalGj6DiRNf/ov4RSzpe96cem0IgiStNY=";
-   };
- 
--  vendorSha256 = "sha256-mq82KNa01gHvW+RUREra+ysaJ1YWIwX0v/uYMxmFN4M=";
-+  vendorSha256 = "sha256-rBSS7NUFA2ErWAKimlJzljdwUh1/g3zsmkPLzotJ7VI=";
- 
-   ldflags = [
-     "-s" "-w"
+```suggestion
+    homepage = "https://github.com/woelper/oculante";
+    changelog = "https://github.com/woelper/oculante/blob/${version}/CHANGELOG.md";
+```
