@@ -1,23 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oculante: init at 0.6.38
-Date: Sat, 31 Dec 2022 16:13:48 +0000
-Message-ID: <208393.rc1059660121@nixpkgs.nixlore.dev>
-In-Reply-To: <208393.patch.2e59fd5ffc1a@nixpkgs.nixlore.dev>
-References: <208393@nixpkgs.nixlore.dev> <208393.patch.2e59fd5ffc1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: fix build on darwin
+Date: Sat, 31 Dec 2022 16:14:24 +0000
+Message-ID: <208485.c1368247442@nixpkgs.nixlore.dev>
+In-Reply-To: <208485@nixpkgs.nixlore.dev>
+References: <208485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208393#discussion_r1059660121
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208485#issuecomment-1368247442
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31280,6 +31280,10 @@ with pkgs;
->  
->    octoprint = callPackage ../applications/misc/octoprint { };
->  
-> +  oculante = callPackage ../applications/graphics/oculante {
-> +    inherit (darwin.apple_sdk.frameworks) CoreFoundation;
-
-Please don't inherit in all-packages.nix, use `darwin` directly instead, also this is unused
+@ofborg build python3Packages.torch
