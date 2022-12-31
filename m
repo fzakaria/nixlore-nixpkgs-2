@@ -1,57 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.wn: add changelog to emta
-Date: Sat, 31 Dec 2022 08:48:55 +0000
-Message-ID: <208469.patch.128e86cb93dd@nixpkgs.nixlore.dev>
-In-Reply-To: <208469@nixpkgs.nixlore.dev>
-References: <208469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] ocamlPackages.ppx_tools: enable for OCaml 5 & use dune 3
+Date: Sat, 31 Dec 2022 08:50:04 +0000
+Message-ID: <208470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208469/commits/128e86cb93dde5fb9856e97aeaded276aa1f5782
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208470
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wn/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #207481.
 
-diff --git a/pkgs/development/python-modules/wn/default.nix b/pkgs/development/python-modules/wn/default.nix
-index bacd4818ea3b..18fe23e1ea17 100644
---- a/pkgs/development/python-modules/wn/default.nix
-+++ b/pkgs/development/python-modules/wn/default.nix
-@@ -17,24 +17,31 @@ buildPythonPackage rec {
-     hash = "sha256-rqrzGUiF1XQZzE6xicwJ7CJsI7SvWlFT4nDCrhtQUWg=";
-   };
- 
--  nativeBuildInputs = [ flit-core ];
-+  nativeBuildInputs = [
-+    flit-core
-+  ];
- 
-   propagatedBuildInputs = [
-     requests
-     tomli
-   ];
- 
--  checkInputs = [ pytestCheckHook ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   preCheck = ''
-     export HOME=$(mktemp -d)
-   '';
- 
--  pythonImportsCheck = [ "wn" ];
-+  pythonImportsCheck = [
-+    "wn"
-+  ];
- 
-   meta = with lib; {
-     description = "A modern, interlingual wordnet interface for Python";
-     homepage = "https://github.com/goodmami/wn";
-+    changelog = "https://github.com/goodmami/wn/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ zendo ];
-   };
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208470
+base-commit: 6a0d2701705c3cf6f42c15aa92b7885f1f8a477f
