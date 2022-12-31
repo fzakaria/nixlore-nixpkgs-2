@@ -1,40 +1,85 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nfdump: 1.7.0.1 -> 1.7.1
-Date: Sat, 31 Dec 2022 04:01:26 +0000
-Message-ID: <208449.patch.c30e3bc5d00f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nfdump: add changelog to meta
+Date: Sat, 31 Dec 2022 04:01:27 +0000
+Message-ID: <208449.patch.cbaf3173f126@nixpkgs.nixlore.dev>
 In-Reply-To: <208449@nixpkgs.nixlore.dev>
 References: <208449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208449/commits/c30e3bc5d00fbb59e8b37a5694c90c56c4529060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208449/commits/cbaf3173f126857c590450c87c0ece3e53d0dc3c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/nfdump/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/nfdump/default.nix | 43 +++++++++++++++++-------
+ 1 file changed, 31 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/tools/networking/nfdump/default.nix b/pkgs/tools/networking/nfdump/default.nix
-index 3a24794f419b..59a10a314fcb 100644
+index 59a10a314fcb..713bf400f4b1 100644
 --- a/pkgs/tools/networking/nfdump/default.nix
 +++ b/pkgs/tools/networking/nfdump/default.nix
-@@ -2,7 +2,7 @@
- , autoconf, automake, libtool, pkg-config
- , bzip2, libpcap, flex, bison }:
+@@ -1,22 +1,40 @@
+-{ lib, stdenv, fetchFromGitHub
+-, autoconf, automake, libtool, pkg-config
+-, bzip2, libpcap, flex, bison }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoconf
++, automake
++, libtool
++, pkg-config
++, bzip2
++, libpcap
++, flex
++, bison
++}:
  
--let version = "1.7.0.1"; in
-+let version = "1.7.1"; in
- 
- stdenv.mkDerivation {
+-let version = "1.7.1"; in
+-
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
    pname = "nfdump";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
+-  inherit version;
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
      owner = "phaag";
      repo = "nfdump";
-     rev = "v${version}";
--    sha256 = "sha256-yD/NFGw38ishqQmKhlnHYodXmJuezI09hxNsyObZ1QE=";
-+    sha256 = "sha256-oCaJPx6+C0NQSuUcsP54sycNLt/zaqe5c81dwHNBcnQ=";
+-    rev = "v${version}";
+-    sha256 = "sha256-oCaJPx6+C0NQSuUcsP54sycNLt/zaqe5c81dwHNBcnQ=";
++    rev =  "refs/tags/v${version}";
++    hash = "sha256-oCaJPx6+C0NQSuUcsP54sycNLt/zaqe5c81dwHNBcnQ=";
    };
  
-   nativeBuildInputs = [ autoconf automake flex libtool pkg-config bison ];
+-  nativeBuildInputs = [ autoconf automake flex libtool pkg-config bison ];
+-  buildInputs = [ bzip2 libpcap ];
++  nativeBuildInputs = [
++    autoconf
++    automake
++    flex
++    libtool
++    pkg-config
++    bison
++  ];
++
++  buildInputs = [
++    bzip2
++    libpcap
++  ];
+ 
+   preConfigure = ''
+     # The script defaults to glibtoolize on darwin, so we pass the correct
+@@ -37,8 +55,9 @@ stdenv.mkDerivation {
+       nfdump is a set of tools for working with netflow data.
+     '';
+     homepage = "https://github.com/phaag/nfdump";
++    changelog = "https://github.com/phaag/nfdump/releases/tag/v${version}";
+     license = licenses.bsd3;
+-    maintainers = [ maintainers.takikawa ];
++    maintainers = with maintainers; [ takikawa ];
+     platforms = platforms.unix;
+   };
+ }
