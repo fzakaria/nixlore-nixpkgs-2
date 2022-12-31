@@ -1,27 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oculante: init at 0.6.38
-Date: Sat, 31 Dec 2022 16:18:46 +0000
-Message-ID: <208393.rc1059660489@nixpkgs.nixlore.dev>
-In-Reply-To: <208393.patch.2e59fd5ffc1a@nixpkgs.nixlore.dev>
-References: <208393@nixpkgs.nixlore.dev> <208393.patch.2e59fd5ffc1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.builder: prefer shutting down over halting VM
+Date: Sat, 31 Dec 2022 16:21:58 +0000
+Message-ID: <208450.c1368248285@nixpkgs.nixlore.dev>
+In-Reply-To: <208450@nixpkgs.nixlore.dev>
+References: <208450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208393#discussion_r1059660489
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208450#issuecomment-1368248285
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/oculante/default.nix b/pkgs/applications/graphics/oculante/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +, netcat
-> +, libX11
-> +, libXcursor
-> +, libXrandr
-> +, libXi
-> +, libGL
-> +, stdenv
-> +, libobjc
+Ah, nice; I was looking to see if something like that existed, but couldn't find it.
 
-this is not a top-level attribute, use `darwin` instead
+Should I just reuse this PR to change the docs, or would you rather open a new one?
