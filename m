@@ -1,13 +1,13 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] Julia build system
-Date: Sat, 31 Dec 2022 08:18:50 +0000
-Message-ID: <208379.rc1059608800@nixpkgs.nixlore.dev>
+Date: Sat, 31 Dec 2022 08:21:32 +0000
+Message-ID: <208379.rc1059609142@nixpkgs.nixlore.dev>
 In-Reply-To: <208379.rc1059554867@nixpkgs.nixlore.dev>
 References: <208379@nixpkgs.nixlore.dev> <208379.rc1059554867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208379#discussion_r1059608800
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208379#discussion_r1059609142
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      for fn in $(echo $out/share/julia/artifacts/${attrs.juliaPath}/bin/*); do
 > +        if [[ $(file $fn) =~ .*[[:space:]]+ELF[[:space:]]+.*[[:space:]]+dynamically[[:space:]]linked,[[:space:]]interpreter ]]; then
 
-Yes, I started with `isELF` but it doesn't work as it doesn't distinguish between dynamically and statically linked binaries.
+The other invocations of patchelf in nixpkgs seem to ignore the return value for good, i.e. `patchelf ... || true`, which is way easier?
