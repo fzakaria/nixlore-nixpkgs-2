@@ -1,17 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: J addons
-Date: Mon, 21 Nov 2022 21:41:42 +0000
-Message-ID: <97940.c1322687029@nixpkgs.nixlore.dev>
-In-Reply-To: <97940@nixpkgs.nixlore.dev>
-References: <97940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker: load more required kernel modules
+Date: Sat, 31 Dec 2022 23:50:31 +0000
+Message-ID: <97677.c1368295145@nixpkgs.nixlore.dev>
+In-Reply-To: <97677@nixpkgs.nixlore.dev>
+References: <97677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97940#issuecomment-1322687029
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97677#issuecomment-1368295145
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jthulhu  I'm not using j but this is how I managed to use some of the add-ons
-https://github.com/leiserfg/leiserfg-overlay/tree/master/pkgs/j-with-addons
-the code is still there but I'm not including it anymore in my flake
+We want to finally merge this?
