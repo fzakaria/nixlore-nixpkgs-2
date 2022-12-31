@@ -1,43 +1,79 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdds: 2.0.2 -> 2.0.3
-Date: Sat, 31 Dec 2022 01:26:54 +0000
-Message-ID: <208439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdds: 2.0.2 -> 2.0.3
+Date: Sat, 31 Dec 2022 01:26:55 +0000
+Message-ID: <208439.patch.847f20072d3d@nixpkgs.nixlore.dev>
+In-Reply-To: <208439@nixpkgs.nixlore.dev>
+References: <208439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208439/commits/847f20072d3d89a428be8e05682a2426173c4a0d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also, adopting it
-
-Closes https://github.com/NixOS/nixpkgs/pull/208432
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208439
-base-commit: 1f8dd05e72adc4e33e43b233bab7c0872119379d
+ pkgs/development/libraries/mdds/default.nix | 38 +++++++++++++--------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/mdds/default.nix b/pkgs/development/libraries/mdds/default.nix
+index d85e24f90781..3ba31f094f9c 100644
+--- a/pkgs/development/libraries/mdds/default.nix
++++ b/pkgs/development/libraries/mdds/default.nix
+@@ -1,32 +1,40 @@
+-{ lib, stdenv, fetchFromGitLab, autoreconfHook, boost, llvmPackages }:
++{ lib,
++  stdenv,
++  fetchFromGitLab,
++  autoreconfHook,
++  boost,
++  llvmPackages,
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "mdds";
+-  version = "2.0.2";
++  version = "2.0.3";
+ 
+   src = fetchFromGitLab {
+     owner = "mdds";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-jCzF0REocpnP56LfY42zlGTXyKyz4GPovDshhrh4jyo=";
++    repo = "mdds";
++    rev = finalAttrs.version;
++    hash = "sha256-Y9uBJKM34UTEj/3c1w69QHhvwFcMNlAohEco0O0B+xI=";
+   };
+ 
+-  postInstall = ''
+-    mkdir -p "$out/lib/pkgconfig"
+-    cp "$out/share/pkgconfig/"* "$out/lib/pkgconfig"
+-  '';
+-
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   buildInputs = lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
+ 
+   checkInputs = [ boost ];
+ 
++  postInstall = ''
++    mkdir -p $out/lib/
++    mv $out/share/pkgconfig $out/lib/
++  '';
++
+   meta = with lib; {
+-    description = "A collection of multi-dimensional data structure and indexing algorithm";
+     homepage = "https://gitlab.com/mdds/mdds";
+-    maintainers = [];
++    description = "A collection of multi-dimensional data structure and indexing algorithms";
++    changelog = "https://gitlab.com/mdds/mdds/-/blob/${finalAttrs.version}/CHANGELOG";
+     license = licenses.mit;
+-    platforms = platforms.all;
++    maintainers = [ maintainers.AndersonTorres ];
++    platforms = platforms.unix;
+   };
+-}
++})
++# TODO: multi-output
