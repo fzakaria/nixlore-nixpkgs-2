@@ -1,41 +1,102 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] makeSetupHook: support depsTargetTargetPropagated (fix using hooks when strictDeps)
-Date: Sat, 31 Dec 2022 19:12:54 +0000
-Message-ID: <208537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] stdenv: allow propagating propagated dependencies separately from the fixup phase
+Date: Sat, 31 Dec 2022 19:12:55 +0000
+Message-ID: <208537.patch.84e37a10ec32@nixpkgs.nixlore.dev>
+In-Reply-To: <208537@nixpkgs.nixlore.dev>
+References: <208537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208537/commits/84e37a10ec32b70c0e1a74fb3e5a837f6e7d74ab
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/49132
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+for makeSetupHook
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208537
-base-commit: 371c2a630333eaed3a28fd3b7e7cb0ed73e4a84d
+ pkgs/stdenv/generic/setup.sh | 65 +++++++++++++++++++-----------------
+ 1 file changed, 35 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 6ea44a641cef..1a637bf13fdd 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -995,6 +995,39 @@ stripHash() {
+ }
+ 
+ 
++recordPropagatedDependencies() {
++    # Propagate dependencies into the development output.
++    declare -ra flatVars=(
++        # Build
++        depsBuildBuildPropagated
++        propagatedNativeBuildInputs
++        depsBuildTargetPropagated
++        # Host
++        depsHostHostPropagated
++        propagatedBuildInputs
++        # Target
++        depsTargetTargetPropagated
++    )
++    declare -ra flatFiles=(
++        "${propagatedBuildDepFiles[@]}"
++        "${propagatedHostDepFiles[@]}"
++        "${propagatedTargetDepFiles[@]}"
++    )
++
++    local propagatedInputsIndex
++    for propagatedInputsIndex in "${!flatVars[@]}"; do
++        local propagatedInputsSlice="${flatVars[$propagatedInputsIndex]}[@]"
++        local propagatedInputsFile="${flatFiles[$propagatedInputsIndex]}"
++
++        [[ "${!propagatedInputsSlice}" ]] || continue
++
++        mkdir -p "${!outputDev}/nix-support"
++        # shellcheck disable=SC2086
++        printWords ${!propagatedInputsSlice} > "${!outputDev}/nix-support/$propagatedInputsFile"
++    done
++}
++
++
+ unpackCmdHooks+=(_defaultUnpack)
+ _defaultUnpack() {
+     local fn="$1"
+@@ -1379,36 +1412,8 @@ fixupPhase() {
+     done
+ 
+ 
+-    # Propagate dependencies & setup hook into the development output.
+-    declare -ra flatVars=(
+-        # Build
+-        depsBuildBuildPropagated
+-        propagatedNativeBuildInputs
+-        depsBuildTargetPropagated
+-        # Host
+-        depsHostHostPropagated
+-        propagatedBuildInputs
+-        # Target
+-        depsTargetTargetPropagated
+-    )
+-    declare -ra flatFiles=(
+-        "${propagatedBuildDepFiles[@]}"
+-        "${propagatedHostDepFiles[@]}"
+-        "${propagatedTargetDepFiles[@]}"
+-    )
+-
+-    local propagatedInputsIndex
+-    for propagatedInputsIndex in "${!flatVars[@]}"; do
+-        local propagatedInputsSlice="${flatVars[$propagatedInputsIndex]}[@]"
+-        local propagatedInputsFile="${flatFiles[$propagatedInputsIndex]}"
+-
+-        [[ "${!propagatedInputsSlice}" ]] || continue
+-
+-        mkdir -p "${!outputDev}/nix-support"
+-        # shellcheck disable=SC2086
+-        printWords ${!propagatedInputsSlice} > "${!outputDev}/nix-support/$propagatedInputsFile"
+-    done
+-
++    # record propagated dependencies & setup hook into the development output.
++    recordPropagatedDependencies
+ 
+     if [ -n "${setupHook:-}" ]; then
+         mkdir -p "${!outputDev}/nix-support"
