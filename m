@@ -1,51 +1,65 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.js_of_ocaml-toplevel: init at 4.1.0
-Date: Sat, 31 Dec 2022 12:19:12 +0000
-Message-ID: <208490.patch.ea31dbcfcba5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.brr: init at 0.0.4
+Date: Sat, 31 Dec 2022 12:19:13 +0000
+Message-ID: <208490.patch.96df2ea89d98@nixpkgs.nixlore.dev>
 In-Reply-To: <208490@nixpkgs.nixlore.dev>
 References: <208490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208490/commits/ea31dbcfcba5997cc82f7dc2446a78e8cae54c75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208490/commits/96df2ea89d98e68fdb5d5ba5dac8c02d2ab5ce01
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/ocaml/js_of_ocaml/toplevel.nix | 12 ++++++++++++
- pkgs/top-level/ocaml-packages.nix                    |  2 ++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/development/tools/ocaml/js_of_ocaml/toplevel.nix
+ .../development/ocaml-modules/brr/default.nix | 26 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/brr/default.nix
 
-diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/toplevel.nix b/pkgs/development/tools/ocaml/js_of_ocaml/toplevel.nix
+diff --git a/pkgs/development/ocaml-modules/brr/default.nix b/pkgs/development/ocaml-modules/brr/default.nix
 new file mode 100644
-index 000000000000..d7d1f6fbcfe9
+index 000000000000..709a9b092926
 --- /dev/null
-+++ b/pkgs/development/tools/ocaml/js_of_ocaml/toplevel.nix
-@@ -0,0 +1,12 @@
-+{ lib, buildDunePackage, js_of_ocaml-compiler, ppxlib }:
++++ b/pkgs/development/ocaml-modules/brr/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, lib, fetchurl
++, ocaml, findlib, ocamlbuild, topkg
++, js_of_ocaml-compiler
++, js_of_ocaml-toplevel
++, note
++}:
 +
-+buildDunePackage {
-+  duneVersion = "3";
-+  pname = "js_of_ocaml-toplevel";
-+  inherit (js_of_ocaml-compiler) src version;
-+  buildInputs = [ ppxlib ];
-+  propagatedBuildInputs = [ js_of_ocaml-compiler ];
-+  meta = js_of_ocaml-compiler.meta // {
-+    mainProgram = "jsoo_mktop";
++stdenv.mkDerivation rec {
++  pname = "ocaml${ocaml.version}-brr";
++  version = "0.0.4";
++  src = fetchurl {
++    url = "https://erratique.ch/software/brr/releases/brr-${version}.tbz";
++    hash = "sha256-v+Ik1tdRBVnNDqhmNoJuLelL3k5OhxIsUorGdTb9sbw=";
++  };
++  buildInputs = [ ocaml findlib ocamlbuild topkg ];
++  propagatedBuildInputs = [ js_of_ocaml-compiler js_of_ocaml-toplevel note ];
++  inherit (topkg) buildPhase installPhase;
++
++  meta = {
++    homepage = "https://erratique.ch/software/brr";
++    description = "A toolkit for programming browsers in OCaml";
++    license = lib.licenses.isc;
++    maintainers = [ lib.maintainers.vbgl ];
++    inherit (ocaml.meta) platforms;
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index f37c0f529138..02d3621bb1a7 100644
+index 02d3621bb1a7..a1755719ca0b 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -660,6 +660,8 @@ let
+@@ -98,6 +98,8 @@ let
  
-     js_of_ocaml-ppx_deriving_json = callPackage ../development/tools/ocaml/js_of_ocaml/ppx_deriving_json.nix { };
+     brisk-reconciler = callPackage ../development/ocaml-modules/brisk-reconciler { };
  
-+    js_of_ocaml-toplevel = callPackage ../development/tools/ocaml/js_of_ocaml/toplevel.nix {};
++    brr = callPackage ../development/ocaml-modules/brr { };
 +
-     js_of_ocaml-tyxml = callPackage ../development/tools/ocaml/js_of_ocaml/tyxml.nix {};
+     bwd = callPackage ../development/ocaml-modules/bwd { };
  
-     jsonm = callPackage ../development/ocaml-modules/jsonm { };
+     bz2 = callPackage ../development/ocaml-modules/bz2 { };
