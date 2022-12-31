@@ -1,17 +1,34 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses.*: Enable on aarch64-linux
-Date: Sat, 31 Dec 2022 23:29:20 +0000
-Message-ID: <205940.c1368293699@nixpkgs.nixlore.dev>
-In-Reply-To: <205940@nixpkgs.nixlore.dev>
-References: <205940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsolv: Build without RPM dependency on darwin
+Date: Sat, 31 Dec 2022 23:52:09 +0000
+Message-ID: <205811.rc1059689254@nixpkgs.nixlore.dev>
+In-Reply-To: <205811.patch.50b9e24d53fd@nixpkgs.nixlore.dev>
+References: <205811@nixpkgs.nixlore.dev> <205811.patch.50b9e24d53fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205940#issuecomment-1368293699
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205811#discussion_r1059689254
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/libsolv/default.nix b/pkgs/development/libraries/libsolv/default.nix
+> @@ -15,19 +18,21 @@ stdenv.mkDerivation rec {
+> [...]
+>      "-DWITH_SYSTEM_ZCHUNK=true"
+> -  ];
+> +  ] ++ lib.optionals ( withRpm ) [
+> +    "-DENABLE_PUBKEY=true"
+> +    "-DENABLE_RPMDB=true"
+> +    "-DENABLE_RPMDB_BYRPMHEADER=true"
+> +    "-DENABLE_RPMMD=true"
+> +  ] ;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1636
+```suggestion
+  ] ++ lib.optionals withRpm [
+    "-DENABLE_PUBKEY=true"
+    "-DENABLE_RPMDB=true"
+    "-DENABLE_RPMDB_BYRPMHEADER=true"
+    "-DENABLE_RPMMD=true"
+  ];
+```
