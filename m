@@ -1,29 +1,56 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgnord: init at 0.1.10
+Subject: [PATCH 2/2] ipscan: add changelog to meta
 Date: Sat, 31 Dec 2022 01:44:36 +0000
-Message-ID: <208333.rc1059565410@nixpkgs.nixlore.dev>
-In-Reply-To: <208333.rc1059488315@nixpkgs.nixlore.dev>
-References: <208333@nixpkgs.nixlore.dev> <208333.rc1059488315@nixpkgs.nixlore.dev>
+Message-ID: <208441.patch.8e041cf40c40@nixpkgs.nixlore.dev>
+In-Reply-To: <208441@nixpkgs.nixlore.dev>
+References: <208441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208333#discussion_r1059565410
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208441/commits/8e041cf40c40da7a9b5f50426ae67c7c84480e6f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/wgnord/default.nix b/pkgs/applications/networking/wgnord/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  '';
-> +
-> +  installPhase = ''
-> +    install -Dm755 ${pname} -t $out/bin/
-> +    install -Dm 644 countries.txt -t $out/share/
-> +    install -Dm 644 countries_iso31662.txt -t $out/share/
-> +    wrapProgram $out/bin/${pname} --prefix PATH : ${lib.makeBinPath [
-> +      coreutils
+---
+ pkgs/tools/security/ipscan/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-if this is a hard requirement, I am happy to apply it, but this has already caused unpredictable behaviour on darwin (and bsd) systems for me.
-
-EDIT: I would also ask what users on those oses who need the builtin versions for system scripting, and gnu versions for nixpkgs do?
+diff --git a/pkgs/tools/security/ipscan/default.nix b/pkgs/tools/security/ipscan/default.nix
+index 01c6e6a44763..7611680c64af 100644
+--- a/pkgs/tools/security/ipscan/default.nix
++++ b/pkgs/tools/security/ipscan/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, stdenv, fetchurl, jdk, jre, swt, makeWrapper, xorg, dpkg }:
++{ lib
++, stdenv
++, fetchurl
++, jdk
++, jre
++, swt
++, makeWrapper
++, xorg
++, dpkg
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ipscan";
+@@ -13,6 +22,7 @@ stdenv.mkDerivation rec {
+   unpackCmd = "${dpkg}/bin/dpkg-deb -x $src .";
+ 
+   nativeBuildInputs = [ makeWrapper ];
++
+   buildInputs = [ jdk ];
+ 
+   installPhase = ''
+@@ -34,8 +44,9 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Fast and friendly network scanner";
+     homepage = "https://angryip.org";
++    changelog = "https://github.com/angryip/ipscan/blob/${version}/CHANGELOG";
+     sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ kylesferrazza ];
+   };
