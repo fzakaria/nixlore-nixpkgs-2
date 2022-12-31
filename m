@@ -1,17 +1,27 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim uv_dlopen cannot open libstdc++
-Date: Sat, 31 Dec 2022 21:55:22 +0000
-Message-ID: <207003.c1368284780@nixpkgs.nixlore.dev>
-In-Reply-To: <207003@nixpkgs.nixlore.dev>
-References: <207003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] extism-cli: init at 0.1.0
+Date: Sat, 31 Dec 2022 22:22:40 +0000
+Message-ID: <206786.rc1059684318@nixpkgs.nixlore.dev>
+In-Reply-To: <206786.rc1051705374@nixpkgs.nixlore.dev>
+References: <206786@nixpkgs.nixlore.dev> <206786.rc1051705374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207003#issuecomment-1368284780
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206786#discussion_r1059684318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> install your treesitter grammars via nix and the issue goes away.
+> diff --git a/pkgs/development/tools/extism-cli/default.nix b/pkgs/development/tools/extism-cli/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    sha256 = "sha256-LRzXuZQt5h3exw43UXUwLVIhveYVFw/SQ2YtHI9ZnWc=";
+> +  };
+> +
+> +  buildInputs = [ python3 ];
+> +  nativeBuildInputs = [ makeBinaryWrapper ];
+> +
+> +  configurePhase = false;
+> +  buildPhase = false;
 
-This works for me. It's documented [here]( https://nixos.wiki/wiki/Treesitter).
+Yes, we don't need to disable things that work if left alone.
