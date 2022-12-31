@@ -1,18 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] privacyidea: 3.7.4 -> 3.8
-Date: Sat, 31 Dec 2022 09:53:45 +0000
-Message-ID: <208289.c1368193350@nixpkgs.nixlore.dev>
-In-Reply-To: <208289@nixpkgs.nixlore.dev>
-References: <208289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.graphmod: Remove broken status
+Date: Sat, 31 Dec 2022 09:59:55 +0000
+Message-ID: <208474.c1368193888@nixpkgs.nixlore.dev>
+In-Reply-To: <208474@nixpkgs.nixlore.dev>
+References: <208474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208289#issuecomment-1368193350
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208474#issuecomment-1368193888
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for checking (even though that's not what I wanted to hear :sweat_smile: )!
-
-Will investigate (and possibly file a bug upstream) soonish.
-Btw, I worked around this by running `delete sequence customuserattribute_seq` and restarted the service. No guarantees though that this is the correct solution for that, you should make a backup before and check carefully if everything works fine for you.
+Already done in 171068ed83c5d45e376e5155525f8c07fe2354b4.
