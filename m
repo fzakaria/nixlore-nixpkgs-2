@@ -1,15 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: 3.40.0 -> 3.40.1
-Date: Sat, 31 Dec 2022 03:35:59 +0000
-Message-ID: <208166.merged.1672457759@nixpkgs.nixlore.dev>
-In-Reply-To: <208166@nixpkgs.nixlore.dev>
-References: <208166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xgboost: R Package Support
+Date: Sat, 31 Dec 2022 03:37:04 +0000
+Message-ID: <208446.c1368157655@nixpkgs.nixlore.dev>
+In-Reply-To: <208446@nixpkgs.nixlore.dev>
+References: <208446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208166
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208446#issuecomment-1368157655
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c730732bdafbfc931bfbf6a8cf4cdd5ea9d8dd45.
+@alexvorobiev, @trivialfis - is it feasible to overlay the R build here into the main R packaging system within nix? The cran version there is fine in general, but I didn't see a way to overlay the Cran build to add GPU support. This branch builds and runs. Test with:
+```
+nix-build -E "with (import $NIXPKGS{}); xgboost.override { rSupport = true; doCheck = false; cudaSupport = true; }"
+```
