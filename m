@@ -1,21 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Reduce the closure size of various qt6 packages
-Date: Sat, 31 Dec 2022 11:34:13 +0000
-Message-ID: <208440.c1368203943@nixpkgs.nixlore.dev>
-In-Reply-To: <208440@nixpkgs.nixlore.dev>
-References: <208440@nixpkgs.nixlore.dev>
+Date: Sat, 31 Dec 2022 11:34:27 +0000
+Message-ID: <208440.rc1059631169@nixpkgs.nixlore.dev>
+In-Reply-To: <208440.rc1059630821@nixpkgs.nixlore.dev>
+References: <208440@nixpkgs.nixlore.dev> <208440.rc1059630821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208440#issuecomment-1368203943
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208440#discussion_r1059631169
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-     qt6.qtbase: patch QTEST_ASSERT and other macros to remove reference to qtbase.dev
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix b/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix
+> @@ -11,5 +11,4 @@ qtModule {
+>    qtInputs = [ qtbase qtdeclarative qtsvg ];
+>    propagatedBuildInputs = [ hunspell ];
+>    nativeBuildInputs = [ pkg-config ];
+> -  outputs = [ "out" ];
 
-->
-
-    qt6.qtbase: remove reference to qtbase.dev
-
-    Achieved by patchig QTEST_ASSERT and other macros. This is safe because ... alternatives are ... but ...
+`qtModule` by default sets `output = [ "out" "dev" ];`
