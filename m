@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sei40kr" <sei40kr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] asusctl: init at 4.0.6
-Date: Fri, 02 Dec 2022 10:05:28 +0000
-Message-ID: <147786.closed.1669975528@nixpkgs.nixlore.dev>
-In-Reply-To: <147786@nixpkgs.nixlore.dev>
-References: <147786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.dataspell: init at 2022.3.1
+Date: Sat, 31 Dec 2022 15:37:55 +0000
+Message-ID: <148037.c1368242930@nixpkgs.nixlore.dev>
+In-Reply-To: <148037@nixpkgs.nixlore.dev>
+References: <148037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147786
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148037#issuecomment-1368242930
+X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've updated the commit.
