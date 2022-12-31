@@ -1,39 +1,72 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] txr: 283 -> 284
-Date: Sat, 31 Dec 2022 11:44:58 +0000
-Message-ID: <208486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] txr: 283 -> 284
+Date: Sat, 31 Dec 2022 11:44:59 +0000
+Message-ID: <208486.patch.7f37b4b22a28@nixpkgs.nixlore.dev>
+In-Reply-To: <208486@nixpkgs.nixlore.dev>
+References: <208486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208486/commits/7f37b4b22a284bca468cfde00eb3dc10077b9061
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208486
-base-commit: a73f033cc7e5e1c6ac8bbadbbe28e9625cf9ec47
+ pkgs/tools/text/txr/default.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/text/txr/default.nix b/pkgs/tools/text/txr/default.nix
+index d36d1bef0369..fd375d6b44d0 100644
+--- a/pkgs/tools/text/txr/default.nix
++++ b/pkgs/tools/text/txr/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "txr";
+-  version = "283";
++  version = "284";
+ 
+   src = fetchurl {
+     url = "http://www.kylheku.com/cgit/txr/snapshot/txr-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-2TnwxHAiiWEytHpKXrEwQ+ajq19f0lv7ss842kkPs4Y=";
++    hash = "sha256-dlAOThO2sJspkSYmR927iu13y3XRSllIGVh7ufu8ROU=";
+   };
+ 
+   buildInputs = [ libffi ];
+@@ -28,9 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace tests/018/process.tl --replace /usr/bin/env ${lib.getBin coreutils}/bin/env
+   '';
+ 
+-  # Remove failing tests -- 018/chmod tries setting sticky bit
+-  preCheck = ''
+-    rm -rf tests/018/chmod*
++  preCheck = let
++    disabledTests = lib.concatStringsSep " " [
++      # - tries to set sticky bits
++      "tests/018/chmod.tl"
++      # - warning: unbound function crypt
++      "tests/018/crypt.tl"
++    ];
++  in ''
++    rm ${disabledTests}
+   '';
+ 
+   # TODO: ship vim plugin separately?
+@@ -46,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "http://nongnu.org/txr";
++    homepage = "https://nongnu.org/txr";
+     description = "An Original, New Programming Language for Convenient Data Munging";
+     longDescription = ''
+       TXR is a general-purpose, multi-paradigm programming language. It
+@@ -58,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+       at the command line, to data scanning and extracting scripts, to full
+       application development in a wide range of areas.
+     '';
++    changelog = "https://www.kylheku.com/cgit/txr/tree/RELNOTES?h=txr-${finalAttrs.version}";
+     license = licenses.bsd2;
+     maintainers = with lib.maintainers; [ AndersonTorres dtzWill ];
+     platforms = platforms.all;
