@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python-updates - major updates - 2022-12-29
-Date: Sat, 31 Dec 2022 16:22:45 +0000
-Message-ID: <208232.c1368248385@nixpkgs.nixlore.dev>
-In-Reply-To: <208232@nixpkgs.nixlore.dev>
-References: <208232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oculante: init at 0.6.38
+Date: Sat, 31 Dec 2022 16:25:13 +0000
+Message-ID: <208393.r1233363563@nixpkgs.nixlore.dev>
+In-Reply-To: <208393@nixpkgs.nixlore.dev>
+References: <208393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232#issuecomment-1368248385
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208393#pullrequestreview-1233363563
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Changes requested.
+
+please make sure it evaluates
