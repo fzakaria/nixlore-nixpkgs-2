@@ -1,151 +1,45 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alice-tools,alice-tools-qt5,alice-tools-qt6: init at 0.12.1
-Date: Sat, 31 Dec 2022 00:26:48 +0000
-Message-ID: <208433.patch.1497498503e3@nixpkgs.nixlore.dev>
-In-Reply-To: <208433@nixpkgs.nixlore.dev>
-References: <208433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] blender: 3.3.1 -> 3.4.1
+Date: Sat, 31 Dec 2022 00:30:13 +0000
+Message-ID: <208434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208433/commits/1497498503e3578418ff93de4180ca00f5ca900a
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208434
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/games/alice-tools/default.nix | 106 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |   8 ++
- 2 files changed, 114 insertions(+)
- create mode 100644 pkgs/tools/games/alice-tools/default.nix
+This is based on #207284 and thus targeted at staging. I included the commit from #207284 here for easier testing.
 
-diff --git a/pkgs/tools/games/alice-tools/default.nix b/pkgs/tools/games/alice-tools/default.nix
-new file mode 100644
-index 000000000000..0aed7016feac
---- /dev/null
-+++ b/pkgs/tools/games/alice-tools/default.nix
-@@ -0,0 +1,106 @@
-+{ stdenv
-+, lib
-+, gitUpdater
-+, fetchFromGitHub
-+, fetchpatch
-+, meson
-+, ninja
-+, pkg-config
-+, bison
-+, flex
-+, libiconv
-+, libpng
-+, libjpeg
-+, libwebp
-+, zlib
-+, withGUI ? true
-+, qtbase ? null
-+, wrapQtAppsHook ? null
-+}:
-+
-+assert withGUI -> qtbase != null && wrapQtAppsHook != null;
-+
-+stdenv.mkDerivation rec {
-+  pname = "alice-tools";
-+  version = "0.12.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "nunuhara";
-+    repo = "alice-tools";
-+    rev = version;
-+    fetchSubmodules = true;
-+    hash = "sha256-uXiNNneAOTDupgc+ZvaeRNbEQFJBv4ppdEc3kZeUsg8=";
-+  };
-+
-+  patches = [
-+    # These two patches (one to alice-tools, one to a subproject) improve DCF & PCF parsing
-+    # Remove them when version > 0.12.1
-+    (fetchpatch {
-+      url = "https://github.com/nunuhara/alice-tools/commit/c800e85b37998d7a47060f5da4b1782d7201a042.patch";
-+      excludes = [ "subprojects/libsys4" ];
-+      hash = "sha256-R5ckFHqUWHdAPkFa53UbVeLgxJg/8qGLTQWwj5YRJc4=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/nunuhara/libsys4/commit/cff2b826d1618fb17616cdd288ab0c50f35e8032.patch";
-+      stripLen = 1;
-+      extraPrefix = "subprojects/libsys4/";
-+      hash = "sha256-CmetiVP2kGL+MwuE9OoEDrDFxzwWvv1TtZuq1li1uIw=";
-+    })
-+  ];
-+
-+  postPatch = lib.optionalString (withGUI && lib.versionAtLeast qtbase.version "6.0") ''
-+    substituteInPlace src/meson.build \
-+      --replace qt5 qt6
-+  '';
-+
-+  mesonFlags = lib.optionals (withGUI && lib.versionAtLeast qtbase.version "6.0") [
-+    # Qt6 requires at least C++17, project uses compiler's default, default too old on Darwin & aarch64-linux
-+    "-Dcpp_std=c++17"
-+  ];
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    bison
-+    flex
-+  ] ++ lib.optionals withGUI [
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    libiconv
-+    libpng
-+    libjpeg
-+    libwebp
-+    zlib
-+  ] ++ lib.optionals withGUI [
-+    qtbase
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  # Default install step only installs a static library of a build dependency
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 src/alice $out/bin/alice
-+  '' + lib.optionalString withGUI ''
-+    install -Dm755 src/galice $out/bin/galice
-+    wrapQtApp $out/bin/galice
-+  '' + ''
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = with lib; {
-+    description = "Tools for extracting/editing files from AliceSoft games";
-+    homepage = "https://github.com/nunuhara/alice-tools";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ OPNA2608 ];
-+    mainProgram = if withGUI then "galice" else "alice";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e49545db3510..e192738a2ec0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1361,6 +1361,14 @@ with pkgs;
- 
-   albert = libsForQt5.callPackage ../applications/misc/albert {};
- 
-+  alice-tools = callPackage ../tools/games/alice-tools {
-+    withGUI = false;
-+  };
-+
-+  alice-tools-qt5 = libsForQt5.callPackage ../tools/games/alice-tools { };
-+
-+  alice-tools-qt6 = qt6Packages.callPackage ../tools/games/alice-tools { };
-+
-   allure = callPackage ../development/tools/allure {};
- 
-   aquosctl = callPackage ../tools/misc/aquosctl { };
+Caveat:
+On my machine blender wouldn't start because of:
+![image](https://user-images.githubusercontent.com/1544760/210119635-422808e9-4bf6-4aea-8f4a-ef748618f455.png)
+
+Hopefully this is an issue on my machine only.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208434
+base-commit: fbe2f8a3623c2a114c01f208d1e2833416b97bae
