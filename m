@@ -1,17 +1,17 @@
-From: "kangaroo" <kangaroo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sssd_be crashes in 22.11
-Date: Sat, 31 Dec 2022 05:43:31 +0000
-Message-ID: <205859.c1368169069@nixpkgs.nixlore.dev>
-In-Reply-To: <205859@nixpkgs.nixlore.dev>
-References: <205859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libsolv: Build without RPM dependency on darwin
+Date: Sat, 31 Dec 2022 08:53:50 +0000
+Message-ID: <205811.c1368186883@nixpkgs.nixlore.dev>
+In-Reply-To: <205811@nixpkgs.nixlore.dev>
+References: <205811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205859#issuecomment-1368169069
-X-GitHub-Login: kangaroo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205811#issuecomment-1368186883
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes it: https://gist.github.com/kangaroo/0bc1611503d03e407e2c70647e1359dc
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I haven't spent the time to figure out if nixos resolved this a different way before, but the issue is that talloc randomizes its magic on launch with a library constructor.  The fact that sssd is linked against system talloc, but samba uses its own means they are initialized with different values.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1629
