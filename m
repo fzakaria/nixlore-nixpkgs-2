@@ -1,38 +1,39 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ugrep: 3.9.2 -> 3.9.3
-Date: Sat, 31 Dec 2022 06:13:52 +0000
-Message-ID: <208455.patch.d2a9d97206a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ugrep: add cahngelog to meta
+Date: Sat, 31 Dec 2022 06:13:53 +0000
+Message-ID: <208455.patch.6b20c8741ec2@nixpkgs.nixlore.dev>
 In-Reply-To: <208455@nixpkgs.nixlore.dev>
 References: <208455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208455/commits/d2a9d97206a33d8da11df61bf733432bd9f8256d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208455/commits/6b20c8741ec29c720a213c281aeeb770cf5d259c
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/ugrep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/ugrep/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
-index 0cf5c77544b7..004fbd6fbc99 100644
+index 004fbd6fbc99..8ba2d116f538 100644
 --- a/pkgs/tools/text/ugrep/default.nix
 +++ b/pkgs/tools/text/ugrep/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ugrep";
--  version = "3.9.2";
-+  version = "3.9.3";
- 
-   src = fetchFromGitHub {
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
      owner = "Genivia";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-9c4PoDJLfUH6ySNIxJDg5m2M2WFxNtuqCVKF6FvOHzY=";
-+    sha256 = "sha256-mELI0mAkIERq8lfO5CdZcVgrsR5sybMEjKXJVPeg+dg=";
+-    sha256 = "sha256-mELI0mAkIERq8lfO5CdZcVgrsR5sybMEjKXJVPeg+dg=";
++    hash = "sha256-mELI0mAkIERq8lfO5CdZcVgrsR5sybMEjKXJVPeg+dg=";
    };
  
    buildInputs = [
+@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Ultra fast grep with interactive query UI";
+     homepage = "https://github.com/Genivia/ugrep";
++    changelog = "https://github.com/Genivia/ugrep/releases/tag/v${version}";
+     maintainers = with maintainers; [ numkem ];
+     license = licenses.bsd3;
+     platforms = platforms.all;
