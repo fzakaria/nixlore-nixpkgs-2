@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-55 -> 7.1.0-56
-Date: Sat, 31 Dec 2022 14:18:33 +0000
-Message-ID: <208419.c1368221437@nixpkgs.nixlore.dev>
-In-Reply-To: <208419@nixpkgs.nixlore.dev>
-References: <208419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] imagemagick: 7.1.0-55 -> 7.1.0-56
+Date: Sat, 31 Dec 2022 14:18:40 +0000
+Message-ID: <208504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208419#issuecomment-1368221437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208504
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #208503 for `release-22.05`.
+Bot-based backport to `release-22.11`, triggered by a label in #208419.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208504
+base-commit: c36f81b42665d8f9849b5a39b5c05f115c39d50a
