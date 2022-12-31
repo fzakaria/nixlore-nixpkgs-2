@@ -1,40 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] star-history: 1.0.6 -> 1.0.7
-Date: Sat, 31 Dec 2022 04:46:08 +0000
-Message-ID: <208453.patch.cdc967366926@nixpkgs.nixlore.dev>
-In-Reply-To: <208453@nixpkgs.nixlore.dev>
-References: <208453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.9.10 -> 2.9.11
+Date: Sat, 31 Dec 2022 04:47:21 +0000
+Message-ID: <208320.merged.1672462041@nixpkgs.nixlore.dev>
+In-Reply-To: <208320@nixpkgs.nixlore.dev>
+References: <208320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208453/commits/cdc96736692642733febb476330b04f81e8b1edb
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208320
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/star-history/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/star-history/default.nix b/pkgs/tools/misc/star-history/default.nix
-index 76cd06d46c61..b10ce6a38cec 100644
---- a/pkgs/tools/misc/star-history/default.nix
-+++ b/pkgs/tools/misc/star-history/default.nix
-@@ -9,14 +9,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "star-history";
--  version = "1.0.6";
-+  version = "1.0.7";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-NPlfgnLji261w/QedCkZ+IgfJMiG2aGjVfqJYpBPm6I=";
-+    sha256 = "sha256-Cn05HX4GbHTwMwWxP3x0EtDEFqmn93eA+g4AXFFNNgE=";
-   };
- 
--  cargoSha256 = "sha256-NBegNCNjhI0XuvxeqiI1RD7nIM9MabhXxZBnSEZrsD4=";
-+  cargoSha256 = "sha256-UnlTpuYoyvu3MK87zogwzmKhGJwIENws1Ak4VYnfTBI=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Merged into master as 9269a0e15385ce1a1b007b3c901499eb499549cc.
