@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsolv: Build without RPM dependency on darwin
-Date: Sat, 31 Dec 2022 08:53:50 +0000
-Message-ID: <205811.c1368186883@nixpkgs.nixlore.dev>
-In-Reply-To: <205811@nixpkgs.nixlore.dev>
-References: <205811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] MIDIVisualizer: Add Darwin support
+Date: Sat, 31 Dec 2022 12:31:51 +0000
+Message-ID: <206003.rc1059637654@nixpkgs.nixlore.dev>
+In-Reply-To: <206003.rc1058508164@nixpkgs.nixlore.dev>
+References: <206003@nixpkgs.nixlore.dev> <206003.rc1058508164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205811#issuecomment-1368186883
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206003#discussion_r1059637654
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/audio/midi-visualizer/default.nix b/pkgs/applications/audio/midi-visualizer/default.nix
+> @@ -1,5 +1,24 @@
+> [...]
+> +, AppKit
+> +, Carbon
+> +, Cocoa
+> +, CoreAudio
+> +, CoreMIDI
+> +, CoreServices
+> +, Kernel
+> +, ...}:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1629
+Done.
