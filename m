@@ -1,43 +1,31 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] openboard: fix build
-Date: Sat, 31 Dec 2022 01:40:29 +0000
-Message-ID: <208440.patch.bffa10ffa3db@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] fritzing: fix build
+Date: Sat, 31 Dec 2022 01:40:30 +0000
+Message-ID: <208440.patch.443560c8312c@nixpkgs.nixlore.dev>
 In-Reply-To: <208440@nixpkgs.nixlore.dev>
 References: <208440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208440/commits/bffa10ffa3db5aaaa9f505de2c34879faaed06cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208440/commits/443560c8312c5dd8a9f97f61998a5072b5383be3
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/openboard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/electronics/fritzing/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/openboard/default.nix b/pkgs/applications/graphics/openboard/default.nix
-index b0d59d4a7f55..3178c50c933d 100644
---- a/pkgs/applications/graphics/openboard/default.nix
-+++ b/pkgs/applications/graphics/openboard/default.nix
-@@ -23,7 +23,7 @@ let
-       install -Dm755 OpenBoardImporter $out/bin/OpenBoardImporter
-     '';
-   };
--in stdenv.mkDerivation rec {
-+in stdenv.mkDerivation {
-   pname = "openboard";
-   version = "unstable-2022-11-28";
- 
-@@ -36,9 +36,9 @@ in stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace OpenBoard.pro \
--      --replace '/usr/include/quazip5' '${quazip}/include/QuaZip-Qt5-${quazip.version}/quazip' \
-+      --replace '/usr/include/quazip5' '${lib.getDev quazip}/include/QuaZip-Qt5-${quazip.version}/quazip' \
-       --replace '-lquazip5' '-lquazip1-qt5' \
--      --replace '/usr/include/poppler' '${poppler.dev}/include/poppler'
-+      --replace '/usr/include/poppler' '${lib.getDev poppler}/include/poppler'
+diff --git a/pkgs/applications/science/electronics/fritzing/default.nix b/pkgs/applications/science/electronics/fritzing/default.nix
+index ca2b2e5175b0..22b65f2da313 100644
+--- a/pkgs/applications/science/electronics/fritzing/default.nix
++++ b/pkgs/applications/science/electronics/fritzing/default.nix
+@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
+     cp -a ${parts}/* parts/
    '';
  
-   nativeBuildInputs = [ qmake copyDesktopItems wrapQtAppsHook ];
+-  NIX_CFLAGS_COMPILE = "-I${quazip}/include/QuaZip-Qt${lib.versions.major qtbase.version}-${quazip.version}/quazip";
++  NIX_CFLAGS_COMPILE = "-I${lib.getDev quazip}/include/QuaZip-Qt${lib.versions.major qtbase.version}-${quazip.version}/quazip";
+ 
+   qmakeFlags = [
+     "phoenix.pro"
