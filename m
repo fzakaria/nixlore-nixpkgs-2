@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabcode: unstable-2021-02-16 -> unstable-2022-06-17
-Date: Sat, 31 Dec 2022 11:24:01 +0000
-Message-ID: <208477.merged.1672485841@nixpkgs.nixlore.dev>
-In-Reply-To: <208477@nixpkgs.nixlore.dev>
-References: <208477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] datadog-agent: fix error on startup due to go119 and ld path
+Date: Sat, 31 Dec 2022 11:26:36 +0000
+Message-ID: <208481.merged.1672485996@nixpkgs.nixlore.dev>
+In-Reply-To: <208481@nixpkgs.nixlore.dev>
+References: <208481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208477
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208481
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a73f033cc7e5e1c6ac8bbadbbe28e9625cf9ec47.
+Merged into release-22.11 as c36f81b42665d8f9849b5a39b5c05f115c39d50a.
