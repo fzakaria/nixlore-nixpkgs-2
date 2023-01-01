@@ -1,21 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] Cura 5.0
-Date: Wed, 28 Dec 2022 16:22:32 +0000
-Message-ID: <175191.c1366770467@nixpkgs.nixlore.dev>
-In-Reply-To: <175191@nixpkgs.nixlore.dev>
-References: <175191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] release-alternatives.nix: fix eval
+Date: Sun, 01 Jan 2023 13:49:46 +0000
+Message-ID: <175476.c1368447681@nixpkgs.nixlore.dev>
+In-Reply-To: <175476@nixpkgs.nixlore.dev>
+References: <175476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175191#issuecomment-1366770467
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175476#issuecomment-1368447681
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made PR #208124 for Cura 5.2.1 where I've come a bit further and with less hacks, based on Alpine's packages.
+Unfortunately NixOS 22.05 has reached its end-of-life status on 2022-12-31, one month after the release of NixOS 22.11.
 
-`curaengine` seems to build, but the `cura` main package still needs to be updated.
-
-It would be great if somebody could try that.
-
-Some inspiration might be taken from @LunNova's branch https://github.com/LunNova/nixpkgs/commits/lunnova/cura-upgrade-2 for that (which I found linked somewhere).
+I'm closing this pull request, since we do not accept any changes to its branches anymore.
