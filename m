@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treesheets: unstable-2022-12-13 -> unstable-2022-12-30
-Date: Sun, 01 Jan 2023 01:20:34 +0000
-Message-ID: <208566.patch.18c12913178a@nixpkgs.nixlore.dev>
-In-Reply-To: <208566@nixpkgs.nixlore.dev>
-References: <208566@nixpkgs.nixlore.dev>
+Subject: Spyder IDE doesn't start
+Date: Sun, 01 Jan 2023 01:21:28 +0000
+Message-ID: <208567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208566/commits/18c12913178acb2bbe94594b2e031afc4f51bea3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208567
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/treesheets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Can't run `spyder` IDE
 
-diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
-index 30e6835ed369..e7ea46207429 100644
---- a/pkgs/applications/office/treesheets/default.nix
-+++ b/pkgs/applications/office/treesheets/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "treesheets";
--  version = "unstable-2022-12-13";
-+  version = "unstable-2022-12-30";
- 
-   src = fetchFromGitHub {
-     owner = "aardappel";
-     repo = "treesheets";
--    rev = "321a1df0b3364ffa9a29c6ad6e6e93d203e4cf48";
--    sha256 = "DGYwJKfWhnCQ5rUgY232k+SuFmj2xEHAPCqPrV2uTXI=";
-+    rev = "9607a9a05b20e0c0246358aa90643b5b9699377e";
-+    sha256 = "Bg82vZXGTkFLf0cBtPHUEXHuH9rpYYqydWyuEbJm9Gk=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. add `spyder` pkgs in configuration.nix
+2. run `spyder` in terminal.
+
+### Expected behavior
+the application runs properly.
+
+### Additional context
+```
+➜  ~ spyder 
+Traceback (most recent call last):
+  File "/nix/store/yxmyyvpimj4rilwk9s5vcjwpnc86bz3s-python3.10-spyder-5.4.0/bin/..spyder-wrapped-wrapped", line 6, in <module>
+    from spyder.app.start import main
+  File "/nix/store/yxmyyvpimj4rilwk9s5vcjwpnc86bz3s-python3.10-spyder-5.4.0/lib/python3.10/site-packages/spyder/app/start.py", line 42, in <module>
+    import zmq
+ModuleNotFoundError: No module named 'zmq'
+```
+### Notify maintainers
+
+@gebner
+
+### Metadata
+```console
+➜  ~ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.85, NixOS, 22.11 (Raccoon), 22.11.1198.913a47cd064`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(hervyqa): `""`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208567
