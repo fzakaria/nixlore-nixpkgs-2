@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.poetry-core: 1.3.2 -> 1.4.0
-Date: Sun, 01 Jan 2023 14:45:28 +0000
-Message-ID: <208632.c1368459571@nixpkgs.nixlore.dev>
-In-Reply-To: <208632@nixpkgs.nixlore.dev>
-References: <208632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pdf2image: 1.16.0 -> 1.16.2
+Date: Sun, 01 Jan 2023 14:48:12 +0000
+Message-ID: <208596.merged.1672584492@nixpkgs.nixlore.dev>
+In-Reply-To: <208596@nixpkgs.nixlore.dev>
+References: <208596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208632#issuecomment-1368459571
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208596
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1639
+Merged into master as d8d10f3f81199caa6a53cc28c563175c5f676d7c.
