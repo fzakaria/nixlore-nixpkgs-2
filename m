@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: update
-Date: Sun, 01 Jan 2023 14:13:12 +0000
-Message-ID: <208510.c1368454831@nixpkgs.nixlore.dev>
-In-Reply-To: <208510@nixpkgs.nixlore.dev>
-References: <208510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] furnace: 0.6pre2 -> 0.6pre3
+Date: Sun, 01 Jan 2023 14:16:17 +0000
+Message-ID: <208553.c1368455381@nixpkgs.nixlore.dev>
+In-Reply-To: <208553@nixpkgs.nixlore.dev>
+References: <208553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208510#issuecomment-1368454831
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208553#issuecomment-1368455381
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flagging this as security related, it contains fixes for CVE-2022-46825, CVE-2022-46826, CVE-2022-46827, CVE-2022-47895 and CVE-2022-47896.
+GitHub says the patch is already in pre1.5, and even pre1.
+
+![grafik](https://user-images.githubusercontent.com/23431373/210173666-2da8eca7-a074-4fab-8ea4-4c8a720e734c.png)
