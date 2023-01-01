@@ -1,15 +1,17 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Opencv4 tests and blas provider
-Date: Sun, 01 Jan 2023 08:33:29 +0000
-Message-ID: <208351.c1368386700@nixpkgs.nixlore.dev>
-In-Reply-To: <208351@nixpkgs.nixlore.dev>
-References: <208351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xray: 1.6.6-2 -> 1.7.0
+Date: Sun, 01 Jan 2023 08:48:17 +0000
+Message-ID: <208431.r1233401420@nixpkgs.nixlore.dev>
+In-Reply-To: <208431@nixpkgs.nixlore.dev>
+References: <208431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208351#issuecomment-1368386700
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208431#pullrequestreview-1233401420
+X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, x86_64-darwin first had a timeout while building openblas, 2nd try it had a timeout during run of opencv tests. I suspect something is not right with build agent itself and I would disable tests for this platform, because I don't have a machine to test them myself.
+Approved.
+
+Reviewed-by: iopq <iopq@users.noreply.github.com>
