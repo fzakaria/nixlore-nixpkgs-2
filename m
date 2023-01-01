@@ -1,41 +1,68 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boost159, boost160: drop
-Date: Sun, 01 Jan 2023 21:18:33 +0000
-Message-ID: <208668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boost159, boost160: drop
+Date: Sun, 01 Jan 2023 21:18:34 +0000
+Message-ID: <208668.patch.436c5f8dc2fd@nixpkgs.nixlore.dev>
+In-Reply-To: <208668@nixpkgs.nixlore.dev>
+References: <208668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208668/commits/436c5f8dc2fd740e77bfd59e7b2885d8600709d3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #203080.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208668
-base-commit: df49c41d45020342c8250494fa42c5517fb6d44b
+ pkgs/development/libraries/boost/default.nix | 2 --
+ pkgs/top-level/aliases.nix                   | 3 +++
+ pkgs/top-level/all-packages.nix              | 3 ---
+ 3 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/boost/default.nix b/pkgs/development/libraries/boost/default.nix
+index d6eaa8dff818..cc26c2b08414 100644
+--- a/pkgs/development/libraries/boost/default.nix
++++ b/pkgs/development/libraries/boost/default.nix
+@@ -16,8 +16,6 @@ let
+       }
+     );
+ in {
+-  boost159 = makeBoost ./1.59.nix;
+-  boost160 = makeBoost ./1.60.nix;
+   boost165 = makeBoost ./1.65.nix;
+   boost166 = makeBoost ./1.66.nix;
+   boost167 = makeBoost ./1.67.nix;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 3f7ae1cc2f8e..1be66bb43623 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -142,6 +142,9 @@ mapAliases ({
+   blastem = throw "blastem has been removed from nixpkgs as it would still require python2"; # Added 2022-01-01
+   bluezFull = bluez; # Added 2019-12-03
+   bomi = throw "bomi has been removed from nixpkgs since it was broken and abandoned upstream"; # Added 2020-12-10
++  boost159 = throw "boost159 has been deprecated in favor of the latest version"; # Added 2023-01-01
++  boost15x = throw "boost15x has been deprecated in favor of the latest version"; # Added 2023-01-01
++  boost160 = throw "boost160 has been deprecated in favor of the latest version"; # Added 2023-01-01
+   botan = throw "botan has been removed because it did not support a supported openssl version"; # added 2021-12-15
+   bpftool = bpftools; # Added 2021-05-03
+   brackets = throw "brackets has been removed, it was unmaintained and had open vulnerabilities"; # Added 2021-01-24
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1623a08256a3..5d8a9f637e7b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18675,8 +18675,6 @@ with pkgs;
+   boolstuff = callPackage ../development/libraries/boolstuff { };
+ 
+   inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
+-    boost159
+-    boost160
+     boost165
+     boost166
+     boost168
+@@ -18692,7 +18690,6 @@ with pkgs;
+     boost180
+   ;
+ 
+-  boost15x = boost159;
+   boost16x = boost169;
+   boost17x = boost179;
+   boost18x = boost180;
