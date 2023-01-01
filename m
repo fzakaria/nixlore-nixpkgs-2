@@ -1,41 +1,19 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowlarr: 1.0.0.2171 -> 1.0.1.2210
-Date: Sun, 01 Jan 2023 19:16:43 +0000
-Message-ID: <208661.patch.ede86a554ab3@nixpkgs.nixlore.dev>
-In-Reply-To: <208661@nixpkgs.nixlore.dev>
-References: <208661@nixpkgs.nixlore.dev>
+Subject: Re: mkDerivation.installPhase fails without a Makefile
+Date: Sun, 01 Jan 2023 19:31:34 +0000
+Message-ID: <208625.c1368515984@nixpkgs.nixlore.dev>
+In-Reply-To: <208625@nixpkgs.nixlore.dev>
+References: <208625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208661/commits/ede86a554ab3066e6a884f093c26b4db38e583a2
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208625#issuecomment-1368515984
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/prowlarr/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+An output is needed and the primary phase that is supposed to be used for that is the `installPhase`. Hence, it should fail without an `installPhase`. I agree the communication is not very good here.
 
-diff --git a/pkgs/servers/prowlarr/default.nix b/pkgs/servers/prowlarr/default.nix
-index 9bf1ecd12953..15b98ca035d8 100644
---- a/pkgs/servers/prowlarr/default.nix
-+++ b/pkgs/servers/prowlarr/default.nix
-@@ -16,14 +16,14 @@ let
-   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
-   hash = {
--    x64-linux_hash = "sha256-OYCZPP8w3HSxph8mg5MWDsjG7ubSFsPtpEQY7TWJ198=";
--    arm64-linux_hash = "sha256-kts6pOKaBVrr3uOba9UXsMLnzAA5EalfZk+v5PKqbMQ=";
--    x64-osx_hash = "sha256-/TEvsgeQUZdMFoPoZkCaJQCiJPguLt3AxiCbMg+Q/8M=";
-+    x64-linux_hash = "sha256-r5A7KkzugTXwLejaQuKW/EhV99e8gqj8kmgliNMi/xU=";
-+    arm64-linux_hash = "sha256-HdtUSMHteFDdp0yZYFC4EHK2S3cr6dEXklyTp5bqHYQ=";
-+    x64-osx_hash = "sha256-GyHiBiz5LoT+DGxcC0v7OXvdUwaLyrczda/aUkABnrs=";
-   }."${arch}-${os}_hash";
- 
- in stdenv.mkDerivation rec {
-   pname = "prowlarr";
--  version = "1.0.0.2171";
-+  version = "1.0.1.2210";
- 
-   src = fetchurl {
-     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.develop.${version}.${os}-core-${arch}.tar.gz";
+`Make` as default is how its always been around. Quite likely if there ever would be a change (and that is not going to happen lightly) then I imagine that `Make` support would be implemented as a setup took.
+
+I want to close this as a `won't fix` but we can give it some time to let others see it.
