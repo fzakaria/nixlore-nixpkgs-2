@@ -1,27 +1,33 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lima: 0.13.0 -> 0.14.2
-Date: Sun, 01 Jan 2023 17:44:01 +0000
-Message-ID: <206285.c1368495488@nixpkgs.nixlore.dev>
-In-Reply-To: <206285@nixpkgs.nixlore.dev>
-References: <206285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 8.9.1 -> 9.0.0
+Date: Sun, 01 Jan 2023 18:35:22 +0000
+Message-ID: <206240.c1368505302@nixpkgs.nixlore.dev>
+In-Reply-To: <206240@nixpkgs.nixlore.dev>
+References: <206240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206285#issuecomment-1368495488
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206240#issuecomment-1368505302
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this.
+This seems to be broken.
 
-`vz` appears not to be supported:
+```console
+> gitkraken
+[3342025:0101/193445.002900:FATAL:fork_and_spawn.cc(196)] posix_spawn: No such file or directory (2)
+[3342019:0101/193445.015949:ERROR:sandbox_linux.cc(377)] InitializeSandbox() called with multiple threads in process gpu-process.
 
+> gitkraken --version
+9.0.0
+
+> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.81, NixOS, 23.05 (Stoat), 23.05.20221229.677ed08`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/1psqy3qnsxj0kzmfcf67hwiz7aa8kb9b-source`
 ```
-limactl start template://experimental/vz                                                                                                                                             ~
-? Creating an instance "vz" Proceed with the current configuration
-FATA[0005] vm driver 'vz' needs macOS 13 or later (Hint: try recompiling Lima if you are seeing this error on macOS 13) 
-```
-
-I assume this is because `nixpkgs` doesn't use the macOS 13 SDK? All of the required entitlements are present on the executable, and I'm running (and building on) macOS 13.1, but I see that `lima`'s Makefile disables it when the SDK is too old:
-
-https://github.com/lima-vm/lima/blob/baca0e7ecd1b3515f471d2eb60fdbb0864e9a487/Makefile#L19
