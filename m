@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/97] python310Packages.google-auth: 2.14.0 -> 2.15.0, python310Packages.google-api-core: 2.10.2 -> 2.11.0
-Date: Sun, 01 Jan 2023 20:17:38 +0000
-Message-ID: <208101.c1368527209@nixpkgs.nixlore.dev>
-In-Reply-To: <208101@nixpkgs.nixlore.dev>
-References: <208101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] makeSetupHook: support depsTargetTargetPropagated (fix using hooks when strictDeps)
+Date: Sun, 01 Jan 2023 20:28:08 +0000
+Message-ID: <208537.rc1059792213@nixpkgs.nixlore.dev>
+In-Reply-To: <208537.rc1059712477@nixpkgs.nixlore.dev>
+References: <208537@nixpkgs.nixlore.dev> <208537.rc1059712477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101#issuecomment-1368527209
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208537#discussion_r1059792213
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.google-cloud-datastore python310Packages.apache-beam python310Packages.google-auth python310Packages.google-api-core
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -559,10 +559,22 @@ rec {
+> [...]
+> +    # these will be buildInputs
+> +    , depsTargetTargetPropagated ? [ ]
+> +    }: script:
+>      runCommand name
+>        (substitutions // {
+>          inherit meta;
+> +        inherit depsTargetTargetPropagated;
+> +        propagatedBuildInputs = assert (lib.assertMsg (lib.isList deps) "deps argument to makeSetupHook must be a list. content: ${toString deps}"); deps ++ propagatedBuildInputs;
+
+and deps deprecated
