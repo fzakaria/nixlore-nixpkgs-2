@@ -1,17 +1,24 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "Krutonium" <Krutonium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lite-xl: 2.1.0 -> 2.1.1
-Date: Sun, 01 Jan 2023 06:06:36 +0000
-Message-ID: <208561.r1233392276@nixpkgs.nixlore.dev>
-In-Reply-To: <208561@nixpkgs.nixlore.dev>
-References: <208561@nixpkgs.nixlore.dev>
+Subject: [Package Request] Clipboard
+Date: Sun, 01 Jan 2023 06:11:08 +0000
+Message-ID: <208588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208561#pullrequestreview-1233392276
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208588
+X-GitHub-Login: Krutonium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+An alternative way to copy/cut/paste files on the command line
 
-Reviewed-by: sefidel <sefidel@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://github.com/Slackadays/Clipboard
+* source URL: https://github.com/Slackadays/Clipboard/LICENSE
+* license: gpl3+
+* platforms: Unix, MacOS, Linux, Windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208588
