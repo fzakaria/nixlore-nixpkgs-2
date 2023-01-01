@@ -1,19 +1,20 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkDerivation.installPhase fails without a Makefile
-Date: Sun, 01 Jan 2023 19:48:15 +0000
-Message-ID: <208625.c1368518266@nixpkgs.nixlore.dev>
-In-Reply-To: <208625@nixpkgs.nixlore.dev>
-References: <208625@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_ocamlPackages.imagelib:_20?= =?utf-8?q?210511_=E2=86=92_20221222?=
+Date: Sun, 01 Jan 2023 20:03:39 +0000
+Message-ID: <208662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208625#issuecomment-1368518266
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208662
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with FRidh. At some point a null derivation should fail, and failing to install is natural. I don't agree with having the default to be to copy the input directly to the output as in most scenarios that would be the result of an error in the derivation. Adding a simple install phase to create the output and copy the input to it is not hard if it is what you really need.
+Bot-based backport to `release-22.11`, triggered by a label in #207628.
 
-There are other builders which have simpler behavior. For the specific case you illustrate, have you looked at the [trivial builders](https://nixos.org/manual/nixpkgs/stable/#chap-trivial-builders), in particular `writeShellScriptBin`?
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Build systems other than `make` do have hooks to customize the `installPhase` so that `dontInstall = true` is actually very rare in nixpkgs. For example, `buildPythonPackage` will (more or less) run `python setup.py install` instead of `make install`. A quick grep shows it's in 0.2% of files in nixpkgs, mostly in test-specfic derivations and the build system definitions themselves.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208662
+base-commit: fe1c6a5547c10a5f6b6debb22d548017f7e14263
