@@ -1,13 +1,13 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] django-scim2: init at 0.17.3
-Date: Sun, 01 Jan 2023 13:01:24 +0000
-Message-ID: <207947.rc1059749524@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jan 2023 13:10:48 +0000
+Message-ID: <207947.rc1059750490@nixpkgs.nixlore.dev>
 In-Reply-To: <207947.rc1059748650@nixpkgs.nixlore.dev>
 References: <207947@nixpkgs.nixlore.dev> <207947.rc1059748650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207947#discussion_r1059749524
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207947#discussion_r1059750490
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    unittestCheckHook
 > +  ];
 
-ok. So should I get rid of the checkInputs entirely?
+No, instead fetch from a source that has the tests, if there are any.
