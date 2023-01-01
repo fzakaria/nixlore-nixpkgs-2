@@ -1,57 +1,42 @@
-From: "Morgan Jones" <me@numin.it>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 7.5.1 -> 7.5.2
-Date: Sun, 01 Jan 2023 22:36:05 +0000
-Message-ID: <208675.patch.ee23a91915a6@nixpkgs.nixlore.dev>
-In-Reply-To: <208675@nixpkgs.nixlore.dev>
-References: <208675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cups: fix #195090
+Date: Sun, 01 Jan 2023 22:37:23 +0000
+Message-ID: <208676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208675/commits/ee23a91915a6f523a45d607b8929e0bf1bb5469b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208676
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 27e22f63403d58c00c71c4e5e64541924c57a64f)
----
- pkgs/servers/mattermost/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+###### Description of changes
+Fixes #195090. Upstream PR https://github.com/OpenPrinting/cups/pull/578.
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index 1d5386e89e1a..01819e8e99f2 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -7,18 +7,18 @@
- 
- buildGoModule rec {
-   pname = "mattermost";
--  version = "7.5.1";
-+  version = "7.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mattermost-server";
-     rev = "v${version}";
--    sha256 = "sha256-uaud5yCJTV3/+5eqHvIurxM1EPtetTWeFTjkPKYmFiA=";
-+    sha256 = "sha256-Jm7bu/RoFp7h38Ygis3U2E7Hbbj4zmRPc4PacxxASsw=";
-   };
- 
-   webapp = fetchurl {
-     url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--    sha256 = "sha256-DdQjXo3n13qt62iFWhSWuTcEXJiHLGdkWn8ulqvzTI0=";
-+    sha256 = "sha256-Zvzme6Og/LLsT4XyFDAQscNgO+jCwwzDDytYOo4qM0U=";
-   };
- 
-   vendorSha256 = "sha256-qZQXNVbJZDddVE+xk6F8XJCEg5dhhuXz68wcn2Uvmxk=";
-@@ -29,6 +29,11 @@ buildGoModule rec {
-     "-s"
-     "-w"
-     "-X github.com/mattermost/mattermost-server/v6/model.Version=${version}"
-+    "-X github.com/mattermost/mattermost-server/v6/model.BuildNumber=${version}-nixpkgs"
-+    "-X github.com/mattermost/mattermost-server/v6/model.BuildDate=1970-01-01"
-+    "-X github.com/mattermost/mattermost-server/v6/model.BuildHash=v${version}"
-+    "-X github.com/mattermost/mattermost-server/v6/model.BuildHashEnterprise=v${version}"
-+    "-X github.com/mattermost/mattermost-server/v6/model.BuildEnterpriseReady=false"
-   ];
- 
-   postInstall = ''
+Completely **untested** due to massive rebuild.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208676
+base-commit: 051d49badb03c9c6587a6e50f4fccb4d897c137f
