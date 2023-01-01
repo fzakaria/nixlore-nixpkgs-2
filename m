@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanosaur,nanosaur2,otto-matic: cleanup cmake build
-Date: Sun, 01 Jan 2023 22:51:47 +0000
-Message-ID: <207948.merged.1672613507@nixpkgs.nixlore.dev>
-In-Reply-To: <207948@nixpkgs.nixlore.dev>
-References: <207948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ell: 0.54 -> 0.55, iwd: 2.0 -> 2.1
+Date: Sun, 01 Jan 2023 23:15:04 +0000
+Message-ID: <208054.merged.1672614904@nixpkgs.nixlore.dev>
+In-Reply-To: <208054@nixpkgs.nixlore.dev>
+References: <208054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207948
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208054
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 619b9dd1cde26f981d5634dc4491820c4187f1cb.
+Merged into staging as c791e28190627f19d9506683f296cc970ef655ee.
