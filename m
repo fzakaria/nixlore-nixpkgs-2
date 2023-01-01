@@ -1,41 +1,45 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cri-o, skopeo: install config files
-Date: Sun, 01 Jan 2023 02:49:05 +0000
-Message-ID: <208578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cri-o: install cni and crictl files
+Date: Sun, 01 Jan 2023 02:49:06 +0000
+Message-ID: <208578.patch.52b8975bbe32@nixpkgs.nixlore.dev>
+In-Reply-To: <208578@nixpkgs.nixlore.dev>
+References: <208578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208578/commits/52b8975bbe32805e59025214a1c7e86f333d2990
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Installing these files into the package outputs allows for easier access to them on non-nixos platforms.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208578
-base-commit: d87fcbe3cd948f8f1616723d2ed2e05f13ca13a5
+ pkgs/applications/virtualization/cri-o/default.nix | 3 +++
+ pkgs/applications/virtualization/cri-o/wrapper.nix | 1 +
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
+index 4f54b4044cd0..7d197d30b939 100644
+--- a/pkgs/applications/virtualization/cri-o/default.nix
++++ b/pkgs/applications/virtualization/cri-o/default.nix
+@@ -54,6 +54,9 @@ buildGoModule rec {
+       installShellCompletion --$shell completions/$shell/*
+     done
+ 
++    install contrib/cni/*.conf -Dt $out/etc/cni/net.d
++    install crictl.yaml -Dt $out/etc
++
+     installManPage docs/*.[1-9]
+     runHook postInstall
+   '';
+diff --git a/pkgs/applications/virtualization/cri-o/wrapper.nix b/pkgs/applications/virtualization/cri-o/wrapper.nix
+index b220c8e29cbf..5d15847d9c3e 100644
+--- a/pkgs/applications/virtualization/cri-o/wrapper.nix
++++ b/pkgs/applications/virtualization/cri-o/wrapper.nix
+@@ -40,6 +40,7 @@ in runCommand cri-o-unwrapped.name {
+   ln -s ${cri-o-unwrapped.man} $man
+ 
+   mkdir -p $out/bin
++  ln -s ${cri-o-unwrapped}/etc $out/etc
+   ln -s ${cri-o-unwrapped}/share $out/share
+ 
+   for p in ${cri-o-unwrapped}/bin/*; do
