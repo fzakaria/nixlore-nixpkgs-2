@@ -1,152 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins.mediawiki-vim: init at 2015-11-15
-Date: Sun, 01 Jan 2023 19:13:58 +0000
-Message-ID: <208658.r1233452260@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jan 2023 19:14:03 +0000
+Message-ID: <208658.merged.1672600443@nixpkgs.nixlore.dev>
 In-Reply-To: <208658@nixpkgs.nixlore.dev>
 References: <208658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208658#pullrequestreview-1233452260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208658
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 208658` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  130 packages built:
-
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.Coqtail
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.SpaceVim
-- vimPlugins.aerial-nvim
-- vimPlugins.ai-vim
-- vimPlugins.ale
-- vimPlugins.barbar-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.cmp-clippy
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-dictionary
-- vimPlugins.cmp-digraphs
-- vimPlugins.cmp-fish
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-git
-- vimPlugins.cmp-greek
-- vimPlugins.cmp-look
-- vimPlugins.cmp-neosnippet
-- vimPlugins.cmp-npm
-- vimPlugins.cmp-nvim-lsp-signature-help
-- vimPlugins.cmp-nvim-tags
-- vimPlugins.cmp-pandoc-nvim
-- vimPlugins.cmp-rg
-- vimPlugins.cmp-snippy
-- vimPlugins.cmp-tabnine
-- vimPlugins.cmp-tmux
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.cmp-vimwiki-tags
-- vimPlugins.cmp-zsh
-- vimPlugins.comment-nvim
-- vimPlugins.compiler-explorer-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.dashboard-nvim
-- vimPlugins.diffview-nvim
-- vimPlugins.edge
-- vimPlugins.flit-nvim
-- vimPlugins.flutter-tools-nvim
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-checkout-vim
-- vimPlugins.fzf-hoogle-vim
-- vimPlugins.fzf-lua
-- vimPlugins.fzf-vim
-- vimPlugins.goto-preview
-- vimPlugins.gruvbox-material
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.impatient-nvim
-- vimPlugins.jedi-vim
-- vimPlugins.kanagawa-nvim
-- vimPlugins.kotlin-vim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lazy-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.mediawiki-vim
-- vimPlugins.mini-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neotest
-- vimPlugins.neotest-haskell
-- vimPlugins.neovim-ayu
-- vimPlugins.nginx-vim
-- vimPlugins.nightfox-nvim
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.noice-nvim
-- vimPlugins.nui-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-biscuits
-- vimPlugins.nvim-cmp
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-go
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-metals
-- vimPlugins.nvim-scrollbar
-- vimPlugins.nvim-snippy
-- vimPlugins.nvim-surround
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-context-commentstring
-- vimPlugins.octo-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.onenord-nvim
-- vimPlugins.orgmode
-- vimPlugins.playground
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.rose-pine
-- vimPlugins.ssr
-- vimPlugins.ssr-nvim
-- vimPlugins.tabnine-vim
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-file-browser-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.tokyonight-nvim
-- vimPlugins.urlview-nvim
-- vimPlugins.vim-airline
-- vimPlugins.vim-clap
-- vimPlugins.vim-dadbod
-- vimPlugins.vim-dadbod-ui
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-fzf-coauthorship
-- vimPlugins.vim-go
-- vimPlugins.vim-lsp
-- vimPlugins.vim-racket
-- vimPlugins.vim-sensible
-- vimPlugins.vim-signify
-- vimPlugins.vim-wakatime
-- vimPlugins.vim-wayland-clipboard
-- vimPlugins.vim-zettel
-- vimPlugins.vimtex
-- vimPlugins.zenbones-nvim
-- vimPlugins.zephyr-nvim
-- vimPlugins.zig-vim
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Merged into master as 7a8a0cc9e359dcb6bbfef2c99df8832a8d4493a0.
