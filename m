@@ -1,27 +1,15 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] urbit: 0.7.3 -> 1.15
-Date: Sun, 01 Jan 2023 19:50:38 +0000
-Message-ID: <208483.rc1059789265@nixpkgs.nixlore.dev>
-In-Reply-To: <208483.rc1059694203@nixpkgs.nixlore.dev>
-References: <208483@nixpkgs.nixlore.dev> <208483.rc1059694203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/97] python310Packages.google-auth: 2.14.0 -> 2.15.0, python310Packages.google-api-core: 2.10.2 -> 2.11.0
+Date: Sun, 01 Jan 2023 20:17:38 +0000
+Message-ID: <208101.c1368527209@nixpkgs.nixlore.dev>
+In-Reply-To: <208101@nixpkgs.nixlore.dev>
+References: <208101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208483#discussion_r1059789265
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208101#issuecomment-1368527209
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/urbit/urbit.nix b/pkgs/misc/urbit/urbit.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  # CFLAGS = oFlags ++ [ "-Werror" ];
-> +  CFLAGS = oFlags ++ [ "" ];
-> +
-> +  MEMORY_DEBUG = false;
-> +  CPU_DEBUG = false;
-> +  EVENT_TIME_DEBUG = false;
-> +
-> +  inherit enableParallelBuilding doCheck dontStrip;
-
-was activated upstream for debug. Remove it.
+@ofborg build python310Packages.google-cloud-datastore python310Packages.apache-beam python310Packages.google-auth python310Packages.google-api-core
