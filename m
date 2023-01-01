@@ -1,17 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 1.18.0-rc1-1 -> 1.18.2-0
-Date: Sun, 01 Jan 2023 18:52:37 +0000
-Message-ID: <208623.r1233451019@nixpkgs.nixlore.dev>
-In-Reply-To: <208623@nixpkgs.nixlore.dev>
-References: <208623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.mediawiki-vim: init at 2015-11-15
+Date: Sun, 01 Jan 2023 18:54:10 +0000
+Message-ID: <208658.c1368507608@nixpkgs.nixlore.dev>
+In-Reply-To: <208658@nixpkgs.nixlore.dev>
+References: <208658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208623#pullrequestreview-1233451019
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208658#issuecomment-1368507608
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+Whoops, forgot to update the grammars. Thank you for doing that.
