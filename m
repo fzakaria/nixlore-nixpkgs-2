@@ -1,17 +1,19 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mathematica: 13.1.0 -> 13.2.0
-Date: Sun, 01 Jan 2023 07:50:39 +0000
-Message-ID: <207697.c1368377317@nixpkgs.nixlore.dev>
-In-Reply-To: <207697@nixpkgs.nixlore.dev>
-References: <207697@nixpkgs.nixlore.dev>
+Subject: Re: Haskell packages: multistate-0.8.0.4 broken
+Date: Sun, 01 Jan 2023 09:45:48 +0000
+Message-ID: <207971.c1368399584@nixpkgs.nixlore.dev>
+In-Reply-To: <207971@nixpkgs.nixlore.dev>
+References: <207971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207697#issuecomment-1368377317
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207971#issuecomment-1368399584
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I added my `13.1.0` webdoc=true version I have on my computer, using the `nix hash file` command specified. This PR is ready IMO, can merge when CI is green.
+Looks like this was fixed in https://github.com/NixOS/nixpkgs/pull/208126/commits/439841cc15cdc76523115eca65a10429167ce46b which is included in https://github.com/NixOS/nixpkgs/pull/208126.
 
-Oh right, I recalled the command from my bash history, when `nix hash` was not available. Now we can use the simpler form instead.
+https://nixpk.gs/pr-tracker.html?pr=208126
+
+I'll close this issue, but feel free to leave a message if this doesn't fix your problems and we can reopen.
