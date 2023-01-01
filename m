@@ -1,100 +1,93 @@
 From: "ifurther" <55025025+ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.pvextractor: init at v0.3
-Date: Sun, 01 Jan 2023 20:22:20 +0000
-Message-ID: <208665.patch.925b48774a05@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.fast-histogram: init at 0.12
+Date: Sun, 01 Jan 2023 20:22:21 +0000
+Message-ID: <208665.patch.c7a324364e7d@nixpkgs.nixlore.dev>
 In-Reply-To: <208665@nixpkgs.nixlore.dev>
 References: <208665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665/commits/925b48774a05357c367f3daf6495dd0f2d7f192b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665/commits/c7a324364e7d7ec6b5a3786651578e35dd7eace4
 X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pvextractor/default.nix    | 61 +++++++++++++++++++
+ .../python-modules/fast-histogram/default.nix | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/pvextractor/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fast-histogram/default.nix
 
-diff --git a/pkgs/development/python-modules/pvextractor/default.nix b/pkgs/development/python-modules/pvextractor/default.nix
+diff --git a/pkgs/development/python-modules/fast-histogram/default.nix b/pkgs/development/python-modules/fast-histogram/default.nix
 new file mode 100644
-index 000000000000..315d0411b8e9
+index 000000000000..fd00ff5df8e2
 --- /dev/null
-+++ b/pkgs/development/python-modules/pvextractor/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/fast-histogram/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
 +, buildPythonPackage
++, pytestCheckHook
 +, fetchFromGitHub
++, python
 +, pythonOlder
-+, astropy
-+, qtpy
-+, pyqt6
-+, pyqt-builder
 +, setuptools
 +, setuptools-scm
-+, scipy
-+, matplotlib
-+, spectral-cube
-+, pytestCheckHook
-+, pytest-astropy
++, numpy
++, wheel
++, hypothesis
++, pytest-cov
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pvextractor";
-+  version = "0.3";
++  pname = "fast-histogram";
++  version = "0.12";
 +
-+  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "radio-astro-tools";
++    owner = "astrofrog";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-HYus2Gk3hzKq+3lJLOJQ+EE6LeO+DrvqLK3NpqrUYeI=";
++    sha256 = "sha256-Cz4BgbtxbUPxL2NSzvZYjbYIN4KUuliUV0bXRRtyvfM=";
 +  };
 +
-+  buildInputs = [ pyqt-builder ];
-+  nativeBuildInputs = [ setuptools setuptools-scm ];
-+  propagatedBuildInputs = [
-+    astropy
-+    scipy
-+    matplotlib
-+    pyqt6
-+    qtpy
-+    spectral-cube
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++    wheel
 +  ];
 +
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  # collecting ... qt.qpa.xcb: could not connect to display
-+  # qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
-+  doCheck = false;
++  propagatedBuildInputs = [ numpy ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-astropy
++    hypothesis
++    pytest-cov
 +  ];
 +
-+  pythonImportsCheck = [ "pvextractor" ];
++  pytestFlagsArray = [ "${builtins.placeholder "out"}/${python.sitePackages}" ];
++
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  pythonImportsCheck = [ "fast_histogram" ];
 +
 +  meta = with lib; {
-+    homepage = "http://pvextractor.readthedocs.io";
-+    description = "Position-velocity diagram extractor";
-+    license = licenses.bsd3;
++    homepage = "https://github.com/astrofrog/fast-histogram";
++    description = "Fast 1D and 2D histogram functions in Python";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ ifurther ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f2bbe7b4011d..1879c741de0e 100644
+index 1879c741de0e..e7e474eea0a0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9653,6 +9653,8 @@ self: super: with self; {
+@@ -3795,6 +3795,8 @@ self: super: with self; {
  
-   pushover-complete = callPackage ../development/python-modules/pushover-complete { };
+   fastapi-mail = callPackage ../development/python-modules/fastapi-mail { };
  
-+  pvextractor = callPackage ../development/python-modules/pvextractor { };
++  fast-histogram = callPackage ../development/python-modules/fast-histogram { };
 +
-   pvlib = callPackage ../development/python-modules/pvlib { };
+   fastavro = callPackage ../development/python-modules/fastavro { };
  
-   pvo = callPackage ../development/python-modules/pvo { };
+   fastbencode = callPackage ../development/python-modules/fastbencode { };
