@@ -1,45 +1,41 @@
-From: "slashformotion" <slashformotion@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mpv-quality-menu
-Date: Sun, 01 Jan 2023 19:11:50 +0000
-Message-ID: <208659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncurses: 6.3-p20220507 -> 6.4
+Date: Sun, 01 Jan 2023 19:13:32 +0000
+Message-ID: <208660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208659
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208660
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The mpv quality menu is an userscript for MPV that allows the user to change the streamed video and audio quality (ytdl-format) on the fly.
+Changes: https://www.mail-archive.com/info-gnu@gnu.org/msg03127.html
 
-The mpv quality menu is the successor to the package [youtube-quality](https://github.com/NixOS/nixpkgs/blob/nixos-22.11/pkgs/applications/video/mpv/scripts/youtube-quality.nix) that is currently broken when used with the last mpv versions.
+###### Description of changes
 
-You can see the error below (i don't know enough lua to understand the problem myself):
-```
-[youtube_quality]
-[youtube_quality] stack traceback:
-[youtube_quality] 	...nstable-2020-02-11/share/mpv/scripts/youtube-quality.lua:210: in function 'download_formats'
-[youtube_quality] 	...nstable-2020-02-11/share/mpv/scripts/youtube-quality.lua:81: in function 'fn'
-[youtube_quality] 	mp.defaults:230: in function 'fn'
-[youtube_quality] 	mp.defaults:65: in function 'handler'
-[youtube_quality] 	mp.defaults:380: in function 'handler'
-[youtube_quality] 	mp.defaults:510: in function 'call_event_handlers'
-[youtube_quality] 	mp.defaults:552: in function 'dispatch_events'
-[youtube_quality] 	mp.defaults:503: in function <mp.defaults:502>
-[youtube_quality] 	[C]: in ?
-[youtube_quality] 	[C]: in ?
-[youtube_quality] Lua error: ...nstable-2020-02-11/share/mpv/scripts/youtube-quality.lua:210: attempt to concatenate global 'err' (a nil value)
-```
-I propose to introduce https://github.com/christoph-heinrich/mpv-quality-menu to nix to provide a working alternative.
+###### Things done
 
-**Metadata**
-
-* homepage URL: https://github.com/christoph-heinrich/mpv-quality-menu
-* source URL: https://github.com/christoph-heinrich/mpv-quality-menu/releases/tag/v3.0.1
-* license: gpl2+
-* platforms: unix, linux, darwin
-(it should work everywhere mpv can )
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/208659
+GitHub: https://github.com/NixOS/nixpkgs/pull/208660
+base-commit: 3cd6cd412043a513c04259d32468259332ff95d1
