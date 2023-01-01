@@ -1,15 +1,29 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Sun, 01 Jan 2023 19:04:20 +0000
-Message-ID: <158486.c1368510791@nixpkgs.nixlore.dev>
-In-Reply-To: <158486@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jan 2023 20:13:27 +0000
+Message-ID: <158486.rc1059791064@nixpkgs.nixlore.dev>
+In-Reply-To: <158486.rc1059690114@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev> <158486.rc1059690114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#issuecomment-1368510791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1059791064
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll downgrade Apptainer to 1.1.3 before https://github.com/apptainer/apptainer/issues/958 gets fixed by https://github.com/apptainer/apptainer/pull/967 , since it affects the behavior for Apptainer to find the configuration file.
+> diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
+> @@ -0,0 +1,252 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    pkg-config
+> +    util-linux
+> +    which
+> +  ]
+> +  ++ map (lib.flip builtins.getAttr userArgs) extraNativeBuildInputNames
+> +  ;
+
+Then I guess I'll just remove it and let users override the `buildInputs` and `nativeBuildInputs` with `.overrideAttrs`.
+
+I'll then pass `conmon` by default and specify `conmon = null;` for apptainer, which doesn't need it.
