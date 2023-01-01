@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SeungheonOh" <SeungheonOh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swc: init at 0.91.19
-Date: Sun, 01 Jan 2023 00:38:28 +0000
-Message-ID: <205420.r1233381228@nixpkgs.nixlore.dev>
-In-Reply-To: <205420@nixpkgs.nixlore.dev>
-References: <205420@nixpkgs.nixlore.dev>
+Subject: Re: `prusa-slicer` fails to build
+Date: Sun, 01 Jan 2023 01:37:07 +0000
+Message-ID: <205215.c1368317352@nixpkgs.nixlore.dev>
+In-Reply-To: <205215@nixpkgs.nixlore.dev>
+References: <205215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205420#pullrequestreview-1233381228
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205215#issuecomment-1368317352
+X-GitHub-Login: SeungheonOh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It's been solved in: https://github.com/NixOS/nixpkgs/commit/cfe4a8d8702a18389e95c81d89c15adf87bc1b40
