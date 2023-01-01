@@ -1,15 +1,15 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] burp: 2.2.18 -> 2.4.0
-Date: Sun, 01 Jan 2023 22:02:06 +0000
-Message-ID: <208154.c1368546017@nixpkgs.nixlore.dev>
-In-Reply-To: <208154@nixpkgs.nixlore.dev>
-References: <208154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pods: 1.0.0-rc.3 -> 1.0.1
+Date: Sun, 01 Jan 2023 22:15:23 +0000
+Message-ID: <208417.merged.1672611323@nixpkgs.nixlore.dev>
+In-Reply-To: <208417@nixpkgs.nixlore.dev>
+References: <208417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208154#issuecomment-1368546017
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208417
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, it's less work if it's in one PR :)
+Merged into master as bf3d36655d17f11da472347c05ec42e657f68eac.
