@@ -1,41 +1,97 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo: 1.18.0-rc1-1 -> 1.18.2-0
-Date: Sun, 01 Jan 2023 13:16:48 +0000
-Message-ID: <208623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo: 1.18.0-rc1-1 -> 1.18.2-0
+Date: Sun, 01 Jan 2023 13:16:49 +0000
+Message-ID: <208623.patch.ea5910f66cdc@nixpkgs.nixlore.dev>
+In-Reply-To: <208623@nixpkgs.nixlore.dev>
+References: <208623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208623/commits/ea5910f66cdc898251303e2b34d2d14333026aa0
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update forgejo to version 1.18.2-0
-
-cc @SuperSandro2000
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208623
-base-commit: ad161ee67ce072cdef34d451031d6abebca8e93c
+ .../version-management/forgejo/default.nix    | 57 ++++++++++++++++---
+ 1 file changed, 49 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
+index 2cc8bb3c816a..819f9bf8b716 100644
+--- a/pkgs/applications/version-management/forgejo/default.nix
++++ b/pkgs/applications/version-management/forgejo/default.nix
+@@ -1,25 +1,66 @@
+-{ fetchurl, gitea, lib }:
++{ lib
++, stdenv
++, buildGoPackage
++, fetchurl
++, makeWrapper
++, git
++, bash
++, gzip
++, openssh
++, pam
++, pamSupport ? true
++, sqliteSupport ? true
++}:
+ 
+-gitea.overrideAttrs (old: rec {
++buildGoPackage rec {
+   pname = "forgejo";
+-  version = "1.18.0-rc1-1";
++  version = "1.18.2-0";
+ 
+   src = fetchurl {
+     name = "${pname}-src-${version}.tar.gz";
+     # see https://codeberg.org/forgejo/forgejo/releases
+-    url = "https://codeberg.org/attachments/976c426a-3e04-49ff-9762-47fab50624a3";
+-    hash = "sha256-kreBMHlMVB1UeG67zMbszGrgjaROateCRswH7GrKnEw=";
++    url = "https://codeberg.org/attachments/5d59ec04-9f29-4b32-a1ef-bec5c3132e26";
++    hash = "sha256-RLShwdx8geyFr1Jk5qDVbsEt2hCjdrwX0lNHea7P+pk=";
+   };
+ 
+-  postInstall = old.postInstall or "" + ''
+-    mv $out/bin/{${old.pname},${pname}}
++  outputs = [ "out" "data" ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = lib.optional pamSupport pam;
++
++  patches = [
++    ./../gitea/static-root-path.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace modules/setting/setting.go --subst-var data
+   '';
+ 
++  tags = lib.optional pamSupport "pam"
++    ++ lib.optionals sqliteSupport [ "sqlite" "sqlite_unlock_notify" ];
++  ldflags = [
++    "-X main.Version=${version}"
++    "-X 'main.Tags=${lib.concatStringsSep " " tags}'"
++  ];
++
++  postInstall = ''
++    mkdir $data
++    cp -R ./go/src/${goPackagePath}/{public,templates,options} $data
++    mkdir -p $out
++    cp -R ./go/src/${goPackagePath}/options/locale $out/locale
++    wrapProgram $out/bin/gitea \
++      --prefix PATH : ${lib.makeBinPath [ bash git gzip openssh ]}
++  '';
++
++  goPackagePath = "code.gitea.io/gitea";
++
+   meta = with lib; {
+     description = "A self-hosted lightweight software forge";
+     homepage = "https://forgejo.org";
+     changelog = "https://codeberg.org/forgejo/forgejo/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ urandom ];
++    broken = stdenv.isDarwin;
+   };
+-})
++}
