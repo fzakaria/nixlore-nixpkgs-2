@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litefs: 0.2.0 -> 0.3.0
-Date: Sun, 01 Jan 2023 16:13:51 +0000
-Message-ID: <208558.merged.1672589631@nixpkgs.nixlore.dev>
-In-Reply-To: <208558@nixpkgs.nixlore.dev>
-References: <208558@nixpkgs.nixlore.dev>
+Subject: Re: mkFlutterApp does not respect preBuild and preInstall
+Date: Sun, 01 Jan 2023 16:13:52 +0000
+Message-ID: <208634.c1368479331@nixpkgs.nixlore.dev>
+In-Reply-To: <208634@nixpkgs.nixlore.dev>
+References: <208634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208558
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208634#issuecomment-1368479331
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ec7ec9aaa5ef03b19fd0dddbb1173202d788e52.
+In this case, you should be able to set `sourceRoot` to make this work; the preBuild hook isn't run for the deps fixed-output-derivation (FOD) step, and it's difficult to say that it should be.
