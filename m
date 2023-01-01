@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] open-watcom-v2-unwrapped: unstable-2022-10-03 -> unstable-2023-01-30, more platforms
-Date: Sat, 31 Dec 2022 23:29:21 +0000
-Message-ID: <203943.c1368293700@nixpkgs.nixlore.dev>
-In-Reply-To: <203943@nixpkgs.nixlore.dev>
-References: <203943@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jan 2023 01:41:14 +0000
+Message-ID: <203943.rc1059695455@nixpkgs.nixlore.dev>
+In-Reply-To: <203943.patch.d32b1cbc6cfd@nixpkgs.nixlore.dev>
+References: <203943@nixpkgs.nixlore.dev> <203943.patch.d32b1cbc6cfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203943#issuecomment-1368293700
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203943#discussion_r1059695455
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/compilers/open-watcom/v2.nix b/pkgs/development/compilers/open-watcom/v2.nix
+> @@ -120,7 +120,7 @@ stdenv.mkDerivation rec {
+>      '';
+>      homepage = "https://open-watcom.github.io";
+>      license = licenses.watcom;
+> -    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "x86_64-windows" "i686-windows" ];
+> +    platforms = with platforms; arm ++ aarch64 ++ x86 ++ mips; # ++ powerpc
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1636
+```suggestion
+    platforms = platforms.unix;
+```
