@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pdf2image: 1.16.0 -> 1.16.2
-Date: Sun, 01 Jan 2023 14:18:15 +0000
-Message-ID: <208596.r1233430513@nixpkgs.nixlore.dev>
-In-Reply-To: <208596@nixpkgs.nixlore.dev>
-References: <208596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 22.05 EOL Cleanups
+Date: Sun, 01 Jan 2023 14:19:04 +0000
+Message-ID: <208624.merged.1672582744@nixpkgs.nixlore.dev>
+In-Reply-To: <208624@nixpkgs.nixlore.dev>
+References: <208624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208596#pullrequestreview-1233430513
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208624
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 3d9c0b6bdb5d6ee7126b6362167550c74590d612.
