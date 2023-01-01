@@ -1,17 +1,22 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] furnace: 0.6pre2 -> 0.6pre3
-Date: Sun, 01 Jan 2023 14:16:17 +0000
-Message-ID: <208553.c1368455381@nixpkgs.nixlore.dev>
-In-Reply-To: <208553@nixpkgs.nixlore.dev>
-References: <208553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] makeSetupHook: support depsTargetTargetPropagated (fix using hooks when strictDeps)
+Date: Sun, 01 Jan 2023 14:21:19 +0000
+Message-ID: <208537.rc1059758428@nixpkgs.nixlore.dev>
+In-Reply-To: <208537.rc1059711377@nixpkgs.nixlore.dev>
+References: <208537@nixpkgs.nixlore.dev> <208537.rc1059711377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208553#issuecomment-1368455381
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208537#discussion_r1059758428
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub says the patch is already in pre1.5, and even pre1.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -855,6 +855,39 @@ stripHash() {
+>  }
+>  
+>  
+> +propagatePropagatedDependencies() {
 
-![grafik](https://user-images.githubusercontent.com/23431373/210173666-2da8eca7-a074-4fab-8ea4-4c8a720e734c.png)
+changed to `recordPropagatedDependencies`
