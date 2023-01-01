@@ -1,30 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Sun, 01 Jan 2023 01:30:51 +0000
-Message-ID: <158486.rc1059694799@nixpkgs.nixlore.dev>
-In-Reply-To: <158486.patch.71a89291ee06@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev> <158486.patch.71a89291ee06@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jan 2023 17:30:32 +0000
+Message-ID: <158486.rc1059778057@nixpkgs.nixlore.dev>
+In-Reply-To: <158486.rc1059689988@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev> <158486.rc1059689988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1059694799
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1059778057
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/singularity.nix b/nixos/modules/programs/singularity.nix
-> @@ -3,32 +3,94 @@
+> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+> @@ -20,40 +20,51 @@ rec {
 > [...]
-> +          enableSuid = true;
-> +          starterSuidPath = "/run/wrappers/bin/${cfg.package.projectName}-suid";
-> +        }
-> +    ));
-> +    environment.systemPackages = [ cfg.packageOverriden ];
-> +    security.wrappers."${cfg.packageOverriden.projectName}-suid" = mkIf cfg.enableSuid
-> +      {
-> +        setuid = true;
+> +    in
+> +    { name
+> +    , contents ? [ ]
+> +    , diskSize ? 1024
+> +    , runScript ? "#!${stdenv.shell}\nexec /bin/sh"
+> +    , runAsRoot ? null
+> +    , memSize ? 512
+> +    , singularity ? defaultSingularity
 
-```suggestion
-    security.wrappers."${cfg.packageOverriden.projectName}-suid" = mkIf cfg.enableSuid {
-      setuid = true;
+The defaultSingularity here is to avoid infinite recursion.
+
+If applying the suggestions, the infinite-recursion error will occur:
+
+```
+nix-repl> pkgs.singularity-tools.buildImage { name = "hi"; }
+error: infinite recursion encountered
+
+       at /run/media/root/data-btrfs/shamrock-shared/targets/Projects/NixOS/nixpkgs_optparse/pkgs/build-support/singularity-tools/default.nix:46:21:
+
+           45|     , memSize ? 512
+           46|     , singularity ? singularity
+             |                     ^
+           47|     }:
+«derivation 
 ```
