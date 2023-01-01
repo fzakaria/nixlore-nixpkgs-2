@@ -1,27 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/grafana: refactor for RFC42
-Date: Tue, 27 Dec 2022 12:49:15 +0000
-Message-ID: <191768.rc1057660810@nixpkgs.nixlore.dev>
-In-Reply-To: <191768.rc1007271531@nixpkgs.nixlore.dev>
-References: <191768@nixpkgs.nixlore.dev> <191768.rc1007271531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] aqbanking: 6.5.0 -> 6.5.3
+Date: Sun, 01 Jan 2023 13:40:41 +0000
+Message-ID: <192046.c1368446278@nixpkgs.nixlore.dev>
+In-Reply-To: <192046@nixpkgs.nixlore.dev>
+References: <192046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768#discussion_r1057660810
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192046#issuecomment-1368446278
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-> @@ -377,396 +294,958 @@ in {
-> [...]
-> -        description = lib.mdDoc "Disable user signup / registration.";
-> -        default = false;
-> -        type = types.bool;
-> -      };
-> +        default = [];
-> +        apply = x: if (builtins.isList x) then map _filter x else x;
-> +        type = with types; either (listOf grafanaTypes.dashboardConfig) (submodule {
-> +          options.settings = mkOption {
+Unfortunately NixOS 22.05 has reached its end-of-life status on 2022-12-31, one month after the release of NixOS 22.11.
 
-There is now: https://github.com/NixOS/nixpkgs/issues/207962
+I'm closing this pull request, since we do not accept any changes to its branches anymore.
