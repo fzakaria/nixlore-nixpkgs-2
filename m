@@ -1,15 +1,27 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Julia build system
-Date: Sun, 01 Jan 2023 10:10:20 +0000
-Message-ID: <208379.c1368406098@nixpkgs.nixlore.dev>
-In-Reply-To: <208379@nixpkgs.nixlore.dev>
-References: <208379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: 2.0.3-543 -> 3.0.0-565
+Date: Sun, 01 Jan 2023 10:28:44 +0000
+Message-ID: <208321.rc1059733969@nixpkgs.nixlore.dev>
+In-Reply-To: <208321.rc1059683470@nixpkgs.nixlore.dev>
+References: <208321@nixpkgs.nixlore.dev> <208321.rc1059683470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208379#issuecomment-1368406098
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208321#discussion_r1059733969
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you pass one or more package names to `julia2nix`, it looks up and prints out the definitions for all required dependencies (recursively). No need for manual lookup. In addition behind the scenes it uses `Pkg` to makes sure that all the listed package versions are compatible with each other.
+> diff --git a/pkgs/applications/networking/instant-messengers/qq/default.nix b/pkgs/applications/networking/instant-messengers/qq/default.nix
+> @@ -67,28 +67,18 @@ stdenv.mkDerivation {
+> [...]
+>  
+> -    mkdir -p "$out/bin"
+> -    ln -s "$out/opt/QQ/qq" "$out/bin/qq"
+>      runHook postInstall
+>    '';
+>  
+> -  desktopItems = [
+> -    (makeDesktopItem {
+
+Done.
