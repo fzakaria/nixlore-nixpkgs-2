@@ -1,15 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.builder: Recommend graceful shutdowns
-Date: Sun, 01 Jan 2023 04:37:23 +0000
-Message-ID: <208524.closed.1672547843@nixpkgs.nixlore.dev>
-In-Reply-To: <208524@nixpkgs.nixlore.dev>
-References: <208524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencv: 4.6.0 -> 4.7.0
+Date: Sun, 01 Jan 2023 05:07:21 +0000
+Message-ID: <208144.c1368355569@nixpkgs.nixlore.dev>
+In-Reply-To: <208144@nixpkgs.nixlore.dev>
+References: <208144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208524
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208144#issuecomment-1368355569
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi :wave:  I've got another PR for opencv4, which adds unit tests and fixes some errors in packaging process. Maybe we can combine our branches? Because rebuild count seems to be very big. https://github.com/NixOS/nixpkgs/pull/208351
