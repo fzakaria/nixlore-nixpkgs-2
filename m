@@ -1,106 +1,126 @@
 From: "ifurther" <55025025+ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.mpl-scatter-density: init at 0.7
-Date: Sun, 01 Jan 2023 20:22:22 +0000
-Message-ID: <208665.patch.decee1777984@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.glueviz: init at 0.14.1
+Date: Sun, 01 Jan 2023 20:22:23 +0000
+Message-ID: <208665.patch.6dc88abad36f@nixpkgs.nixlore.dev>
 In-Reply-To: <208665@nixpkgs.nixlore.dev>
 References: <208665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665/commits/decee17779843e8cee647888ef3ac6500511df91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665/commits/6dc88abad36fcd9e4f17ffc51a7083666f97fe06
 X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mpl-scatter-density/default.nix           | 67 +++++++++++++++++++
+ .../python-modules/glueviz/default.nix        | 87 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/mpl-scatter-density/default.nix
+ 2 files changed, 89 insertions(+)
+ create mode 100644 pkgs/development/python-modules/glueviz/default.nix
 
-diff --git a/pkgs/development/python-modules/mpl-scatter-density/default.nix b/pkgs/development/python-modules/mpl-scatter-density/default.nix
+diff --git a/pkgs/development/python-modules/glueviz/default.nix b/pkgs/development/python-modules/glueviz/default.nix
 new file mode 100644
-index 000000000000..f0523c3594dc
+index 000000000000..c6fb2859b413
 --- /dev/null
-+++ b/pkgs/development/python-modules/mpl-scatter-density/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/glueviz/default.nix
+@@ -0,0 +1,87 @@
 +{ lib
 +, buildPythonPackage
-+, pytestCheckHook
 +, fetchFromGitHub
-+, fetchpatch
 +, pythonOlder
-+, setuptools-scm
-+, setuptools
-+, fast-histogram
-+, matplotlib
++, dill
++, astropy
 +, numpy
-+, wheel
-+, pytest-mpl
++, pandas
++, qt6
++, pyqt6
++, pyqt-builder
++, qtconsole
++, setuptools
++, setuptools-scm
++, scipy
++, ipython
++, ipykernel
++, h5py
++, matplotlib
++, xlrd
++, mpl-scatter-density
++, pvextractor
++, openpyxl
++, echo
++, pytest
++, pytest-flakes
++, pytest-cov
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mpl-scatter-density";
-+  version = "0.7";
++  pname = "glueviz";
++  version = "1.14.1";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "astrofrog";
-+    repo = pname;
++    owner = "glue-viz";
++    repo = "glue";
 +    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-MMxM+iv5p9ZLcBpqa3tBBPbsMM/PTg6BXaDpGgSw+DE=";
++    sha256 = "sha256-pHUcvyDziE7l0foEz7cygMuAwggnIWzsQy9SFZCDkXA=";
 +  };
 +
-+  patches = [
-+    # https://github.com/astrofrog/mpl-scatter-density/pull/37
-+    (fetchpatch {
-+      name = "distutils-removal.patch";
-+      url = "https://github.com/ifurther/mpl-scatter-density/commit/6feedabe1e82da67d8eec46a80eb370d9f334251.patch";
-+      sha256 = "sha256-JqWlSm8mIwqjRPa+kMEaKipJyzGEO+gJK+Q045N1MXA=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
++  buildInputs = [ pyqt-builder ];
++  nativeBuildInputs = [ setuptools setuptools-scm qt6.wrapQtAppsHook ];
++  propagatedBuildInputs = [
++    astropy
++    dill
 +    setuptools
-+    setuptools-scm
-+    wheel
++    scipy
++    numpy
++    matplotlib
++    pandas
++    pyqt6
++    qtconsole
++    ipython
++    ipykernel
++    h5py
++    xlrd
++    mpl-scatter-density
++    pvextractor
++    openpyxl
++    echo
 +  ];
 +
-+  propagatedBuildInputs = [ matplotlib numpy fast-histogram ];
++  dontConfigure = true;
 +
 +  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-mpl
-+  ];
++  # collecting ... qt.qpa.xcb: could not connect to display
++  # qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
++  doCheck = false;
 +
-+  disabledTests = [
-+    # AssertionError: (240, 240) != (216, 216)
-+    # Erroneous pinning of figure DPI, sensitive to runtime environment
-+    "test_default_dpi"
-+  ];
++  nativeCheckInputs = [ pytest pytest-flakes pytest-cov ];
 +
-+  pythonImportsCheck = [ "mpl_scatter_density" ];
++  pythonImportsCheck = [ "glue" ];
++
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/astrofrog/mpl-scatter-density";
-+    description = "Fast scatter density plots for Matplotlib";
-+    license = licenses.bsd2;
++    homepage = "https://glueviz.org";
++    description = "Linked Data Visualizations Across Multiple Files";
++    license = licenses.bsd3; # https://github.com/glue-viz/glue/blob/main/LICENSE
 +    maintainers = with maintainers; [ ifurther ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e7e474eea0a0..41b6ffc4b109 100644
+index 41b6ffc4b109..b7c0e57e75c8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7049,6 +7049,8 @@ self: super: with self; {
+@@ -4500,6 +4500,8 @@ self: super: with self; {
  
-   mplleaflet = callPackage ../development/python-modules/mplleaflet { };
+   glom = callPackage ../development/python-modules/glom { };
  
-+  mpl-scatter-density = callPackage ../development/python-modules/mpl-scatter-density { };
++  glueviz = callPackage ../development/python-modules/glueviz { };
 +
-   mpmath = callPackage ../development/python-modules/mpmath { };
+   glymur = callPackage ../development/python-modules/glymur { };
  
-   mpris-server = callPackage ../development/python-modules/mpris-server { };
+   gmpy2 = callPackage ../development/python-modules/gmpy2 { };
