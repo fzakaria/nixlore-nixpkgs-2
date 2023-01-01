@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] django-scim2: init at 0.17.3
-Date: Sun, 01 Jan 2023 12:49:46 +0000
-Message-ID: <207947.rc1059748224@nixpkgs.nixlore.dev>
-In-Reply-To: <207947.patch.6a31f1b36c46@nixpkgs.nixlore.dev>
-References: <207947@nixpkgs.nixlore.dev> <207947.patch.6a31f1b36c46@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jan 2023 12:51:22 +0000
+Message-ID: <207947.rc1059748380@nixpkgs.nixlore.dev>
+In-Reply-To: <207947.rc1059748224@nixpkgs.nixlore.dev>
+References: <207947@nixpkgs.nixlore.dev> <207947.rc1059748224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207947#discussion_r1059748224
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207947#discussion_r1059748380
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, mock
 > +, pytest-django
 
-unused
+yup. sorry. fixing.
