@@ -1,15 +1,17 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
-Date: Sat, 31 Dec 2022 17:07:26 +0000
-Message-ID: <185719.c1368253558@nixpkgs.nixlore.dev>
-In-Reply-To: <185719@nixpkgs.nixlore.dev>
-References: <185719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] zfs: Make zpool available for zpool-expand-pools
+Date: Sun, 01 Jan 2023 13:44:16 +0000
+Message-ID: <185849.c1368446841@nixpkgs.nixlore.dev>
+In-Reply-To: <185849@nixpkgs.nixlore.dev>
+References: <185849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1368253558
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185849#issuecomment-1368446841
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto what can I do to get this merged? I know it isn't acceptable currently, but I am not a Lua programmer, and I don't think I can fix luarocks-nix without help.
+Unfortunately NixOS 22.05 has reached its end-of-life status on 2022-12-31, one month after the release of NixOS 22.11.
+
+I'm closing this pull request, since we do not accept any changes to its branches anymore.
