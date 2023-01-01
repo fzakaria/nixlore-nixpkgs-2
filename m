@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] bookletimposer: add new package
-Date: Sun, 01 Jan 2023 13:44:55 +0000
-Message-ID: <180576.closed.1672580695@nixpkgs.nixlore.dev>
-In-Reply-To: <180576@nixpkgs.nixlore.dev>
-References: <180576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peroxide: init at 0.5.0
+Date: Sun, 01 Jan 2023 18:37:32 +0000
+Message-ID: <181013.c1368505569@nixpkgs.nixlore.dev>
+In-Reply-To: <181013@nixpkgs.nixlore.dev>
+References: <181013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180576
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181013#issuecomment-1368505569
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1642
