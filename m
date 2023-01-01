@@ -1,41 +1,102 @@
-From: "ifurther" <ifurther@users.noreply.github.com>
+From: "ifurther" <55025025+ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Python3Packages.glueviz: init at 1.14.1
-Date: Sun, 01 Jan 2023 20:22:18 +0000
-Message-ID: <208665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.echo: init at 0.8.0
+Date: Sun, 01 Jan 2023 20:22:19 +0000
+Message-ID: <208665.patch.88b2484e76ff@nixpkgs.nixlore.dev>
+In-Reply-To: <208665@nixpkgs.nixlore.dev>
+References: <208665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665/commits/88b2484e76ff76d45af65621f31affcfd5ffa447
 X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add gluevis package, fix  #208573
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208665
-base-commit: 8c730135476eaf5b2c477bf7eb8936eb2d8bab29
+ .../python-modules/echo/default.nix           | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/echo/default.nix
+
+diff --git a/pkgs/development/python-modules/echo/default.nix b/pkgs/development/python-modules/echo/default.nix
+new file mode 100644
+index 000000000000..af3a3d43a6d7
+--- /dev/null
++++ b/pkgs/development/python-modules/echo/default.nix
+@@ -0,0 +1,63 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, setuptools
++, setuptools-scm
++, libxcrypt
++, numpy
++, qt6
++, qtpy
++, pyqt6
++, pytestCheckHook
++, pytest-cov
++}:
++
++buildPythonPackage rec {
++  pname = "echo";
++  version = "0.8.0";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "glue-viz";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-0FmUA7kOFSRZXwbj8d7asujBPOjE2pFhu6TDNSGD4r0=";
++  };
++
++  nativeBuildInputs = [ setuptools setuptools-scm qt6.wrapQtAppsHook ];
++
++  buildInputs = lib.optionals (pythonOlder "3.9") [
++    libxcrypt
++  ];
++
++  propagatedBuildInputs = [
++    qt6.qtconnectivity
++    qt6.qtbase
++    qt6.qttools
++    pyqt6
++    numpy
++    qtpy
++  ];
++
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  # collecting ... qt.qpa.xcb: could not connect to display
++  # qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
++  doCheck = false;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov
++  ];
++
++  pythonImportsCheck = [ "echo" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/glue-viz/echo";
++    description = "Callback Properties in Python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ifurther ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b51096ec9919..f2bbe7b4011d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3435,6 +3435,8 @@ self: super: with self; {
+ 
+   ecdsa = callPackage ../development/python-modules/ecdsa { };
+ 
++  echo = callPackage ../development/python-modules/echo { };
++
+   ecoaliface = callPackage ../development/python-modules/ecoaliface { };
+ 
+   ecos = callPackage ../development/python-modules/ecos { };
