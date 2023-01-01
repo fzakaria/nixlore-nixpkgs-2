@@ -1,15 +1,25 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pods: 1.0.0-rc.3 -> 1.0.1
-Date: Sun, 01 Jan 2023 22:15:23 +0000
-Message-ID: <208417.merged.1672611323@nixpkgs.nixlore.dev>
-In-Reply-To: <208417@nixpkgs.nixlore.dev>
-References: <208417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 7.5.1 -> 7.5.2
+Date: Sun, 01 Jan 2023 22:29:59 +0000
+Message-ID: <208185.r1233461800@nixpkgs.nixlore.dev>
+In-Reply-To: <208185@nixpkgs.nixlore.dev>
+References: <208185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208417
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208185#pullrequestreview-1233461800
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf3d36655d17f11da472347c05ec42e657f68eac.
+Approved.
+
+nixpkgs-review happy on x86_64, test succeeds and no surprise in the changelog.
+
+Result of `nixpkgs-review pr 208185` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mattermost
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
