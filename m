@@ -1,70 +1,68 @@
 From: "ifurther" <55025025+ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.echo: init at 0.8.0
-Date: Sun, 01 Jan 2023 20:22:19 +0000
-Message-ID: <208665.patch.88b2484e76ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.pvextractor: init at v0.3
+Date: Sun, 01 Jan 2023 20:22:20 +0000
+Message-ID: <208665.patch.925b48774a05@nixpkgs.nixlore.dev>
 In-Reply-To: <208665@nixpkgs.nixlore.dev>
 References: <208665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665/commits/88b2484e76ff76d45af65621f31affcfd5ffa447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208665/commits/925b48774a05357c367f3daf6495dd0f2d7f192b
 X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/echo/default.nix           | 63 +++++++++++++++++++
+ .../python-modules/pvextractor/default.nix    | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/echo/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pvextractor/default.nix
 
-diff --git a/pkgs/development/python-modules/echo/default.nix b/pkgs/development/python-modules/echo/default.nix
+diff --git a/pkgs/development/python-modules/pvextractor/default.nix b/pkgs/development/python-modules/pvextractor/default.nix
 new file mode 100644
-index 000000000000..af3a3d43a6d7
+index 000000000000..315d0411b8e9
 --- /dev/null
-+++ b/pkgs/development/python-modules/echo/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/pvextractor/default.nix
+@@ -0,0 +1,61 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
-+, setuptools
-+, setuptools-scm
-+, libxcrypt
-+, numpy
-+, qt6
++, astropy
 +, qtpy
 +, pyqt6
++, pyqt-builder
++, setuptools
++, setuptools-scm
++, scipy
++, matplotlib
++, spectral-cube
 +, pytestCheckHook
-+, pytest-cov
++, pytest-astropy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "echo";
-+  version = "0.8.0";
++  pname = "pvextractor";
++  version = "0.3";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "glue-viz";
++    owner = "radio-astro-tools";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-0FmUA7kOFSRZXwbj8d7asujBPOjE2pFhu6TDNSGD4r0=";
++    sha256 = "sha256-HYus2Gk3hzKq+3lJLOJQ+EE6LeO+DrvqLK3NpqrUYeI=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools setuptools-scm qt6.wrapQtAppsHook ];
-+
-+  buildInputs = lib.optionals (pythonOlder "3.9") [
-+    libxcrypt
-+  ];
-+
++  buildInputs = [ pyqt-builder ];
++  nativeBuildInputs = [ setuptools setuptools-scm ];
 +  propagatedBuildInputs = [
-+    qt6.qtconnectivity
-+    qt6.qtbase
-+    qt6.qttools
++    astropy
++    scipy
++    matplotlib
 +    pyqt6
-+    numpy
 +    qtpy
++    spectral-cube
 +  ];
 +
 +  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -75,28 +73,28 @@ index 000000000000..af3a3d43a6d7
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-cov
++    pytest-astropy
 +  ];
 +
-+  pythonImportsCheck = [ "echo" ];
++  pythonImportsCheck = [ "pvextractor" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/glue-viz/echo";
-+    description = "Callback Properties in Python";
-+    license = licenses.mit;
++    homepage = "http://pvextractor.readthedocs.io";
++    description = "Position-velocity diagram extractor";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ ifurther ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b51096ec9919..f2bbe7b4011d 100644
+index f2bbe7b4011d..1879c741de0e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3435,6 +3435,8 @@ self: super: with self; {
+@@ -9653,6 +9653,8 @@ self: super: with self; {
  
-   ecdsa = callPackage ../development/python-modules/ecdsa { };
+   pushover-complete = callPackage ../development/python-modules/pushover-complete { };
  
-+  echo = callPackage ../development/python-modules/echo { };
++  pvextractor = callPackage ../development/python-modules/pvextractor { };
 +
-   ecoaliface = callPackage ../development/python-modules/ecoaliface { };
+   pvlib = callPackage ../development/python-modules/pvlib { };
  
-   ecos = callPackage ../development/python-modules/ecos { };
+   pvo = callPackage ../development/python-modules/pvo { };
