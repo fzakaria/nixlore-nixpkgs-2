@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] draft: per-dso .so resolution cache on glibc
-Date: Sun, 01 Jan 2023 21:26:09 +0000
-Message-ID: <207893.c1368540704@nixpkgs.nixlore.dev>
-In-Reply-To: <207893@nixpkgs.nixlore.dev>
-References: <207893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.initrd.systemd: make TPM2 modules optional
+Date: Sun, 01 Jan 2023 21:41:26 +0000
+Message-ID: <207969.r1233459614@nixpkgs.nixlore.dev>
+In-Reply-To: <207969@nixpkgs.nixlore.dev>
+References: <207969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207893#issuecomment-1368540704
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207969#pullrequestreview-1233459614
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/reducing-stat-calls-for-library-loading-during-application-startup/24358/1
+Could you move the guard to variables and also add conditions `cfg.package.withTpm2Tss && cfg.package.withCryptsetup`? If `systemd` for initrd is built without cryptsetup or TPM2 support, the module is also unnecessary. So does `withFIDO2` and `libfido2`.
+
+This part also need a clean up to lower the condition granularity.
+https://github.com/NixOS/nixpkgs/blob/8a7499d659107387703f9090d672e1e997b311d9/nixos/modules/system/boot/systemd/initrd.nix#L412-L423
