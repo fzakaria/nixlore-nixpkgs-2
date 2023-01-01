@@ -1,43 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zigbee2mqtt: 1.28.4 -> 1.29.0
-Date: Sun, 01 Jan 2023 13:10:14 +0000
-Message-ID: <208621.patch.33fd8fb8f35e@nixpkgs.nixlore.dev>
-In-Reply-To: <208621@nixpkgs.nixlore.dev>
-References: <208621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] COPYING: 2022 -> 2023
+Date: Sun, 01 Jan 2023 13:11:07 +0000
+Message-ID: <208622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208621/commits/33fd8fb8f35ecf2474744b35903bca6f90b856cf
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208622
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.29.0
----
- pkgs/servers/zigbee2mqtt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #208606.
 
-diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
-index aa33e081c3d2..8aacff0d58e4 100644
---- a/pkgs/servers/zigbee2mqtt/default.nix
-+++ b/pkgs/servers/zigbee2mqtt/default.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "zigbee2mqtt";
--  version = "1.28.4";
-+  version = "1.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "Koenkk";
-     repo = "zigbee2mqtt";
-     rev = version;
--    hash = "sha256-7eyCmgpbcjPrpFHscHTab6xRnL4ABvaYaaVcbUcynT8=";
-+    hash = "sha256-WN8dLqHbx/NydGwYeksrfSHs9kpRWj1FY/t+/Noux+g=";
-   };
- 
--  npmDepsHash = "sha256-qQPn2BwXwXyzyPYYRmgIvzJENZ/XKWATcludorlFEZw=";
-+  npmDepsHash = "sha256-PAUdNCZ5YgEyz72rjUz3gdUkjDxLTC3yh3kv4Vtix3Q=";
- 
-   nativeBuildInputs = [
-     python3
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208622
+base-commit: fb9a1bd83ee162270dcbda9d4295714e7024d5f9
