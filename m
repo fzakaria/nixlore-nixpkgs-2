@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv/check-meta: deep type checks
-Date: Sun, 01 Jan 2023 13:30:12 +0000
-Message-ID: <204840.merged.1672579812@nixpkgs.nixlore.dev>
-In-Reply-To: <204840@nixpkgs.nixlore.dev>
-References: <204840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [22.05] vscode: 1.69.2 -> 1.73.1
+Date: Sun, 01 Jan 2023 13:35:02 +0000
+Message-ID: <205038.merged.1672580102@nixpkgs.nixlore.dev>
+In-Reply-To: <205038@nixpkgs.nixlore.dev>
+References: <205038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204840
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205038
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 161f6dbf591326e77e16f7d1da06ed404fcdc461.
+Merged into release-22.05 as 6d67d2ba0daef3de8e4d975bffa70819f87c1310.
