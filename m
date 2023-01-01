@@ -1,12 +1,12 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Sun, 01 Jan 2023 20:22:58 +0000
-Message-ID: <158486.rc1059791765@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jan 2023 21:04:19 +0000
+Message-ID: <158486.rc1059794865@nixpkgs.nixlore.dev>
 In-Reply-To: <158486.rc859983306@nixpkgs.nixlore.dev>
 References: <158486@nixpkgs.nixlore.dev> <158486.rc859983306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1059791765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1059794865
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,13 @@ Content-Transfer-Encoding: 8bit
 > -      { setuid = true;
 > +    programs.singularity.packageOverriden = (cfg.package.override {
 
-@SomeoneSerge Does this implementation breaks when `/run/opengl-driver/lib` doesn't exist? Or would there ever be such a case for NixOS?
+In the mean time, as Apptainer has deprecated the `* path` configuration directives, we'll need to inject `ldconfig` through the `defaultPath` in the upstream source code.
 
-We could add it into the `programs.singularity` module here or in a subsequent PR.
+I just add the `defaultPathInputs` attribute to make the overriding easier:
+
+```diff
+-    postInstall = (a.postInstall or "") + ''
+-      sed -i 's|.*ldconfig path =.*|ldconfig path = ${ldconfig}|' $out/etc/${projectName}/${projectName}.conf
+-    '';
++    defaultPathInputs = (a.defaultPathInputs or [ ]) ++ [ ldconfig ];
+```
