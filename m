@@ -2,16 +2,14 @@ From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-22.05] furtherhance: init at 1.6.0
 Date: Sun, 01 Jan 2023 13:38:43 +0000
-Message-ID: <202720.c1368445952@nixpkgs.nixlore.dev>
+Message-ID: <202720.closed.1672580323@nixpkgs.nixlore.dev>
 In-Reply-To: <202720@nixpkgs.nixlore.dev>
 References: <202720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202720#issuecomment-1368445952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202720
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately NixOS 22.05 has reached its end-of-life status on 2022-12-31, one month after the release of NixOS 22.11.
-
-I'm closing this pull request, since we do not accept any changes to its branches anymore.
+Closed without merging.
