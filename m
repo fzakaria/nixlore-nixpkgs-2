@@ -1,17 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell.compiler.ghcjs fails to build on macOS
-Date: Sun, 01 Jan 2023 09:41:14 +0000
-Message-ID: <207527.c1368399102@nixpkgs.nixlore.dev>
-In-Reply-To: <207527@nixpkgs.nixlore.dev>
-References: <207527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-bash-completions: don't handle the `nix` command
+Date: Sun, 01 Jan 2023 09:43:14 +0000
+Message-ID: <207224.merged.1672566194@nixpkgs.nixlore.dev>
+In-Reply-To: <207224@nixpkgs.nixlore.dev>
+References: <207224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207527#issuecomment-1368399102
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207224
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is possible that this was caused by our recent bump: https://github.com/NixOS/nixpkgs/pull/202022
-
-cc @dfordivam
+Merged into master as d62198f2d4e68882f405e9e6dd6f4093feb6bffe.
