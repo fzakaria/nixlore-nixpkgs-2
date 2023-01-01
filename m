@@ -1,20 +1,30 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shutdown: Protect system from make-initrd-ng
-Date: Sun, 01 Jan 2023 20:44:55 +0000
-Message-ID: <185085.c1368531292@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jan 2023 20:45:32 +0000
+Message-ID: <185085.c1368531349@nixpkgs.nixlore.dev>
 In-Reply-To: <185085@nixpkgs.nixlore.dev>
 References: <185085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185085#issuecomment-1368531292
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185085#issuecomment-1368531349
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+@ElvishJerricco
+> @oxalica Point of clarification: You're not cross-compiling `rustc`, you're building a cross-capable `rustc`. Realistically, nixpkgs needs to figure out how to use the same rustc build for every target, because it's very much designed to be able to do that.
+
+Sorry for the wording. You're right, it's `rustc` with build=x86_64, host=x86_64, target=armv6l. The compilation is necessary since it needs armv6l `std`, which is currently compiled together with `rustc` IIRC.
+
 > Are there any other distros making use of `/run/initramfs/shutdown`? It'd be good to know how and when others generate the shutdown ramfs.
 
-As of right now, Dracut-based (e.g. Fedora) and mkinitcpio-based (e.g. Arch) distros use a shutdown initramfs. initramfs-tools (e.g. Debian) does not currently have support for this
+I checked Arch Linux and it similarly runs `mkinitcpio` right before shutdown. :disappointed: 
 
-Dracut seems to use the initramfs it was booted with: https://github.com/dracutdevs/dracut/blob/10cf8e46f43a7a2094e4d861c1296db6af0e0fa1/dracut-initramfs-restore.sh#L30-L50
-mkinitcpio generates one on the fly at shutdown time (like we currently do): https://github.com/archlinux/mkinitcpio/blob/f2aa2bd69216e99a792b9acc68824e4cdacb216b/systemd/mkinitcpio-generate-shutdown-ramfs.service#L14
+I'm also thinking if it's possible to just assume (right before shutdown) the memory is larger enough so that we can `cp` the whole closure of `systemd.shutdownRamfs.contents` into `/run/initramfs` without `make-initramfs-ng`'s shrinking. If so, all issues will be gone.
+
+```
+$ nix path-info -Sh nixpkgs#systemd
+/nix/store/9rjdvhq7hnzwwhib8na2gmllsrh671xg-systemd-252.1        169.3M
+/nix/store/lasqzg72w5mpgam6pkdslqjyj9x3c5g7-systemd-252.1-man      1.4M
+```
