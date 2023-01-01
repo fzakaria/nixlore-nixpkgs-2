@@ -1,46 +1,54 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitea: update configuration
-Date: Sun, 01 Jan 2023 11:14:26 +0000
-Message-ID: <208605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitea: update sandboxing options
+Date: Sun, 01 Jan 2023 11:14:27 +0000
+Message-ID: <208605.patch.a0311e51077f@nixpkgs.nixlore.dev>
+In-Reply-To: <208605@nixpkgs.nixlore.dev>
+References: <208605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208605/commits/a0311e51077f7f097278fb53c0388fee19a27ef5
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Changed sandboxing options.
-```
-systemd-analyze security gitea
-...
-→ Overall exposure level for gitea.service: 1.2 OK 🙂
-```
-cc @Ma27 @SuperSandro2000
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208605
-base-commit: 31b76bc10b7239affb7a77e16a0b01481142535b
+ nixos/modules/services/misc/gitea.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 5c35cfa177a2..72fad73bae50 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -587,7 +587,10 @@ in
+         Restart = "always";
+         # Runtime directory and mode
+         RuntimeDirectory = "gitea";
+-        RuntimeDirectoryMode = "0755";
++        RuntimeDirectoryMode = "0750";
++        # Proc filesystem
++        ProcSubset = "pid";
++        ProtectProc = "invisible";
+         # Access write directories
+         ReadWritePaths = [ cfg.customDir cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir ];
+         UMask = "0027";
+@@ -607,15 +610,17 @@ in
+         ProtectKernelModules = true;
+         ProtectKernelLogs = true;
+         ProtectControlGroups = true;
+-        RestrictAddressFamilies = [ "AF_UNIX AF_INET AF_INET6" ];
++        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
++        RestrictNamespaces = true;
+         LockPersonality = true;
+         MemoryDenyWriteExecute = true;
+         RestrictRealtime = true;
+         RestrictSUIDSGID = true;
++        RemoveIPC = true;
+         PrivateMounts = true;
+         # System Call Filtering
+         SystemCallArchitectures = "native";
+-        SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @module @mount @obsolete @raw-io @reboot @setuid @swap";
++        SystemCallFilter = [ "~@cpu-emulation @debug @keyring @mount @obsolete @privileged @setuid" "setrlimit" ];
+       };
+ 
+       environment = {
