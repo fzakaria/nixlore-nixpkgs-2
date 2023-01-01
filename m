@@ -1,27 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] makeSetupHook: support depsTargetTargetPropagated (fix using hooks when strictDeps)
-Date: Sun, 01 Jan 2023 20:28:08 +0000
-Message-ID: <208537.rc1059792213@nixpkgs.nixlore.dev>
-In-Reply-To: <208537.rc1059712477@nixpkgs.nixlore.dev>
-References: <208537@nixpkgs.nixlore.dev> <208537.rc1059712477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/linux: document some tips in debugging stdenv bootstrap tower
+Date: Sun, 01 Jan 2023 20:51:33 +0000
+Message-ID: <208478.c1368532012@nixpkgs.nixlore.dev>
+In-Reply-To: <208478@nixpkgs.nixlore.dev>
+References: <208478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208537#discussion_r1059792213
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208478#issuecomment-1368532012
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -559,10 +559,22 @@ rec {
-> [...]
-> +    # these will be buildInputs
-> +    , depsTargetTargetPropagated ? [ ]
-> +    }: script:
->      runCommand name
->        (substitutions // {
->          inherit meta;
-> +        inherit depsTargetTargetPropagated;
-> +        propagatedBuildInputs = assert (lib.assertMsg (lib.isList deps) "deps argument to makeSetupHook must be a list. content: ${toString deps}"); deps ++ propagatedBuildInputs;
+> Rephrasing the blurb slightly and fixing the typo:
+> 
+> ```
+> # These goals ensure that final packages and final stdenv are built
+> # exclusively using nixpkgs package definitions and don't depend
+> # on bootstrapTools (via direct references, inclusion
+> # of copied code, or code compiled directly by bootstrapTools).
+> ```
 
-and deps deprecated
+Applied this wording.
+
+> I think this PR is good other than some other minor typos.
+
+ Thank you!
