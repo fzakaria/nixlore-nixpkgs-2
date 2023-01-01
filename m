@@ -1,31 +1,39 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awsebcli: fixup, bump termcolor dependecy
-Date: Sun, 01 Jan 2023 09:19:17 +0000
-Message-ID: <208593.patch.30d4864a223d@nixpkgs.nixlore.dev>
-In-Reply-To: <208593@nixpkgs.nixlore.dev>
-References: <208593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.pygments: 2.13.0 -> 2.14.0
+Date: Sun, 01 Jan 2023 09:48:01 +0000
+Message-ID: <208594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208593/commits/30d4864a223db3d36c4ae2c0263e9cb622791bad
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208594
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/awsebcli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/pygments/pygments/releases/tag/2.14.0
 
-diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
-index df6e76d63b8b..af784bce9817 100644
---- a/pkgs/tools/virtualization/awsebcli/default.nix
-+++ b/pkgs/tools/virtualization/awsebcli/default.nix
-@@ -52,7 +52,7 @@ with localPython.pkgs; buildPythonApplication rec {
-       --replace "botocore>1.23.41,<1.24.0" "botocore>1.23.41,<2" \
-       --replace "pathspec==0.9.0" "pathspec>=0.10.0,<0.11.0" \
-       --replace "colorama>=0.2.5,<0.4.4" "colorama>=0.2.5,<=0.4.6" \
--      --replace "termcolor == 1.1.0" "termcolor>=2.0.0,<2.1.0"
-+      --replace "termcolor == 1.1.0" "termcolor>=2.0.0,<2.2.0"
-   '';
- 
-   buildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208594
+base-commit: 67e4f6dde0fef5f4396394ae8724a585f2ee446c
