@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-lib: add support for riscv64-linux
-Date: Fri, 09 Dec 2022 09:05:32 +0000
-Message-ID: <176369.closed.1670576732@nixpkgs.nixlore.dev>
-In-Reply-To: <176369@nixpkgs.nixlore.dev>
-References: <176369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] netdata: started when service can be pinged
+Date: Sun, 01 Jan 2023 13:47:10 +0000
+Message-ID: <176377.c1368447298@nixpkgs.nixlore.dev>
+In-Reply-To: <176377@nixpkgs.nixlore.dev>
+References: <176377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176369
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176377#issuecomment-1368447298
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Unfortunately NixOS 22.05 has reached its end-of-life status on 2022-12-31, one month after the release of NixOS 22.11.
+
+I'm closing this pull request, since we do not accept any changes to its branches anymore.
